@@ -57,17 +57,7 @@ module Aggregation_per_series_aligner : sig
     | ALIGN_DELTA
         (** Align and convert to DELTA. The output is delta = y1 - y0.This alignment is valid for CUMULATIVE and DELTA metrics. If the selected alignment period results in periods with no data, then the aligned value for such a period is created by interpolation. The value_type of the aligned result is the same as the value_type of the input. *)
     | ALIGN_RATE
-        [@ocaml.doc
-          "Align and convert to a rate. The result is computed as rate = (y1 - \
-           y0)/(t1 - t0), or \"delta over time\". Think of this aligner as \
-           providing the slope of the line that passes through the value at \
-           the start and at the end of the alignment_period.This aligner is \
-           valid for CUMULATIVE and DELTA metrics with numeric values. If the \
-           selected alignment period results in periods with no data, then the \
-           aligned value for such a period is created by interpolation. The \
-           output is a GAUGE metric with value_type DOUBLE.If, by \"rate\", \
-           you mean \"percentage change\", see the ALIGN_PERCENT_CHANGE \
-           aligner instead."]
+        (** Align and convert to a rate. The result is computed as rate = (y1 - y0)/(t1 - t0), or "delta over time". Think of this aligner as providing the slope of the line that passes through the value at the start and at the end of the alignment_period.This aligner is valid for CUMULATIVE and DELTA metrics with numeric values. If the selected alignment period results in periods with no data, then the aligned value for such a period is created by interpolation. The output is a GAUGE metric with value_type DOUBLE.If, by "rate", you mean "percentage change", see the ALIGN_PERCENT_CHANGE aligner instead. *)
     | ALIGN_INTERPOLATE
         (** Align by interpolating between adjacent points around the alignment period boundary. This aligner is valid for GAUGE metrics with numeric values. The value_type of the aligned result is the same as the value_type of the input. *)
     | ALIGN_NEXT_OLDER
@@ -112,6 +102,9 @@ module Aggregation_per_series_aligner : sig
   (** JSON codec. *)
 end
 
+(** Describes how to combine multiple time series to provide a different view of the data. Aggregation of time series is done in two steps. First, each time series in the set is aligned to the same time interval boundaries, then the set of time series is optionally reduced in number.Alignment consists of applying the per_series_aligner operation to each time series after its data has been divided into regular alignment_period time intervals. This process takes all of the data points in an alignment period, applies a mathematical transformation such as averaging, minimum, maximum, delta, etc., and converts them into a single data point per period.Reduction is when the aligned and transformed time series can optionally be combined, reducing the number of time series through similar mathematical transformations. Reduction involves applying a cross_series_reducer to all the time series, optionally sorting the time series into subsets with group_by_fields, and applying the reducer to each subset.The raw time series data can contain a huge amount of information from multiple sources. Alignment and reduction transforms this mass of data into a more manageable and representative collection of data, for example "the 95% latency across the average of all tasks in a cluster". This representative data can be more easily graphed and comprehended, and the individual time series data is still available for later drilldown. For more details, see Filtering and aggregation (https://cloud.google.com/monitoring/api/v3/aggregation).
+
+@canonical Gcloud_monitoring_v3.Aggregation *)
 module Aggregation : sig
   type t = {
     alignment_period : Ptime.Span.t option;
@@ -136,30 +129,6 @@ module Aggregation : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Describes how to combine multiple time series to provide a different view \
-   of the data. Aggregation of time series is done in two steps. First, each \
-   time series in the set is aligned to the same time interval boundaries, \
-   then the set of time series is optionally reduced in number.Alignment \
-   consists of applying the per_series_aligner operation to each time series \
-   after its data has been divided into regular alignment_period time \
-   intervals. This process takes all of the data points in an alignment \
-   period, applies a mathematical transformation such as averaging, minimum, \
-   maximum, delta, etc., and converts them into a single data point per \
-   period.Reduction is when the aligned and transformed time series can \
-   optionally be combined, reducing the number of time series through similar \
-   mathematical transformations. Reduction involves applying a \
-   cross_series_reducer to all the time series, optionally sorting the time \
-   series into subsets with group_by_fields, and applying the reducer to each \
-   subset.The raw time series data can contain a huge amount of information \
-   from multiple sources. Alignment and reduction transforms this mass of data \
-   into a more manageable and representative collection of data, for example \
-   \"the 95% latency across the average of all tasks in a cluster\". This \
-   representative data can be more easily graphed and comprehended, and the \
-   individual time series data is still available for later drilldown. For \
-   more details, see Filtering and aggregation \
-   (https://cloud.google.com/monitoring/api/v3/aggregation).\n\n\
-   @canonical Gcloud_monitoring_v3.Aggregation"]
 
 (** Control over how the notification channels in notification_channels are notified when this alert fires, on a per-channel basis.
 
@@ -300,18 +269,7 @@ module Metric_absence : sig
     duration : Ptime.Span.t option;
         (** Required. The amount of time that a time series must fail to report new data to be considered failing. The minimum value of this field is 120 seconds. Larger values that are a multiple of a minute--for example, 240 or 300 seconds--are supported. If an invalid value is given, an error will be returned. *)
     filter : string;
-        [@ocaml.doc
-          "Required. A filter \
-           (https://cloud.google.com/monitoring/api/v3/filters) that \
-           identifies which time series should be compared with the \
-           threshold.The filter is similar to the one that is specified in the \
-           ListTimeSeries request \
-           (https://cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.timeSeries/list) \
-           (that call is useful to verify the time series that will be \
-           retrieved / processed). The filter must specify the metric type and \
-           the resource type. Optionally, it can specify resource labels and \
-           metric labels. This field must not exceed 2048 Unicode characters \
-           in length. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. A filter (https://cloud.google.com/monitoring/api/v3/filters) that identifies which time series should be compared with the threshold.The filter is similar to the one that is specified in the ListTimeSeries request (https://cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.timeSeries/list) (that call is useful to verify the time series that will be retrieved / processed). The filter must specify the metric type and the resource type. Optionally, it can specify resource labels and metric labels. This field must not exceed 2048 Unicode characters in length. Absent or null in a response: [""], as an empty value. *)
     trigger : Trigger.t option;
         (** The number/percent of time series for which the comparison must hold in order for the condition to trigger. If unspecified, then the condition will trigger if the comparison is true for any of the time series that have been identified by filter and aggregations. *)
   }
@@ -335,11 +293,7 @@ end
 module Log_match : sig
   type t = {
     filter : string;
-        [@ocaml.doc
-          "Required. A logs-based filter. See Advanced Logs Queries \
-           (https://cloud.google.com/logging/docs/view/advanced-queries) for \
-           how this filter should be constructed. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Required. A logs-based filter. See Advanced Logs Queries (https://cloud.google.com/logging/docs/view/advanced-queries) for how this filter should be constructed. Absent or null in a response: [""], as an empty value. *)
     label_extractors : string Gcloud_runtime.String_map.t;
         (** Optional. A map from a label key to an extractor expression, which is used to extract the value for this label key. Each entry in this map is a specification for how data should be extracted from log entries that match filter. Each combination of extracted values is treated as a separate rule for the purposes of triggering notifications. Label keys and corresponding values can be used in notifications generated by this condition.Please see the documentation on logs-based metric valueExtractors (https://cloud.google.com/logging/docs/reference/v2/rest/v2/projects.metrics#LogMetric.FIELDS.value_extractor) for syntax and examples. *)
   }
@@ -391,10 +345,7 @@ module Monitoring_query_language_condition : sig
       Monitoring_query_language_condition_evaluation_missing_data.t;
         (** A condition control that determines how metric-threshold conditions are evaluated when data stops arriving. *)
     query : string;
-        [@ocaml.doc
-          "Monitoring Query Language (https://cloud.google.com/monitoring/mql) \
-           query that outputs a boolean stream. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Monitoring Query Language (https://cloud.google.com/monitoring/mql) query that outputs a boolean stream. Absent or null in a response: [""], as an empty value. *)
     trigger : Trigger.t option;
         (** The number/percent of time series for which the comparison must hold in order for the condition to trigger. If unspecified, then the condition will trigger if the comparison is true for any of the time series that have been identified by filter and aggregations, or by the ratio, if denominator_filter and denominator_aggregations are specified. *)
   }
@@ -419,56 +370,19 @@ end
 module Prometheus_query_language_condition : sig
   type t = {
     alert_rule : string;
-        [@ocaml.doc
-          "Optional. The alerting rule name of this alert in the corresponding \
-           Prometheus configuration file.Some external tools may require this \
-           field to be populated correctly in order to refer to the original \
-           Prometheus configuration file. The rule group name and the alert \
-           name are necessary to update the relevant AlertPolicies in case the \
-           definition of the rule group changes in the future.This field is \
-           optional. If this field is not empty, then it must be a valid \
-           Prometheus label name \
-           (https://prometheus.io/docs/concepts/data_model/#metric-names-and-labels). \
-           This field may not exceed 2048 Unicode characters in length. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Optional. The alerting rule name of this alert in the corresponding Prometheus configuration file.Some external tools may require this field to be populated correctly in order to refer to the original Prometheus configuration file. The rule group name and the alert name are necessary to update the relevant AlertPolicies in case the definition of the rule group changes in the future.This field is optional. If this field is not empty, then it must be a valid Prometheus label name (https://prometheus.io/docs/concepts/data_model/#metric-names-and-labels). This field may not exceed 2048 Unicode characters in length. Absent or null in a response: [""], as an empty value. *)
     disable_metric_validation : bool;
         (** Optional. Whether to disable metric existence validation for this condition.This allows alerting policies to be defined on metrics that do not yet exist, improving advanced customer workflows such as configuring alerting policies using Terraform.Users with the monitoring.alertPolicyViewer role are able to see the name of the non-existent metric in the alerting policy condition. *)
     duration : Ptime.Span.t option;
-        [@ocaml.doc
-          "Optional. Alerts are considered firing once their PromQL expression \
-           was evaluated to be \"true\" for this long. Alerts whose PromQL \
-           expression was not evaluated to be \"true\" for long enough are \
-           considered pending. Must be a non-negative duration or missing. \
-           This field is optional. Its default value is zero."]
+        (** Optional. Alerts are considered firing once their PromQL expression was evaluated to be "true" for this long. Alerts whose PromQL expression was not evaluated to be "true" for long enough are considered pending. Must be a non-negative duration or missing. This field is optional. Its default value is zero. *)
     evaluation_interval : Ptime.Span.t option;
         (** Optional. How often this rule should be evaluated. Must be a positive multiple of 30 seconds or missing. This field is optional. Its default value is 30 seconds. If this PrometheusQueryLanguageCondition was generated from a Prometheus alerting rule, then this value should be taken from the enclosing rule group. *)
     labels : string Gcloud_runtime.String_map.t;
-        [@ocaml.doc
-          "Optional. Labels to add to or overwrite in the PromQL query result. \
-           Label names must be valid \
-           (https://prometheus.io/docs/concepts/data_model/#metric-names-and-labels). \
-           Label values can be templatized by using variables \
-           (https://cloud.google.com/monitoring/alerts/doc-variables#doc-vars). \
-           The only available variable names are the names of the labels in \
-           the PromQL result, including \"{b name}\" and \"value\". \"labels\" \
-           may be empty."]
+        (** Optional. Labels to add to or overwrite in the PromQL query result. Label names must be valid (https://prometheus.io/docs/concepts/data_model/#metric-names-and-labels). Label values can be templatized by using variables (https://cloud.google.com/monitoring/alerts/doc-variables#doc-vars). The only available variable names are the names of the labels in the PromQL result, including "{b name}" and "value". "labels" may be empty. *)
     query : string;
-        [@ocaml.doc
-          "Required. The PromQL expression to evaluate. Every evaluation cycle \
-           this expression is evaluated at the current time, and all resultant \
-           time series become pending/firing alerts. This field must not be \
-           empty. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The PromQL expression to evaluate. Every evaluation cycle this expression is evaluated at the current time, and all resultant time series become pending/firing alerts. This field must not be empty. Absent or null in a response: [""], as an empty value. *)
     rule_group : string;
-        [@ocaml.doc
-          "Optional. The rule group name of this alert in the corresponding \
-           Prometheus configuration file.Some external tools may require this \
-           field to be populated correctly in order to refer to the original \
-           Prometheus configuration file. The rule group name and the alert \
-           name are necessary to update the relevant AlertPolicies in case the \
-           definition of the rule group changes in the future.This field is \
-           optional. If this field is not empty, then it must contain a valid \
-           UTF-8 string. This field may not exceed 2048 Unicode characters in \
-           length. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. The rule group name of this alert in the corresponding Prometheus configuration file.Some external tools may require this field to be populated correctly in order to refer to the original Prometheus configuration file. The rule group name and the alert name are necessary to update the relevant AlertPolicies in case the definition of the rule group changes in the future.This field is optional. If this field is not empty, then it must contain a valid UTF-8 string. This field may not exceed 2048 Unicode characters in length. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -493,10 +407,7 @@ end
 module Boolean_test : sig
   type t = {
     column : string;
-        [@ocaml.doc
-          "Required. The name of the column containing the boolean value. If \
-           the value in a row is NULL, that row is ignored. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Required. The name of the column containing the boolean value. If the value in a row is NULL, that row is ignored. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -512,11 +423,7 @@ end
 module Time_of_day : sig
   type t = {
     hours : int;
-        [@ocaml.doc
-          "Hours of a day in 24 hour format. Must be greater than or equal to \
-           0 and typically must be less than or equal to 23. An API may choose \
-           to allow the value \"24:00:00\" for scenarios like business closing \
-           time."]
+        (** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. *)
     minutes : int;
         (** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. *)
     nanos : int;
@@ -648,17 +555,7 @@ module Sql_condition : sig
     minutes : Minutes.t option;
         (** Schedule the query to execute every so many minutes. *)
     query : string;
-        [@ocaml.doc
-          "Required. The Log Analytics SQL query to run, as a string. The \
-           query must conform to the required shape. Specifically, the query \
-           must not try to filter the input by time. A filter will \
-           automatically be applied to filter the input so that the query \
-           receives all rows received since the last time the query was \
-           run.For example, the following query extracts all log entries \
-           containing an HTTP request: SELECT timestamp, log_name, severity, \
-           http_request, resource, labels FROM \
-           my-project.global._Default._AllLogs WHERE http_request IS NOT NULL \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The Log Analytics SQL query to run, as a string. The query must conform to the required shape. Specifically, the query must not try to filter the input by time. A filter will automatically be applied to filter the input so that the query receives all rows received since the last time the query was run.For example, the following query extracts all log entries containing an HTTP request: SELECT timestamp, log_name, severity, http_request, resource, labels FROM my-project.global._Default._AllLogs WHERE http_request IS NOT NULL Absent or null in a response: [""], as an empty value. *)
     row_count_test : Row_count_test.t option;
         (** Test the row count against a threshold. *)
   }
@@ -761,33 +658,13 @@ module Metric_threshold : sig
     denominator_aggregations : Aggregation.t list;
         (** Specifies the alignment of data points in individual time series selected by denominatorFilter as well as how to combine the retrieved time series together (such as when aggregating multiple streams on each resource to a single stream for each resource or when aggregating streams across all members of a group of resources).When computing ratios, the aggregations and denominator_aggregations fields must use the same alignment period and produce time series that have the same periodicity and labels. *)
     denominator_filter : string;
-        [@ocaml.doc
-          "A filter (https://cloud.google.com/monitoring/api/v3/filters) that \
-           identifies a time series that should be used as the denominator of \
-           a ratio that will be compared with the threshold. If a \
-           denominator_filter is specified, the time series specified by the \
-           filter field will be used as the numerator.The filter must specify \
-           the metric type and optionally may contain restrictions on resource \
-           type, resource labels, and metric labels. This field may not exceed \
-           2048 Unicode characters in length. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** A filter (https://cloud.google.com/monitoring/api/v3/filters) that identifies a time series that should be used as the denominator of a ratio that will be compared with the threshold. If a denominator_filter is specified, the time series specified by the filter field will be used as the numerator.The filter must specify the metric type and optionally may contain restrictions on resource type, resource labels, and metric labels. This field may not exceed 2048 Unicode characters in length. Absent or null in a response: [""], as an empty value. *)
     duration : Ptime.Span.t option;
         (** Required. The amount of time that a time series must violate the threshold to be considered failing. Currently, only values that are a multiple of a minute--e.g., 0, 60, 120, or 300 seconds--are supported. If an invalid value is given, an error will be returned. When choosing a duration, it is useful to keep in mind the frequency of the underlying time series data (which may also be affected by any alignments specified in the aggregations field); a good duration is long enough so that a single outlier does not generate spurious alerts, but short enough that unhealthy states are detected and alerted on quickly. *)
     evaluation_missing_data : Metric_threshold_evaluation_missing_data.t;
         (** A condition control that determines how metric-threshold conditions are evaluated when data stops arriving. To use this control, the value of the duration field must be greater than or equal to 60 seconds. *)
     filter : string;
-        [@ocaml.doc
-          "Required. A filter \
-           (https://cloud.google.com/monitoring/api/v3/filters) that \
-           identifies which time series should be compared with the \
-           threshold.The filter is similar to the one that is specified in the \
-           ListTimeSeries request \
-           (https://cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.timeSeries/list) \
-           (that call is useful to verify the time series that will be \
-           retrieved / processed). The filter must specify the metric type and \
-           the resource type. Optionally, it can specify resource labels and \
-           metric labels. This field must not exceed 2048 Unicode characters \
-           in length. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. A filter (https://cloud.google.com/monitoring/api/v3/filters) that identifies which time series should be compared with the threshold.The filter is similar to the one that is specified in the ListTimeSeries request (https://cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.timeSeries/list) (that call is useful to verify the time series that will be retrieved / processed). The filter must specify the metric type and the resource type. Optionally, it can specify resource labels and metric labels. This field must not exceed 2048 Unicode characters in length. Absent or null in a response: [""], as an empty value. *)
     forecast_options : Forecast_options.t option;
         (** When this field is present, the MetricThreshold condition forecasts whether the time series is predicted to violate the threshold within the forecast_horizon. When this field is not set, the MetricThreshold tests the current value of the timeseries against the threshold. *)
     threshold_value : float;
@@ -835,30 +712,9 @@ module Condition : sig
     condition_threshold : Metric_threshold.t option;
         (** A condition that compares a time series against a threshold. *)
     display_name : string;
-        [@ocaml.doc
-          "A short name or phrase used to identify the condition in \
-           dashboards, notifications, and incidents. To avoid confusion, don't \
-           use the same display name for multiple conditions in the same \
-           policy. Absent or null in a response: [\"\"], as an empty value."]
+        (** A short name or phrase used to identify the condition in dashboards, notifications, and incidents. To avoid confusion, don't use the same display name for multiple conditions in the same policy. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "Required if the condition exists. The unique resource name for this \
-           condition. Its format is: \
-           projects/\\[PROJECT_ID_OR_NUMBER\\]/alertPolicies/\\[POLICY_ID\\]/conditions/\\[CONDITION_ID\\] \
-           \\[CONDITION_ID\\] is assigned by Cloud Monitoring when the \
-           condition is created as part of a new or updated alerting \
-           policy.When calling the alertPolicies.create method, do not include \
-           the name field in the conditions of the requested alerting policy. \
-           Cloud Monitoring creates the condition identifiers and includes \
-           them in the new policy.When calling the alertPolicies.update method \
-           to update a policy, including a condition name causes the existing \
-           condition to be updated. Conditions without names are added to the \
-           updated policy. Existing conditions are deleted if they are not \
-           updated.Best practice is to preserve \\[CONDITION_ID\\] if you make \
-           only small changes, such as those to condition thresholds, \
-           durations, or trigger values. Otherwise, treat the change as a new \
-           condition and let the existing condition be deleted. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Required if the condition exists. The unique resource name for this condition. Its format is: projects/\[PROJECT_ID_OR_NUMBER\]/alertPolicies/\[POLICY_ID\]/conditions/\[CONDITION_ID\] \[CONDITION_ID\] is assigned by Cloud Monitoring when the condition is created as part of a new or updated alerting policy.When calling the alertPolicies.create method, do not include the name field in the conditions of the requested alerting policy. Cloud Monitoring creates the condition identifiers and includes them in the new policy.When calling the alertPolicies.update method to update a policy, including a condition name causes the existing condition to be updated. Conditions without names are added to the updated policy. Existing conditions are deleted if they are not updated.Best practice is to preserve \[CONDITION_ID\] if you make only small changes, such as those to condition thresholds, durations, or trigger values. Otherwise, treat the change as a new condition and let the existing condition be deleted. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -884,18 +740,9 @@ end
 module Link : sig
   type t = {
     display_name : string;
-        [@ocaml.doc
-          "A short display name for the link. The display name must not be \
-           empty or exceed 63 characters. Example: \"playbook\". Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** A short display name for the link. The display name must not be empty or exceed 63 characters. Example: "playbook". Absent or null in a response: [""], as an empty value. *)
     url : string;
-        [@ocaml.doc
-          "The url of a webpage. A url can be templatized by using variables \
-           in the path or the query parameters. The total length of a URL \
-           should not exceed 2083 characters before and after variable \
-           expansion. Example: \
-           \"https://my_domain.com/playbook?name=$\\{resource.name\\}\" Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** The url of a webpage. A url can be templatized by using variables in the path or the query parameters. The total length of a URL should not exceed 2083 characters before and after variable expansion. Example: "https://my_domain.com/playbook?name=$\{resource.name\}" Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -911,38 +758,13 @@ end
 module Documentation : sig
   type t = {
     content : string;
-        [@ocaml.doc
-          "The body of the documentation, interpreted according to mime_type. \
-           The content may not exceed 8,192 Unicode characters and may not \
-           exceed more than 10,240 bytes when encoded in UTF-8 format, \
-           whichever is smaller. This text can be templatized by using \
-           variables \
-           (https://cloud.google.com/monitoring/alerts/doc-variables#doc-vars). \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The body of the documentation, interpreted according to mime_type. The content may not exceed 8,192 Unicode characters and may not exceed more than 10,240 bytes when encoded in UTF-8 format, whichever is smaller. This text can be templatized by using variables (https://cloud.google.com/monitoring/alerts/doc-variables#doc-vars). Absent or null in a response: [""], as an empty value. *)
     links : Link.t list;
         (** Optional. Links to content such as playbooks, repositories, and other resources. This field can contain up to 3 entries. *)
     mime_type : string;
-        [@ocaml.doc
-          "The format of the content field. Presently, only the value \
-           \"text/markdown\" is supported. See Markdown \
-           (https://en.wikipedia.org/wiki/Markdown) for more information. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The format of the content field. Presently, only the value "text/markdown" is supported. See Markdown (https://en.wikipedia.org/wiki/Markdown) for more information. Absent or null in a response: [""], as an empty value. *)
     subject : string;
-        [@ocaml.doc
-          "Optional. The subject line of the notification. The subject line \
-           may not exceed 10,240 bytes. In notifications generated by this \
-           policy, the contents of the subject line after variable expansion \
-           will be truncated to 255 bytes or shorter at the latest UTF-8 \
-           character boundary. The 255-byte limit is recommended by this \
-           thread \
-           (https://stackoverflow.com/questions/1592291/what-is-the-email-subject-length-limit). \
-           It is both the limit imposed by some third-party ticketing products \
-           and it is common to define textual fields in databases as \
-           VARCHAR(255).The contents of the subject line can be templatized by \
-           using variables \
-           (https://cloud.google.com/monitoring/alerts/doc-variables#doc-vars). \
-           If this field is missing or empty, a default subject line will be \
-           generated. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. The subject line of the notification. The subject line may not exceed 10,240 bytes. In notifications generated by this policy, the contents of the subject line after variable expansion will be truncated to 255 bytes or shorter at the latest UTF-8 character boundary. The 255-byte limit is recommended by this thread (https://stackoverflow.com/questions/1592291/what-is-the-email-subject-length-limit). It is both the limit imposed by some third-party ticketing products and it is common to define textual fields in databases as VARCHAR(255).The contents of the subject line can be templatized by using variables (https://cloud.google.com/monitoring/alerts/doc-variables#doc-vars). If this field is missing or empty, a default subject line will be generated. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -983,6 +805,9 @@ module Alert_policy_severity : sig
   (** JSON codec. *)
 end
 
+(** A description of the conditions under which some aspect of your system is considered to be "unhealthy" and the ways to notify people or services about this state. For an overview of alerting policies, see Introduction to Alerting (https://cloud.google.com/monitoring/alerts/).
+
+@canonical Gcloud_monitoring_v3.Alert_policy *)
 module Alert_policy : sig
   type t = {
     alert_strategy : Alert_strategy.t option;
@@ -994,17 +819,7 @@ module Alert_policy : sig
     creation_record : Schemas_83425f3a.Mutation_record.t option;
         (** A read-only record of the creation of the alerting policy. If provided in a call to create or update, this field will be ignored. *)
     display_name : string;
-        [@ocaml.doc
-          "A short name or phrase used to identify the policy in dashboards, \
-           notifications, and incidents. To avoid confusion, don't use the \
-           same display name for multiple policies in the same project. The \
-           name is limited to 512 Unicode characters.The convention for the \
-           display_name of a PrometheusQueryLanguageCondition is \"\\{rule \
-           group name\\}/\\{alert name\\}\", where the \\{rule group name\\} \
-           and \\{alert name\\} should be taken from the corresponding \
-           Prometheus configuration file. This convention is not enforced. In \
-           any case the display_name is not a unique key of the AlertPolicy. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** A short name or phrase used to identify the policy in dashboards, notifications, and incidents. To avoid confusion, don't use the same display name for multiple policies in the same project. The name is limited to 512 Unicode characters.The convention for the display_name of a PrometheusQueryLanguageCondition is "\{rule group name\}/\{alert name\}", where the \{rule group name\} and \{alert name\} should be taken from the corresponding Prometheus configuration file. This convention is not enforced. In any case the display_name is not a unique key of the AlertPolicy. Absent or null in a response: [""], as an empty value. *)
     documentation : Documentation.t option;
         (** Documentation that is included with notifications and incidents related to this policy. Best practice is for the documentation to include information to help responders understand, mitigate, escalate, and correct the underlying problems detected by the alerting policy. Notification channels that have limited capacity might not show this documentation. *)
     enabled : bool option;
@@ -1012,15 +827,7 @@ module Alert_policy : sig
     mutation_record : Schemas_83425f3a.Mutation_record.t option;
         (** A read-only record of the most recent change to the alerting policy. If provided in a call to create or update, this field will be ignored. *)
     name : string;
-        [@ocaml.doc
-          "Identifier. Required if the policy exists. The resource name for \
-           this policy. The format is: \
-           projects/\\[PROJECT_ID_OR_NUMBER\\]/alertPolicies/\\[ALERT_POLICY_ID\\] \
-           \\[ALERT_POLICY_ID\\] is assigned by Cloud Monitoring when the \
-           policy is created. When calling the alertPolicies.create method, do \
-           not include the name field in the alerting policy passed as part of \
-           the request. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Identifier. Required if the policy exists. The resource name for this policy. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/alertPolicies/\[ALERT_POLICY_ID\] \[ALERT_POLICY_ID\] is assigned by Cloud Monitoring when the policy is created. When calling the alertPolicies.create method, do not include the name field in the alerting policy passed as part of the request. Absent or null in a response: [""], as an empty value. *)
     notification_channels : string list;
         (** Identifies the notification channels to which notifications should be sent when incidents are opened or closed or when new violations occur on an already opened incident. Each element of this array corresponds to the name field in each of the NotificationChannel objects that are returned from the ListNotificationChannels method. The format of the entries in this field is: projects/\[PROJECT_ID_OR_NUMBER\]/notificationChannels/\[CHANNEL_ID\] *)
     severity : Alert_policy_severity.t;
@@ -1052,12 +859,6 @@ module Alert_policy : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "A description of the conditions under which some aspect of your system is \
-   considered to be \"unhealthy\" and the ways to notify people or services \
-   about this state. For an overview of alerting policies, see Introduction to \
-   Alerting (https://cloud.google.com/monitoring/alerts/).\n\n\
-   @canonical Gcloud_monitoring_v3.Alert_policy"]
 
 (** The protocol for the ListAlertPolicies response.
 
@@ -1066,11 +867,7 @@ module List_alert_policies_response : sig
   type t = {
     alert_policies : Alert_policy.t list;  (** The returned alert policies. *)
     next_page_token : string;
-        [@ocaml.doc
-          "If there might be more results than were returned, then this field \
-           is set to a non-empty value. To see the additional results, use \
-           that value as page_token in the next call to this method. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** If there might be more results than were returned, then this field is set to a non-empty value. To see the additional results, use that value as page_token in the next call to this method. Absent or null in a response: [""], as an empty value. *)
     total_size : int;
         (** The total number of alert policies in all pages. This number is only an estimate, and may change in subsequent pages. https://aip.dev/158 *)
   }

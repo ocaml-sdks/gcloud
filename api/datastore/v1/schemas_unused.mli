@@ -133,6 +133,9 @@ module Datastore_firestore_migration_metadata_migration_step : sig
   (** JSON codec. *)
 end
 
+(** Metadata for Datastore to Firestore migration operations. The DatastoreFirestoreMigration operation is not started by the end-user via an explicit "creation" method. This is an intentional deviation from the LRO design pattern. This singleton resource can be accessed at: "projects/\{project_id\}/operations/datastore-firestore-migration"
+
+@canonical Gcloud_datastore_v1.Datastore_firestore_migration_metadata *)
 module Datastore_firestore_migration_metadata : sig
   type t = {
     migration_state : Datastore_firestore_migration_metadata_migration_state.t;
@@ -151,13 +154,6 @@ module Datastore_firestore_migration_metadata : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Metadata for Datastore to Firestore migration operations. The \
-   DatastoreFirestoreMigration operation is not started by the end-user via an \
-   explicit \"creation\" method. This is an intentional deviation from the LRO \
-   design pattern. This singleton resource can be accessed at: \
-   \"projects/\\{project_id\\}/operations/datastore-firestore-migration\"\n\n\
-   @canonical Gcloud_datastore_v1.Datastore_firestore_migration_metadata"]
 
 (** Measures the progress of a particular metric.
 
@@ -187,13 +183,7 @@ module Export_entities_metadata : sig
     entity_filter : Schemas_projects.Entity_filter.t option;
         (** Description of which entities are being exported. *)
     output_url_prefix : string;
-        [@ocaml.doc
-          "Location for the export metadata and data files. This will be the \
-           same value as the \
-           google.datastore.admin.v1.ExportEntitiesRequest.output_url_prefix \
-           field. The final output location is provided in \
-           google.datastore.admin.v1.ExportEntitiesResponse.output_url. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Location for the export metadata and data files. This will be the same value as the google.datastore.admin.v1.ExportEntitiesRequest.output_url_prefix field. The final output location is provided in google.datastore.admin.v1.ExportEntitiesResponse.output_url. Absent or null in a response: [""], as an empty value. *)
     progress_bytes : Progress.t option;
         (** An estimate of the number of bytes processed. *)
     progress_entities : Progress.t option;
@@ -224,11 +214,7 @@ module Import_entities_metadata : sig
     entity_filter : Schemas_projects.Entity_filter.t option;
         (** Description of which entities are being imported. *)
     input_url : string;
-        [@ocaml.doc
-          "The location of the import metadata file. This will be the same \
-           value as the \
-           google.datastore.admin.v1.ExportEntitiesResponse.output_url field. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The location of the import metadata file. This will be the same value as the google.datastore.admin.v1.ExportEntitiesResponse.output_url field. Absent or null in a response: [""], as an empty value. *)
     progress_bytes : Progress.t option;
         (** An estimate of the number of bytes processed. *)
     progress_entities : Progress.t option;
@@ -257,9 +243,7 @@ module Index_operation_metadata : sig
     common : Common_metadata.t option;
         (** Metadata common to all Datastore Admin operations. *)
     index_id : string;
-        [@ocaml.doc
-          "The index resource ID that this operation is acting on. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The index resource ID that this operation is acting on. Absent or null in a response: [""], as an empty value. *)
     progress_entities : Progress.t option;
         (** An estimate of the number of entities processed. *)
   }
@@ -572,13 +556,7 @@ module Export_entities_metadata_v1beta1 : sig
     entity_filter : Entity_filter_v1beta1.t option;
         (** Description of which entities are being exported. *)
     output_url_prefix : string;
-        [@ocaml.doc
-          "Location for the export metadata and data files. This will be the \
-           same value as the \
-           google.datastore.admin.v1beta1.ExportEntitiesRequest.output_url_prefix \
-           field. The final output location is provided in \
-           google.datastore.admin.v1beta1.ExportEntitiesResponse.output_url. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Location for the export metadata and data files. This will be the same value as the google.datastore.admin.v1beta1.ExportEntitiesRequest.output_url_prefix field. The final output location is provided in google.datastore.admin.v1beta1.ExportEntitiesResponse.output_url. Absent or null in a response: [""], as an empty value. *)
     progress_bytes : Progress_v1beta1.t option;
         (** An estimate of the number of bytes processed. *)
     progress_entities : Progress_v1beta1.t option;
@@ -605,12 +583,7 @@ end
 module Export_entities_response_v1beta1 : sig
   type t = {
     output_url : string;
-        [@ocaml.doc
-          "Location of the output metadata file. This can be used to begin an \
-           import into Cloud Datastore (this project or another project). See \
-           google.datastore.admin.v1beta1.ImportEntitiesRequest.input_url. \
-           Only present if the operation completed successfully. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Location of the output metadata file. This can be used to begin an import into Cloud Datastore (this project or another project). See google.datastore.admin.v1beta1.ImportEntitiesRequest.input_url. Only present if the operation completed successfully. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -630,11 +603,7 @@ module Import_entities_metadata_v1beta1 : sig
     entity_filter : Entity_filter_v1beta1.t option;
         (** Description of which entities are being imported. *)
     input_url : string;
-        [@ocaml.doc
-          "The location of the import metadata file. This will be the same \
-           value as the \
-           google.datastore.admin.v1beta1.ExportEntitiesResponse.output_url \
-           field. Absent or null in a response: [\"\"], as an empty value."]
+        (** The location of the import metadata file. This will be the same value as the google.datastore.admin.v1beta1.ExportEntitiesResponse.output_url field. Absent or null in a response: [""], as an empty value. *)
     progress_bytes : Progress_v1beta1.t option;
         (** An estimate of the number of bytes processed. *)
     progress_entities : Progress_v1beta1.t option;

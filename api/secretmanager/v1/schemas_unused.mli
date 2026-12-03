@@ -14,12 +14,7 @@ module Operation : sig
     metadata : Jsont.json Gcloud_runtime.String_map.t option;
         (** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. *)
     name : string;
-        [@ocaml.doc
-          "The server-assigned name, which is only unique within the same \
-           service that originally returns it. If you use the default HTTP \
-           mapping, the [name] should be a resource name ending with \
-           [operations/{unique_id}]. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the [name] should be a resource name ending with [operations/{unique_id}]. Absent or null in a response: [""], as an empty value. *)
     response : Jsont.json Gcloud_runtime.String_map.t option;
         (** The normal, successful response of the operation. If the original method returns no data on success, such as [Delete], the response is [google.protobuf.Empty]. If the original method is standard [Get]/[Create]/[Update], the response should be the resource. For other methods, the response should have the type [XxxResponse], where [Xxx] is the original method name. For example, if the original method name is [TakeSnapshot()], the inferred response type is [TakeSnapshotResponse]. *)
   }
@@ -69,9 +64,7 @@ end
 module Operation_metadata : sig
   type t = {
     api_version : string;
-        [@ocaml.doc
-          "Output only. API version used to start the operation. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. API version used to start the operation. Absent or null in a response: [""], as an empty value. *)
     create_time : Ptime.t option;
         (** Output only. Time the operation was created. *)
     end_time : Ptime.t option;
@@ -81,17 +74,11 @@ module Operation_metadata : sig
     requested_cancellation : bool;
         (** Output only. Identifies whether the user has requested cancellation of the operation. Operations that have been cancelled successfully have google.longrunning.Operation.error value with a google.rpc.Status.code of [1], corresponding to [Code.CANCELLED]. *)
     status_message : string;
-        [@ocaml.doc
-          "Output only. Human-readable status of the operation, if any. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Output only. Human-readable status of the operation, if any. Absent or null in a response: [""], as an empty value. *)
     target : string;
-        [@ocaml.doc
-          "Output only. Server-defined resource path for the target of the \
-           operation. Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. Server-defined resource path for the target of the operation. Absent or null in a response: [""], as an empty value. *)
     verb : string;
-        [@ocaml.doc
-          "Output only. Name of the verb executed by the operation. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. Name of the verb executed by the operation. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

@@ -107,6 +107,9 @@ module Ssl_certificate_self_managed_ssl_certificate : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** (Optional) Specifies the type of SSL certificate, either "SELF_MANAGED" or "MANAGED". If not specified, the certificate is self-managed and the fieldscertificate and private_key are used.
+
+@canonical Gcloud_compute_v1.Ssl_certificate_type *)
 module Ssl_certificate_type : sig
   type t =
     | MANAGED  (** Google-managed SSLCertificate. *)
@@ -123,11 +126,6 @@ module Ssl_certificate_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "(Optional) Specifies the type of SSL certificate, either \"SELF_MANAGED\" \
-   or \"MANAGED\". If not specified, the certificate is self-managed and the \
-   fieldscertificate and private_key are used.\n\n\
-   @canonical Gcloud_compute_v1.Ssl_certificate_type"]
 
 (** Represents an SSL certificate resource.
 
@@ -182,10 +180,7 @@ module Ssl_certificate : sig
     subject_alternative_names : string list option;
         (** Output only. \[Output Only\] Domains associated with the certificate via Subject Alternative Name. *)
     type_ : Ssl_certificate_type.t option;
-        [@ocaml.doc
-          "(Optional) Specifies the type of SSL certificate, either \
-           \"SELF_MANAGED\" or \"MANAGED\". If not specified, the certificate \
-           is self-managed and the fieldscertificate and private_key are used."]
+        (** (Optional) Specifies the type of SSL certificate, either "SELF_MANAGED" or "MANAGED". If not specified, the certificate is self-managed and the fieldscertificate and private_key are used. *)
   }
 
   val jsont : t Jsont.t
@@ -312,11 +307,9 @@ module Ssl_certificate_list_warning : sig
     code : Ssl_certificate_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Ssl_certificate_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

@@ -29,17 +29,9 @@ end
 module Label_descriptor : sig
   type t = {
     description : string;
-        [@ocaml.doc
-          "A human-readable description for the label. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** A human-readable description for the label. Absent or null in a response: [""], as an empty value. *)
     key : string;
-        [@ocaml.doc
-          "The key for this label. The key must meet the following criteria: \
-           Does not exceed 100 characters. Matches the following regular \
-           expression: \\[a-zA-Z\\]\\[a-zA-Z0-9_\\]* The first character must \
-           be an upper- or lower-case letter. The remaining characters must be \
-           letters, digits, or underscores. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The key for this label. The key must meet the following criteria: Does not exceed 100 characters. Matches the following regular expression: \[a-zA-Z\]\[a-zA-Z0-9_\]* The first character must be an upper- or lower-case letter. The remaining characters must be letters, digits, or underscores. Absent or null in a response: [""], as an empty value. *)
     value_type : Label_descriptor_value_type.t;
         (** The type of data that can be assigned to the label. *)
   }

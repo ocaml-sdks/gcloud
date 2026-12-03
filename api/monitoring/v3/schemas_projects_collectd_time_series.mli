@@ -34,9 +34,7 @@ end
 module Collectd_value : sig
   type t = {
     data_source_name : string option;
-        [@ocaml.doc
-          "The data source for the collectd value. For example, there are two \
-           data sources for network measurements: \"rx\" and \"tx\"."]
+        (** The data source for the collectd value. For example, there are two data sources for network measurements: "rx" and "tx". *)
     data_source_type : Collectd_value_data_source_type.t option;
         (** The type of measurement. *)
     value : Schemas_b219ba16.Typed_value.t option;  (** The measurement value. *)
@@ -62,17 +60,14 @@ module Collectd_payload : sig
     end_time : Ptime.t option;  (** The end time of the interval. *)
     metadata :
       Schemas_b219ba16.Typed_value.t Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "The measurement metadata. Example: \"process_id\" -> 12345"]
-    plugin : string option;
-        [@ocaml.doc "The name of the plugin. Example: \"disk\"."]
+        (** The measurement metadata. Example: "process_id" -> 12345 *)
+    plugin : string option;  (** The name of the plugin. Example: "disk". *)
     plugin_instance : string option;
-        [@ocaml.doc "The instance name of the plugin Example: \"hdcl\"."]
+        (** The instance name of the plugin Example: "hdcl". *)
     start_time : Ptime.t option;  (** The start time of the interval. *)
-    type_ : string option;
-        [@ocaml.doc "The measurement type. Example: \"memory\"."]
+    type_ : string option;  (** The measurement type. Example: "memory". *)
     type_instance : string option;
-        [@ocaml.doc "The measurement type instance. Example: \"used\"."]
+        (** The measurement type instance. Example: "used". *)
     values : Collectd_value.t list option;
         (** The measured values during this time interval. Each value must have a different data_source_name. *)
   }
@@ -145,9 +140,7 @@ module Create_collectd_time_series_request : sig
     collectd_payloads : Collectd_payload.t list option;
         (** The collectd payloads representing the time series data. You must not include more than a single point for each time series, so no two payloads can have the same values for all of the fields plugin, plugin_instance, type, and type_instance. *)
     collectd_version : string option;
-        [@ocaml.doc
-          "The version of collectd that collected the data. Example: \
-           \"5.3.0-192.el6\"."]
+        (** The version of collectd that collected the data. Example: "5.3.0-192.el6". *)
     resource : Schemas_6073d4c7.Monitored_resource.t option;
         (** The monitored resource associated with the time series. *)
   }

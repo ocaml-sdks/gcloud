@@ -85,13 +85,9 @@ module Firewall_policy_rule_matcher_layer4_config : sig
     ip_protocol : string option;
         (** The IP protocol to which this rule applies. The protocol type is required when creating a firewall rule. This value can either be one of the following well known protocol strings (tcp,udp, icmp, esp,ah, ipip, sctp), or the IP protocol number. *)
     ports : string list option;
-        [@ocaml.doc
-          "An optional list of ports to which this rule applies. This field is \
-           only applicable for UDP or TCP protocol. Each entry must be either \
-           an integer or a range. If not specified, this rule applies to \
-           connections through any port.\n\n\
-           Example inputs include: \\[\"22\"\\],\\[\"80\",\"443\"\\], and \
-           \\[\"12345-12349\"\\]."]
+        (** An optional list of ports to which this rule applies. This field is only applicable for UDP or TCP protocol. Each entry must be either an integer or a range. If not specified, this rule applies to connections through any port.
+
+Example inputs include: \["22"\],\["80","443"\], and \["12345-12349"\]. *)
   }
 
   val jsont : t Jsont.t
@@ -228,11 +224,7 @@ module Firewall_policy_rule_matcher : sig
  - NON_INTERNET
 ]} *)
     dest_region_codes : string list option;
-        [@ocaml.doc
-          "Region codes whose IP addresses will be used to match for \
-           destination of traffic. Should be specified as 2 letter country \
-           code defined as per ISO 3166 alpha-2 country codes. ex.\"US\" \
-           Maximum number of dest region codes allowed is 5000."]
+        (** Region codes whose IP addresses will be used to match for destination of traffic. Should be specified as 2 letter country code defined as per ISO 3166 alpha-2 country codes. ex."US" Maximum number of dest region codes allowed is 5000. *)
     dest_threat_intelligences : string list option;
         (** Names of Network Threat Intelligence lists. The IPs in these lists will be matched against traffic destination. *)
     layer4_configs : Firewall_policy_rule_matcher_layer4_config.t list option;
@@ -267,11 +259,7 @@ module Firewall_policy_rule_matcher : sig
     src_networks : string list option;
         (** Networks of the traffic source. It can be either a full or partial url. *)
     src_region_codes : string list option;
-        [@ocaml.doc
-          "Region codes whose IP addresses will be used to match for source of \
-           traffic. Should be specified as 2 letter country code defined as \
-           per ISO 3166 alpha-2 country codes. ex.\"US\" Maximum number of \
-           source region codes allowed is 5000."]
+        (** Region codes whose IP addresses will be used to match for source of traffic. Should be specified as 2 letter country code defined as per ISO 3166 alpha-2 country codes. ex."US" Maximum number of source region codes allowed is 5000. *)
     src_secure_tags : Firewall_policy_rule_secure_tag.t list option;
         (** List of secure tag values, which should be matched at the source of the traffic. For INGRESS rule, if all the srcSecureTag are INEFFECTIVE, and there is no srcIpRange, this rule will be ignored. Maximum number of source tag values allowed is 256. *)
     src_threat_intelligences : string list option;
@@ -329,14 +317,7 @@ end
 module Firewall_policy_rule : sig
   type t = {
     action : string option;
-        [@ocaml.doc
-          "The Action to perform when the client connection triggers the rule. \
-           Valid actions for firewall rules are: \"allow\", \"deny\", \
-           \"apply_security_profile_group\" and \"goto_next\" ( \
-           \"apply_security_profile_group\" can be specified only for global \
-           network firewall policies or hierarchical firewall policies). Valid \
-           actions for packet mirroring rules are: \"mirror\", \
-           \"do_not_mirror\" and \"goto_next\"."]
+        (** The Action to perform when the client connection triggers the rule. Valid actions for firewall rules are: "allow", "deny", "apply_security_profile_group" and "goto_next" ( "apply_security_profile_group" can be specified only for global network firewall policies or hierarchical firewall policies). Valid actions for packet mirroring rules are: "mirror", "do_not_mirror" and "goto_next". *)
     description : string option;
         (** An optional description for this resource. *)
     direction : Firewall_policy_rule_direction.t option;
@@ -344,11 +325,7 @@ module Firewall_policy_rule : sig
     disabled : bool option;
         (** Denotes whether the firewall policy rule is disabled. When set to true, the firewall policy rule is not enforced and traffic behaves as if it did not exist. If this is unspecified, the firewall policy rule will be enabled. *)
     enable_logging : bool option;
-        [@ocaml.doc
-          "Denotes whether to enable logging for a particular rule. If logging \
-           is enabled, logs will be exported to the configured export \
-           destination in Stackdriver. Logs may be exported to BigQuery or \
-           Pub/Sub. Note: you cannot enable logging on \"goto_next\" rules."]
+        (** Denotes whether to enable logging for a particular rule. If logging is enabled, logs will be exported to the configured export destination in Stackdriver. Logs may be exported to BigQuery or Pub/Sub. Note: you cannot enable logging on "goto_next" rules. *)
     kind : string option;
         (** Output only. \[Output only\] Type of the resource. Returnscompute#firewallPolicyRule for firewall rules andcompute#packetMirroringRule for packet mirroring rules. Default: [compute#firewallPolicyRule]. *)
     match_ : Firewall_policy_rule_matcher.t option;

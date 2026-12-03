@@ -8,8 +8,7 @@
 module Storage_pool_capacity_provisioning_type : sig
   type t =
     | ADVANCED
-        [@ocaml.doc
-          "Advanced provisioning \"thinly\" allocates the related resource."]
+        (** Advanced provisioning "thinly" allocates the related resource. *)
     | STANDARD
         (** Standard provisioning allocates the related resource for the pool disks' exclusive use. *)
     | UNSPECIFIED
@@ -56,8 +55,7 @@ end
 module Storage_pool_performance_provisioning_type : sig
   type t =
     | ADVANCED
-        [@ocaml.doc
-          "Advanced provisioning \"thinly\" allocates the related resource."]
+        (** Advanced provisioning "thinly" allocates the related resource. *)
     | STANDARD
         (** Standard provisioning allocates the related resource for the pool disks' exclusive use. *)
     | UNSPECIFIED
@@ -393,11 +391,9 @@ module Storage_pools_scoped_list_warning : sig
     code : Storage_pools_scoped_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Storage_pools_scoped_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -537,11 +533,9 @@ module Storage_pool_aggregated_list_warning : sig
     code : Storage_pool_aggregated_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Storage_pool_aggregated_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -768,11 +762,9 @@ module Storage_pool_list_warning : sig
     code : Storage_pool_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Storage_pool_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -928,11 +920,9 @@ module Storage_pool_list_disks_warning : sig
     code : Storage_pool_list_disks_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Storage_pool_list_disks_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

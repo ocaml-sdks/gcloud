@@ -51,25 +51,20 @@ val list :
     Schemas_8c294ede.Revision.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists Revisions from a given Service, or from a given location. Results are \
-   sorted by creation time, descending.\n\n\
-   {b Request:} [GET /v2/{parent}/revisions]\n\n\
-   {b Method:} [run.projects.locations.workerPools.revisions.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/run], \
-   [https://www.googleapis.com/auth/run.readonly].\n\n\
-   {b Pages:} the items are in [revisions]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The Service from which the Revisions should be \
-   listed. To list all Revisions across Services, use \"-\" instead of Service \
-   name. Format: \
-   projects/\\{project\\}/locations/\\{location\\}/services/\\{service\\} \
-   Pattern: [^projects/[^/]+/locations/[^/]+/workerPools/[^/]+$].\n\n\
-   @param page_size Maximum number of revisions to return in this call.\n\n\
-   @param page_token A page token received from a previous call to \
-   ListRevisions. All other parameters must match.\n\n\
-   @param show_deleted If true, returns deleted (but unexpired) resources \
-   along with active ones."]
+(** Lists Revisions from a given Service, or from a given location. Results are sorted by creation time, descending.
+
+{b Request:} [GET /v2/{parent}/revisions]
+
+{b Method:} [run.projects.locations.workerPools.revisions.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
+
+{b Pages:} the items are in [revisions]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The Service from which the Revisions should be listed. To list all Revisions across Services, use "-" instead of Service name. Format: projects/\{project\}/locations/\{location\}/services/\{service\} Pattern: [^projects/[^/]+/locations/[^/]+/workerPools/[^/]+$].
+
+@param page_size Maximum number of revisions to return in this call.
+
+@param page_token A page token received from a previous call to ListRevisions. All other parameters must match.
+
+@param show_deleted If true, returns deleted (but unexpired) resources along with active ones. *)

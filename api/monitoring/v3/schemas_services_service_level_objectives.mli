@@ -82,16 +82,9 @@ end
 module Distribution_cut : sig
   type t = {
     distribution_filter : string;
-        [@ocaml.doc
-          "A monitoring filter \
-           (https://cloud.google.com/monitoring/api/v3/filters) specifying a \
-           TimeSeries aggregating values. Must have ValueType = DISTRIBUTION \
-           and MetricKind = DELTA or MetricKind = CUMULATIVE. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** A monitoring filter (https://cloud.google.com/monitoring/api/v3/filters) specifying a TimeSeries aggregating values. Must have ValueType = DISTRIBUTION and MetricKind = DELTA or MetricKind = CUMULATIVE. Absent or null in a response: [""], as an empty value. *)
     range : Range_google_monitoring_v3.t option;
-        [@ocaml.doc
-          "Range of values considered \"good.\" For a one-sided range, set one \
-           bound to an infinite value."]
+        (** Range of values considered "good." For a one-sided range, set one bound to an infinite value. *)
   }
 
   val jsont : t Jsont.t
@@ -105,6 +98,9 @@ module Distribution_cut : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** A calendar period, semantically "since the start of the current ". At this time, only DAY, WEEK, FORTNIGHT, and MONTH are supported.
+
+@canonical Gcloud_monitoring_v3.Service_level_objective_calendar_period *)
 module Service_level_objective_calendar_period : sig
   type t =
     | CALENDAR_PERIOD_UNSPECIFIED  (** Undefined period, raises an error. *)
@@ -129,10 +125,6 @@ module Service_level_objective_calendar_period : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "A calendar period, semantically \"since the start of the current \". At \
-   this time, only DAY, WEEK, FORTNIGHT, and MONTH are supported.\n\n\
-   @canonical Gcloud_monitoring_v3.Service_level_objective_calendar_period"]
 
 (** A TimeSeriesRatio specifies two TimeSeries to use for computing the good_service / total_service ratio. The specified TimeSeries must have ValueType = DOUBLE or ValueType = INT64 and must have MetricKind = DELTA or MetricKind = CUMULATIVE. The TimeSeriesRatio must specify exactly two of good, bad, and total, and the relationship good_service + bad_service = total_service will be assumed.
 
@@ -140,30 +132,11 @@ end
 module Time_series_ratio : sig
   type t = {
     bad_service_filter : string;
-        [@ocaml.doc
-          "A monitoring filter \
-           (https://cloud.google.com/monitoring/api/v3/filters) specifying a \
-           TimeSeries quantifying bad service, either demanded service that \
-           was not provided or demanded service that was of inadequate \
-           quality. Must have ValueType = DOUBLE or ValueType = INT64 and must \
-           have MetricKind = DELTA or MetricKind = CUMULATIVE. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** A monitoring filter (https://cloud.google.com/monitoring/api/v3/filters) specifying a TimeSeries quantifying bad service, either demanded service that was not provided or demanded service that was of inadequate quality. Must have ValueType = DOUBLE or ValueType = INT64 and must have MetricKind = DELTA or MetricKind = CUMULATIVE. Absent or null in a response: [""], as an empty value. *)
     good_service_filter : string;
-        [@ocaml.doc
-          "A monitoring filter \
-           (https://cloud.google.com/monitoring/api/v3/filters) specifying a \
-           TimeSeries quantifying good service provided. Must have ValueType = \
-           DOUBLE or ValueType = INT64 and must have MetricKind = DELTA or \
-           MetricKind = CUMULATIVE. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** A monitoring filter (https://cloud.google.com/monitoring/api/v3/filters) specifying a TimeSeries quantifying good service provided. Must have ValueType = DOUBLE or ValueType = INT64 and must have MetricKind = DELTA or MetricKind = CUMULATIVE. Absent or null in a response: [""], as an empty value. *)
     total_service_filter : string;
-        [@ocaml.doc
-          "A monitoring filter \
-           (https://cloud.google.com/monitoring/api/v3/filters) specifying a \
-           TimeSeries quantifying total demanded service. Must have ValueType \
-           = DOUBLE or ValueType = INT64 and must have MetricKind = DELTA or \
-           MetricKind = CUMULATIVE. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** A monitoring filter (https://cloud.google.com/monitoring/api/v3/filters) specifying a TimeSeries quantifying total demanded service. Must have ValueType = DOUBLE or ValueType = INT64 and must have MetricKind = DELTA or MetricKind = CUMULATIVE. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -231,15 +204,9 @@ end
 module Metric_range : sig
   type t = {
     range : Range_google_monitoring_v3.t option;
-        [@ocaml.doc
-          "Range of values considered \"good.\" For a one-sided range, set one \
-           bound to an infinite value."]
+        (** Range of values considered "good." For a one-sided range, set one bound to an infinite value. *)
     time_series : string;
-        [@ocaml.doc
-          "A monitoring filter \
-           (https://cloud.google.com/monitoring/api/v3/filters) specifying the \
-           TimeSeries to use for evaluating window quality. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** A monitoring filter (https://cloud.google.com/monitoring/api/v3/filters) specifying the TimeSeries to use for evaluating window quality. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -281,6 +248,9 @@ module Windows_based_sli : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** A Service-Level Indicator (SLI) describes the "performance" of a service. For some services, the SLI is well-defined. In such cases, the SLI can be described easily by referencing the well-known SLI and providing the needed parameters. Alternatively, a "custom" SLI can be defined with a query to the underlying metric store. An SLI is defined to be good_service / total_service over any queried time interval. The value of performance always falls into the range 0 <= performance <= 1. A custom SLI describes how to compute this ratio, whether this is by dividing values from a pair of time series, cutting a Distribution into good and bad counts, or counting time windows in which the service complies with a criterion. For separation of concerns, a single Service-Level Indicator measures performance for only one aspect of service quality, such as fraction of successful queries or fast-enough queries.
+
+@canonical Gcloud_monitoring_v3.Service_level_indicator *)
 module Service_level_indicator : sig
   type t = {
     basic_sli : Basic_sli.t option;
@@ -300,45 +270,22 @@ module Service_level_indicator : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "A Service-Level Indicator (SLI) describes the \"performance\" of a service. \
-   For some services, the SLI is well-defined. In such cases, the SLI can be \
-   described easily by referencing the well-known SLI and providing the needed \
-   parameters. Alternatively, a \"custom\" SLI can be defined with a query to \
-   the underlying metric store. An SLI is defined to be good_service / \
-   total_service over any queried time interval. The value of performance \
-   always falls into the range 0 <= performance <= 1. A custom SLI describes \
-   how to compute this ratio, whether this is by dividing values from a pair \
-   of time series, cutting a Distribution into good and bad counts, or \
-   counting time windows in which the service complies with a criterion. For \
-   separation of concerns, a single Service-Level Indicator measures \
-   performance for only one aspect of service quality, such as fraction of \
-   successful queries or fast-enough queries.\n\n\
-   @canonical Gcloud_monitoring_v3.Service_level_indicator"]
 
+(** A Service-Level Objective (SLO) describes a level of desired good service. It consists of a service-level indicator (SLI), a performance goal, and a period over which the objective is to be evaluated against that goal. The SLO can use SLIs defined in a number of different manners. Typical SLOs might include "99% of requests in each rolling week have latency below 200 milliseconds" or "99.5% of requests in each calendar month return successfully."
+
+@canonical Gcloud_monitoring_v3.Service_level_objective *)
 module Service_level_objective : sig
   type t = {
     calendar_period : Service_level_objective_calendar_period.t option;
-        [@ocaml.doc
-          "A calendar period, semantically \"since the start of the current \
-           \". At this time, only DAY, WEEK, FORTNIGHT, and MONTH are \
-           supported."]
+        (** A calendar period, semantically "since the start of the current ". At this time, only DAY, WEEK, FORTNIGHT, and MONTH are supported. *)
     display_name : string;
-        [@ocaml.doc
-          "Name used for UI elements listing this SLO. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Name used for UI elements listing this SLO. Absent or null in a response: [""], as an empty value. *)
     goal : float;
         (** The fraction of service that must be good in order for this objective to be met. 0 < goal <= 0.9999. *)
     name : string;
-        [@ocaml.doc
-          "Identifier. Resource name for this ServiceLevelObjective. The \
-           format is: \
-           projects/\\[PROJECT_ID_OR_NUMBER\\]/services/\\[SERVICE_ID\\]/serviceLevelObjectives/\\[SLO_NAME\\] \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Identifier. Resource name for this ServiceLevelObjective. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/services/\[SERVICE_ID\]/serviceLevelObjectives/\[SLO_NAME\] Absent or null in a response: [""], as an empty value. *)
     rolling_period : Ptime.Span.t option;
-        [@ocaml.doc
-          "A rolling time period, semantically \"in the past \". Must be an \
-           integer multiple of 1 day no larger than 30 days."]
+        (** A rolling time period, semantically "in the past ". Must be an integer multiple of 1 day no larger than 30 days. *)
     service_level_indicator : Service_level_indicator.t option;
         (** The definition of good service, used to measure and calculate the quality of the Service's performance with respect to a single aspect of service quality. *)
     user_labels : string Gcloud_runtime.String_map.t;
@@ -360,15 +307,6 @@ module Service_level_objective : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "A Service-Level Objective (SLO) describes a level of desired good service. \
-   It consists of a service-level indicator (SLI), a performance goal, and a \
-   period over which the objective is to be evaluated against that goal. The \
-   SLO can use SLIs defined in a number of different manners. Typical SLOs \
-   might include \"99% of requests in each rolling week have latency below 200 \
-   milliseconds\" or \"99.5% of requests in each calendar month return \
-   successfully.\"\n\n\
-   @canonical Gcloud_monitoring_v3.Service_level_objective"]
 
 (** The ListServiceLevelObjectives response.
 
@@ -376,11 +314,7 @@ end
 module List_service_level_objectives_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "If there are more results than have been returned, then this field \
-           is set to a non-empty value. To see the additional results, use \
-           that value as page_token in the next call to this method. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** If there are more results than have been returned, then this field is set to a non-empty value. To see the additional results, use that value as page_token in the next call to this method. Absent or null in a response: [""], as an empty value. *)
     service_level_objectives : Service_level_objective.t list;
         (** The ServiceLevelObjectives matching the specified filter. *)
   }

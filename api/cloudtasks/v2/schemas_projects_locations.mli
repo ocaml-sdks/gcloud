@@ -8,18 +8,9 @@
 module Cmek_config : sig
   type t = {
     kms_key : string;
-        [@ocaml.doc
-          "Resource name of the Cloud KMS key, of the form \
-           [projects/PROJECT_ID/locations/LOCATION_ID/keyRings/KEY_RING_ID/cryptoKeys/KEY_ID], \
-           that will be used to encrypt the Queues & Tasks in the region. \
-           Setting this as blank will turn off CMEK encryption. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Resource name of the Cloud KMS key, of the form [projects/PROJECT_ID/locations/LOCATION_ID/keyRings/KEY_RING_ID/cryptoKeys/KEY_ID], that will be used to encrypt the Queues & Tasks in the region. Setting this as blank will turn off CMEK encryption. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The config resource name which includes the project \
-           and location and must end in 'cmekConfig', in the format \
-           [projects/PROJECT_ID/locations/LOCATION_ID/cmekConfig] Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. The config resource name which includes the project and location and must end in 'cmekConfig', in the format [projects/PROJECT_ID/locations/LOCATION_ID/cmekConfig] Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -35,26 +26,15 @@ end
 module Location : sig
   type t = {
     display_name : string;
-        [@ocaml.doc
-          "The friendly name for this location, typically a nearby city name. \
-           For example, \"Tokyo\". Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The friendly name for this location, typically a nearby city name. For example, "Tokyo". Absent or null in a response: [""], as an empty value. *)
     labels : string Gcloud_runtime.String_map.t;
-        [@ocaml.doc
-          "Cross-service attributes for the location. For example \
-           \\{\"cloud.googleapis.com/region\": \"us-east1\"\\}"]
+        (** Cross-service attributes for the location. For example \{"cloud.googleapis.com/region": "us-east1"\} *)
     location_id : string;
-        [@ocaml.doc
-          "The canonical id for this location. For example: [\"us-east1\"]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The canonical id for this location. For example: ["us-east1"]. Absent or null in a response: [""], as an empty value. *)
     metadata : Jsont.json Gcloud_runtime.String_map.t option;
         (** Service-specific metadata. For example the available capacity at the given location. *)
     name : string;
-        [@ocaml.doc
-          "Resource name for the location, which may vary between \
-           implementations. For example: \
-           [\"projects/example-project/locations/us-east1\"] Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Resource name for the location, which may vary between implementations. For example: ["projects/example-project/locations/us-east1"] Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -79,9 +59,7 @@ module List_locations_response : sig
     locations : Location.t list;
         (** A list of locations that matches the specified filter in the request. *)
     next_page_token : string;
-        [@ocaml.doc
-          "The standard List next-page token. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The standard List next-page token. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

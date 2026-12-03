@@ -8,13 +8,9 @@
 module Basic_authentication : sig
   type t = {
     password : string;
-        [@ocaml.doc
-          "The password to use when authenticating with the HTTP server. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The password to use when authenticating with the HTTP server. Absent or null in a response: [""], as an empty value. *)
     username : string;
-        [@ocaml.doc
-          "The username to use when authenticating with the HTTP server. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The username to use when authenticating with the HTTP server. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -32,10 +28,7 @@ module Cloud_function_v2_target : sig
     cloud_run_revision : Schemas_6073d4c7.Monitored_resource.t option;
         (** Output only. The cloud_run_revision Monitored Resource associated with the GCFv2. The Synthetic Monitor execution results (metrics, logs, and spans) are reported against this Monitored Resource. This field is output only. *)
     name : string;
-        [@ocaml.doc
-          "Required. Fully qualified GCFv2 resource name i.e. \
-           projects/\\{project\\}/locations/\\{location\\}/functions/\\{function\\} \
-           Required. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. Fully qualified GCFv2 resource name i.e. projects/\{project\}/locations/\{location\}/functions/\{function\} Required. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -80,10 +73,7 @@ module Json_path_matcher : sig
     json_matcher : Json_path_matcher_json_matcher.t;
         (** The type of JSONPath match that will be applied to the JSON output (ContentMatcher.content) *)
     json_path : string;
-        [@ocaml.doc
-          "JSONPath within the response output pointing to the expected \
-           ContentMatcher::content to match against. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** JSONPath within the response output pointing to the expected ContentMatcher::content to match against. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -134,10 +124,7 @@ end
 module Content_matcher : sig
   type t = {
     content : string;
-        [@ocaml.doc
-          "String, regex or JSON content to match. Maximum 1024 bytes. An \
-           empty content string indicates no content matching is to be \
-           performed. Absent or null in a response: [\"\"], as an empty value."]
+        (** String, regex or JSON content to match. Maximum 1024 bytes. An empty content string indicates no content matching is to be performed. Absent or null in a response: [""], as an empty value. *)
     json_path_matcher : Json_path_matcher.t option;
         (** Matcher information for MATCHES_JSON_PATH and NOT_MATCHES_JSON_PATH *)
     matcher : Content_matcher_matcher.t;
@@ -181,6 +168,9 @@ module Response_status_code_status_class : sig
   (** JSON codec. *)
 end
 
+(** A status to accept. Either a status code class like "2xx", or an integer status code like "200".
+
+@canonical Gcloud_monitoring_v3.Response_status_code *)
 module Response_status_code : sig
   type t = {
     status_class : Response_status_code_status_class.t option;
@@ -198,11 +188,10 @@ module Response_status_code : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "A status to accept. Either a status code class like \"2xx\", or an integer \
-   status code like \"200\".\n\n\
-   @canonical Gcloud_monitoring_v3.Response_status_code"]
 
+(** The content type header to use for the check. The following configurations result in errors: 1. Content type is specified in both the headers field and the content_type field. 2. Request method is GET and content_type is not TYPE_UNSPECIFIED 3. Request method is POST and content_type is TYPE_UNSPECIFIED. 4. Request method is POST and a "Content-Type" header is provided via headers field. The content_type field should be used instead.
+
+@canonical Gcloud_monitoring_v3.Http_check_content_type *)
 module Http_check_content_type : sig
   type t =
     | TYPE_UNSPECIFIED  (** No content type specified. *)
@@ -221,15 +210,6 @@ module Http_check_content_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The content type header to use for the check. The following configurations \
-   result in errors: 1. Content type is specified in both the headers field \
-   and the content_type field. 2. Request method is GET and content_type is \
-   not TYPE_UNSPECIFIED 3. Request method is POST and content_type is \
-   TYPE_UNSPECIFIED. 4. Request method is POST and a \"Content-Type\" header \
-   is provided via headers field. The content_type field should be used \
-   instead.\n\n\
-   @canonical Gcloud_monitoring_v3.Http_check_content_type"]
 
 (** Information involved in sending ICMP pings alongside public HTTP/TCP checks. For HTTP, the pings are performed for each part of the redirect chain.
 
@@ -312,45 +292,17 @@ module Http_check : sig
     auth_info : Basic_authentication.t option;
         (** The authentication information. Optional when creating an HTTP check; defaults to empty. Do not set both auth_method and auth_info. *)
     body : string;
-        [@ocaml.doc
-          "The request body associated with the HTTP POST request. If \
-           content_type is URL_ENCODED, the body passed in must be \
-           URL-encoded. Users can provide a Content-Length header via the \
-           headers field or the API will do so. If the request_method is GET \
-           and body is not empty, the API will return an error. The maximum \
-           byte size is 1 megabyte.Note: If client libraries aren't used \
-           (which performs the conversion automatically) base64 encode your \
-           body data since the field is of bytes type. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The request body associated with the HTTP POST request. If content_type is URL_ENCODED, the body passed in must be URL-encoded. Users can provide a Content-Length header via the headers field or the API will do so. If the request_method is GET and body is not empty, the API will return an error. The maximum byte size is 1 megabyte.Note: If client libraries aren't used (which performs the conversion automatically) base64 encode your body data since the field is of bytes type. Absent or null in a response: [""], as an empty value. *)
     content_type : Http_check_content_type.t;
-        [@ocaml.doc
-          "The content type header to use for the check. The following \
-           configurations result in errors: 1. Content type is specified in \
-           both the headers field and the content_type field. 2. Request \
-           method is GET and content_type is not TYPE_UNSPECIFIED 3. Request \
-           method is POST and content_type is TYPE_UNSPECIFIED. 4. Request \
-           method is POST and a \"Content-Type\" header is provided via \
-           headers field. The content_type field should be used instead."]
+        (** The content type header to use for the check. The following configurations result in errors: 1. Content type is specified in both the headers field and the content_type field. 2. Request method is GET and content_type is not TYPE_UNSPECIFIED 3. Request method is POST and content_type is TYPE_UNSPECIFIED. 4. Request method is POST and a "Content-Type" header is provided via headers field. The content_type field should be used instead. *)
     custom_content_type : string;
-        [@ocaml.doc
-          "A user provided content type header to use for the check. The \
-           invalid configurations outlined in the content_type field apply to \
-           custom_content_type, as well as the following: 1. content_type is \
-           URL_ENCODED and custom_content_type is set. 2. content_type is \
-           USER_PROVIDED and custom_content_type is not set. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** A user provided content type header to use for the check. The invalid configurations outlined in the content_type field apply to custom_content_type, as well as the following: 1. content_type is URL_ENCODED and custom_content_type is set. 2. content_type is USER_PROVIDED and custom_content_type is not set. Absent or null in a response: [""], as an empty value. *)
     headers : string Gcloud_runtime.String_map.t;
         (** The list of headers to send as part of the Uptime check request. If two headers have the same key and different values, they should be entered as a single header, with the value being a comma-separated list of all the desired values as described at https://www.w3.org/Protocols/rfc2616/rfc2616.txt (page 31). Entering two separate headers with the same key in a Create call will cause the first to be overwritten by the second. The maximum number of headers allowed is 100. *)
     mask_headers : bool;
         (** Boolean specifying whether to encrypt the header information. Encryption should be specified for any headers related to authentication that you do not wish to be seen when retrieving the configuration. The server will be responsible for encrypting the headers. On Get/List calls, if mask_headers is set to true then the headers will be obscured with ******. *)
     path : string;
-        [@ocaml.doc
-          "Optional (defaults to \"/\"). The path to the page against which to \
-           run the check. Will be combined with the host (specified within the \
-           monitored_resource) and port to construct the full URL. If the \
-           provided path does not begin with \"/\", a \"/\" will be prepended \
-           automatically. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Optional (defaults to "/"). The path to the page against which to run the check. Will be combined with the host (specified within the monitored_resource) and port to construct the full URL. If the provided path does not begin with "/", a "/" will be prepended automatically. Absent or null in a response: [""], as an empty value. *)
     ping_config : Ping_config.t option;
         (** Contains information needed to add pings to an HTTP check. *)
     port : int;
@@ -397,13 +349,7 @@ module Internal_checker_state : sig
     | CREATING
         (** The checker is being created, provisioned, and configured. A checker in this state can be returned by ListInternalCheckers or GetInternalChecker, as well as by examining the long running Operation (https://cloud.google.com/apis/design/design_patterns#long_running_operations) that created it. *)
     | RUNNING
-        [@ocaml.doc
-          "The checker is running and available for use. A checker in this \
-           state can be returned by ListInternalCheckers or GetInternalChecker \
-           as well as by examining the long running Operation \
-           (https://cloud.google.com/apis/design/design_patterns#long_running_operations) \
-           that created it. If a checker is being torn down, it is neither \
-           visible nor usable, so there is no \"deleting\" or \"down\" state."]
+        (** The checker is running and available for use. A checker in this state can be returned by ListInternalCheckers or GetInternalChecker as well as by examining the long running Operation (https://cloud.google.com/apis/design/design_patterns#long_running_operations) that created it. If a checker is being torn down, it is neither visible nor usable, so there is no "deleting" or "down" state. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -422,33 +368,15 @@ end
 module Internal_checker : sig
   type t = {
     display_name : string;
-        [@ocaml.doc
-          "The checker's human-readable name. The display name should be \
-           unique within a Cloud Monitoring Metrics Scope in order to make it \
-           easier to identify; however, uniqueness is not enforced. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The checker's human-readable name. The display name should be unique within a Cloud Monitoring Metrics Scope in order to make it easier to identify; however, uniqueness is not enforced. Absent or null in a response: [""], as an empty value. *)
     gcp_zone : string;
-        [@ocaml.doc
-          "The GCP zone the Uptime check should egress from. Only respected \
-           for internal Uptime checks, where internal_network is specified. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The GCP zone the Uptime check should egress from. Only respected for internal Uptime checks, where internal_network is specified. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "A unique resource name for this InternalChecker. The format is: \
-           projects/\\[PROJECT_ID_OR_NUMBER\\]/internalCheckers/\\[INTERNAL_CHECKER_ID\\] \
-           \\[PROJECT_ID_OR_NUMBER\\] is the Cloud Monitoring Metrics Scope \
-           project for the Uptime check config associated with the internal \
-           checker. Absent or null in a response: [\"\"], as an empty value."]
+        (** A unique resource name for this InternalChecker. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/internalCheckers/\[INTERNAL_CHECKER_ID\] \[PROJECT_ID_OR_NUMBER\] is the Cloud Monitoring Metrics Scope project for the Uptime check config associated with the internal checker. Absent or null in a response: [""], as an empty value. *)
     network : string;
-        [@ocaml.doc
-          "The GCP VPC network (https://cloud.google.com/vpc/docs/vpc) where \
-           the internal resource lives (ex: \"default\"). Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The GCP VPC network (https://cloud.google.com/vpc/docs/vpc) where the internal resource lives (ex: "default"). Absent or null in a response: [""], as an empty value. *)
     peer_project_id : string;
-        [@ocaml.doc
-          "The GCP project ID where the internal checker lives. Not necessary \
-           the same as the Metrics Scope project. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The GCP project ID where the internal checker lives. Not necessary the same as the Metrics Scope project. Absent or null in a response: [""], as an empty value. *)
     state : Internal_checker_state.t;
         (** The current operational state of the internal checker. *)
   }
@@ -518,11 +446,7 @@ end
 module Resource_group : sig
   type t = {
     group_id : string;
-        [@ocaml.doc
-          "The group of resources being monitored. Should be only the \
-           \\[GROUP_ID\\], and not the full-path \
-           projects/\\[PROJECT_ID_OR_NUMBER\\]/groups/\\[GROUP_ID\\]. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** The group of resources being monitored. Should be only the \[GROUP_ID\], and not the full-path projects/\[PROJECT_ID_OR_NUMBER\]/groups/\[GROUP_ID\]. Absent or null in a response: [""], as an empty value. *)
     resource_type : Resource_group_resource_type.t;
         (** The resource type of the group members. *)
   }
@@ -616,12 +540,7 @@ module Uptime_check_config : sig
         (** The content that is expected to appear in the data returned by the target server against which the check is run. Currently, only the first entry in the content_matchers list is supported, and additional entries will be ignored. This field is optional and should only be specified if a content match is required as part of the/ Uptime check. *)
     disabled : bool option;  (** Whether the check is disabled or not. *)
     display_name : string;
-        [@ocaml.doc
-          "A human-friendly name for the Uptime check configuration. The \
-           display name should be unique within a Cloud Monitoring Workspace \
-           in order to make it easier to identify; however, uniqueness is not \
-           enforced. Required. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** A human-friendly name for the Uptime check configuration. The display name should be unique within a Cloud Monitoring Workspace in order to make it easier to identify; however, uniqueness is not enforced. Required. Absent or null in a response: [""], as an empty value. *)
     http_check : Http_check.t option;
         (** Contains information needed to make an HTTP or HTTPS check. *)
     internal_checkers : Internal_checker.t list;
@@ -637,15 +556,7 @@ module Uptime_check_config : sig
     monitored_resource : Schemas_6073d4c7.Monitored_resource.t option;
         (** The monitored resource (https://cloud.google.com/monitoring/api/resources) associated with the configuration. The following monitored resource types are valid for this field: uptime_url, gce_instance, gae_app, aws_ec2_instance, aws_elb_load_balancer k8s_service servicedirectory_service cloud_run_revision *)
     name : string;
-        [@ocaml.doc
-          "Identifier. A unique resource name for this Uptime check \
-           configuration. The format is: \
-           projects/\\[PROJECT_ID_OR_NUMBER\\]/uptimeCheckConfigs/\\[UPTIME_CHECK_ID\\] \
-           \\[PROJECT_ID_OR_NUMBER\\] is the Workspace host project associated \
-           with the Uptime check.This field should be omitted when creating \
-           the Uptime check configuration; on create, the resource name is \
-           assigned by the server and included in the response. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Identifier. A unique resource name for this Uptime check configuration. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/uptimeCheckConfigs/\[UPTIME_CHECK_ID\] \[PROJECT_ID_OR_NUMBER\] is the Workspace host project associated with the Uptime check.This field should be omitted when creating the Uptime check configuration; on create, the resource name is assigned by the server and included in the response. Absent or null in a response: [""], as an empty value. *)
     period : Ptime.Span.t option;
         (** How often, in seconds, the Uptime check is performed. Currently, the only supported values are 60s (1 minute), 300s (5 minutes), 600s (10 minutes), and 900s (15 minutes). Optional, defaults to 60s. *)
     resource_group : Resource_group.t option;
@@ -694,13 +605,7 @@ end
 module List_uptime_check_configs_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "This field represents the pagination token to retrieve the next \
-           page of results. If the value is empty, it means no further results \
-           for the request. To retrieve the next page of results, the value of \
-           the next_page_token is passed to the subsequent List method call \
-           (in the request message's page_token field). Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** This field represents the pagination token to retrieve the next page of results. If the value is empty, it means no further results for the request. To retrieve the next page of results, the value of the next_page_token is passed to the subsequent List method call (in the request message's page_token field). Absent or null in a response: [""], as an empty value. *)
     total_size : int;
         (** The total number of Uptime check configurations for the project, irrespective of any pagination. *)
     uptime_check_configs : Uptime_check_config.t list;

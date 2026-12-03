@@ -27,16 +27,7 @@ module Oidc : sig
     issuer_uri : string option;
         (** Required. The OIDC [issuer_uri]. Must be an HTTPS endpoint. Per OpenID Connect Discovery 1.0 spec, the OIDC issuer URL is used to locate the provider's public keys (via [jwks_uri]) for verifying tokens like the OIDC ID token. These public key types must be 'EC' or 'RSA'. *)
     jwks_json : string option;
-        [@ocaml.doc
-          "Optional. OIDC JWKs in JSON String format. For details on the \
-           definition of a JWK, see https://tools.ietf.org/html/rfc7517. If \
-           not set, the [jwks_uri] from the discovery document(fetched from \
-           the .well-known path of the [issuer_uri]) will be used. Currently, \
-           RSA and EC asymmetric keys are supported. The JWK must use \
-           following format and include only the following fields: \\{ \
-           \"keys\": \\[ \\{ \"kty\": \"RSA/EC\", \"alg\": \"\", \"use\": \
-           \"sig\", \"kid\": \"\", \"n\": \"\", \"e\": \"\", \"x\": \"\", \
-           \"y\": \"\", \"crv\": \"\" \\} \\] \\}"]
+        (** Optional. OIDC JWKs in JSON String format. For details on the definition of a JWK, see https://tools.ietf.org/html/rfc7517. If not set, the [jwks_uri] from the discovery document(fetched from the .well-known path of the [issuer_uri]) will be used. Currently, RSA and EC asymmetric keys are supported. The JWK must use following format and include only the following fields: \{ "keys": \[ \{ "kty": "RSA/EC", "alg": "", "use": "sig", "kid": "", "n": "", "e": "", "x": "", "y": "", "crv": "" \} \] \} *)
   }
 
   val jsont : t Jsont.t
@@ -114,72 +105,9 @@ module Workload_identity_pool_provider : sig
     actor_providers : string list option;
         (** Optional. A list of the resource names of WorkloadIdentityPoolProviders in the same pool that are authorized to issue actor tokens for this provider. An actor token represents the identity of the acting party to whom authority is delegated. At most 3 actor providers can be specified. *)
     attribute_condition : string option;
-        [@ocaml.doc
-          "Optional. {{:https://opensource.google/projects/cel} A Common \
-           Expression Language} expression, in plain text, to restrict what \
-           otherwise valid authentication credentials issued by the provider \
-           should not be accepted. The expression must output a boolean \
-           representing whether to allow the federation. The following \
-           keywords may be referenced in the expressions: * [assertion]: JSON \
-           representing the authentication credential issued by the provider. \
-           * [google]: The Google attributes mapped from the assertion in the \
-           [attribute_mappings]. * [attribute]: The custom attributes mapped \
-           from the assertion in the [attribute_mappings]. The maximum length \
-           of the [attribute_condition] expression is 4,096 characters. \
-           Providing a condition longer than this will result in an error. If \
-           unspecified, all valid authentication credentials are accepted. \
-           However, multi-tenant identity providers (such as GitHub or \
-           Terraform Cloud) require an [attribute_condition] to prevent token \
-           spoofing. The following example shows how to only allow credentials \
-           with a mapped [google.groups] value of [admins]: [\"'admins' in \
-           google.groups\"]"]
+        (** Optional. {{:https://opensource.google/projects/cel} A Common Expression Language} expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * [assertion]: JSON representing the authentication credential issued by the provider. * [google]: The Google attributes mapped from the assertion in the [attribute_mappings]. * [attribute]: The custom attributes mapped from the assertion in the [attribute_mappings]. The maximum length of the [attribute_condition] expression is 4,096 characters. Providing a condition longer than this will result in an error. If unspecified, all valid authentication credentials are accepted. However, multi-tenant identity providers (such as GitHub or Terraform Cloud) require an [attribute_condition] to prevent token spoofing. The following example shows how to only allow credentials with a mapped [google.groups] value of [admins]: ["'admins' in google.groups"] *)
     attribute_mapping : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Optional. Maps attributes from authentication credentials issued by \
-           an external identity provider to Google Cloud attributes, such as \
-           [subject] and [segment]. Each key must be a string specifying the \
-           Google Cloud IAM attribute to map to. The following keys are \
-           supported: * [google.subject]: The principal IAM is authenticating. \
-           You can reference this value in IAM bindings. This is also the \
-           subject that appears in Cloud Logging logs. Cannot exceed 127 \
-           bytes. * [google.groups]: Groups the external identity belongs to. \
-           You can grant groups access to resources using an IAM \
-           [principalSet] binding; access applies to all members of the group. \
-           You can also provide custom attributes by specifying \
-           [attribute.{custom_attribute}], where [{custom_attribute}] is the \
-           name of the custom attribute to be mapped. You can define a maximum \
-           of 50 custom attributes. The maximum length of a mapped attribute \
-           key is 100 characters, and the key may only contain the characters \
-           \\[a-z0-9_\\]. You can reference these attributes in IAM policies \
-           to define fine-grained access for a workload to Google Cloud \
-           resources. For example: * [google.subject]: \
-           [principal://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/subject/{value}] \
-           * [google.groups]: \
-           [principalSet://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/group/{value}] \
-           * [attribute.{custom_attribute}]: \
-           [principalSet://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/attribute.{custom_attribute}/{value}] \
-           Each value must be a \\[Common Expression Language\\] \
-           (https://opensource.google/projects/cel) function that maps an \
-           identity provider credential to the normalized attribute specified \
-           by the corresponding map key. You can use the [assertion] keyword \
-           in the expression to access a JSON representation of the \
-           authentication credential issued by the provider. The maximum \
-           length of an attribute mapping expression is 2048 characters. When \
-           evaluated, the total size of all mapped attributes must not exceed \
-           8KB. For AWS providers, if no attribute mapping is defined, the \
-           following default mapping applies: [{ \
-           \"google.subject\":\"assertion.arn\", \"attribute.aws_role\": \
-           \"assertion.arn.contains('assumed-role')\" \" ? \
-           assertion.arn.extract('{account_arn}assumed-role/')\" \" + \
-           'assumed-role/'\" \" + \
-           assertion.arn.extract('assumed-role/{role_name}/')\" \" : \
-           assertion.arn\", }] If any custom attribute mappings are defined, \
-           they must include a mapping to the [google.subject] attribute. For \
-           OIDC providers, you must supply a custom mapping, which must \
-           include the [google.subject] attribute. For example, the following \
-           maps the [sub] claim of the incoming credential to the [subject] \
-           attribute on a Google token: [{\"google.subject\": \
-           \"assertion.sub\"}]"]
+        (** Optional. Maps attributes from authentication credentials issued by an external identity provider to Google Cloud attributes, such as [subject] and [segment]. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: * [google.subject]: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. Cannot exceed 127 bytes. * [google.groups]: Groups the external identity belongs to. You can grant groups access to resources using an IAM [principalSet] binding; access applies to all members of the group. You can also provide custom attributes by specifying [attribute.{custom_attribute}], where [{custom_attribute}] is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters \[a-z0-9_\]. You can reference these attributes in IAM policies to define fine-grained access for a workload to Google Cloud resources. For example: * [google.subject]: [principal://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/subject/{value}] * [google.groups]: [principalSet://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/group/{value}] * [attribute.{custom_attribute}]: [principalSet://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/attribute.{custom_attribute}/{value}] Each value must be a \[Common Expression Language\] (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the [assertion] keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 8KB. For AWS providers, if no attribute mapping is defined, the following default mapping applies: [{ "google.subject":"assertion.arn", "attribute.aws_role": "assertion.arn.contains('assumed-role')" " ? assertion.arn.extract('{account_arn}assumed-role/')" " + 'assumed-role/'" " + assertion.arn.extract('assumed-role/{role_name}/')" " : assertion.arn", }] If any custom attribute mappings are defined, they must include a mapping to the [google.subject] attribute. For OIDC providers, you must supply a custom mapping, which must include the [google.subject] attribute. For example, the following maps the [sub] claim of the incoming credential to the [subject] attribute on a Google token: [{"google.subject": "assertion.sub"}] *)
     aws : Aws.t option;  (** An Amazon Web Services identity provider. *)
     description : string option;
         (** Optional. A description for the provider. Cannot exceed 256 characters. *)

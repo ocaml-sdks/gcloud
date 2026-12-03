@@ -38,31 +38,20 @@ val list :
     .t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists monitored resource descriptors that match a filter.\n\n\
-   {b Request:} [GET /v3/{name}/monitoredResourceDescriptors]\n\n\
-   {b Method:} [monitoring.projects.monitoredResourceDescriptors.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/monitoring], \
-   [https://www.googleapis.com/auth/monitoring.read], \
-   [https://www.googleapis.com/auth/monitoring.write].\n\n\
-   {b Pages:} the items are in [resourceDescriptors]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param name Required. The project \
-   (https://cloud.google.com/monitoring/api/v3#project_name) on which to \
-   execute the request. The format is: projects/\\[PROJECT_ID_OR_NUMBER\\] \
-   Pattern: [^projects/[^/]+$].\n\n\
-   @param filter An optional filter \
-   (https://cloud.google.com/monitoring/api/v3/filters) describing the \
-   descriptors to be returned. The filter can reference the descriptor's type \
-   and labels. For example, the following filter returns only Google Compute \
-   Engine descriptors that have an id label: resource.type = \
-   starts_with(\"gce_\") AND resource.label:id\n\n\
-   @param page_size A positive number that is the maximum number of results to \
-   return.\n\n\
-   @param page_token If this field is not empty then it must contain the \
-   nextPageToken value returned by a previous call to this method. Using this \
-   field causes the method to return additional results from the previous \
-   method call."]
+(** Lists monitored resource descriptors that match a filter.
+
+{b Request:} [GET /v3/{name}/monitoredResourceDescriptors]
+
+{b Method:} [monitoring.projects.monitoredResourceDescriptors.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/monitoring], [https://www.googleapis.com/auth/monitoring.read], [https://www.googleapis.com/auth/monitoring.write].
+
+{b Pages:} the items are in [resourceDescriptors]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Required. The project (https://cloud.google.com/monitoring/api/v3#project_name) on which to execute the request. The format is: projects/\[PROJECT_ID_OR_NUMBER\] Pattern: [^projects/[^/]+$].
+
+@param filter An optional filter (https://cloud.google.com/monitoring/api/v3/filters) describing the descriptors to be returned. The filter can reference the descriptor's type and labels. For example, the following filter returns only Google Compute Engine descriptors that have an id label: resource.type = starts_with("gce_") AND resource.label:id
+
+@param page_size A positive number that is the maximum number of results to return.
+
+@param page_token If this field is not empty then it must contain the nextPageToken value returned by a previous call to this method. Using this field causes the method to return additional results from the previous method call. *)

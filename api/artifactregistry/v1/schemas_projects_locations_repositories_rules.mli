@@ -50,16 +50,10 @@ module Rule : sig
     condition : Schemas_ac6574b1.Expr.t option;
         (** Optional. A CEL expression for conditions that must be met in order for the rule to apply. If not provided, the rule matches all objects. *)
     name : string;
-        [@ocaml.doc
-          "The name of the rule, for example: \
-           [projects/p1/locations/us-central1/repositories/repo1/rules/rule1]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The name of the rule, for example: [projects/p1/locations/us-central1/repositories/repo1/rules/rule1]. Absent or null in a response: [""], as an empty value. *)
     operation : Rule_operation.t;
     package_id : string;
-        [@ocaml.doc
-          "The package ID the rule applies to. If empty, this rule applies to \
-           all packages inside the repository. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The package ID the rule applies to. If empty, this rule applies to all packages inside the repository. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -82,10 +76,7 @@ end
 module List_rules_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "The token to retrieve the next page of rules, or empty if there are \
-           no more rules to return. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** The token to retrieve the next page of rules, or empty if there are no more rules to return. Absent or null in a response: [""], as an empty value. *)
     rules : Rule.t list;  (** The rules returned. *)
   }
 

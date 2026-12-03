@@ -26,10 +26,7 @@ end
 module List_versions_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "The token to retrieve the next page of versions, or empty if there \
-           are no more versions to return. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The token to retrieve the next page of versions, or empty if there are no more versions to return. Absent or null in a response: [""], as an empty value. *)
     versions : Schemas_250087f2.Version.t list;  (** The versions returned. *)
   }
 

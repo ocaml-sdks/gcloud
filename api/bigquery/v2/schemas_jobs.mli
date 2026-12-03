@@ -269,9 +269,7 @@ module Data_format_options_timestamp_output_format : sig
     | FLOAT64  (** Timestamp is output as float64 seconds since Unix epoch. *)
     | INT64  (** Timestamp is output as int64 microseconds since Unix epoch. *)
     | ISO8601_STRING
-        [@ocaml.doc
-          "Timestamp is output as ISO 8601 String \
-           (\"YYYY-MM-DDTHH:MM:SS.FFFFFFFFFFFFZ\")."]
+        (** Timestamp is output as ISO 8601 String ("YYYY-MM-DDTHH:MM:SS.FFFFFFFFFFFFZ"). *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -1323,28 +1321,7 @@ module Job_configuration_load : sig
         (** Optional. Date format used for parsing DATETIME values. *)
     decimal_target_types :
       Job_configuration_load_decimal_target_types_item.t list option;
-        [@ocaml.doc
-          "Defines the list of possible SQL data types to which the source \
-           decimal values are converted. This list and the precision and the \
-           scale parameters of the decimal field determine the target type. In \
-           the order of NUMERIC, BIGNUMERIC, and STRING, a type is picked if \
-           it is in the specified list and if it supports the precision and \
-           the scale. STRING supports all precision and scale values. If none \
-           of the listed types supports the precision and the scale, the type \
-           supporting the widest range in the specified list is picked, and if \
-           a value exceeds the supported range when reading the data, an error \
-           will be thrown. Example: Suppose the value of this field is \
-           \\[\"NUMERIC\", \"BIGNUMERIC\"\\]. If (precision,scale) is: * \
-           (38,9) -> NUMERIC; * (39,9) -> BIGNUMERIC (NUMERIC cannot hold 30 \
-           integer digits); * (38,10) -> BIGNUMERIC (NUMERIC cannot hold 10 \
-           fractional digits); * (76,38) -> BIGNUMERIC; * (77,38) -> \
-           BIGNUMERIC (error if value exceeds supported range). This field \
-           cannot contain duplicate types. The order of the types in this \
-           field is ignored. For example, \\[\"BIGNUMERIC\", \"NUMERIC\"\\] is \
-           the same as \\[\"NUMERIC\", \"BIGNUMERIC\"\\] and NUMERIC always \
-           takes precedence over BIGNUMERIC. Defaults to \\[\"NUMERIC\", \
-           \"STRING\"\\] for ORC and \\[\"NUMERIC\"\\] for the other file \
-           formats."]
+        (** Defines the list of possible SQL data types to which the source decimal values are converted. This list and the precision and the scale parameters of the decimal field determine the target type. In the order of NUMERIC, BIGNUMERIC, and STRING, a type is picked if it is in the specified list and if it supports the precision and the scale. STRING supports all precision and scale values. If none of the listed types supports the precision and the scale, the type supporting the widest range in the specified list is picked, and if a value exceeds the supported range when reading the data, an error will be thrown. Example: Suppose the value of this field is \["NUMERIC", "BIGNUMERIC"\]. If (precision,scale) is: * (38,9) -> NUMERIC; * (39,9) -> BIGNUMERIC (NUMERIC cannot hold 30 integer digits); * (38,10) -> BIGNUMERIC (NUMERIC cannot hold 10 fractional digits); * (76,38) -> BIGNUMERIC; * (77,38) -> BIGNUMERIC (error if value exceeds supported range). This field cannot contain duplicate types. The order of the types in this field is ignored. For example, \["BIGNUMERIC", "NUMERIC"\] is the same as \["NUMERIC", "BIGNUMERIC"\] and NUMERIC always takes precedence over BIGNUMERIC. Defaults to \["NUMERIC", "STRING"\] for ORC and \["NUMERIC"\] for the other file formats. *)
     destination_encryption_configuration :
       Schemas_3602571c.Encryption_configuration.t option;
         (** Custom encryption configuration (e.g., Cloud KMS keys) *)
@@ -1355,17 +1332,7 @@ module Job_configuration_load : sig
     encoding : string option;
         (** Optional. The character encoding of the data. The supported values are UTF-8, ISO-8859-1, UTF-16BE, UTF-16LE, UTF-32BE, and UTF-32LE. The default value is UTF-8. BigQuery decodes the data after the raw, binary data has been split using the values of the [quote] and [fieldDelimiter] properties. If you don't specify an encoding, or if you specify a UTF-8 encoding when the CSV file is not UTF-8 encoded, BigQuery attempts to convert the data to UTF-8. Generally, your data loads successfully, but it may not match byte-for-byte what you expect. To avoid this, specify the correct encoding by using the [--encoding] flag. If BigQuery can't convert a character other than the ASCII [0] character, BigQuery converts the character to the standard Unicode replacement character: �. *)
     field_delimiter : string option;
-        [@ocaml.doc
-          "Optional. The separator character for fields in a CSV file. The \
-           separator is interpreted as a single byte. For files encoded in \
-           ISO-8859-1, any single character can be used as a separator. For \
-           files encoded in UTF-8, characters represented in decimal range \
-           1-127 (U+0001-U+007F) can be used without any modification. UTF-8 \
-           characters encoded with multiple bytes (i.e. U+0080 and above) will \
-           have only the first byte used for separating fields. The remaining \
-           bytes will be treated as a part of the field. BigQuery also \
-           supports the escape sequence \"\\\\t\" (U+0009) to specify a tab \
-           separator. The default value is comma (\",\", U+002C)."]
+        (** Optional. The separator character for fields in a CSV file. The separator is interpreted as a single byte. For files encoded in ISO-8859-1, any single character can be used as a separator. For files encoded in UTF-8, characters represented in decimal range 1-127 (U+0001-U+007F) can be used without any modification. UTF-8 characters encoded with multiple bytes (i.e. U+0080 and above) will have only the first byte used for separating fields. The remaining bytes will be treated as a part of the field. BigQuery also supports the escape sequence "\\t" (U+0009) to specify a tab separator. The default value is comma (",", U+002C). *)
     file_set_spec_type : Job_configuration_load_file_set_spec_type.t option;
         (** Optional. Specifies how source URIs are interpreted for constructing the file set to load. By default, source URIs are expanded against the underlying storage. You can also specify manifest files to control how the file set is constructed. This option is only applicable to object storage systems. *)
     hive_partitioning_options :
@@ -1378,32 +1345,15 @@ module Job_configuration_load : sig
     max_bad_records : int option;
         (** Optional. The maximum number of bad records that BigQuery can ignore when running the job. If the number of bad records exceeds this value, an invalid error is returned in the job result. The default value is 0, which requires that all records are valid. This is only supported for CSV and NEWLINE_DELIMITED_JSON file formats. *)
     null_marker : string option;
-        [@ocaml.doc
-          "Optional. Specifies a string that represents a null value in a CSV \
-           file. For example, if you specify \"\\\\N\", BigQuery interprets \
-           \"\\\\N\" as a null value when loading a CSV file. The default \
-           value is the empty string. If you set this property to a custom \
-           value, BigQuery throws an error if an empty string is present for \
-           all data types except for STRING and BYTE. For STRING and BYTE \
-           columns, BigQuery interprets the empty string as an empty value."]
+        (** Optional. Specifies a string that represents a null value in a CSV file. For example, if you specify "\\N", BigQuery interprets "\\N" as a null value when loading a CSV file. The default value is the empty string. If you set this property to a custom value, BigQuery throws an error if an empty string is present for all data types except for STRING and BYTE. For STRING and BYTE columns, BigQuery interprets the empty string as an empty value. *)
     null_markers : string list option;
         (** Optional. A list of strings represented as SQL NULL value in a CSV file. null_marker and null_markers can't be set at the same time. If null_marker is set, null_markers has to be not set. If null_markers is set, null_marker has to be not set. If both null_marker and null_markers are set at the same time, a user error would be thrown. Any strings listed in null_markers, including empty string would be interpreted as SQL NULL. This applies to all column types. *)
     parquet_options : Schemas_849f0641.Parquet_options.t option;
         (** Optional. Additional properties to set if sourceFormat is set to PARQUET. *)
     preserve_ascii_control_characters : bool option;
-        [@ocaml.doc
-          "Optional. When sourceFormat is set to \"CSV\", this indicates \
-           whether the embedded ASCII control characters (the first 32 \
-           characters in the ASCII-table, from '\\\\x00' to '\\\\x1F') are \
-           preserved."]
+        (** Optional. When sourceFormat is set to "CSV", this indicates whether the embedded ASCII control characters (the first 32 characters in the ASCII-table, from '\\x00' to '\\x1F') are preserved. *)
     projection_fields : string list option;
-        [@ocaml.doc
-          "If sourceFormat is set to \"DATASTORE_BACKUP\", indicates which \
-           entity properties to load into BigQuery from a Cloud Datastore \
-           backup. Property names are case sensitive and must be top-level \
-           properties. If no properties are specified, BigQuery loads all \
-           properties. If any named property isn't found in the Cloud \
-           Datastore backup, an invalid error is returned in the job result."]
+        (** If sourceFormat is set to "DATASTORE_BACKUP", indicates which entity properties to load into BigQuery from a Cloud Datastore backup. Property names are case sensitive and must be top-level properties. If no properties are specified, BigQuery loads all properties. If any named property isn't found in the Cloud Datastore backup, an invalid error is returned in the job result. *)
     quote : string option;
         [@ocaml.doc
           "Optional. The value that is used to quote data sections in a CSV \
@@ -1424,10 +1374,7 @@ module Job_configuration_load : sig
     schema : Schemas_849f0641.Table_schema.t option;
         (** Optional. The schema for the destination table. The schema can be omitted if the destination table already exists, or if you're loading data from Google Cloud Datastore. *)
     schema_inline : string option;
-        [@ocaml.doc
-          "\\[Deprecated\\] The inline schema. For CSV schemas, specify as \
-           \"Field1:Type1\\[,Field2:Type2\\]*\". For example, \"foo:STRING, \
-           bar:INTEGER, baz:FLOAT\"."]
+        (** \[Deprecated\] The inline schema. For CSV schemas, specify as "Field1:Type1\[,Field2:Type2\]*". For example, "foo:STRING, bar:INTEGER, baz:FLOAT". *)
     schema_inline_format : string option;
         (** \[Deprecated\] The format of the schemaInline property. *)
     schema_update_options : string list option;
@@ -1437,12 +1384,7 @@ module Job_configuration_load : sig
     source_column_match : Job_configuration_load_source_column_match.t option;
         (** Optional. Controls the strategy used to match loaded columns to the schema. If not set, a sensible default is chosen based on how the schema is provided. If autodetect is used, then columns are matched by name. Otherwise, columns are matched by position. This is done to keep the behavior backward-compatible. *)
     source_format : string option;
-        [@ocaml.doc
-          "Optional. The format of the data files. For CSV files, specify \
-           \"CSV\". For datastore backups, specify \"DATASTORE_BACKUP\". For \
-           newline-delimited JSON, specify \"NEWLINE_DELIMITED_JSON\". For \
-           Avro, specify \"AVRO\". For parquet, specify \"PARQUET\". For orc, \
-           specify \"ORC\". The default value is CSV."]
+        (** Optional. The format of the data files. For CSV files, specify "CSV". For datastore backups, specify "DATASTORE_BACKUP". For newline-delimited JSON, specify "NEWLINE_DELIMITED_JSON". For Avro, specify "AVRO". For parquet, specify "PARQUET". For orc, specify "ORC". The default value is CSV. *)
     source_uris : string list option;
         (** \[Required\] The fully-qualified URIs that point to your data in Google Cloud. For Google Cloud Storage URIs: Each URI can contain one '{e ' wildcard character and it must come after the 'bucket' name. Size limits related to load jobs apply to external data sources. For Google Cloud Bigtable URIs: Exactly one URI can be specified and it has be a fully specified and valid HTTPS URL for a Google Cloud Bigtable table. For Google Cloud Datastore backups: Exactly one URI can be specified. Also, the '}' wildcard character is not allowed. *)
     time_format : string option;
@@ -1456,11 +1398,7 @@ module Job_configuration_load : sig
     timestamp_target_precision : int list option;
         (** Precisions (maximum number of total digits in base 10) for seconds of TIMESTAMP types that are allowed to the destination table for autodetection mode. Available for the formats: CSV, PARQUET, AVRO, and Iceberg External Table. Possible values include: Not Specified, \[\], or \[6\]: timestamp(6) for all auto detected TIMESTAMP columns \[6, 12\]: timestamp(6) for all auto detected TIMESTAMP columns that have less than 6 digits of subseconds. timestamp(12) for all auto detected TIMESTAMP columns that have more than 6 digits of subseconds. \[12\]: timestamp(12) for all auto detected TIMESTAMP columns. The order of the elements in this array is ignored. Inputs that have higher precision than the highest target precision in this array will be truncated. *)
     use_avro_logical_types : bool option;
-        [@ocaml.doc
-          "Optional. If sourceFormat is set to \"AVRO\", indicates whether to \
-           interpret logical types as the corresponding BigQuery data type \
-           (for example, TIMESTAMP), instead of using the raw type (for \
-           example, INTEGER)."]
+        (** Optional. If sourceFormat is set to "AVRO", indicates whether to interpret logical types as the corresponding BigQuery data type (for example, TIMESTAMP), instead of using the raw type (for example, INTEGER). *)
     write_disposition : string option;
         (** Optional. Specifies the action that occurs if the destination table already exists. The following values are supported: * WRITE_TRUNCATE: If the table already exists, BigQuery overwrites the data, removes the constraints and uses the schema from the load job. * WRITE_TRUNCATE_DATA: If the table already exists, BigQuery overwrites the data, but keeps the constraints and schema of the existing table. * WRITE_APPEND: If the table already exists, BigQuery appends the data to the table. * WRITE_EMPTY: If the table already exists and contains data, a 'duplicate' error is returned in the job result. The default value is WRITE_APPEND. Each action is atomic and only occurs if BigQuery is able to complete the job successfully. Creation, truncation and append actions occur as one atomic update upon job completion. *)
   }
@@ -1648,6 +1586,9 @@ module Query_parameter : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Determines which statement in the script represents the "key result", used to populate the schema and query results of the script job. Default is LAST.
+
+@canonical Gcloud_bigquery_v2.Script_options_key_result_statement *)
 module Script_options_key_result_statement : sig
   type t =
     | KEY_RESULT_STATEMENT_KIND_UNSPECIFIED  (** Default value. *)
@@ -1664,11 +1605,6 @@ module Script_options_key_result_statement : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Determines which statement in the script represents the \"key result\", \
-   used to populate the schema and query results of the script job. Default is \
-   LAST.\n\n\
-   @canonical Gcloud_bigquery_v2.Script_options_key_result_statement"]
 
 (** Options related to script execution.
 
@@ -1676,10 +1612,7 @@ end
 module Script_options : sig
   type t = {
     key_result_statement : Script_options_key_result_statement.t option;
-        [@ocaml.doc
-          "Determines which statement in the script represents the \"key \
-           result\", used to populate the schema and query results of the \
-           script job. Default is LAST."]
+        (** Determines which statement in the script represents the "key result", used to populate the schema and query results of the script job. Default is LAST. *)
     statement_byte_budget : int64 option;
         (** Limit on the number of bytes billed per statement. Exceeding this budget results in an error. *)
     statement_timeout_ms : int64 option;
@@ -1771,11 +1704,7 @@ module Job_configuration_query : sig
     secure_context : Secure_context.t option;
         (** Optional. A set of key-value pairs representing the secure context. This can be used to pass sensitive or context-specific information. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of a query. *)
     system_variables : System_variables.t option;
-        [@ocaml.doc
-          "Output only. System variables for GoogleSQL queries. A system \
-           variable is output if the variable is settable and its value \
-           differs from the system default. \"\\@\\@\" prefix is not included \
-           in the name of the System variables."]
+        (** Output only. System variables for GoogleSQL queries. A system variable is output if the variable is settable and its value differs from the system default. "\@\@" prefix is not included in the name of the System variables. *)
     table_definitions :
       Schemas_849f0641.External_data_configuration.t Gcloud_runtime.String_map.t
       option;
@@ -2650,9 +2579,7 @@ end
 module Job_statistics2_reservation_usage_item : sig
   type t = {
     name : string option;
-        [@ocaml.doc
-          "Reservation name or \"unreserved\" for on-demand resource usage and \
-           multi-statement queries."]
+        (** Reservation name or "unreserved" for on-demand resource usage and multi-statement queries. *)
     slot_ms : int64 option;
         (** Total slot milliseconds used by the reservation for a particular job. *)
   }

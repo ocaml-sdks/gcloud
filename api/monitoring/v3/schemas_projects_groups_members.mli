@@ -10,11 +10,7 @@ module List_group_members_response : sig
     members : Schemas_6073d4c7.Monitored_resource.t list;
         (** A set of monitored resources in the group. *)
     next_page_token : string;
-        [@ocaml.doc
-          "If there are more results than have been returned, then this field \
-           is set to a non-empty value. To see the additional results, use \
-           that value as page_token in the next call to this method. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** If there are more results than have been returned, then this field is set to a non-empty value. To see the additional results, use that value as page_token in the next call to this method. Absent or null in a response: [""], as an empty value. *)
     total_size : int;  (** The total number of elements matching this request. *)
   }
 

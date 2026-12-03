@@ -55,36 +55,19 @@ module Dataset_access_item : sig
     dataset : Dataset_access_entry.t option;
         (** \[Pick one\] A grant authorizing all resources of a particular type in a particular dataset access to this dataset. Only views are supported for now. The role field is not required when this field is set. If that dataset is deleted and re-created, its access needs to be granted again via an update operation. *)
     domain : string option;
-        [@ocaml.doc
-          "\\[Pick one\\] A domain to grant access to. Any users signed in \
-           with the domain specified will be granted the specified access. \
-           Example: \"example.com\". Maps to IAM policy member \
-           \"domain:DOMAIN\"."]
+        (** \[Pick one\] A domain to grant access to. Any users signed in with the domain specified will be granted the specified access. Example: "example.com". Maps to IAM policy member "domain:DOMAIN". *)
     group_by_email : string option;
-        [@ocaml.doc
-          "\\[Pick one\\] An email address of a Google Group to grant access \
-           to. Maps to IAM policy member \"group:GROUP\"."]
+        (** \[Pick one\] An email address of a Google Group to grant access to. Maps to IAM policy member "group:GROUP". *)
     iam_member : string option;
         (** \[Pick one\] Some other type of member that appears in the IAM Policy but isn't a user, group, domain, or special group. *)
     role : string option;
-        [@ocaml.doc
-          "An IAM role ID that should be granted to the user, group, or domain \
-           specified in this access entry. The following legacy mappings will \
-           be applied: * [OWNER]: [roles/bigquery.dataOwner] * [WRITER]: \
-           [roles/bigquery.dataEditor] * [READER]: [roles/bigquery.dataViewer] \
-           This field will accept any of the above formats, but will return \
-           only the legacy format. For example, if you set this field to \
-           \"roles/bigquery.dataOwner\", it will be returned back as \
-           \"OWNER\"."]
+        (** An IAM role ID that should be granted to the user, group, or domain specified in this access entry. The following legacy mappings will be applied: * [OWNER]: [roles/bigquery.dataOwner] * [WRITER]: [roles/bigquery.dataEditor] * [READER]: [roles/bigquery.dataViewer] This field will accept any of the above formats, but will return only the legacy format. For example, if you set this field to "roles/bigquery.dataOwner", it will be returned back as "OWNER". *)
     routine : Schemas_ac82f699.Routine_reference.t option;
         (** \[Pick one\] A routine from a different dataset to grant access to. Queries executed against that routine will have read access to views/tables/routines in this dataset. Only UDF is supported for now. The role field is not required when this field is set. If that routine is updated by any user, access to the routine needs to be granted again via an update operation. *)
     special_group : string option;
         (** \[Pick one\] A special group to grant access to. Possible values include: * projectOwners: Owners of the enclosing project. * projectReaders: Readers of the enclosing project. * projectWriters: Writers of the enclosing project. * allAuthenticatedUsers: All authenticated BigQuery users. Maps to similarly-named IAM members. *)
     user_by_email : string option;
-        [@ocaml.doc
-          "\\[Pick one\\] An email address of a user to grant access to. For \
-           example: fred\\@example.com. Maps to IAM policy member \
-           \"user:EMAIL\" or \"serviceAccount:EMAIL\"."]
+        (** \[Pick one\] An email address of a user to grant access to. For example: fred\@example.com. Maps to IAM policy member "user:EMAIL" or "serviceAccount:EMAIL". *)
     view : Schemas_3602571c.Table_reference.t option;
         (** \[Pick one\] A view from a different dataset to grant access to. Queries executed against that view will have read access to views/tables/routines in this dataset. The role field is not required when this field is set. If that view is updated by any user, access to the view needs to be granted again via an update operation. *)
   }
@@ -324,20 +307,11 @@ module Replica : sig
     creation_time : Ptime.t option;
         (** Output only. The timestamp when the replica was created. For any dataset's first replica, this should be set to the dataset's creation_time. *)
     failover_reservation_uri : string option;
-        [@ocaml.doc
-          "Output only. Failover reservation ID for the replica's region if \
-           this replica is used for DR. Fully-qualified format, e.g. \
-           \"projects/some-project/locations/US/reservations/some-reservation\" \
-           The location portion of the format is upper case if \"US\" or \
-           \"EU\", otherwise a lower case cloud region like \
-           \"asia-northeast1\"."]
+        (** Output only. Failover reservation ID for the replica's region if this replica is used for DR. Fully-qualified format, e.g. "projects/some-project/locations/US/reservations/some-reservation" The location portion of the format is upper case if "US" or "EU", otherwise a lower case cloud region like "asia-northeast1". *)
     id : string option;
         (** Required. The user-visible string identifier for this dataset replica. This is generally named after the region. *)
     location : string option;
-        [@ocaml.doc
-          "Required. The logical bigquery region where this replica is \
-           located. This is upper case if \"US\" or \"EU\", otherwise a lower \
-           case cloud region like \"asia-northeast1\"."]
+        (** Required. The logical bigquery region where this replica is located. This is upper case if "US" or "EU", otherwise a lower case cloud region like "asia-northeast1". *)
     primary_assignment_completion_time : Ptime.t option;
         (** Output only. After a new primary assignment is made, this is the time that the dataset's data has been fully replicated to the replica, and after which the system will use current reads in the new primary replica. *)
     primary_assignment_time : Ptime.t option;
@@ -392,13 +366,9 @@ end
 module Dataset_tags_item : sig
   type t = {
     tag_key : string option;
-        [@ocaml.doc
-          "Required. The namespaced friendly name of the tag key, e.g. \
-           \"12345/environment\" where 12345 is org id."]
+        (** Required. The namespaced friendly name of the tag key, e.g. "12345/environment" where 12345 is org id. *)
     tag_value : string option;
-        [@ocaml.doc
-          "Required. The friendly short name of the tag value, e.g. \
-           \"production\"."]
+        (** Required. The friendly short name of the tag value, e.g. "production". *)
   }
 
   val jsont : t Jsont.t
@@ -465,15 +435,7 @@ module Dataset : sig
     replicas : Replica.t list option;
         (** Optional. The list of replicas in a cross region replicated or disaster recovery dataset. *)
     resource_tags : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Optional. The {{:https://cloud.google.com/bigquery/docs/tags} tags} \
-           attached to this dataset. Tag keys are globally unique. Tag key is \
-           expected to be in the namespaced format, for example \
-           \"123456789012/environment\" where 123456789012 is the ID of the \
-           parent organization or project resource for this tag key. Tag value \
-           is expected to be the short name, for example \"Production\". See \
-           {{:https://cloud.google.com/iam/docs/tags-access-control#definitions} \
-           Tag definitions} for more details."]
+        (** Optional. The {{:https://cloud.google.com/bigquery/docs/tags} tags} attached to this dataset. Tag keys are globally unique. Tag key is expected to be in the namespaced format, for example "123456789012/environment" where 123456789012 is the ID of the parent organization or project resource for this tag key. Tag value is expected to be the short name, for example "Production". See {{:https://cloud.google.com/iam/docs/tags-access-control#definitions} Tag definitions} for more details. *)
     restrictions : Schemas_fc39c3ae.Restriction_config.t option;
         (** Optional. Output only. Restriction config for all tables and dataset. If set, restrict certain accesses on the dataset and all its tables based on the config. See {{:https://cloud.google.com/bigquery/docs/analytics-hub-introduction#data_egress} Data egress} for more details. *)
     satisfies_pzi : bool option;  (** Output only. Reserved for future use. *)
@@ -585,9 +547,7 @@ module Dataset_list_datasets_item : sig
     id : string option;
         (** The fully-qualified, unique, opaque ID of the dataset. *)
     kind : string option;
-        [@ocaml.doc
-          "The resource type. This property always returns the value \
-           \"bigquery#dataset\""]
+        (** The resource type. This property always returns the value "bigquery#dataset" *)
     labels : string Gcloud_runtime.String_map.t option;
         (** The labels associated with this dataset. You can use these to organize and group your datasets. *)
     location : string option;
@@ -624,17 +584,11 @@ module Dataset_list : sig
     etag : string option;
         (** Output only. A hash value of the results page. You can use this property to determine if the page has changed since the last request. *)
     kind : string option;
-        [@ocaml.doc
-          "Output only. The resource type. This property always returns the \
-           value \"bigquery#datasetList\" Default: [bigquery#datasetList]."]
+        (** Output only. The resource type. This property always returns the value "bigquery#datasetList" Default: [bigquery#datasetList]. *)
     next_page_token : string option;
         (** A token that can be used to request the next results page. This property is omitted on the final results page. *)
     unreachable : string list option;
-        [@ocaml.doc
-          "A list of skipped locations that were unreachable. For more \
-           information about BigQuery locations, see: \
-           https://cloud.google.com/bigquery/docs/locations. Example: \
-           \"europe-west5\""]
+        (** A list of skipped locations that were unreachable. For more information about BigQuery locations, see: https://cloud.google.com/bigquery/docs/locations. Example: "europe-west5" *)
   }
 
   val jsont : t Jsont.t

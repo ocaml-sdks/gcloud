@@ -17,24 +17,19 @@ val create :
     .t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Creates a new WorkloadIdentityPoolNamespace in a WorkloadIdentityPool.\n\n\
-   {b Request:} [POST /v1/{parent}/namespaces]\n\n\
-   {b Method:} \
-   [iam.projects.locations.workloadIdentityPools.namespaces.create].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   {b Long-running operation:} its result is JSON (no annotation gives its \
-   type; see [Gcloud_runtime.Operation.with_result]): wait for it with a \
-   runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The parent resource to create the namespace in. The \
-   only supported location is [global]. Pattern: \
-   [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$].\n\n\
-   @param workload_identity_pool_namespace_id Required. The ID to use for the \
-   namespace. This value must: * contain at most 63 characters * contain only \
-   lowercase alphanumeric characters or [-] * start with an alphanumeric \
-   character * end with an alphanumeric character The prefix \"gcp-\" will be \
-   reserved for future uses."]
+(** Creates a new WorkloadIdentityPoolNamespace in a WorkloadIdentityPool.
+
+{b Request:} [POST /v1/{parent}/namespaces]
+
+{b Method:} [iam.projects.locations.workloadIdentityPools.namespaces.create].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The parent resource to create the namespace in. The only supported location is [global]. Pattern: [^projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$].
+
+@param workload_identity_pool_namespace_id Required. The ID to use for the namespace. This value must: * contain at most 63 characters * contain only lowercase alphanumeric characters or [-] * start with an alphanumeric character * end with an alphanumeric character The prefix "gcp-" will be reserved for future uses. *)
 
 val delete :
   name:string -> unit -> Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op

@@ -10,55 +10,27 @@
 
 val get_cmek_settings :
   name:string -> unit -> Schemas_8b329916.Cmek_settings.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets the Logging CMEK settings for the given resource.Note: CMEK for the \
-   Log Router can be configured for Google Cloud projects, folders, \
-   organizations, and billing accounts. Once configured for an organization, \
-   it applies to all projects and folders in the Google Cloud organization.See \
-   Configure CMEK for Cloud Logging \
-   (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) for \
-   more information.\n\n\
-   {b Request:} [GET /v2/{name}/cmekSettings]\n\n\
-   {b Method:} [logging.getCmekSettings].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   @param name Required. The resource for which to retrieve CMEK settings. \
-   \"projects/\\[PROJECT_ID\\]/cmekSettings\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/cmekSettings\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/cmekSettings\" \
-   \"folders/\\[FOLDER_ID\\]/cmekSettings\" For \
-   example:\"organizations/12345/cmekSettings\"Note: CMEK for the Log Router \
-   can be configured for Google Cloud projects, folders, organizations, and \
-   billing accounts. Once configured for an organization, it applies to all \
-   projects and folders in the Google Cloud organization. Pattern: \
-   [^[^/]+/[^/]+$]."]
+(** Gets the Logging CMEK settings for the given resource.Note: CMEK for the Log Router can be configured for Google Cloud projects, folders, organizations, and billing accounts. Once configured for an organization, it applies to all projects and folders in the Google Cloud organization.See Configure CMEK for Cloud Logging (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) for more information.
+
+{b Request:} [GET /v2/{name}/cmekSettings]
+
+{b Method:} [logging.getCmekSettings].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+@param name Required. The resource for which to retrieve CMEK settings. "projects/\[PROJECT_ID\]/cmekSettings" "organizations/\[ORGANIZATION_ID\]/cmekSettings" "billingAccounts/\[BILLING_ACCOUNT_ID\]/cmekSettings" "folders/\[FOLDER_ID\]/cmekSettings" For example:"organizations/12345/cmekSettings"Note: CMEK for the Log Router can be configured for Google Cloud projects, folders, organizations, and billing accounts. Once configured for an organization, it applies to all projects and folders in the Google Cloud organization. Pattern: [^[^/]+/[^/]+$]. *)
 
 val get_settings :
   name:string -> unit -> Schemas_e5644a69.Settings.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets the settings for the given resource.Note: Settings can be retrieved \
-   for Google Cloud projects, folders, organizations, and billing accounts.See \
-   View default resource settings for Logging \
-   (https://docs.cloud.google.com/logging/docs/default-settings#view-org-settings) \
-   for more information.\n\n\
-   {b Request:} [GET /v2/{name}/settings]\n\n\
-   {b Method:} [logging.getSettings].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   @param name Required. The resource for which to retrieve settings. \
-   \"projects/\\[PROJECT_ID\\]/settings\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/settings\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/settings\" \
-   \"folders/\\[FOLDER_ID\\]/settings\" For \
-   example:\"organizations/12345/settings\"Note: Settings can be retrieved for \
-   Google Cloud projects, folders, organizations, and billing accounts. \
-   Pattern: [^[^/]+/[^/]+$]."]
+(** Gets the settings for the given resource.Note: Settings can be retrieved for Google Cloud projects, folders, organizations, and billing accounts.See View default resource settings for Logging (https://docs.cloud.google.com/logging/docs/default-settings#view-org-settings) for more information.
+
+{b Request:} [GET /v2/{name}/settings]
+
+{b Method:} [logging.getSettings].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+@param name Required. The resource for which to retrieve settings. "projects/\[PROJECT_ID\]/settings" "organizations/\[ORGANIZATION_ID\]/settings" "billingAccounts/\[BILLING_ACCOUNT_ID\]/settings" "folders/\[FOLDER_ID\]/settings" For example:"organizations/12345/settings"Note: Settings can be retrieved for Google Cloud projects, folders, organizations, and billing accounts. Pattern: [^[^/]+/[^/]+$]. *)
 
 val update_cmek_settings :
   name:string ->
@@ -66,35 +38,17 @@ val update_cmek_settings :
   body:Schemas_8b329916.Cmek_settings.t ->
   unit ->
   Schemas_8b329916.Cmek_settings.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates the Log Router CMEK settings for the given resource.Note: CMEK for \
-   the Log Router can currently only be configured for Google Cloud \
-   organizations. Once configured, it applies to all projects and folders in \
-   the Google Cloud organization.UpdateCmekSettings fails when any of the \
-   following are true: The value of kms_key_name is invalid. The associated \
-   service account doesn't have the required \
-   roles/cloudkms.cryptoKeyEncrypterDecrypter role assigned for the key. \
-   Access to the key is disabled.See Configure CMEK for Cloud Logging \
-   (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) for \
-   more information.\n\n\
-   {b Request:} [PATCH /v2/{name}/cmekSettings]\n\n\
-   {b Method:} [logging.updateCmekSettings].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param name Required. The resource name for the CMEK settings to update. \
-   \"projects/\\[PROJECT_ID\\]/cmekSettings\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/cmekSettings\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/cmekSettings\" \
-   \"folders/\\[FOLDER_ID\\]/cmekSettings\" For \
-   example:\"organizations/12345/cmekSettings\"Note: CMEK for the Log Router \
-   can currently only be configured for Google Cloud organizations. Once \
-   configured, it applies to all projects and folders in the Google Cloud \
-   organization. Pattern: [^[^/]+/[^/]+$].\n\n\
-   @param update_mask Optional. Field mask identifying which fields from \
-   cmek_settings should be updated. A field will be overwritten if and only if \
-   it is in the update mask. Output only fields cannot be updated.See \
-   FieldMask for more information.For example: \"updateMask=kmsKeyName\""]
+(** Updates the Log Router CMEK settings for the given resource.Note: CMEK for the Log Router can currently only be configured for Google Cloud organizations. Once configured, it applies to all projects and folders in the Google Cloud organization.UpdateCmekSettings fails when any of the following are true: The value of kms_key_name is invalid. The associated service account doesn't have the required roles/cloudkms.cryptoKeyEncrypterDecrypter role assigned for the key. Access to the key is disabled.See Configure CMEK for Cloud Logging (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) for more information.
+
+{b Request:} [PATCH /v2/{name}/cmekSettings]
+
+{b Method:} [logging.updateCmekSettings].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param name Required. The resource name for the CMEK settings to update. "projects/\[PROJECT_ID\]/cmekSettings" "organizations/\[ORGANIZATION_ID\]/cmekSettings" "billingAccounts/\[BILLING_ACCOUNT_ID\]/cmekSettings" "folders/\[FOLDER_ID\]/cmekSettings" For example:"organizations/12345/cmekSettings"Note: CMEK for the Log Router can currently only be configured for Google Cloud organizations. Once configured, it applies to all projects and folders in the Google Cloud organization. Pattern: [^[^/]+/[^/]+$].
+
+@param update_mask Optional. Field mask identifying which fields from cmek_settings should be updated. A field will be overwritten if and only if it is in the update mask. Output only fields cannot be updated.See FieldMask for more information.For example: "updateMask=kmsKeyName" *)
 
 val update_settings :
   name:string ->
@@ -102,28 +56,14 @@ val update_settings :
   body:Schemas_e5644a69.Settings.t ->
   unit ->
   Schemas_e5644a69.Settings.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates the settings for the given resource. This method applies to all \
-   feature configurations for organization and folders.UpdateSettings fails \
-   when any of the following are true: The value of storage_location either \
-   isn't supported by Logging or violates the location OrgPolicy. The \
-   default_sink_config field is set, but it has an unspecified filter write \
-   mode. The value of kms_key_name is invalid. The associated service account \
-   doesn't have the required roles/cloudkms.cryptoKeyEncrypterDecrypter role \
-   assigned for the key. Access to the key is disabled.See Configure default \
-   settings for organizations and folders \
-   (https://docs.cloud.google.com/logging/docs/default-settings) for more \
-   information.\n\n\
-   {b Request:} [PATCH /v2/{name}/settings]\n\n\
-   {b Method:} [logging.updateSettings].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param name Required. The resource name for the settings to update. \
-   \"organizations/\\[ORGANIZATION_ID\\]/settings\" \
-   \"folders/\\[FOLDER_ID\\]/settings\" For \
-   example:\"organizations/12345/settings\" Pattern: [^[^/]+/[^/]+$].\n\n\
-   @param update_mask Optional. Field mask identifying which fields from \
-   settings should be updated. A field will be overwritten if and only if it \
-   is in the update mask. Output only fields cannot be updated.See FieldMask \
-   for more information.For example: \"updateMask=kmsKeyName\""]
+(** Updates the settings for the given resource. This method applies to all feature configurations for organization and folders.UpdateSettings fails when any of the following are true: The value of storage_location either isn't supported by Logging or violates the location OrgPolicy. The default_sink_config field is set, but it has an unspecified filter write mode. The value of kms_key_name is invalid. The associated service account doesn't have the required roles/cloudkms.cryptoKeyEncrypterDecrypter role assigned for the key. Access to the key is disabled.See Configure default settings for organizations and folders (https://docs.cloud.google.com/logging/docs/default-settings) for more information.
+
+{b Request:} [PATCH /v2/{name}/settings]
+
+{b Method:} [logging.updateSettings].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param name Required. The resource name for the settings to update. "organizations/\[ORGANIZATION_ID\]/settings" "folders/\[FOLDER_ID\]/settings" For example:"organizations/12345/settings" Pattern: [^[^/]+/[^/]+$].
+
+@param update_mask Optional. Field mask identifying which fields from settings should be updated. A field will be overwritten if and only if it is in the update mask. Output only fields cannot be updated.See FieldMask for more information.For example: "updateMask=kmsKeyName" *)

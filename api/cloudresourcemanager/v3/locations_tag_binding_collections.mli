@@ -13,19 +13,15 @@ val get :
   unit ->
   Schemas_locations_tag_binding_collections.Tag_binding_collection.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns tag bindings directly attached to a GCP resource.\n\n\
-   {b Request:} [GET /v3/{name}]\n\n\
-   {b Method:} [cloudresourcemanager.locations.tagBindingCollections.get].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   @param name Required. The full name of the TagBindingCollection in format: \
-   [locations/{location}/tagBindingCollections/{encoded-full-resource-name}] \
-   where the enoded-full-resource-name is the UTF-8 encoded name of the \
-   resource the TagBindings are bound to. E.g. \
-   \"locations/global/tagBindingCollections/%2f%2fcloudresourcemanager.googleapis.com%2fprojects%2f123\" \
-   Pattern: [^locations/[^/]+/tagBindingCollections/[^/]+$]."]
+(** Returns tag bindings directly attached to a GCP resource.
+
+{b Request:} [GET /v3/{name}]
+
+{b Method:} [cloudresourcemanager.locations.tagBindingCollections.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+@param name Required. The full name of the TagBindingCollection in format: [locations/{location}/tagBindingCollections/{encoded-full-resource-name}] where the enoded-full-resource-name is the UTF-8 encoded name of the resource the TagBindings are bound to. E.g. "locations/global/tagBindingCollections/%2f%2fcloudresourcemanager.googleapis.com%2fprojects%2f123" Pattern: [^locations/[^/]+/tagBindingCollections/[^/]+$]. *)
 
 val patch :
   name:string ->
@@ -33,21 +29,16 @@ val patch :
   body:Schemas_locations_tag_binding_collections.Tag_binding_collection.t ->
   unit ->
   Jsont.json Gcloud_runtime.Operation.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates tag bindings directly attached to a GCP resource. Update_mask can \
-   be kept empty or \"*\".\n\n\
-   {b Request:} [PATCH /v3/{name}]\n\n\
-   {b Method:} [cloudresourcemanager.locations.tagBindingCollections.patch].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   {b Long-running operation:} its result is JSON (no annotation gives its \
-   type; see [Gcloud_runtime.Operation.with_result]): wait for it with a \
-   runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param name Identifier. The name of the TagBindingCollection, following the \
-   convention: \
-   [locations/{location}/tagBindingCollections/{encoded-full-resource-name}] \
-   where the encoded-full-resource-name is the UTF-8 encoded name of the GCP \
-   resource the TagBindings are bound to. \
-   \"locations/global/tagBindingCollections/%2f%2fcloudresourcemanager.googleapis.com%2fprojects%2f123\" \
-   Pattern: [^locations/[^/]+/tagBindingCollections/[^/]+$].\n\n\
-   @param update_mask Optional. An update mask to selectively update fields."]
+(** Updates tag bindings directly attached to a GCP resource. Update_mask can be kept empty or "*".
+
+{b Request:} [PATCH /v3/{name}]
+
+{b Method:} [cloudresourcemanager.locations.tagBindingCollections.patch].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Long-running operation:} its result is JSON (no annotation gives its type; see [Gcloud_runtime.Operation.with_result]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Identifier. The name of the TagBindingCollection, following the convention: [locations/{location}/tagBindingCollections/{encoded-full-resource-name}] where the encoded-full-resource-name is the UTF-8 encoded name of the GCP resource the TagBindings are bound to. "locations/global/tagBindingCollections/%2f%2fcloudresourcemanager.googleapis.com%2fprojects%2f123" Pattern: [^locations/[^/]+/tagBindingCollections/[^/]+$].
+
+@param update_mask Optional. An update mask to selectively update fields. *)

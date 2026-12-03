@@ -49,10 +49,7 @@ module Instance_split : sig
     percent : int;
         (** Specifies percent of the instance split to this Revision. This defaults to zero if unspecified. *)
     revision : string;
-        [@ocaml.doc
-          "Revision to which to assign this portion of instances, if split \
-           allocation is by revision. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Revision to which to assign this portion of instances, if split allocation is by revision. Absent or null in a response: [""], as an empty value. *)
     type_ : Instance_split_type.t;
         (** The allocation type for this instance split. *)
   }
@@ -100,9 +97,7 @@ module Instance_split_status : sig
     percent : int;
         (** Specifies percent of the instance split to this Revision. *)
     revision : string;
-        [@ocaml.doc
-          "Revision to which this instance split is assigned. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Revision to which this instance split is assigned. Absent or null in a response: [""], as an empty value. *)
     type_ : Instance_split_status_type.t;
         (** The allocation type for this instance split. *)
   }
@@ -138,12 +133,7 @@ module Worker_pool_launch_stage : sig
     | GA
         (** GA features are open to all developers and are considered stable and fully qualified for production use. *)
     | DEPRECATED
-        [@ocaml.doc
-          "Deprecated features are scheduled to be shut down and removed. For \
-           more information, see the \"Deprecation Policy\" section of our \
-           {{:https://cloud.google.com/terms/} Terms of Service} and the \
-           {{:https://cloud.google.com/terms/deprecation} Google Cloud \
-           Platform Subject to the Deprecation Policy} documentation."]
+        (** Deprecated features are scheduled to be shut down and removed. For more information, see the "Deprecation Policy" section of our {{:https://cloud.google.com/terms/} Terms of Service} and the {{:https://cloud.google.com/terms/deprecation} Google Cloud Platform Subject to the Deprecation Policy} documentation. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -236,21 +226,13 @@ module Worker_pool_revision_template : sig
     annotations : string Gcloud_runtime.String_map.t;
         (** Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. Cloud Run API v2 does not support annotations with [run.googleapis.com], [cloud.googleapis.com], [serving.knative.dev], or [autoscaling.knative.dev] namespaces, and they will be rejected. All system annotations in v1 now have a corresponding field in v2 WorkerPoolRevisionTemplate. This field follows Kubernetes annotations' namespacing, limits, and rules. *)
     client : string;
-        [@ocaml.doc
-          "Optional. Arbitrary identifier for the API client. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Optional. Arbitrary identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     client_version : string;
-        [@ocaml.doc
-          "Optional. Arbitrary version identifier for the API client. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Optional. Arbitrary version identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     containers : Schemas_21b6faff.Container.t list;
         (** Holds list of the containers that defines the unit of execution for this Revision. *)
     encryption_key : string;
-        [@ocaml.doc
-          "A reference to a customer managed encryption key (CMEK) to use to \
-           encrypt this container image. For more information, go to \
-           https://cloud.google.com/run/docs/securing/using-cmek Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** A reference to a customer managed encryption key (CMEK) to use to encrypt this container image. For more information, go to https://cloud.google.com/run/docs/securing/using-cmek Absent or null in a response: [""], as an empty value. *)
     encryption_key_revocation_action :
       Worker_pool_revision_template_encryption_key_revocation_action.t;
         (** Optional. The action to take if the encryption key is revoked. *)
@@ -263,20 +245,11 @@ module Worker_pool_revision_template : sig
     node_selector : Schemas_21b6faff.Node_selector.t option;
         (** Optional. The node selector for the revision template. *)
     revision : string;
-        [@ocaml.doc
-          "Optional. The unique name for the revision. If this field is \
-           omitted, it will be automatically generated based on the WorkerPool \
-           name. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. The unique name for the revision. If this field is omitted, it will be automatically generated based on the WorkerPool name. Absent or null in a response: [""], as an empty value. *)
     sandboxes : Schemas_21b6faff.Sandbox_configuration.t option;
         (** Optional. Configuration for sandboxes. *)
     service_account : string;
-        [@ocaml.doc
-          "Optional. Email address of the IAM service account associated with \
-           the revision of the service. The service account represents the \
-           identity of the running revision, and determines what permissions \
-           the revision has. If not provided, the revision will use the \
-           project's default service account. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. Email address of the IAM service account associated with the revision of the service. The service account represents the identity of the running revision, and determines what permissions the revision has. If not provided, the revision will use the project's default service account. Absent or null in a response: [""], as an empty value. *)
     service_mesh : Schemas_1b456f2a.Service_mesh.t option;
         (** Optional. Enables service mesh connectivity. *)
     volumes : Schemas_21b6faff.Volume.t list;
@@ -321,20 +294,14 @@ module Worker_pool : sig
     binary_authorization : Schemas_409d9a5d.Binary_authorization.t option;
         (** Optional. Settings for the Binary Authorization feature. *)
     client : string;
-        [@ocaml.doc
-          "Arbitrary identifier for the API client. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Arbitrary identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     client_version : string;
-        [@ocaml.doc
-          "Arbitrary version identifier for the API client. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Arbitrary version identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     conditions : Schemas_21b6faff.Condition.t list;
         (** Output only. The Conditions of all other associated sub-resources. They contain additional diagnostics information in case the WorkerPool does not reach its Serving state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     create_time : Ptime.t option;  (** Output only. The creation time. *)
     creator : string;
-        [@ocaml.doc
-          "Output only. Email address of the authenticated creator. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. Email address of the authenticated creator. Absent or null in a response: [""], as an empty value. *)
     custom_audiences : string list;
         (** Deprecated: Not supported, and ignored by Cloud Run.
 
@@ -342,15 +309,9 @@ module Worker_pool : sig
     delete_time : Ptime.t option;
         (** Output only. The deletion time. It is only populated as a response to a Delete request. *)
     description : string;
-        [@ocaml.doc
-          "User-provided description of the WorkerPool. This field currently \
-           has a 512-character limit. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** User-provided description of the WorkerPool. This field currently has a 512-character limit. Absent or null in a response: [""], as an empty value. *)
     etag : string;
-        [@ocaml.doc
-          "Optional. A system-generated fingerprint for this version of the \
-           resource. May be used to detect modification conflict during \
-           updates. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. Absent or null in a response: [""], as an empty value. *)
     expire_time : Ptime.t option;
         (** Output only. For a deleted resource, the time after which it will be permamently deleted. *)
     generation : int64;
@@ -362,31 +323,15 @@ module Worker_pool : sig
     labels : string Gcloud_runtime.String_map.t;
         (** Optional. Unstructured key value map that can be used to organize and categorize objects. User-provided labels are shared with Google's billing system, so they can be used to filter, or break down billing charges by team, component, environment, state, etc. For more information, visit https://cloud.google.com/resource-manager/docs/creating-managing-labels or https://cloud.google.com/run/docs/configuring/labels. Cloud Run API v2 does not support labels with [run.googleapis.com], [cloud.googleapis.com], [serving.knative.dev], or [autoscaling.knative.dev] namespaces, and they will be rejected. All system labels in v1 now have a corresponding field in v2 WorkerPool. *)
     last_modifier : string;
-        [@ocaml.doc
-          "Output only. Email address of the last authenticated modifier. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. Email address of the last authenticated modifier. Absent or null in a response: [""], as an empty value. *)
     latest_created_revision : string;
-        [@ocaml.doc
-          "Output only. Name of the last created revision. See comments in \
-           [reconciling] for additional information on reconciliation process \
-           in Cloud Run. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Output only. Name of the last created revision. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. Absent or null in a response: [""], as an empty value. *)
     latest_ready_revision : string;
-        [@ocaml.doc
-          "Output only. Name of the latest revision that is serving workloads. \
-           See comments in [reconciling] for additional information on \
-           reconciliation process in Cloud Run. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. Name of the latest revision that is serving workloads. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. Absent or null in a response: [""], as an empty value. *)
     launch_stage : Worker_pool_launch_stage.t;
         (** Optional. The launch stage as defined by {{:https://cloud.google.com/terms/launch-stages} Google Cloud Platform Launch Stages}. Cloud Run supports [ALPHA], [BETA], and [GA]. If no value is specified, GA is assumed. Set the launch stage to a preview stage on input to allow use of preview features in that stage. On read (or output), describes whether the resource uses preview features. For example, if ALPHA is provided as input, but only BETA and GA-level features are used, this field will be BETA on output. *)
     name : string;
-        [@ocaml.doc
-          "The fully qualified name of this WorkerPool. In \
-           CreateWorkerPoolRequest, this field is ignored, and instead \
-           composed from CreateWorkerPoolRequest.parent and \
-           CreateWorkerPoolRequest.worker_id. Format: \
-           [projects/{project}/locations/{location}/workerPools/{worker_id}] \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The fully qualified name of this WorkerPool. In CreateWorkerPoolRequest, this field is ignored, and instead composed from CreateWorkerPoolRequest.parent and CreateWorkerPoolRequest.worker_id. Format: [projects/{project}/locations/{location}/workerPools/{worker_id}] Absent or null in a response: [""], as an empty value. *)
     observed_generation : int64;
         (** Output only. The generation of this WorkerPool currently serving workloads. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a [string] instead of an [integer]. *)
     reconciling : bool;
@@ -401,11 +346,7 @@ module Worker_pool : sig
     threat_detection_enabled : bool;
         (** Output only. Indicates whether Cloud Run Threat Detection monitoring is enabled for the parent project of this worker pool. *)
     uid : string;
-        [@ocaml.doc
-          "Output only. Server assigned unique identifier for the trigger. The \
-           value is a UUID4 string and guaranteed to remain unchanged until \
-           the resource is deleted. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Output only. Server assigned unique identifier for the trigger. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;  (** Output only. The last-modified time. *)
   }
 
@@ -454,10 +395,7 @@ end
 module List_worker_pools_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "A token indicating there are more items than page_size. Use it in \
-           the next ListWorkerPools request to continue. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** A token indicating there are more items than page_size. Use it in the next ListWorkerPools request to continue. Absent or null in a response: [""], as an empty value. *)
     worker_pools : Worker_pool.t list;  (** The resulting list of WorkerPools. *)
   }
 

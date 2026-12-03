@@ -14,12 +14,11 @@ module Rollout_rollout_entity_orchestrated_entity : sig
 {- overwrite : Overwrite the local value with the rollout value.}
 {- no_overwrite : Do not overwrite the local value with the rollout value.}} *)
     orchestration_action : string option;
-        [@ocaml.doc
-          "Required. Orchestration action during the Rollout. It can be one of \
-           the following values:\n\n\
-           {ol\n\
-           {- \"update\": Resources will be updated by the rollout.}\n\
-           {- \"delete\": Resources will be deleted by the rollout.}}"]
+        (** Required. Orchestration action during the Rollout. It can be one of the following values:
+
+{ol
+{- "update": Resources will be updated by the rollout.}
+{- "delete": Resources will be deleted by the rollout.}} *)
     orchestration_source : string option;
         (** Required. Fully qualified resource name of the resource which contains the source of truth of the configuration being rolled out across locations/projects. For example, in the case of a global Rollout which is applied across regions, this contains the name of the global resource created by the user which contains a payload for a resource that is orchestrated across regions. This follows the following format: //.googleapis.com/projects//locations/global// e.g. //osconfig.googleapis.com/projects/1/locations/global/policyOrchestrators/po1 *)
   }
@@ -159,10 +158,7 @@ module Rollout_wave_details_orchestrated_wave_details : sig
       Rollout_wave_details_orchestrated_wave_details_location_status.t
       Gcloud_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Output only. Status of each location in the wave. Map keys \
-           (locations) must be specified like \"us-east1\" or \
-           \"asia-west1-a\"."]
+        (** Output only. Status of each location in the wave. Map keys (locations) must be specified like "us-east1" or "asia-west1-a". *)
   }
 
   val jsont : t Jsont.t
@@ -376,11 +372,9 @@ module Rollouts_list_response_warning : sig
     code : Rollouts_list_response_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Rollouts_list_response_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

@@ -10,10 +10,7 @@ module Key_ring : sig
     create_time : Ptime.t option;
         (** Output only. The time at which this KeyRing was created. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The resource name for the KeyRing in the format \
-           [projects/*/locations/*/keyRings/*]. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. The resource name for the KeyRing in the format [projects/*/locations/*/keyRings/*]. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -30,10 +27,7 @@ module List_key_rings_response : sig
   type t = {
     key_rings : Key_ring.t list;  (** The list of KeyRings. *)
     next_page_token : string;
-        [@ocaml.doc
-          "A token to retrieve next page of results. Pass this value in \
-           ListKeyRingsRequest.page_token to retrieve the next page of \
-           results. Absent or null in a response: [\"\"], as an empty value."]
+        (** A token to retrieve next page of results. Pass this value in ListKeyRingsRequest.page_token to retrieve the next page of results. Absent or null in a response: [""], as an empty value. *)
     total_size : int;
         (** The total number of KeyRings that matched the query. This field is not populated if ListKeyRingsRequest.filter is applied. *)
   }

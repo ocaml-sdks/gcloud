@@ -120,6 +120,9 @@ module Guest_attributes : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** KeyRevocationActionType of the instance. Supported options are "STOP" and "NONE". The default value is "NONE" if it is not specified.
+
+@canonical Gcloud_compute_v1.Instance_key_revocation_action_type *)
 module Instance_key_revocation_action_type : sig
   type t =
     | KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED
@@ -138,10 +141,6 @@ module Instance_key_revocation_action_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "KeyRevocationActionType of the instance. Supported options are \"STOP\" and \
-   \"NONE\". The default value is \"NONE\" if it is not specified.\n\n\
-   @canonical Gcloud_compute_v1.Instance_key_revocation_action_type"]
 
 (** Specifies which method should be used for encrypting the Local SSDs attached to the VM.
 
@@ -268,10 +267,7 @@ end
 module Resource_status_physical_host_topology_additional_attributes : sig
   type t = {
     accelerator_topology_ids : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Output only. The IDs of the accelerator topologies the instance \
-           belongs to. For example The key will be topologies like \"4x4\", \
-           \"2x2x2\" and the value will be the location ID of the topologies."]
+        (** Output only. The IDs of the accelerator topologies the instance belongs to. For example The key will be topologies like "4x4", "2x2x2" and the value will be the location ID of the topologies. *)
   }
 
   val jsont : t Jsont.t
@@ -600,10 +596,7 @@ If you are creating a new instance, this field will encrypt the local SSD and in
 
 If you do not provide an encryption key when creating the instance, then the local SSD and in-memory contents will be encrypted using an automatically generated key during the suspend operation. *)
     key_revocation_action_type : Instance_key_revocation_action_type.t option;
-        [@ocaml.doc
-          "KeyRevocationActionType of the instance. Supported options are \
-           \"STOP\" and \"NONE\". The default value is \"NONE\" if it is not \
-           specified."]
+        (** KeyRevocationActionType of the instance. Supported options are "STOP" and "NONE". The default value is "NONE" if it is not specified. *)
     kind : string option;
         (** Output only. \[Output Only\] Type of the resource. Always compute#instance for instances. Default: [compute#instance]. *)
     label_fingerprint : string option;
@@ -635,11 +628,7 @@ For a full list of restrictions, read theSpecifications for custom machine types
     metadata : Schemas_32f3223e.Metadata.t option;
         (** The metadata key/value pairs assigned to this instance. This includes metadata keys that were explicitly defined for the instance. *)
     min_cpu_platform : string option;
-        [@ocaml.doc
-          "Specifies aminimum CPU platform for the VM instance. Applicable \
-           values are the friendly names of CPU platforms, such as \
-           minCpuPlatform: \"Intel Haswell\" or minCpuPlatform: \"Intel Sandy \
-           Bridge\"."]
+        (** Specifies aminimum CPU platform for the VM instance. Applicable values are the friendly names of CPU platforms, such as minCpuPlatform: "Intel Haswell" or minCpuPlatform: "Intel Sandy Bridge". *)
     name : string option;
         (** The name of the resource, provided by the client when initially creating the resource. The resource name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression [[a-z]([-a-z0-9]*[a-z0-9])?] which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?]. *)
     network_interfaces : Schemas_29b1e9eb.Network_interface.t list option;
@@ -852,11 +841,9 @@ module Instances_scoped_list_warning : sig
     code : Instances_scoped_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Instances_scoped_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -996,11 +983,9 @@ module Instance_aggregated_list_warning : sig
     code : Instance_aggregated_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Instance_aggregated_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -1153,11 +1138,9 @@ module Instance_list_warning : sig
     code : Instance_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Instance_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -1340,11 +1323,9 @@ module Instance_list_referrers_warning : sig
     code : Instance_list_referrers_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Instance_list_referrers_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

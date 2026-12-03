@@ -10,20 +10,11 @@ module Retired_resource : sig
     delete_time : Ptime.t option;
         (** Output only. The time at which the original resource was deleted and this RetiredResource record was created. *)
     name : string;
-        [@ocaml.doc
-          "Output only. Identifier. The resource name for this RetiredResource \
-           in the format [projects/*/locations/*/retiredResources/*]. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Output only. Identifier. The resource name for this RetiredResource in the format [projects/*/locations/*/retiredResources/*]. Absent or null in a response: [""], as an empty value. *)
     original_resource : string;
-        [@ocaml.doc
-          "Output only. The full resource name of the original CryptoKey that \
-           was deleted in the format \
-           [projects/*/locations/*/keyRings/*/cryptoKeys/*]. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Output only. The full resource name of the original CryptoKey that was deleted in the format [projects/*/locations/*/keyRings/*/cryptoKeys/*]. Absent or null in a response: [""], as an empty value. *)
     resource_type : string;
-        [@ocaml.doc
-          "Output only. The resource type of the original deleted resource. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The resource type of the original deleted resource. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -45,10 +36,7 @@ end
 module List_retired_resources_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "A token to retrieve the next page of results. Pass this value in \
-           ListRetiredResourcesRequest.page_token to retrieve the next page of \
-           results. Absent or null in a response: [\"\"], as an empty value."]
+        (** A token to retrieve the next page of results. Pass this value in ListRetiredResourcesRequest.page_token to retrieve the next page of results. Absent or null in a response: [""], as an empty value. *)
     retired_resources : Retired_resource.t list;
         (** The list of RetiredResources. *)
     total_size : int64;

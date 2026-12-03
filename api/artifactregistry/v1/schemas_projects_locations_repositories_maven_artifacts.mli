@@ -8,36 +8,19 @@
 module Maven_artifact : sig
   type t = {
     artifact_id : string;
-        [@ocaml.doc
-          "Artifact ID for the artifact. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Artifact ID for the artifact. Absent or null in a response: [""], as an empty value. *)
     create_time : Ptime.t option;
         (** Output only. Time the artifact was created. *)
     group_id : string;
-        [@ocaml.doc
-          "Group ID for the artifact. Example: com.google.guava Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Group ID for the artifact. Example: com.google.guava Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "Required. registry_location, project_id, repository_name and \
-           maven_artifact forms a unique artifact For example, \
-           \"projects/test-project/locations/us-west4/repositories/test-repo/mavenArtifacts/ \
-           com.google.guava:guava:31.0-jre\", where \"us-west4\" is the \
-           registry_location, \"test-project\" is the project_id, \
-           \"test-repo\" is the repository_name and \
-           \"com.google.guava:guava:31.0-jre\" is the maven artifact. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Required. registry_location, project_id, repository_name and maven_artifact forms a unique artifact For example, "projects/test-project/locations/us-west4/repositories/test-repo/mavenArtifacts/ com.google.guava:guava:31.0-jre", where "us-west4" is the registry_location, "test-project" is the project_id, "test-repo" is the repository_name and "com.google.guava:guava:31.0-jre" is the maven artifact. Absent or null in a response: [""], as an empty value. *)
     pom_uri : string;
-        [@ocaml.doc
-          "Required. URL to access the pom file of the artifact. Example: \
-           us-west4-maven.pkg.dev/test-project/test-repo/com/google/guava/guava/31.0/guava-31.0.pom \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. URL to access the pom file of the artifact. Example: us-west4-maven.pkg.dev/test-project/test-repo/com/google/guava/guava/31.0/guava-31.0.pom Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;
         (** Output only. Time the artifact was updated. *)
     version : string;
-        [@ocaml.doc
-          "Version of this artifact. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Version of this artifact. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -64,10 +47,7 @@ module List_maven_artifacts_response : sig
     maven_artifacts : Maven_artifact.t list;
         (** The maven artifacts returned. *)
     next_page_token : string;
-        [@ocaml.doc
-          "The token to retrieve the next page of artifacts, or empty if there \
-           are no more artifacts to return. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The token to retrieve the next page of artifacts, or empty if there are no more artifacts to return. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

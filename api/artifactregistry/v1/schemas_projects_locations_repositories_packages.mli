@@ -11,15 +11,9 @@ module Package : sig
         (** Optional. Client specified annotations. *)
     create_time : Ptime.t option;  (** The time when the package was created. *)
     display_name : string;
-        [@ocaml.doc
-          "The display name of the package. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The display name of the package. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "The name of the package, for example: \
-           [projects/p1/locations/us-central1/repositories/repo1/packages/pkg1]. \
-           If the package ID part contains slashes, the slashes are escaped. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The name of the package, for example: [projects/p1/locations/us-central1/repositories/repo1/packages/pkg1]. If the package ID part contains slashes, the slashes are escaped. Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;
         (** The time when the package was last updated. This includes publishing a new version of the package. *)
   }
@@ -44,10 +38,7 @@ end
 module List_packages_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "The token to retrieve the next page of packages, or empty if there \
-           are no more packages to return. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The token to retrieve the next page of packages, or empty if there are no more packages to return. Absent or null in a response: [""], as an empty value. *)
     packages : Package.t list;  (** The packages returned. *)
   }
 

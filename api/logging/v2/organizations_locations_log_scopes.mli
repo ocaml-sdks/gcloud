@@ -14,55 +14,39 @@ val create :
   body:Schemas_b8b78ab6.Log_scope.t ->
   unit ->
   Schemas_b8b78ab6.Log_scope.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Creates a log scope.\n\n\
-   {b Request:} [POST /v2/{parent}/logScopes]\n\n\
-   {b Method:} [logging.organizations.locations.logScopes.create].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param parent Required. The parent resource in which to create the log \
-   scope: \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]\" For \
-   example:\"projects/my-project/locations/global\" Pattern: \
-   [^organizations/[^/]+/locations/[^/]+$].\n\n\
-   @param log_scope_id Required. A client-assigned identifier such as \
-   \"log-scope\". Identifiers are limited to 100 characters and can include \
-   only letters, digits, underscores, hyphens, and periods. First character \
-   has to be alphanumeric."]
+(** Creates a log scope.
+
+{b Request:} [POST /v2/{parent}/logScopes]
+
+{b Method:} [logging.organizations.locations.logScopes.create].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param parent Required. The parent resource in which to create the log scope: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]" For example:"projects/my-project/locations/global" Pattern: [^organizations/[^/]+/locations/[^/]+$].
+
+@param log_scope_id Required. A client-assigned identifier such as "log-scope". Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. First character has to be alphanumeric. *)
 
 val delete : name:string -> unit -> unit Gcloud_runtime.op
-[@@ocaml.doc
-  "Deletes a log scope.\n\n\
-   {b Request:} [DELETE /v2/{name}]\n\n\
-   {b Method:} [logging.organizations.locations.logScopes.delete].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param name Required. The resource name of the log scope to delete: \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]\" For \
-   example:\"projects/my-project/locations/global/logScopes/my-log-scope\" \
-   Pattern: [^organizations/[^/]+/locations/[^/]+/logScopes/[^/]+$]."]
+(** Deletes a log scope.
+
+{b Request:} [DELETE /v2/{name}]
+
+{b Method:} [logging.organizations.locations.logScopes.delete].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param name Required. The resource name of the log scope to delete: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]" For example:"projects/my-project/locations/global/logScopes/my-log-scope" Pattern: [^organizations/[^/]+/locations/[^/]+/logScopes/[^/]+$]. *)
 
 val get : name:string -> unit -> Schemas_b8b78ab6.Log_scope.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets a log scope.\n\n\
-   {b Request:} [GET /v2/{name}]\n\n\
-   {b Method:} [logging.organizations.locations.logScopes.get].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   @param name Required. The resource name of the log scope: \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]\" For \
-   example:\"projects/my-project/locations/global/logScopes/my-log-scope\" \
-   Pattern: [^organizations/[^/]+/locations/[^/]+/logScopes/[^/]+$]."]
+(** Gets a log scope.
+
+{b Request:} [GET /v2/{name}]
+
+{b Method:} [logging.organizations.locations.logScopes.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+@param name Required. The resource name of the log scope: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]" For example:"projects/my-project/locations/global/logScopes/my-log-scope" Pattern: [^organizations/[^/]+/locations/[^/]+/logScopes/[^/]+$]. *)
 
 val list :
   parent:string ->
@@ -73,28 +57,21 @@ val list :
     Schemas_b8b78ab6.Log_scope.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists log scopes.\n\n\
-   {b Request:} [GET /v2/{parent}/logScopes]\n\n\
-   {b Method:} [logging.organizations.locations.logScopes.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   {b Pages:} the items are in [logScopes]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The parent resource whose log scopes are to be \
-   listed: \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" Pattern: \
-   [^organizations/[^/]+/locations/[^/]+$].\n\n\
-   @param page_size Optional. The maximum number of results to return from \
-   this request.Non-positive values are ignored. The presence of nextPageToken \
-   in the response indicates that more results might be available.\n\n\
-   @param page_token Optional. If present, then retrieve the next batch of \
-   results from the preceding call to this method. pageToken must be the value \
-   of nextPageToken from the previous response. The values of other method \
-   parameters should be identical to those in the previous call."]
+(** Lists log scopes.
+
+{b Request:} [GET /v2/{parent}/logScopes]
+
+{b Method:} [logging.organizations.locations.logScopes.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+{b Pages:} the items are in [logScopes]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The parent resource whose log scopes are to be listed: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]" Pattern: [^organizations/[^/]+/locations/[^/]+$].
+
+@param page_size Optional. The maximum number of results to return from this request.Non-positive values are ignored. The presence of nextPageToken in the response indicates that more results might be available.
+
+@param page_token Optional. If present, then retrieve the next batch of results from the preceding call to this method. pageToken must be the value of nextPageToken from the previous response. The values of other method parameters should be identical to those in the previous call. *)
 
 val patch :
   name:string ->

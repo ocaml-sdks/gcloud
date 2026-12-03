@@ -150,21 +150,15 @@ val test_iam_permissions :
   body:Schemas_5188448d.Test_iam_permissions_request.t ->
   unit ->
   Schemas_5188448d.Test_iam_permissions_response.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns permissions that a caller has on the specified resource. If the \
-   resource does not exist, this will return an empty set of permissions, not \
-   a [NOT_FOUND] error. Note: This operation is designed to be used for \
-   building permission-aware UIs and command-line tools, not for authorization \
-   checking. This operation may \"fail open\" without warning.\n\n\
-   {b Request:} [POST /bigquery/v2/{resource}:testIamPermissions]\n\n\
-   {b Method:} [bigquery.rowAccessPolicies.testIamPermissions].\n\n\
-   {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   @param resource REQUIRED: The resource for which the policy detail is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^projects/[^/]+/datasets/[^/]+/tables/[^/]+/rowAccessPolicies/[^/]+$]."]
+(** Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a [NOT_FOUND] error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+
+{b Request:} [POST /bigquery/v2/{resource}:testIamPermissions]
+
+{b Method:} [bigquery.rowAccessPolicies.testIamPermissions].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+@param resource REQUIRED: The resource for which the policy detail is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^projects/[^/]+/datasets/[^/]+/tables/[^/]+/rowAccessPolicies/[^/]+$]. *)
 
 val update :
   project_id:string ->

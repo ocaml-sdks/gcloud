@@ -8,10 +8,7 @@
 module Auditable_service : sig
   type t = {
     name : string;
-        [@ocaml.doc
-          "Public name of the service. For example, the service name for IAM \
-           is 'iam.googleapis.com'. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Public name of the service. For example, the service name for IAM is 'iam.googleapis.com'. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -29,14 +26,7 @@ module Lint_policy_request : sig
     condition : Schemas_394ec318.Expr.t option;
         (** google.iam.v1.Binding.condition object to be linted. *)
     full_resource_name : string;
-        [@ocaml.doc
-          "The full resource name of the policy this lint request is about. \
-           The name follows the Google Cloud format for full resource names. \
-           For example, a Google Cloud project with ID [my-project] will be \
-           named [//cloudresourcemanager.googleapis.com/projects/my-project]. \
-           The resource name is not used to read a policy from IAM. Only the \
-           data in the request object is linted. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The full resource name of the policy this lint request is about. The name follows the Google Cloud format for full resource names. For example, a Google Cloud project with ID [my-project] will be named [//cloudresourcemanager.googleapis.com/projects/my-project]. The resource name is not used to read a policy from IAM. Only the data in the request object is linted. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -103,27 +93,15 @@ end
 module Lint_result : sig
   type t = {
     debug_message : string;
-        [@ocaml.doc
-          "Human readable debug message associated with the issue. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Human readable debug message associated with the issue. Absent or null in a response: [""], as an empty value. *)
     field_name : string;
-        [@ocaml.doc
-          "The name of the field for which this lint result is about. For \
-           nested messages [field_name] consists of names of the embedded \
-           fields separated by period character. The top-level qualifier is \
-           the input object to lint in the request. For example, the \
-           [field_name] value [condition.expression] identifies a lint result \
-           for the [expression] field of the provided condition. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The name of the field for which this lint result is about. For nested messages [field_name] consists of names of the embedded fields separated by period character. The top-level qualifier is the input object to lint in the request. For example, the [field_name] value [condition.expression] identifies a lint result for the [expression] field of the provided condition. Absent or null in a response: [""], as an empty value. *)
     level : Lint_result_level.t;  (** The validation unit level. *)
     location_offset : int;
         (** 0-based character position of problematic construct within the object identified by [field_name]. Currently, this is populated only for condition expression. *)
     severity : Lint_result_severity.t;  (** The validation unit severity. *)
     validation_unit_name : string;
-        [@ocaml.doc
-          "The validation unit name, for instance \
-           \"lintValidationUnits/ConditionComplexityCheck\". Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** The validation unit name, for instance "lintValidationUnits/ConditionComplexityCheck". Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -163,13 +141,7 @@ end
 module Query_auditable_services_request : sig
   type t = {
     full_resource_name : string;
-        [@ocaml.doc
-          "Required. The full resource name to query from the list of \
-           auditable services. The name follows the Google Cloud Platform \
-           resource format. For example, a Cloud Platform project with id \
-           [my-project] will be named \
-           [//cloudresourcemanager.googleapis.com/projects/my-project]. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Required. The full resource name to query from the list of auditable services. The name follows the Google Cloud Platform resource format. For example, a Cloud Platform project with id [my-project] will be named [//cloudresourcemanager.googleapis.com/projects/my-project]. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

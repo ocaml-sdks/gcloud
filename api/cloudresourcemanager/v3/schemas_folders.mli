@@ -35,43 +35,19 @@ module Folder : sig
     delete_time : Ptime.t option;
         (** Output only. Timestamp when the folder was requested to be deleted. *)
     display_name : string;
-        [@ocaml.doc
-          "The folder's display name. A folder's display name must be unique \
-           amongst its siblings. For example, no two folders with the same \
-           parent can share the same display name. The display name must start \
-           and end with a letter or digit, may contain letters, digits, \
-           spaces, hyphens and underscores and can be no longer than 30 \
-           characters. This is captured by the regular expression: \
-           [[\\\\p{L}\\\\p{N}]([\\\\p{L}\\\\p{N}_- \
-           ]{0,28}[\\\\p{L}\\\\p{N}])?]. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** The folder's display name. A folder's display name must be unique amongst its siblings. For example, no two folders with the same parent can share the same display name. The display name must start and end with a letter or digit, may contain letters, digits, spaces, hyphens and underscores and can be no longer than 30 characters. This is captured by the regular expression: [[\\p{L}\\p{N}]([\\p{L}\\p{N}_- ]{0,28}[\\p{L}\\p{N}])?]. Absent or null in a response: [""], as an empty value. *)
     etag : string;
-        [@ocaml.doc
-          "Output only. A checksum computed by the server based on the current \
-           value of the folder resource. This may be sent on update and delete \
-           requests to ensure the client has an up-to-date value before \
-           proceeding. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Output only. A checksum computed by the server based on the current value of the folder resource. This may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. Absent or null in a response: [""], as an empty value. *)
     management_project : string option;
         (** Output only. Management Project associated with this folder (if app-management capability is enabled). Example: [projects/google-mp-123] OUTPUT ONLY. *)
     name : string;
-        [@ocaml.doc
-          "Identifier. The resource name of the folder. Its format is \
-           [folders/{folder_id}], for example: \"folders/1234\". Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Identifier. The resource name of the folder. Its format is [folders/{folder_id}], for example: "folders/1234". Absent or null in a response: [""], as an empty value. *)
     parent : string;
-        [@ocaml.doc
-          "Required. The folder's parent's resource name. Updates to the \
-           folder's parent must be performed using MoveFolder. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Required. The folder's parent's resource name. Updates to the folder's parent must be performed using MoveFolder. Absent or null in a response: [""], as an empty value. *)
     state : Folder_state.t;
         (** Output only. The lifecycle state of the folder. Updates to the state must be performed using DeleteFolder and UndeleteFolder. *)
     tags : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Optional. Input only. Immutable. Tag keys/values directly bound to \
-           this folder. Each item in the map must be expressed as \" : \". For \
-           example: \"123/environment\" : \"production\", \"123/costCenter\" : \
-           \"marketing\" Note: Currently this field is in Preview."]
+        (** Optional. Input only. Immutable. Tag keys/values directly bound to this folder. Each item in the map must be expressed as " : ". For example: "123/environment" : "production", "123/costCenter" : "marketing" Note: Currently this field is in Preview. *)
     update_time : Ptime.t option;
         (** Output only. Timestamp when the folder was last modified. *)
   }
@@ -104,10 +80,7 @@ module List_folders_response : sig
     folders : Folder.t list;
         (** A possibly paginated list of folders that are direct descendants of the specified parent resource. *)
     next_page_token : string;
-        [@ocaml.doc
-          "A pagination token returned from a previous call to [ListFolders] \
-           that indicates from where listing should continue. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** A pagination token returned from a previous call to [ListFolders] that indicates from where listing should continue. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -123,11 +96,7 @@ end
 module Move_folder_request : sig
   type t = {
     destination_parent : string;
-        [@ocaml.doc
-          "Required. The resource name of the folder or organization which \
-           should be the folder's new parent. Must be of the form \
-           [folders/{folder_id}] or [organizations/{org_id}]. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Required. The resource name of the folder or organization which should be the folder's new parent. Must be of the form [folders/{folder_id}] or [organizations/{org_id}]. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -145,10 +114,7 @@ module Search_folders_response : sig
     folders : Folder.t list;
         (** A possibly paginated folder search results. the specified parent resource. *)
     next_page_token : string;
-        [@ocaml.doc
-          "A pagination token returned from a previous call to [SearchFolders] \
-           that indicates from where searching should continue. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** A pagination token returned from a previous call to [SearchFolders] that indicates from where searching should continue. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

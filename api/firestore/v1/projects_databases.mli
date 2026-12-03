@@ -50,26 +50,19 @@ val create :
   unit ->
   Schemas_projects_databases.Database.t Gcloud_runtime.Operation.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Create a database.\n\n\
-   {b Request:} [POST /v1/{parent}/databases]\n\n\
-   {b Method:} [firestore.projects.databases.create].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/datastore].\n\n\
-   {b Long-running operation:} its result is a \
-   {!Gcloud_firestore_v1.Database.t} (from [gen/annotations]): wait for it \
-   with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], \
-   [Gcloud_async]).\n\n\
-   @param parent Required. A parent name of the form [projects/{project_id}] \
-   Pattern: [^projects/[^/]+$].\n\n\
-   @param database_id Required. The ID to use for the database, which will \
-   become the final component of the database's resource name. This value \
-   should be 4-63 characters. Valid characters are /a-z-/ with first character \
-   a letter and the last a letter or a number. Must not be UUID-like \
-   /\\[0-9a-f\\]\\{8\\}(-\\[0-9a-f\\]\\{4\\})\\{3\\}-\\[0-9a-f\\]\\{12\\}/. \
-   \"(default)\" database ID is also valid if the database is Standard \
-   edition."]
+(** Create a database.
+
+{b Request:} [POST /v1/{parent}/databases]
+
+{b Method:} [firestore.projects.databases.create].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/datastore].
+
+{b Long-running operation:} its result is a {!Gcloud_firestore_v1.Database.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. A parent name of the form [projects/{project_id}] Pattern: [^projects/[^/]+$].
+
+@param database_id Required. The ID to use for the database, which will become the final component of the database's resource name. This value should be 4-63 characters. Valid characters are /a-z-/ with first character a letter and the last a letter or a number. Must not be UUID-like /\[0-9a-f\]\{8\}(-\[0-9a-f\]\{4\})\{3\}-\[0-9a-f\]\{12\}/. "(default)" database ID is also valid if the database is Standard edition. *)
 
 val delete :
   name:string ->

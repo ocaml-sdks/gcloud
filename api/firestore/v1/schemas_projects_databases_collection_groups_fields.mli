@@ -8,13 +8,7 @@
 module Index_config : sig
   type t = {
     ancestor_field : string;
-        [@ocaml.doc
-          "Output only. Specifies the resource name of the [Field] from which \
-           this field's index configuration is set (when \
-           [uses_ancestor_config] is true), or from which it {e would} be set \
-           if this field had no index configuration (when \
-           [uses_ancestor_config] is false). Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. Specifies the resource name of the [Field] from which this field's index configuration is set (when [uses_ancestor_config] is true), or from which it {e would} be set if this field had no index configuration (when [uses_ancestor_config] is false). Absent or null in a response: [""], as an empty value. *)
     indexes : Schemas_2356b5f0.Index.t list;
         (** The indexes supported for this field. *)
     reverting : bool;
@@ -78,31 +72,15 @@ module Ttl_config : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Represents a single field in the database. Fields are grouped by their "Collection Group", which represent all collections in the database with the same ID.
+
+@canonical Gcloud_firestore_v1.Field *)
 module Field : sig
   type t = {
     index_config : Index_config.t option;
         (** The index configuration for this field. If unset, field indexing will revert to the configuration defined by the [ancestor_field]. To explicitly remove all indexes for this field, specify an index config with an empty list of indexes. *)
     name : string;
-        [@ocaml.doc
-          "Required. A field name of the form: \
-           [projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/fields/{field_path}] \
-           A field path can be a simple field name, e.g. [address] or a path \
-           to fields within [map_value] , e.g. [address.city], or a special \
-           field path. The only valid special field is [*], which represents \
-           any field. Field paths can be quoted using [`] (backtick). The only \
-           character that must be escaped within a quoted field path is the \
-           backtick character itself, escaped using a backslash. Special \
-           characters in field paths that must be quoted include: [*], [.], \
-           [`] (backtick), [\\[], [\\]], as well as any ascii symbolic \
-           characters. Examples: [`address.city`] represents a field named \
-           [address.city], not the map key [city] in the field [address]. \
-           [`*`] represents a field named [*], not any field. A special \
-           [Field] contains the default indexing settings for all fields. This \
-           field's resource name is: \
-           [projects/{project_id}/databases/{database_id}/collectionGroups/__default__/fields/*] \
-           Indexes defined on this [Field] will be applied to all fields which \
-           do not have their own [Field] index configuration. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Required. A field name of the form: [projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/fields/{field_path}] A field path can be a simple field name, e.g. [address] or a path to fields within [map_value] , e.g. [address.city], or a special field path. The only valid special field is [*], which represents any field. Field paths can be quoted using [`] (backtick). The only character that must be escaped within a quoted field path is the backtick character itself, escaped using a backslash. Special characters in field paths that must be quoted include: [*], [.], [`] (backtick), [\[], [\]], as well as any ascii symbolic characters. Examples: [`address.city`] represents a field named [address.city], not the map key [city] in the field [address]. [`*`] represents a field named [*], not any field. A special [Field] contains the default indexing settings for all fields. This field's resource name is: [projects/{project_id}/databases/{database_id}/collectionGroups/__default__/fields/*] Indexes defined on this [Field] will be applied to all fields which do not have their own [Field] index configuration. Absent or null in a response: [""], as an empty value. *)
     ttl_config : Ttl_config.t option;
         (** The TTL configuration for this [Field]. Setting or unsetting this will enable or disable the TTL for documents that have this [Field]. *)
   }
@@ -118,11 +96,6 @@ module Field : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Represents a single field in the database. Fields are grouped by their \
-   \"Collection Group\", which represent all collections in the database with \
-   the same ID.\n\n\
-   @canonical Gcloud_firestore_v1.Field"]
 
 (** The response for FirestoreAdmin.ListFields.
 
@@ -131,10 +104,7 @@ module List_fields_response : sig
   type t = {
     fields : Field.t list;  (** The requested fields. *)
     next_page_token : string;
-        [@ocaml.doc
-          "A page token that may be used to request another page of results. \
-           If blank, this is the last page. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** A page token that may be used to request another page of results. If blank, this is the last page. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

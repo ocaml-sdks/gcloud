@@ -38,14 +38,7 @@ module Saved_query : sig
     logging_query : Schemas_4ae6cbc8.Logging_query.t option;
         (** Logging query that can be executed in Logs Explorer or via Logging API. *)
     name : string option;
-        [@ocaml.doc
-          "Output only. Resource name of the saved query.In the format: \
-           \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/savedQueries/\\[QUERY_ID\\]\" \
-           For a list of supported locations, see Supported Regions \
-           (https://docs.cloud.google.com/logging/docs/region-support#bucket-regions)After \
-           the saved query is created, the location cannot be changed.If the \
-           user doesn't provide a QUERY_ID, the system will generate an \
-           alphanumeric ID."]
+        (** Output only. Resource name of the saved query.In the format: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/savedQueries/\[QUERY_ID\]" For a list of supported locations, see Supported Regions (https://docs.cloud.google.com/logging/docs/region-support#bucket-regions)After the saved query is created, the location cannot be changed.If the user doesn't provide a QUERY_ID, the system will generate an alphanumeric ID. *)
     ops_analytics_query : Schemas_4ae6cbc8.Ops_analytics_query.t option;
         (** Analytics query that can be executed in Log Analytics. *)
     update_time : Ptime.t option;
@@ -80,18 +73,7 @@ module List_saved_queries_response : sig
         (** If there might be more results than appear in this response, then nextPageToken is included. To get the next set of results, call the same method again using the value of nextPageToken as pageToken. *)
     saved_queries : Saved_query.t list option;  (** A list of saved queries. *)
     unreachable : string list option;
-        [@ocaml.doc
-          "The unreachable resources. It can be either 1) a saved query if a \
-           specific query is unreachable or 2) a location if a specific \
-           location is unreachabe. \
-           \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/savedQueries/\\[QUERY_ID\\]\" \
-           \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" For \
-           example: \
-           \"projects/my-project/locations/global/savedQueries/12345678\" \
-           \"projects/my-project/locations/global\" If there are unreachable \
-           resources, the response will first return pages that contain saved \
-           queries, and then return pages that contain the unreachable \
-           resources."]
+        (** The unreachable resources. It can be either 1) a saved query if a specific query is unreachable or 2) a location if a specific location is unreachabe. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/savedQueries/\[QUERY_ID\]" "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]" For example: "projects/my-project/locations/global/savedQueries/12345678" "projects/my-project/locations/global" If there are unreachable resources, the response will first return pages that contain saved queries, and then return pages that contain the unreachable resources. *)
   }
 
   val jsont : t Jsont.t

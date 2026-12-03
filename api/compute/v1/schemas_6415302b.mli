@@ -184,18 +184,11 @@ The service name is case-sensitive and must be 1-63 characters long.
 
 Example value: default, my-service. *)
     url_mask : string option;
-        [@ocaml.doc
-          "An URL mask is one of the main components of the Cloud Function.\n\n\
-           A template to parse service and version fields from a request URL. \
-           URL mask allows for routing to multiple App Engine services without \
-           having to create multiple Network Endpoint Groups and backend \
-           services.\n\n\
-           For example, the request URLsfoo1-dot-appname.appspot.com/v1 \
-           andfoo1-dot-appname.appspot.com/v2 can be backed by the same \
-           Serverless NEG with URL \
-           mask<service>-dot-appname.appspot.com/<version>. The URL mask will \
-           parse them to \\{ service = \"foo1\", version = \"v1\" \\} and \\{ \
-           service = \"foo1\", version = \"v2\" \\} respectively."]
+        (** An URL mask is one of the main components of the Cloud Function.
+
+A template to parse service and version fields from a request URL. URL mask allows for routing to multiple App Engine services without having to create multiple Network Endpoint Groups and backend services.
+
+For example, the request URLsfoo1-dot-appname.appspot.com/v1 andfoo1-dot-appname.appspot.com/v2 can be backed by the same Serverless NEG with URL mask<service>-dot-appname.appspot.com/<version>. The URL mask will parse them to \{ service = "foo1", version = "v1" \} and \{ service = "foo1", version = "v2" \} respectively. *)
     version : string option;
         (** Optional serving version.
 
@@ -225,16 +218,11 @@ The function name is case-sensitive and must be 1-63 characters long.
 
 Example value: func1. *)
     url_mask : string option;
-        [@ocaml.doc
-          "An URL mask is one of the main components of the Cloud Function.\n\n\
-           A template to parse function field from a request URL. URL mask \
-           allows for routing to multiple Cloud Functions without having to \
-           create multiple Network Endpoint Groups and backend services.\n\n\
-           For example, request URLs mydomain.com/function1 \
-           andmydomain.com/function2 can be backed by the same Serverless NEG \
-           with URL mask /<function>. The URL mask will parse them to \\{ \
-           function = \"function1\" \\} and\\{ function = \"function2\" \\} \
-           respectively."]
+        (** An URL mask is one of the main components of the Cloud Function.
+
+A template to parse function field from a request URL. URL mask allows for routing to multiple Cloud Functions without having to create multiple Network Endpoint Groups and backend services.
+
+For example, request URLs mydomain.com/function1 andmydomain.com/function2 can be backed by the same Serverless NEG with URL mask /<function>. The URL mask will parse them to \{ function = "function1" \} and\{ function = "function2" \} respectively. *)
   }
 
   val jsont : t Jsont.t
@@ -252,28 +240,23 @@ Note: Cloud Run service must be in the same project and located in the same regi
 module Network_endpoint_group_cloud_run : sig
   type t = {
     service : string option;
-        [@ocaml.doc
-          "Cloud Run service is the main resource of Cloud Run.\n\n\
-           The service must be 1-63 characters long, and comply withRFC1035.\n\n\
-           Example value: \"run-service\"."]
+        (** Cloud Run service is the main resource of Cloud Run.
+
+The service must be 1-63 characters long, and comply withRFC1035.
+
+Example value: "run-service". *)
     tag : string option;
-        [@ocaml.doc
-          "Optional Cloud Run tag represents the \"named-revision\" to provide \
-           additional fine-grained traffic routing information.\n\n\
-           The tag must be 1-63 characters long, and comply withRFC1035.\n\n\
-           Example value: \"revision-0010\"."]
+        (** Optional Cloud Run tag represents the "named-revision" to provide additional fine-grained traffic routing information.
+
+The tag must be 1-63 characters long, and comply withRFC1035.
+
+Example value: "revision-0010". *)
     url_mask : string option;
-        [@ocaml.doc
-          "An URL mask is one of the main components of the Cloud Function.\n\n\
-           A template to parse <service> and<tag> fields from a request URL. \
-           URL mask allows for routing to multiple Run services without having \
-           to create multiple network endpoint groups and backend services.\n\n\
-           For example, request URLs foo1.domain.com/bar1 \
-           andfoo1.domain.com/bar2 can be backed by the same Serverless \
-           Network Endpoint Group (NEG) with URL \
-           mask<tag>.domain.com/<service>. The URL mask will parse them to \\{ \
-           service=\"bar1\", tag=\"foo1\" \\} and \\{ service=\"bar2\", \
-           tag=\"foo2\" \\} respectively."]
+        (** An URL mask is one of the main components of the Cloud Function.
+
+A template to parse <service> and<tag> fields from a request URL. URL mask allows for routing to multiple Run services without having to create multiple network endpoint groups and backend services.
+
+For example, request URLs foo1.domain.com/bar1 andfoo1.domain.com/bar2 can be backed by the same Serverless Network Endpoint Group (NEG) with URL mask<tag>.domain.com/<service>. The URL mask will parse them to \{ service="bar1", tag="foo1" \} and \{ service="bar2", tag="foo2" \} respectively. *)
   }
 
   val jsont : t Jsont.t
@@ -560,11 +543,9 @@ module Network_endpoint_group_list_warning : sig
     code : Network_endpoint_group_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Network_endpoint_group_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -740,11 +721,9 @@ module Network_endpoint_groups_list_network_endpoints_warning : sig
     data :
       Network_endpoint_groups_list_network_endpoints_warning_data_item.t list
       option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

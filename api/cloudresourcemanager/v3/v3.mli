@@ -12,14 +12,12 @@ val fetch_resource_semantics :
   ?full_resource_name:string ->
   unit ->
   Schemas_v3.Fetch_resource_semantics_response.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns the semantics associated with the specified resource.\n\n\
-   {b Request:} [GET /v3:fetchResourceSemantics]\n\n\
-   {b Method:} [cloudresourcemanager.fetchResourceSemantics].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   @param full_resource_name Required. The full resource name of the GCP \
-   resource to retrieve semantics for. Examples: \
-   \"//compute.googleapis.com/projects/123/zones/us-central1-a/instances/my-instance\" \
-   \"//storage.googleapis.com/projects/_/buckets/my_bucket\""]
+(** Returns the semantics associated with the specified resource.
+
+{b Request:} [GET /v3:fetchResourceSemantics]
+
+{b Method:} [cloudresourcemanager.fetchResourceSemantics].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+@param full_resource_name Required. The full resource name of the GCP resource to retrieve semantics for. Examples: "//compute.googleapis.com/projects/123/zones/us-central1-a/instances/my-instance" "//storage.googleapis.com/projects/_/buckets/my_bucket" *)

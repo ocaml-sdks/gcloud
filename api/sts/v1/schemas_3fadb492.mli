@@ -8,13 +8,12 @@
 module Jwk : sig
   type t = {
     alg : string option;
-        [@ocaml.doc
-          "Algorithm intended for use with the key. Currently \"RS256\"."]
-    e : string option; [@ocaml.doc "Exponent value for kty=\"RSA\"."]
+        (** Algorithm intended for use with the key. Currently "RS256". *)
+    e : string option;  (** Exponent value for kty="RSA". *)
     kid : string option;  (** Key ID. *)
-    kty : string option; [@ocaml.doc "Key type. Currently \"RSA\"."]
-    n : string option; [@ocaml.doc "Modulus value for kty=\"RSA\"."]
-    use : string option; [@ocaml.doc "Public key use. Currently \"sig\"."]
+    kty : string option;  (** Key type. Currently "RSA". *)
+    n : string option;  (** Modulus value for kty="RSA". *)
+    use : string option;  (** Public key use. Currently "sig". *)
   }
 
   val jsont : t Jsont.t

@@ -137,11 +137,7 @@ module Interconnect_remote_location_lacp : sig
     | LACP_SUPPORTED
         (** LACP_SUPPORTED: LACP is supported, and enabled by default on the Cross-Cloud Interconnect. *)
     | LACP_UNSUPPORTED
-        [@ocaml.doc
-          "LACP_UNSUPPORTED: LACP is not supported and is not be enabled on \
-           this port. GetDiagnostics shows bundleAggregationType as \
-           \"static\". GCP does not support LAGs without LACP, so \
-           requestedLinkCount must be 1."]
+        (** LACP_UNSUPPORTED: LACP is not supported and is not be enabled on this port. GetDiagnostics shows bundleAggregationType as "static". GCP does not support LAGs without LACP, so requestedLinkCount must be 1. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -209,10 +205,7 @@ module Interconnect_remote_location : sig
       option;
         (** Output only. \[Output Only\] Subset of fields from InterconnectAttachment's |configurationConstraints| field that apply to all attachments for this remote location. *)
     city : string option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] Metropolitan area designator that \
-           indicates which city an interconnect is located. For example: \
-           \"Chicago, IL\", \"Amsterdam, Netherlands\"."]
+        (** Output only. \[Output Only\] Metropolitan area designator that indicates which city an interconnect is located. For example: "Chicago, IL", "Amsterdam, Netherlands". *)
     constraints : Interconnect_remote_location_constraints.t option;
         (** Output only. \[Output Only\] Constraints on the parameters for creating Cross-Cloud Interconnect and associated InterconnectAttachments. *)
     continent : Interconnect_remote_location_continent.t option;
@@ -252,10 +245,7 @@ module Interconnect_remote_location : sig
       Interconnect_remote_location_permitted_connections.t list option;
         (** Output only. \[Output Only\] Permitted connections. *)
     remote_service : string option;
-        [@ocaml.doc
-          "Output only. \\[Output Only\\] Indicates the service provider \
-           present at the remote location. Example values: \"Amazon Web \
-           Services\", \"Microsoft Azure\"."]
+        (** Output only. \[Output Only\] Indicates the service provider present at the remote location. Example values: "Amazon Web Services", "Microsoft Azure". *)
     self_link : string option;
         (** Output only. \[Output Only\] Server-defined URL for the resource. *)
     status : Interconnect_remote_location_status.t option;
@@ -399,11 +389,9 @@ module Interconnect_remote_location_list_warning : sig
     code : Interconnect_remote_location_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Interconnect_remote_location_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

@@ -8,14 +8,7 @@
 module Monitored_resource_metadata : sig
   type t = {
     system_labels : Jsont.json Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Output only. Values for predefined system metadata labels. System \
-           labels are a kind of metadata extracted by Google, including \
-           \"machine_image\", \"vpc\", \"subnet_id\", \"security_group\", \
-           \"name\", etc. System label values can be only strings, Boolean \
-           values, or a list of strings. For example: \\{ \"name\": \
-           \"my-test-instance\", \"security_group\": \\[\"a\", \"b\", \
-           \"c\"\\], \"spot_instance\": false \\}"]
+        (** Output only. Values for predefined system metadata labels. System labels are a kind of metadata extracted by Google, including "machine_image", "vpc", "subnet_id", "security_group", "name", etc. System label values can be only strings, Boolean values, or a list of strings. For example: \{ "name": "my-test-instance", "security_group": \["a", "b", "c"\], "spot_instance": false \} *)
     user_labels : string Gcloud_runtime.String_map.t;
         (** Output only. A map of user-defined metadata labels. *)
   }
@@ -39,10 +32,7 @@ module Metric : sig
     labels : string Gcloud_runtime.String_map.t;
         (** The set of label values that uniquely identify this metric. All labels listed in the MetricDescriptor must be assigned values. *)
     type_ : string;
-        [@ocaml.doc
-          "An existing metric type, see google.api.MetricDescriptor. For \
-           example, custom.googleapis.com/invoice/paid/amount. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** An existing metric type, see google.api.MetricDescriptor. For example, custom.googleapis.com/invoice/paid/amount. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

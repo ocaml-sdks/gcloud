@@ -18,36 +18,20 @@ val list :
     Schemas_7277e4fc.Recent_query.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists the RecentQueries that were created by the user making the request.\n\n\
-   {b Request:} [GET /v2/{parent}/recentQueries]\n\n\
-   {b Method:} [logging.billingAccounts.locations.recentQueries.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   {b Pages:} the items are in [recentQueries]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The resource to which the listed queries belong. \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]\" For \
-   example:projects/my-project/locations/us-central1Note: The location portion \
-   of the resource must be specified, but supplying the character - in place \
-   of LOCATION_ID will return all recent queries. Pattern: \
-   [^billingAccounts/[^/]+/locations/[^/]+$].\n\n\
-   @param filter Optional. Specifies the type (\"Logging\" or \
-   \"OpsAnalytics\") of the recent queries to list. The only valid value for \
-   this field is one of the two allowable type function calls, which are the \
-   following: type(\"Logging\") type(\"OpsAnalytics\")\n\n\
-   @param page_size Optional. The maximum number of results to return from \
-   this request. Non-positive values are ignored. The presence of \
-   nextPageToken in the response indicates that more results might be \
-   available.\n\n\
-   @param page_token Optional. If present, then retrieve the next batch of \
-   results from the preceding call to this method. pageToken must be the value \
-   of nextPageToken from the previous response. The values of other method \
-   parameters should be identical to those in the previous call."]
+(** Lists the RecentQueries that were created by the user making the request.
+
+{b Request:} [GET /v2/{parent}/recentQueries]
+
+{b Method:} [logging.billingAccounts.locations.recentQueries.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+{b Pages:} the items are in [recentQueries]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The resource to which the listed queries belong. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]" For example:projects/my-project/locations/us-central1Note: The location portion of the resource must be specified, but supplying the character - in place of LOCATION_ID will return all recent queries. Pattern: [^billingAccounts/[^/]+/locations/[^/]+$].
+
+@param filter Optional. Specifies the type ("Logging" or "OpsAnalytics") of the recent queries to list. The only valid value for this field is one of the two allowable type function calls, which are the following: type("Logging") type("OpsAnalytics")
+
+@param page_size Optional. The maximum number of results to return from this request. Non-positive values are ignored. The presence of nextPageToken in the response indicates that more results might be available.
+
+@param page_token Optional. If present, then retrieve the next batch of results from the preceding call to this method. pageToken must be the value of nextPageToken from the previous response. The values of other method parameters should be identical to those in the previous call. *)

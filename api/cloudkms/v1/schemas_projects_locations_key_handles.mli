@@ -8,26 +8,11 @@
 module Key_handle : sig
   type t = {
     kms_key : string;
-        [@ocaml.doc
-          "Output only. Name of a CryptoKey that has been provisioned for \
-           Customer Managed Encryption Key (CMEK) use in the KeyHandle project \
-           and location for the requested resource type. The CryptoKey project \
-           will reflect the value configured in the AutokeyConfig on the \
-           resource project's ancestor folder at the time of the KeyHandle \
-           creation. If more than one ancestor folder has a configured \
-           AutokeyConfig, the nearest of these configurations is used. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Output only. Name of a CryptoKey that has been provisioned for Customer Managed Encryption Key (CMEK) use in the KeyHandle project and location for the requested resource type. The CryptoKey project will reflect the value configured in the AutokeyConfig on the resource project's ancestor folder at the time of the KeyHandle creation. If more than one ancestor folder has a configured AutokeyConfig, the nearest of these configurations is used. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "Identifier. Name of the KeyHandle resource, e.g. \
-           [projects/{PROJECT_ID}/locations/{LOCATION}/keyHandles/{KEY_HANDLE_ID}]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Identifier. Name of the KeyHandle resource, e.g. [projects/{PROJECT_ID}/locations/{LOCATION}/keyHandles/{KEY_HANDLE_ID}]. Absent or null in a response: [""], as an empty value. *)
     resource_type_selector : string;
-        [@ocaml.doc
-          "Required. Indicates the resource type that the resulting CryptoKey \
-           is meant to protect, e.g. [{SERVICE}.googleapis.com/{TYPE}]. See \
-           documentation for supported resource types. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Required. Indicates the resource type that the resulting CryptoKey is meant to protect, e.g. [{SERVICE}.googleapis.com/{TYPE}]. See documentation for supported resource types. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -49,10 +34,7 @@ module List_key_handles_response : sig
   type t = {
     key_handles : Key_handle.t list;  (** Resulting KeyHandles. *)
     next_page_token : string;
-        [@ocaml.doc
-          "A token to retrieve next page of results. Pass this value in \
-           ListKeyHandlesRequest.page_token to retrieve the next page of \
-           results. Absent or null in a response: [\"\"], as an empty value."]
+        (** A token to retrieve next page of results. Pass this value in ListKeyHandlesRequest.page_token to retrieve the next page of results. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

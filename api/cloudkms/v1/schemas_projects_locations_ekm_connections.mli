@@ -8,10 +8,7 @@
 module Certificate : sig
   type t = {
     issuer : string;
-        [@ocaml.doc
-          "Output only. The issuer distinguished name in RFC 2253 format. Only \
-           present if parsed is true. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Output only. The issuer distinguished name in RFC 2253 format. Only present if parsed is true. Absent or null in a response: [""], as an empty value. *)
     not_after_time : Ptime.t option;
         (** Output only. The certificate is not valid after this time. Only present if parsed is true. *)
     not_before_time : Ptime.t option;
@@ -19,24 +16,13 @@ module Certificate : sig
     parsed : bool;
         (** Output only. True if the certificate was parsed successfully. *)
     raw_der : string;
-        [@ocaml.doc
-          "Required. The raw certificate bytes in DER format. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Required. The raw certificate bytes in DER format. Absent or null in a response: [""], as an empty value. *)
     serial_number : string;
-        [@ocaml.doc
-          "Output only. The certificate serial number as a hex string. Only \
-           present if parsed is true. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Output only. The certificate serial number as a hex string. Only present if parsed is true. Absent or null in a response: [""], as an empty value. *)
     sha256_fingerprint : string;
-        [@ocaml.doc
-          "Output only. The SHA-256 certificate fingerprint as a hex string. \
-           Only present if parsed is true. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. The SHA-256 certificate fingerprint as a hex string. Only present if parsed is true. Absent or null in a response: [""], as an empty value. *)
     subject : string;
-        [@ocaml.doc
-          "Output only. The subject distinguished name in RFC 2253 format. \
-           Only present if parsed is true. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. The subject distinguished name in RFC 2253 format. Only present if parsed is true. Absent or null in a response: [""], as an empty value. *)
     subject_alternative_dns_names : string list;
         (** Output only. The subject Alternative DNS names. Only present if parsed is true. *)
   }
@@ -87,26 +73,13 @@ end
 module Service_resolver : sig
   type t = {
     endpoint_filter : string;
-        [@ocaml.doc
-          "Optional. The filter applied to the endpoints of the resolved \
-           service. If no filter is specified, all endpoints will be \
-           considered. An endpoint will be chosen arbitrarily from the \
-           filtered list for each request. For endpoint filter syntax and \
-           examples, see \
-           https://cloud.google.com/service-directory/docs/reference/rpc/google.cloud.servicedirectory.v1#resolveservicerequest. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. The filter applied to the endpoints of the resolved service. If no filter is specified, all endpoints will be considered. An endpoint will be chosen arbitrarily from the filtered list for each request. For endpoint filter syntax and examples, see https://cloud.google.com/service-directory/docs/reference/rpc/google.cloud.servicedirectory.v1#resolveservicerequest. Absent or null in a response: [""], as an empty value. *)
     hostname : string;
-        [@ocaml.doc
-          "Required. The hostname of the EKM replica used at TLS and HTTP \
-           layers. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The hostname of the EKM replica used at TLS and HTTP layers. Absent or null in a response: [""], as an empty value. *)
     server_certificates : Certificate.t list;
         (** Required. A list of leaf server certificates used to authenticate HTTPS connections to the EKM replica. Currently, a maximum of 10 Certificate is supported. *)
     service_directory_service : string;
-        [@ocaml.doc
-          "Required. The resource name of the Service Directory service \
-           pointing to an EKM replica, in the format \
-           [projects/*/locations/*/namespaces/*/services/*]. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Required. The resource name of the Service Directory service pointing to an EKM replica, in the format [projects/*/locations/*/namespaces/*/services/*]. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -130,21 +103,13 @@ module Ekm_connection : sig
     create_time : Ptime.t option;
         (** Output only. The time at which the EkmConnection was created. *)
     crypto_space_path : string;
-        [@ocaml.doc
-          "Optional. Identifies the EKM Crypto Space that this EkmConnection \
-           maps to. Note: This field is required if KeyManagementMode is \
-           CLOUD_KMS. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. Identifies the EKM Crypto Space that this EkmConnection maps to. Note: This field is required if KeyManagementMode is CLOUD_KMS. Absent or null in a response: [""], as an empty value. *)
     etag : string;
-        [@ocaml.doc
-          "Optional. Etag of the currently stored EkmConnection. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Optional. Etag of the currently stored EkmConnection. Absent or null in a response: [""], as an empty value. *)
     key_management_mode : Ekm_connection_key_management_mode.t;
         (** Optional. Describes who can perform control plane operations on the EKM. If unset, this defaults to MANUAL. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The resource name for the EkmConnection in the format \
-           [projects/*/locations/*/ekmConnections/*]. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The resource name for the EkmConnection in the format [projects/*/locations/*/ekmConnections/*]. Absent or null in a response: [""], as an empty value. *)
     service_resolvers : Service_resolver.t list;
         (** Optional. A list of ServiceResolvers where the EKM can be reached. There should be one ServiceResolver per EKM replica. Currently, only a single ServiceResolver is supported. *)
   }
@@ -171,10 +136,7 @@ module List_ekm_connections_response : sig
   type t = {
     ekm_connections : Ekm_connection.t list;  (** The list of EkmConnections. *)
     next_page_token : string;
-        [@ocaml.doc
-          "A token to retrieve next page of results. Pass this value in \
-           ListEkmConnectionsRequest.page_token to retrieve the next page of \
-           results. Absent or null in a response: [\"\"], as an empty value."]
+        (** A token to retrieve next page of results. Pass this value in ListEkmConnectionsRequest.page_token to retrieve the next page of results. Absent or null in a response: [""], as an empty value. *)
     total_size : int;
         (** The total number of EkmConnections that matched the query. This field is not populated if ListEkmConnectionsRequest.filter is applied. *)
   }

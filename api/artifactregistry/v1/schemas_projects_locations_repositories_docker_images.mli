@@ -8,39 +8,19 @@
 module Image_manifest : sig
   type t = {
     architecture : string;
-        [@ocaml.doc
-          "Optional. The CPU architecture of the image. Values are provided by \
-           the Docker client and are not validated by Artifact Registry. \
-           Example values include \"amd64\", \"arm64\", \"ppc64le\", \
-           \"s390x\", \"riscv64\", \"mips64le\", etc. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. The CPU architecture of the image. Values are provided by the Docker client and are not validated by Artifact Registry. Example values include "amd64", "arm64", "ppc64le", "s390x", "riscv64", "mips64le", etc. Absent or null in a response: [""], as an empty value. *)
     digest : string;
-        [@ocaml.doc
-          "Optional. The manifest digest, in the format \"sha256:\". Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Optional. The manifest digest, in the format "sha256:". Absent or null in a response: [""], as an empty value. *)
     media_type : string;
-        [@ocaml.doc
-          "Optional. The media type of the manifest, e.g., \
-           \"application/vnd.docker.distribution.manifest.v2+json\" Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Optional. The media type of the manifest, e.g., "application/vnd.docker.distribution.manifest.v2+json" Absent or null in a response: [""], as an empty value. *)
     os : string;
-        [@ocaml.doc
-          "Optional. The operating system of the image. Values are provided by \
-           the Docker client and are not validated by Artifact Registry. \
-           Example values include \"linux\", \"windows\", \"darwin\", \"aix\", \
-           etc. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. The operating system of the image. Values are provided by the Docker client and are not validated by Artifact Registry. Example values include "linux", "windows", "darwin", "aix", etc. Absent or null in a response: [""], as an empty value. *)
     os_features : string list;
         (** Optional. The required OS features for the image, for example on Windows [win32k]. *)
     os_version : string;
-        [@ocaml.doc
-          "Optional. The OS version of the image, for example on Windows \
-           [10.0.14393.1066]. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Optional. The OS version of the image, for example on Windows [10.0.14393.1066]. Absent or null in a response: [""], as an empty value. *)
     variant : string;
-        [@ocaml.doc
-          "Optional. The variant of the CPU in the image, for example [v7] to \
-           specify ARMv7 when architecture is [arm]. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. The variant of the CPU in the image, for example [v7] to specify ARMv7 when architecture is [arm]. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -65,12 +45,7 @@ end
 module Docker_image : sig
   type t = {
     artifact_type : string;
-        [@ocaml.doc
-          "ArtifactType of this image, e.g. \"application/vnd.example+type\". \
-           If the [subject_digest] is set and no [artifact_type] is given, the \
-           [media_type] will be considered as the [artifact_type]. This field \
-           is returned as the [metadata.artifactType] field in the Version \
-           resource. Absent or null in a response: [\"\"], as an empty value."]
+        (** ArtifactType of this image, e.g. "application/vnd.example+type". If the [subject_digest] is set and no [artifact_type] is given, the [media_type] will be considered as the [artifact_type]. This field is returned as the [metadata.artifactType] field in the Version resource. Absent or null in a response: [""], as an empty value. *)
     build_time : Ptime.t option;
         (** The time this image was built. This field is returned as the 'metadata.buildTime' field in the Version resource. The build time is returned to the client as an RFC 3339 string, which can be easily used with the JavaScript Date constructor. *)
     image_manifests : Image_manifest.t list;
@@ -78,33 +53,15 @@ module Docker_image : sig
     image_size_bytes : int64;
         (** Calculated size of the image. This field is returned as the 'metadata.imageSizeBytes' field in the Version resource. *)
     media_type : string;
-        [@ocaml.doc
-          "Media type of this image, e.g. \
-           \"application/vnd.docker.distribution.manifest.v2+json\". This \
-           field is returned as the 'metadata.mediaType' field in the Version \
-           resource. Absent or null in a response: [\"\"], as an empty value."]
+        (** Media type of this image, e.g. "application/vnd.docker.distribution.manifest.v2+json". This field is returned as the 'metadata.mediaType' field in the Version resource. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "Required. registry_location, project_id, repository_name and image \
-           id forms a unique image \
-           name:[projects//locations//repositories//dockerImages/]. For \
-           example, \
-           \"projects/test-project/locations/us-west4/repositories/test-repo/dockerImages/ \
-           nginx\\@sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf\", \
-           where \"us-west4\" is the registry_location, \"test-project\" is \
-           the project_id, \"test-repo\" is the repository_name and \
-           \"nginx\\@sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf\" \
-           is the image's digest. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Required. registry_location, project_id, repository_name and image id forms a unique image name:[projects//locations//repositories//dockerImages/]. For example, "projects/test-project/locations/us-west4/repositories/test-repo/dockerImages/ nginx\@sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf", where "us-west4" is the registry_location, "test-project" is the project_id, "test-repo" is the repository_name and "nginx\@sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf" is the image's digest. Absent or null in a response: [""], as an empty value. *)
     tags : string list;  (** Tags attached to this image. *)
     update_time : Ptime.t option;
         (** Output only. The time when the docker image was last updated. *)
     upload_time : Ptime.t option;  (** Time the image was uploaded. *)
     uri : string;
-        [@ocaml.doc
-          "Required. URL to access the image. Example: \
-           us-west4-docker.pkg.dev/test-project/test-repo/nginx\\@sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. URL to access the image. Example: us-west4-docker.pkg.dev/test-project/test-repo/nginx\@sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -133,10 +90,7 @@ module List_docker_images_response : sig
   type t = {
     docker_images : Docker_image.t list;  (** The docker images returned. *)
     next_page_token : string;
-        [@ocaml.doc
-          "The token to retrieve the next page of artifacts, or empty if there \
-           are no more artifacts to return. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The token to retrieve the next page of artifacts, or empty if there are no more artifacts to return. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

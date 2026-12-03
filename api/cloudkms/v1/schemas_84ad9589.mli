@@ -60,34 +60,13 @@ end
 module Autokey_config : sig
   type t = {
     etag : string;
-        [@ocaml.doc
-          "Optional. A checksum computed by the server based on the value of \
-           other fields. This may be sent on update requests to ensure that \
-           the client has an up-to-date value before proceeding. The request \
-           will be rejected with an ABORTED error on a mismatched etag. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Optional. A checksum computed by the server based on the value of other fields. This may be sent on update requests to ensure that the client has an up-to-date value before proceeding. The request will be rejected with an ABORTED error on a mismatched etag. Absent or null in a response: [""], as an empty value. *)
     key_project : string;
-        [@ocaml.doc
-          "Optional. Name of the key project, e.g. [projects/{PROJECT_ID}] or \
-           [projects/{PROJECT_NUMBER}], where Cloud KMS Autokey will provision \
-           a new CryptoKey when a KeyHandle is created. On \
-           UpdateAutokeyConfig, the caller will require \
-           [cloudkms.cryptoKeys.setIamPolicy] permission on this key project. \
-           Once configured, for Cloud KMS Autokey to function properly, this \
-           key project must have the Cloud KMS API activated and the Cloud KMS \
-           Service Agent for this key project must be granted the \
-           [cloudkms.admin] role (or pertinent permissions). A request with an \
-           empty key project field will clear the configuration. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Optional. Name of the key project, e.g. [projects/{PROJECT_ID}] or [projects/{PROJECT_NUMBER}], where Cloud KMS Autokey will provision a new CryptoKey when a KeyHandle is created. On UpdateAutokeyConfig, the caller will require [cloudkms.cryptoKeys.setIamPolicy] permission on this key project. Once configured, for Cloud KMS Autokey to function properly, this key project must have the Cloud KMS API activated and the Cloud KMS Service Agent for this key project must be granted the [cloudkms.admin] role (or pertinent permissions). A request with an empty key project field will clear the configuration. Absent or null in a response: [""], as an empty value. *)
     key_project_resolution_mode : Autokey_config_key_project_resolution_mode.t;
         (** Optional. KeyProjectResolutionMode for the AutokeyConfig. Valid values are [DEDICATED_KEY_PROJECT], [RESOURCE_PROJECT], or [DISABLED]. *)
     name : string;
-        [@ocaml.doc
-          "Identifier. Name of the AutokeyConfig resource, e.g. \
-           [folders/{FOLDER_NUMBER}/autokeyConfig], \
-           [projects/{PROJECT_NUMBER}/autokeyConfig], or \
-           [projects/{PROJECT_ID}/autokeyConfig]. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Identifier. Name of the AutokeyConfig resource, e.g. [folders/{FOLDER_NUMBER}/autokeyConfig], [projects/{PROJECT_NUMBER}/autokeyConfig], or [projects/{PROJECT_ID}/autokeyConfig]. Absent or null in a response: [""], as an empty value. *)
     state : Autokey_config_state.t;
         (** Output only. The state for the AutokeyConfig. *)
   }
@@ -153,9 +132,7 @@ end
 module Show_effective_autokey_config_response : sig
   type t = {
     key_project : string;
-        [@ocaml.doc
-          "Name of the key project configured in the ancestry of the project \
-           or folder. Absent or null in a response: [\"\"], as an empty value."]
+        (** Name of the key project configured in the ancestry of the project or folder. Absent or null in a response: [""], as an empty value. *)
     key_project_resolution_mode :
       Show_effective_autokey_config_response_key_project_resolution_mode.t
       option;

@@ -22,6 +22,9 @@ module Image_export_status_export_job_state : sig
   (** JSON codec. *)
 end
 
+(** This is proto2's version of MessageSet. DEPRECATED: DO NOT USE FOR NEW FIELDS. If you are using editions or proto2, please make your own extendable messages for your use case. If you are using proto3, please use [Any] instead. MessageSet was the implementation of extensions for proto1. When proto2 was introduced, extensions were implemented as a first-class feature. This schema for MessageSet was meant to be a "bridge" solution to migrate MessageSet-bearing messages from proto1 to proto2. This schema has been open-sourced only to facilitate the migration of Google products with MessageSet-bearing messages to open-source environments.
+
+@canonical Gcloud_run_v2.Proto2_bridge_message_set *)
 module Proto2_bridge_message_set : sig
   type t = Jsont.json
   (** Arbitrary JSON object. *)
@@ -29,17 +32,6 @@ module Proto2_bridge_message_set : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "This is proto2's version of MessageSet. DEPRECATED: DO NOT USE FOR NEW \
-   FIELDS. If you are using editions or proto2, please make your own \
-   extendable messages for your use case. If you are using proto3, please use \
-   [Any] instead. MessageSet was the implementation of extensions for proto1. \
-   When proto2 was introduced, extensions were implemented as a first-class \
-   feature. This schema for MessageSet was meant to be a \"bridge\" solution \
-   to migrate MessageSet-bearing messages from proto1 to proto2. This schema \
-   has been open-sourced only to facilitate the migration of Google products \
-   with MessageSet-bearing messages to open-source environments.\n\n\
-   @canonical Gcloud_run_v2.Proto2_bridge_message_set"]
 
 (** Wire-format for a Status object
 

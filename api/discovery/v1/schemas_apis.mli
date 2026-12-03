@@ -144,9 +144,7 @@ end
 module Json_schema : sig
   type t = {
     ref : string option;
-        [@ocaml.doc
-          "A reference to another schema. The value of this property is the \
-           \"id\" of another schema."]
+        (** A reference to another schema. The value of this property is the "id" of another schema. *)
     additional_properties : t option;
         (** If this is a schema for an object, this property is the schema for any additional properties with dynamic keys on this object. *)
     annotations : Json_schema_annotations.t option;
@@ -158,13 +156,9 @@ module Json_schema : sig
     enum : string list option;
         (** Values this parameter may take (if it is an enum). *)
     enum_deprecated : bool list option;
-        [@ocaml.doc
-          "The deprecation status for the enums. Each position maps to the \
-           corresponding value in the \"enum\" array."]
+        (** The deprecation status for the enums. Each position maps to the corresponding value in the "enum" array. *)
     enum_descriptions : string list option;
-        [@ocaml.doc
-          "The descriptions for the enums. Each position maps to the \
-           corresponding value in the \"enum\" array."]
+        (** The descriptions for the enums. Each position maps to the corresponding value in the "enum" array. *)
     format : string option;
         (** An additional regular expression or key that helps constrain the value. For more details see: http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5.23 *)
     id : string option;  (** Unique identifier for this schema. *)
@@ -378,8 +372,7 @@ module Rest_method_media_upload : sig
     accept : string list option;
         (** MIME Media Ranges for acceptable media uploads to this method. *)
     max_size : string option;
-        [@ocaml.doc
-          "Maximum size of a media upload, such as \"1MB\", \"2GB\" or \"3TB\"."]
+        (** Maximum size of a media upload, such as "1MB", "2GB" or "3TB". *)
     protocols : Rest_method_media_upload_protocols.t option;
         (** Supported upload protocols. *)
   }
@@ -444,10 +437,7 @@ module Rest_method : sig
     media_upload : Rest_method_media_upload.t option;
         (** Media upload parameters. *)
     parameter_order : string list option;
-        [@ocaml.doc
-          "Ordered list of required parameters, serves as a hint to clients on \
-           how to structure their method signatures. The array is ordered such \
-           that the \"most-significant\" parameter appears first."]
+        (** Ordered list of required parameters, serves as a hint to clients on how to structure their method signatures. The array is ordered such that the "most-significant" parameter appears first. *)
     parameters : Json_schema.t Gcloud_runtime.String_map.t option;
         (** Details for all parameters in this method. *)
     path : string option;
@@ -464,10 +454,7 @@ module Rest_method : sig
     supports_subscription : bool option;
         (** Whether this method supports subscriptions. *)
     use_media_download_service : bool option;
-        [@ocaml.doc
-          "Indicates that downloads from this method should use the download \
-           service URL (i.e. \"/download\"). Only applies if the method \
-           supports media download."]
+        (** Indicates that downloads from this method should use the download service URL (i.e. "/download"). Only applies if the method supports media download. *)
   }
 
   val jsont : t Jsont.t

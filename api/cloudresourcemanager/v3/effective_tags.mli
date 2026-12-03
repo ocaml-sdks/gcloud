@@ -17,24 +17,18 @@ val list :
     Schemas_effective_tags.Effective_tag.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Return a list of effective tags for the given Google Cloud resource, as \
-   specified in [parent].\n\n\
-   {b Request:} [GET /v3/effectiveTags]\n\n\
-   {b Method:} [cloudresourcemanager.effectiveTags.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   {b Pages:} the items are in [effectiveTags]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param page_size Optional. The maximum number of effective tags to return \
-   in the response. The server allows a maximum of 300 effective tags to \
-   return in a single page. If unspecified, the server will use 100 as the \
-   default.\n\n\
-   @param page_token Optional. A pagination token returned from a previous \
-   call to [ListEffectiveTags] that indicates from where this listing should \
-   continue.\n\n\
-   @param parent Required. The full resource name of a resource for which you \
-   want to list the effective tags. E.g. \
-   \"//cloudresourcemanager.googleapis.com/projects/123\""]
+(** Return a list of effective tags for the given Google Cloud resource, as specified in [parent].
+
+{b Request:} [GET /v3/effectiveTags]
+
+{b Method:} [cloudresourcemanager.effectiveTags.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+{b Pages:} the items are in [effectiveTags]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param page_size Optional. The maximum number of effective tags to return in the response. The server allows a maximum of 300 effective tags to return in a single page. If unspecified, the server will use 100 as the default.
+
+@param page_token Optional. A pagination token returned from a previous call to [ListEffectiveTags] that indicates from where this listing should continue.
+
+@param parent Required. The full resource name of a resource for which you want to list the effective tags. E.g. "//cloudresourcemanager.googleapis.com/projects/123" *)

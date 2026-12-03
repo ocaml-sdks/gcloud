@@ -451,11 +451,7 @@ end
 module Categorical_value : sig
   type t = {
     category_counts : Category_count.t list option;
-        [@ocaml.doc
-          "Counts of all categories for the categorical feature. If there are \
-           more than ten categories, we return top ten (by count) and return \
-           one more CategoryCount with category \"{e OTHER}\" and count as \
-           aggregate counts of remaining categories."]
+        (** Counts of all categories for the categorical feature. If there are more than ten categories, we return top ten (by count) and return one more CategoryCount with category "{e OTHER}" and count as aggregate counts of remaining categories. *)
   }
 
   val jsont : t Jsont.t

@@ -38,11 +38,7 @@ module Project_settings : sig
     legacy_redirection_state : Project_settings_legacy_redirection_state.t;
         (** The redirection state of the legacy repositories in this project. *)
     name : string;
-        [@ocaml.doc
-          "The name of the project's settings. Always of the form: \
-           projects/\\{project-id\\}/projectSettings In update request: never \
-           set In response: always set Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** The name of the project's settings. Always of the form: projects/\{project-id\}/projectSettings In update request: never set In response: always set Absent or null in a response: [""], as an empty value. *)
     pull_percent : int;
         (** The percentage of pull traffic to redirect from GCR to AR when using partial redirection. *)
   }

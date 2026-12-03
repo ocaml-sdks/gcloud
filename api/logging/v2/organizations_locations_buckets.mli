@@ -14,22 +14,17 @@ val create :
   body:Schemas_5b535a4b.Log_bucket.t ->
   unit ->
   Schemas_5b535a4b.Log_bucket.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Creates a log bucket that can be used to store log entries. After a bucket \
-   has been created, the bucket's location cannot be changed.\n\n\
-   {b Request:} [POST /v2/{parent}/buckets]\n\n\
-   {b Method:} [logging.organizations.locations.buckets.create].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param parent Required. The resource in which to create the log bucket: \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" For \
-   example:\"projects/my-project/locations/global\" Pattern: \
-   [^organizations/[^/]+/locations/[^/]+$].\n\n\
-   @param bucket_id Required. A client-assigned identifier such as \
-   \"my-bucket\". Identifiers are limited to 100 characters and can include \
-   only letters, digits, underscores, hyphens, and periods. Bucket identifiers \
-   must start with an alphanumeric character."]
+(** Creates a log bucket that can be used to store log entries. After a bucket has been created, the bucket's location cannot be changed.
+
+{b Request:} [POST /v2/{parent}/buckets]
+
+{b Method:} [logging.organizations.locations.buckets.create].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param parent Required. The resource in which to create the log bucket: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]" For example:"projects/my-project/locations/global" Pattern: [^organizations/[^/]+/locations/[^/]+$].
+
+@param bucket_id Required. A client-assigned identifier such as "my-bucket". Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. Bucket identifiers must start with an alphanumeric character. *)
 
 val create_async :
   parent:string ->
@@ -37,63 +32,41 @@ val create_async :
   body:Schemas_5b535a4b.Log_bucket.t ->
   unit ->
   Schemas_5b535a4b.Log_bucket.t Gcloud_runtime.Operation.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Creates a log bucket asynchronously that can be used to store log \
-   entries.After a bucket has been created, the bucket's location cannot be \
-   changed.\n\n\
-   {b Request:} [POST /v2/{parent}/buckets:createAsync]\n\n\
-   {b Method:} [logging.organizations.locations.buckets.createAsync].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   {b Long-running operation:} its result is a \
-   {!Gcloud_logging_v2.Log_bucket.t} (from [gen/annotations]): wait for it \
-   with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], \
-   [Gcloud_async]).\n\n\
-   @param parent Required. The resource in which to create the log bucket: \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" For \
-   example:\"projects/my-project/locations/global\" Pattern: \
-   [^organizations/[^/]+/locations/[^/]+$].\n\n\
-   @param bucket_id Required. A client-assigned identifier such as \
-   \"my-bucket\". Identifiers are limited to 100 characters and can include \
-   only letters, digits, underscores, hyphens, and periods. Bucket identifiers \
-   must start with an alphanumeric character."]
+(** Creates a log bucket asynchronously that can be used to store log entries.After a bucket has been created, the bucket's location cannot be changed.
+
+{b Request:} [POST /v2/{parent}/buckets:createAsync]
+
+{b Method:} [logging.organizations.locations.buckets.createAsync].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+{b Long-running operation:} its result is a {!Gcloud_logging_v2.Log_bucket.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The resource in which to create the log bucket: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]" For example:"projects/my-project/locations/global" Pattern: [^organizations/[^/]+/locations/[^/]+$].
+
+@param bucket_id Required. A client-assigned identifier such as "my-bucket". Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. Bucket identifiers must start with an alphanumeric character. *)
 
 val delete : name:string -> unit -> unit Gcloud_runtime.op
-[@@ocaml.doc
-  "Deletes a log bucket.Changes the bucket's lifecycle_state to the \
-   DELETE_REQUESTED state. After 7 days, the bucket will be purged and all log \
-   entries in the bucket will be permanently deleted.\n\n\
-   {b Request:} [DELETE /v2/{name}]\n\n\
-   {b Method:} [logging.organizations.locations.buckets.delete].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param name Required. The full resource name of the bucket to delete. \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   For example:\"projects/my-project/locations/global/buckets/my-bucket\" \
-   Pattern: [^organizations/[^/]+/locations/[^/]+/buckets/[^/]+$]."]
+(** Deletes a log bucket.Changes the bucket's lifecycle_state to the DELETE_REQUESTED state. After 7 days, the bucket will be purged and all log entries in the bucket will be permanently deleted.
+
+{b Request:} [DELETE /v2/{name}]
+
+{b Method:} [logging.organizations.locations.buckets.delete].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param name Required. The full resource name of the bucket to delete. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" For example:"projects/my-project/locations/global/buckets/my-bucket" Pattern: [^organizations/[^/]+/locations/[^/]+/buckets/[^/]+$]. *)
 
 val get : name:string -> unit -> Schemas_5b535a4b.Log_bucket.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets a log bucket.\n\n\
-   {b Request:} [GET /v2/{name}]\n\n\
-   {b Method:} [logging.organizations.locations.buckets.get].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   @param name Required. The resource name of the bucket: \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   For example:\"projects/my-project/locations/global/buckets/my-bucket\" \
-   Pattern: [^organizations/[^/]+/locations/[^/]+/buckets/[^/]+$]."]
+(** Gets a log bucket.
+
+{b Request:} [GET /v2/{name}]
+
+{b Method:} [logging.organizations.locations.buckets.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+@param name Required. The resource name of the bucket: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" For example:"projects/my-project/locations/global/buckets/my-bucket" Pattern: [^organizations/[^/]+/locations/[^/]+/buckets/[^/]+$]. *)
 
 val list :
   parent:string ->
@@ -104,34 +77,21 @@ val list :
     Schemas_5b535a4b.Log_bucket.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists log buckets.\n\n\
-   {b Request:} [GET /v2/{parent}/buckets]\n\n\
-   {b Method:} [logging.organizations.locations.buckets.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   {b Pages:} the items are in [buckets]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see the runners' [all] and [items] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The parent resource whose buckets are to be listed: \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]\" Note: The locations \
-   portion of the resource must be specified, but supplying the character - in \
-   place of LOCATION_ID will return all buckets. Pattern: \
-   [^organizations/[^/]+/locations/[^/]+$].\n\n\
-   @param page_size Optional. The maximum number of results to return from \
-   this request. Non-positive values are ignored. The presence of \
-   nextPageToken in the response indicates that more results might be \
-   available.\n\n\
-   @param page_token Optional. If present, then retrieve the next batch of \
-   results from the preceding call to this method. pageToken must be the value \
-   of nextPageToken from the previous response. The values of other method \
-   parameters should be identical to those in the previous call."]
+(** Lists log buckets.
+
+{b Request:} [GET /v2/{parent}/buckets]
+
+{b Method:} [logging.organizations.locations.buckets.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+{b Pages:} the items are in [buckets]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The parent resource whose buckets are to be listed: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]" Note: The locations portion of the resource must be specified, but supplying the character - in place of LOCATION_ID will return all buckets. Pattern: [^organizations/[^/]+/locations/[^/]+$].
+
+@param page_size Optional. The maximum number of results to return from this request. Non-positive values are ignored. The presence of nextPageToken in the response indicates that more results might be available.
+
+@param page_token Optional. If present, then retrieve the next batch of results from the preceding call to this method. pageToken must be the value of nextPageToken from the previous response. The values of other method parameters should be identical to those in the previous call. *)
 
 val patch :
   name:string ->
@@ -139,49 +99,32 @@ val patch :
   body:Schemas_5b535a4b.Log_bucket.t ->
   unit ->
   Schemas_5b535a4b.Log_bucket.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates a log bucket.If the bucket has a lifecycle_state of \
-   DELETE_REQUESTED, then FAILED_PRECONDITION will be returned.After a bucket \
-   has been created, the bucket's location cannot be changed.\n\n\
-   {b Request:} [PATCH /v2/{name}]\n\n\
-   {b Method:} [logging.organizations.locations.buckets.patch].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param name Required. The full resource name of the bucket to update. \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   For example:\"projects/my-project/locations/global/buckets/my-bucket\" \
-   Pattern: [^organizations/[^/]+/locations/[^/]+/buckets/[^/]+$].\n\n\
-   @param update_mask Required. Field mask that specifies the fields in bucket \
-   that need an update. A bucket field will be overwritten if, and only if, it \
-   is in the update mask. name and output only fields cannot be updated.For a \
-   detailed FieldMask definition, see: \
-   https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMaskFor \
-   example: updateMask=retention_days"]
+(** Updates a log bucket.If the bucket has a lifecycle_state of DELETE_REQUESTED, then FAILED_PRECONDITION will be returned.After a bucket has been created, the bucket's location cannot be changed.
+
+{b Request:} [PATCH /v2/{name}]
+
+{b Method:} [logging.organizations.locations.buckets.patch].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param name Required. The full resource name of the bucket to update. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" For example:"projects/my-project/locations/global/buckets/my-bucket" Pattern: [^organizations/[^/]+/locations/[^/]+/buckets/[^/]+$].
+
+@param update_mask Required. Field mask that specifies the fields in bucket that need an update. A bucket field will be overwritten if, and only if, it is in the update mask. name and output only fields cannot be updated.For a detailed FieldMask definition, see: https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMaskFor example: updateMask=retention_days *)
 
 val undelete :
   name:string ->
   body:Schemas_5b535a4b.Undelete_bucket_request.t ->
   unit ->
   unit Gcloud_runtime.op
-[@@ocaml.doc
-  "Undeletes a log bucket. A bucket that has been deleted can be undeleted \
-   within the grace period of 7 days.\n\n\
-   {b Request:} [POST /v2/{name}:undelete]\n\n\
-   {b Method:} [logging.organizations.locations.buckets.undelete].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param name Required. The full resource name of the bucket to undelete. \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   For example:\"projects/my-project/locations/global/buckets/my-bucket\" \
-   Pattern: [^organizations/[^/]+/locations/[^/]+/buckets/[^/]+$]."]
+(** Undeletes a log bucket. A bucket that has been deleted can be undeleted within the grace period of 7 days.
+
+{b Request:} [POST /v2/{name}:undelete]
+
+{b Method:} [logging.organizations.locations.buckets.undelete].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param name Required. The full resource name of the bucket to undelete. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" For example:"projects/my-project/locations/global/buckets/my-bucket" Pattern: [^organizations/[^/]+/locations/[^/]+/buckets/[^/]+$]. *)
 
 val update_async :
   name:string ->
@@ -189,32 +132,19 @@ val update_async :
   body:Schemas_5b535a4b.Log_bucket.t ->
   unit ->
   Schemas_5b535a4b.Log_bucket.t Gcloud_runtime.Operation.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates a log bucket asynchronously.If the bucket has a lifecycle_state of \
-   DELETE_REQUESTED, then FAILED_PRECONDITION will be returned.After a bucket \
-   has been created, the bucket's location cannot be changed.\n\n\
-   {b Request:} [POST /v2/{name}:updateAsync]\n\n\
-   {b Method:} [logging.organizations.locations.buckets.updateAsync].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   {b Long-running operation:} its result is a \
-   {!Gcloud_logging_v2.Log_bucket.t} (from [gen/annotations]): wait for it \
-   with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], \
-   [Gcloud_async]).\n\n\
-   @param name Required. The full resource name of the bucket to update. \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   For example:\"projects/my-project/locations/global/buckets/my-bucket\" \
-   Pattern: [^organizations/[^/]+/locations/[^/]+/buckets/[^/]+$].\n\n\
-   @param update_mask Required. Field mask that specifies the fields in bucket \
-   that need an update. A bucket field will be overwritten if, and only if, it \
-   is in the update mask. name and output only fields cannot be updated.For a \
-   detailed FieldMask definition, see: \
-   https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMaskFor \
-   example: updateMask=retention_days"]
+(** Updates a log bucket asynchronously.If the bucket has a lifecycle_state of DELETE_REQUESTED, then FAILED_PRECONDITION will be returned.After a bucket has been created, the bucket's location cannot be changed.
+
+{b Request:} [POST /v2/{name}:updateAsync]
+
+{b Method:} [logging.organizations.locations.buckets.updateAsync].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+{b Long-running operation:} its result is a {!Gcloud_logging_v2.Log_bucket.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Required. The full resource name of the bucket to update. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" For example:"projects/my-project/locations/global/buckets/my-bucket" Pattern: [^organizations/[^/]+/locations/[^/]+/buckets/[^/]+$].
+
+@param update_mask Required. Field mask that specifies the fields in bucket that need an update. A bucket field will be overwritten if, and only if, it is in the update mask. name and output only fields cannot be updated.For a detailed FieldMask definition, see: https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMaskFor example: updateMask=retention_days *)
 
 (** {1 Subresources} *)
 

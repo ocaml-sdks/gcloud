@@ -26,8 +26,7 @@ module Anywhere_cache : sig
     self_link : string option;  (** The link to this cache instance. *)
     state : string option;  (** The current state of the cache instance. *)
     ttl : Ptime.Span.t option;
-        [@ocaml.doc
-          "The TTL of all cache entries in whole seconds. e.g., \"7200s\"."]
+        (** The TTL of all cache entries in whole seconds. e.g., "7200s". *)
     update_time : Ptime.t option;
         (** The modification time of the cache instance metadata in RFC 3339 format. *)
     zone : string option;

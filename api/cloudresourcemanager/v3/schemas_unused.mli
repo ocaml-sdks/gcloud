@@ -138,14 +138,9 @@ end
 module Create_folder_metadata : sig
   type t = {
     display_name : string;
-        [@ocaml.doc
-          "The display name of the folder. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The display name of the folder. Absent or null in a response: [""], as an empty value. *)
     parent : string;
-        [@ocaml.doc
-          "The resource name of the folder or organization we are creating the \
-           folder under. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The resource name of the folder or organization we are creating the folder under. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -448,17 +443,11 @@ end
 module Move_folder_metadata : sig
   type t = {
     destination_parent : string;
-        [@ocaml.doc
-          "The resource name of the folder or organization to move the folder \
-           to. Absent or null in a response: [\"\"], as an empty value."]
+        (** The resource name of the folder or organization to move the folder to. Absent or null in a response: [""], as an empty value. *)
     display_name : string;
-        [@ocaml.doc
-          "The display name of the folder. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The display name of the folder. Absent or null in a response: [""], as an empty value. *)
     source_parent : string;
-        [@ocaml.doc
-          "The resource name of the folder's parent. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The resource name of the folder's parent. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

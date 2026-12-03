@@ -24,39 +24,29 @@ val create :
 @param name Required. The project (https://cloud.google.com/monitoring/api/v3#project_name) on which to execute the request. The format is: 4 projects/PROJECT_ID_OR_NUMBER Pattern: [^projects/[^/]+$]. *)
 
 val delete : name:string -> unit -> unit Gcloud_runtime.op
-[@@ocaml.doc
-  "Deletes a metric descriptor. Only user-created custom metrics \
-   (https://cloud.google.com/monitoring/custom-metrics) can be deleted.\n\n\
-   {b Request:} [DELETE /v3/{name}]\n\n\
-   {b Method:} [monitoring.projects.metricDescriptors.delete].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/monitoring].\n\n\
-   @param name Required. The metric descriptor on which to execute the \
-   request. The format is: \
-   projects/\\[PROJECT_ID_OR_NUMBER\\]/metricDescriptors/\\[METRIC_ID\\] An \
-   example of \\[METRIC_ID\\] is: \"custom.googleapis.com/my_test_metric\". \
-   Pattern: [^projects/[^/]+/metricDescriptors/.*$]."]
+(** Deletes a metric descriptor. Only user-created custom metrics (https://cloud.google.com/monitoring/custom-metrics) can be deleted.
+
+{b Request:} [DELETE /v3/{name}]
+
+{b Method:} [monitoring.projects.metricDescriptors.delete].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/monitoring].
+
+@param name Required. The metric descriptor on which to execute the request. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/metricDescriptors/\[METRIC_ID\] An example of \[METRIC_ID\] is: "custom.googleapis.com/my_test_metric". Pattern: [^projects/[^/]+/metricDescriptors/.*$]. *)
 
 val get :
   name:string ->
   unit ->
   Schemas_projects_metric_descriptors.Metric_descriptor.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets a single metric descriptor.\n\n\
-   {b Request:} [GET /v3/{name}]\n\n\
-   {b Method:} [monitoring.projects.metricDescriptors.get].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/monitoring], \
-   [https://www.googleapis.com/auth/monitoring.read], \
-   [https://www.googleapis.com/auth/monitoring.write].\n\n\
-   @param name Required. The metric descriptor on which to execute the \
-   request. The format is: \
-   projects/\\[PROJECT_ID_OR_NUMBER\\]/metricDescriptors/\\[METRIC_ID\\] An \
-   example value of \\[METRIC_ID\\] is \
-   \"compute.googleapis.com/instance/disk/read_bytes_count\". Pattern: \
-   [^projects/[^/]+/metricDescriptors/.*$]."]
+(** Gets a single metric descriptor.
+
+{b Request:} [GET /v3/{name}]
+
+{b Method:} [monitoring.projects.metricDescriptors.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/monitoring], [https://www.googleapis.com/auth/monitoring.read], [https://www.googleapis.com/auth/monitoring.write].
+
+@param name Required. The metric descriptor on which to execute the request. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/metricDescriptors/\[METRIC_ID\] An example value of \[METRIC_ID\] is "compute.googleapis.com/instance/disk/read_bytes_count". Pattern: [^projects/[^/]+/metricDescriptors/.*$]. *)
 
 val list :
   name:string ->
@@ -69,43 +59,22 @@ val list :
     Schemas_projects_metric_descriptors.Metric_descriptor.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists metric descriptors that match a filter.\n\n\
-   {b Request:} [GET /v3/{name}/metricDescriptors]\n\n\
-   {b Method:} [monitoring.projects.metricDescriptors.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/monitoring], \
-   [https://www.googleapis.com/auth/monitoring.read], \
-   [https://www.googleapis.com/auth/monitoring.write].\n\n\
-   {b Pages:} the items are in [metricDescriptors]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param name Required. The project \
-   (https://cloud.google.com/monitoring/api/v3#project_name) on which to \
-   execute the request. The format is: projects/\\[PROJECT_ID_OR_NUMBER\\] \
-   Pattern: [^projects/[^/]+$].\n\n\
-   @param active_only Optional. If true, only metrics and monitored resource \
-   types that have recent data (within roughly 25 hours) will be included in \
-   the response. - If a metric descriptor enumerates monitored resource types, \
-   only the monitored resource types for which the metric type has recent data \
-   will be included in the returned metric descriptor, and if none of them \
-   have recent data, the metric descriptor will not be returned. - If a metric \
-   descriptor does not enumerate the compatible monitored resource types, it \
-   will be returned only if the metric type has recent data for some monitored \
-   resource type. The returned descriptor will not enumerate any monitored \
-   resource types.\n\n\
-   @param filter Optional. If this field is empty, all custom and \
-   system-defined metric descriptors are returned. Otherwise, the filter \
-   (https://cloud.google.com/monitoring/api/v3/filters) specifies which metric \
-   descriptors are to be returned. For example, the following filter matches \
-   all custom metrics (https://cloud.google.com/monitoring/custom-metrics): \
-   metric.type = starts_with(\"custom.googleapis.com/\")\n\n\
-   @param page_size Optional. A positive number that is the maximum number of \
-   results to return. The default and maximum value is 10,000. If a page_size \
-   <= 0 or > 10,000 is submitted, will instead return a maximum of 10,000 \
-   results.\n\n\
-   @param page_token Optional. If this field is not empty then it must contain \
-   the nextPageToken value returned by a previous call to this method. Using \
-   this field causes the method to return additional results from the previous \
-   method call."]
+(** Lists metric descriptors that match a filter.
+
+{b Request:} [GET /v3/{name}/metricDescriptors]
+
+{b Method:} [monitoring.projects.metricDescriptors.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/monitoring], [https://www.googleapis.com/auth/monitoring.read], [https://www.googleapis.com/auth/monitoring.write].
+
+{b Pages:} the items are in [metricDescriptors]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Required. The project (https://cloud.google.com/monitoring/api/v3#project_name) on which to execute the request. The format is: projects/\[PROJECT_ID_OR_NUMBER\] Pattern: [^projects/[^/]+$].
+
+@param active_only Optional. If true, only metrics and monitored resource types that have recent data (within roughly 25 hours) will be included in the response. - If a metric descriptor enumerates monitored resource types, only the monitored resource types for which the metric type has recent data will be included in the returned metric descriptor, and if none of them have recent data, the metric descriptor will not be returned. - If a metric descriptor does not enumerate the compatible monitored resource types, it will be returned only if the metric type has recent data for some monitored resource type. The returned descriptor will not enumerate any monitored resource types.
+
+@param filter Optional. If this field is empty, all custom and system-defined metric descriptors are returned. Otherwise, the filter (https://cloud.google.com/monitoring/api/v3/filters) specifies which metric descriptors are to be returned. For example, the following filter matches all custom metrics (https://cloud.google.com/monitoring/custom-metrics): metric.type = starts_with("custom.googleapis.com/")
+
+@param page_size Optional. A positive number that is the maximum number of results to return. The default and maximum value is 10,000. If a page_size <= 0 or > 10,000 is submitted, will instead return a maximum of 10,000 results.
+
+@param page_token Optional. If this field is not empty then it must contain the nextPageToken value returned by a previous call to this method. Using this field causes the method to return additional results from the previous method call. *)

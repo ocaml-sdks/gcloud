@@ -68,15 +68,9 @@ module Binding_delta : sig
     condition : Schemas_394ec318.Expr.t option;
         (** The condition that is associated with this binding. *)
     member : string;
-        [@ocaml.doc
-          "A single identity requesting access for a Google Cloud resource. \
-           Follows the same format of Binding.members. Required Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** A single identity requesting access for a Google Cloud resource. Follows the same format of Binding.members. Required Absent or null in a response: [""], as an empty value. *)
     role : string;
-        [@ocaml.doc
-          "Role that is assigned to [members]. For example, [roles/viewer], \
-           [roles/editor], or [roles/owner]. Required Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Role that is assigned to [members]. For example, [roles/viewer], [roles/editor], or [roles/owner]. Required Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

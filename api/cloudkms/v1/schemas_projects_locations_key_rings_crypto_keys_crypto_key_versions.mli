@@ -8,10 +8,7 @@
 module Asymmetric_decrypt_request : sig
   type t = {
     ciphertext : string;
-        [@ocaml.doc
-          "Required. The data encrypted with the named CryptoKeyVersion's \
-           public key using OAEP. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Required. The data encrypted with the named CryptoKeyVersion's public key using OAEP. Absent or null in a response: [""], as an empty value. *)
     ciphertext_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the AsymmetricDecryptRequest.ciphertext. If specified, KeyManagementService will verify the integrity of the received AsymmetricDecryptRequest.ciphertext using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(AsymmetricDecryptRequest.ciphertext) is equal to AsymmetricDecryptRequest.ciphertext_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
   }
@@ -55,9 +52,7 @@ end
 module Asymmetric_decrypt_response : sig
   type t = {
     plaintext : string;
-        [@ocaml.doc
-          "The decrypted data originally encrypted with the matching public \
-           key. Absent or null in a response: [\"\"], as an empty value."]
+        (** The decrypted data originally encrypted with the matching public key. Absent or null in a response: [""], as an empty value. *)
     plaintext_crc32c : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned AsymmetricDecryptResponse.plaintext. An integrity check of AsymmetricDecryptResponse.plaintext can be performed by computing the CRC32C checksum of AsymmetricDecryptResponse.plaintext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     protection_level : Asymmetric_decrypt_response_protection_level.t;
@@ -85,11 +80,7 @@ end
 module Digest : sig
   type t = {
     external_mu : string option;
-        [@ocaml.doc
-          "A message digest produced with SHAKE-256, to be used with ML-DSA \
-           external-\206\188 algorithms only. See \"message representative\" \
-           note in section 6.2, algorithm 7 of the FIPS-204 standard: \
-           https://doi.org/10.6028/nist.fips.204"]
+        (** A message digest produced with SHAKE-256, to be used with ML-DSA external-μ algorithms only. See "message representative" note in section 6.2, algorithm 7 of the FIPS-204 standard: https://doi.org/10.6028/nist.fips.204 *)
     sha256 : string option;
         (** A message digest produced with the SHA-256 algorithm. *)
     sha384 : string option;
@@ -117,10 +108,7 @@ end
 module Asymmetric_sign_request : sig
   type t = {
     data : string;
-        [@ocaml.doc
-          "Optional. The data to sign. It can't be supplied if \
-           AsymmetricSignRequest.digest is supplied. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. The data to sign. It can't be supplied if AsymmetricSignRequest.digest is supplied. Absent or null in a response: [""], as an empty value. *)
     data_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the AsymmetricSignRequest.data. If specified, KeyManagementService will verify the integrity of the received AsymmetricSignRequest.data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(AsymmetricSignRequest.data) is equal to AsymmetricSignRequest.data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     digest : Digest.t option;
@@ -174,16 +162,11 @@ end
 module Asymmetric_sign_response : sig
   type t = {
     name : string;
-        [@ocaml.doc
-          "The resource name of the CryptoKeyVersion used for signing. Check \
-           this field to verify that the intended resource was used for \
-           signing. Absent or null in a response: [\"\"], as an empty value."]
+        (** The resource name of the CryptoKeyVersion used for signing. Check this field to verify that the intended resource was used for signing. Absent or null in a response: [""], as an empty value. *)
     protection_level : Asymmetric_sign_response_protection_level.t;
         (** The ProtectionLevel of the CryptoKeyVersion used for signing. *)
     signature : string;
-        [@ocaml.doc
-          "The created signature. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The created signature. Absent or null in a response: [""], as an empty value. *)
     signature_crc32c : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned AsymmetricSignResponse.signature. An integrity check of AsymmetricSignResponse.signature can be performed by computing the CRC32C checksum of AsymmetricSignResponse.signature and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     verified_data_crc32c : bool;
@@ -215,8 +198,7 @@ module Checksummed_data : sig
     crc32c_checksum : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned ChecksummedData.data. An integrity check of ChecksummedData.data can be performed by computing the CRC32C checksum of ChecksummedData.data and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed [2^32-1], and can be safely downconverted to uint32 in languages that support this type. *)
     data : string;
-        [@ocaml.doc
-          "Raw Data. Absent or null in a response: [\"\"], as an empty value."]
+        (** Raw Data. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -232,10 +214,7 @@ end
 module Decapsulate_request : sig
   type t = {
     ciphertext : string;
-        [@ocaml.doc
-          "Required. The ciphertext produced from encapsulation with the named \
-           CryptoKeyVersion public key(s). Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Required. The ciphertext produced from encapsulation with the named CryptoKeyVersion public key(s). Absent or null in a response: [""], as an empty value. *)
     ciphertext_crc32c : int64 option;
         (** Optional. A CRC32C checksum of the DecapsulateRequest.ciphertext. If specified, KeyManagementService will verify the integrity of the received DecapsulateRequest.ciphertext using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(DecapsulateRequest.ciphertext) is equal to DecapsulateRequest.ciphertext_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
   }
@@ -279,18 +258,11 @@ end
 module Decapsulate_response : sig
   type t = {
     name : string;
-        [@ocaml.doc
-          "The resource name of the CryptoKeyVersion used for decapsulation. \
-           Check this field to verify that the intended resource was used for \
-           decapsulation. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The resource name of the CryptoKeyVersion used for decapsulation. Check this field to verify that the intended resource was used for decapsulation. Absent or null in a response: [""], as an empty value. *)
     protection_level : Decapsulate_response_protection_level.t;
         (** The ProtectionLevel of the CryptoKeyVersion used in decapsulation. *)
     shared_secret : string;
-        [@ocaml.doc
-          "The decapsulated shared_secret originally encapsulated with the \
-           matching public key. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The decapsulated shared_secret originally encapsulated with the matching public key. Absent or null in a response: [""], as an empty value. *)
     shared_secret_crc32c : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned DecapsulateResponse.shared_secret. An integrity check of DecapsulateResponse.shared_secret can be performed by computing the CRC32C checksum of DecapsulateResponse.shared_secret and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: receiving this response message indicates that KeyManagementService is able to successfully decrypt the ciphertext. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     verified_ciphertext_crc32c : bool;
@@ -328,9 +300,7 @@ end
 module Export_trusted_key_wrapped_crypto_key_version_response : sig
   type t = {
     wrapped_key : string;
-        [@ocaml.doc
-          "The wrapped key material. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** The wrapped key material. Absent or null in a response: [""], as an empty value. *)
     wrapped_key_crc32c : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned ExportTrustedKeyWrappedCryptoKeyVersionResponse.wrapped_key. An integrity check of ExportTrustedKeyWrappedCryptoKeyVersionResponse.wrapped_key can be performed by computing the CRC32C checksum of ExportTrustedKeyWrappedCryptoKeyVersionResponse.wrapped_key and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
   }
@@ -454,48 +424,15 @@ module Import_crypto_key_version_request : sig
     algorithm : Import_crypto_key_version_request_algorithm.t;
         (** Required. The algorithm of the key being imported. This does not need to match the version_template of the CryptoKey this version imports into. *)
     crypto_key_version : string;
-        [@ocaml.doc
-          "Optional. The optional name of an existing CryptoKeyVersion to \
-           target for an import operation. If this field is not present, a new \
-           CryptoKeyVersion containing the supplied key material is created. \
-           If this field is present, the supplied key material is imported \
-           into the existing CryptoKeyVersion. To import into an existing \
-           CryptoKeyVersion, the CryptoKeyVersion must be a child of \
-           ImportCryptoKeyVersionRequest.parent, have been previously created \
-           via ImportCryptoKeyVersion, and be in DESTROYED or IMPORT_FAILED \
-           state. The key material and algorithm must match the previous \
-           CryptoKeyVersion exactly if the CryptoKeyVersion has ever contained \
-           key material. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Optional. The optional name of an existing CryptoKeyVersion to target for an import operation. If this field is not present, a new CryptoKeyVersion containing the supplied key material is created. If this field is present, the supplied key material is imported into the existing CryptoKeyVersion. To import into an existing CryptoKeyVersion, the CryptoKeyVersion must be a child of ImportCryptoKeyVersionRequest.parent, have been previously created via ImportCryptoKeyVersion, and be in DESTROYED or IMPORT_FAILED state. The key material and algorithm must match the previous CryptoKeyVersion exactly if the CryptoKeyVersion has ever contained key material. Absent or null in a response: [""], as an empty value. *)
     import_job : string;
-        [@ocaml.doc
-          "Required. The name of the ImportJob that was used to wrap this key \
-           material. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The name of the ImportJob that was used to wrap this key material. Absent or null in a response: [""], as an empty value. *)
     rsa_aes_wrapped_key : string option;
         (** Optional. This field has the same meaning as wrapped_key. Prefer to use that field in new work. Either that field or this field (but not both) must be specified. *)
     trusted_wrapping_enabled : bool;
         (** Optional. Whether trusted wrapping will be enabled on the imported \[CryptoKeyVersion\]. This field is only supported for keys with CryptoKeyVersionTemplate.protection_level HSM_SINGLE_TENANT. This field is supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT. *)
     wrapped_key : string;
-        [@ocaml.doc
-          "Optional. The wrapped key material to import. Before wrapping, key \
-           material must be formatted. If importing symmetric key material, \
-           the expected key material format is plain bytes. If importing \
-           asymmetric key material, the expected key material format is \
-           PKCS#8-encoded DER (the PrivateKeyInfo structure from RFC 5208). \
-           When wrapping with import methods (RSA_OAEP_3072_SHA1_AES_256 or \
-           RSA_OAEP_4096_SHA1_AES_256 or RSA_OAEP_3072_SHA256_AES_256 or \
-           RSA_OAEP_4096_SHA256_AES_256), this field must contain the \
-           concatenation of: 1. An ephemeral AES-256 wrapping key wrapped with \
-           the public_key using RSAES-OAEP with SHA-1/SHA-256, MGF1 with \
-           SHA-1/SHA-256, and an empty label. 2. The formatted key to be \
-           imported, wrapped with the ephemeral AES-256 key using AES-KWP (RFC \
-           5649). This format is the same as the format produced by PKCS#11 \
-           mechanism CKM_RSA_AES_KEY_WRAP. When wrapping with import methods \
-           (RSA_OAEP_3072_SHA256 or RSA_OAEP_4096_SHA256), this field must \
-           contain the formatted key to be imported, wrapped with the \
-           public_key using RSAES-OAEP with SHA-256, MGF1 with SHA-256, and an \
-           empty label. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Optional. The wrapped key material to import. Before wrapping, key material must be formatted. If importing symmetric key material, the expected key material format is plain bytes. If importing asymmetric key material, the expected key material format is PKCS#8-encoded DER (the PrivateKeyInfo structure from RFC 5208). When wrapping with import methods (RSA_OAEP_3072_SHA1_AES_256 or RSA_OAEP_4096_SHA1_AES_256 or RSA_OAEP_3072_SHA256_AES_256 or RSA_OAEP_4096_SHA256_AES_256), this field must contain the concatenation of: 1. An ephemeral AES-256 wrapping key wrapped with the public_key using RSAES-OAEP with SHA-1/SHA-256, MGF1 with SHA-1/SHA-256, and an empty label. 2. The formatted key to be imported, wrapped with the ephemeral AES-256 key using AES-KWP (RFC 5649). This format is the same as the format produced by PKCS#11 mechanism CKM_RSA_AES_KEY_WRAP. When wrapping with import methods (RSA_OAEP_3072_SHA256 or RSA_OAEP_4096_SHA256), this field must contain the formatted key to be imported, wrapped with the public_key using RSAES-OAEP with SHA-256, MGF1 with SHA-256, and an empty label. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -626,28 +563,11 @@ module Import_trusted_key_wrapped_crypto_key_version_request : sig
       Import_trusted_key_wrapped_crypto_key_version_request_algorithm.t;
         (** Required. Required - The algorithm of the key being imported. This does not need to match the version_template of the CryptoKey this version imports into. *)
     crypto_key_version : string;
-        [@ocaml.doc
-          "Optional. The optional name of an existing CryptoKeyVersion to \
-           target for an import operation. If this field is not present, a new \
-           CryptoKeyVersion containing the supplied key material is created. \
-           If this field is present, the supplied key material is imported \
-           into the existing CryptoKeyVersion. To import into an existing \
-           CryptoKeyVersion, the CryptoKeyVersion must be a child of \
-           ImportTrustedKeyWrappedCryptoKeyVersionRequest.parent, have been \
-           previously created via ImportTrustedKeyWrappedCryptoKeyVersion, and \
-           be in DESTROYED or IMPORT_FAILED state. The key material and \
-           algorithm must match the previous CryptoKeyVersion exactly if the \
-           CryptoKeyVersion has ever contained key material Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Optional. The optional name of an existing CryptoKeyVersion to target for an import operation. If this field is not present, a new CryptoKeyVersion containing the supplied key material is created. If this field is present, the supplied key material is imported into the existing CryptoKeyVersion. To import into an existing CryptoKeyVersion, the CryptoKeyVersion must be a child of ImportTrustedKeyWrappedCryptoKeyVersionRequest.parent, have been previously created via ImportTrustedKeyWrappedCryptoKeyVersion, and be in DESTROYED or IMPORT_FAILED state. The key material and algorithm must match the previous CryptoKeyVersion exactly if the CryptoKeyVersion has ever contained key material Absent or null in a response: [""], as an empty value. *)
     importing_key : string;
-        [@ocaml.doc
-          "Required. Required - the CKV of the trusted key used to import. \
-           This can be the name of a CryptoKeyVersion or a CryptoKey. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Required. Required - the CKV of the trusted key used to import. This can be the name of a CryptoKeyVersion or a CryptoKey. Absent or null in a response: [""], as an empty value. *)
     wrapped_key : string;
-        [@ocaml.doc
-          "Required. The target key pre-wrapped on premises. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Required. The target key pre-wrapped on premises. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -671,11 +591,7 @@ module List_crypto_key_versions_response : sig
     crypto_key_versions : Schemas_e863b561.Crypto_key_version.t list;
         (** The list of CryptoKeyVersions. *)
     next_page_token : string;
-        [@ocaml.doc
-          "A token to retrieve next page of results. Pass this value in \
-           ListCryptoKeyVersionsRequest.page_token to retrieve the next page \
-           of results. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** A token to retrieve next page of results. Pass this value in ListCryptoKeyVersionsRequest.page_token to retrieve the next page of results. Absent or null in a response: [""], as an empty value. *)
     total_size : int;
         (** The total number of CryptoKeyVersions that matched the query. This field is not populated if ListCryptoKeyVersionsRequest.filter is applied. *)
   }
@@ -698,10 +614,7 @@ end
 module Mac_sign_request : sig
   type t = {
     data : string;
-        [@ocaml.doc
-          "Required. The data to sign. The MAC tag is computed over this data \
-           field based on the specific algorithm. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Required. The data to sign. The MAC tag is computed over this data field based on the specific algorithm. Absent or null in a response: [""], as an empty value. *)
     data_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the MacSignRequest.data. If specified, KeyManagementService will verify the integrity of the received MacSignRequest.data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(MacSignRequest.data) is equal to MacSignRequest.data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
   }
@@ -745,16 +658,11 @@ end
 module Mac_sign_response : sig
   type t = {
     mac : string;
-        [@ocaml.doc
-          "The created signature. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The created signature. Absent or null in a response: [""], as an empty value. *)
     mac_crc32c : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned MacSignResponse.mac. An integrity check of MacSignResponse.mac can be performed by computing the CRC32C checksum of MacSignResponse.mac and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     name : string;
-        [@ocaml.doc
-          "The resource name of the CryptoKeyVersion used for signing. Check \
-           this field to verify that the intended resource was used for \
-           signing. Absent or null in a response: [\"\"], as an empty value."]
+        (** The resource name of the CryptoKeyVersion used for signing. Check this field to verify that the intended resource was used for signing. Absent or null in a response: [""], as an empty value. *)
     protection_level : Mac_sign_response_protection_level.t;
         (** The ProtectionLevel of the CryptoKeyVersion used for signing. *)
     verified_data_crc32c : bool;
@@ -781,16 +689,11 @@ end
 module Mac_verify_request : sig
   type t = {
     data : string;
-        [@ocaml.doc
-          "Required. The data used previously as a MacSignRequest.data to \
-           generate the MAC tag. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Required. The data used previously as a MacSignRequest.data to generate the MAC tag. Absent or null in a response: [""], as an empty value. *)
     data_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the MacVerifyRequest.data. If specified, KeyManagementService will verify the integrity of the received MacVerifyRequest.data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(MacVerifyRequest.data) is equal to MacVerifyRequest.data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     mac : string;
-        [@ocaml.doc
-          "Required. The signature to verify. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Required. The signature to verify. Absent or null in a response: [""], as an empty value. *)
     mac_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the MacVerifyRequest.mac. If specified, KeyManagementService will verify the integrity of the received MacVerifyRequest.mac using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(MacVerifyRequest.mac) is equal to MacVerifyRequest.mac_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
   }
@@ -840,11 +743,7 @@ end
 module Mac_verify_response : sig
   type t = {
     name : string;
-        [@ocaml.doc
-          "The resource name of the CryptoKeyVersion used for verification. \
-           Check this field to verify that the intended resource was used for \
-           verification. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The resource name of the CryptoKeyVersion used for verification. Check this field to verify that the intended resource was used for verification. Absent or null in a response: [""], as an empty value. *)
     protection_level : Mac_verify_response_protection_level.t;
         (** The ProtectionLevel of the CryptoKeyVersion used for verification. *)
     success : bool;
@@ -1037,18 +936,9 @@ module Public_key : sig
     algorithm : Public_key_algorithm.t;
         (** The Algorithm associated with this key. *)
     name : string;
-        [@ocaml.doc
-          "The name of the CryptoKeyVersion public key. Provided here for \
-           verification. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The name of the CryptoKeyVersion public key. Provided here for verification. Absent or null in a response: [""], as an empty value. *)
     pem : string;
-        [@ocaml.doc
-          "The public key, encoded in PEM format. For more information, see \
-           the {{:https://tools.ietf.org/html/rfc7468} RFC 7468} sections for \
-           {{:https://tools.ietf.org/html/rfc7468#section-2} General \
-           Considerations} and \\[Textual Encoding of Subject Public Key \
-           Info\\] (https://tools.ietf.org/html/rfc7468#section-13). Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The public key, encoded in PEM format. For more information, see the {{:https://tools.ietf.org/html/rfc7468} RFC 7468} sections for {{:https://tools.ietf.org/html/rfc7468#section-2} General Considerations} and \[Textual Encoding of Subject Public Key Info\] (https://tools.ietf.org/html/rfc7468#section-13). Absent or null in a response: [""], as an empty value. *)
     pem_crc32c : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned PublicKey.pem. An integrity check of PublicKey.pem can be performed by computing the CRC32C checksum of PublicKey.pem and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed [2^32-1], and can be safely downconverted to uint32 in languages that support this type. *)
     protection_level : Public_key_protection_level.t;
@@ -1081,25 +971,15 @@ end
 module Raw_decrypt_request : sig
   type t = {
     additional_authenticated_data : string;
-        [@ocaml.doc
-          "Optional. Optional data that must match the data originally \
-           supplied in RawEncryptRequest.additional_authenticated_data. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Optional. Optional data that must match the data originally supplied in RawEncryptRequest.additional_authenticated_data. Absent or null in a response: [""], as an empty value. *)
     additional_authenticated_data_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the RawDecryptRequest.additional_authenticated_data. If specified, KeyManagementService will verify the integrity of the received additional_authenticated_data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(additional_authenticated_data) is equal to additional_authenticated_data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     ciphertext : string;
-        [@ocaml.doc
-          "Required. The encrypted data originally returned in \
-           RawEncryptResponse.ciphertext. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Required. The encrypted data originally returned in RawEncryptResponse.ciphertext. Absent or null in a response: [""], as an empty value. *)
     ciphertext_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the RawDecryptRequest.ciphertext. If specified, KeyManagementService will verify the integrity of the received ciphertext using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(ciphertext) is equal to ciphertext_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     initialization_vector : string;
-        [@ocaml.doc
-          "Required. The initialization vector (IV) used during encryption, \
-           which must match the data originally provided in \
-           RawEncryptResponse.initialization_vector. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Required. The initialization vector (IV) used during encryption, which must match the data originally provided in RawEncryptResponse.initialization_vector. Absent or null in a response: [""], as an empty value. *)
     initialization_vector_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the RawDecryptRequest.initialization_vector. If specified, KeyManagementService will verify the integrity of the received initialization_vector using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(initialization_vector) is equal to initialization_vector_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     tag_length : int;
@@ -1154,9 +1034,7 @@ end
 module Raw_decrypt_response : sig
   type t = {
     plaintext : string;
-        [@ocaml.doc
-          "The decrypted data. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The decrypted data. Absent or null in a response: [""], as an empty value. *)
     plaintext_crc32c : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned RawDecryptResponse.plaintext. An integrity check of plaintext can be performed by computing the CRC32C checksum of plaintext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: receiving this response message indicates that KeyManagementService is able to successfully decrypt the ciphertext. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     protection_level : Raw_decrypt_response_protection_level.t;
@@ -1190,36 +1068,15 @@ end
 module Raw_encrypt_request : sig
   type t = {
     additional_authenticated_data : string;
-        [@ocaml.doc
-          "Optional. Optional data that, if specified, must also be provided \
-           during decryption through \
-           RawDecryptRequest.additional_authenticated_data. This field may \
-           only be used in conjunction with an algorithm that accepts \
-           additional authenticated data (for example, AES-GCM). The maximum \
-           size depends on the key version's protection_level. For SOFTWARE \
-           keys, the plaintext must be no larger than 64KiB. For HSM keys, the \
-           combined length of the plaintext and additional_authenticated_data \
-           fields must be no larger than 8KiB. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Optional. Optional data that, if specified, must also be provided during decryption through RawDecryptRequest.additional_authenticated_data. This field may only be used in conjunction with an algorithm that accepts additional authenticated data (for example, AES-GCM). The maximum size depends on the key version's protection_level. For SOFTWARE keys, the plaintext must be no larger than 64KiB. For HSM keys, the combined length of the plaintext and additional_authenticated_data fields must be no larger than 8KiB. Absent or null in a response: [""], as an empty value. *)
     additional_authenticated_data_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the RawEncryptRequest.additional_authenticated_data. If specified, KeyManagementService will verify the integrity of the received additional_authenticated_data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(additional_authenticated_data) is equal to additional_authenticated_data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     initialization_vector : string;
-        [@ocaml.doc
-          "Optional. A customer-supplied initialization vector that will be \
-           used for encryption. If it is not provided for AES-CBC and AES-CTR, \
-           one will be generated. It will be returned in \
-           RawEncryptResponse.initialization_vector. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. A customer-supplied initialization vector that will be used for encryption. If it is not provided for AES-CBC and AES-CTR, one will be generated. It will be returned in RawEncryptResponse.initialization_vector. Absent or null in a response: [""], as an empty value. *)
     initialization_vector_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the RawEncryptRequest.initialization_vector. If specified, KeyManagementService will verify the integrity of the received initialization_vector using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(initialization_vector) is equal to initialization_vector_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     plaintext : string;
-        [@ocaml.doc
-          "Required. The data to encrypt. Must be no larger than 64KiB. The \
-           maximum size depends on the key version's protection_level. For \
-           SOFTWARE keys, the plaintext must be no larger than 64KiB. For HSM \
-           keys, the combined length of the plaintext and \
-           additional_authenticated_data fields must be no larger than 8KiB. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The data to encrypt. Must be no larger than 64KiB. The maximum size depends on the key version's protection_level. For SOFTWARE keys, the plaintext must be no larger than 64KiB. For HSM keys, the combined length of the plaintext and additional_authenticated_data fields must be no larger than 8KiB. Absent or null in a response: [""], as an empty value. *)
     plaintext_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the RawEncryptRequest.plaintext. If specified, KeyManagementService will verify the integrity of the received plaintext using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(plaintext) is equal to plaintext_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
   }
@@ -1271,26 +1128,15 @@ end
 module Raw_encrypt_response : sig
   type t = {
     ciphertext : string;
-        [@ocaml.doc
-          "The encrypted data. In the case of AES-GCM, the authentication tag \
-           is the tag_length bytes at the end of this field. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** The encrypted data. In the case of AES-GCM, the authentication tag is the tag_length bytes at the end of this field. Absent or null in a response: [""], as an empty value. *)
     ciphertext_crc32c : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned RawEncryptResponse.ciphertext. An integrity check of ciphertext can be performed by computing the CRC32C checksum of ciphertext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     initialization_vector : string;
-        [@ocaml.doc
-          "The initialization vector (IV) generated by the service during \
-           encryption. This value must be stored and provided in \
-           RawDecryptRequest.initialization_vector at decryption time. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** The initialization vector (IV) generated by the service during encryption. This value must be stored and provided in RawDecryptRequest.initialization_vector at decryption time. Absent or null in a response: [""], as an empty value. *)
     initialization_vector_crc32c : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned RawEncryptResponse.initialization_vector. An integrity check of initialization_vector can be performed by computing the CRC32C checksum of initialization_vector and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     name : string;
-        [@ocaml.doc
-          "The resource name of the CryptoKeyVersion used in encryption. Check \
-           this field to verify that the intended resource was used for \
-           encryption. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The resource name of the CryptoKeyVersion used in encryption. Check this field to verify that the intended resource was used for encryption. Absent or null in a response: [""], as an empty value. *)
     protection_level : Raw_encrypt_response_protection_level.t;
         (** The ProtectionLevel of the CryptoKeyVersion used in encryption. *)
     tag_length : int;

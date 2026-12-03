@@ -192,19 +192,7 @@ module Crypto_key : sig
     create_time : Ptime.t option;
         (** Output only. The time at which this CryptoKey was created. *)
     crypto_key_backend : string;
-        [@ocaml.doc
-          "Immutable. The resource name of the backend environment where the \
-           key material for all CryptoKeyVersions associated with this \
-           CryptoKey reside and where all related cryptographic operations are \
-           performed. Only applicable if CryptoKeyVersions have a \
-           ProtectionLevel of EXTERNAL_VPC, with the resource name in the \
-           format [projects/*/locations/*/ekmConnections/*]. Only applicable \
-           if CryptoKeyVersions have a ProtectionLevel of HSM_SINGLE_TENANT, \
-           with the resource name in the format \
-           [projects/*/locations/*/singleTenantHsmInstances/*]. Note, this \
-           list is non-exhaustive and may apply to additional ProtectionLevels \
-           in the future. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Immutable. The resource name of the backend environment where the key material for all CryptoKeyVersions associated with this CryptoKey reside and where all related cryptographic operations are performed. Only applicable if CryptoKeyVersions have a ProtectionLevel of EXTERNAL_VPC, with the resource name in the format [projects/*/locations/*/ekmConnections/*]. Only applicable if CryptoKeyVersions have a ProtectionLevel of HSM_SINGLE_TENANT, with the resource name in the format [projects/*/locations/*/singleTenantHsmInstances/*]. Note, this list is non-exhaustive and may apply to additional ProtectionLevels in the future. Absent or null in a response: [""], as an empty value. *)
     destroy_scheduled_duration : Ptime.Span.t option;
         (** Immutable. The period of time that versions of this key spend in the DESTROY_SCHEDULED state before transitioning to DESTROYED. If not specified at creation time, the default duration is 30 days. *)
     import_only : bool;
@@ -215,20 +203,11 @@ module Crypto_key : sig
     labels : string Gcloud_runtime.String_map.t;
         (** Labels with user-defined metadata. For more information, see {{:https://cloud.google.com/kms/docs/labeling-keys} Labeling Keys}. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The resource name for this CryptoKey in the format \
-           [projects/*/locations/*/keyRings/*/cryptoKeys/*]. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Output only. The resource name for this CryptoKey in the format [projects/*/locations/*/keyRings/*/cryptoKeys/*]. Absent or null in a response: [""], as an empty value. *)
     next_rotation_time : Ptime.t option;
         (** At next_rotation_time, the Key Management Service will automatically: 1. Create a new version of this CryptoKey. 2. Mark the new version as primary. Key rotations performed manually via CreateCryptoKeyVersion and UpdateCryptoKeyPrimaryVersion do not affect next_rotation_time. Keys with purpose ENCRYPT_DECRYPT support automatic rotation. For other keys, this field must be omitted. *)
     primary : Schemas_e863b561.Crypto_key_version.t option;
-        [@ocaml.doc
-          "Output only. A copy of the \"primary\" CryptoKeyVersion that will \
-           be used by Encrypt when this CryptoKey is given in \
-           EncryptRequest.name. The CryptoKey's primary version can be updated \
-           via UpdateCryptoKeyPrimaryVersion. Keys with purpose \
-           ENCRYPT_DECRYPT may have a primary. For other keys, this field will \
-           be omitted."]
+        (** Output only. A copy of the "primary" CryptoKeyVersion that will be used by Encrypt when this CryptoKey is given in EncryptRequest.name. The CryptoKey's primary version can be updated via UpdateCryptoKeyPrimaryVersion. Keys with purpose ENCRYPT_DECRYPT may have a primary. For other keys, this field will be omitted. *)
     purpose : Crypto_key_purpose.t;
         (** Immutable. The immutable purpose of this CryptoKey. *)
     rotation_period : Ptime.Span.t option;
@@ -265,17 +244,11 @@ end
 module Decrypt_request : sig
   type t = {
     additional_authenticated_data : string;
-        [@ocaml.doc
-          "Optional. Optional data that must match the data originally \
-           supplied in EncryptRequest.additional_authenticated_data. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Optional. Optional data that must match the data originally supplied in EncryptRequest.additional_authenticated_data. Absent or null in a response: [""], as an empty value. *)
     additional_authenticated_data_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the DecryptRequest.additional_authenticated_data. If specified, KeyManagementService will verify the integrity of the received DecryptRequest.additional_authenticated_data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(DecryptRequest.additional_authenticated_data) is equal to DecryptRequest.additional_authenticated_data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     ciphertext : string;
-        [@ocaml.doc
-          "Required. The encrypted data originally returned in \
-           EncryptResponse.ciphertext. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Required. The encrypted data originally returned in EncryptResponse.ciphertext. Absent or null in a response: [""], as an empty value. *)
     ciphertext_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the DecryptRequest.ciphertext. If specified, KeyManagementService will verify the integrity of the received DecryptRequest.ciphertext using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(DecryptRequest.ciphertext) is equal to DecryptRequest.ciphertext_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
   }
@@ -325,9 +298,7 @@ end
 module Decrypt_response : sig
   type t = {
     plaintext : string;
-        [@ocaml.doc
-          "The decrypted data originally supplied in EncryptRequest.plaintext. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The decrypted data originally supplied in EncryptRequest.plaintext. Absent or null in a response: [""], as an empty value. *)
     plaintext_crc32c : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned DecryptResponse.plaintext. An integrity check of DecryptResponse.plaintext can be performed by computing the CRC32C checksum of DecryptResponse.plaintext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: receiving this response message indicates that KeyManagementService is able to successfully decrypt the ciphertext. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     protection_level : Decrypt_response_protection_level.t;
@@ -355,26 +326,11 @@ end
 module Encrypt_request : sig
   type t = {
     additional_authenticated_data : string;
-        [@ocaml.doc
-          "Optional. Optional data that, if specified, must also be provided \
-           during decryption through \
-           DecryptRequest.additional_authenticated_data. The maximum size \
-           depends on the key version's protection_level. For SOFTWARE, \
-           EXTERNAL, and EXTERNAL_VPC keys the AAD must be no larger than \
-           64KiB. For HSM keys, the combined length of the plaintext and \
-           additional_authenticated_data fields must be no larger than 8KiB. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. Optional data that, if specified, must also be provided during decryption through DecryptRequest.additional_authenticated_data. The maximum size depends on the key version's protection_level. For SOFTWARE, EXTERNAL, and EXTERNAL_VPC keys the AAD must be no larger than 64KiB. For HSM keys, the combined length of the plaintext and additional_authenticated_data fields must be no larger than 8KiB. Absent or null in a response: [""], as an empty value. *)
     additional_authenticated_data_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the EncryptRequest.additional_authenticated_data. If specified, KeyManagementService will verify the integrity of the received EncryptRequest.additional_authenticated_data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(EncryptRequest.additional_authenticated_data) is equal to EncryptRequest.additional_authenticated_data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     plaintext : string;
-        [@ocaml.doc
-          "Required. The data to encrypt. Must be no larger than 64KiB. The \
-           maximum size depends on the key version's protection_level. For \
-           SOFTWARE, EXTERNAL, and EXTERNAL_VPC keys, the plaintext must be no \
-           larger than 64KiB. For HSM keys, the combined length of the \
-           plaintext and additional_authenticated_data fields must be no \
-           larger than 8KiB. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Required. The data to encrypt. Must be no larger than 64KiB. The maximum size depends on the key version's protection_level. For SOFTWARE, EXTERNAL, and EXTERNAL_VPC keys, the plaintext must be no larger than 64KiB. For HSM keys, the combined length of the plaintext and additional_authenticated_data fields must be no larger than 8KiB. Absent or null in a response: [""], as an empty value. *)
     plaintext_crc32c : int64 option;
         (** Optional. An optional CRC32C checksum of the EncryptRequest.plaintext. If specified, KeyManagementService will verify the integrity of the received EncryptRequest.plaintext using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(EncryptRequest.plaintext) is equal to EncryptRequest.plaintext_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
   }
@@ -424,17 +380,11 @@ end
 module Encrypt_response : sig
   type t = {
     ciphertext : string;
-        [@ocaml.doc
-          "The encrypted data. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The encrypted data. Absent or null in a response: [""], as an empty value. *)
     ciphertext_crc32c : int64 option;
         (** Integrity verification field. A CRC32C checksum of the returned EncryptResponse.ciphertext. An integrity check of EncryptResponse.ciphertext can be performed by computing the CRC32C checksum of EncryptResponse.ciphertext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. *)
     name : string;
-        [@ocaml.doc
-          "The resource name of the CryptoKeyVersion used in encryption. Check \
-           this field to verify that the intended resource was used for \
-           encryption. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The resource name of the CryptoKeyVersion used in encryption. Check this field to verify that the intended resource was used for encryption. Absent or null in a response: [""], as an empty value. *)
     protection_level : Encrypt_response_protection_level.t;
         (** The ProtectionLevel of the CryptoKeyVersion used in encryption. *)
     verified_additional_authenticated_data_crc32c : bool;
@@ -465,10 +415,7 @@ module List_crypto_keys_response : sig
   type t = {
     crypto_keys : Crypto_key.t list;  (** The list of CryptoKeys. *)
     next_page_token : string;
-        [@ocaml.doc
-          "A token to retrieve next page of results. Pass this value in \
-           ListCryptoKeysRequest.page_token to retrieve the next page of \
-           results. Absent or null in a response: [\"\"], as an empty value."]
+        (** A token to retrieve next page of results. Pass this value in ListCryptoKeysRequest.page_token to retrieve the next page of results. Absent or null in a response: [""], as an empty value. *)
     total_size : int;
         (** The total number of CryptoKeys that matched the query. This field is not populated if ListCryptoKeysRequest.filter is applied. *)
   }
@@ -491,9 +438,7 @@ end
 module Update_crypto_key_primary_version_request : sig
   type t = {
     crypto_key_version_id : string;
-        [@ocaml.doc
-          "Required. The id of the child CryptoKeyVersion to use as primary. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The id of the child CryptoKeyVersion to use as primary. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

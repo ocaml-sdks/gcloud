@@ -209,6 +209,15 @@ module Interconnect_circuit_info : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Form this outage is expected to take, which can take one of the following values:
+
+{ul
+{- OUTAGE: The Interconnect may be completely out of service for some or all of the specified window.}
+{- PARTIAL_OUTAGE: Some circuits comprising the Interconnect as a whole should remain up, but with reduced bandwidth.}}
+
+Note that the versions of this enum prefixed with "IT_" have been deprecated in favor of the unprefixed values.
+
+@canonical Gcloud_compute_v1.Interconnect_outage_notification_issue_type *)
 module Interconnect_outage_notification_issue_type : sig
   type t =
     | IT_OUTAGE
@@ -230,17 +239,6 @@ module Interconnect_outage_notification_issue_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Form this outage is expected to take, which can take one of the following \
-   values:\n\n\
-   {ul\n\
-   {- OUTAGE: The Interconnect may be completely out of service for some or \
-   all of the specified window.}\n\
-   {- PARTIAL_OUTAGE: Some circuits comprising the Interconnect as a whole \
-   should remain up, but with reduced bandwidth.}}\n\n\
-   Note that the versions of this enum prefixed with \"IT_\" have been \
-   deprecated in favor of the unprefixed values.\n\n\
-   @canonical Gcloud_compute_v1.Interconnect_outage_notification_issue_type"]
 
 (** The party that generated this notification, which can take the following value:
 
@@ -267,6 +265,16 @@ module Interconnect_outage_notification_source : sig
   (** JSON codec. *)
 end
 
+(** State of this notification, which can take one of the following values:
+
+{ul
+{- ACTIVE: This outage notification is active. The event could be in the past, present, or future. See start_time and end_time for scheduling.}
+{- CANCELLED: The outage associated with this notification was cancelled before the outage was due to start.}
+{- COMPLETED: The outage associated with this notification is complete.}}
+
+Note that the versions of this enum prefixed with "NS_" have been deprecated in favor of the unprefixed values.
+
+@canonical Gcloud_compute_v1.Interconnect_outage_notification_state *)
 module Interconnect_outage_notification_state : sig
   type t =
     | ACTIVE
@@ -290,17 +298,6 @@ module Interconnect_outage_notification_state : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "State of this notification, which can take one of the following values:\n\n\
-   {ul\n\
-   {- ACTIVE: This outage notification is active. The event could be in the \
-   past, present, or future. See start_time and end_time for scheduling.}\n\
-   {- CANCELLED: The outage associated with this notification was cancelled \
-   before the outage was due to start.}\n\
-   {- COMPLETED: The outage associated with this notification is complete.}}\n\n\
-   Note that the versions of this enum prefixed with \"NS_\" have been \
-   deprecated in favor of the unprefixed values.\n\n\
-   @canonical Gcloud_compute_v1.Interconnect_outage_notification_state"]
 
 (** Description of a planned outage on this Interconnect.
 
@@ -314,16 +311,13 @@ module Interconnect_outage_notification : sig
     end_time : int64 option;
         (** Scheduled end time for the outage (milliseconds since Unix epoch). *)
     issue_type : Interconnect_outage_notification_issue_type.t option;
-        [@ocaml.doc
-          "Form this outage is expected to take, which can take one of the \
-           following values:\n\n\
-           {ul\n\
-           {- OUTAGE: The Interconnect may be completely out of service for \
-           some or all of the specified window.}\n\
-           {- PARTIAL_OUTAGE: Some circuits comprising the Interconnect as a \
-           whole should remain up, but with reduced bandwidth.}}\n\n\
-           Note that the versions of this enum prefixed with \"IT_\" have been \
-           deprecated in favor of the unprefixed values."]
+        (** Form this outage is expected to take, which can take one of the following values:
+
+{ul
+{- OUTAGE: The Interconnect may be completely out of service for some or all of the specified window.}
+{- PARTIAL_OUTAGE: Some circuits comprising the Interconnect as a whole should remain up, but with reduced bandwidth.}}
+
+Note that the versions of this enum prefixed with "IT_" have been deprecated in favor of the unprefixed values. *)
     name : string option;
         (** Unique identifier for this outage notification. *)
     source : Interconnect_outage_notification_source.t option;
@@ -336,19 +330,14 @@ Note that the value of NSRC_GOOGLE has been deprecated in favor of GOOGLE. *)
     start_time : int64 option;
         (** Scheduled start time for the outage (milliseconds since Unix epoch). *)
     state : Interconnect_outage_notification_state.t option;
-        [@ocaml.doc
-          "State of this notification, which can take one of the following \
-           values:\n\n\
-           {ul\n\
-           {- ACTIVE: This outage notification is active. The event could be \
-           in the past, present, or future. See start_time and end_time for \
-           scheduling.}\n\
-           {- CANCELLED: The outage associated with this notification was \
-           cancelled before the outage was due to start.}\n\
-           {- COMPLETED: The outage associated with this notification is \
-           complete.}}\n\n\
-           Note that the versions of this enum prefixed with \"NS_\" have been \
-           deprecated in favor of the unprefixed values."]
+        (** State of this notification, which can take one of the following values:
+
+{ul
+{- ACTIVE: This outage notification is active. The event could be in the past, present, or future. See start_time and end_time for scheduling.}
+{- CANCELLED: The outage associated with this notification was cancelled before the outage was due to start.}
+{- COMPLETED: The outage associated with this notification is complete.}}
+
+Note that the versions of this enum prefixed with "NS_" have been deprecated in favor of the unprefixed values. *)
   }
 
   val jsont : t Jsont.t
@@ -512,23 +501,13 @@ end
 module Interconnect_params : sig
   type t = {
     resource_manager_tags : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Tag keys/values directly bound to this resource. Tag keys and \
-           values have the same definition as resource manager tags. The field \
-           is allowed for INSERT only. The keys/values to set on the resource \
-           should be specified in either ID \\{ : \\} or Namespaced format \\{ \
-           : \\}. For example the following are valid inputs:\n\n\
-           {ul\n\
-           {- \\{\"tagKeys/333\" : \"tagValues/444\", \"tagKeys/123\" : \
-           \"tagValues/456\"\\}}\n\
-           {- \\{\"123/environment\" : \"production\", \"345/abc\" : \
-           \"xyz\"\\} Note:}\n\
-           {- Invalid combinations of ID & namespaced format is not supported. \
-           For instance: \\{\"123/environment\" : \"tagValues/444\"\\} is \
-           invalid.}\n\
-           {- Inconsistent format is not supported. For instance: \
-           \\{\"tagKeys/333\" : \"tagValues/444\", \"123/env\" : \"prod\"\\} \
-           is invalid.}}"]
+        (** Tag keys/values directly bound to this resource. Tag keys and values have the same definition as resource manager tags. The field is allowed for INSERT only. The keys/values to set on the resource should be specified in either ID \{ : \} or Namespaced format \{ : \}. For example the following are valid inputs:
+
+{ul
+{- \{"tagKeys/333" : "tagValues/444", "tagKeys/123" : "tagValues/456"\}}
+{- \{"123/environment" : "production", "345/abc" : "xyz"\} Note:}
+{- Invalid combinations of ID & namespaced format is not supported. For instance: \{"123/environment" : "tagValues/444"\} is invalid.}
+{- Inconsistent format is not supported. For instance: \{"tagKeys/333" : "tagValues/444", "123/env" : "prod"\} is invalid.}} *)
   }
 
   val jsont : t Jsont.t
@@ -921,11 +900,9 @@ module Interconnect_list_warning : sig
     code : Interconnect_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Interconnect_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

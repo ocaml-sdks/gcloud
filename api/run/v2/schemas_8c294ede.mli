@@ -62,12 +62,7 @@ module Revision_launch_stage : sig
     | GA
         (** GA features are open to all developers and are considered stable and fully qualified for production use. *)
     | DEPRECATED
-        [@ocaml.doc
-          "Deprecated features are scheduled to be shut down and removed. For \
-           more information, see the \"Deprecation Policy\" section of our \
-           {{:https://cloud.google.com/terms/} Terms of Service} and the \
-           {{:https://cloud.google.com/terms/deprecation} Google Cloud \
-           Platform Subject to the Deprecation Policy} documentation."]
+        (** Deprecated features are scheduled to be shut down and removed. For more information, see the "Deprecation Policy" section of our {{:https://cloud.google.com/terms/} Terms of Service} and the {{:https://cloud.google.com/terms/deprecation} Google Cloud Platform Subject to the Deprecation Policy} documentation. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -106,13 +101,9 @@ module Revision : sig
     annotations : string Gcloud_runtime.String_map.t;
         (** Output only. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. *)
     client : string;
-        [@ocaml.doc
-          "Output only. Arbitrary identifier for the API client. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. Arbitrary identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     client_version : string;
-        [@ocaml.doc
-          "Output only. Arbitrary version identifier for the API client. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. Arbitrary version identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     conditions : Schemas_21b6faff.Condition.t list;
         (** Output only. The Condition of this Revision, containing its readiness status, and detailed error information in case it did not reach a serving state. *)
     container_statuses : Schemas_01bd76a9.Container_status.t list option;
@@ -121,27 +112,18 @@ module Revision : sig
         (** Holds the list which define the units of execution for this Revision. *)
     create_time : Ptime.t option;  (** Output only. The creation time. *)
     creator : string;
-        [@ocaml.doc
-          "Output only. Email address of the authenticated creator. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. Email address of the authenticated creator. Absent or null in a response: [""], as an empty value. *)
     delete_time : Ptime.t option;
         (** Output only. For a deleted resource, the deletion time. It is only populated as a response to a Delete request. *)
     encryption_key : string;
-        [@ocaml.doc
-          "A reference to a customer managed encryption key (CMEK) to use to \
-           encrypt this container image. For more information, go to \
-           https://cloud.google.com/run/docs/securing/using-cmek Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** A reference to a customer managed encryption key (CMEK) to use to encrypt this container image. For more information, go to https://cloud.google.com/run/docs/securing/using-cmek Absent or null in a response: [""], as an empty value. *)
     encryption_key_revocation_action :
       Revision_encryption_key_revocation_action.t;
         (** The action to take if the encryption key is revoked. *)
     encryption_key_shutdown_duration : Ptime.Span.t option;
         (** If encryption_key_revocation_action is SHUTDOWN, the duration before shutting down all instances. The minimum increment is 1 hour. *)
     etag : string;
-        [@ocaml.doc
-          "Output only. A system-generated fingerprint for this version of the \
-           resource. May be used to detect modification conflict during \
-           updates. Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. Absent or null in a response: [""], as an empty value. *)
     execution_environment : Revision_execution_environment.t;
         (** The execution environment being used to host this Revision. *)
     expire_time : Ptime.t option;
@@ -155,15 +137,11 @@ module Revision : sig
     launch_stage : Revision_launch_stage.t;
         (** The least stable launch stage needed to create this resource, as defined by {{:https://cloud.google.com/terms/launch-stages} Google Cloud Platform Launch Stages}. Cloud Run supports [ALPHA], [BETA], and [GA]. Note that this value might not be what was used as input. For example, if ALPHA was provided as input in the parent resource, but only BETA and GA-level features are used, this field will be BETA. *)
     log_uri : string;
-        [@ocaml.doc
-          "Output only. The Google Console URI to obtain logs for the \
-           Revision. Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The Google Console URI to obtain logs for the Revision. Absent or null in a response: [""], as an empty value. *)
     max_instance_request_concurrency : int;
         (** Sets the maximum number of requests that each serving instance can receive. *)
     name : string;
-        [@ocaml.doc
-          "Output only. The unique name of this Revision. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The unique name of this Revision. Absent or null in a response: [""], as an empty value. *)
     node_selector : Schemas_21b6faff.Node_selector.t option;
         (** The node selector for the revision. *)
     observed_generation : int64;
@@ -178,27 +156,16 @@ module Revision : sig
     scaling_status : Revision_scaling_status.t option;
         (** Output only. The current effective scaling settings for the revision. *)
     service : string;
-        [@ocaml.doc
-          "Output only. The name of the parent service. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. The name of the parent service. Absent or null in a response: [""], as an empty value. *)
     service_account : string;
-        [@ocaml.doc
-          "Email address of the IAM service account associated with the \
-           revision of the service. The service account represents the \
-           identity of the running revision, and determines what permissions \
-           the revision has. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Email address of the IAM service account associated with the revision of the service. The service account represents the identity of the running revision, and determines what permissions the revision has. Absent or null in a response: [""], as an empty value. *)
     service_mesh : Schemas_1b456f2a.Service_mesh.t option;
         (** Enables service mesh connectivity. *)
     session_affinity : bool;  (** Enable session affinity. *)
     timeout : Ptime.Span.t option;
         (** Max allowed time for an instance to respond to a request. *)
     uid : string;
-        [@ocaml.doc
-          "Output only. Server assigned unique identifier for the Revision. \
-           The value is a UUID4 string and guaranteed to remain unchanged \
-           until the resource is deleted. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. Server assigned unique identifier for the Revision. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;  (** Output only. The last-modified time. *)
     volumes : Schemas_21b6faff.Volume.t list;
         (** A list of Volumes to make available to containers. *)
@@ -265,10 +232,7 @@ end
 module List_revisions_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "A token indicating there are more items than page_size. Use it in \
-           the next ListRevisions request to continue. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** A token indicating there are more items than page_size. Use it in the next ListRevisions request to continue. Absent or null in a response: [""], as an empty value. *)
     revisions : Revision.t list;  (** The resulting list of Revisions. *)
   }
 

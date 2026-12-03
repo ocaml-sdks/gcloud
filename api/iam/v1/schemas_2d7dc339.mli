@@ -36,32 +36,17 @@ module Role : sig
     deleted : bool;
         (** The current deleted state of the role. This field is read only. It will be ignored in calls to CreateRole and UpdateRole. *)
     description : string;
-        [@ocaml.doc
-          "Optional. A human-readable description for the role. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Optional. A human-readable description for the role. Absent or null in a response: [""], as an empty value. *)
     etag : string;
-        [@ocaml.doc
-          "Used to perform a consistent read-modify-write. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Used to perform a consistent read-modify-write. Absent or null in a response: [""], as an empty value. *)
     included_permissions : string list;
         (** The names of the permissions this role grants when bound in an IAM policy. *)
     name : string;
-        [@ocaml.doc
-          "The name of the role. When [Role] is used in [CreateRole], the role \
-           name must not be set. When [Role] is used in output and other input \
-           such as [UpdateRole], the role name is the complete path. For \
-           example, [roles/logging.viewer] for predefined roles, \
-           [organizations/{ORGANIZATION_ID}/roles/myRole] for \
-           organization-level custom roles, and \
-           [projects/{PROJECT_ID}/roles/myRole] for project-level custom \
-           roles. Absent or null in a response: [\"\"], as an empty value."]
+        (** The name of the role. When [Role] is used in [CreateRole], the role name must not be set. When [Role] is used in output and other input such as [UpdateRole], the role name is the complete path. For example, [roles/logging.viewer] for predefined roles, [organizations/{ORGANIZATION_ID}/roles/myRole] for organization-level custom roles, and [projects/{PROJECT_ID}/roles/myRole] for project-level custom roles. Absent or null in a response: [""], as an empty value. *)
     stage : Role_stage.t;
         (** The current launch stage of the role. If the [ALPHA] launch stage has been selected for a role, the [stage] field will not be included in the returned definition for the role. *)
     title : string;
-        [@ocaml.doc
-          "Optional. A human-readable title for the role. Typically this is \
-           limited to 100 UTF-8 bytes. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Optional. A human-readable title for the role. Typically this is limited to 100 UTF-8 bytes. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -86,10 +71,7 @@ end
 module List_roles_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "To retrieve the next page of results, set \
-           [ListRolesRequest.page_token] to this value. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** To retrieve the next page of results, set [ListRolesRequest.page_token] to this value. Absent or null in a response: [""], as an empty value. *)
     roles : Role.t list;  (** The Roles defined on this resource. *)
   }
 

@@ -35,49 +35,13 @@ module App_engine_http_request : sig
     app_engine_routing : Schemas_00c63cef.App_engine_routing.t option;
         (** Task-level setting for App Engine routing. * If app_engine_routing_override is set on the queue, this value is used for all tasks in the queue, no matter what the setting is for the task-level app_engine_routing. *)
     body : string;
-        [@ocaml.doc
-          "HTTP request body. A request body is allowed only if the HTTP \
-           method is POST or PUT. It is an error to set a body on a task with \
-           an incompatible HttpMethod. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** HTTP request body. A request body is allowed only if the HTTP method is POST or PUT. It is an error to set a body on a task with an incompatible HttpMethod. Absent or null in a response: [""], as an empty value. *)
     headers : string Gcloud_runtime.String_map.t;
-        [@ocaml.doc
-          "HTTP request headers. This map contains the header field names and \
-           values. Headers can be set when the task is created. Repeated \
-           headers are not supported but a header value can contain commas. \
-           Cloud Tasks sets some headers to default values: * [User-Agent]: By \
-           default, this header is [\"AppEngine-Google; \
-           (+http://code.google.com/appengine)\"]. This header can be \
-           modified, but Cloud Tasks will append [\"AppEngine-Google; \
-           (+http://code.google.com/appengine)\"] to the modified \
-           [User-Agent]. If the task has a body, Cloud Tasks sets the \
-           following headers: * [Content-Type]: By default, the [Content-Type] \
-           header is set to [\"application/octet-stream\"]. The default can be \
-           overridden by explicitly setting [Content-Type] to a particular \
-           media type when the task is created. For example, [Content-Type] \
-           can be set to [\"application/json\"]. * [Content-Length]: This is \
-           computed by Cloud Tasks. This value is output only. It cannot be \
-           changed. The headers below cannot be set or overridden: * [Host] * \
-           [X-Google-*] * [X-AppEngine-*] In addition, Cloud Tasks sets some \
-           headers when the task is dispatched, such as headers containing \
-           information about the task; see \
-           {{:https://cloud.google.com/tasks/docs/creating-appengine-handlers#reading_request_headers} \
-           request headers}. These headers are set only when the task is \
-           dispatched, so they are not visible when the task is returned in a \
-           Cloud Tasks response. Although there is no specific limit for the \
-           maximum number of headers or the size, there is a limit on the \
-           maximum size of the Task. For more information, see the CreateTask \
-           documentation."]
+        (** HTTP request headers. This map contains the header field names and values. Headers can be set when the task is created. Repeated headers are not supported but a header value can contain commas. Cloud Tasks sets some headers to default values: * [User-Agent]: By default, this header is ["AppEngine-Google; (+http://code.google.com/appengine)"]. This header can be modified, but Cloud Tasks will append ["AppEngine-Google; (+http://code.google.com/appengine)"] to the modified [User-Agent]. If the task has a body, Cloud Tasks sets the following headers: * [Content-Type]: By default, the [Content-Type] header is set to ["application/octet-stream"]. The default can be overridden by explicitly setting [Content-Type] to a particular media type when the task is created. For example, [Content-Type] can be set to ["application/json"]. * [Content-Length]: This is computed by Cloud Tasks. This value is output only. It cannot be changed. The headers below cannot be set or overridden: * [Host] * [X-Google-*] * [X-AppEngine-*] In addition, Cloud Tasks sets some headers when the task is dispatched, such as headers containing information about the task; see {{:https://cloud.google.com/tasks/docs/creating-appengine-handlers#reading_request_headers} request headers}. These headers are set only when the task is dispatched, so they are not visible when the task is returned in a Cloud Tasks response. Although there is no specific limit for the maximum number of headers or the size, there is a limit on the maximum size of the Task. For more information, see the CreateTask documentation. *)
     http_method : App_engine_http_request_http_method.t;
         (** The HTTP method to use for the request. The default is POST. The app's request handler for the task's target URL must be able to handle HTTP requests with this http_method, otherwise the task attempt fails with error code 405 (Method Not Allowed). See {{:https://cloud.google.com/appengine/docs/java/taskqueue/push/creating-handlers#writing_a_push_task_request_handler} Writing a push task request handler} and the App Engine documentation for your runtime on {{:https://cloud.google.com/appengine/docs/standard/python3/how-requests-are-handled} How Requests are Handled}. *)
     relative_uri : string;
-        [@ocaml.doc
-          "The relative URI. The relative URI must begin with \"/\" and must \
-           be a valid HTTP relative URI. It can contain a path and query \
-           string arguments. If the relative URI is empty, then the root path \
-           \"/\" will be used. No spaces are allowed, and the maximum length \
-           allowed is 2083 characters. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** The relative URI. The relative URI must begin with "/" and must be a valid HTTP relative URI. It can contain a path and query string arguments. If the relative URI is empty, then the root path "/" will be used. No spaces are allowed, and the maximum length allowed is 2083 characters. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -175,29 +139,9 @@ end
 module Http_request : sig
   type t = {
     body : string;
-        [@ocaml.doc
-          "HTTP request body. A request body is allowed only if the HTTP \
-           method is POST, PUT, or PATCH. It is an error to set body on a task \
-           with an incompatible HttpMethod. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** HTTP request body. A request body is allowed only if the HTTP method is POST, PUT, or PATCH. It is an error to set body on a task with an incompatible HttpMethod. Absent or null in a response: [""], as an empty value. *)
     headers : string Gcloud_runtime.String_map.t;
-        [@ocaml.doc
-          "HTTP request headers. This map contains the header field names and \
-           values. Headers can be set when the task is created. These headers \
-           represent a subset of the headers that will accompany the task's \
-           HTTP request. Some HTTP request headers will be ignored or \
-           replaced. A partial list of headers that will be ignored or \
-           replaced is: * Host: This will be computed by Cloud Tasks and \
-           derived from HttpRequest.url. * Content-Length: This will be \
-           computed by Cloud Tasks. * User-Agent: This will be set to \
-           [\"Google-Cloud-Tasks\"]. * [X-Google-*]: Google use only. * \
-           [X-AppEngine-*]: Google use only. [Content-Type] won't be set by \
-           Cloud Tasks. You can explicitly set [Content-Type] to a media type \
-           when the task is created. For example, [Content-Type] can be set to \
-           [\"application/octet-stream\"] or [\"application/json\"]. Headers \
-           which can have multiple values (according to RFC2616) can be \
-           specified using comma-separated values. The size of the headers \
-           must be less than 80KB."]
+        (** HTTP request headers. This map contains the header field names and values. Headers can be set when the task is created. These headers represent a subset of the headers that will accompany the task's HTTP request. Some HTTP request headers will be ignored or replaced. A partial list of headers that will be ignored or replaced is: * Host: This will be computed by Cloud Tasks and derived from HttpRequest.url. * Content-Length: This will be computed by Cloud Tasks. * User-Agent: This will be set to ["Google-Cloud-Tasks"]. * [X-Google-*]: Google use only. * [X-AppEngine-*]: Google use only. [Content-Type] won't be set by Cloud Tasks. You can explicitly set [Content-Type] to a media type when the task is created. For example, [Content-Type] can be set to ["application/octet-stream"] or ["application/json"]. Headers which can have multiple values (according to RFC2616) can be specified using comma-separated values. The size of the headers must be less than 80KB. *)
     http_method : Http_request_http_method.t;
         (** The HTTP method to use for the request. The default is POST. *)
     oauth_token : Schemas_00c63cef.O_auth_token.t option;
@@ -205,16 +149,7 @@ module Http_request : sig
     oidc_token : Schemas_00c63cef.Oidc_token.t option;
         (** If specified, an {{:https://developers.google.com/identity/protocols/OpenIDConnect} OIDC} token will be generated and attached as an [Authorization] header in the HTTP request. This type of authorization can be used for many scenarios, including calling Cloud Run, or endpoints where you intend to validate the token yourself. *)
     url : string;
-        [@ocaml.doc
-          "Required. The full url path that the request will be sent to. This \
-           string must begin with either \"http://\" or \"https://\". Some \
-           examples are: [http://acme.com] and [https://acme.com/sales:8080]. \
-           Cloud Tasks will encode some characters for safety and \
-           compatibility. The maximum allowed URL length is 2083 characters \
-           after encoding. The [Location] header response from a redirect \
-           response \\[[300] - [399]\\] may be followed. The redirect is not \
-           counted as a separate attempt. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Required. The full url path that the request will be sent to. This string must begin with either "http://" or "https://". Some examples are: [http://acme.com] and [https://acme.com/sales:8080]. Cloud Tasks will encode some characters for safety and compatibility. The maximum allowed URL length is 2083 characters after encoding. The [Location] header response from a redirect response \[[300] - [399]\] may be followed. The redirect is not counted as a separate attempt. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -266,35 +201,7 @@ module Task : sig
     dispatch_count : int;
         (** Output only. The number of attempts dispatched. This count includes attempts which have been dispatched but haven't received a response. *)
     dispatch_deadline : Ptime.Span.t option;
-        [@ocaml.doc
-          "The deadline for requests sent to the worker. If the worker does \
-           not respond by this deadline then the request is cancelled and the \
-           attempt is marked as a [DEADLINE_EXCEEDED] failure. Cloud Tasks \
-           will retry the task according to the RetryConfig. Note that when \
-           the request is cancelled, Cloud Tasks will stop listening for the \
-           response, but whether the worker stops processing depends on the \
-           worker. For example, if the worker is stuck, it may not react to \
-           cancelled requests. The default and maximum values depend on the \
-           type of request: * For HTTP tasks, the default is 10 minutes. The \
-           deadline must be in the interval \\[15 seconds, 30 minutes\\]. * \
-           For App Engine tasks, 0 indicates that the request has the default \
-           deadline. The default deadline depends on the \
-           {{:https://cloud.google.com/appengine/docs/standard/go/how-instances-are-managed#instance_scaling} \
-           scaling type} of the service: 10 minutes for standard apps with \
-           automatic scaling, 24 hours for standard apps with manual and basic \
-           scaling, and 60 minutes for flex apps. If the request deadline is \
-           set, it must be in the interval \\[15 seconds, 24 hours 15 \
-           seconds\\]. Regardless of the task's [dispatch_deadline], the app \
-           handler will not run for longer than than the service's timeout. We \
-           recommend setting the [dispatch_deadline] to at most a few seconds \
-           more than the app handler's timeout. For more information see \
-           {{:https://cloud.google.com/tasks/docs/creating-appengine-handlers#timeouts} \
-           Timeouts}. The value must be given as a string that indicates the \
-           length of time (in seconds) followed by [s] (for \"seconds\"). For \
-           more information on the format, see the documentation for \
-           {{:https://protobuf.dev/reference/protobuf/google.protobuf/#duration} \
-           Duration}. [dispatch_deadline] will be truncated to the nearest \
-           millisecond. The deadline is an approximate deadline."]
+        (** The deadline for requests sent to the worker. If the worker does not respond by this deadline then the request is cancelled and the attempt is marked as a [DEADLINE_EXCEEDED] failure. Cloud Tasks will retry the task according to the RetryConfig. Note that when the request is cancelled, Cloud Tasks will stop listening for the response, but whether the worker stops processing depends on the worker. For example, if the worker is stuck, it may not react to cancelled requests. The default and maximum values depend on the type of request: * For HTTP tasks, the default is 10 minutes. The deadline must be in the interval \[15 seconds, 30 minutes\]. * For App Engine tasks, 0 indicates that the request has the default deadline. The default deadline depends on the {{:https://cloud.google.com/appengine/docs/standard/go/how-instances-are-managed#instance_scaling} scaling type} of the service: 10 minutes for standard apps with automatic scaling, 24 hours for standard apps with manual and basic scaling, and 60 minutes for flex apps. If the request deadline is set, it must be in the interval \[15 seconds, 24 hours 15 seconds\]. Regardless of the task's [dispatch_deadline], the app handler will not run for longer than than the service's timeout. We recommend setting the [dispatch_deadline] to at most a few seconds more than the app handler's timeout. For more information see {{:https://cloud.google.com/tasks/docs/creating-appengine-handlers#timeouts} Timeouts}. The value must be given as a string that indicates the length of time (in seconds) followed by [s] (for "seconds"). For more information on the format, see the documentation for {{:https://protobuf.dev/reference/protobuf/google.protobuf/#duration} Duration}. [dispatch_deadline] will be truncated to the nearest millisecond. The deadline is an approximate deadline. *)
     first_attempt : Attempt.t option;
         (** Output only. The status of the task's first attempt. Only dispatch_time will be set. The other Attempt information is not retained by Cloud Tasks. *)
     http_request : Http_request.t option;
@@ -302,23 +209,7 @@ module Task : sig
     last_attempt : Attempt.t option;
         (** Output only. The status of the task's last attempt. *)
     name : string;
-        [@ocaml.doc
-          "Optionally caller-specified in CreateTask. The task name. The task \
-           name must have the following format: \
-           [projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks/TASK_ID] \
-           * [PROJECT_ID] can contain letters (\\[A-Za-z\\]), numbers \
-           (\\[0-9\\]), hyphens (-), colons (:), or periods (.). For more \
-           information, see \
-           {{:https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects} \
-           Identifying projects} * [LOCATION_ID] is the canonical ID for the \
-           task's location. The list of available locations can be obtained by \
-           calling ListLocations. For more information, see \
-           https://cloud.google.com/about/locations/. * [QUEUE_ID] can contain \
-           letters (\\[A-Za-z\\]), numbers (\\[0-9\\]), or hyphens (-). The \
-           maximum length is 100 characters. * [TASK_ID] can contain only \
-           letters (\\[A-Za-z\\]), numbers (\\[0-9\\]), hyphens (-), or \
-           underscores (_). The maximum length is 500 characters. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Optionally caller-specified in CreateTask. The task name. The task name must have the following format: [projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks/TASK_ID] * [PROJECT_ID] can contain letters (\[A-Za-z\]), numbers (\[0-9\]), hyphens (-), colons (:), or periods (.). For more information, see {{:https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects} Identifying projects} * [LOCATION_ID] is the canonical ID for the task's location. The list of available locations can be obtained by calling ListLocations. For more information, see https://cloud.google.com/about/locations/. * [QUEUE_ID] can contain letters (\[A-Za-z\]), numbers (\[0-9\]), or hyphens (-). The maximum length is 100 characters. * [TASK_ID] can contain only letters (\[A-Za-z\]), numbers (\[0-9\]), hyphens (-), or underscores (_). The maximum length is 500 characters. Absent or null in a response: [""], as an empty value. *)
     response_count : int;
         (** Output only. The number of attempts which have received a response. *)
     retry_config : Schemas_00c63cef.Retry_config.t option;
@@ -356,11 +247,7 @@ end
 module Create_task_request : sig
   type t = {
     parent : string;
-        [@ocaml.doc
-          "Required. The queue name. For example: \
-           [projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID] The \
-           queue must already exist. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Required. The queue name. For example: [projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID] The queue must already exist. Absent or null in a response: [""], as an empty value. *)
     response_view : Create_task_request_response_view.t;
         (** The response_view specifies which subset of the Task will be returned. By default response_view is BASIC; not all information is retrieved by default because some data, such as payloads, might be desirable to return only when needed because of its large size or because of the sensitivity of data that it contains. Authorization for FULL requires [cloudtasks.tasks.fullView] {{:https://cloud.google.com/iam/} Google IAM} permission on the Task resource. *)
     task : Task.t option;
@@ -385,11 +272,7 @@ end
 module Batch_create_tasks_request : sig
   type t = {
     request_id : string;
-        [@ocaml.doc
-          "Optional. This field will be used to identify the long running \
-           operation, avoiding duplication when user retries. If not provided, \
-           then a UUID will be generated at server side. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. This field will be used to identify the long running operation, avoiding duplication when user retries. If not provided, then a UUID will be generated at server side. Absent or null in a response: [""], as an empty value. *)
     requests : Create_task_request.t list;
         (** Required. The list of requests to create tasks. The queue specified in parent field of each CreateTaskRequest will be the same. This validation happens on the client side as well as in the handler. BatchCreateTasksRequest.parent will also be the same value as the individual [CreateTaskRequest.parent]. The maximum number of requests is 100. *)
   }
@@ -410,11 +293,7 @@ module Batch_delete_tasks_request : sig
     names : string list;
         (** Required. The names of the tasks to delete. A maximum of 1000 tasks can be deleted in a batch. For example: Format: [projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks/TASK_ID] *)
     request_id : string;
-        [@ocaml.doc
-          "Optional. This field will be used to identify the long running \
-           operation, avoiding duplication when user retries. If not provided, \
-           then a UUID will be generated at server side. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Optional. This field will be used to identify the long running operation, avoiding duplication when user retries. If not provided, then a UUID will be generated at server side. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -483,11 +362,7 @@ end
 module List_tasks_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "A token to retrieve next page of results. To return the next page \
-           of results, call ListTasks with this value as the page_token. If \
-           the next_page_token is empty, there are no more results. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** A token to retrieve next page of results. To return the next page of results, call ListTasks with this value as the page_token. If the next_page_token is empty, there are no more results. Absent or null in a response: [""], as an empty value. *)
     tasks : Task.t list;  (** The list of tasks. *)
   }
 

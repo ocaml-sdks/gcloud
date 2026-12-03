@@ -8,14 +8,9 @@
 module Resource_metadata : sig
   type t = {
     api_version : string option;
-        [@ocaml.doc
-          "The version of the API interface that this resource was retrieved \
-           through. For example, [\"2025-01-01\"] or [\"2025-01-01-preview\"]."]
+        (** The version of the API interface that this resource was retrieved through. For example, ["2025-01-01"] or ["2025-01-01-preview"]. *)
     resource_type : string option;
-        [@ocaml.doc
-          "The canonical resource type name in the format of a resource type \
-           as defined by {{:https://google.aip.dev/123} AIP-123}. For example, \
-           [\"compute.googleapis.com/Instance\"]."]
+        (** The canonical resource type name in the format of a resource type as defined by {{:https://google.aip.dev/123} AIP-123}. For example, ["compute.googleapis.com/Instance"]. *)
   }
 
   val jsont : t Jsont.t

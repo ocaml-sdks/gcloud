@@ -8,13 +8,9 @@
 module Compiled_proto_schema : sig
   type t = {
     compiled_bytes : string;
-        [@ocaml.doc
-          "Required. The compiled FileDescriptorSet binary. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Required. The compiled FileDescriptorSet binary. Absent or null in a response: [""], as an empty value. *)
     root_message : string;
-        [@ocaml.doc
-          "Required. The name of the root message type in the schema. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Required. The name of the root message type in the schema. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -52,22 +48,13 @@ module Schema : sig
     compiled_proto_schema : Compiled_proto_schema.t option;
         (** Optional. Configuration for a schema provided as a pre-compiled Protocol Buffer FileDescriptorSet. The [type] field above must be set to PROTOCOL_BUFFER. *)
     definition : string;
-        [@ocaml.doc
-          "The definition of the schema. This should contain a string \
-           representing the full definition of the schema that is a valid \
-           schema definition of the type specified in [type]. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** The definition of the schema. This should contain a string representing the full definition of the schema that is a valid schema definition of the type specified in [type]. Absent or null in a response: [""], as an empty value. *)
     name : string;
-        [@ocaml.doc
-          "Required. Name of the schema. Format is \
-           [projects/{project}/schemas/{schema}]. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Required. Name of the schema. Format is [projects/{project}/schemas/{schema}]. Absent or null in a response: [""], as an empty value. *)
     revision_create_time : Ptime.t option;
         (** Output only. The timestamp that the revision was created. *)
     revision_id : string;
-        [@ocaml.doc
-          "Output only. Immutable. The revision ID of the schema. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. Immutable. The revision ID of the schema. Absent or null in a response: [""], as an empty value. *)
     type_ : Schema_type.t;  (** The type of the schema definition. *)
   }
 
@@ -107,10 +94,7 @@ end
 module List_schema_revisions_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "A token that can be sent as [page_token] to retrieve the next page. \
-           If this field is empty, there are no subsequent pages. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** A token that can be sent as [page_token] to retrieve the next page. If this field is empty, there are no subsequent pages. Absent or null in a response: [""], as an empty value. *)
     schemas : Schema.t list;  (** The revisions of the schema. *)
   }
 
@@ -127,11 +111,7 @@ end
 module List_schemas_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "If not empty, indicates that there may be more schemas that match \
-           the request; this value should be passed in a new \
-           [ListSchemasRequest]. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** If not empty, indicates that there may be more schemas that match the request; this value should be passed in a new [ListSchemasRequest]. Absent or null in a response: [""], as an empty value. *)
     schemas : Schema.t list;  (** The resulting schemas. *)
   }
 
@@ -148,10 +128,7 @@ end
 module Rollback_schema_request : sig
   type t = {
     revision_id : string;
-        [@ocaml.doc
-          "Required. The revision ID to roll back to. It must be a revision of \
-           the same schema. Example: c7cfa2a8 Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Required. The revision ID to roll back to. It must be a revision of the same schema. Example: c7cfa2a8 Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -190,9 +167,7 @@ module Validate_message_request : sig
     encoding : Validate_message_request_encoding.t;
         (** The encoding expected for messages *)
     message : string;
-        [@ocaml.doc
-          "Message to validate against the provided [schema_spec]. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Message to validate against the provided [schema_spec]. Absent or null in a response: [""], as an empty value. *)
     name : string option;
         (** Name of the schema against which to validate. Format is [projects/{project}/schemas/{schema}]. *)
     schema : Schema.t option;  (** Ad-hoc schema against which to validate *)

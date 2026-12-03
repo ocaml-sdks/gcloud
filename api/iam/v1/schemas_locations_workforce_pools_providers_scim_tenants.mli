@@ -33,28 +33,7 @@ module Workforce_pool_provider_scim_tenant : sig
     base_uri : string option;
         (** Output only. Gemini Enterprise and Looker only. Represents the base URI as defined in {{:https://datatracker.ietf.org/doc/html/rfc7644#section-1.3} RFC 7644, Section 1.3}. Clients must use this as the root address for managing resources under the tenant. Format: https://iamscim.googleapis.com/\{version\}/\{tenant_id\}/ *)
     claim_mapping : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Required. Immutable. Gemini Enterprise and Looker only. Maps SCIM \
-           attributes to Google attributes. This mapping is used to associate \
-           the attributes synced via SCIM with the Google Cloud attributes \
-           used in IAM policies for Workforce Identity Federation. \
-           SCIM-managed user and group attributes are mapped to \
-           [google.subject] and [google.group] respectively. Each key must be \
-           a string specifying the Google Cloud IAM attribute to map to. The \
-           supported keys are as follows: * [google.subject]: The principal \
-           IAM is authenticating. You can reference this value in IAM \
-           bindings. This is also the subject that appears in Cloud Logging \
-           logs. This is a required field and the mapped subject cannot exceed \
-           127 bytes. * [google.group]: Group the authenticating user belongs \
-           to. You can grant group access to resources using an IAM \
-           [principalSet] binding; access applies to all members of the group. \
-           Each value must be a \\[Common Expression Language\\] \
-           (https://opensource.google/projects/cel) expression that maps SCIM \
-           user or group attribute to the normalized attribute specified by \
-           the corresponding map key. Example: To map the SCIM user's \
-           [externalId] to [google.subject] and the SCIM group's [externalId] \
-           to [google.group]: [{ \"google.subject\": \"user.externalId\", \
-           \"google.group\": \"group.externalId\" }]"]
+        (** Required. Immutable. Gemini Enterprise and Looker only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to [google.subject] and [google.group] respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: * [google.subject]: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * [google.group]: Group the authenticating user belongs to. You can grant group access to resources using an IAM [principalSet] binding; access applies to all members of the group. Each value must be a \[Common Expression Language\] (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's [externalId] to [google.subject] and the SCIM group's [externalId] to [google.group]: [{ "google.subject": "user.externalId", "google.group": "group.externalId" }] *)
     description : string option;
         (** Optional. Gemini Enterprise and Looker only. The description of the SCIM tenant. Cannot exceed 256 characters. *)
     display_name : string option;

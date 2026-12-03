@@ -31,14 +31,16 @@ val patch :
   unit ->
   Schemas_global_frontend_settings.Global_frontend_settings_patch_response.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Updates the Global Frontend Billing Bundle Settings for a project.\n\n\
-   {b Request:} [PATCH \
-   /compute/v1/projects/{project}/global/globalFrontendSettings]\n\n\
-   {b Method:} [compute.globalFrontendSettings.patch].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/compute].\n\n\
-   @param project Required. Project ID for this request.\n\n\
-   @param request_id An optional request ID to identify requests.\n\n\
-   @param update_mask Field mask to support patch. E.g., \"type\"."]
+(** Updates the Global Frontend Billing Bundle Settings for a project.
+
+{b Request:} [PATCH /compute/v1/projects/{project}/global/globalFrontendSettings]
+
+{b Method:} [compute.globalFrontendSettings.patch].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+@param project Required. Project ID for this request.
+
+@param request_id An optional request ID to identify requests.
+
+@param update_mask Field mask to support patch. E.g., "type". *)

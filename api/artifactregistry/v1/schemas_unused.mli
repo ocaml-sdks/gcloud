@@ -28,10 +28,7 @@ module Exported_file : sig
     hashes : Schemas_ae1ebce1.Hash.t list;
         (** The hashes of the file content. *)
     name : string;
-        [@ocaml.doc
-          "Name of the exported artifact file. Format: \
-           [projects/p1/locations/us/repositories/repo1/files/file1] Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Name of the exported artifact file. Format: [projects/p1/locations/us/repositories/repo1/files/file1] Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -69,19 +66,11 @@ module Generic_artifact : sig
     create_time : Ptime.t option;
         (** Output only. The time when the Generic module is created. *)
     name : string;
-        [@ocaml.doc
-          "Resource name of the generic artifact. project, location, \
-           repository, package_id and version_id create a unique generic \
-           artifact. i.e. \
-           \"projects/test-project/locations/us-west4/repositories/test-repo/ \
-           genericArtifacts/package_id:version_id\" Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Resource name of the generic artifact. project, location, repository, package_id and version_id create a unique generic artifact. i.e. "projects/test-project/locations/us-west4/repositories/test-repo/ genericArtifacts/package_id:version_id" Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;
         (** Output only. The time when the Generic module is updated. *)
     version : string;
-        [@ocaml.doc
-          "The version of the generic artifact. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The version of the generic artifact. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -105,16 +94,11 @@ module Go_module : sig
     create_time : Ptime.t option;
         (** Output only. The time when the Go module is created. *)
     name : string;
-        [@ocaml.doc
-          "The resource name of a Go module. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The resource name of a Go module. Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;
         (** Output only. The time when the Go module is updated. *)
     version : string;
-        [@ocaml.doc
-          "The version of the Go module. Must be a valid canonical version as \
-           defined in https://go.dev/ref/mod#glos-canonical-version. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The version of the Go module. Must be a valid canonical version as defined in https://go.dev/ref/mod#glos-canonical-version. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -240,18 +224,9 @@ end
 module Kfp_artifact : sig
   type t = {
     name : string;
-        [@ocaml.doc
-          "Output only. Resource name of the KFP artifact. Since users don't \
-           directly interact with this resource, the name will be derived from \
-           the associated version. For example, when version = \
-           \".../versions/sha256:abcdef...\", the name will be \
-           \".../kfpArtifacts/sha256:abcdef...\". Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. Resource name of the KFP artifact. Since users don't directly interact with this resource, the name will be derived from the associated version. For example, when version = ".../versions/sha256:abcdef...", the name will be ".../kfpArtifacts/sha256:abcdef...". Absent or null in a response: [""], as an empty value. *)
     version : string;
-        [@ocaml.doc
-          "The version associated with the KFP artifact. Must follow the \
-           Semantic Versioning standard. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** The version associated with the KFP artifact. Must follow the Semantic Versioning standard. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

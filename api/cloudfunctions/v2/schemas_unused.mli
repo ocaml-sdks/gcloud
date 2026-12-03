@@ -118,19 +118,13 @@ end
 module Stage : sig
   type t = {
     message : string;
-        [@ocaml.doc
-          "Message describing the Stage Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Message describing the Stage Absent or null in a response: [""], as an empty value. *)
     name : Stage_name.t;
         (** Name of the Stage. This will be unique for each Stage. *)
     resource : string;
-        [@ocaml.doc
-          "Resource of the Stage Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Resource of the Stage Absent or null in a response: [""], as an empty value. *)
     resource_uri : string;
-        [@ocaml.doc
-          "Link to the current Stage resource Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Link to the current Stage resource Absent or null in a response: [""], as an empty value. *)
     state : Stage_state.t;  (** Current state of the Stage *)
     state_messages : Schemas_projects_locations_functions.State_message.t list;
         (** State messages from the current Stage. *)
@@ -157,13 +151,9 @@ end
 module Operation_metadata : sig
   type t = {
     api_version : string;
-        [@ocaml.doc
-          "API version used to start the operation. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** API version used to start the operation. Absent or null in a response: [""], as an empty value. *)
     build_name : string;
-        [@ocaml.doc
-          "The build name of the function for create and update operations. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The build name of the function for create and update operations. Absent or null in a response: [""], as an empty value. *)
     cancel_requested : bool;
         (** Identifies whether the user has requested cancellation of the operation. Operations that have successfully been cancelled have google.longrunning.Operation.error value with a google.rpc.Status.code of 1, corresponding to [Code.CANCELLED]. *)
     create_time : Ptime.t option;  (** The time the operation was created. *)
@@ -175,23 +165,14 @@ module Operation_metadata : sig
     request_resource : Jsont.json Gcloud_runtime.String_map.t option;
         (** The original request that started the operation. *)
     source_token : string;
-        [@ocaml.doc
-          "An identifier for Firebase function sources. Disclaimer: This field \
-           is only supported for Firebase function deployments. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** An identifier for Firebase function sources. Disclaimer: This field is only supported for Firebase function deployments. Absent or null in a response: [""], as an empty value. *)
     stages : Stage.t list;  (** Mechanism for reporting in-progress stages *)
     status_detail : string;
-        [@ocaml.doc
-          "Human-readable status of the operation, if any. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Human-readable status of the operation, if any. Absent or null in a response: [""], as an empty value. *)
     target : string;
-        [@ocaml.doc
-          "Server-defined resource path for the target of the operation. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Server-defined resource path for the target of the operation. Absent or null in a response: [""], as an empty value. *)
     verb : string;
-        [@ocaml.doc
-          "Name of the verb executed by the operation. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Name of the verb executed by the operation. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

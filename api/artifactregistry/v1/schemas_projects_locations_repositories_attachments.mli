@@ -10,36 +10,19 @@ module Attachment : sig
     annotations : string Gcloud_runtime.String_map.t;
         (** Optional. User annotations. These attributes can only be set and used by the user, and not by Artifact Registry. See https://google.aip.dev/128#annotations for more details such as format and size limitations. *)
     attachment_namespace : string;
-        [@ocaml.doc
-          "The namespace this attachment belongs to. E.g. If an attachment is \
-           created by artifact analysis, namespace is set to \
-           [artifactanalysis.googleapis.com]. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The namespace this attachment belongs to. E.g. If an attachment is created by artifact analysis, namespace is set to [artifactanalysis.googleapis.com]. Absent or null in a response: [""], as an empty value. *)
     create_time : Ptime.t option;
         (** Output only. The time when the attachment was created. *)
     files : string list;
         (** Required. The files that belong to this attachment. If the file ID part contains slashes, they are escaped. E.g. [projects/p1/locations/us-central1/repositories/repo1/files/sha:]. *)
     name : string;
-        [@ocaml.doc
-          "The name of the attachment. E.g. \
-           [projects/p1/locations/us/repositories/repo/attachments/sbom]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The name of the attachment. E.g. [projects/p1/locations/us/repositories/repo/attachments/sbom]. Absent or null in a response: [""], as an empty value. *)
     oci_version_name : string;
-        [@ocaml.doc
-          "Output only. The name of the OCI version that this attachment \
-           created. Only populated for Docker attachments. E.g. \
-           [projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. The name of the OCI version that this attachment created. Only populated for Docker attachments. E.g. [projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1]. Absent or null in a response: [""], as an empty value. *)
     target : string;
-        [@ocaml.doc
-          "Required. The target the attachment is for, can be a Version, \
-           Package or Repository. E.g. \
-           [projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The target the attachment is for, can be a Version, Package or Repository. E.g. [projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1]. Absent or null in a response: [""], as an empty value. *)
     type_ : string;
-        [@ocaml.doc
-          "Type of attachment. E.g. [application/vnd.spdx+json] Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Type of attachment. E.g. [application/vnd.spdx+json] Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;
         (** Output only. The time when the attachment was last updated. *)
   }
@@ -69,10 +52,7 @@ module List_attachments_response : sig
   type t = {
     attachments : Attachment.t list;  (** The attachments returned. *)
     next_page_token : string;
-        [@ocaml.doc
-          "The token to retrieve the next page of attachments, or empty if \
-           there are no more attachments to return. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The token to retrieve the next page of attachments, or empty if there are no more attachments to return. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

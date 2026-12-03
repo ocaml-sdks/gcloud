@@ -59,10 +59,7 @@ module Key_operation_attestation : sig
     cert_chains : Certificate_chains.t option;
         (** Output only. The certificate chains needed to validate the attestation *)
     content : string;
-        [@ocaml.doc
-          "Output only. The attestation data provided by the HSM when the key \
-           operation was performed. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** Output only. The attestation data provided by the HSM when the key operation was performed. Absent or null in a response: [""], as an empty value. *)
     format : Key_operation_attestation_format.t;
         (** Output only. The format of the attestation data. *)
   }

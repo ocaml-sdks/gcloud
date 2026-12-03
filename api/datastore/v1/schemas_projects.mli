@@ -8,11 +8,7 @@
 module Property_reference : sig
   type t = {
     name : string;
-        [@ocaml.doc
-          "A reference to a property. Requires: * MUST be a dot-delimited \
-           ([.]) string of segments, where each segment conforms to entity \
-           property name limitations. Absent or null in a response: [\"\"], as \
-           an empty value."]
+        (** A reference to a property. Requires: * MUST be a dot-delimited ([.]) string of segments, where each segment conforms to entity property name limitations. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -156,20 +152,17 @@ module Property_filter_op : sig
   (** JSON codec. *)
 end
 
+(** A partition ID identifies a grouping of entities. The grouping is always by project and namespace, however the namespace ID may be empty. A partition ID contains several dimensions: project ID and namespace ID. Partition dimensions: - May be [""]. - Must be valid UTF-8 bytes. - Must have values that match regex [[A-Za-z\\d\\.\\-_]{1,100}] If the value of any dimension matches regex [__.*__], the partition is reserved/read-only. A reserved/read-only partition ID is forbidden in certain documented contexts. Foreign partition IDs (in which the project ID does not match the context project ID ) are discouraged. Reads and writes of foreign partition IDs may fail if the project is not in an active state.
+
+@canonical Gcloud_datastore_v1.Partition_id *)
 module Partition_id : sig
   type t = {
     database_id : string;
-        [@ocaml.doc
-          "If not empty, the ID of the database to which the entities belong. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** If not empty, the ID of the database to which the entities belong. Absent or null in a response: [""], as an empty value. *)
     namespace_id : string;
-        [@ocaml.doc
-          "If not empty, the ID of the namespace to which the entities belong. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** If not empty, the ID of the namespace to which the entities belong. Absent or null in a response: [""], as an empty value. *)
     project_id : string;
-        [@ocaml.doc
-          "The ID of the project to which the entities belong. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** The ID of the project to which the entities belong. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -183,18 +176,6 @@ module Partition_id : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "A partition ID identifies a grouping of entities. The grouping is always by \
-   project and namespace, however the namespace ID may be empty. A partition \
-   ID contains several dimensions: project ID and namespace ID. Partition \
-   dimensions: - May be [\"\"]. - Must be valid UTF-8 bytes. - Must have \
-   values that match regex [[A-Za-z\\\\d\\\\.\\\\-_]{1,100}] If the value of \
-   any dimension matches regex [__.*__], the partition is reserved/read-only. \
-   A reserved/read-only partition ID is forbidden in certain documented \
-   contexts. Foreign partition IDs (in which the project ID does not match the \
-   context project ID ) are discouraged. Reads and writes of foreign partition \
-   IDs may fail if the project is not in an active state.\n\n\
-   @canonical Gcloud_datastore_v1.Partition_id"]
 
 (** A (kind, ID/name) pair used to construct a key path. If either name or ID is set, the element is complete. If neither is set, the element is incomplete.
 
@@ -204,20 +185,9 @@ module Path_element : sig
     id : int64 option;
         (** The auto-allocated ID of the entity. Never equal to zero. Values less than zero are discouraged and may not be supported in the future. *)
     kind : string;
-        [@ocaml.doc
-          "The kind of the entity. A kind matching regex [__.*__] is \
-           reserved/read-only. A kind must not contain more than 1500 bytes \
-           when UTF-8 encoded. Cannot be [\"\"]. Must be valid UTF-8 bytes. \
-           Legacy values that are not valid UTF-8 are encoded as [__bytes__] \
-           where `` is the base-64 encoding of the bytes. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The kind of the entity. A kind matching regex [__.*__] is reserved/read-only. A kind must not contain more than 1500 bytes when UTF-8 encoded. Cannot be [""]. Must be valid UTF-8 bytes. Legacy values that are not valid UTF-8 are encoded as [__bytes__] where `` is the base-64 encoding of the bytes. Absent or null in a response: [""], as an empty value. *)
     name : string option;
-        [@ocaml.doc
-          "The name of the entity. A name matching regex [__.*__] is \
-           reserved/read-only. A name must not be more than 1500 bytes when \
-           UTF-8 encoded. Cannot be [\"\"]. Must be valid UTF-8 bytes. Legacy \
-           values that are not valid UTF-8 are encoded as [__bytes__] where `` \
-           is the base-64 encoding of the bytes."]
+        (** The name of the entity. A name matching regex [__.*__] is reserved/read-only. A name must not be more than 1500 bytes when UTF-8 encoded. Cannot be [""]. Must be valid UTF-8 bytes. Legacy values that are not valid UTF-8 are encoded as [__bytes__] where `` is the base-64 encoding of the bytes. *)
   }
 
   val jsont : t Jsont.t
@@ -441,11 +411,7 @@ module Find_nearest : sig
     distance_measure : Find_nearest_distance_measure.t;
         (** Required. The Distance Measure to use, required. *)
     distance_result_property : string;
-        [@ocaml.doc
-          "Optional. Optional name of the field to output the result of the \
-           vector distance calculation. Must conform to entity property \
-           limitations. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** Optional. Optional name of the field to output the result of the vector distance calculation. Must conform to entity property limitations. Absent or null in a response: [""], as an empty value. *)
     distance_threshold : float option;
         (** Optional. Option to specify a threshold for which no less similar documents will be returned. The behavior of the specified [distance_measure] will affect the meaning of the distance threshold. Since DOT_PRODUCT distances increase when the vectors are more similar, the comparison is inverted. * For EUCLIDEAN, COSINE: WHERE distance <= distance_threshold * For DOT_PRODUCT: WHERE distance >= distance_threshold *)
     limit : int option;
@@ -477,9 +443,7 @@ end
 module Kind_expression : sig
   type t = {
     name : string;
-        [@ocaml.doc
-          "The name of the kind. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The name of the kind. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -553,12 +517,7 @@ module Query : sig
     distinct_on : Property_reference.t list;
         (** The properties to make distinct. The query results will contain the first result for each distinct combination of values for the given properties (if empty, all results are returned). Requires: * If [order] is specified, the set of distinct on properties must appear before the non-distinct on properties in [order]. *)
     end_cursor : string;
-        [@ocaml.doc
-          "An ending point for the query results. Query cursors are returned \
-           in query result batches and \
-           {{:https://cloud.google.com/datastore/docs/concepts/queries#cursors_limits_and_offsets} \
-           can only be used to limit the same query}. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** An ending point for the query results. Query cursors are returned in query result batches and {{:https://cloud.google.com/datastore/docs/concepts/queries#cursors_limits_and_offsets} can only be used to limit the same query}. Absent or null in a response: [""], as an empty value. *)
     filter : Filter.t option;  (** The filter to apply. *)
     find_nearest : Find_nearest.t option;
         (** Optional. A potential Nearest Neighbors Search. Applies after all other filters and ordering. Finds the closest vector embeddings to the given query vector. *)
@@ -573,12 +532,7 @@ module Query : sig
     projection : Projection.t list;
         (** The projection to return. Defaults to returning all properties. *)
     start_cursor : string;
-        [@ocaml.doc
-          "A starting point for the query results. Query cursors are returned \
-           in query result batches and \
-           {{:https://cloud.google.com/datastore/docs/concepts/queries#cursors_limits_and_offsets} \
-           can only be used to continue the same query}. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** A starting point for the query results. Query cursors are returned in query result batches and {{:https://cloud.google.com/datastore/docs/concepts/queries#cursors_limits_and_offsets} can only be used to continue the same query}. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -718,11 +672,7 @@ end
 module Allocate_ids_request : sig
   type t = {
     database_id : string;
-        [@ocaml.doc
-          "The ID of the database against which to make the request. \
-           '(default)' is not allowed; please use empty string '' to refer the \
-           default database. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. Absent or null in a response: [""], as an empty value. *)
     keys : Key.t list;
         (** Required. A list of keys with incomplete key paths for which to allocate IDs. No key may be reserved/read-only. *)
     request_options : Request_options.t option;
@@ -779,9 +729,7 @@ end
 module Read_write : sig
   type t = {
     previous_transaction : string;
-        [@ocaml.doc
-          "The transaction identifier of the transaction being retried. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** The transaction identifier of the transaction being retried. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -815,11 +763,7 @@ end
 module Begin_transaction_request : sig
   type t = {
     database_id : string;
-        [@ocaml.doc
-          "The ID of the database against which to make the request. \
-           '(default)' is not allowed; please use empty string '' to refer the \
-           default database. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. Absent or null in a response: [""], as an empty value. *)
     request_options : Request_options.t option;
         (** Optional. The options for this request. *)
     transaction_options : Transaction_options.t option;
@@ -844,9 +788,7 @@ end
 module Begin_transaction_response : sig
   type t = {
     transaction : string;
-        [@ocaml.doc
-          "The transaction identifier (always present). Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The transaction identifier (always present). Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -948,13 +890,7 @@ module Property_transform : sig
     minimum : Value.t option;
         (** Sets the property to the minimum of its current value and the given value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the input value. If a minimum operation is applied where the property and the input value are of mixed types (that is - one is an integer and one is a double) the property takes on the type of the smaller operand. If the operands are equivalent (e.g. 3 and 3.0), the property does not change. 0, 0.0, and -0.0 are all zero. The minimum of a zero stored value and zero input value is always the stored value. The minimum of any numeric value x and NaN is NaN. *)
     property : string;
-        [@ocaml.doc
-          "Optional. The name of the property. Property paths (a list of \
-           property names separated by dots ([.])) may be used to refer to \
-           properties inside entity values. For example [foo.bar] means the \
-           property [bar] inside the entity property [foo]. If a property name \
-           contains a dot [.] or a backlslash [\\\\ ], then that name must be \
-           escaped. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. The name of the property. Property paths (a list of property names separated by dots ([.])) may be used to refer to properties inside entity values. For example [foo.bar] means the property [bar] inside the entity property [foo]. If a property name contains a dot [.] or a backlslash [\\ ], then that name must be escaped. Absent or null in a response: [""], as an empty value. *)
     remove_all_from_array : Array_value.t option;
         (** Removes all of the given elements from the array in the property. If the property is not an array, or if the property does not yet exist, it is set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when deciding whether an element should be removed. NaN is equal to NaN, and the null value is equal to the null value. This will remove all equivalent values if there are duplicates. The corresponding transform result will be the null value. *)
     set_to_server_value : Property_transform_set_to_server_value.t option;
@@ -1026,11 +962,7 @@ end
 module Commit_request : sig
   type t = {
     database_id : string;
-        [@ocaml.doc
-          "The ID of the database against which to make the request. \
-           '(default)' is not allowed; please use empty string '' to refer the \
-           default database. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. Absent or null in a response: [""], as an empty value. *)
     mode : Commit_request_mode.t;
         (** The type of commit to perform. Defaults to [TRANSACTIONAL]. *)
     mutations : Mutation.t list;
@@ -1125,10 +1057,7 @@ module Entity_result : sig
     create_time : Ptime.t option;
         (** The time at which the entity was created. This field is set for [FULL] entity results. If this entity is missing, this field will not be set. *)
     cursor : string;
-        [@ocaml.doc
-          "A cursor that points to the position after the result entity. Set \
-           only when the [EntityResult] is part of a [QueryResultBatch] \
-           message. Absent or null in a response: [\"\"], as an empty value."]
+        (** A cursor that points to the position after the result entity. Set only when the [EntityResult] is part of a [QueryResultBatch] message. Absent or null in a response: [""], as an empty value. *)
     entity : Entity.t option;  (** The resulting entity. *)
     update_time : Ptime.t option;
         (** The time at which the entity was last changed. This field is set for [FULL] entity results. If this entity is missing, this field will not be set. *)
@@ -1156,13 +1085,7 @@ end
 module Execution_stats : sig
   type t = {
     debug_stats : Jsont.json Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Debugging statistics from the execution of the query. Note that the \
-           debugging stats are subject to change as Firestore evolves. It \
-           could include: \\{ \"indexes_entries_scanned\": \"1000\", \
-           \"documents_scanned\": \"20\", \"billing_details\" : \\{ \
-           \"documents_billable\": \"20\", \"index_entries_billable\": \
-           \"1000\", \"min_query_cost\": \"0\" \\} \\}"]
+        (** Debugging statistics from the execution of the query. Note that the debugging stats are subject to change as Firestore evolves. It could include: \{ "indexes_entries_scanned": "1000", "documents_scanned": "20", "billing_details" : \{ "documents_billable": "20", "index_entries_billable": "1000", "min_query_cost": "0" \} \} *)
     execution_duration : Ptime.Span.t option;
         (** Total time to execute the query in the backend. *)
     read_operations : int64;  (** Total billable read operations. *)
@@ -1189,11 +1112,7 @@ end
 module Plan_summary : sig
   type t = {
     indexes_used : Jsont.json Gcloud_runtime.String_map.t list;
-        [@ocaml.doc
-          "The indexes selected for the query. For example: \\[ \
-           \\{\"query_scope\": \"Collection\", \"properties\": \"(foo ASC, {b \
-           name} ASC)\"\\}, \\{\"query_scope\": \"Collection\", \
-           \"properties\": \"(bar ASC, {b name} ASC)\"\\} \\]"]
+        (** The indexes selected for the query. For example: \[ \{"query_scope": "Collection", "properties": "(foo ASC, {b name} ASC)"\}, \{"query_scope": "Collection", "properties": "(bar ASC, {b name} ASC)"\} \] *)
   }
 
   val jsont : t Jsont.t
@@ -1268,24 +1187,7 @@ module Export_entities_request : sig
         (** Description of what data from the project is included in the export. *)
     labels : string Gcloud_runtime.String_map.t;  (** Client-assigned labels. *)
     output_url_prefix : string;
-        [@ocaml.doc
-          "Required. Location for the export metadata and data files. The full \
-           resource URL of the external storage location. Currently, only \
-           Google Cloud Storage is supported. So output_url_prefix should be \
-           of the form: [gs://BUCKET_NAME[/NAMESPACE_PATH]], where \
-           [BUCKET_NAME] is the name of the Cloud Storage bucket and \
-           [NAMESPACE_PATH] is an optional Cloud Storage namespace path (this \
-           is not a Cloud Datastore namespace). For more information about \
-           Cloud Storage namespace paths, see \
-           {{:https://cloud.google.com/storage/docs/naming#object-considerations} \
-           Object name considerations}. The resulting files will be nested \
-           deeper than the specified URL prefix. The final output URL will be \
-           provided in the \
-           google.datastore.admin.v1.ExportEntitiesResponse.output_url field. \
-           That value should be used for subsequent ImportEntities operations. \
-           By nesting the data files deeper, the same Cloud Storage bucket can \
-           be used in multiple ExportEntities operations without conflict. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. Location for the export metadata and data files. The full resource URL of the external storage location. Currently, only Google Cloud Storage is supported. So output_url_prefix should be of the form: [gs://BUCKET_NAME[/NAMESPACE_PATH]], where [BUCKET_NAME] is the name of the Cloud Storage bucket and [NAMESPACE_PATH] is an optional Cloud Storage namespace path (this is not a Cloud Datastore namespace). For more information about Cloud Storage namespace paths, see {{:https://cloud.google.com/storage/docs/naming#object-considerations} Object name considerations}. The resulting files will be nested deeper than the specified URL prefix. The final output URL will be provided in the google.datastore.admin.v1.ExportEntitiesResponse.output_url field. That value should be used for subsequent ImportEntities operations. By nesting the data files deeper, the same Cloud Storage bucket can be used in multiple ExportEntities operations without conflict. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -1306,12 +1208,7 @@ end
 module Export_entities_response : sig
   type t = {
     output_url : string;
-        [@ocaml.doc
-          "Location of the output metadata file. This can be used to begin an \
-           import into Cloud Datastore (this project or another project). See \
-           google.datastore.admin.v1.ImportEntitiesRequest.input_url. Only \
-           present if the operation completed successfully. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Location of the output metadata file. This can be used to begin an import into Cloud Datastore (this project or another project). See google.datastore.admin.v1.ImportEntitiesRequest.input_url. Only present if the operation completed successfully. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -1329,21 +1226,7 @@ module Import_entities_request : sig
     entity_filter : Entity_filter.t option;
         (** Optionally specify which kinds/namespaces are to be imported. If provided, the list must be a subset of the EntityFilter used in creating the export, otherwise a FAILED_PRECONDITION error will be returned. If no filter is specified then all entities from the export are imported. *)
     input_url : string;
-        [@ocaml.doc
-          "Required. The full resource URL of the external storage location. \
-           Currently, only Google Cloud Storage is supported. So input_url \
-           should be of the form: \
-           [gs://BUCKET_NAME[/NAMESPACE_PATH]/OVERALL_EXPORT_METADATA_FILE], \
-           where [BUCKET_NAME] is the name of the Cloud Storage bucket, \
-           [NAMESPACE_PATH] is an optional Cloud Storage namespace path (this \
-           is not a Cloud Datastore namespace), and \
-           [OVERALL_EXPORT_METADATA_FILE] is the metadata file written by the \
-           ExportEntities operation. For more information about Cloud Storage \
-           namespace paths, see \
-           {{:https://cloud.google.com/storage/docs/naming#object-considerations} \
-           Object name considerations}. For more information, see \
-           google.datastore.admin.v1.ExportEntitiesResponse.output_url. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Required. The full resource URL of the external storage location. Currently, only Google Cloud Storage is supported. So input_url should be of the form: [gs://BUCKET_NAME[/NAMESPACE_PATH]/OVERALL_EXPORT_METADATA_FILE], where [BUCKET_NAME] is the name of the Cloud Storage bucket, [NAMESPACE_PATH] is an optional Cloud Storage namespace path (this is not a Cloud Datastore namespace), and [OVERALL_EXPORT_METADATA_FILE] is the metadata file written by the ExportEntities operation. For more information about Cloud Storage namespace paths, see {{:https://cloud.google.com/storage/docs/naming#object-considerations} Object name considerations}. For more information, see google.datastore.admin.v1.ExportEntitiesResponse.output_url. Absent or null in a response: [""], as an empty value. *)
     labels : string Gcloud_runtime.String_map.t;  (** Client-assigned labels. *)
   }
 
@@ -1384,18 +1267,11 @@ module Gql_query : sig
     allow_literals : bool;
         (** When false, the query string must not contain any literals and instead must bind all values. For example, [SELECT * FROM Kind WHERE a = 'string literal'] is not allowed, while [SELECT * FROM Kind WHERE a = @value] is. *)
     named_bindings : Gql_query_parameter.t Gcloud_runtime.String_map.t;
-        [@ocaml.doc
-          "For each non-reserved named binding site in the query string, there \
-           must be a named parameter with that name, but not necessarily the \
-           inverse. Key must match regex [A-Za-z_$*], must not match regex \
-           [__.*__], and must not be [\"\"]."]
+        (** For each non-reserved named binding site in the query string, there must be a named parameter with that name, but not necessarily the inverse. Key must match regex [A-Za-z_$*], must not match regex [__.*__], and must not be [""]. *)
     positional_bindings : Gql_query_parameter.t list;
         (** Numbered binding site \@1 references the first numbered parameter, effectively using 1-based indexing, rather than the usual 0. For each binding site numbered i in [query_string], there must be an i-th numbered parameter. The inverse must also be true. *)
     query_string : string;
-        [@ocaml.doc
-          "A string of the format described \
-           {{:https://cloud.google.com/datastore/docs/apis/gql/gql_reference} \
-           here}. Absent or null in a response: [\"\"], as an empty value."]
+        (** A string of the format described {{:https://cloud.google.com/datastore/docs/apis/gql/gql_reference} here}. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -1466,11 +1342,7 @@ end
 module Lookup_request : sig
   type t = {
     database_id : string;
-        [@ocaml.doc
-          "The ID of the database against which to make the request. \
-           '(default)' is not allowed; please use empty string '' to refer the \
-           default database. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. Absent or null in a response: [""], as an empty value. *)
     keys : Key.t list;  (** Required. Keys of entities to look up. *)
     property_mask : Property_mask.t option;
         (** The properties to return. Defaults to returning all properties. If this field is set and an entity has a property not referenced in the mask, it will be absent from LookupResponse.found.entity.properties. The entity's key is always returned. *)
@@ -1508,11 +1380,7 @@ module Lookup_response : sig
     read_time : Ptime.t option;
         (** The time at which these entities were read or found missing. *)
     transaction : string;
-        [@ocaml.doc
-          "The identifier of the transaction that was started as part of this \
-           Lookup request. Set only when ReadOptions.new_transaction was set \
-           in LookupRequest.read_options. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The identifier of the transaction that was started as part of this Lookup request. Set only when ReadOptions.new_transaction was set in LookupRequest.read_options. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -1584,9 +1452,7 @@ end
 module Query_result_batch : sig
   type t = {
     end_cursor : string;
-        [@ocaml.doc
-          "A cursor that points to the position after the last result in the \
-           batch. Absent or null in a response: [\"\"], as an empty value."]
+        (** A cursor that points to the position after the last result in the batch. Absent or null in a response: [""], as an empty value. *)
     entity_result_type : Query_result_batch_entity_result_type.t;
         (** The result type for every entity in [entity_results]. *)
     entity_results : Entity_result.t list;  (** The results for this batch. *)
@@ -1595,10 +1461,7 @@ module Query_result_batch : sig
     read_time : Ptime.t option;
         (** Read timestamp this batch was returned from. This applies to the range of results from the query's [start_cursor] (or the beginning of the query if no cursor was given) to this batch's [end_cursor] (not the query's [end_cursor]). In a single transaction, subsequent query result batches for the same query can have a greater timestamp. Each batch's read timestamp is valid for all preceding batches. This value will not be set for eventually consistent queries in Cloud Datastore. *)
     skipped_cursor : string;
-        [@ocaml.doc
-          "A cursor that points to the position after the last skipped result. \
-           Will be set when [skipped_results] != 0. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** A cursor that points to the position after the last skipped result. Will be set when [skipped_results] != 0. Absent or null in a response: [""], as an empty value. *)
     skipped_results : int;
         (** The number of results skipped, typically because of an offset. *)
     snapshot_version : int64;
@@ -1628,11 +1491,7 @@ end
 module Reserve_ids_request : sig
   type t = {
     database_id : string;
-        [@ocaml.doc
-          "The ID of the database against which to make the request. \
-           '(default)' is not allowed; please use empty string '' to refer the \
-           default database. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. Absent or null in a response: [""], as an empty value. *)
     keys : Key.t list;
         (** Required. A list of keys with complete key paths whose numeric IDs should not be auto-allocated. *)
     request_options : Request_options.t option;
@@ -1668,18 +1527,11 @@ end
 module Rollback_request : sig
   type t = {
     database_id : string;
-        [@ocaml.doc
-          "The ID of the database against which to make the request. \
-           '(default)' is not allowed; please use empty string '' to refer the \
-           default database. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. Absent or null in a response: [""], as an empty value. *)
     request_options : Request_options.t option;
         (** Optional. The options for this request. *)
     transaction : string;
-        [@ocaml.doc
-          "Required. The transaction identifier, returned by a call to \
-           Datastore.BeginTransaction. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Required. The transaction identifier, returned by a call to Datastore.BeginTransaction. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -1712,11 +1564,7 @@ module Run_aggregation_query_request : sig
   type t = {
     aggregation_query : Aggregation_query.t option;  (** The query to run. *)
     database_id : string;
-        [@ocaml.doc
-          "The ID of the database against which to make the request. \
-           '(default)' is not allowed; please use empty string '' to refer the \
-           default database. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. Absent or null in a response: [""], as an empty value. *)
     explain_options : Explain_options.t option;
         (** Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned. *)
     gql_query : Gql_query.t option;
@@ -1756,12 +1604,7 @@ module Run_aggregation_query_response : sig
     query : Aggregation_query.t option;
         (** The parsed form of the [GqlQuery] from the request, if it was set. *)
     transaction : string;
-        [@ocaml.doc
-          "The identifier of the transaction that was started as part of this \
-           RunAggregationQuery request. Set only when \
-           ReadOptions.new_transaction was set in \
-           RunAggregationQueryRequest.read_options. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The identifier of the transaction that was started as part of this RunAggregationQuery request. Set only when ReadOptions.new_transaction was set in RunAggregationQueryRequest.read_options. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -1783,11 +1626,7 @@ end
 module Run_query_request : sig
   type t = {
     database_id : string;
-        [@ocaml.doc
-          "The ID of the database against which to make the request. \
-           '(default)' is not allowed; please use empty string '' to refer the \
-           default database. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. Absent or null in a response: [""], as an empty value. *)
     explain_options : Explain_options.t option;
         (** Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned. *)
     gql_query : Gql_query.t option;
@@ -1831,11 +1670,7 @@ module Run_query_response : sig
     query : Query.t option;
         (** The parsed form of the [GqlQuery] from the request, if it was set. *)
     transaction : string;
-        [@ocaml.doc
-          "The identifier of the transaction that was started as part of this \
-           RunQuery request. Set only when ReadOptions.new_transaction was set \
-           in RunQueryRequest.read_options. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The identifier of the transaction that was started as part of this RunQuery request. Set only when ReadOptions.new_transaction was set in RunQueryRequest.read_options. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

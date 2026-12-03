@@ -178,33 +178,25 @@ val insert :
   body:Schemas_9b19cb33.Security_policy.t ->
   unit ->
   Schemas_746e7134.Operation.t Gcloud_runtime.Operation.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Creates a new policy in the specified organization using the data included \
-   in the request.\n\n\
-   Use this API to add Cloud Armor policies. Previously, alpha and beta \
-   versions of this API were used to add firewall policies. This usage is now \
-   disabled for most organizations. Use firewallPolicies.insert instead.\n\n\
-   {b Request:} [POST /compute/v1/locations/global/securityPolicies]\n\n\
-   {b Method:} [compute.organizationSecurityPolicies.insert].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/compute].\n\n\
-   {b Long-running operation:} done when its [status] is [DONE]; wait for it \
-   with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], \
-   [Gcloud_async]), which returns it.\n\n\
-   @param parent_id Parent ID for this request. The ID can be either be \
-   \"folders/\\[FOLDER_ID\\]\" if the parent is a folder or \
-   \"organizations/\\[ORGANIZATION_ID\\]\" if the parent is an organization.\n\n\
-   @param request_id An optional request ID to identify requests. Specify a \
-   unique request ID so that if you must retry your request, the server will \
-   know to ignore the request if it has already been completed.\n\n\
-   For example, consider a situation where you make an initial request and the \
-   request times out. If you make the request again with the same request ID, \
-   the server can check if original operation with the same request ID was \
-   received, and if so, will ignore the second request. This prevents clients \
-   from accidentally creating duplicate commitments.\n\n\
-   The request ID must be a valid UUID with the exception that zero UUID is \
-   not supported (00000000-0000-0000-0000-000000000000)."]
+(** Creates a new policy in the specified organization using the data included in the request.
+
+Use this API to add Cloud Armor policies. Previously, alpha and beta versions of this API were used to add firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.insert instead.
+
+{b Request:} [POST /compute/v1/locations/global/securityPolicies]
+
+{b Method:} [compute.organizationSecurityPolicies.insert].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
+
+@param parent_id Parent ID for this request. The ID can be either be "folders/\[FOLDER_ID\]" if the parent is a folder or "organizations/\[ORGANIZATION_ID\]" if the parent is an organization.
+
+@param request_id An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed.
+
+For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments.
+
+The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). *)
 
 val list :
   ?filter:string ->
@@ -217,84 +209,68 @@ val list :
     Schemas_9b19cb33.Security_policy.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "List all the policies that have been configured for the specified \
-   organization.\n\n\
-   Use this API to read Cloud Armor policies. Previously, alpha and beta \
-   versions of this API were used to read firewall policies. This usage is now \
-   disabled for most organizations. Use firewallPolicies.list instead.\n\n\
-   {b Request:} [GET /compute/v1/locations/global/securityPolicies]\n\n\
-   {b Method:} [compute.organizationSecurityPolicies.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/compute], \
-   [https://www.googleapis.com/auth/compute.readonly].\n\n\
-   {b Pages:} the items are in [items]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see the runners' [all] and [items] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param filter A filter expression that filters resources listed in the \
-   response. Most Compute resources support two types of filter expressions: \
-   expressions that support regular expressions and expressions that follow \
-   API improvement proposal AIP-160. These two types of filter expressions \
-   cannot be mixed in one request.\n\n\
-   If you want to use AIP-160, your expression must specify the field name, an \
-   operator, and the value that you want to use for filtering. The value must \
-   be a string, a number, or a boolean. The operator must be either [=], [!=], \
-   [>], [<], [<=], [>=] or [:].\n\n\
-   For example, if you are filtering Compute Engine instances, you can exclude \
-   instances named [example-instance] by specifying [name != \
-   example-instance].\n\n\
-   The [:*] comparison can be used to test whether a key has been defined. For \
-   example, to find all objects with [owner] label use:\n\n\
-   {[\n\
-   labels.owner:*\n\
-   ]}\n\n\
-   You can also filter nested fields. For example, you could specify \
-   [scheduling.automaticRestart = false] to include instances only if they are \
-   not scheduled for automatic restarts. You can use filtering on nested \
-   fields to filter based onresource labels.\n\n\
-   To filter on multiple expressions, provide each separate expression within \
-   parentheses. For example:\n\n\
-   {[\n\
-   (scheduling.automaticRestart = true)\n\
-   (cpuPlatform = \"Intel Skylake\")\n\
-   ]}\n\n\
-   By default, each expression is an [AND] expression. However, you can \
-   include [AND] and [OR] expressions explicitly. For example:\n\n\
-   {[\n\
-   (cpuPlatform = \"Intel Skylake\") OR\n\
-   (cpuPlatform = \"Intel Broadwell\") AND\n\
-   (scheduling.automaticRestart = true)\n\
-   ]}\n\n\
-   If you want to use a regular expression, use the [eq] (equal) or [ne] (not \
-   equal) operator against a single un-parenthesized expression with or \
-   without quotes or against multiple parenthesized expressions. Examples:\n\n\
-   [fieldname eq unquoted literal] [fieldname eq 'single quoted literal'] \
-   [fieldname eq \"double quoted literal\"] [(fieldname1 eq literal) \
-   (fieldname2 ne \"literal\")]\n\n\
-   The literal value is interpreted as a regular expression using GoogleRE2 \
-   library syntax. The literal value must match the entire field.\n\n\
-   For example, to filter for instances that do not end with name \
-   \"instance\", you would use [name ne .*instance].\n\n\
-   You cannot combine constraints on multiple fields using regular \
-   expressions.\n\n\
-   @param max_results The maximum number of results per page that should be \
-   returned. If the number of available results is larger than [maxResults], \
-   Compute Engine returns a [nextPageToken] that can be used to get the next \
-   page of results in subsequent list requests. Acceptable values are [0] to \
-   [500], inclusive. (Default: [500]) Default: [500].\n\n\
-   @param order_by Sorts list results by a certain order. By default, results \
-   are returned in alphanumerical order based on the resource name.\n\n\
-   You can also sort results in descending order based on the creation \
-   timestamp using [orderBy=\"creationTimestamp desc\"]. This sorts results \
-   based on the [creationTimestamp] field in reverse chronological order \
-   (newest result first). Use this to sort resources like operations so that \
-   the newest operation is returned first.\n\n\
-   Currently, only sorting by [name] or [creationTimestamp desc] is supported.\n\n\
-   @param page_token Specifies a page token to use. Set [pageToken] to the \
-   [nextPageToken] returned by a previous list request to get the next page of \
-   results.\n\n\
-   @param parent_id Parent ID for this request."]
+(** List all the policies that have been configured for the specified organization.
+
+Use this API to read Cloud Armor policies. Previously, alpha and beta versions of this API were used to read firewall policies. This usage is now disabled for most organizations. Use firewallPolicies.list instead.
+
+{b Request:} [GET /compute/v1/locations/global/securityPolicies]
+
+{b Method:} [compute.organizationSecurityPolicies.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param filter A filter expression that filters resources listed in the response. Most Compute resources support two types of filter expressions: expressions that support regular expressions and expressions that follow API improvement proposal AIP-160. These two types of filter expressions cannot be mixed in one request.
+
+If you want to use AIP-160, your expression must specify the field name, an operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The operator must be either [=], [!=], [>], [<], [<=], [>=] or [:].
+
+For example, if you are filtering Compute Engine instances, you can exclude instances named [example-instance] by specifying [name != example-instance].
+
+The [:*] comparison can be used to test whether a key has been defined. For example, to find all objects with [owner] label use:
+
+{[
+labels.owner:*
+]}
+
+You can also filter nested fields. For example, you could specify [scheduling.automaticRestart = false] to include instances only if they are not scheduled for automatic restarts. You can use filtering on nested fields to filter based onresource labels.
+
+To filter on multiple expressions, provide each separate expression within parentheses. For example:
+
+{[
+(scheduling.automaticRestart = true)
+(cpuPlatform = "Intel Skylake")
+]}
+
+By default, each expression is an [AND] expression. However, you can include [AND] and [OR] expressions explicitly. For example:
+
+{[
+(cpuPlatform = "Intel Skylake") OR
+(cpuPlatform = "Intel Broadwell") AND
+(scheduling.automaticRestart = true)
+]}
+
+If you want to use a regular expression, use the [eq] (equal) or [ne] (not equal) operator against a single un-parenthesized expression with or without quotes or against multiple parenthesized expressions. Examples:
+
+[fieldname eq unquoted literal] [fieldname eq 'single quoted literal'] [fieldname eq "double quoted literal"] [(fieldname1 eq literal) (fieldname2 ne "literal")]
+
+The literal value is interpreted as a regular expression using GoogleRE2 library syntax. The literal value must match the entire field.
+
+For example, to filter for instances that do not end with name "instance", you would use [name ne .*instance].
+
+You cannot combine constraints on multiple fields using regular expressions.
+
+@param max_results The maximum number of results per page that should be returned. If the number of available results is larger than [maxResults], Compute Engine returns a [nextPageToken] that can be used to get the next page of results in subsequent list requests. Acceptable values are [0] to [500], inclusive. (Default: [500]) Default: [500].
+
+@param order_by Sorts list results by a certain order. By default, results are returned in alphanumerical order based on the resource name.
+
+You can also sort results in descending order based on the creation timestamp using [orderBy="creationTimestamp desc"]. This sorts results based on the [creationTimestamp] field in reverse chronological order (newest result first). Use this to sort resources like operations so that the newest operation is returned first.
+
+Currently, only sorting by [name] or [creationTimestamp desc] is supported.
+
+@param page_token Specifies a page token to use. Set [pageToken] to the [nextPageToken] returned by a previous list request to get the next page of results.
+
+@param parent_id Parent ID for this request. *)
 
 val list_associations :
   ?target_resource:string ->
@@ -325,80 +301,64 @@ val list_preconfigured_expression_sets :
   Schemas_2a625d5f.Security_policies_list_preconfigured_expression_sets_response
   .t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets the current list of preconfigured Web Application Firewall (WAF) \
-   expressions.\n\n\
-   {b Request:} [GET \
-   /compute/v1/locations/global/securityPolicies/listPreconfiguredExpressionSets]\n\n\
-   {b Method:} \
-   [compute.organizationSecurityPolicies.listPreconfiguredExpressionSets].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/compute], \
-   [https://www.googleapis.com/auth/compute.readonly].\n\n\
-   @param filter A filter expression that filters resources listed in the \
-   response. Most Compute resources support two types of filter expressions: \
-   expressions that support regular expressions and expressions that follow \
-   API improvement proposal AIP-160. These two types of filter expressions \
-   cannot be mixed in one request.\n\n\
-   If you want to use AIP-160, your expression must specify the field name, an \
-   operator, and the value that you want to use for filtering. The value must \
-   be a string, a number, or a boolean. The operator must be either [=], [!=], \
-   [>], [<], [<=], [>=] or [:].\n\n\
-   For example, if you are filtering Compute Engine instances, you can exclude \
-   instances named [example-instance] by specifying [name != \
-   example-instance].\n\n\
-   The [:*] comparison can be used to test whether a key has been defined. For \
-   example, to find all objects with [owner] label use:\n\n\
-   {[\n\
-   labels.owner:*\n\
-   ]}\n\n\
-   You can also filter nested fields. For example, you could specify \
-   [scheduling.automaticRestart = false] to include instances only if they are \
-   not scheduled for automatic restarts. You can use filtering on nested \
-   fields to filter based onresource labels.\n\n\
-   To filter on multiple expressions, provide each separate expression within \
-   parentheses. For example:\n\n\
-   {[\n\
-   (scheduling.automaticRestart = true)\n\
-   (cpuPlatform = \"Intel Skylake\")\n\
-   ]}\n\n\
-   By default, each expression is an [AND] expression. However, you can \
-   include [AND] and [OR] expressions explicitly. For example:\n\n\
-   {[\n\
-   (cpuPlatform = \"Intel Skylake\") OR\n\
-   (cpuPlatform = \"Intel Broadwell\") AND\n\
-   (scheduling.automaticRestart = true)\n\
-   ]}\n\n\
-   If you want to use a regular expression, use the [eq] (equal) or [ne] (not \
-   equal) operator against a single un-parenthesized expression with or \
-   without quotes or against multiple parenthesized expressions. Examples:\n\n\
-   [fieldname eq unquoted literal] [fieldname eq 'single quoted literal'] \
-   [fieldname eq \"double quoted literal\"] [(fieldname1 eq literal) \
-   (fieldname2 ne \"literal\")]\n\n\
-   The literal value is interpreted as a regular expression using GoogleRE2 \
-   library syntax. The literal value must match the entire field.\n\n\
-   For example, to filter for instances that do not end with name \
-   \"instance\", you would use [name ne .*instance].\n\n\
-   You cannot combine constraints on multiple fields using regular \
-   expressions.\n\n\
-   @param max_results The maximum number of results per page that should be \
-   returned. If the number of available results is larger than [maxResults], \
-   Compute Engine returns a [nextPageToken] that can be used to get the next \
-   page of results in subsequent list requests. Acceptable values are [0] to \
-   [500], inclusive. (Default: [500]) Default: [500].\n\n\
-   @param order_by Sorts list results by a certain order. By default, results \
-   are returned in alphanumerical order based on the resource name.\n\n\
-   You can also sort results in descending order based on the creation \
-   timestamp using [orderBy=\"creationTimestamp desc\"]. This sorts results \
-   based on the [creationTimestamp] field in reverse chronological order \
-   (newest result first). Use this to sort resources like operations so that \
-   the newest operation is returned first.\n\n\
-   Currently, only sorting by [name] or [creationTimestamp desc] is supported.\n\n\
-   @param page_token Specifies a page token to use. Set [pageToken] to the \
-   [nextPageToken] returned by a previous list request to get the next page of \
-   results.\n\n\
-   @param parent_id Parent ID for this request."]
+(** Gets the current list of preconfigured Web Application Firewall (WAF) expressions.
+
+{b Request:} [GET /compute/v1/locations/global/securityPolicies/listPreconfiguredExpressionSets]
+
+{b Method:} [compute.organizationSecurityPolicies.listPreconfiguredExpressionSets].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+@param filter A filter expression that filters resources listed in the response. Most Compute resources support two types of filter expressions: expressions that support regular expressions and expressions that follow API improvement proposal AIP-160. These two types of filter expressions cannot be mixed in one request.
+
+If you want to use AIP-160, your expression must specify the field name, an operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The operator must be either [=], [!=], [>], [<], [<=], [>=] or [:].
+
+For example, if you are filtering Compute Engine instances, you can exclude instances named [example-instance] by specifying [name != example-instance].
+
+The [:*] comparison can be used to test whether a key has been defined. For example, to find all objects with [owner] label use:
+
+{[
+labels.owner:*
+]}
+
+You can also filter nested fields. For example, you could specify [scheduling.automaticRestart = false] to include instances only if they are not scheduled for automatic restarts. You can use filtering on nested fields to filter based onresource labels.
+
+To filter on multiple expressions, provide each separate expression within parentheses. For example:
+
+{[
+(scheduling.automaticRestart = true)
+(cpuPlatform = "Intel Skylake")
+]}
+
+By default, each expression is an [AND] expression. However, you can include [AND] and [OR] expressions explicitly. For example:
+
+{[
+(cpuPlatform = "Intel Skylake") OR
+(cpuPlatform = "Intel Broadwell") AND
+(scheduling.automaticRestart = true)
+]}
+
+If you want to use a regular expression, use the [eq] (equal) or [ne] (not equal) operator against a single un-parenthesized expression with or without quotes or against multiple parenthesized expressions. Examples:
+
+[fieldname eq unquoted literal] [fieldname eq 'single quoted literal'] [fieldname eq "double quoted literal"] [(fieldname1 eq literal) (fieldname2 ne "literal")]
+
+The literal value is interpreted as a regular expression using GoogleRE2 library syntax. The literal value must match the entire field.
+
+For example, to filter for instances that do not end with name "instance", you would use [name ne .*instance].
+
+You cannot combine constraints on multiple fields using regular expressions.
+
+@param max_results The maximum number of results per page that should be returned. If the number of available results is larger than [maxResults], Compute Engine returns a [nextPageToken] that can be used to get the next page of results in subsequent list requests. Acceptable values are [0] to [500], inclusive. (Default: [500]) Default: [500].
+
+@param order_by Sorts list results by a certain order. By default, results are returned in alphanumerical order based on the resource name.
+
+You can also sort results in descending order based on the creation timestamp using [orderBy="creationTimestamp desc"]. This sorts results based on the [creationTimestamp] field in reverse chronological order (newest result first). Use this to sort resources like operations so that the newest operation is returned first.
+
+Currently, only sorting by [name] or [creationTimestamp desc] is supported.
+
+@param page_token Specifies a page token to use. Set [pageToken] to the [nextPageToken] returned by a previous list request to get the next page of results.
+
+@param parent_id Parent ID for this request. *)
 
 val move :
   security_policy:string ->

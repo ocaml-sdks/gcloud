@@ -263,15 +263,13 @@ end
 module Security_policy_advanced_options_config_json_custom_config : sig
   type t = {
     content_types : string list option;
-        [@ocaml.doc
-          "A list of custom Content-Type header values to apply the JSON \
-           parsing.\n\n\
-           As per RFC 1341, a Content-Type header value has the following \
-           format:\n\n\
-           Content-Type := type \"/\" subtype *\\[\";\" parameter\\]\n\n\
-           When configuring a custom Content-Type header value, only the \
-           type/subtype needs to be specified, and the parameters should be \
-           excluded."]
+        (** A list of custom Content-Type header values to apply the JSON parsing.
+
+As per RFC 1341, a Content-Type header value has the following format:
+
+Content-Type := type "/" subtype *\[";" parameter\]
+
+When configuring a custom Content-Type header value, only the type/subtype needs to be specified, and the parameters should be excluded. *)
   }
 
   val jsont : t Jsont.t
@@ -636,10 +634,7 @@ module Security_policy_rule_network_matcher_user_defined_field_match : sig
     name : string option;
         (** Name of the user-defined field, as given in the definition. *)
     values : string list option;
-        [@ocaml.doc
-          "Matching values of the field. Each element can be a 32-bit unsigned \
-           decimal or hexadecimal (starting with \"0x\") number (e.g. \"64\") \
-           or range (e.g.  \"0x400-0x7ff\")."]
+        (** Matching values of the field. Each element can be a 32-bit unsigned decimal or hexadecimal (starting with "0x") number (e.g. "64") or range (e.g.  "0x400-0x7ff"). *)
   }
 
   val jsont : t Jsont.t
@@ -657,24 +652,15 @@ module Security_policy_rule_network_matcher : sig
     dest_ip_ranges : string list option;
         (** Destination IPv4/IPv6 addresses or CIDR prefixes, in standard text format. *)
     dest_ports : string list option;
-        [@ocaml.doc
-          "Destination port numbers for TCP/UDP/SCTP. Each element can be a \
-           16-bit unsigned decimal number (e.g. \"80\") or range (e.g. \
-           \"0-1023\")."]
+        (** Destination port numbers for TCP/UDP/SCTP. Each element can be a 16-bit unsigned decimal number (e.g. "80") or range (e.g. "0-1023"). *)
     ip_protocols : string list option;
-        [@ocaml.doc
-          "IPv4 protocol / IPv6 next header (after extension headers). Each \
-           element can be an 8-bit unsigned decimal number (e.g. \"6\"), range \
-           (e.g. \"253-254\"), or one of the following protocol names: \
-           \"tcp\", \"udp\", \"icmp\", \"esp\", \"ah\", \"ipip\", or \"sctp\"."]
+        (** IPv4 protocol / IPv6 next header (after extension headers). Each element can be an 8-bit unsigned decimal number (e.g. "6"), range (e.g. "253-254"), or one of the following protocol names: "tcp", "udp", "icmp", "esp", "ah", "ipip", or "sctp". *)
     src_asns : Gcloud_runtime.Uint32.t list option;
         (** BGP Autonomous System Number associated with the source IP address. *)
     src_ip_ranges : string list option;
         (** Source IPv4/IPv6 addresses or CIDR prefixes, in standard text format. *)
     src_ports : string list option;
-        [@ocaml.doc
-          "Source port numbers for TCP/UDP/SCTP. Each element can be a 16-bit \
-           unsigned decimal number (e.g. \"80\") or range (e.g. \"0-1023\")."]
+        (** Source port numbers for TCP/UDP/SCTP. Each element can be a 16-bit unsigned decimal number (e.g. "80") or range (e.g. "0-1023"). *)
     src_region_codes : string list option;
         (** Two-letter ISO 3166-1 alpha-2 country code associated with the source IP address. *)
     user_defined_fields :
@@ -851,6 +837,25 @@ module Security_policy_rule_rate_limit_options_threshold : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Determines the key to enforce the rate_limit_threshold on. Possible values are:
+
+{ul
+{- ALL: A single rate limit threshold is applied to all the requests matching this rule. This is the default value if "enforceOnKey" is not configured.}
+{- IP: The source IP address of the request is the key. Each IP has this limit enforced separately.}
+{- HTTP_HEADER: The value of the HTTP header whose name is configured under "enforceOnKeyName". The key value is truncated to the first 128 bytes of the header value. If no such header is present in the request, the key type defaults toALL.}
+{- XFF_IP: The first IP address (i.e. the originating client IP address) specified in the list of IPs under X-Forwarded-For HTTP header. If no such header is present or the value is not a valid IP, the key defaults to the source IP address of the request i.e. key type IP.}
+{- HTTP_COOKIE: The value of the HTTP cookie whose name is configured under "enforceOnKeyName". The key value is truncated to the first 128 bytes of the cookie value. If no such cookie is present in the request, the key type defaults toALL.}
+{- HTTP_PATH: The URL path of the HTTP request. The key value is truncated to the first 128 bytes.}
+{- SNI: Server name indication in the TLS session of the HTTPS request. The key value is truncated to the first 128 bytes. The key type defaults to ALL on a HTTP session.}
+{- REGION_CODE: The country/region from which the request originates.}
+{- TLS_JA3_FINGERPRINT: JA3 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3. If not available, the key type defaults to ALL.}
+{- USER_IP: The IP address of the originating client, which is resolved based on "userIpRequestHeaders" configured with the security policy. If there is no "userIpRequestHeaders" configuration or an IP address cannot be resolved from it, the key type defaults toIP.}
+{- ASN: The autonomous system number of the originating client. If not available, the key type defaults toALL.}
+{- TLS_JA4_FINGERPRINT: JA4 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3. If not available, the key type defaults to ALL.}}
+
+For "fairshare" action, this value is limited to ALL i.e. a single rate limit threshold is enforced for all the requests matching the rule.
+
+@canonical Gcloud_compute_v1.Security_policy_rule_rate_limit_options_enforce_on_key *)
 module Security_policy_rule_rate_limit_options_enforce_on_key : sig
   type t =
     | ALL
@@ -876,50 +881,24 @@ module Security_policy_rule_rate_limit_options_enforce_on_key : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Determines the key to enforce the rate_limit_threshold on. Possible values \
-   are:\n\n\
-   {ul\n\
-   {- ALL: A single rate limit threshold is applied to all the requests \
-   matching this rule. This is the default value if \"enforceOnKey\" is not \
-   configured.}\n\
-   {- IP: The source IP address of the request is the key. Each IP has this \
-   limit enforced separately.}\n\
-   {- HTTP_HEADER: The value of the HTTP header whose name is configured under \
-   \"enforceOnKeyName\". The key value is truncated to the first 128 bytes of \
-   the header value. If no such header is present in the request, the key type \
-   defaults toALL.}\n\
-   {- XFF_IP: The first IP address (i.e. the originating client IP address) \
-   specified in the list of IPs under X-Forwarded-For HTTP header. If no such \
-   header is present or the value is not a valid IP, the key defaults to the \
-   source IP address of the request i.e. key type IP.}\n\
-   {- HTTP_COOKIE: The value of the HTTP cookie whose name is configured under \
-   \"enforceOnKeyName\". The key value is truncated to the first 128 bytes of \
-   the cookie value. If no such cookie is present in the request, the key type \
-   defaults toALL.}\n\
-   {- HTTP_PATH: The URL path of the HTTP request. The key value is truncated \
-   to the first 128 bytes.}\n\
-   {- SNI: Server name indication in the TLS session of the HTTPS request. The \
-   key value is truncated to the first 128 bytes. The key type defaults to ALL \
-   on a HTTP session.}\n\
-   {- REGION_CODE: The country/region from which the request originates.}\n\
-   {- TLS_JA3_FINGERPRINT: JA3 TLS/SSL fingerprint if the client connects \
-   using HTTPS, HTTP/2 or HTTP/3. If not available, the key type defaults to \
-   ALL.}\n\
-   {- USER_IP: The IP address of the originating client, which is resolved \
-   based on \"userIpRequestHeaders\" configured with the security policy. If \
-   there is no \"userIpRequestHeaders\" configuration or an IP address cannot \
-   be resolved from it, the key type defaults toIP.}\n\
-   {- ASN: The autonomous system number of the originating client. If not \
-   available, the key type defaults toALL.}\n\
-   {- TLS_JA4_FINGERPRINT: JA4 TLS/SSL fingerprint if the client connects \
-   using HTTPS, HTTP/2 or HTTP/3. If not available, the key type defaults to \
-   ALL.}}\n\n\
-   For \"fairshare\" action, this value is limited to ALL i.e. a single rate \
-   limit threshold is enforced for all the requests matching the rule.\n\n\
-   @canonical \
-   Gcloud_compute_v1.Security_policy_rule_rate_limit_options_enforce_on_key"]
 
+(** Determines the key to enforce the rate_limit_threshold on. Possible values are:
+
+{ul
+{- ALL: A single rate limit threshold is applied to all the requests matching this rule. This is the default value if "enforceOnKeyConfigs" is not configured.}
+{- IP: The source IP address of the request is the key. Each IP has this limit enforced separately.}
+{- HTTP_HEADER: The value of the HTTP header whose name is configured under "enforceOnKeyName". The key value is truncated to the first 128 bytes of the header value. If no such header is present in the request, the key type defaults toALL.}
+{- XFF_IP: The first IP address (i.e. the originating client IP address) specified in the list of IPs under X-Forwarded-For HTTP header. If no such header is present or the value is not a valid IP, the key defaults to the source IP address of the request i.e. key type IP.}
+{- HTTP_COOKIE: The value of the HTTP cookie whose name is configured under "enforceOnKeyName". The key value is truncated to the first 128 bytes of the cookie value. If no such cookie is present in the request, the key type defaults toALL.}
+{- HTTP_PATH: The URL path of the HTTP request. The key value is truncated to the first 128 bytes.}
+{- SNI: Server name indication in the TLS session of the HTTPS request. The key value is truncated to the first 128 bytes. The key type defaults to ALL on a HTTP session.}
+{- REGION_CODE: The country/region from which the request originates.}
+{- TLS_JA3_FINGERPRINT: JA3 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3. If not available, the key type defaults to ALL.}
+{- USER_IP: The IP address of the originating client, which is resolved based on "userIpRequestHeaders" configured with the security policy. If there is no "userIpRequestHeaders" configuration or an IP address cannot be resolved from it, the key type defaults toIP.}
+{- ASN: The autonomous system number of the originating client. If not available, the key type defaults toALL.}
+{- TLS_JA4_FINGERPRINT: JA4 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3. If not available, the key type defaults to ALL.}}
+
+@canonical Gcloud_compute_v1.Security_policy_rule_rate_limit_options_enforce_on_key_config_enforce_on_key_type *)
 module
   Security_policy_rule_rate_limit_options_enforce_on_key_config_enforce_on_key_type : sig
   type t =
@@ -946,47 +925,6 @@ module
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Determines the key to enforce the rate_limit_threshold on. Possible values \
-   are:\n\n\
-   {ul\n\
-   {- ALL: A single rate limit threshold is applied to all the requests \
-   matching this rule. This is the default value if \"enforceOnKeyConfigs\" is \
-   not configured.}\n\
-   {- IP: The source IP address of the request is the key. Each IP has this \
-   limit enforced separately.}\n\
-   {- HTTP_HEADER: The value of the HTTP header whose name is configured under \
-   \"enforceOnKeyName\". The key value is truncated to the first 128 bytes of \
-   the header value. If no such header is present in the request, the key type \
-   defaults toALL.}\n\
-   {- XFF_IP: The first IP address (i.e. the originating client IP address) \
-   specified in the list of IPs under X-Forwarded-For HTTP header. If no such \
-   header is present or the value is not a valid IP, the key defaults to the \
-   source IP address of the request i.e. key type IP.}\n\
-   {- HTTP_COOKIE: The value of the HTTP cookie whose name is configured under \
-   \"enforceOnKeyName\". The key value is truncated to the first 128 bytes of \
-   the cookie value. If no such cookie is present in the request, the key type \
-   defaults toALL.}\n\
-   {- HTTP_PATH: The URL path of the HTTP request. The key value is truncated \
-   to the first 128 bytes.}\n\
-   {- SNI: Server name indication in the TLS session of the HTTPS request. The \
-   key value is truncated to the first 128 bytes. The key type defaults to ALL \
-   on a HTTP session.}\n\
-   {- REGION_CODE: The country/region from which the request originates.}\n\
-   {- TLS_JA3_FINGERPRINT: JA3 TLS/SSL fingerprint if the client connects \
-   using HTTPS, HTTP/2 or HTTP/3. If not available, the key type defaults to \
-   ALL.}\n\
-   {- USER_IP: The IP address of the originating client, which is resolved \
-   based on \"userIpRequestHeaders\" configured with the security policy. If \
-   there is no \"userIpRequestHeaders\" configuration or an IP address cannot \
-   be resolved from it, the key type defaults toIP.}\n\
-   {- ASN: The autonomous system number of the originating client. If not \
-   available, the key type defaults toALL.}\n\
-   {- TLS_JA4_FINGERPRINT: JA4 TLS/SSL fingerprint if the client connects \
-   using HTTPS, HTTP/2 or HTTP/3. If not available, the key type defaults to \
-   ALL.}}\n\n\
-   @canonical \
-   Gcloud_compute_v1.Security_policy_rule_rate_limit_options_enforce_on_key_config_enforce_on_key_type"]
 
 (** Type of the [enforceOnKeyConfigs] member of {!Gcloud_compute_v1.Security_policy_rule_rate_limit_options.t}.
 
@@ -999,48 +937,21 @@ module Security_policy_rule_rate_limit_options_enforce_on_key_config : sig
       Security_policy_rule_rate_limit_options_enforce_on_key_config_enforce_on_key_type
       .t
       option;
-        [@ocaml.doc
-          "Determines the key to enforce the rate_limit_threshold on. Possible \
-           values are:\n\n\
-           {ul\n\
-           {- ALL: A single rate limit threshold is applied to all the \
-           requests matching this rule. This is the default value if \
-           \"enforceOnKeyConfigs\" is not configured.}\n\
-           {- IP: The source IP address of the request is the key. Each IP has \
-           this limit enforced separately.}\n\
-           {- HTTP_HEADER: The value of the HTTP header whose name is \
-           configured under \"enforceOnKeyName\". The key value is truncated \
-           to the first 128 bytes of the header value. If no such header is \
-           present in the request, the key type defaults toALL.}\n\
-           {- XFF_IP: The first IP address (i.e. the originating client IP \
-           address) specified in the list of IPs under X-Forwarded-For HTTP \
-           header. If no such header is present or the value is not a valid \
-           IP, the key defaults to the source IP address of the request i.e. \
-           key type IP.}\n\
-           {- HTTP_COOKIE: The value of the HTTP cookie whose name is \
-           configured under \"enforceOnKeyName\". The key value is truncated \
-           to the first 128 bytes of the cookie value. If no such cookie is \
-           present in the request, the key type defaults toALL.}\n\
-           {- HTTP_PATH: The URL path of the HTTP request. The key value is \
-           truncated to the first 128 bytes.}\n\
-           {- SNI: Server name indication in the TLS session of the HTTPS \
-           request. The key value is truncated to the first 128 bytes. The key \
-           type defaults to ALL on a HTTP session.}\n\
-           {- REGION_CODE: The country/region from which the request \
-           originates.}\n\
-           {- TLS_JA3_FINGERPRINT: JA3 TLS/SSL fingerprint if the client \
-           connects using HTTPS, HTTP/2 or HTTP/3. If not available, the key \
-           type defaults to ALL.}\n\
-           {- USER_IP: The IP address of the originating client, which is \
-           resolved based on \"userIpRequestHeaders\" configured with the \
-           security policy. If there is no \"userIpRequestHeaders\" \
-           configuration or an IP address cannot be resolved from it, the key \
-           type defaults toIP.}\n\
-           {- ASN: The autonomous system number of the originating client. If \
-           not available, the key type defaults toALL.}\n\
-           {- TLS_JA4_FINGERPRINT: JA4 TLS/SSL fingerprint if the client \
-           connects using HTTPS, HTTP/2 or HTTP/3. If not available, the key \
-           type defaults to ALL.}}"]
+        (** Determines the key to enforce the rate_limit_threshold on. Possible values are:
+
+{ul
+{- ALL: A single rate limit threshold is applied to all the requests matching this rule. This is the default value if "enforceOnKeyConfigs" is not configured.}
+{- IP: The source IP address of the request is the key. Each IP has this limit enforced separately.}
+{- HTTP_HEADER: The value of the HTTP header whose name is configured under "enforceOnKeyName". The key value is truncated to the first 128 bytes of the header value. If no such header is present in the request, the key type defaults toALL.}
+{- XFF_IP: The first IP address (i.e. the originating client IP address) specified in the list of IPs under X-Forwarded-For HTTP header. If no such header is present or the value is not a valid IP, the key defaults to the source IP address of the request i.e. key type IP.}
+{- HTTP_COOKIE: The value of the HTTP cookie whose name is configured under "enforceOnKeyName". The key value is truncated to the first 128 bytes of the cookie value. If no such cookie is present in the request, the key type defaults toALL.}
+{- HTTP_PATH: The URL path of the HTTP request. The key value is truncated to the first 128 bytes.}
+{- SNI: Server name indication in the TLS session of the HTTPS request. The key value is truncated to the first 128 bytes. The key type defaults to ALL on a HTTP session.}
+{- REGION_CODE: The country/region from which the request originates.}
+{- TLS_JA3_FINGERPRINT: JA3 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3. If not available, the key type defaults to ALL.}
+{- USER_IP: The IP address of the originating client, which is resolved based on "userIpRequestHeaders" configured with the security policy. If there is no "userIpRequestHeaders" configuration or an IP address cannot be resolved from it, the key type defaults toIP.}
+{- ASN: The autonomous system number of the originating client. If not available, the key type defaults toALL.}
+{- TLS_JA4_FINGERPRINT: JA4 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3. If not available, the key type defaults to ALL.}} *)
   }
 
   val jsont : t Jsont.t
@@ -1111,68 +1022,30 @@ end
 module Security_policy_rule_rate_limit_options : sig
   type t = {
     ban_duration_sec : int option;
-        [@ocaml.doc
-          "Can only be specified if the action for the rule is \
-           \"rate_based_ban\". If specified, determines the time (in seconds) \
-           the traffic will continue to be banned by the rate limit after the \
-           rate falls below the threshold."]
+        (** Can only be specified if the action for the rule is "rate_based_ban". If specified, determines the time (in seconds) the traffic will continue to be banned by the rate limit after the rate falls below the threshold. *)
     ban_threshold : Security_policy_rule_rate_limit_options_threshold.t option;
-        [@ocaml.doc
-          "Can only be specified if the action for the rule is \
-           \"rate_based_ban\". If specified, the key will be banned for the \
-           configured 'ban_duration_sec' when the number of requests that \
-           exceed the 'rate_limit_threshold' also exceed this 'ban_threshold'."]
+        (** Can only be specified if the action for the rule is "rate_based_ban". If specified, the key will be banned for the configured 'ban_duration_sec' when the number of requests that exceed the 'rate_limit_threshold' also exceed this 'ban_threshold'. *)
     conform_action : string option;
-        [@ocaml.doc
-          "Action to take for requests that are under the configured rate \
-           limit threshold. Valid option is \"allow\" only."]
+        (** Action to take for requests that are under the configured rate limit threshold. Valid option is "allow" only. *)
     enforce_on_key :
       Security_policy_rule_rate_limit_options_enforce_on_key.t option;
-        [@ocaml.doc
-          "Determines the key to enforce the rate_limit_threshold on. Possible \
-           values are:\n\n\
-           {ul\n\
-           {- ALL: A single rate limit threshold is applied to all the \
-           requests matching this rule. This is the default value if \
-           \"enforceOnKey\" is not configured.}\n\
-           {- IP: The source IP address of the request is the key. Each IP has \
-           this limit enforced separately.}\n\
-           {- HTTP_HEADER: The value of the HTTP header whose name is \
-           configured under \"enforceOnKeyName\". The key value is truncated \
-           to the first 128 bytes of the header value. If no such header is \
-           present in the request, the key type defaults toALL.}\n\
-           {- XFF_IP: The first IP address (i.e. the originating client IP \
-           address) specified in the list of IPs under X-Forwarded-For HTTP \
-           header. If no such header is present or the value is not a valid \
-           IP, the key defaults to the source IP address of the request i.e. \
-           key type IP.}\n\
-           {- HTTP_COOKIE: The value of the HTTP cookie whose name is \
-           configured under \"enforceOnKeyName\". The key value is truncated \
-           to the first 128 bytes of the cookie value. If no such cookie is \
-           present in the request, the key type defaults toALL.}\n\
-           {- HTTP_PATH: The URL path of the HTTP request. The key value is \
-           truncated to the first 128 bytes.}\n\
-           {- SNI: Server name indication in the TLS session of the HTTPS \
-           request. The key value is truncated to the first 128 bytes. The key \
-           type defaults to ALL on a HTTP session.}\n\
-           {- REGION_CODE: The country/region from which the request \
-           originates.}\n\
-           {- TLS_JA3_FINGERPRINT: JA3 TLS/SSL fingerprint if the client \
-           connects using HTTPS, HTTP/2 or HTTP/3. If not available, the key \
-           type defaults to ALL.}\n\
-           {- USER_IP: The IP address of the originating client, which is \
-           resolved based on \"userIpRequestHeaders\" configured with the \
-           security policy. If there is no \"userIpRequestHeaders\" \
-           configuration or an IP address cannot be resolved from it, the key \
-           type defaults toIP.}\n\
-           {- ASN: The autonomous system number of the originating client. If \
-           not available, the key type defaults toALL.}\n\
-           {- TLS_JA4_FINGERPRINT: JA4 TLS/SSL fingerprint if the client \
-           connects using HTTPS, HTTP/2 or HTTP/3. If not available, the key \
-           type defaults to ALL.}}\n\n\
-           For \"fairshare\" action, this value is limited to ALL i.e. a \
-           single rate limit threshold is enforced for all the requests \
-           matching the rule."]
+        (** Determines the key to enforce the rate_limit_threshold on. Possible values are:
+
+{ul
+{- ALL: A single rate limit threshold is applied to all the requests matching this rule. This is the default value if "enforceOnKey" is not configured.}
+{- IP: The source IP address of the request is the key. Each IP has this limit enforced separately.}
+{- HTTP_HEADER: The value of the HTTP header whose name is configured under "enforceOnKeyName". The key value is truncated to the first 128 bytes of the header value. If no such header is present in the request, the key type defaults toALL.}
+{- XFF_IP: The first IP address (i.e. the originating client IP address) specified in the list of IPs under X-Forwarded-For HTTP header. If no such header is present or the value is not a valid IP, the key defaults to the source IP address of the request i.e. key type IP.}
+{- HTTP_COOKIE: The value of the HTTP cookie whose name is configured under "enforceOnKeyName". The key value is truncated to the first 128 bytes of the cookie value. If no such cookie is present in the request, the key type defaults toALL.}
+{- HTTP_PATH: The URL path of the HTTP request. The key value is truncated to the first 128 bytes.}
+{- SNI: Server name indication in the TLS session of the HTTPS request. The key value is truncated to the first 128 bytes. The key type defaults to ALL on a HTTP session.}
+{- REGION_CODE: The country/region from which the request originates.}
+{- TLS_JA3_FINGERPRINT: JA3 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3. If not available, the key type defaults to ALL.}
+{- USER_IP: The IP address of the originating client, which is resolved based on "userIpRequestHeaders" configured with the security policy. If there is no "userIpRequestHeaders" configuration or an IP address cannot be resolved from it, the key type defaults toIP.}
+{- ASN: The autonomous system number of the originating client. If not available, the key type defaults toALL.}
+{- TLS_JA4_FINGERPRINT: JA4 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3. If not available, the key type defaults to ALL.}}
+
+For "fairshare" action, this value is limited to ALL i.e. a single rate limit threshold is enforced for all the requests matching the rule. *)
     enforce_on_key_configs :
       Security_policy_rule_rate_limit_options_enforce_on_key_config.t list
       option;
@@ -1231,39 +1104,29 @@ module Security_policy_rule : sig
     match_ : Security_policy_rule_matcher.t option;
         (** A match condition that incoming traffic is evaluated against. If it evaluates to true, the corresponding 'action' is enforced. *)
     network_match : Security_policy_rule_network_matcher.t option;
-        [@ocaml.doc
-          "A match condition that incoming packets are evaluated against for \
-           CLOUD_ARMOR_NETWORK security policies. If it matches, the \
-           corresponding 'action' is enforced.\n\n\
-           The match criteria for a rule consists of built-in match fields \
-           (like 'srcIpRanges') and potentially multiple user-defined match \
-           fields ('userDefinedFields').\n\n\
-           Field values may be extracted directly from the packet or derived \
-           from it (e.g. 'srcRegionCodes'). Some fields may not be present in \
-           every packet (e.g. 'srcPorts'). A user-defined field is only \
-           present if the base header is found in the packet and the entire \
-           field is in bounds.\n\n\
-           Each match field may specify which values can match it, listing one \
-           or more ranges, prefixes, or exact values that are considered a \
-           match for the field. A field value must be present in order to \
-           match a specified match field. If no match values are specified for \
-           a match field, then any field value is considered to match it, and \
-           it's not required to be present. For strings specifying '*' is also \
-           equivalent to match all.\n\n\
-           For a packet to match a rule, all specified match fields must match \
-           the corresponding field values derived from the packet.\n\n\
-           Example:\n\n\
-           networkMatch: srcIpRanges:\n\n\
-           {ul\n\
-           {- \"192.0.2.0/24\"}\n\
-           {- \"198.51.100.0/24\" userDefinedFields:}\n\
-           {- name: \"ipv4_fragment_offset\" values:\n\n\
-           {ul\n\
-           {- \"1-0x1fff\"}}}}\n\n\
-           The above match condition matches packets with a source IP in \
-           192.0.2.0/24 or 198.51.100.0/24 and a user-defined field named \
-           \"ipv4_fragment_offset\" with a value between 1 and 0x1fff \
-           inclusive."]
+        (** A match condition that incoming packets are evaluated against for CLOUD_ARMOR_NETWORK security policies. If it matches, the corresponding 'action' is enforced.
+
+The match criteria for a rule consists of built-in match fields (like 'srcIpRanges') and potentially multiple user-defined match fields ('userDefinedFields').
+
+Field values may be extracted directly from the packet or derived from it (e.g. 'srcRegionCodes'). Some fields may not be present in every packet (e.g. 'srcPorts'). A user-defined field is only present if the base header is found in the packet and the entire field is in bounds.
+
+Each match field may specify which values can match it, listing one or more ranges, prefixes, or exact values that are considered a match for the field. A field value must be present in order to match a specified match field. If no match values are specified for a match field, then any field value is considered to match it, and it's not required to be present. For strings specifying '*' is also equivalent to match all.
+
+For a packet to match a rule, all specified match fields must match the corresponding field values derived from the packet.
+
+Example:
+
+networkMatch: srcIpRanges:
+
+{ul
+{- "192.0.2.0/24"}
+{- "198.51.100.0/24" userDefinedFields:}
+{- name: "ipv4_fragment_offset" values:
+
+{ul
+{- "1-0x1fff"}}}}
+
+The above match condition matches packets with a source IP in 192.0.2.0/24 or 198.51.100.0/24 and a user-defined field named "ipv4_fragment_offset" with a value between 1 and 0x1fff inclusive. *)
     preconfigured_waf_config :
       Security_policy_rule_preconfigured_waf_config.t option;
         (** Preconfigured WAF configuration to be applied for the rule. If the rule does not evaluate preconfigured WAF rules, i.e., if evaluatePreconfiguredWaf() is not used, this field will have no effect. *)
@@ -1272,10 +1135,7 @@ module Security_policy_rule : sig
     priority : int option;
         (** An integer indicating the priority of a rule in the list. The priority must be a positive value between 0 and 2147483647. Rules are evaluated from highest to lowest priority where 0 is the highest priority and 2147483647 is the lowest priority. *)
     rate_limit_options : Security_policy_rule_rate_limit_options.t option;
-        [@ocaml.doc
-          "Must be specified if the action is \"rate_based_ban\" or \
-           \"throttle\" or \"fairshare\". Cannot be specified for any other \
-           actions."]
+        (** Must be specified if the action is "rate_based_ban" or "throttle" or "fairshare". Cannot be specified for any other actions. *)
     redirect_options : Security_policy_rule_redirect_options.t option;
         (** Parameters defining the redirect action. Cannot be specified for any other actions. This field is only supported in Global Security Policies of type CLOUD_ARMOR. *)
   }
@@ -1373,11 +1233,7 @@ module Security_policy_user_defined_field : sig
 
 required *)
     mask : string option;
-        [@ocaml.doc
-          "If specified, apply this mask (bitwise AND) to the field to ignore \
-           bits before matching. Encoded as a hexadecimal number (starting \
-           with \"0x\"). The last byte of the field (in network byte order) \
-           corresponds to the least significant byte of the mask."]
+        (** If specified, apply this mask (bitwise AND) to the field to ignore bits before matching. Encoded as a hexadecimal number (starting with "0x"). The last byte of the field (in network byte order) corresponds to the least significant byte of the mask. *)
     name : string option;
         (** The name of this field. Must be unique within the policy. *)
     offset : int option;
@@ -1440,14 +1296,7 @@ To see the latest fingerprint, make get() request to the security policy. *)
     region : string option;
         (** Output only. \[Output Only\] URL of the region where the regional security policy resides. This field is not applicable to global security policies. *)
     rules : Security_policy_rule.t list option;
-        [@ocaml.doc
-          "A list of rules that belong to this policy. There must always be a \
-           default rule which is a rule with priority 2147483647 and match all \
-           condition (for the match condition this means match  \"{e \" for \
-           srcIpRanges and for the networkMatch condition every field must be \
-           either match \"}\" or not set). If no rules are provided when \
-           creating a security policy, a default rule with action \"allow\" \
-           will be added."]
+        (** A list of rules that belong to this policy. There must always be a default rule which is a rule with priority 2147483647 and match all condition (for the match condition this means match  "{e " for srcIpRanges and for the networkMatch condition every field must be either match "}" or not set). If no rules are provided when creating a security policy, a default rule with action "allow" will be added. *)
     self_link : string option;
         (** Output only. \[Output Only\] Server-defined URL for the resource. *)
     short_name : string option;
@@ -1463,17 +1312,14 @@ To see the latest fingerprint, make get() request to the security policy. *)
 
 This field can be set only at resource creation time. *)
     user_defined_fields : Security_policy_user_defined_field.t list option;
-        [@ocaml.doc
-          "Definitions of user-defined fields for CLOUD_ARMOR_NETWORK \
-           policies. A user-defined field consists of up to 4 bytes extracted \
-           from a fixed offset in the packet, relative to the IPv4, IPv6, TCP, \
-           or UDP header, with an optional mask to select certain bits. Rules \
-           may then specify matching values for these fields.\n\n\
-           Example:\n\n\
-           userDefinedFields:\n\n\
-           {ul\n\
-           {- name: \"ipv4_fragment_offset\" base: IPV4 offset: 6 size: 2 \
-           mask: \"0x1fff\"}}"]
+        (** Definitions of user-defined fields for CLOUD_ARMOR_NETWORK policies. A user-defined field consists of up to 4 bytes extracted from a fixed offset in the packet, relative to the IPv4, IPv6, TCP, or UDP header, with an optional mask to select certain bits. Rules may then specify matching values for these fields.
+
+Example:
+
+userDefinedFields:
+
+{ul
+{- name: "ipv4_fragment_offset" base: IPV4 offset: 6 size: 2 mask: "0x1fff"}} *)
   }
 
   val jsont : t Jsont.t
@@ -1637,11 +1483,9 @@ module Security_policy_list_warning : sig
     code : Security_policy_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Security_policy_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

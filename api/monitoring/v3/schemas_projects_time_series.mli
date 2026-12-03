@@ -66,18 +66,9 @@ module Query_time_series_request : sig
     page_size : int;
         (** A positive number that is the maximum number of time_series_data to return. *)
     page_token : string;
-        [@ocaml.doc
-          "If this field is not empty then it must contain the nextPageToken \
-           value returned by a previous call to this method. Using this field \
-           causes the method to return additional results from the previous \
-           method call. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** If this field is not empty then it must contain the nextPageToken value returned by a previous call to this method. Using this field causes the method to return additional results from the previous method call. Absent or null in a response: [""], as an empty value. *)
     query : string;
-        [@ocaml.doc
-          "Required. The query in the Monitoring Query Language \
-           (https://cloud.google.com/monitoring/mql/reference) format. The \
-           default time zone is in UTC. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Required. The query in the Monitoring Query Language (https://cloud.google.com/monitoring/mql/reference) format. The default time zone is in UTC. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -162,17 +153,10 @@ end
 module Value_descriptor : sig
   type t = {
     key : string;
-        [@ocaml.doc
-          "The value key. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The value key. Absent or null in a response: [""], as an empty value. *)
     metric_kind : Value_descriptor_metric_kind.t;  (** The value stream kind. *)
     unit : string;
-        [@ocaml.doc
-          "The unit in which time_series point values are reported. unit \
-           follows the UCUM format for units as seen in \
-           https://unitsofmeasure.org/ucum.html. unit is only valid if \
-           value_type is INTEGER, DOUBLE, DISTRIBUTION. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The unit in which time_series point values are reported. unit follows the UCUM format for units as seen in https://unitsofmeasure.org/ucum.html. unit is only valid if value_type is INTEGER, DOUBLE, DISTRIBUTION. Absent or null in a response: [""], as an empty value. *)
     value_type : Value_descriptor_value_type.t;  (** The value type. *)
   }
 
@@ -217,11 +201,7 @@ end
 module Query_time_series_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "If there are more results than have been returned, then this field \
-           is set to a non-empty value. To see the additional results, use \
-           that value as page_token in the next call to this method. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** If there are more results than have been returned, then this field is set to a non-empty value. To see the additional results, use that value as page_token in the next call to this method. Absent or null in a response: [""], as an empty value. *)
     partial_errors : Schemas_98761c55.Status.t list;
         (** Query execution errors that may have caused the time series data returned to be incomplete. The available data will be available in the response. *)
     time_series_data : Time_series_data.t list;  (** The time series data. *)

@@ -154,6 +154,9 @@ module Resource_policy_resource_status_instance_schedule_policy_status : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Contains output only fields. Use this sub-message for all output fields set on ResourcePolicy. The internal structure of this "status" field should mimic the structure of ResourcePolicy proto specification.
+
+@canonical Gcloud_compute_v1.Resource_policy_resource_status *)
 module Resource_policy_resource_status : sig
   type t = {
     instance_schedule_policy :
@@ -171,11 +174,6 @@ module Resource_policy_resource_status : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Contains output only fields. Use this sub-message for all output fields set \
-   on ResourcePolicy. The internal structure of this \"status\" field should \
-   mimic the structure of ResourcePolicy proto specification.\n\n\
-   @canonical Gcloud_compute_v1.Resource_policy_resource_status"]
 
 (** Specifies the behavior to apply to scheduled snapshots when the source disk is deleted.
 
@@ -256,9 +254,7 @@ module Resource_policy_hourly_cycle : sig
     hours_in_cycle : int option;
         (** Defines a schedule with units measured in hours. The value determines how many hours pass between the start of each cycle. *)
     start_time : string option;
-        [@ocaml.doc
-          "Time within the window to start the operations. It must be in \
-           format \"HH:MM\", where HH : \\[00-23\\] and MM : \\[00-00\\] GMT."]
+        (** Time within the window to start the operations. It must be in format "HH:MM", where HH : \[00-23\] and MM : \[00-00\] GMT. *)
   }
 
   val jsont : t Jsont.t
@@ -304,9 +300,7 @@ module Resource_policy_weekly_cycle_day_of_week : sig
     duration : string option;
         (** Output only. \[Output only\] Duration of the time window, automatically chosen to be smallest possible in the given scenario. *)
     start_time : string option;
-        [@ocaml.doc
-          "Time within the window to start the operations. It must be in \
-           format \"HH:MM\", where HH : \\[00-23\\] and MM : \\[00-00\\] GMT."]
+        (** Time within the window to start the operations. It must be in format "HH:MM", where HH : \[00-23\] and MM : \[00-00\] GMT. *)
   }
 
   val jsont : t Jsont.t
@@ -697,11 +691,9 @@ module Resource_policies_scoped_list_warning : sig
     code : Resource_policies_scoped_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Resource_policies_scoped_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -841,11 +833,9 @@ module Resource_policy_aggregated_list_warning : sig
     code : Resource_policy_aggregated_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Resource_policy_aggregated_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }
@@ -1002,11 +992,9 @@ module Resource_policy_list_warning : sig
     code : Resource_policy_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Resource_policy_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

@@ -366,10 +366,7 @@ end
 module Remote_model_info : sig
   type t = {
     connection : string option;
-        [@ocaml.doc
-          "Output only. Fully qualified name of the user-provided connection \
-           object of the remote model. Format: \
-           [\"projects/{project_id}/locations/{location_id}/connections/{connection_id}\"]"]
+        (** Output only. Fully qualified name of the user-provided connection object of the remote model. Format: ["projects/{project_id}/locations/{location_id}/connections/{connection_id}"] *)
     endpoint : string option;
         (** Output only. The endpoint for remote model. *)
     max_batching_rows : int64 option;
@@ -499,10 +496,7 @@ module Model : sig
     hparam_trials : Schemas_e5198e3e.Hparam_tuning_trial.t list option;
         (** Output only. Trials of a {{:https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview} hyperparameter tuning} model sorted by trial_id. *)
     label_columns : Schemas_ccc1ea87.Standard_sql_field.t list option;
-        [@ocaml.doc
-          "Output only. Label columns that were used to train this model. The \
-           output of the model will have a \"predicted_\" prefix to these \
-           columns."]
+        (** Output only. Label columns that were used to train this model. The output of the model will have a "predicted_" prefix to these columns. *)
     labels : string Gcloud_runtime.String_map.t option;
         (** The labels associated with this model. You can use these to organize and group your models. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter and each label in the list must have a different key. *)
     last_modified_time : int64 option;

@@ -8,26 +8,15 @@
 module Location : sig
   type t = {
     display_name : string;
-        [@ocaml.doc
-          "The friendly name for this location, typically a nearby city name. \
-           For example, \"Tokyo\". Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** The friendly name for this location, typically a nearby city name. For example, "Tokyo". Absent or null in a response: [""], as an empty value. *)
     labels : string Gcloud_runtime.String_map.t;
-        [@ocaml.doc
-          "Cross-service attributes for the location. For example \
-           \\{\"cloud.googleapis.com/region\": \"us-east1\"\\}"]
+        (** Cross-service attributes for the location. For example \{"cloud.googleapis.com/region": "us-east1"\} *)
     location_id : string;
-        [@ocaml.doc
-          "The canonical id for this location. For example: [\"us-east1\"]. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The canonical id for this location. For example: ["us-east1"]. Absent or null in a response: [""], as an empty value. *)
     metadata : Jsont.json Gcloud_runtime.String_map.t option;
         (** Service-specific metadata. For example the available capacity at the given location. *)
     name : string;
-        [@ocaml.doc
-          "Resource name for the location, which may vary between \
-           implementations. For example: \
-           [\"projects/example-project/locations/us-east1\"] Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Resource name for the location, which may vary between implementations. For example: ["projects/example-project/locations/us-east1"] Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -52,9 +41,7 @@ module List_locations_response : sig
     locations : Location.t list;
         (** A list of locations that matches the specified filter in the request. *)
     next_page_token : string;
-        [@ocaml.doc
-          "The standard List next-page token. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The standard List next-page token. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

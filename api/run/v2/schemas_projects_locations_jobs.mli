@@ -14,9 +14,7 @@ module Container_override : sig
     env : Schemas_21b6faff.Env_var.t list;
         (** List of environment variables to set in the container. Will be merged with existing env for override. *)
     name : string;
-        [@ocaml.doc
-          "The name of the container specified as a DNS_LABEL. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** The name of the container specified as a DNS_LABEL. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -69,9 +67,7 @@ module Execution_reference : sig
     delete_time : Ptime.t option;
         (** The deletion time of the execution. It is only populated as a response to a Delete request. *)
     name : string;
-        [@ocaml.doc
-          "Name of the execution. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Name of the execution. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -96,13 +92,9 @@ module Execution_template : sig
     annotations : string Gcloud_runtime.String_map.t;
         (** Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. Cloud Run API v2 does not support annotations with [run.googleapis.com], [cloud.googleapis.com], [serving.knative.dev], or [autoscaling.knative.dev] namespaces, and they will be rejected. All system annotations in v1 now have a corresponding field in v2 ExecutionTemplate. This field follows Kubernetes annotations' namespacing, limits, and rules. *)
     client : string;
-        [@ocaml.doc
-          "Optional. Arbitrary identifier for the API client. Absent or null \
-           in a response: [\"\"], as an empty value."]
+        (** Optional. Arbitrary identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     client_version : string;
-        [@ocaml.doc
-          "Optional. Arbitrary version identifier for the API client. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** Optional. Arbitrary version identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     delay_execution : bool option;
         (** Optional. If true, the system will start the execution within the next 12 hours depending on available capacity. *)
     labels : string Gcloud_runtime.String_map.t;
@@ -173,12 +165,7 @@ module Job_launch_stage : sig
     | GA
         (** GA features are open to all developers and are considered stable and fully qualified for production use. *)
     | DEPRECATED
-        [@ocaml.doc
-          "Deprecated features are scheduled to be shut down and removed. For \
-           more information, see the \"Deprecation Policy\" section of our \
-           {{:https://cloud.google.com/terms/} Terms of Service} and the \
-           {{:https://cloud.google.com/terms/deprecation} Google Cloud \
-           Platform Subject to the Deprecation Policy} documentation."]
+        (** Deprecated features are scheduled to be shut down and removed. For more information, see the "Deprecation Policy" section of our {{:https://cloud.google.com/terms/} Terms of Service} and the {{:https://cloud.google.com/terms/deprecation} Google Cloud Platform Subject to the Deprecation Policy} documentation. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -201,27 +188,18 @@ module Job : sig
     binary_authorization : Schemas_409d9a5d.Binary_authorization.t option;
         (** Settings for the Binary Authorization feature. *)
     client : string;
-        [@ocaml.doc
-          "Arbitrary identifier for the API client. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Arbitrary identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     client_version : string;
-        [@ocaml.doc
-          "Arbitrary version identifier for the API client. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** Arbitrary version identifier for the API client. Absent or null in a response: [""], as an empty value. *)
     conditions : Schemas_21b6faff.Condition.t list;
         (** Output only. The Conditions of all other associated sub-resources. They contain additional diagnostics information in case the Job does not reach its desired state. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     create_time : Ptime.t option;  (** Output only. The creation time. *)
     creator : string;
-        [@ocaml.doc
-          "Output only. Email address of the authenticated creator. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. Email address of the authenticated creator. Absent or null in a response: [""], as an empty value. *)
     delete_time : Ptime.t option;
         (** Output only. The deletion time. It is only populated as a response to a Delete request. *)
     etag : string;
-        [@ocaml.doc
-          "Optional. A system-generated fingerprint for this version of the \
-           resource. May be used to detect modification conflict during \
-           updates. Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. Absent or null in a response: [""], as an empty value. *)
     execution_count : int;
         (** Output only. Number of executions created for this job. *)
     expire_time : Ptime.t option;
@@ -233,18 +211,13 @@ module Job : sig
     labels : string Gcloud_runtime.String_map.t;
         (** Unstructured key value map that can be used to organize and categorize objects. User-provided labels are shared with Google's billing system, so they can be used to filter, or break down billing charges by team, component, environment, state, etc. For more information, visit https://cloud.google.com/resource-manager/docs/creating-managing-labels or https://cloud.google.com/run/docs/configuring/labels. Cloud Run API v2 does not support labels with [run.googleapis.com], [cloud.googleapis.com], [serving.knative.dev], or [autoscaling.knative.dev] namespaces, and they will be rejected. All system labels in v1 now have a corresponding field in v2 Job. *)
     last_modifier : string;
-        [@ocaml.doc
-          "Output only. Email address of the last authenticated modifier. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Output only. Email address of the last authenticated modifier. Absent or null in a response: [""], as an empty value. *)
     latest_created_execution : Execution_reference.t option;
         (** Output only. Name of the last created execution. *)
     launch_stage : Job_launch_stage.t;
         (** The launch stage as defined by {{:https://cloud.google.com/terms/launch-stages} Google Cloud Platform Launch Stages}. Cloud Run supports [ALPHA], [BETA], and [GA]. If no value is specified, GA is assumed. Set the launch stage to a preview stage on input to allow use of preview features in that stage. On read (or output), describes whether the resource uses preview features. For example, if ALPHA is provided as input, but only BETA and GA-level features are used, this field will be BETA on output. *)
     name : string;
-        [@ocaml.doc
-          "The fully qualified name of this Job. Format: \
-           projects/\\{project\\}/locations/\\{location\\}/jobs/\\{job\\} \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The fully qualified name of this Job. Format: projects/\{project\}/locations/\{location\}/jobs/\{job\} Absent or null in a response: [""], as an empty value. *)
     observed_generation : int64;
         (** Output only. The generation of this Job. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     reconciling : bool;
@@ -259,11 +232,7 @@ module Job : sig
     terminal_condition : Schemas_21b6faff.Condition.t option;
         (** Output only. The Condition of this Job, containing its readiness status, and detailed error information in case it did not reach the desired state. *)
     uid : string;
-        [@ocaml.doc
-          "Output only. Server assigned unique identifier for the Execution. \
-           The value is a UUID4 string and guaranteed to remain unchanged \
-           until the resource is deleted. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. Server assigned unique identifier for the Execution. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;  (** Output only. The last-modified time. *)
   }
 
@@ -310,10 +279,7 @@ module List_jobs_response : sig
   type t = {
     jobs : Job.t list;  (** The resulting list of Jobs. *)
     next_page_token : string;
-        [@ocaml.doc
-          "A token indicating there are more items than page_size. Use it in \
-           the next ListJobs request to continue. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** A token indicating there are more items than page_size. Use it in the next ListJobs request to continue. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -357,10 +323,7 @@ end
 module Run_job_request : sig
   type t = {
     etag : string;
-        [@ocaml.doc
-          "A system-generated fingerprint for this version of the resource. \
-           May be used to detect modification conflict during updates. Absent \
-           or null in a response: [\"\"], as an empty value."]
+        (** A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. Absent or null in a response: [""], as an empty value. *)
     overrides : Overrides.t option;
         (** Overrides specification for a given execution of a job. If provided, overrides will be applied to update the execution or task spec. *)
     validate_only : bool;

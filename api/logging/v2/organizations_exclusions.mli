@@ -13,56 +13,38 @@ val create :
   body:Schemas_f57f222b.Log_exclusion.t ->
   unit ->
   Schemas_f57f222b.Log_exclusion.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Creates a new exclusion in the _Default sink in a specified parent \
-   resource. Only log entries belonging to that resource can be excluded. You \
-   can have up to 10 exclusions in a resource.\n\n\
-   {b Request:} [POST /v2/{parent}/exclusions]\n\n\
-   {b Method:} [logging.organizations.exclusions.create].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param parent Required. The parent resource in which to create the \
-   exclusion: \"projects/\\[PROJECT_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]\" \"folders/\\[FOLDER_ID\\]\" \
-   For examples:\"projects/my-logging-project\" \"organizations/123456789\" \
-   Pattern: [^organizations/[^/]+$]."]
+(** Creates a new exclusion in the _Default sink in a specified parent resource. Only log entries belonging to that resource can be excluded. You can have up to 10 exclusions in a resource.
+
+{b Request:} [POST /v2/{parent}/exclusions]
+
+{b Method:} [logging.organizations.exclusions.create].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param parent Required. The parent resource in which to create the exclusion: "projects/\[PROJECT_ID\]" "organizations/\[ORGANIZATION_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]" "folders/\[FOLDER_ID\]" For examples:"projects/my-logging-project" "organizations/123456789" Pattern: [^organizations/[^/]+$]. *)
 
 val delete : name:string -> unit -> unit Gcloud_runtime.op
-[@@ocaml.doc
-  "Deletes an exclusion in the _Default sink.\n\n\
-   {b Request:} [DELETE /v2/{name}]\n\n\
-   {b Method:} [logging.organizations.exclusions.delete].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param name Required. The resource name of an existing exclusion to delete: \
-   \"projects/\\[PROJECT_ID\\]/exclusions/\\[EXCLUSION_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/exclusions/\\[EXCLUSION_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/exclusions/\\[EXCLUSION_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/exclusions/\\[EXCLUSION_ID\\]\" For \
-   example:\"projects/my-project/exclusions/my-exclusion\" Pattern: \
-   [^organizations/[^/]+/exclusions/[^/]+$]."]
+(** Deletes an exclusion in the _Default sink.
+
+{b Request:} [DELETE /v2/{name}]
+
+{b Method:} [logging.organizations.exclusions.delete].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param name Required. The resource name of an existing exclusion to delete: "projects/\[PROJECT_ID\]/exclusions/\[EXCLUSION_ID\]" "organizations/\[ORGANIZATION_ID\]/exclusions/\[EXCLUSION_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/exclusions/\[EXCLUSION_ID\]" "folders/\[FOLDER_ID\]/exclusions/\[EXCLUSION_ID\]" For example:"projects/my-project/exclusions/my-exclusion" Pattern: [^organizations/[^/]+/exclusions/[^/]+$]. *)
 
 val get :
   name:string -> unit -> Schemas_f57f222b.Log_exclusion.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets the description of an exclusion in the _Default sink.\n\n\
-   {b Request:} [GET /v2/{name}]\n\n\
-   {b Method:} [logging.organizations.exclusions.get].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   @param name Required. The resource name of an existing exclusion: \
-   \"projects/\\[PROJECT_ID\\]/exclusions/\\[EXCLUSION_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/exclusions/\\[EXCLUSION_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/exclusions/\\[EXCLUSION_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/exclusions/\\[EXCLUSION_ID\\]\" For \
-   example:\"projects/my-project/exclusions/my-exclusion\" Pattern: \
-   [^organizations/[^/]+/exclusions/[^/]+$]."]
+(** Gets the description of an exclusion in the _Default sink.
+
+{b Request:} [GET /v2/{name}]
+
+{b Method:} [logging.organizations.exclusions.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+@param name Required. The resource name of an existing exclusion: "projects/\[PROJECT_ID\]/exclusions/\[EXCLUSION_ID\]" "organizations/\[ORGANIZATION_ID\]/exclusions/\[EXCLUSION_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/exclusions/\[EXCLUSION_ID\]" "folders/\[FOLDER_ID\]/exclusions/\[EXCLUSION_ID\]" For example:"projects/my-project/exclusions/my-exclusion" Pattern: [^organizations/[^/]+/exclusions/[^/]+$]. *)
 
 val list :
   parent:string ->
@@ -73,31 +55,21 @@ val list :
     Schemas_f57f222b.Log_exclusion.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists all the exclusions on the _Default sink in a parent resource.\n\n\
-   {b Request:} [GET /v2/{parent}/exclusions]\n\n\
-   {b Method:} [logging.organizations.exclusions.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   {b Pages:} the items are in [exclusions]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The parent resource whose exclusions are to be \
-   listed. \"projects/\\[PROJECT_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]\" \"folders/\\[FOLDER_ID\\]\" \
-   Pattern: [^organizations/[^/]+$].\n\n\
-   @param page_size Optional. The maximum number of results to return from \
-   this request. Non-positive values are ignored. The presence of \
-   nextPageToken in the response indicates that more results might be \
-   available.\n\n\
-   @param page_token Optional. If present, then retrieve the next batch of \
-   results from the preceding call to this method. pageToken must be the value \
-   of nextPageToken from the previous response. The values of other method \
-   parameters should be identical to those in the previous call."]
+(** Lists all the exclusions on the _Default sink in a parent resource.
+
+{b Request:} [GET /v2/{parent}/exclusions]
+
+{b Method:} [logging.organizations.exclusions.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+{b Pages:} the items are in [exclusions]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The parent resource whose exclusions are to be listed. "projects/\[PROJECT_ID\]" "organizations/\[ORGANIZATION_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]" "folders/\[FOLDER_ID\]" Pattern: [^organizations/[^/]+$].
+
+@param page_size Optional. The maximum number of results to return from this request. Non-positive values are ignored. The presence of nextPageToken in the response indicates that more results might be available.
+
+@param page_token Optional. If present, then retrieve the next batch of results from the preceding call to this method. pageToken must be the value of nextPageToken from the previous response. The values of other method parameters should be identical to those in the previous call. *)
 
 val patch :
   name:string ->
@@ -105,24 +77,14 @@ val patch :
   body:Schemas_f57f222b.Log_exclusion.t ->
   unit ->
   Schemas_f57f222b.Log_exclusion.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Changes one or more properties of an existing exclusion in the _Default \
-   sink.\n\n\
-   {b Request:} [PATCH /v2/{name}]\n\n\
-   {b Method:} [logging.organizations.exclusions.patch].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   @param name Required. The resource name of the exclusion to update: \
-   \"projects/\\[PROJECT_ID\\]/exclusions/\\[EXCLUSION_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/exclusions/\\[EXCLUSION_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/exclusions/\\[EXCLUSION_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/exclusions/\\[EXCLUSION_ID\\]\" For \
-   example:\"projects/my-project/exclusions/my-exclusion\" Pattern: \
-   [^organizations/[^/]+/exclusions/[^/]+$].\n\n\
-   @param update_mask Required. A non-empty list of fields to change in the \
-   existing exclusion. New values for the fields are taken from the \
-   corresponding fields in the LogExclusion included in this request. Fields \
-   not mentioned in update_mask are not changed and are ignored in the \
-   request.For example, to change the filter and description of an exclusion, \
-   specify an update_mask of \"filter,description\"."]
+(** Changes one or more properties of an existing exclusion in the _Default sink.
+
+{b Request:} [PATCH /v2/{name}]
+
+{b Method:} [logging.organizations.exclusions.patch].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+@param name Required. The resource name of the exclusion to update: "projects/\[PROJECT_ID\]/exclusions/\[EXCLUSION_ID\]" "organizations/\[ORGANIZATION_ID\]/exclusions/\[EXCLUSION_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/exclusions/\[EXCLUSION_ID\]" "folders/\[FOLDER_ID\]/exclusions/\[EXCLUSION_ID\]" For example:"projects/my-project/exclusions/my-exclusion" Pattern: [^organizations/[^/]+/exclusions/[^/]+$].
+
+@param update_mask Required. A non-empty list of fields to change in the existing exclusion. New values for the fields are taken from the corresponding fields in the LogExclusion included in this request. Fields not mentioned in update_mask are not changed and are ignored in the request.For example, to change the filter and description of an exclusion, specify an update_mask of "filter,description". *)

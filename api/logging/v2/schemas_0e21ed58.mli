@@ -10,11 +10,7 @@ module List_exclusions_response : sig
     exclusions : Schemas_f57f222b.Log_exclusion.t list;
         (** A list of exclusions. *)
     next_page_token : string;
-        [@ocaml.doc
-          "If there might be more results than appear in this response, then \
-           nextPageToken is included. To get the next set of results, call the \
-           same method again using the value of nextPageToken as pageToken. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** If there might be more results than appear in this response, then nextPageToken is included. To get the next set of results, call the same method again using the value of nextPageToken as pageToken. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

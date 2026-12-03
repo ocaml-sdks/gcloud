@@ -15,18 +15,12 @@ val get :
   .Effective_tag_binding_collection
   .t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns effective tag bindings on a GCP resource.\n\n\
-   {b Request:} [GET /v3/{name}]\n\n\
-   {b Method:} \
-   [cloudresourcemanager.locations.effectiveTagBindingCollections.get].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   @param name Required. The full name of the EffectiveTagBindingCollection in \
-   format: \
-   [locations/{location}/effectiveTagBindingCollections/{encoded-full-resource-name}] \
-   where the encoded-full-resource-name is the UTF-8 encoded name of the \
-   resource the TagBindings are bound to. E.g. \
-   \"locations/global/effectiveTagBindingCollections/%2f%2fcloudresourcemanager.googleapis.com%2fprojects%2f123\" \
-   Pattern: [^locations/[^/]+/effectiveTagBindingCollections/[^/]+$]."]
+(** Returns effective tag bindings on a GCP resource.
+
+{b Request:} [GET /v3/{name}]
+
+{b Method:} [cloudresourcemanager.locations.effectiveTagBindingCollections.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+@param name Required. The full name of the EffectiveTagBindingCollection in format: [locations/{location}/effectiveTagBindingCollections/{encoded-full-resource-name}] where the encoded-full-resource-name is the UTF-8 encoded name of the resource the TagBindings are bound to. E.g. "locations/global/effectiveTagBindingCollections/%2f%2fcloudresourcemanager.googleapis.com%2fprojects%2f123" Pattern: [^locations/[^/]+/effectiveTagBindingCollections/[^/]+$]. *)

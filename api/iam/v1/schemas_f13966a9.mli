@@ -9,12 +9,7 @@ module Create_role_request : sig
   type t = {
     role : Schemas_2d7dc339.Role.t option;  (** The Role resource to create. *)
     role_id : string;
-        [@ocaml.doc
-          "The role ID to use for this role. A role ID may contain \
-           alphanumeric characters, underscores ([_]), and periods ([.]). It \
-           must contain a minimum of 3 characters and a maximum of 64 \
-           characters. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The role ID to use for this role. A role ID may contain alphanumeric characters, underscores ([_]), and periods ([.]). It must contain a minimum of 3 characters and a maximum of 64 characters. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -30,9 +25,7 @@ end
 module Undelete_role_request : sig
   type t = {
     etag : string;
-        [@ocaml.doc
-          "Used to perform a consistent read-modify-write. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Used to perform a consistent read-modify-write. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

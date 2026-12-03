@@ -128,11 +128,7 @@ Note: if not specified then VPC_POLICY will be used. *)
     rule_tuple_count : int option;
         (** Output only. \[Output Only\] Total count of all firewall policy rule tuples. A firewall policy can not exceed a set number of tuples. *)
     rules : Schemas_30ca9752.Firewall_policy_rule.t list option;
-        [@ocaml.doc
-          "A list of rules that belong to this policy. There must always be a \
-           default rule (rule with priority 2147483647 and match \"*\"). If no \
-           rules are provided when creating a firewall policy, a default rule \
-           with action \"allow\" will be added."]
+        (** A list of rules that belong to this policy. There must always be a default rule (rule with priority 2147483647 and match "*"). If no rules are provided when creating a firewall policy, a default rule with action "allow" will be added. *)
     self_link : string option;
         (** \[Output Only\] Server-defined URL for the resource. *)
     self_link_with_id : string option;
@@ -295,11 +291,9 @@ module Firewall_policy_list_warning : sig
     code : Firewall_policy_list_warning_code.t option;
         (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. *)
     data : Firewall_policy_list_warning_data_item.t list option;
-        [@ocaml.doc
-          "\\[Output Only\\] Metadata about this warning in key: value format. \
-           For example:\n\n\
-           \"data\": \\[ \\{ \"key\": \"scope\", \"value\": \
-           \"zones/us-east1-d\" \\}\\]"]
+        (** \[Output Only\] Metadata about this warning in key: value format. For example:
+
+"data": \[ \{ "key": "scope", "value": "zones/us-east1-d" \}\] *)
     message : string option;
         (** \[Output Only\] A human-readable description of the warning code. *)
   }

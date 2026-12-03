@@ -30,10 +30,7 @@ end
 module Resource_identity : sig
   type t = {
     principal : string;
-        [@ocaml.doc
-          "Output only. Principal identifier string. See: \
-           https://cloud.google.com/iam/docs/principal-identifiers Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** Output only. Principal identifier string. See: https://cloud.google.com/iam/docs/principal-identifiers Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -71,18 +68,11 @@ module User_creds : sig
     create_time : Ptime.t option;
         (** Output only. The time the user creds were created. *)
     name : string;
-        [@ocaml.doc
-          "Identifier. The resource name of the UserCreds. Format: \
-           [projects/{project}/databases/{database}/userCreds/{user_creds}] \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Identifier. The resource name of the UserCreds. Format: [projects/{project}/databases/{database}/userCreds/{user_creds}] Absent or null in a response: [""], as an empty value. *)
     resource_identity : Resource_identity.t option;
         (** Resource Identity descriptor. *)
     secure_password : string;
-        [@ocaml.doc
-          "Output only. The plaintext server-generated password for the user \
-           creds. Only populated in responses for CreateUserCreds and \
-           ResetUserPassword. Absent or null in a response: [\"\"], as an \
-           empty value."]
+        (** Output only. The plaintext server-generated password for the user creds. Only populated in responses for CreateUserCreds and ResetUserPassword. Absent or null in a response: [""], as an empty value. *)
     state : User_creds_state.t;
         (** Output only. Whether the user creds are enabled or disabled. Defaults to ENABLED on creation. *)
     update_time : Ptime.t option;

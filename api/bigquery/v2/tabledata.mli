@@ -14,9 +14,7 @@ module Format_options_timestamp_output_format : sig
     | FLOAT64  (** Timestamp is output as float64 seconds since Unix epoch. *)
     | INT64  (** Timestamp is output as int64 microseconds since Unix epoch. *)
     | ISO8601_STRING
-        [@ocaml.doc
-          "Timestamp is output as ISO 8601 String \
-           (\"YYYY-MM-DDTHH:MM:SS.FFFFFFFFFFFFZ\")."]
+        (** Timestamp is output as ISO 8601 String ("YYYY-MM-DDTHH:MM:SS.FFFFFFFFFFFFZ"). *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -70,34 +68,30 @@ val list :
     Schemas_fa9806f4.Table_row.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "List the content of a table in rows. # IAM Permissions Requires the \
-   [bigquery.tables.getData] permission on the table.\n\n\
-   {b Request:} [GET \
-   /bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}/data]\n\n\
-   {b Method:} [bigquery.tabledata.list].\n\n\
-   {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only].\n\n\
-   {b Pages:} the items are in [rows]; the next page is the [pageToken] as \
-   [pageToken] (a query parameter): see the runners' [all] and [items] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param project_id Required. Project id of the table to list. Pattern: \
-   [^[^/]+$].\n\n\
-   @param dataset_id Required. Dataset id of the table to list. Pattern: \
-   [^[^/]+$].\n\n\
-   @param table_id Required. Table id of the table to list. Pattern: \
-   [^[^/]+$].\n\n\
-   @param format_options_timestamp_output_format Optional. The API output \
-   format for a timestamp. This offers more explicit control over the \
-   timestamp output format as compared to the existing [use_int64_timestamp] \
-   option.\n\n\
-   @param format_options_use_int64_timestamp Optional. Output timestamp as \
-   usec int64. Default is false.\n\n\
-   @param max_results Row limit of the table.\n\n\
-   @param page_token To retrieve the next page of table data, set this field \
-   to the string provided in the pageToken field of the response body from \
-   your previous call to tabledata.list.\n\n\
-   @param selected_fields Subset of fields to return, supports select into sub \
-   fields. Example: selected_fields = \"a,e.d.f\";\n\n\
-   @param start_index Start row index of the table."]
+(** List the content of a table in rows. # IAM Permissions Requires the [bigquery.tables.getData] permission on the table.
+
+{b Request:} [GET /bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}/data]
+
+{b Method:} [bigquery.tabledata.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only].
+
+{b Pages:} the items are in [rows]; the next page is the [pageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param project_id Required. Project id of the table to list. Pattern: [^[^/]+$].
+
+@param dataset_id Required. Dataset id of the table to list. Pattern: [^[^/]+$].
+
+@param table_id Required. Table id of the table to list. Pattern: [^[^/]+$].
+
+@param format_options_timestamp_output_format Optional. The API output format for a timestamp. This offers more explicit control over the timestamp output format as compared to the existing [use_int64_timestamp] option.
+
+@param format_options_use_int64_timestamp Optional. Output timestamp as usec int64. Default is false.
+
+@param max_results Row limit of the table.
+
+@param page_token To retrieve the next page of table data, set this field to the string provided in the pageToken field of the response body from your previous call to tabledata.list.
+
+@param selected_fields Subset of fields to return, supports select into sub fields. Example: selected_fields = "a,e.d.f";
+
+@param start_index Start row index of the table. *)

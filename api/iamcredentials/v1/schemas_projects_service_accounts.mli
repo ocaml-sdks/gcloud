@@ -29,9 +29,7 @@ end
 module Generate_access_token_response : sig
   type t = {
     access_token : string;
-        [@ocaml.doc
-          "The OAuth 2.0 access token. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** The OAuth 2.0 access token. Absent or null in a response: [""], as an empty value. *)
     expire_time : Ptime.t option;
         (** Token expiration time. The expiration time is always set. *)
   }
@@ -47,10 +45,7 @@ end
 module Generate_id_token_request : sig
   type t = {
     audience : string;
-        [@ocaml.doc
-          "Required. The audience for the token, such as the API or account \
-           that this token grants access to. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Required. The audience for the token, such as the API or account that this token grants access to. Absent or null in a response: [""], as an empty value. *)
     delegates : string list;
         (** The sequence of service accounts in a delegation chain. Each service account must be granted the [roles/iam.serviceAccountTokenCreator] role on its next service account in the chain. The last service account in the chain must be granted the [roles/iam.serviceAccountTokenCreator] role on the service account that is specified in the [name] field of the request. The delegates must have the following format: [projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}]. The [-] wildcard character is required; replacing it with a project ID is invalid. *)
     include_email : bool;
@@ -76,18 +71,7 @@ end
 module Generate_id_token_response : sig
   type t = {
     token : string;
-        [@ocaml.doc
-          "The OpenId Connect ID token. The token is a JSON Web Token (JWT) \
-           that contains a payload with claims. See the \
-           {{:https://tools.ietf.org/html/rfc7519} JSON Web Token spec} for \
-           more information. Here is an example of a decoded JWT payload: [{ \
-           \"iss\": \"https://accounts.google.com\", \"iat\": 1496953245, \
-           \"exp\": 1496953245, \"aud\": \"https://www.example.com\", \"sub\": \
-           \"107517467455664443765\", \"azp\": \"107517467455664443765\", \
-           \"email\": \"my-iam-account@my-project.iam.gserviceaccount.com\", \
-           \"email_verified\": true, \"google\": { \"organization_number\": \
-           123456 } }] Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The OpenId Connect ID token. The token is a JSON Web Token (JWT) that contains a payload with claims. See the {{:https://tools.ietf.org/html/rfc7519} JSON Web Token spec} for more information. Here is an example of a decoded JWT payload: [{ "iss": "https://accounts.google.com", "iat": 1496953245, "exp": 1496953245, "aud": "https://www.example.com", "sub": "107517467455664443765", "azp": "107517467455664443765", "email": "my-iam-account@my-project.iam.gserviceaccount.com", "email_verified": true, "google": { "organization_number": 123456 } }] Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -105,9 +89,7 @@ module Service_account_allowed_locations : sig
     encoded_locations : string option;
         (** Output only. The hex encoded bitmap of the trust boundary locations *)
     locations : string list option;
-        [@ocaml.doc
-          "Output only. The human readable trust boundary locations. For \
-           example, \\[\"us-central1\", \"europe-west1\"\\]"]
+        (** Output only. The human readable trust boundary locations. For example, \["us-central1", "europe-west1"\] *)
   }
 
   val jsont : t Jsont.t
@@ -123,9 +105,7 @@ module Sign_blob_request : sig
     delegates : string list;
         (** The sequence of service accounts in a delegation chain. Each service account must be granted the [roles/iam.serviceAccountTokenCreator] role on its next service account in the chain. The last service account in the chain must be granted the [roles/iam.serviceAccountTokenCreator] role on the service account that is specified in the [name] field of the request. The delegates must have the following format: [projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}]. The [-] wildcard character is required; replacing it with a project ID is invalid. *)
     payload : string;
-        [@ocaml.doc
-          "Required. The bytes to sign. Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** Required. The bytes to sign. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -139,26 +119,9 @@ end
 module Sign_blob_response : sig
   type t = {
     key_id : string;
-        [@ocaml.doc
-          "The ID of the key used to sign the blob. The key used for signing \
-           will remain valid for at least 12 hours after the blob is signed. \
-           To verify the signature, you can retrieve the public key in several \
-           formats from the following endpoints: - RSA public key wrapped in \
-           an X.509 v3 certificate: \
-           [https://www.googleapis.com/service_accounts/v1/metadata/x509/{ACCOUNT_EMAIL}] \
-           - Raw key in JSON format: \
-           [https://www.googleapis.com/service_accounts/v1/metadata/raw/{ACCOUNT_EMAIL}] \
-           - JSON Web Key (JWK): \
-           [https://www.googleapis.com/service_accounts/v1/metadata/jwk/{ACCOUNT_EMAIL}] \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The ID of the key used to sign the blob. The key used for signing will remain valid for at least 12 hours after the blob is signed. To verify the signature, you can retrieve the public key in several formats from the following endpoints: - RSA public key wrapped in an X.509 v3 certificate: [https://www.googleapis.com/service_accounts/v1/metadata/x509/{ACCOUNT_EMAIL}] - Raw key in JSON format: [https://www.googleapis.com/service_accounts/v1/metadata/raw/{ACCOUNT_EMAIL}] - JSON Web Key (JWK): [https://www.googleapis.com/service_accounts/v1/metadata/jwk/{ACCOUNT_EMAIL}] Absent or null in a response: [""], as an empty value. *)
     signed_blob : string;
-        [@ocaml.doc
-          "The signature for the blob. Does not include the original blob. \
-           After the key pair referenced by the [key_id] response field \
-           expires, Google no longer exposes the public key that can be used \
-           to verify the blob. As a result, the receiver can no longer verify \
-           the signature. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The signature for the blob. Does not include the original blob. After the key pair referenced by the [key_id] response field expires, Google no longer exposes the public key that can be used to verify the blob. As a result, the receiver can no longer verify the signature. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -174,13 +137,7 @@ module Sign_jwt_request : sig
     delegates : string list;
         (** The sequence of service accounts in a delegation chain. Each service account must be granted the [roles/iam.serviceAccountTokenCreator] role on its next service account in the chain. The last service account in the chain must be granted the [roles/iam.serviceAccountTokenCreator] role on the service account that is specified in the [name] field of the request. The delegates must have the following format: [projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}]. The [-] wildcard character is required; replacing it with a project ID is invalid. *)
     payload : string;
-        [@ocaml.doc
-          "Required. The JWT payload to sign. Must be a serialized JSON object \
-           that contains a JWT Claims Set. For example: [{\"sub\": \
-           \"user@example.com\", \"iat\": 313435}] If the JWT Claims Set \
-           contains an expiration time ([exp]) claim, it must be an integer \
-           timestamp that is not in the past and no more than 12 hours in the \
-           future. Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. The JWT payload to sign. Must be a serialized JSON object that contains a JWT Claims Set. For example: [{"sub": "user@example.com", "iat": 313435}] If the JWT Claims Set contains an expiration time ([exp]) claim, it must be an integer timestamp that is not in the past and no more than 12 hours in the future. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -194,27 +151,9 @@ end
 module Sign_jwt_response : sig
   type t = {
     key_id : string;
-        [@ocaml.doc
-          "The ID of the key used to sign the JWT. The key used for signing \
-           will remain valid for at least 12 hours after the JWT is signed. To \
-           verify the signature, you can retrieve the public key in several \
-           formats from the following endpoints: - RSA public key wrapped in \
-           an X.509 v3 certificate: \
-           [https://www.googleapis.com/service_accounts/v1/metadata/x509/{ACCOUNT_EMAIL}] \
-           - Raw key in JSON format: \
-           [https://www.googleapis.com/service_accounts/v1/metadata/raw/{ACCOUNT_EMAIL}] \
-           - JSON Web Key (JWK): \
-           [https://www.googleapis.com/service_accounts/v1/metadata/jwk/{ACCOUNT_EMAIL}] \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** The ID of the key used to sign the JWT. The key used for signing will remain valid for at least 12 hours after the JWT is signed. To verify the signature, you can retrieve the public key in several formats from the following endpoints: - RSA public key wrapped in an X.509 v3 certificate: [https://www.googleapis.com/service_accounts/v1/metadata/x509/{ACCOUNT_EMAIL}] - Raw key in JSON format: [https://www.googleapis.com/service_accounts/v1/metadata/raw/{ACCOUNT_EMAIL}] - JSON Web Key (JWK): [https://www.googleapis.com/service_accounts/v1/metadata/jwk/{ACCOUNT_EMAIL}] Absent or null in a response: [""], as an empty value. *)
     signed_jwt : string;
-        [@ocaml.doc
-          "The signed JWT. Contains the automatically generated header; the \
-           client-supplied payload; and the signature, which is generated \
-           using the key referenced by the [kid] field in the header. After \
-           the key pair referenced by the [key_id] response field expires, \
-           Google no longer exposes the public key that can be used to verify \
-           the JWT. As a result, the receiver can no longer verify the \
-           signature. Absent or null in a response: [\"\"], as an empty value."]
+        (** The signed JWT. Contains the automatically generated header; the client-supplied payload; and the signature, which is generated using the key referenced by the [kid] field in the header. After the key pair referenced by the [key_id] response field expires, Google no longer exposes the public key that can be used to verify the JWT. As a result, the receiver can no longer verify the signature. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

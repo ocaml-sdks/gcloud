@@ -30,9 +30,7 @@ module Hash : sig
   type t = {
     type_ : Hash_type.t;  (** The algorithm used to compute the hash value. *)
     value : string;
-        [@ocaml.doc
-          "The hash value. Absent or null in a response: [\"\"], as an empty \
-           value."]
+        (** The hash value. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t

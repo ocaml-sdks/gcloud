@@ -75,15 +75,11 @@ module Runtime : sig
         (** Decommission date for the runtime. *)
     deprecation_date : Date.t option;  (** Deprecation date for the runtime. *)
     display_name : string;
-        [@ocaml.doc
-          "The user facing name, eg 'Go 1.13', 'Node.js 12', etc. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The user facing name, eg 'Go 1.13', 'Node.js 12', etc. Absent or null in a response: [""], as an empty value. *)
     environment : Runtime_environment.t;
         (** The environment for the runtime. *)
     name : string;
-        [@ocaml.doc
-          "The name of the runtime, e.g., 'go113', 'nodejs12', etc. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The name of the runtime, e.g., 'go113', 'nodejs12', etc. Absent or null in a response: [""], as an empty value. *)
     stage : Runtime_stage.t;
         (** The stage of life this runtime is in, e.g., BETA, GA, etc. *)
     warnings : string list;

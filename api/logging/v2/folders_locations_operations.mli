@@ -48,28 +48,22 @@ val list :
     Schemas_d714f770.Operation.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists operations that match the specified filter in the request. If the \
-   server doesn't support this method, it returns UNIMPLEMENTED.\n\n\
-   {b Request:} [GET /v2/{name}/operations]\n\n\
-   {b Method:} [logging.folders.locations.operations.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   {b Pages:} the items are in [operations]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param name The name of the operation's parent resource. Pattern: \
-   [^folders/[^/]+/locations/[^/]+$].\n\n\
-   @param filter The standard list filter.\n\n\
-   @param page_size The standard list page size.\n\n\
-   @param page_token The standard list page token.\n\n\
-   @param return_partial_success When set to true, operations that are \
-   reachable are returned as normal, and those that are unreachable are \
-   returned in the ListOperationsResponse.unreachable field.This can only be \
-   true when reading across collections. For example, when parent is set to \
-   \"projects/example/locations/-\".This field is not supported by default and \
-   will result in an UNIMPLEMENTED error if set unless explicitly documented \
-   otherwise in service or product specific documentation."]
+(** Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns UNIMPLEMENTED.
+
+{b Request:} [GET /v2/{name}/operations]
+
+{b Method:} [logging.folders.locations.operations.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+{b Pages:} the items are in [operations]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name The name of the operation's parent resource. Pattern: [^folders/[^/]+/locations/[^/]+$].
+
+@param filter The standard list filter.
+
+@param page_size The standard list page size.
+
+@param page_token The standard list page token.
+
+@param return_partial_success When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field.This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-".This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. *)

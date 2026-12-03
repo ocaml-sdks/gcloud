@@ -30,14 +30,11 @@ module Instance_group : sig
     name : string option;
         (** The name of the instance group. The name must be 1-63 characters long, and comply withRFC1035. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?]. *)
     named_ports : Schemas_322e2ac5.Named_port.t list option;
-        [@ocaml.doc
-          "Optional. Assigns a name to a port number. For example:\\{name: \
-           \"http\", port: 80\\}\n\n\
-           This allows the system to reference ports by the assigned name \
-           instead of a port number. Named ports can also contain multiple \
-           ports. For example:\\[\\{name: \"app1\", port: 8080\\}, \\{name: \
-           \"app1\", port: 8081\\}, \\{name: \"app2\", port: 8082\\}\\]\n\n\
-           Named ports apply to all instances in this instance group."]
+        (** Optional. Assigns a name to a port number. For example:\{name: "http", port: 80\}
+
+This allows the system to reference ports by the assigned name instead of a port number. Named ports can also contain multiple ports. For example:\[\{name: "app1", port: 8080\}, \{name: "app1", port: 8081\}, \{name: "app2", port: 8082\}\]
+
+Named ports apply to all instances in this instance group. *)
     network : string option;
         (** \[Output Only\] The URL of the network to which all instances in the instance group belong. If your instance has multiple network interfaces, then the network and subnetwork fields only refer to the network and subnet used by your primary interface (nic0). *)
     region : string option;

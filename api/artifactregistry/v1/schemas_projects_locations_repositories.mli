@@ -8,10 +8,7 @@
 module Remote_repository_config_apt_repository_custom_repository : sig
   type t = {
     uri : string;
-        [@ocaml.doc
-          "An https uri reference to the upstream remote repository, for ex: \
-           \"https://my.apt.registry/\". Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** An https uri reference to the upstream remote repository, for ex: "https://my.apt.registry/". Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -52,9 +49,7 @@ module Remote_repository_config_apt_repository_public_repository : sig
       .t;
         (** A common public repository base for Apt. *)
     repository_path : string;
-        [@ocaml.doc
-          "A custom field to define a path to a specific repository from the \
-           base. Absent or null in a response: [\"\"], as an empty value."]
+        (** A custom field to define a path to a specific repository from the base. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -106,14 +101,7 @@ module Binding : sig
     members : string list;
         (** Specifies the principals requesting access for a Google Cloud resource. [members] can have the following values: * [allUsers]: A special identifier that represents anyone who is on the internet; with or without a Google account. * [allAuthenticatedUsers]: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * [user:{emailid}]: An email address that represents a specific Google account. For example, [alice@example.com] . * [serviceAccount:{emailid}]: An email address that represents a Google service account. For example, [my-other-app@appspot.gserviceaccount.com]. * [serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]]: An identifier for a {{:https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts} Kubernetes service account}. For example, [my-project.svc.id.goog[my-namespace/my-kubernetes-sa]]. * [group:{emailid}]: An email address that represents a Google group. For example, [admins@example.com]. * [domain:{domain}]: The G Suite domain (primary) that represents all the users of that domain. For example, [google.com] or [example.com]. * [principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}]: A single identity in a workforce identity pool. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}]: All workforce identities in a group. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}]: All workforce identities with a specific attribute value. * [principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*]: All identities in a workforce identity pool. * [principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}]: A single identity in a workload identity pool. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}]: A workload identity pool group. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}]: All identities in a workload identity pool with a certain attribute. * [principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*]: All identities in a workload identity pool. * [deleted:user:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a user that has been recently deleted. For example, [alice@example.com?uid=123456789012345678901]. If the user is recovered, this value reverts to [user:{emailid}] and the recovered user retains the role in the binding. * [deleted:serviceAccount:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, [my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901]. If the service account is undeleted, this value reverts to [serviceAccount:{emailid}] and the undeleted service account retains the role in the binding. * [deleted:group:{emailid}?uid={uniqueid}]: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, [admins@example.com?uid=123456789012345678901]. If the group is recovered, this value reverts to [group:{emailid}] and the recovered group retains the role in the binding. * [deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}]: Deleted single identity in a workforce identity pool. For example, [deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value]. *)
     role : string;
-        [@ocaml.doc
-          "Role that is assigned to the list of [members], or principals. For \
-           example, [roles/viewer], [roles/editor], or [roles/owner]. For an \
-           overview of the IAM roles and permissions, see the \
-           {{:https://cloud.google.com/iam/docs/roles-overview} IAM \
-           documentation}. For a list of the available pre-defined roles, see \
-           {{:https://cloud.google.com/iam/docs/understanding-roles} here}. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Role that is assigned to the list of [members], or principals. For example, [roles/viewer], [roles/editor], or [roles/owner]. For an overview of the IAM roles and permissions, see the {{:https://cloud.google.com/iam/docs/roles-overview} IAM documentation}. For a list of the available pre-defined roles, see {{:https://cloud.google.com/iam/docs/understanding-roles} here}. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -267,9 +255,7 @@ module Cleanup_policy : sig
     condition : Cleanup_policy_condition.t option;
         (** Policy condition for matching versions. *)
     id : string;
-        [@ocaml.doc
-          "The user-provided ID of the cleanup policy. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The user-provided ID of the cleanup policy. Absent or null in a response: [""], as an empty value. *)
     most_recent_versions : Cleanup_policy_most_recent_versions.t option;
         (** Policy condition for retaining a minimum number of versions. May only be specified with a Keep action. *)
   }
@@ -293,9 +279,7 @@ end
 module Common_remote_repository : sig
   type t = {
     uri : string;
-        [@ocaml.doc
-          "Required. A common public repository base for remote repository. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Required. A common public repository base for remote repository. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -311,10 +295,7 @@ end
 module Remote_repository_config_docker_repository_custom_repository : sig
   type t = {
     uri : string;
-        [@ocaml.doc
-          "An https uri reference to the custom remote repository, for ex: \
-           \"https://registry-1.docker.io\". Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** An https uri reference to the custom remote repository, for ex: "https://registry-1.docker.io". Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -430,10 +411,7 @@ end
 module Remote_repository_config_maven_repository_custom_repository : sig
   type t = {
     uri : string;
-        [@ocaml.doc
-          "An https uri reference to the upstream remote repository, for ex: \
-           \"https://my.maven.registry/\". Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** An https uri reference to the upstream remote repository, for ex: "https://my.maven.registry/". Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -449,10 +427,7 @@ end
 module Remote_repository_config_npm_repository_custom_repository : sig
   type t = {
     uri : string;
-        [@ocaml.doc
-          "An https uri reference to the upstream remote repository, for ex: \
-           \"https://my.npm.registry/\". Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** An https uri reference to the upstream remote repository, for ex: "https://my.npm.registry/". Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -468,10 +443,7 @@ end
 module Remote_repository_config_python_repository_custom_repository : sig
   type t = {
     uri : string;
-        [@ocaml.doc
-          "An https uri reference to the upstream remote repository, for ex: \
-           \"https://my.python.registry/\". Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** An https uri reference to the upstream remote repository, for ex: "https://my.python.registry/". Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -487,10 +459,7 @@ end
 module Remote_repository_config_yum_repository_custom_repository : sig
   type t = {
     uri : string;
-        [@ocaml.doc
-          "An https uri reference to the upstream remote repository, for ex: \
-           \"https://my.yum.registry/\". Absent or null in a response: [\"\"], \
-           as an empty value."]
+        (** An https uri reference to the upstream remote repository, for ex: "https://my.yum.registry/". Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -534,9 +503,7 @@ module Remote_repository_config_yum_repository_public_repository : sig
       .t;
         (** A common public repository base for Yum. *)
     repository_path : string;
-        [@ocaml.doc
-          "A custom field to define a path to a specific repository from the \
-           base. Absent or null in a response: [\"\"], as an empty value."]
+        (** A custom field to define a path to a specific repository from the base. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -797,15 +764,9 @@ end
 module Username_password_credentials : sig
   type t = {
     password_secret_version : string;
-        [@ocaml.doc
-          "The Secret Manager key version that holds the password to access \
-           the remote repository. Must be in the format of \
-           [projects/{project}/secrets/{secret}/versions/{version}]. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The Secret Manager key version that holds the password to access the remote repository. Must be in the format of [projects/{project}/secrets/{secret}/versions/{version}]. Absent or null in a response: [""], as an empty value. *)
     username : string;
-        [@ocaml.doc
-          "The username to access the remote repository. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The username to access the remote repository. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -868,9 +829,7 @@ module Remote_repository_config : sig
     common_repository : Common_remote_repository.t option;
         (** Common remote repository settings. Used as the remote repository upstream URL. *)
     description : string;
-        [@ocaml.doc
-          "The description of the remote source. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** The description of the remote source. Absent or null in a response: [""], as an empty value. *)
     disable_upstream_validation : bool;
         (** Input only. A create/update remote repo option to avoid making a HEAD/GET request to validate a remote repo and any supplied upstream credentials. *)
     docker_repository : Docker_repository.t option;
@@ -915,16 +874,11 @@ end
 module Upstream_policy : sig
   type t = {
     id : string;
-        [@ocaml.doc
-          "The user-provided ID of the upstream policy. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The user-provided ID of the upstream policy. Absent or null in a response: [""], as an empty value. *)
     priority : int;
         (** Entries with a greater priority value take precedence in the pull order. *)
     repository : string;
-        [@ocaml.doc
-          "A reference to the repository resource, for example: \
-           [projects/p1/locations/us-central1/repositories/repo1]. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** A reference to the repository resource, for example: [projects/p1/locations/us-central1/repositories/repo1]. Absent or null in a response: [""], as an empty value. *)
   }
 
   val jsont : t Jsont.t
@@ -1006,9 +960,7 @@ module Vulnerability_scanning_config : sig
     enablement_state : Vulnerability_scanning_config_enablement_state.t;
         (** Output only. State of feature enablement, combining repository enablement config and API enablement state. *)
     enablement_state_reason : string;
-        [@ocaml.doc
-          "Output only. Reason for the repository state. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** Output only. Reason for the repository state. Absent or null in a response: [""], as an empty value. *)
     last_enable_time : Ptime.t option;
         (** Output only. The last time this repository config was enabled. *)
   }
@@ -1038,9 +990,7 @@ module Repository : sig
     create_time : Ptime.t option;
         (** Output only. The time when the repository was created. *)
     description : string;
-        [@ocaml.doc
-          "The user-provided description of the repository. Absent or null in \
-           a response: [\"\"], as an empty value."]
+        (** The user-provided description of the repository. Absent or null in a response: [""], as an empty value. *)
     disallow_unspecified_mode : bool;
         (** Optional. If this is true, an unspecified repo type will be treated as error rather than defaulting to standard. *)
     docker_config : Docker_repository_config.t option;
@@ -1048,31 +998,18 @@ module Repository : sig
     format : Repository_format.t;
         (** Optional. The format of packages that are stored in the repository. *)
     kms_key_name : string;
-        [@ocaml.doc
-          "The Cloud KMS resource name of the customer managed encryption key \
-           that's used to encrypt the contents of the Repository. Has the \
-           form: \
-           [projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key]. \
-           This value may not be changed after the Repository has been \
-           created. Absent or null in a response: [\"\"], as an empty value."]
+        (** The Cloud KMS resource name of the customer managed encryption key that's used to encrypt the contents of the Repository. Has the form: [projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key]. This value may not be changed after the Repository has been created. Absent or null in a response: [""], as an empty value. *)
     labels : string Gcloud_runtime.String_map.t;
         (** Labels with user-defined metadata. This field may contain up to 64 entries. Label keys and values may be no longer than 63 characters. Label keys must begin with a lowercase letter and may only contain lowercase letters, numeric characters, underscores, and dashes. *)
     maven_config : Maven_repository_config.t option;
         (** Maven repository config contains repository level configuration for the repositories of maven type. *)
     mode : Repository_mode.t;  (** Optional. The mode of the repository. *)
     name : string;
-        [@ocaml.doc
-          "The name of the repository, for example: \
-           [projects/p1/locations/us-central1/repositories/repo1]. For each \
-           location in a project, repository names must be unique. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** The name of the repository, for example: [projects/p1/locations/us-central1/repositories/repo1]. For each location in a project, repository names must be unique. Absent or null in a response: [""], as an empty value. *)
     platform_logs_config : Schemas_bd2d4044.Platform_logs_config.t option;
         (** Optional. Configuration for platform logs. *)
     registry_uri : string;
-        [@ocaml.doc
-          "Output only. The repository endpoint, for example: \
-           [us-docker.pkg.dev/my-proj/my-repo]. Absent or null in a response: \
-           [\"\"], as an empty value."]
+        (** Output only. The repository endpoint, for example: [us-docker.pkg.dev/my-proj/my-repo]. Absent or null in a response: [""], as an empty value. *)
     remote_repository_config : Remote_repository_config.t option;
         (** Configuration specific for a Remote Repository. *)
     satisfies_pzi : bool;
@@ -1125,10 +1062,7 @@ end
 module List_repositories_response : sig
   type t = {
     next_page_token : string;
-        [@ocaml.doc
-          "The token to retrieve the next page of repositories, or empty if \
-           there are no more repositories to return. Absent or null in a \
-           response: [\"\"], as an empty value."]
+        (** The token to retrieve the next page of repositories, or empty if there are no more repositories to return. Absent or null in a response: [""], as an empty value. *)
     repositories : Repository.t list;  (** The repositories returned. *)
   }
 
@@ -1140,25 +1074,15 @@ module List_repositories_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A [Policy] is a collection of [bindings]. A [binding] binds one or more [members], or principals, to a single [role]. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A [role] is a named list of permissions; each [role] can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a [binding] can also specify a [condition], which is a logical expression that allows access to a resource only if the expression evaluates to [true]. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the {{:https://cloud.google.com/iam/help/conditions/resource-policies} IAM documentation}. {b JSON example:} [{ "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 }] {b YAML example:} [bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3] For a description of IAM and its features, see the {{:https://cloud.google.com/iam/docs/} IAM documentation}.
+
+@canonical Gcloud_artifactregistry_v1.Policy *)
 module Policy : sig
   type t = {
     bindings : Binding.t list;
         (** Associates a list of [members], or principals, with a [role]. Optionally, may specify a [condition] that determines how and when the [bindings] are applied. Each of the [bindings] must contain at least one principal. The [bindings] in a [Policy] can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the [bindings] grant 50 different roles to [user:alice@example.com], and not to any other principal, then you can add another 1,450 principals to the [bindings] in the [Policy]. *)
     etag : string;
-        [@ocaml.doc
-          "[etag] is used for optimistic concurrency control as a way to help \
-           prevent simultaneous updates of a policy from overwriting each \
-           other. It is strongly suggested that systems make use of the [etag] \
-           in the read-modify-write cycle to perform policy updates in order \
-           to avoid race conditions: An [etag] is returned in the response to \
-           [getIamPolicy], and systems are expected to put that etag in the \
-           request to [setIamPolicy] to ensure that their change will be \
-           applied to the same version of the policy. {b Important:} If you \
-           use IAM Conditions, you must include the [etag] field whenever you \
-           call [setIamPolicy]. If you omit this field, then IAM allows you to \
-           overwrite a version [3] policy with a version [1] policy, and all \
-           of the conditions in the version [3] policy are lost. Absent or \
-           null in a response: [\"\"], as an empty value."]
+        (** [etag] is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the [etag] in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An [etag] is returned in the response to [getIamPolicy], and systems are expected to put that etag in the request to [setIamPolicy] to ensure that their change will be applied to the same version of the policy. {b Important:} If you use IAM Conditions, you must include the [etag] field whenever you call [setIamPolicy]. If you omit this field, then IAM allows you to overwrite a version [3] policy with a version [1] policy, and all of the conditions in the version [3] policy are lost. Absent or null in a response: [""], as an empty value. *)
     version : int;
         (** Specifies the format of the policy. Valid values are [0], [1], and [3]. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version [3]. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions {b Important:} If you use IAM Conditions, you must include the [etag] field whenever you call [setIamPolicy]. If you omit this field, then IAM allows you to overwrite a version [3] policy with a version [1] policy, and all of the conditions in the version [3] policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the {{:https://cloud.google.com/iam/help/conditions/resource-policies} IAM documentation}. *)
   }
@@ -1170,39 +1094,6 @@ module Policy : sig
     ?bindings:Binding.t list -> ?etag:string -> ?version:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "An Identity and Access Management (IAM) policy, which specifies access \
-   controls for Google Cloud resources. A [Policy] is a collection of \
-   [bindings]. A [binding] binds one or more [members], or principals, to a \
-   single [role]. Principals can be user accounts, service accounts, Google \
-   groups, and domains (such as G Suite). A [role] is a named list of \
-   permissions; each [role] can be an IAM predefined role or a user-created \
-   custom role. For some types of Google Cloud resources, a [binding] can also \
-   specify a [condition], which is a logical expression that allows access to \
-   a resource only if the expression evaluates to [true]. A condition can add \
-   constraints based on attributes of the request, the resource, or both. To \
-   learn which resources support conditions in their IAM policies, see the \
-   {{:https://cloud.google.com/iam/help/conditions/resource-policies} IAM \
-   documentation}. {b JSON example:} [{ \"bindings\": [ { \"role\": \
-   \"roles/resourcemanager.organizationAdmin\", \"members\": [ \
-   \"user:mike@example.com\", \"group:admins@example.com\", \
-   \"domain:google.com\", \
-   \"serviceAccount:my-project-id@appspot.gserviceaccount.com\" ] }, { \
-   \"role\": \"roles/resourcemanager.organizationViewer\", \"members\": [ \
-   \"user:eve@example.com\" ], \"condition\": { \"title\": \"expirable \
-   access\", \"description\": \"Does not grant access after Sep 2020\", \
-   \"expression\": \"request.time < timestamp('2020-10-01T00:00:00.000Z')\", } \
-   } ], \"etag\": \"BwWWja0YfJA=\", \"version\": 3 }] {b YAML example:} \
-   [bindings: - members: - user:mike@example.com - group:admins@example.com - \
-   domain:google.com - \
-   serviceAccount:my-project-id@appspot.gserviceaccount.com role: \
-   roles/resourcemanager.organizationAdmin - members: - user:eve@example.com \
-   role: roles/resourcemanager.organizationViewer condition: title: expirable \
-   access description: Does not grant access after Sep 2020 expression: \
-   request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= \
-   version: 3] For a description of IAM and its features, see the \
-   {{:https://cloud.google.com/iam/docs/} IAM documentation}.\n\n\
-   @canonical Gcloud_artifactregistry_v1.Policy"]
 
 (** The platform (architecture and OS) of the image. This is a sub-message.
 
@@ -1210,13 +1101,9 @@ end
 module Prewarm_platform : sig
   type t = {
     architecture : string option;
-        [@ocaml.doc
-          "Optional. The architecture of the image or tag. For example, \
-           \"arm64\" or \"amd64\"."]
+        (** Optional. The architecture of the image or tag. For example, "arm64" or "amd64". *)
     os : string option;
-        [@ocaml.doc
-          "Optional. The OS of the image or tag. For example, \"linux\" or \
-           \"windows\"."]
+        (** Optional. The OS of the image or tag. For example, "linux" or "windows". *)
   }
 
   val jsont : t Jsont.t

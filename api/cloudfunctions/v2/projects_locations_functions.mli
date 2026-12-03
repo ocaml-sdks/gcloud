@@ -190,34 +190,25 @@ val list :
     Schemas_projects_locations_functions.Function.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns a list of functions that belong to the requested project.\n\n\
-   {b Request:} [GET /v2/{parent}/functions]\n\n\
-   {b Method:} [cloudfunctions.projects.locations.functions.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   {b Pages:} the items are in [functions]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The project and location from which the function \
-   should be listed, specified in the format [projects/*/locations/*] If you \
-   want to list functions in all locations, use \"-\" in place of a location. \
-   When listing functions in all locations, if one or more location(s) are \
-   unreachable, the response will contain functions from all reachable \
-   locations along with the names of any unreachable locations. Pattern: \
-   [^projects/[^/]+/locations/[^/]+$].\n\n\
-   @param filter The filter for Functions that match the filter expression, \
-   following the syntax outlined in https://google.aip.dev/160.\n\n\
-   @param order_by The sorting order of the resources returned. Value should \
-   be a comma separated list of fields. The default sorting order is \
-   ascending. See https://google.aip.dev/132#ordering.\n\n\
-   @param page_size Maximum number of functions to return per call. The \
-   largest allowed page_size is 1,000, if the page_size is omitted or \
-   specified as greater than 1,000 then it will be replaced as 1,000. The size \
-   of the list response can be less than specified when used with filters.\n\n\
-   @param page_token The value returned by the last [ListFunctionsResponse]; \
-   indicates that this is a continuation of a prior [ListFunctions] call, and \
-   that the system should return the next page of data."]
+(** Returns a list of functions that belong to the requested project.
+
+{b Request:} [GET /v2/{parent}/functions]
+
+{b Method:} [cloudfunctions.projects.locations.functions.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Pages:} the items are in [functions]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The project and location from which the function should be listed, specified in the format [projects/*/locations/*] If you want to list functions in all locations, use "-" in place of a location. When listing functions in all locations, if one or more location(s) are unreachable, the response will contain functions from all reachable locations along with the names of any unreachable locations. Pattern: [^projects/[^/]+/locations/[^/]+$].
+
+@param filter The filter for Functions that match the filter expression, following the syntax outlined in https://google.aip.dev/160.
+
+@param order_by The sorting order of the resources returned. Value should be a comma separated list of fields. The default sorting order is ascending. See https://google.aip.dev/132#ordering.
+
+@param page_size Maximum number of functions to return per call. The largest allowed page_size is 1,000, if the page_size is omitted or specified as greater than 1,000 then it will be replaced as 1,000. The size of the list response can be less than specified when used with filters.
+
+@param page_token The value returned by the last [ListFunctionsResponse]; indicates that this is a continuation of a prior [ListFunctions] call, and that the system should return the next page of data. *)
 
 val patch :
   name:string ->
@@ -319,18 +310,12 @@ val test_iam_permissions :
   unit ->
   Schemas_projects_locations_functions.Test_iam_permissions_response.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Returns permissions that a caller has on the specified resource. If the \
-   resource does not exist, this will return an empty set of permissions, not \
-   a [NOT_FOUND] error. Note: This operation is designed to be used for \
-   building permission-aware UIs and command-line tools, not for authorization \
-   checking. This operation may \"fail open\" without warning.\n\n\
-   {b Request:} [POST /v2/{resource}:testIamPermissions]\n\n\
-   {b Method:} \
-   [cloudfunctions.projects.locations.functions.testIamPermissions].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform].\n\n\
-   @param resource REQUIRED: The resource for which the policy detail is being \
-   requested. See {{:https://cloud.google.com/apis/design/resource_names} \
-   Resource names} for the appropriate value for this field. Pattern: \
-   [^projects/[^/]+/locations/[^/]+/functions/[^/]+$]."]
+(** Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a [NOT_FOUND] error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+
+{b Request:} [POST /v2/{resource}:testIamPermissions]
+
+{b Method:} [cloudfunctions.projects.locations.functions.testIamPermissions].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+@param resource REQUIRED: The resource for which the policy detail is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^projects/[^/]+/locations/[^/]+/functions/[^/]+$]. *)

@@ -14,62 +14,44 @@ val create :
   body:Schemas_4da8ee71.Link.t ->
   unit ->
   Schemas_4da8ee71.Link.t Gcloud_runtime.Operation.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Asynchronously creates a linked dataset in BigQuery which makes it possible \
-   to use BigQuery to read the logs stored in the log bucket. A log bucket may \
-   currently only contain one link.\n\n\
-   {b Request:} [POST /v2/{parent}/links]\n\n\
-   {b Method:} [logging.locations.buckets.links.create].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   {b Long-running operation:} its result is a {!Gcloud_logging_v2.Link.t} \
-   (from [gen/annotations]): wait for it with a runner's [Operation.wait] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The full resource name of the bucket to create a \
-   link for. \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   Pattern: [^[^/]+/[^/]+/locations/[^/]+/buckets/[^/]+$].\n\n\
-   @param link_id Required. The ID to use for the link. The link_id can have \
-   up to 100 characters. A valid link_id must only have alphanumeric \
-   characters and underscores within it."]
+(** Asynchronously creates a linked dataset in BigQuery which makes it possible to use BigQuery to read the logs stored in the log bucket. A log bucket may currently only contain one link.
+
+{b Request:} [POST /v2/{parent}/links]
+
+{b Method:} [logging.locations.buckets.links.create].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+{b Long-running operation:} its result is a {!Gcloud_logging_v2.Link.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The full resource name of the bucket to create a link for. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" Pattern: [^[^/]+/[^/]+/locations/[^/]+/buckets/[^/]+$].
+
+@param link_id Required. The ID to use for the link. The link_id can have up to 100 characters. A valid link_id must only have alphanumeric characters and underscores within it. *)
 
 val delete :
   name:string -> unit -> unit Gcloud_runtime.Operation.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Deletes a link. This will also delete the corresponding BigQuery linked \
-   dataset.\n\n\
-   {b Request:} [DELETE /v2/{name}]\n\n\
-   {b Method:} [logging.locations.buckets.links.delete].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin].\n\n\
-   {b Long-running operation} without result ([google.protobuf.Empty]): wait \
-   for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], \
-   [Gcloud_async]).\n\n\
-   @param name Required. The full resource name of the link to delete. \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-   Pattern: [^[^/]+/[^/]+/locations/[^/]+/buckets/[^/]+/links/[^/]+$]."]
+(** Deletes a link. This will also delete the corresponding BigQuery linked dataset.
+
+{b Request:} [DELETE /v2/{name}]
+
+{b Method:} [logging.locations.buckets.links.delete].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
+
+{b Long-running operation} without result ([google.protobuf.Empty]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name Required. The full resource name of the link to delete. "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/links/\[LINK_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/links/\[LINK_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/links/\[LINK_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/links/\[LINK_ID\]" Pattern: [^[^/]+/[^/]+/locations/[^/]+/buckets/[^/]+/links/[^/]+$]. *)
 
 val get : name:string -> unit -> Schemas_4da8ee71.Link.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets a link.\n\n\
-   {b Request:} [GET /v2/{name}]\n\n\
-   {b Method:} [logging.locations.buckets.links.get].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   @param name Required. The resource name of the link: \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-   Pattern: [^[^/]+/[^/]+/locations/[^/]+/buckets/[^/]+/links/[^/]+$]."]
+(** Gets a link.
+
+{b Request:} [GET /v2/{name}]
+
+{b Method:} [logging.locations.buckets.links.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+@param name Required. The resource name of the link: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/links/\[LINK_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/links/\[LINK_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/links/\[LINK_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/links/\[LINK_ID\]" Pattern: [^[^/]+/[^/]+/locations/[^/]+/buckets/[^/]+/links/[^/]+$]. *)
 
 val list :
   parent:string ->
@@ -80,26 +62,18 @@ val list :
     Schemas_4da8ee71.Link.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists links.\n\n\
-   {b Request:} [GET /v2/{parent}/links]\n\n\
-   {b Method:} [logging.locations.buckets.links.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   {b Pages:} the items are in [links]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see the runners' [all] and [items] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The parent resource whose links are to be listed: \
-   \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
-   Pattern: [^[^/]+/[^/]+/locations/[^/]+/buckets/[^/]+$].\n\n\
-   @param page_size Optional. The maximum number of results to return from \
-   this request.\n\n\
-   @param page_token Optional. If present, then retrieve the next batch of \
-   results from the preceding call to this method. pageToken must be the value \
-   of nextPageToken from the previous response."]
+(** Lists links.
+
+{b Request:} [GET /v2/{parent}/links]
+
+{b Method:} [logging.locations.buckets.links.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+{b Pages:} the items are in [links]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The parent resource whose links are to be listed: "projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" "folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]" Pattern: [^[^/]+/[^/]+/locations/[^/]+/buckets/[^/]+$].
+
+@param page_size Optional. The maximum number of results to return from this request.
+
+@param page_token Optional. If present, then retrieve the next batch of results from the preceding call to this method. pageToken must be the value of nextPageToken from the previous response. *)

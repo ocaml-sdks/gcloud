@@ -30,39 +30,25 @@ val list :
     Schemas_b52e3a5b.Location.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists information about the supported locations for this service.This \
-   method lists locations based on the resource scope provided in the \
-   ListLocationsRequest.name field: Global locations: If name is empty, the \
-   method lists the public locations available to all projects. \
-   Project-specific locations: If name follows the format \
-   projects/\\{project\\}, the method lists locations visible to that specific \
-   project. This includes public, private, or other project-specific locations \
-   enabled for the project.For gRPC and client library implementations, the \
-   resource name is passed as the name field. For direct service calls, the \
-   resource name is incorporated into the request path based on the specific \
-   service implementation and version.\n\n\
-   {b Request:} [GET /v2/{name}/locations]\n\n\
-   {b Method:} [logging.locations.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   {b Pages:} the items are in [locations]; the next page is the \
-   [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] \
-   and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param name The resource that owns the locations collection, if applicable. \
-   Pattern: [^[^/]+/[^/]+$].\n\n\
-   @param extra_location_types Optional. Do not use this field unless \
-   explicitly documented otherwise. This is primarily for internal usage.\n\n\
-   @param filter A filter to narrow down results to a preferred subset. The \
-   filtering language accepts strings like \"displayName=tokyo\", and is \
-   documented in more detail in AIP-160 (https://google.aip.dev/160).\n\n\
-   @param page_size The maximum number of results to return. If not set, the \
-   service selects a default.\n\n\
-   @param page_token A page token received from the next_page_token field in \
-   the response. Send that page token to receive the subsequent page."]
+(** Lists information about the supported locations for this service.This method lists locations based on the resource scope provided in the ListLocationsRequest.name field: Global locations: If name is empty, the method lists the public locations available to all projects. Project-specific locations: If name follows the format projects/\{project\}, the method lists locations visible to that specific project. This includes public, private, or other project-specific locations enabled for the project.For gRPC and client library implementations, the resource name is passed as the name field. For direct service calls, the resource name is incorporated into the request path based on the specific service implementation and version.
+
+{b Request:} [GET /v2/{name}/locations]
+
+{b Method:} [logging.locations.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+{b Pages:} the items are in [locations]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param name The resource that owns the locations collection, if applicable. Pattern: [^[^/]+/[^/]+$].
+
+@param extra_location_types Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage.
+
+@param filter A filter to narrow down results to a preferred subset. The filtering language accepts strings like "displayName=tokyo", and is documented in more detail in AIP-160 (https://google.aip.dev/160).
+
+@param page_size The maximum number of results to return. If not set, the service selects a default.
+
+@param page_token A page token received from the next_page_token field in the response. Send that page token to receive the subsequent page. *)
 
 (** {1 Subresources} *)
 

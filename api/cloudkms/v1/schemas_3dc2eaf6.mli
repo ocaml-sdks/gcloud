@@ -9,16 +9,7 @@ module Key_access_justifications_policy_config : sig
   type t = {
     default_key_access_justification_policy :
       Schemas_9e02fd7b.Key_access_justifications_policy.t option;
-        [@ocaml.doc
-          "Optional. Specifies the default key access justifications (KAJ) \
-           policy used when a CryptoKey is created in this folder. This is \
-           only used when a Key Access Justifications policy is not provided \
-           in the CreateCryptoKeyRequest. This overrides any default policies \
-           in its ancestry. If this field is unset, or is set but contains an \
-           empty allowed_access_reasons list, no default Key Access \
-           Justifications (KAJ) policy configuration is active. In this \
-           scenario, all newly created keys will default to an \"allow-all\" \
-           policy."]
+        (** Optional. Specifies the default key access justifications (KAJ) policy used when a CryptoKey is created in this folder. This is only used when a Key Access Justifications policy is not provided in the CreateCryptoKeyRequest. This overrides any default policies in its ancestry. If this field is unset, or is set but contains an empty allowed_access_reasons list, no default Key Access Justifications (KAJ) policy configuration is active. In this scenario, all newly created keys will default to an "allow-all" policy. *)
     default_policy_available : bool option;
         (** Output only. Indicates whether this parent resource is available to default policy feature. Please consult {{:https://cloud.google.com/assured-workloads/key-access-justifications/docs/set-default-policy#before} the prerequisite of default policy feature} for more details. *)
     name : string option;

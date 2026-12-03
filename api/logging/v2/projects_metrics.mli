@@ -13,47 +13,40 @@ val create :
   body:Schemas_projects_metrics.Log_metric.t ->
   unit ->
   Schemas_projects_metrics.Log_metric.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Creates a logs-based metric.\n\n\
-   {b Request:} [POST /v2/{parent}/metrics]\n\n\
-   {b Method:} [logging.projects.metrics.create].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.write].\n\n\
-   @param parent Required. The resource name of the project in which to create \
-   the metric: \"projects/\\[PROJECT_ID\\]\" The new metric must be provided \
-   in the request. Pattern: [^projects/[^/]+$]."]
+(** Creates a logs-based metric.
+
+{b Request:} [POST /v2/{parent}/metrics]
+
+{b Method:} [logging.projects.metrics.create].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.write].
+
+@param parent Required. The resource name of the project in which to create the metric: "projects/\[PROJECT_ID\]" The new metric must be provided in the request. Pattern: [^projects/[^/]+$]. *)
 
 val delete : metric_name:string -> unit -> unit Gcloud_runtime.op
-[@@ocaml.doc
-  "Deletes a logs-based metric.\n\n\
-   {b Request:} [DELETE /v2/{metricName}]\n\n\
-   {b Method:} [logging.projects.metrics.delete].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.write].\n\n\
-   @param metric_name Required. The resource name of the metric to delete: \
-   \"projects/\\[PROJECT_ID\\]/metrics/\\[METRIC_ID\\]\" Pattern: \
-   [^projects/[^/]+/metrics/[^/]+$]."]
+(** Deletes a logs-based metric.
+
+{b Request:} [DELETE /v2/{metricName}]
+
+{b Method:} [logging.projects.metrics.delete].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.write].
+
+@param metric_name Required. The resource name of the metric to delete: "projects/\[PROJECT_ID\]/metrics/\[METRIC_ID\]" Pattern: [^projects/[^/]+/metrics/[^/]+$]. *)
 
 val get :
   metric_name:string ->
   unit ->
   Schemas_projects_metrics.Log_metric.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Gets a logs-based metric.\n\n\
-   {b Request:} [GET /v2/{metricName}]\n\n\
-   {b Method:} [logging.projects.metrics.get].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   @param metric_name Required. The resource name of the desired metric: \
-   \"projects/\\[PROJECT_ID\\]/metrics/\\[METRIC_ID\\]\" Pattern: \
-   [^projects/[^/]+/metrics/[^/]+$]."]
+(** Gets a logs-based metric.
+
+{b Request:} [GET /v2/{metricName}]
+
+{b Method:} [logging.projects.metrics.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+@param metric_name Required. The resource name of the desired metric: "projects/\[PROJECT_ID\]/metrics/\[METRIC_ID\]" Pattern: [^projects/[^/]+/metrics/[^/]+$]. *)
 
 val list :
   parent:string ->
@@ -64,44 +57,33 @@ val list :
     Schemas_projects_metrics.Log_metric.t )
   Gcloud_runtime.Page.t
   Gcloud_runtime.op
-[@@ocaml.doc
-  "Lists logs-based metrics.\n\n\
-   {b Request:} [GET /v2/{parent}/metrics]\n\n\
-   {b Method:} [logging.projects.metrics.list].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/cloud-platform.read-only], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.read].\n\n\
-   {b Pages:} the items are in [metrics]; the next page is the [nextPageToken] \
-   as [pageToken] (a query parameter): see the runners' [all] and [items] \
-   ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).\n\n\
-   @param parent Required. The name of the project containing the metrics: \
-   \"projects/\\[PROJECT_ID\\]\" Pattern: [^projects/[^/]+$].\n\n\
-   @param page_size Optional. The maximum number of results to return from \
-   this request. Non-positive values are ignored. The presence of \
-   nextPageToken in the response indicates that more results might be \
-   available.\n\n\
-   @param page_token Optional. If present, then retrieve the next batch of \
-   results from the preceding call to this method. pageToken must be the value \
-   of nextPageToken from the previous response. The values of other method \
-   parameters should be identical to those in the previous call."]
+(** Lists logs-based metrics.
+
+{b Request:} [GET /v2/{parent}/metrics]
+
+{b Method:} [logging.projects.metrics.list].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/cloud-platform.read-only], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.read].
+
+{b Pages:} the items are in [metrics]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+@param parent Required. The name of the project containing the metrics: "projects/\[PROJECT_ID\]" Pattern: [^projects/[^/]+$].
+
+@param page_size Optional. The maximum number of results to return from this request. Non-positive values are ignored. The presence of nextPageToken in the response indicates that more results might be available.
+
+@param page_token Optional. If present, then retrieve the next batch of results from the preceding call to this method. pageToken must be the value of nextPageToken from the previous response. The values of other method parameters should be identical to those in the previous call. *)
 
 val update :
   metric_name:string ->
   body:Schemas_projects_metrics.Log_metric.t ->
   unit ->
   Schemas_projects_metrics.Log_metric.t Gcloud_runtime.op
-[@@ocaml.doc
-  "Creates or updates a logs-based metric.\n\n\
-   {b Request:} [PUT /v2/{metricName}]\n\n\
-   {b Method:} [logging.projects.metrics.update].\n\n\
-   {b OAuth scopes} (any of){b :} \
-   [https://www.googleapis.com/auth/cloud-platform], \
-   [https://www.googleapis.com/auth/logging.admin], \
-   [https://www.googleapis.com/auth/logging.write].\n\n\
-   @param metric_name Required. The resource name of the metric to update: \
-   \"projects/\\[PROJECT_ID\\]/metrics/\\[METRIC_ID\\]\" The updated metric \
-   must be provided in the request and it's name field must be the same as \
-   \\[METRIC_ID\\] If the metric does not exist in \\[PROJECT_ID\\], then a \
-   new metric is created. Pattern: [^projects/[^/]+/metrics/[^/]+$]."]
+(** Creates or updates a logs-based metric.
+
+{b Request:} [PUT /v2/{metricName}]
+
+{b Method:} [logging.projects.metrics.update].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin], [https://www.googleapis.com/auth/logging.write].
+
+@param metric_name Required. The resource name of the metric to update: "projects/\[PROJECT_ID\]/metrics/\[METRIC_ID\]" The updated metric must be provided in the request and it's name field must be the same as \[METRIC_ID\] If the metric does not exist in \[PROJECT_ID\], then a new metric is created. Pattern: [^projects/[^/]+/metrics/[^/]+$]. *)

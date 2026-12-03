@@ -32,17 +32,7 @@ end
 module Inline_certificate_issuance_config : sig
   type t = {
     ca_pools : string Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Optional. A required mapping of a Google Cloud region to the CA \
-           pool resource located in that region. The CA pool is used for \
-           certificate issuance, adhering to the following constraints: * Key \
-           format: A supported cloud region name equivalent to the location \
-           identifier in the corresponding map entry's value. * Value format: \
-           A valid CA pool resource path format like: \
-           \"projects/\\{project\\}/locations/\\{location\\}/caPools/\\{ca_pool\\}\" \
-           * Region Matching: Workloads are ONLY issued certificates from CA \
-           pools within the same region. Also the CA pool region (in value) \
-           must match the workload's region (key)."]
+        (** Optional. A required mapping of a Google Cloud region to the CA pool resource located in that region. The CA pool is used for certificate issuance, adhering to the following constraints: * Key format: A supported cloud region name equivalent to the location identifier in the corresponding map entry's value. * Value format: A valid CA pool resource path format like: "projects/\{project\}/locations/\{location\}/caPools/\{ca_pool\}" * Region Matching: Workloads are ONLY issued certificates from CA pools within the same region. Also the CA pool region (in value) must match the workload's region (key). *)
     key_algorithm : Inline_certificate_issuance_config_key_algorithm.t option;
         (** Optional. Key algorithm to use when generating the key pair. This key pair will be used to create the certificate. If not specified, this will default to ECDSA_P256. *)
     lifetime : Ptime.Span.t option;
@@ -74,16 +64,7 @@ module Inline_trust_config : sig
   type t = {
     additional_trust_bundles :
       Schemas_5c5ccdc0.Trust_store.t Gcloud_runtime.String_map.t option;
-        [@ocaml.doc
-          "Optional. Maps specific trust domains (e.g., \"example.com\") to \
-           their corresponding TrustStore, which contain the trusted root \
-           certificates for that domain. There can be a maximum of 10 trust \
-           domain entries in this map. Note that a trust domain automatically \
-           trusts itself and don't need to be specified here. If however, this \
-           WorkloadIdentityPool's trust domain contains any trust anchors in \
-           the additional_trust_bundles map, those trust anchors will be {e \
-           appended to} the trust bundle automatically derived from your \
-           InlineCertificateIssuanceConfig's ca_pools."]
+        (** Optional. Maps specific trust domains (e.g., "example.com") to their corresponding TrustStore, which contain the trusted root certificates for that domain. There can be a maximum of 10 trust domain entries in this map. Note that a trust domain automatically trusts itself and don't need to be specified here. If however, this WorkloadIdentityPool's trust domain contains any trust anchors in the additional_trust_bundles map, those trust anchors will be {e appended to} the trust bundle automatically derived from your InlineCertificateIssuanceConfig's ca_pools. *)
   }
 
   val jsont : t Jsont.t

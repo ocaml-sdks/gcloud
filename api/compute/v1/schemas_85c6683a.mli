@@ -10,9 +10,7 @@ module Allocation_aggregate_reservation_reserved_resource_info_accelerator : sig
     accelerator_count : int option;
         (** Number of accelerators of specified type. *)
     accelerator_type : string option;
-        [@ocaml.doc
-          "Full or partial URL to accelerator type. e.g. \
-           \"projects/\\{PROJECT\\}/zones/\\{ZONE\\}/acceleratorTypes/ct4l\""]
+        (** Full or partial URL to accelerator type. e.g. "projects/\{PROJECT\}/zones/\{ZONE\}/acceleratorTypes/ct4l" *)
   }
 
   val jsont : t Jsont.t

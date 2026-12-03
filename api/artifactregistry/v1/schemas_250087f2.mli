@@ -11,19 +11,13 @@ module Version : sig
         (** Optional. Client specified annotations. *)
     create_time : Ptime.t option;  (** The time when the version was created. *)
     description : string;
-        [@ocaml.doc
-          "Optional. Description of the version, as specified in its metadata. \
-           Absent or null in a response: [\"\"], as an empty value."]
+        (** Optional. Description of the version, as specified in its metadata. Absent or null in a response: [""], as an empty value. *)
     fingerprints : Schemas_ae1ebce1.Hash.t list;
         (** Output only. Immutable reference for the version, calculated based on the version's content. Currently we only support dirsum_sha256 hash algorithm. Additional hash algorithms may be added in the future. *)
     metadata : Jsont.json Gcloud_runtime.String_map.t option;
         (** Output only. Repository-specific Metadata stored against this version. The fields returned are defined by the underlying repository-specific resource. Currently, the resources could be: DockerImage MavenArtifact *)
     name : string;
-        [@ocaml.doc
-          "The name of the version, for example: \
-           [projects/p1/locations/us-central1/repositories/repo1/packages/pkg1/versions/art1]. \
-           If the package or version ID parts contain slashes, the slashes are \
-           escaped. Absent or null in a response: [\"\"], as an empty value."]
+        (** The name of the version, for example: [projects/p1/locations/us-central1/repositories/repo1/packages/pkg1/versions/art1]. If the package or version ID parts contain slashes, the slashes are escaped. Absent or null in a response: [""], as an empty value. *)
     related_tags : Schemas_469b9582.Tag.t list;
         (** Output only. A list of related tags. Will contain up to 100 tags that reference this version. *)
     update_time : Ptime.t option;

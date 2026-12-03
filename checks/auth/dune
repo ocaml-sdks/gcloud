@@ -20,18 +20,27 @@
  (modules live_scenarios)
  (libraries gcloud.runtime gcloud.auth jsont unix))
 
-(executables
- (names live_lwt live_eio)
- (modules live_lwt live_eio)
+(executable
+ (name live_lwt)
+ (modules live_lwt)
  (libraries
   live_scenarios
   gcloud.runtime
   gcloud.auth
   gcloud-auth-service-account
   gcloud-lwt
-  gcloud-eio
   openapi-lwt-curl
   lwt
-  lwt.unix
+  lwt.unix))
+
+(executable
+ (name live_eio)
+ (modules live_eio)
+ (libraries
+  live_scenarios
+  gcloud.runtime
+  gcloud.auth
+  gcloud-auth-service-account
+  gcloud-eio
   eio
   eio_main))

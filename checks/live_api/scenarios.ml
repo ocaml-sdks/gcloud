@@ -696,7 +696,11 @@ module Make (R : RUNNER) = struct
       (List.sort compare names = [ b1; b2 ]);
     (* Merge patches (S.Bucket.patch): what is left out is unchanged,
        None removes (null). *)
-    let map l = G.String_map.of_list l in
+    let map l =
+      List.fold_left
+        (fun m (k, v) -> G.String_map.add k v m)
+        G.String_map.empty l
+    in
     let json p = Result.get_ok (Jsont_bytesrw.encode_string Jsont.json p) in
     let patch ?(what = "storage: patch") (body : S.Bucket.patch) =
       pr "%s: %s" what (json (body :> Jsont.json));
@@ -888,7 +892,11 @@ module Make (R : RUNNER) = struct
      and a label removed, a label set. *)
   let bigquery () =
     let dataset = String.map (function '-' -> '_' | c -> c) prefix in
-    let map l = G.String_map.of_list l in
+    let map l =
+      List.fold_left
+        (fun m (k, v) -> G.String_map.add k v m)
+        G.String_map.empty l
+    in
     let* (d : Bq.Dataset.t) =
       R.run
         (Bq.Datasets.insert ~project_id:project

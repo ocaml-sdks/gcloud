@@ -20,6 +20,16 @@ module S = Scenarios.Make (struct
   let bind = Lwt.bind
   let catch = Lwt.catch
   let run ?idempotent c op = Gcloud_lwt.run ?idempotent c op
+
+  let run_with ?headers ?on_response c op =
+    Gcloud_lwt.run ?headers ?on_response c op
+
+  let cached_client ~base_url auth =
+    Gcloud_lwt.Client.make ~base_url ~timeout:10.
+      ~retry:Openapi_runtime.Retry.none
+      ~cache:(Openapi_runtime.Cache.lru ())
+      auth
+
   let fold_pages = Gcloud_lwt.fold_pages
   let all = Gcloud_lwt.all
 

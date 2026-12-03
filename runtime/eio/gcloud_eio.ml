@@ -42,12 +42,12 @@ module Client = struct
     conn : conn;
   }
 
-  let make ?base_url ?timeout ?retry ?log ?user_agent ?quota_project
+  let make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?quota_project
       ?(allow_http = false) auth conn =
     {
       allow_http;
       runner =
-        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
+        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
           (Gcloud_runtime.runner_auth auth)
           conn;
       credentials = Static auth;
@@ -55,28 +55,28 @@ module Client = struct
       conn;
     }
 
-  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
       ?(allow_http = false) c conn =
     {
       allow_http;
       runner =
-        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent
+        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
           (Openapi_runtime.Headers []) conn;
       credentials = Provider c;
       quota_project = None;
       conn;
     }
 
-  let default ?base_url ?timeout ?retry ?log ?user_agent ?allow_http ?trust_urls
-      ?universe_domain ?scopes ?quota_project ?signer_of_pem conn =
+  let default ?base_url ?timeout ?retry ?log ?user_agent ?cache ?allow_http
+      ?trust_urls ?universe_domain ?scopes ?quota_project ?signer_of_pem conn =
     match
       Auth.default
         (http ?log ?user_agent conn)
         ?trust_urls ?universe_domain ?scopes ?quota_project ?signer_of_pem ()
     with
     | Ok c ->
-        of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?allow_http c
-          conn
+        of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
+          ?allow_http c conn
     | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.Auth e))
 
   let credentials c =
@@ -92,8 +92,12 @@ let check_http (client : Client.t) op =
         ~allow:client.allow_http
         ?base_url:(R.Client.config client.runner).base_url op
 
-let run ?timeout ?retry ?idempotent (client : Client.t) op =
-  let send op = R.Client.run ?timeout ?retry ?idempotent client.runner op in
+let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
+    =
+  let send op =
+    R.Client.run ?timeout ?retry ?idempotent ?headers ?on_response client.runner
+      op
+  in
   check_http client op;
   match client.credentials with
   | Static auth -> (
@@ -123,7 +127,10 @@ module Runner = struct
   let bind x f = f x
   let fail = raise
   let catch = Io.catch
-  let run = run
+
+  let run ?timeout ?retry ?idempotent c op =
+    run ?timeout ?retry ?idempotent c op
+
   let sleep (c : client) d = R.sleep c.conn d
   let now (c : client) = R.now c.conn
 end

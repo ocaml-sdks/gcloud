@@ -67,7 +67,7 @@ sizes: `dev/notes/size.md`.
   `gcloud-ocaml-check-js-*` bucket of `GCLOUD_CHECK_PROJECT`).
 - `vendor/openapi-gen`: a symlink to a checkout of `openapi-gen`
   (`~/tmp/openapi-gen-gcloud`, detached at `vendor/OPENAPI_GEN_VERSION`,
-  `92e35c2`: upstream `main`, pushed, CI green), built as a vendored
+  `f7cace6`: upstream `main`, pushed, CI green), built as a vendored
   directory (only what is used). From fresh clones of both repositories,
   side by side, in this one:
   `git -C ../openapi-gen checkout --detach $(cat vendor/OPENAPI_GEN_VERSION) && ln -sfn "$(realpath ../openapi-gen)" vendor/openapi-gen`.

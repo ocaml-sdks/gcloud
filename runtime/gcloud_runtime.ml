@@ -4,37 +4,6 @@
 
 include Openapi_runtime
 
-(* {+name} (reserved expansion): RFC 3986's pchar (unreserved, sub-delims,
-   ':' and '@') and '/' kept, the rest percent-encoded, '%' included; as
-   google-api-go-client's uritemplates sends them, but '[' and ']' (not
-   pchar) and '?' and '#' (Go's net/url escapes them too). Pub/Sub decodes
-   %25 there but not %2B (live, with curl): Openapi_runtime.path_reserved, which
-   keeps only '/', gives a Pub/Sub topic "a+b" the ID "a%2Bb"
-   (checks/live_api, "names"; dev/notes/review.md). *)
-let path_reserved s =
-  let b = Buffer.create (String.length s) in
-  String.iter
-    (fun c ->
-      match c with
-      | 'A' .. 'Z'
-      | 'a' .. 'z'
-      | '0' .. '9'
-      | '-' | '_' | '.' | '~' | '/' | '!' | '$' | '&' | '\'' | '(' | ')' | '*'
-      | '+' | ',' | ';' | '=' | ':' | '@' ->
-          Buffer.add_char b c
-      | c -> Printf.bprintf b "%%%02X" (Char.code c))
-    s;
-  Buffer.contents b
-
-module Uint32 = struct
-  include Openapi_runtime.Uint32
-
-  let of_int_exn i =
-    match of_int i with
-    | Some v -> v
-    | None -> invalid_arg (Printf.sprintf "Uint32.of_int_exn %d" i)
-end
-
 type auth = Anonymous | Api_key of string | Bearer of string
 
 (* "%%VERSION_NUM%%" is replaced by dune subst in releases. *)
@@ -700,9 +669,9 @@ let of_status j =
   }
 
 (* Retries: Openapi_runtime's classification (409 is a conflict, not
-   retried), with the delay of a RetryInfo detail when there is no
-   Retry-After; a 403 is Google's PERMISSION_DENIED, whatever its headers
-   or message, but for the rate limits of the older form. *)
+   retried; a 403 is not a rate limit), with the delay of a RetryInfo
+   detail when there is no Retry-After; a 403 is Google's
+   PERMISSION_DENIED, but for the rate limits of the older form. *)
 
 let retry_info_delay body =
   match decode_json api_error_jsont body with
@@ -727,16 +696,16 @@ let rate_limited_403 (e : api_error) =
        e.errors
 
 let classify ~now ~status ~headers body : Retry.verdict =
-  let verdict =
-    if status <> 403 then Retry.classify ~now ~status ~headers body
+  (* Retry.classify takes no 403 for a rate limit: ours, as a 429
+     (Retry-After if any, else backoff). *)
+  let status =
+    if status <> 403 then status
     else
       match decode_json api_error_jsont body with
-      | Ok e when rate_limited_403 { e with code = 403 } ->
-          (* As a 429: Retry-After if any, else backoff. *)
-          Retry.classify ~now ~status:429 ~headers body
-      | _ -> Fail
+      | Ok e when rate_limited_403 { e with code = 403 } -> 429
+      | _ -> status
   in
-  match verdict with
+  match Retry.classify ~now ~status ~headers body with
   | Retry ({ delay = None; _ } as r) ->
       Retry { r with delay = retry_info_delay body }
   | Rate_limit ({ delay = None; _ } as r) ->

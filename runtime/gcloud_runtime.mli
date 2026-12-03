@@ -11,29 +11,6 @@ include module type of struct
   include Openapi_runtime
 end
 
-(** [uint32] members and parameters ({!Openapi_runtime.Uint32}): an [int]
-    holds 31 bits with wasm_of_ocaml, 32 with js_of_ocaml. *)
-val path_reserved : string -> string
-(** A path parameter in reserved expansion ([{+name}], Google's resource
-    names: [projects/p/topics/t]), percent-encoded for the path: letters,
-    digits, [-._~], [/], and RFC 3986's sub-delimiters, [:] and [@] are
-    kept (as Google's Go client keeps them), everything else is encoded
-    ([%] as [%25], [?], [#], [\[], [\]], spaces, non-ASCII bytes). Pub/Sub
-    does not decode [%2B] in such a path (checked live): topic [a+b] must be
-    sent as [a+b]; whether [\[] and [\]] (not in Pub/Sub's names) are
-    decoded was not checked. Shadows {!Openapi_runtime.path_reserved}, which encodes
-    all but [/]. *)
-
-module Uint32 : sig
-  include module type of struct
-    include Openapi_runtime.Uint32
-  end
-
-  val of_int_exn : int -> t
-  (** Raises [Invalid_argument] outside \[0;2{^32}-1\]: for literals,
-      [~max_results:(Gcloud_runtime.Uint32.of_int_exn 10)]. *)
-end
-
 (** {1 Credentials} *)
 
 type auth =

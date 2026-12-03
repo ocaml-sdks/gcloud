@@ -1,0 +1,9 @@
+{0 gcloud-api-artifactregistry}
+
+Artifact Registry API ([artifactregistry:v1]), generated from its Discovery document by [gcloud-gen]; see the guides in the documentation of [gcloud].
+
+{1 Libraries}
+
+{ul
+{- [gcloud-api-artifactregistry.v1]: {!Gcloud_artifactregistry_v1} (Google's documentation: {{:https://cloud.google.com/artifacts/docs/}https://cloud.google.com/artifacts/docs/})}
+}

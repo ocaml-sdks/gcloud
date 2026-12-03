@@ -1,0 +1,9 @@
+{0 gcloud-api-firestore}
+
+Cloud Firestore API ([firestore:v1]), generated from its Discovery document by [gcloud-gen]; see the guides in the documentation of [gcloud].
+
+{1 Libraries}
+
+{ul
+{- [gcloud-api-firestore.v1]: {!Gcloud_firestore_v1} (Google's documentation: {{:https://cloud.google.com/firestore}https://cloud.google.com/firestore})}
+}

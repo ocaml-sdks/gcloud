@@ -298,7 +298,12 @@ module type S = sig
   val close : writer -> unit io
   (** {!flush}; entries written after are dropped (reported). *)
 
-  (** {2 Reading} *)
+  (** {2 Reading}
+
+      All retried after transport errors, 408 and 5xx: [entries.list] is a
+      POST but a read, sent as idempotent; [logs.list] a GET;
+      [logs.delete] a DELETE (a retried deletion can answer 404 although
+      the first attempt succeeded). *)
 
   val list_entries_op :
     ?resource_names:string list ->

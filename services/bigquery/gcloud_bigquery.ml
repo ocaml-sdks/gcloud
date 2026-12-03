@@ -1443,7 +1443,14 @@ module Make (R : RUNNER) = struct
       let* next =
         match job with
         | Some j -> next_cursor (source j) ~page_size r.page_token
-        | None -> return None
+        | None -> (
+            match r.page_token with
+            | None | Some "" -> return None
+            | Some _ ->
+                (* Rows left, but no job to read them from. *)
+                R.fail
+                  (bad_response "BigQuery: a page token without a job reference")
+            )
       in
       return
         {

@@ -92,7 +92,7 @@ module Make (R : RUNNER) = struct
     Fake_api.clear server;
     R.return ()
 
-  let config = { L.Batch.default with max_count = 3; delay = 0.2 }
+  let config = { L.Batch.default with max_count = 3; delay = 1. }
 
   let writer server lg =
     pr "== %s: the writer: count, delay, flush, close" R.name;
@@ -107,10 +107,10 @@ module Make (R : RUNNER) = struct
           List.iter
             (fun s -> R.Lg.add w (L.Entry.text s))
             [ "1"; "2"; "3"; "4" ];
-          let* () = R.sleep 0.1 in
-          pr "  after 4 entries and 0.1 s: %d writes"
+          let* () = R.sleep 0.3 in
+          pr "  after 4 entries and 0.3 s: %d writes"
             (List.length (writes server));
-          let* () = R.sleep 0.7 in
+          let* () = R.sleep 2.2 in
           pr "  after the delay: %d writes" (List.length (writes server));
           let* () = R.Lg.write w (L.Entry.text "5") in
           let* () = R.Lg.flush w in

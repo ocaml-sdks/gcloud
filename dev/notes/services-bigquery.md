@@ -89,7 +89,8 @@ routines, models, the Storage APIs, `jobCreationMode` (through `~request`).
 
 ## Live checks (`checks/services/bigquery`)
 
-Both runners, 0 failures (output of the last Lwt run, project replaced):
+Both runners, 0 failures. The last Lwt run, condensed by hand (the full
+output has one line per value; project and ids replaced):
 
 ```
   schema: b BOOL, b_null BOOL, i INT64, ..., r_dt RANGE<DATETIME>, arr ARRAY<INT64>, ...
@@ -149,6 +150,9 @@ negligible); load jobs free. No reservation, BI Engine or scheduled query.
   parameters with duplicate or empty field names cannot be sent.
 - `Get_query_results_response` has no `totalBytesBilled`, statement type
   or warnings (an extra `jobs.get`).
+- `dune-project`: the four `gcloud-services*` stanzas as on `main` (the
+  Storage branch's), plus `(depopts logs)` on `gcloud-services` for
+  `gcloud-services.logging-logs`: `logs` is a new optional dependency.
 - Proposed for the runtime: a `Client.project` in the runners (each
   service instance computes it from `Client.credentials`).
 
@@ -159,6 +163,15 @@ negligible); load jobs free. No reservation, BI Engine or scheduled query.
   multipart, offline and live. Load from `gs://`: offline only (no bucket
   created).
 - The Async instance: offline only (live checks: Lwt and Eio).
-- js_of_ocaml: the pure tests compiled with `js_of_ocaml` and run under
-  node give the same output (checked, not committed); no live JavaScript
-  run.
+- js_of_ocaml: the pure tests (`test_values`, `test_logging_pure`)
+  compiled with `js_of_ocaml` and run under node give the same output
+  (checked, not committed). Not run in JavaScript: the functors, and the
+  random ids (`requestId`, load job ids, Logging insert ids) drawn from
+  `Gcloud_runtime.rng` (`Domain.DLS`); no live JavaScript run.
+- `Value.to_json` (the insertAll form) checked live for INT64, STRING,
+  FLOAT64, TIMESTAMP, ARRAY and STRUCT columns only.
+- Job metadata: the checks delete the jobs they record, but jobs.query
+  refusals, the probes run before the layer existed and one interrupted
+  run left about 40 job records in the project's history (no cost; they
+  expire after six months). Deleting them with `bq rm -j` was refused by
+  this session's permission settings.

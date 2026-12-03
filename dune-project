@@ -27,7 +27,7 @@
  (description "openapi-lwt's runner with Google's credentials, endpoints, pages, operations and media. openapi-lwt is a dune virtual library: link one of openapi-lwt-curl, openapi-lwt-cohttp (native) or openapi-lwt-js (js_of_ocaml / wasm_of_ocaml).")
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) openapi-runtime
   openapi-lwt (lwt (>= 5.7.0))
-  (openapi-lwt-curl :with-test) (openapi-lwt-cohttp :with-test)
+  (openapi-lwt-curl :with-test) (openapi-lwt-cohttp :with-test) (logs :with-test)
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-compute (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
@@ -41,7 +41,7 @@
  (description "openapi-eio's runner (cohttp-eio, tls-eio) with Google's credentials, endpoints, pages, operations and media.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
   openapi-eio (eio (>= 1.0)) (x509 (>= 1.0.0))
-  (eio_main :with-test)
+  (eio_main :with-test) (logs :with-test)
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-compute (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
@@ -55,7 +55,7 @@
  (description "openapi-async's runner (libcurl in Async's thread pool) with Google's credentials, endpoints, pages, operations and media.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
   openapi-async (async_kernel (>= v0.16)) (core (>= v0.16))
-  (async_unix (and (>= v0.16) :with-test))
+  (async_unix (and (>= v0.16) :with-test)) (logs :with-test)
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-compute (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))

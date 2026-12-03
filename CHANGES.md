@@ -1,0 +1,65 @@
+## 0.1.0 (unreleased)
+
+First release.
+
+### The generated APIs
+
+- `gcloud-gen`: bindings to Google's REST APIs from their Discovery
+  documents, on [openapi-gen](https://github.com/vouillon/openapi-gen)'s
+  generator: one library per API version, a module per schema and per
+  resource (nested as the API's: `Gcloud_pubsub_v1.Projects.Topics`), the
+  API's documentation converted to odoc. Every one of the 523 documents of
+  the Discovery directory generates and compiles.
+- 20 API packages, `gcloud-api-<api>` with a library per version
+  (`gcloud-api-storage.v1`, `Gcloud_storage_v1`): Artifact Registry,
+  BigQuery, Cloud Functions, Cloud KMS, Resource Manager, Cloud Scheduler,
+  Cloud Tasks, Compute Engine, Datastore, Discovery, Firestore, IAM, IAM
+  Credentials, Logging, Monitoring, Pub/Sub, Cloud Run, Secret Manager,
+  Cloud Storage, STS. Any other API is generated in a user's project
+  (`gcloud-gen --dune-inc`, a dune rule), with the pagination overrides
+  and annotations of the 311 preferred versions installed with
+  `gcloud-gen`, and `gcloud-gen-fetch`.
+- Records follow the proto3 presence rule where the API has hand-written
+  protos (plain scalars, enums, lists and maps are plain values, absent
+  meaning zero); everything else is an `option`. Times are `Ptime`
+  values, durations `Ptime.Span.t`, field masks `string list`, 64-bit
+  integers `int64`, `uint32` a checked type, bytes decoded.
+- Pagination (`all`, `items`, `fold_pages`; tokens in the query or the
+  body; overrides where Discovery does not say which member holds the
+  items), typed long-running operations (result types from the protos'
+  `operation_info`; Compute's own operations), Google's errors and their
+  typed details, merge patches with `Gcloud_runtime.with_nulls`.
+- Endpoints: regional endpoints by the resource's location (Secret
+  Manager), by the client's `~location` (strict), or per operation;
+  universe domains.
+
+### Running them
+
+- `gcloud-lwt` (with openapi-lwt's curl, cohttp or `fetch` backends:
+  natively and under js_of_ocaml and wasm_of_ocaml), `gcloud-eio`,
+  `gcloud-async`: one client for every API, retries as Google's libraries
+  do (rate limits whatever the method, transport errors and 5xx for
+  idempotent requests, `Retry-After` and `RetryInfo`), per-call headers,
+  timeouts and response hooks, conditional requests, logs with secrets
+  redacted.
+- Application default credentials (`Gcloud_auth`, written once over the
+  runners): user credentials, the metadata server, service-account keys
+  (`gcloud-auth-service-account`), impersonation, workload identity
+  federation (file and URL sources), federated users; ID tokens; quota
+  project, project id and universe domain as Google's libraries find
+  them; credential files checked before use (universe, URLs, plain
+  `http`).
+- Media (`Gcloud_media`): simple, multipart and resumable uploads,
+  resumable from another process; streamed downloads with ranges, resumed
+  after a broken transfer; CRC32C checked both ways.
+
+### Service layers
+
+- `gcloud-services` (functors over a runner) and their instances
+  `gcloud-services-lwt`, `-eio`, `-async`: Cloud Storage (streams,
+  preconditions, resumable sessions, V4 signed URLs with a key or IAM),
+  Pub/Sub (a batching publisher with ordering keys, a subscriber loop with
+  flow control and lease extension), Secret Manager (regional secrets,
+  checksums), BigQuery (queries with parameters into typed rows, datasets
+  and tables, loads, jobs), Cloud Logging (a batching writer, structured
+  logs on stdout, a `Logs` reporter, the monitored resource detected).

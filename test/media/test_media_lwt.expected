@@ -29,65 +29,65 @@ hello\r\n
   4 events, the session id in 0, upload_id=REDACTED in 2
 == simple upload
   POST /upload/storage/v1/b/b/o?name=simple&uploadType=media (1000 bytes)
-  -> simple: 1000 bytes, crc32c Px5yAA==; stored data equal
+  -> simple: 1000 bytes, crc32c eBf7Tg==; stored data equal
 == multipart upload (metadata)
   POST /upload/storage/v1/b/b/o?uploadType=multipart, Content-Type multipart/related; boundary=<37 chars>
   body as built: true
-  -> multi: 5000 bytes, crc32c rpyJZg==; stored data equal
+  -> multi: 5000 bytes, crc32c iFHNfQ==; stored data equal
   metadata in the response: k=v
 == resumable upload, 700 KiB in chunks of 256 KiB
   POST /resumable/upload/storage/v1/b/b/o?name=r700&uploadType=resumable [x-upload-content-length: 716800] (0 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session2 [content-range: bytes 0-262143/716800] (262144 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session2 [content-range: bytes 262144-524287/716800] (262144 bytes)
-  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session2 [content-range: bytes 524288-716799/716800] [x-goog-hash: crc32c=qxBIGQ==] (192512 bytes)
-  -> r700: 716800 bytes, crc32c qxBIGQ==; stored data equal
+  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session2 [content-range: bytes 524288-716799/716800] [x-goog-hash: crc32c=B2VFjw==] (192512 bytes)
+  -> r700: 716800 bytes, crc32c B2VFjw==; stored data equal
   progress: 262144 524288 716800
 == resumable upload, dropped connection mid-chunk
   POST /resumable/upload/storage/v1/b/b/o?name=dropped%20connection%20mid-chunk&uploadType=resumable [x-upload-content-length: 614400] (0 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session3 [content-range: bytes 0-262143/614400] (262144 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session3 [content-range: bytes */*] (0 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session3 [content-range: bytes 100000-362143/614400] (262144 bytes)
-  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session3 [content-range: bytes 362144-614399/614400] [x-goog-hash: crc32c=tgDA8A==] (252256 bytes)
-  -> dropped connection mid-chunk: 614400 bytes, crc32c tgDA8A==; stored data equal
+  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session3 [content-range: bytes 362144-614399/614400] [x-goog-hash: crc32c=3w5psw==] (252256 bytes)
+  -> dropped connection mid-chunk: 614400 bytes, crc32c 3w5psw==; stored data equal
 == resumable upload, 503 on a chunk
   POST /resumable/upload/storage/v1/b/b/o?name=503%20on%20a%20chunk&uploadType=resumable [x-upload-content-length: 614400] (0 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session4 [content-range: bytes 0-262143/614400] (262144 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session4 [content-range: bytes */*] (0 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session4 [content-range: bytes 0-262143/614400] (262144 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session4 [content-range: bytes 262144-524287/614400] (262144 bytes)
-  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session4 [content-range: bytes 524288-614399/614400] [x-goog-hash: crc32c=yKbFcQ==] (90112 bytes)
-  -> 503 on a chunk: 614400 bytes, crc32c yKbFcQ==; stored data equal
+  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session4 [content-range: bytes 524288-614399/614400] [x-goog-hash: crc32c=LLV/wA==] (90112 bytes)
+  -> 503 on a chunk: 614400 bytes, crc32c LLV/wA==; stored data equal
 == resumable upload, 308 with a shorter Range
   POST /resumable/upload/storage/v1/b/b/o?name=308%20with%20a%20shorter%20Range&uploadType=resumable [x-upload-content-length: 614400] (0 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session5 [content-range: bytes 0-262143/614400] (262144 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session5 [content-range: bytes 100000-362143/614400] (262144 bytes)
-  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session5 [content-range: bytes 362144-614399/614400] [x-goog-hash: crc32c=zZ0IDA==] (252256 bytes)
-  -> 308 with a shorter Range: 614400 bytes, crc32c zZ0IDA==; stored data equal
+  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session5 [content-range: bytes 362144-614399/614400] [x-goog-hash: crc32c=iDjuag==] (252256 bytes)
+  -> 308 with a shorter Range: 614400 bytes, crc32c iDjuag==; stored data equal
 == resumable upload, lost final response
   POST /resumable/upload/storage/v1/b/b/o?name=lost%20final%20response&uploadType=resumable [x-upload-content-length: 614400] (0 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session6 [content-range: bytes 0-262143/614400] (262144 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session6 [content-range: bytes 262144-524287/614400] (262144 bytes)
-  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session6 [content-range: bytes 524288-614399/614400] [x-goog-hash: crc32c=ZiV0Zg==] (90112 bytes)
+  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session6 [content-range: bytes 524288-614399/614400] [x-goog-hash: crc32c=CTfHPw==] (90112 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session6 [content-range: bytes */*] (0 bytes)
-  -> lost final response: 614400 bytes, crc32c ZiV0Zg==; stored data equal
+  -> lost final response: 614400 bytes, crc32c CTfHPw==; stored data equal
 == resumable upload, real 308s, without X-GUploader-No-308
   POST /resumable/upload/storage/v1/b/b/o?name=real%20308s%2C%20without%20X-GUploader-No-308&uploadType=resumable [x-upload-content-length: 614400] (0 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session7 [content-range: bytes 0-262143/614400] (262144 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session7 [content-range: bytes 1000-263143/614400] (262144 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session7 [content-range: bytes 263144-525287/614400] (262144 bytes)
-  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session7 [content-range: bytes 525288-614399/614400] [x-goog-hash: crc32c=FbyLZg==] (89112 bytes)
-  -> real 308s, without X-GUploader-No-308: 614400 bytes, crc32c FbyLZg==; stored data equal
+  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session7 [content-range: bytes 525288-614399/614400] [x-goog-hash: crc32c=K6Sfug==] (89112 bytes)
+  -> real 308s, without X-GUploader-No-308: 614400 bytes, crc32c K6Sfug==; stored data equal
 == resumable upload of unknown length (600 KiB)
   POST /resumable/upload/storage/v1/b/b/o?name=600%20KiB&uploadType=resumable (0 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session8 [content-range: bytes 0-262143/*] (262144 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session8 [content-range: bytes 262144-524287/*] (262144 bytes)
-  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session8 [content-range: bytes 524288-614399/614400] [x-goog-hash: crc32c=SeH3oA==] (90112 bytes)
-  -> 600 KiB: 614400 bytes, crc32c SeH3oA==; stored data equal
+  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session8 [content-range: bytes 524288-614399/614400] [x-goog-hash: crc32c=xuLWAg==] (90112 bytes)
+  -> 600 KiB: 614400 bytes, crc32c xuLWAg==; stored data equal
 == resumable upload of unknown length (512 KiB, a multiple of the chunk size)
   POST /resumable/upload/storage/v1/b/b/o?name=512%20KiB%2C%20a%20multiple%20of%20the%20chunk%20size&uploadType=resumable (0 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session9 [content-range: bytes 0-262143/*] (262144 bytes)
-  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session9 [content-range: bytes 262144-524287/524288] [x-goog-hash: crc32c=0U+Wtw==] (262144 bytes)
-  -> 512 KiB, a multiple of the chunk size: 524288 bytes, crc32c 0U+Wtw==; stored data equal
+  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session9 [content-range: bytes 262144-524287/524288] [x-goog-hash: crc32c=gWfq6g==] (262144 bytes)
+  -> 512 KiB, a multiple of the chunk size: 524288 bytes, crc32c gWfq6g==; stored data equal
 == resumable upload of unknown length (empty)
   POST /resumable/upload/storage/v1/b/b/o?name=empty&uploadType=resumable (0 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session10 [content-range: bytes */0] [x-goog-hash: crc32c=AAAAAA==] (0 bytes)
@@ -96,9 +96,9 @@ hello\r\n
   send after 410: HTTP 410 (Not Found)
   send after 404: HTTP 404 (Not Found)
   POST /resumable/upload/storage/v1/b/b/o?name=gone410&uploadType=resumable (0 bytes)
-  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session11 [content-range: bytes 0-999/1000] [x-goog-hash: crc32c=Px5yAA==] (1000 bytes)
+  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session11 [content-range: bytes 0-999/1000] [x-goog-hash: crc32c=eBf7Tg==] (1000 bytes)
   POST /resumable/upload/storage/v1/b/b/o?name=gone404&uploadType=resumable (0 bytes)
-  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session12 [content-range: bytes 0-999/1000] [x-goog-hash: crc32c=Px5yAA==] (1000 bytes)
+  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session12 [content-range: bytes 0-999/1000] [x-goog-hash: crc32c=eBf7Tg==] (1000 bytes)
 == cancel
   status after cancel: HTTP 499 (clientClosedRequest)
   POST /resumable/upload/storage/v1/b/b/o?name=cancelled&uploadType=resumable (0 bytes)
@@ -111,13 +111,13 @@ hello\r\n
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session14 [content-range: bytes */*] (0 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session14 [content-range: bytes 262144-524287/716800] (262144 bytes)
   PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session14 [content-range: bytes 524288-716799/716800] (192512 bytes)
-  -> resumed: 716800 bytes, crc32c btMFDQ==; stored data equal
+  -> resumed: 716800 bytes, crc32c k9Cwvg==; stored data equal
 == checksum of an upload
   simple upload, wrong crc32c answered: checksum mismatch
   resumable upload, wrong crc32c answered: checksum mismatch
   POST /upload/storage/v1/b/b/o?name=badcrc&uploadType=media (100 bytes)
   POST /resumable/upload/storage/v1/b/b/o?name=badcrc2&uploadType=resumable [x-upload-content-length: 100] (0 bytes)
-  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session15 [content-range: bytes 0-99/100] [x-goog-hash: crc32c=E41pZA==] (100 bytes)
+  PUT /resumable/upload/storage/v1/b/b/o?uploadType=resumable&upload_id=session15 [content-range: bytes 0-99/100] [x-goog-hash: crc32c=rCOzzA==] (100 bytes)
 == limits
   more than maxSize: Invalid_argument: Gcloud_media: 11 bytes exceed the method's maximum size (10)
   chunk size not a multiple of 256 KiB: Invalid_argument: Gcloud_media: chunk size 100000 is not a positive multiple of 256 KiB
@@ -126,7 +126,7 @@ hello\r\n
   base URL overridden (an emulator): POST:true PUT:false
   session on the API's host: POST:true PUT:true
 == download, whole
-  status 200, size 307200, crc32c OTHTcA== (matches), generation 1018, transcoded false
+  status 200, size 307200, crc32c ywhpaA== (matches), generation 1018, transcoded false
   download_to: 307200 bytes, equal
   the runner's stream: 307200 bytes, equal
   GET /storage/v1/b/b/o/obj?alt=media (0 bytes)

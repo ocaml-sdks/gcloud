@@ -9,4 +9,5 @@
   mirage-crypto-pk
   mirage-crypto-rng
   mirage-crypto-rng.unix
+  threads.posix
   x509))

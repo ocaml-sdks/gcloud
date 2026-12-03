@@ -17,7 +17,7 @@ type t = {
   handler : (request -> response) Atomic.t;
   log : request list Atomic.t;
   stopping : bool Atomic.t;
-  mutable domain : unit Domain.t option;
+  mutable thread : Thread.t option;
 }
 
 let json ?(status = 200) ?(headers = []) body =
@@ -143,7 +143,7 @@ let start () =
       handler = Atomic.make (fun _ -> { status = 404; headers = []; body = "" });
       log = Atomic.make [];
       stopping = Atomic.make false;
-      domain = None;
+      thread = None;
     }
   in
   let loop () =
@@ -157,7 +157,7 @@ let start () =
       | exception Unix.Unix_error _ -> ()
     done
   in
-  t.domain <- Some (Domain.spawn loop);
+  t.thread <- Some (Thread.create loop ());
   t
 
 let address t = Printf.sprintf "127.0.0.1:%d" t.port
@@ -173,5 +173,5 @@ let stop t =
      Unix.connect s (Unix.ADDR_INET (Unix.inet_addr_loopback, t.port));
      Unix.close s
    with Unix.Unix_error _ -> ());
-  Option.iter Domain.join t.domain;
+  Option.iter Thread.join t.thread;
   Unix.close t.socket

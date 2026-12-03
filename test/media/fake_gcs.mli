@@ -8,7 +8,7 @@
     them, versioning, a [crc32c] in the metadata checked, and IAM
     Credentials' signBlob (the "signature" is the MD5 of the base64
     payload). One connection at a time, each closed after its response, on
-    an ephemeral port of 127.0.0.1, in a domain of its own. *)
+    an ephemeral port of 127.0.0.1, in a thread of its own. *)
 
 type t
 

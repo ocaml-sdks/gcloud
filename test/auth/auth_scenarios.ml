@@ -90,6 +90,21 @@ let jwt_parts jwt =
 
 let form_value v = List.assoc_opt v
 
+(* Filename.temp_dir is OCaml 5.1's. *)
+let temp_dir prefix =
+  let rnd = Random.State.make_self_init () in
+  let rec go n =
+    let d =
+      Filename.concat
+        (Filename.get_temp_dir_name ())
+        (Printf.sprintf "%s%06x" prefix (Random.State.bits rnd land 0xffffff))
+    in
+    match Sys.mkdir d 0o700 with
+    | () -> d
+    | exception Sys_error _ when n < 100 -> go (n + 1)
+  in
+  go 0
+
 module Make (R : RUNNER) = struct
   open R
 
@@ -1344,7 +1359,7 @@ module Make (R : RUNNER) = struct
 
   let main s =
     server := Some s;
-    tmp := Filename.temp_dir "gcloud-auth-test" "";
+    tmp := temp_dir "gcloud-auth-test";
     List.fold_left
       (fun acc scenario ->
         let* () = acc in

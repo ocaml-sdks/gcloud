@@ -79,10 +79,12 @@ type t = {
   mutable next_id : int;
   mutable next_generation : int;
   stopping : bool Atomic.t;
-  mutable domain : unit Domain.t option;
+  mutable thread : Thread.t option;
 }
 
-let locked t f = Mutex.protect t.lock f
+let locked t f =
+  Mutex.lock t.lock;
+  Fun.protect ~finally:(fun () -> Mutex.unlock t.lock) f
 
 let take_fault t p =
   let rec go acc = function
@@ -1308,7 +1310,7 @@ let start () =
       next_id = 0;
       next_generation = 1000;
       stopping = Atomic.make false;
-      domain = None;
+      thread = None;
     }
   in
   let loop () =
@@ -1321,7 +1323,7 @@ let start () =
       | exception Unix.Unix_error _ -> ()
     done
   in
-  t.domain <- Some (Domain.spawn loop);
+  t.thread <- Some (Thread.create loop ());
   t
 
 let stop t =
@@ -1331,7 +1333,7 @@ let stop t =
      Unix.connect s (Unix.ADDR_INET (Unix.inet_addr_loopback, t.port));
      Unix.close s
    with Unix.Unix_error _ -> ());
-  Option.iter Domain.join t.domain;
+  Option.iter Thread.join t.thread;
   Unix.close t.socket
 
 let inject t f = locked t (fun () -> t.faults <- t.faults @ [ f ])

@@ -1,8 +1,13 @@
+(* The threads library's Mutex on OCaml 4.14 (native code only, as this
+   library: Mirage_crypto_rng_unix). *)
 let rng_mutex = Mutex.create ()
 
 (* Mirage_crypto_rng.generate raises when no generator is set. *)
 let seed_rng () =
-  Mutex.protect rng_mutex (fun () ->
+  Mutex.lock rng_mutex;
+  Fun.protect
+    ~finally:(fun () -> Mutex.unlock rng_mutex)
+    (fun () ->
       match Mirage_crypto_rng.generate 1 with
       | _ -> ()
       | exception _ -> Mirage_crypto_rng_unix.use_default ())

@@ -42,7 +42,7 @@ let section f first last =
   List.iter print_endline
     (match drop lines with [] -> [] | l :: r -> l :: take r)
 
-let map l = M.of_list l
+let map l = List.fold_left (fun m (k, v) -> M.add k v m) M.empty l
 
 let time s =
   match Ptime.of_rfc3339 s with Ok (t, _, _) -> t | Error _ -> assert false

@@ -73,7 +73,8 @@ let () =
   print_endline
     "== projects_items.mli: enum modules of parameters (one per parameter \
      whose methods agree on its values, review-gen 4)";
-  In_channel.with_open_bin "projects_items.mli" In_channel.input_lines
+  In_channel.with_open_bin "projects_items.mli" In_channel.input_all
+  |> String.split_on_char '\n'
   |> List.iter (fun l ->
       if
         String.starts_with ~prefix:"module " l

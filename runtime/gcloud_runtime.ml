@@ -273,11 +273,8 @@ module Endpoint = struct
   }
 
   let registry : (string, api) Hashtbl.t = Hashtbl.create 16
-  let lock = Mutex.create ()
-
-  let locked f =
-    Mutex.lock lock;
-    Fun.protect ~finally:(fun () -> Mutex.unlock lock) f
+  let lock = Compat.lock ()
+  let locked f = Compat.locked lock f
 
   (* Versions of one API share a root URL: their endpoints are merged. *)
   let register a =

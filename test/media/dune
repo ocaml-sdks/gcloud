@@ -5,7 +5,13 @@
 (library
  (name fake_gcs)
  (modules fake_gcs)
- (libraries gcloud.media gcloud.runtime jsont jsont.bytesrw unix))
+ (libraries
+  gcloud.media
+  gcloud.runtime
+  jsont
+  jsont.bytesrw
+  threads.posix
+  unix))
 
 (library
  (name media_scenarios)

@@ -669,11 +669,10 @@ module Make (R : RUNNER) = struct
                      (C.Firewall_params.patch
                         ~resource_manager_tags:
                           (Some
-                             (G.String_map.of_list
-                                [
-                                  ("tagKeys/1", None);
-                                  ("tagKeys/2", Some "tagValues/3");
-                                ]))
+                             (G.String_map.empty
+                             |> G.String_map.add "tagKeys/1" None
+                             |> G.String_map.add "tagKeys/2"
+                                  (Some "tagValues/3")))
                         ()))
                 ())
            ())

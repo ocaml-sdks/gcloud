@@ -1,12 +1,14 @@
-(* gcloud-gen [--no-dune] [--pages FILE] [--annotations DIR] DISCOVERY.json
-   OUTDIR LIBRARY PUBLIC_NAME: one library for an API version, with one
-   module per schema (Gcloud_pubsub_v1.Topic) and one per resource, nested
-   as the resources are (Gcloud_pubsub_v1.Projects.Topics), and its dune
-   file (unless --no-dune: in a dune rule). FILE gives the items member of
+(* gcloud-gen [--no-dune] [--pages FILE] [--annotations DIR] [--merge-patch]
+   DISCOVERY.json OUTDIR LIBRARY PUBLIC_NAME: one library for an API
+   version, with one module per schema (Gcloud_pubsub_v1.Topic) and one per
+   resource, nested as the resources are (Gcloud_pubsub_v1.Projects.Topics),
+   and its dune file (unless --no-dune: in a dune rule). FILE gives the items member of
    the paginated methods the rule does not resolve (gen/pages.json); DIR
    the result types of long-running operations and the presence of members
    (gen/annotations, API.VERSION.json); without either, those installed
-   with gcloud-gen (or in $GCLOUD_GEN_DATA). Prints what was not generated.
+   with gcloud-gen (or in $GCLOUD_GEN_DATA). --merge-patch: the API's PATCH
+   methods are merge patches, as those of Profile_google.merge_patch.
+   Prints what was not generated.
 
    gcloud-gen [options] --dune-inc DISCOVERY.json LIBRARY: the dune stanzas
    generating and building that library in a user's project

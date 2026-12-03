@@ -16,7 +16,9 @@ operations, the proto3 presence of members) of the 311 preferred versions,
 googleapis's protos. A document of another version or date still
 generates: where an annotation does not match, the member is an option or
 the operation's result is JSON. `--pages FILE` and `--annotations DIR`
-replace them, `GCLOUD_GEN_DATA` moves them.
+replace them, `GCLOUD_GEN_DATA` moves them. `--merge-patch` gives an API
+missing from the generator's list the patch constructors of merge patches
+(`generated-api.md`, "Patches").
 
 ## In a dune project
 

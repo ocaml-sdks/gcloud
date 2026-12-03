@@ -7,15 +7,11 @@ does not exist yet.
 
 ## Before the release
 
-1. **Patch constructors** (decided 2026-12-03, PLAN 6.6): a generated patch
-   constructor per schema used as a PATCH body (`?field:'a option`:
-   omitted, left as is; `None`, set to `null`; `Some v`, set; map members
-   with optional values; nested objects their own patch type), taken by
-   the PATCH methods; the records for reading unchanged;
-   `Gcloud_runtime.with_nulls` kept as an escape hatch. Then rewrite the
-   short "Removing members in a patch" section of `doc/generated-api.md`
-   (and `doc/examples/generated_api.ml`'s `nulls` region) and the
-   `CHANGES.md` line.
+1. **Patch constructors** (decided 2026-12-03, PLAN 6.6): done on branch
+   `patch-constructors` (`dev/notes/patch-constructors.md`): generated per
+   schema used as a merge-patch body, taken by those PATCH methods; the
+   guide's "Patches" section and `CHANGES.md` rewritten; the Storage
+   layer's interface unchanged. To merge.
 2. Decide the open questions below; apply the answers (`gen/apis`,
    `dune-project`, names).
 3. With the patch work merged: `dune build`, `dune test`, `dune build @doc`
@@ -72,7 +68,8 @@ None before openapi-gen: every package depends on `openapi-runtime`
   `-pubsub`, `-secretmanager`, `-bigquery`, `-logging`, `-iamcredentials`,
   `-sts`, `-iam`, `-cloudresourcemanager`, `-run`, `-discovery`);
 - with the patch constructors in: everything else, the service layers
-  included (`gcloud-services*`: their interfaces would change with them);
+  included (`gcloud-services*`; the constructors did not change their
+  interfaces, only the Storage layer's implementation);
 - to discuss with opam-repository's maintainers: `gcloud-api-compute`
   (90 MB installed, 250,000 lines; a minute of CPU to build), and the
   weekly regeneration (a release of every API package for each spec

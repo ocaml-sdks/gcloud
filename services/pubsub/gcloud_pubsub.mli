@@ -16,8 +16,8 @@
     empty; lease extensions, acks and nacks are separate requests (batched
     here); and exactly-once delivery confirms acks through error details
     rather than stream responses. Throughput per subscriber loop is bounded
-    by one pull in flight at a time (enough for thousands of small
-    messages a second; run several loops for more).
+    by one pull in flight at a time (live: 300 small messages received in
+    about 6 s, in 3 pulls; run several loops for more).
 
     {b Delivery.} At least once: a message is redelivered if it is not
     acknowledged before its deadline, if it is nacked, or if an ack is lost;
@@ -100,6 +100,7 @@ type message = {
 (** A message received. *)
 
 val message_of_raw : V1.Received_message.t -> message
+(** A received message, from the generated value. *)
 
 (** Why the server refused an ack id, with exactly-once delivery: an error
     whose [ErrorInfo] has reason [EXACTLY_ONCE_ACKID_FAILURE] and, as
@@ -164,6 +165,7 @@ module Batching : sig
   }
 
   val default : settings
+  (** Count 100, 1 MB, 10 ms, 10 requests, 100 MB held. *)
 
   type 'a t
   (** Messages of type ['a] (with whatever the caller needs to answer
@@ -176,6 +178,7 @@ module Batching : sig
   }
 
   val create : settings -> 'a t
+  (** No batch yet. *)
 
   type added =
     | Added of { timer : int option }
@@ -184,6 +187,8 @@ module Batching : sig
     | Refused of exn  (** [Paused key] or [Overflow]: not added. *)
 
   val add : 'a t -> key:string -> size:int -> 'a -> added
+  (** Add a message of an ordering key ([""]: none), of [size] bytes
+      ({!Gcloud_pubsub.size}), cutting the key's batch if full. *)
 
   val expire : 'a t -> key:string -> int -> unit
   (** The batch [id] of [key] is cut, if it is still open. *)
@@ -204,6 +209,7 @@ module Batching : sig
   (** Accept messages of a paused key again. *)
 
   val paused : 'a t -> string -> bool
+  (** Whether the key is paused. *)
 
   val idle : 'a t -> bool
   (** Nothing waiting, open or in flight. *)
@@ -237,13 +243,16 @@ module type RUNNER = sig
       [Eio.Promise.or_exn], [('a, exn) result Deferred.t]. *)
 
   type 'a resolver
+  (** Fulfils or fails a promise. *)
 
   val promise : unit -> 'a promise * 'a resolver
+  (** A pending promise and its resolver. *)
 
   val resolve : 'a resolver -> ('a, exn) result -> unit
   (** Once; later calls are ignored. *)
 
   val await : 'a promise -> 'a io
+  (** The value of a promise (fails with its exception). *)
 
   type scope
   (** Where tasks run: an [Eio.Switch.t]; nothing with Lwt and Async. *)
@@ -253,6 +262,7 @@ module type RUNNER = sig
       starts tasks takes their scope. *)
 
   val scoped : (scope -> 'a) -> 'a scoped
+  (** [scoped f]: what takes the scope and calls [f] with it. *)
 
   val spawn : scope -> (unit -> unit io) -> unit
   (** Run a task concurrently (it fails with nothing: the layer catches its
@@ -302,7 +312,10 @@ module type S = sig
       [ALREADY_EXISTS]. *)
 
   val get_topic : ?project:string -> client -> string -> V1.Topic.t io
+  (** The topic; fails with [NOT_FOUND] ({!Gcloud_pubsub.is_not_found}). *)
+
   val topic_exists : ?project:string -> client -> string -> bool io
+  (** Whether it exists ({!get_topic} not failing with [NOT_FOUND]). *)
 
   val delete_topic : ?project:string -> client -> string -> unit io
   (** Its subscriptions are kept, detached ([topic] is [_deleted-topic_]). *)
@@ -379,9 +392,13 @@ module type S = sig
 
   val get_subscription :
     ?project:string -> client -> string -> V1.Subscription.t io
+  (** The subscription; fails with [NOT_FOUND]. *)
 
   val subscription_exists : ?project:string -> client -> string -> bool io
+  (** Whether it exists. *)
+
   val delete_subscription : ?project:string -> client -> string -> unit io
+  (** Its unacknowledged messages are dropped. *)
 
   val fold_subscriptions :
     ?project:string ->
@@ -390,6 +407,7 @@ module type S = sig
     ('a -> V1.Subscription.t -> 'a io) ->
     'a ->
     'a io
+  (** Fold over the project's subscriptions, a page at a time. *)
 
   val list_subscriptions_op :
     ?project:string ->
@@ -398,6 +416,7 @@ module type S = sig
     (V1.List_subscriptions_response.t, V1.Subscription.t) Gcloud_runtime.Page.t
     Gcloud_runtime.op
     io
+  (** The first page's request, for the runners' [items]. *)
 
   val seek_to_time : ?project:string -> client -> string -> Ptime.t -> unit io
   (** Mark as acknowledged the messages published before the time, and as
@@ -419,6 +438,7 @@ module type S = sig
   (** Set the subscription's acknowledgement state to the snapshot's. *)
 
   val delete_snapshot : ?project:string -> client -> string -> unit io
+  (** Delete a snapshot. *)
 
   val fold_snapshots :
     ?project:string ->
@@ -427,6 +447,7 @@ module type S = sig
     ('a -> V1.Snapshot.t -> 'a io) ->
     'a ->
     'a io
+  (** Fold over the project's snapshots, a page at a time. *)
 
   (** {1 Publishing} *)
 
@@ -574,9 +595,15 @@ module type S = sig
       max_lease : float;  (** Seconds (default 3,600). *)
       ack_delay : float;  (** Seconds acks wait for others (default 0.1). *)
       nack_on_error : bool;  (** Default [true]. *)
+      pull_timeout : float;
+          (** Seconds a pull may take (default 90): the server waits about
+              20 s before answering that there are no messages. *)
     }
 
     val default : settings
+    (** 1,000 messages, 100 MiB, 10 handlers, pulls of 100 messages
+        and at most 90 s, leases of 60 s for at most 3,600 s, acks after
+        0.1 s, nack on error. *)
 
     (** What a loop reports as it goes ([on_event]). *)
     type event =
@@ -623,6 +650,7 @@ module type S = sig
         that stopped it otherwise. *)
 
     val stats : t -> stats
+    (** Counts since {!start}. *)
 
     val running : t -> int
     (** Handlers running now. *)

@@ -466,6 +466,7 @@ module Make (P : T) = struct
       max_lease;
       ack_delay = 0.1;
       nack_on_error;
+      pull_timeout = 90.;
     }
 
   let publish_n ?(key = fun _ -> "") n =
@@ -714,6 +715,56 @@ module Make (P : T) = struct
               | Transient s -> "transient " ^ s
               | Other_failure s -> "other " ^ s)
             f));
+    pr "== subscriber: exactly-once, transient refusals";
+    let* () = setup ~exactly_once:true () in
+    let* () = publish_n 2 in
+    (model ()).F.transient_acks <- 1;
+    let* ms = P.pull c "s" ~max_messages:1 in
+    let* f = P.ack c "s" (List.map (fun (m : Ps.message) -> m.ack_id) ms) in
+    pr "ack refused: %s"
+      (String.concat ", "
+         (List.map
+            (fun (_, f) ->
+              match f with
+              | Ps.Transient s -> "Transient " ^ s
+              | Invalid_ack_id -> "Invalid_ack_id"
+              | Other_failure s -> "Other " ^ s)
+            f));
+    let* _ = P.nack c "s" (List.map (fun (m : Ps.message) -> m.ack_id) ms) in
+    (model ()).F.transient_acks <- 2;
+    events := [];
+    start_clock ();
+    let s = P.use (P.Subscriber.start ~on_event c "s" (fun _ -> P.return ())) in
+    let* () = until (fun () -> (P.Subscriber.stats s).acked = 2) in
+    let* () = P.Subscriber.stop s in
+    pr
+      "2 messages, the first 2 acks refused as transient: %s; acked by %.1f s; \
+       events %d; unacked %d"
+      (stats_line (P.Subscriber.stats s))
+      (elapsed ()) (List.length !events)
+      (F.unacked (model ()) "projects/p/subscriptions/s");
+    pr "== subscriber: a lease extension failing";
+    let* () = setup ~ack_deadline:10 () in
+    let* () = publish_n 1 in
+    (model ()).F.modack_fails <- 1;
+    events := [];
+    let got = ref 0 in
+    let s =
+      P.use
+        (P.Subscriber.start ~on_event c "s" (fun _ ->
+             incr got;
+             P.sleep 20.))
+    in
+    let* () = until (fun () -> (P.Subscriber.stats s).handled >= 1) in
+    let* () = P.Subscriber.stop s in
+    pr
+      "a 20 s handler, the first extension failing: delivered %d time(s); \
+       request failures %d; %s"
+      !got
+      (count_events (function
+        | P.Subscriber.Ack_request_failed _ -> true
+        | _ -> false))
+      (stats_line (P.Subscriber.stats s));
     pr "== subscriber: pull failures";
     let* () = setup () in
     let* () = publish_n 3 in

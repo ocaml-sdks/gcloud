@@ -19,18 +19,11 @@
  (package gcloud-services-lwt)
  (libraries ps_scenarios gcloud-services.pubsub lwt))
 
-; Eio_mock traces each step of its clock on stderr, from its scheduler
-; (out of reach of a traceln binding).
-
 (test
  (name virtual_eio)
  (modules virtual_eio)
  (package gcloud-services-eio)
- (libraries ps_scenarios gcloud-services.pubsub eio eio.mock)
- (action
-  (with-stderr-to
-   %{null}
-   (run %{test}))))
+ (libraries ps_scenarios gcloud-services.pubsub eio eio.mock unix))
 
 (library
  (name ps_http)
@@ -86,3 +79,9 @@
   async_kernel
   async_unix
   core))
+
+(test
+ (name test_batching)
+ (modules test_batching)
+ (package gcloud-services)
+ (libraries gcloud-services.pubsub))

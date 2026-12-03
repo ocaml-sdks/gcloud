@@ -56,6 +56,9 @@ module S = Ps_scenarios.Scenarios.Make (struct
 end)
 
 let () =
+  (* Eio_mock traces each step of its clock on stderr, from its scheduler
+     (out of reach of a traceln binding). *)
+  Unix.dup2 (Unix.openfile "/dev/null" [ Unix.O_WRONLY ] 0) Unix.stderr;
   Eio_mock.Backend.run_full (fun env ->
       clock := Some (env#clock :> float Eio.Time.clock_ty Eio.Resource.t);
       List.iter

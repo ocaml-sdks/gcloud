@@ -34,6 +34,10 @@ type t = {
   mutable failing_key : string option;
       (** Publishes of this key fail with 500. *)
   mutable pull_fails : int;  (** The next pulls fail with 503. *)
+  mutable transient_acks : int;
+      (** The next acks on an exactly-once subscription are refused as
+          transient, for every id. *)
+  mutable modack_fails : int;  (** The next lease extensions fail with 503. *)
   mutable publishes : (string * int) list;
       (** Key and size of each publish request, last first. *)
   mutable pulls : int;
@@ -55,6 +59,8 @@ let create () =
     publish_fails = 0;
     failing_key = None;
     pull_fails = 0;
+    transient_acks = 0;
+    modack_fails = 0;
     publishes = [];
     pulls = 0;
     max_pull = 0;
@@ -81,15 +87,12 @@ let not_found () = error 404 "Resource not found" "NOT_FOUND"
 let ok_empty = (200, "{}")
 
 (* The body of a refused exactly-once ack, as seen live. *)
-let eo_failure ids =
+let eo_failure ?(why = "PERMANENT_FAILURE_INVALID_ACK_ID") ids =
   ( 400,
     Printf.sprintf
       {|{"error":{"code":400,"message":"Some acknowledgement ids in the request were invalid.","status":"INVALID_ARGUMENT","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"EXACTLY_ONCE_ACKID_FAILURE","domain":"pubsub.googleapis.com","metadata":{%s}}]}}|}
       (String.concat ","
-         (List.map
-            (fun id ->
-              Printf.sprintf {|"%s":"PERMANENT_FAILURE_INVALID_ACK_ID"|} id)
-            ids)) )
+         (List.map (fun id -> Printf.sprintf {|"%s":"%s"|} id why) ids)) )
 
 (* Pages of [pageSize] (default all); the token is the next index. *)
 let page query member to_json items =
@@ -301,17 +304,26 @@ let handle t ~now ~meth ~path ~query ~body =
           | "POST", "pull" -> pull t s (decode V1.Pull_request.jsont body) now
           | "POST", "acknowledge" ->
               let r = decode V1.Acknowledge_request.jsont body in
-              leases s r.ack_ids now (fun m ->
-                  t.acks <- t.acks + 1;
-                  m.acked <- true)
+              if s.config.enable_exactly_once_delivery && t.transient_acks > 0
+              then (
+                t.transient_acks <- t.transient_acks - 1;
+                eo_failure ~why:"TRANSIENT_FAILURE_UNORDERED_ACK_ID" r.ack_ids)
+              else
+                leases s r.ack_ids now (fun m ->
+                    t.acks <- t.acks + 1;
+                    m.acked <- true)
           | "POST", "modifyAckDeadline" ->
               let r = decode V1.Modify_ack_deadline_request.jsont body in
               t.modacks <-
                 (r.ack_deadline_seconds, List.length r.ack_ids) :: t.modacks;
-              leases s r.ack_ids now (fun m ->
-                  m.lease_until <-
-                    (if r.ack_deadline_seconds = 0 then neg_infinity
-                     else now +. float r.ack_deadline_seconds))
+              if r.ack_deadline_seconds > 0 && t.modack_fails > 0 then (
+                t.modack_fails <- t.modack_fails - 1;
+                error 503 "unavailable" "UNAVAILABLE")
+              else
+                leases s r.ack_ids now (fun m ->
+                    m.lease_until <-
+                      (if r.ack_deadline_seconds = 0 then neg_infinity
+                       else now +. float r.ack_deadline_seconds))
           | "POST", "seek" -> (
               let r = decode V1.Seek_request.jsont body in
               match (r.time, r.snapshot) with

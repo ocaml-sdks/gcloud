@@ -275,13 +275,13 @@ struct
     check_literals r;
     pr "  (with ISO 8601 timestamps)";
     (* Sub-microsecond intervals: kept or refused? *)
-    let* r =
+    let* iv =
       attempt (fun () ->
           query "SELECT INTERVAL '0:0:0.123456789' HOUR TO SECOND AS iv")
     in
-    (match r with
-    | Ok r -> (
-        match r.page.rows with
+    (match iv with
+    | Ok q -> (
+        match q.page.rows with
         | [ row ] ->
             pr "  INTERVAL '0:0:0.123456789' reads as %s"
               (Format.asprintf "%a" B.Value.pp

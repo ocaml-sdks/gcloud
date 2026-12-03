@@ -939,7 +939,12 @@ module Make (R : RUNNER) = struct
 
   let list_logs ?project t =
     let* project = resolve ?project t in
-    H.all t.client (V2.Projects.Logs.list ~parent:("projects/" ^ project) ())
+    if project = "" || dot_segment project || String.contains project '/' then
+      R.fail
+        (Invalid_argument
+           (Printf.sprintf "Gcloud_logging.list_logs: project %S" project))
+    else
+      H.all t.client (V2.Projects.Logs.list ~parent:("projects/" ^ project) ())
 
   let delete_log ?project t id =
     let* project = resolve ?project t in

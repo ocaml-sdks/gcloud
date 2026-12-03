@@ -24,6 +24,9 @@ let () =
         let publish_one ~project c t =
           ignore (Gcloud_pubsub_eio.publish_one ~project c t "x")
 
+        let list_topics ~project c =
+          Gcloud_pubsub_eio.fold_topics ~project c (fun () _ -> ()) ()
+
         let object_delete c ~bucket ~name =
           Gcloud_storage_eio.Objects.delete c ~bucket ~name
 

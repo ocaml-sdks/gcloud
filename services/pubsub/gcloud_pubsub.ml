@@ -5,8 +5,31 @@ module G = Gcloud_runtime
 
 let is_full name = String.starts_with ~prefix:"projects/" name
 
+(* Ids come from callers: one with a '/', or a full name with a "." or
+   ".." segment, would name another resource once the path is resolved
+   (curl and fetch remove dot segments; review 2, finding 3). *)
+let check_full name =
+  if List.exists (fun s -> s = "." || s = "..") (String.split_on_char '/' name)
+  then
+    invalid_arg
+      (Printf.sprintf "Gcloud_pubsub: %S: a name without . or .. segments" name)
+
+let check_id ~what id =
+  if id = "" || id = "." || id = ".." || String.contains id '/' then
+    invalid_arg
+      (Printf.sprintf
+         "Gcloud_pubsub: %S is not a %s id (not empty, no /, not . nor ..; a \
+          full name starts with projects/)"
+         id what)
+
 let name kind ~project id =
-  if is_full id then id else Printf.sprintf "projects/%s/%s/%s" project kind id
+  if is_full id then (
+    check_full id;
+    id)
+  else (
+    check_id ~what:"project" project;
+    check_id ~what:(String.sub kind 0 (String.length kind - 1)) id;
+    Printf.sprintf "projects/%s/%s/%s" project kind id)
 
 let topic_name = name "topics"
 let subscription_name = name "subscriptions"
@@ -543,10 +566,11 @@ module Make (R : RUNNER) = struct
                  "Gcloud_pubsub: no project given, and the client knows none"))
 
   let resolve ?project:p client f id =
-    if is_full id then R.return id
+    if is_full id then
+      match check_full id with () -> R.return id | exception e -> R.fail e
     else
       let* project = project ?project:p client in
-      R.return (f ~project id)
+      match f ~project id with n -> R.return n | exception e -> R.fail e
 
   let rec iter f = function
     | [] -> R.return ()

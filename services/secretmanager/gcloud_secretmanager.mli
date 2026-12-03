@@ -37,7 +37,11 @@ module V1 = Gcloud_secretmanager_v1
 
 val secret_name : ?location:string -> project:string -> string -> string
 (** [projects/P/secrets/S], or [projects/P/locations/L/secrets/S] with
-    [location]. A full name is returned as is. *)
+    [location]. A full name is returned as is. Raises [Invalid_argument]
+    if an id (project, location, secret) is empty, has a [/] or is [.] or
+    [..], or a full name has a [.] or [..] segment: it would name another
+    resource once the request's path is resolved (the operations fail with
+    it, before any request; versions likewise). *)
 
 val version_name : string -> string -> string
 (** [version_name secret v]: [SECRET/versions/V]; a full version name [v]

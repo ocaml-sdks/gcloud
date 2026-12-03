@@ -4,6 +4,24 @@
 
 include Openapi_runtime
 
+(* Review 2, finding 3: a path parameter "." or "..", whatever its
+   encoding, is resolved by curl and fetch (and by the server, sent raw by
+   Eio) against the rest of the path, naming another resource. Refused
+   here until the pinned openapi-runtime refuses it (ec58257). *)
+let check_dot_segment ~what seg =
+  if seg = "." || seg = ".." then
+    invalid_arg (Printf.sprintf "%s: %S is not a valid path segment" what seg)
+
+let path_segment s =
+  check_dot_segment ~what:"Gcloud_runtime.path_segment" s;
+  Openapi_runtime.path_segment s
+
+let path_reserved s =
+  List.iter
+    (check_dot_segment ~what:"Gcloud_runtime.path_reserved")
+    (String.split_on_char '/' s);
+  Openapi_runtime.path_reserved s
+
 type auth = Anonymous | Api_key of string | Bearer of string
 
 (* "%%VERSION_NUM%%" is replaced by dune subst in releases. *)

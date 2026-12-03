@@ -3,16 +3,45 @@ module G = Gcloud_runtime
 
 let is_full name = String.starts_with ~prefix:"projects/" name
 
+(* Ids come from callers: one with a '/', or a full name with a "." or
+   ".." segment, would name another resource once the path is resolved
+   (curl and fetch remove dot segments; review 2, finding 3). *)
+let check_full name =
+  if List.exists (fun s -> s = "." || s = "..") (String.split_on_char '/' name)
+  then
+    invalid_arg
+      (Printf.sprintf
+         "Gcloud_secretmanager: %S: a name without . or .. segments" name)
+
+let check_id ~what id =
+  if id = "" || id = "." || id = ".." || String.contains id '/' then
+    invalid_arg
+      (Printf.sprintf
+         "Gcloud_secretmanager: %S is not a %s id (not empty, no /, not . nor \
+          ..; a full name starts with projects/)"
+         id what)
+
 let secret_name ?location ~project id =
-  if is_full id then id
-  else
+  if is_full id then (
+    check_full id;
+    id)
+  else (
+    check_id ~what:"project" project;
+    Option.iter (check_id ~what:"location") location;
+    check_id ~what:"secret" id;
     match location with
     | None -> Printf.sprintf "projects/%s/secrets/%s" project id
     | Some l ->
-        Printf.sprintf "projects/%s/locations/%s/secrets/%s" project l id
+        Printf.sprintf "projects/%s/locations/%s/secrets/%s" project l id)
 
 let version_name secret v =
-  if is_full v then v else Printf.sprintf "%s/versions/%s" secret v
+  if is_full v then (
+    check_full v;
+    v)
+  else (
+    check_full secret;
+    check_id ~what:"version" v;
+    Printf.sprintf "%s/versions/%s" secret v)
 
 let location_of_name name =
   match String.split_on_char '/' name with
@@ -219,20 +248,24 @@ module Make (R : RUNNER) = struct
                  "Gcloud_secretmanager: no project given, and the client knows \
                   none"))
 
+  let guard f = match f () with v -> R.return v | exception e -> R.fail e
+
   let resolve ?project:p ?location client id =
-    if is_full id then R.return id
+    if is_full id then guard (fun () -> secret_name ~project:"" id)
     else
       let* project = project ?project:p client in
-      R.return (secret_name ?location ~project id)
+      guard (fun () -> secret_name ?location ~project id)
 
   (* The parent of a list or create: [projects/P] or
      [projects/P/locations/L]. *)
   let parent ?project:p ?location client =
     let* project = project ?project:p client in
-    R.return
-      (match location with
-      | None -> "projects/" ^ project
-      | Some l -> Printf.sprintf "projects/%s/locations/%s" project l)
+    guard (fun () ->
+        check_id ~what:"project" project;
+        Option.iter (check_id ~what:"location") location;
+        match location with
+        | None -> "projects/" ^ project
+        | Some l -> Printf.sprintf "projects/%s/locations/%s" project l)
 
   let run ?idempotent client op = R.run ?idempotent client op
   let string_map l = G.String_map.of_seq (List.to_seq l)
@@ -353,7 +386,7 @@ module Make (R : RUNNER) = struct
 
   let access ?project ?location ?(version = "latest") client id =
     let* secret = resolve ?project ?location client id in
-    let name = version_name secret version in
+    let* name = guard (fun () -> version_name secret version) in
     let* r = run client (Versions.access ~name ()) in
     let data, crc =
       match r.payload with
@@ -377,12 +410,12 @@ module Make (R : RUNNER) = struct
 
   let get_version ?project ?location ?(version = "latest") client id =
     let* secret = resolve ?project ?location client id in
-    let name = version_name secret version in
+    let* name = guard (fun () -> version_name secret version) in
     run client (Versions.get ~name ())
 
   let state_change op ?project ?location ?(etag = "") client id version =
     let* secret = resolve ?project ?location client id in
-    let name = version_name secret version in
+    let* name = guard (fun () -> version_name secret version) in
     run ~idempotent:true client (op ~name ~etag)
 
   let enable_version =

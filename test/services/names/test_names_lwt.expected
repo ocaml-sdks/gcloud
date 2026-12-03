@@ -1,0 +1,25 @@
+Lwt, Secret Manager get, a secret ../../tenant-b/secrets/db-password:
+  Invalid_argument: Gcloud_secretmanager: "../../tenant-b/secrets/db-password" is not a secret id (not empty, no /, not . nor ..; a full name starts with projects/)
+Lwt, Secret Manager get, a version ../../db-password/versions/latest:
+  Invalid_argument: Gcloud_secretmanager: "../../db-password/versions/latest" is not a version id (not empty, no /, not . nor ..; a full name starts with projects/)
+Lwt, Secret Manager get, a full name with .. segments:
+  Invalid_argument: Gcloud_secretmanager: "projects/tenant-a/secrets/../../tenant-b/secrets/db-password": a name without . or .. segments
+Lwt, Secret Manager get, a project ../tenant-b:
+  Invalid_argument: Gcloud_secretmanager: "../tenant-b" is not a project id (not empty, no /, not . nor ..; a full name starts with projects/)
+Lwt, Pub/Sub publish_one, a topic ../../tenant-b/topics/t:
+  Invalid_argument: Gcloud_pubsub: "../../tenant-b/topics/t" is not a topic id (not empty, no /, not . nor ..; a full name starts with projects/)
+Lwt, Pub/Sub publish_one, a topic ..:
+  Invalid_argument: Gcloud_pubsub: ".." is not a topic id (not empty, no /, not . nor ..; a full name starts with projects/)
+Lwt, Storage Objects.delete, an object ..:
+  Invalid_argument: Gcloud_storage.Objects.delete: an object name is not . nor .. ("..")
+Lwt, Storage Objects.stat, an object .:
+  Invalid_argument: Gcloud_storage.Objects.stat: an object name is not . nor .. (".")
+Lwt, Logging delete_log, a log ..:
+  Invalid_argument: Gcloud_logging.log_name: log id ".."
+Lwt, generated Objects.delete, an object ..:
+  Invalid_argument: Gcloud_runtime.path_segment: ".." is not a valid path segment
+Lwt, generated Versions.access, a name with .. segments:
+  Invalid_argument: Gcloud_runtime.path_reserved: ".." is not a valid path segment
+Lwt, Storage Objects.stat, an object ...a..b/.c (kept):
+  succeeded
+  REQUEST GET /storage/v1/b/my-bucket/o/...a..b%2F.c

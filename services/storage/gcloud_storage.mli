@@ -51,10 +51,16 @@ val check_object_name : string -> (unit, string) result
 (** Storage's rules for object names: 1 to 1024 bytes of valid UTF-8,
     without CR or LF, not [.] nor [..], not starting with
     [.well-known/acme-challenge/]. (Storage also advises against control
-    characters and [#], [\[], [\]], [*], [?]: accepted here.) *)
+    characters and [#], [\[], [\]], [*], [?]: accepted here.) The
+    operations on objects ({!S.Objects}, resumable uploads), {!public_url}
+    and signed URLs check names with it and fail with [Invalid_argument]
+    before any request: an object named [.] or [..] (invalid for Storage)
+    would otherwise be sent as a dot segment, which curl and fetch resolve,
+    [%2E%2E] too, against the bucket's path ([DELETE /storage/v1/b/B/]). *)
 
 val public_url : ?host:string -> bucket:string -> string -> string
-(** [public_url ~bucket name]: [https://storage.googleapis.com/bucket/name]
+(** Raises [Invalid_argument] if [bucket] fails {!check_bucket_name} or
+    [name] {!check_object_name}. [public_url ~bucket name]: [https://storage.googleapis.com/bucket/name]
     (or on [host]), the name percent-encoded, [/] kept. It serves the object
     only if it is readable by [allUsers]; otherwise use {!S.signed_url}. *)
 

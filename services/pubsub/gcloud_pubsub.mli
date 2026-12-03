@@ -46,7 +46,13 @@
 
 module V1 = Gcloud_pubsub_v1
 
-(** {1 Names} *)
+(** {1 Names}
+
+    An id is not empty, has no [/] and is not [.] nor [..]; a full name
+    (from [projects/]) has no [.] nor [..] segment: such names would name
+    another resource once the request's path is resolved. The functions
+    below raise [Invalid_argument] (the operations fail with it, before any
+    request) otherwise. *)
 
 val topic_name : project:string -> string -> string
 (** [projects/P/topics/T]; a full name is returned as is. *)

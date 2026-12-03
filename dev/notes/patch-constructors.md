@@ -163,15 +163,14 @@ A `patch` deriving `updateMask` from the arguments given
   replaces the whole map.
 - Pub/Sub: `updateMask: "labels.a"`: 400, "'labels.a' is not a known Topic
   field. Note that field paths must be of the form 'push_config' rather
-  than 'pushConfig'"; `labels` replaces the map; a member in the mask and
-  absent from the body is cleared (`messageRetentionDuration`).
+  than 'pushConfig'"; `labels` replaces the map. (A camel-case path,
+  `messageRetentionDuration`, was accepted too, despite the message.)
 
 So one map entry cannot be removed through a mask: `~labels:(Some m)`
 would have to send the whole map, read first (a race), and "entries not
 named are unchanged" would not hold. Besides: the mask is a parameter (855
 preferred methods), a member of the request (33: Pub/Sub's three), or
-Firestore's `updateMask.fieldPaths`; spelling differs (Pub/Sub snake case);
-a method without mask means "everything" in some APIs and "what is set" in
+Firestore's `updateMask.fieldPaths`; a method without mask means "everything" in some APIs and "what is set" in
 others; and 890 signatures would change. Field-mask methods keep their
 record and mask, which the presence rule documents (`doc/generated-api.md`).
 
@@ -214,9 +213,15 @@ wall, under other load.
   `patch_of` removing a label, an object's `cacheControl` and a metadata
   key removed; BigQuery, a dataset's label removed beside one set, its
   default expiration removed, `description` and `friendlyName` kept, then
-  cleared with `""`. The Storage layer (`checks/services/storage`):
-  `Buckets.update` and `Objects.update` now build patches. Compute: offline
-  only (the API is not enabled in the check project).
+  cleared with `""`. The Storage layer (`checks/services/storage`, Lwt and
+  Eio): `Buckets.update` and `Objects.update` now build patches.
+- Compute, offline only (the API is not enabled in the check project):
+  `test/io` sends `firewalls.patch` (a member removed, an array, a nested
+  patch, a map entry removed beside one set) and `securityPolicies.patch`
+  (an `updateMask`: a record) through each runner to the fake.
+- Documentary only, not run: Compute's, Cloud SQL's and the Apiary-era
+  APIs' semantics; Storage's ACL, `managedFolders`, `anywhereCaches` and
+  `rapidCaches` patches (the same front end as buckets and objects).
 - Layers: BigQuery's, Pub/Sub's, Secret Manager's and Logging's update
   nothing by merge patch (Secret Manager's `update_labels` uses the mask):
   nothing to convert.

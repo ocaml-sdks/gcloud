@@ -189,6 +189,8 @@ module Batching = struct
         {
           s with
           max_messages = max 1 (min 1000 s.max_messages);
+          (* The API's request limit (review 2, nit). *)
+          max_bytes = max 1 (min 10_000_000 s.max_bytes);
           max_requests = max 1 s.max_requests;
         };
       opened = Hashtbl.create 7;

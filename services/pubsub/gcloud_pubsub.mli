@@ -161,7 +161,8 @@ module Batching : sig
     max_messages : int;
         (** Per request (default 100; the API's limit: 1,000). *)
     max_bytes : int;
-        (** Per request, as {!size} counts (default 1 MB; the API's: 10 MB). *)
+        (** Per request, as {!size} counts (default 1 MB; at most the
+            API's 10 MB). *)
     max_delay : float;
         (** Seconds a message may wait for others (default 0.01). *)
     max_requests : int;  (** Publish requests in flight (default 10). *)

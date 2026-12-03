@@ -18,3 +18,5 @@ p: added
 q: added
 r: refused: Gcloud_pubsub.Overflow: the publisher is full
 idle after all sent: true
+== max_bytes capped at 10 MB
+3 messages of 4 MB, max_bytes 50 MB: [] a,b (8000000 bytes) [] c (4000000 bytes)

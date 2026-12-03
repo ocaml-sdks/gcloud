@@ -1315,11 +1315,27 @@ let quote s =
   Buffer.add_char b '"';
   Buffer.contents b
 
+(* A new directory in the temporary directory (Filename.temp_dir is
+   OCaml 5.1's). *)
+let temp_dir prefix =
+  let rnd = Random.State.make_self_init () in
+  let rec go n =
+    let d =
+      Filename.concat
+        (Filename.get_temp_dir_name ())
+        (Printf.sprintf "%s%06x" prefix (Random.State.bits rnd land 0xffffff))
+    in
+    match Sys.mkdir d 0o700 with
+    | () -> d
+    | exception Sys_error _ when n < 100 -> go (n + 1)
+  in
+  go 0
+
 (* --dune-inc: the dune stanzas that generate and build the library in a
    user's project (a rule with the files as targets, and the library),
    found by generating once into a temporary directory. *)
 let dune_inc ~merge_patch ~pages ~annotations_dir ~names_file ~flags file lib =
-  let tmp = Filename.temp_dir "gcloud-gen" "" in
+  let tmp = temp_dir "gcloud-gen" in
   Fun.protect
     ~finally:(fun () -> rm_rf tmp)
     (fun () ->
@@ -1398,7 +1414,7 @@ let package name dir files =
     \ (name %s)\n\
     \ (synopsis %s)\n\
     \ (description %s)\n\
-    \ (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (jsont (>= 0.4.0))\n\
+    \ (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) (jsont (>= 0.4.0))\n\
     \  (ptime (>= 1.1.0))))\n"
     name
     (quote

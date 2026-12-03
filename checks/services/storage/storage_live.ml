@@ -376,16 +376,22 @@ module Make (R : RUNNER) = struct
   let changes c =
     section "update";
     let* o =
+      St.Objects.update ~cache_control:"no-cache" ~if_metageneration_match:1L c
+        ~bucket ~name:"dir/a.bin" ()
+    in
+    ok "cache control set" (o.cache_control = Some "no-cache");
+    (* Removals: sent as null (Gcloud_runtime.with_nulls). *)
+    let* o =
       St.Objects.update ~content_type:"text/plain" ~cache_control:""
         ~metadata:[ ("a", None); ("n", Some "1") ]
-        ~if_metageneration_match:1L c ~bucket ~name:"dir/a.bin" ()
+        ~if_metageneration_match:2L c ~bucket ~name:"dir/a.bin" ()
     in
     show_obj o;
-    ok "updated"
+    ok "updated, cache control and a metadata entry removed"
       (o.content_type = Some "text/plain"
       && o.cache_control = None
       && o.metadata = [ ("k", "v"); ("n", "1") ]
-      && o.metageneration = 2L);
+      && o.metageneration = 3L);
     let* () =
       expect "update, stale metageneration"
         Gcloud_storage.is_precondition_failed (fun () ->

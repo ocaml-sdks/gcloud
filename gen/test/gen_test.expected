@@ -599,3 +599,14 @@ by name, a location without endpoint: https://byname.googleapis.com/
 universe example.goog: https://example.europe-west1.rep.example.goog/
 universe googleapis.com: https://example.googleapis.com/
 universe, another host: http://localhost:8085/
+== with_nulls
+a label removed, one set: {"labels":{"team":"a","env":null}}
+a label removed, none set: {"labels":{"env":null}}
+a key with a dot: {"labels":{"a.b":null}}
+a scalar cleared: {"name":"n","contentType":null}
+the map itself: {"labels":null}
+the map itself, set: Invalid_argument Gcloud_runtime.with_nulls: labels is set in the body, and sent as null
+a member set: Invalid_argument Gcloud_runtime.with_nulls: labels.team is set in the body, and sent as null
+through a string: Invalid_argument Gcloud_runtime.with_nulls: name.x: name is not an object in the body
+an empty path: Invalid_argument Gcloud_runtime.with_nulls: an empty path
+no body: Invalid_argument Gcloud_runtime.with_nulls: the request has no body

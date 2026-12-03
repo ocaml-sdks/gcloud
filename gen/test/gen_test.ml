@@ -558,3 +558,61 @@ let () =
   attempt "universe, another host" (fun () ->
       E.universe "example.goog"
         { get with base_url = Some "http://localhost:8085/" })
+
+(* Members sent as null (Gcloud_runtime.with_nulls): a map's entry removed
+   beside one set, a scalar cleared, and what is refused. *)
+let () =
+  print_endline "== with_nulls";
+  let item labels =
+    Items.create ~parent:"projects/p" ~item_id:"i"
+      ~body:
+        (Ex.Item.make
+           ?labels:
+             (Option.map
+                (fun l -> Gcloud_runtime.String_map.of_seq (List.to_seq l))
+                labels)
+           ())
+      ()
+  in
+  let try_ what f =
+    match f () with
+    | op -> (
+        print_string (what ^ ": ");
+        match
+          Openapi_runtime.to_http ~base_url:"https://x/" ~auth:(Headers []) op
+        with
+        | r -> print_endline (Option.value ~default:"(no body)" r.body))
+    | exception Invalid_argument m ->
+        Printf.printf "%s: Invalid_argument %s\n" what m
+  in
+  try_ "a label removed, one set" (fun () ->
+      Gcloud_runtime.with_nulls
+        [ [ "labels"; "env" ] ]
+        (item (Some [ ("team", "a") ])));
+  try_ "a label removed, none set" (fun () ->
+      Gcloud_runtime.with_nulls [ [ "labels"; "env" ] ] (item None));
+  try_ "a key with a dot" (fun () ->
+      Gcloud_runtime.with_nulls [ [ "labels"; "a.b" ] ] (item None));
+  try_ "a scalar cleared" (fun () ->
+      Gcloud_runtime.with_nulls [ [ "contentType" ] ]
+        (Ex.Files.update ~bucket:"b" ~file:"f"
+           ~body:(Ex.File.make ~name:"n" ())
+           ()));
+  try_ "the map itself" (fun () ->
+      Gcloud_runtime.with_nulls [ [ "labels" ] ] (item None));
+  try_ "the map itself, set" (fun () ->
+      Gcloud_runtime.with_nulls [ [ "labels" ] ] (item (Some [ ("team", "a") ])));
+  try_ "a member set" (fun () ->
+      Gcloud_runtime.with_nulls
+        [ [ "labels"; "team" ] ]
+        (item (Some [ ("team", "a") ])));
+  try_ "through a string" (fun () ->
+      Gcloud_runtime.with_nulls
+        [ [ "name"; "x" ] ]
+        (Ex.Files.update ~bucket:"b" ~file:"f"
+           ~body:(Ex.File.make ~name:"n" ())
+           ()));
+  try_ "an empty path" (fun () -> Gcloud_runtime.with_nulls [ [] ] (item None));
+  try_ "no body" (fun () ->
+      Gcloud_runtime.with_nulls [ [ "a" ] ]
+        (Items.delete ~name:"projects/p/items/i" ()))

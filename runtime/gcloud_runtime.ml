@@ -34,6 +34,46 @@ let with_headers headers (op : _ op) =
       @ headers;
   }
 
+(* Members sent as null: merge-patch APIs (Storage, Compute, BigQuery)
+   remove a member, or a map's entry, sent null, which the generated
+   records cannot say. *)
+let with_nulls paths (op : _ op) =
+  let fail fmt =
+    Printf.ksprintf invalid_arg ("Gcloud_runtime.with_nulls: " ^^ fmt)
+  in
+  let json =
+    match op.body with
+    | Some (Json_body (c, v)) -> (
+        match Tagged.protect (fun () -> Jsont.Json.encode c v) with
+        | Ok j -> j
+        | Error e -> fail "%s" e)
+    | None -> fail "the request has no body"
+    | Some _ -> fail "the request body is not JSON"
+  in
+  let rec set full path j =
+    let name = String.concat "." full in
+    match (path, j) with
+    | [], _ -> fail "an empty path"
+    | k :: rest, Jsont.Object (ms, meta) ->
+        let here =
+          List.find_map (fun ((n, _), v) -> if n = k then Some v else None) ms
+        in
+        let others = List.filter (fun ((n, _), _) -> n <> k) ms in
+        let v =
+          match (rest, here) with
+          | [], (None | Some (Jsont.Null _)) -> Jsont.Json.null ()
+          | [], Some _ -> fail "%s is set in the body, and sent as null" name
+          | _, (None | Some (Jsont.Null _)) ->
+              set full rest (Jsont.Json.object' [])
+          | _, Some (Jsont.Object _ as o) -> set full rest o
+          | _, Some _ -> fail "%s: %s is not an object in the body" name k
+        in
+        Jsont.Object (others @ [ (Jsont.Json.name k, v) ], meta)
+    | _ :: _, _ -> fail "%s: the request body is not an object" name
+  in
+  let json = List.fold_left (fun j p -> set p p j) json paths in
+  { op with body = Some (Json_body (Jsont.json, json)) }
+
 (* URLs *)
 
 type url = {

@@ -35,6 +35,31 @@ val with_headers : (string * string) list -> 'a op -> 'a op
 (** The operation with these headers added, replacing any of the same name
     (case-insensitively): per-request credentials. *)
 
+(** {1 Members sent as [null]} *)
+
+val with_nulls : string list list -> 'a op -> 'a op
+(** [with_nulls paths op]: [op] whose JSON body also has a [null] at each
+    path, a list of JSON member names (camel case, as the API names them;
+    a map's key is a name like any other): how APIs with merge-patch
+    semantics (Storage, Compute, BigQuery: [PATCH] methods) remove a
+    member or a map's entry, which the generated records cannot say (their
+    [None] is "left out", "unchanged" in a patch). E.g. a bucket's label
+    [env] removed and [team] set, its default event-based hold cleared:
+
+    {[
+      Buckets.patch ~bucket
+        ~body:(Bucket.make ~labels:(String_map.singleton "team" "a") ())
+        ()
+      |> with_nulls [ [ "labels"; "env" ]; [ "defaultEventBasedHold" ] ]
+    ]}
+
+    Objects on a path are created where the body has none, and kept with
+    their other members where it has them. Raises [Invalid_argument] if
+    the request has no body or one that is not JSON, if a path is empty, or names a member the body
+    sets (other than to [null]), or goes through one that is not an
+    object. Proto3 APIs (with [updateMask]) clear a member by naming it in
+    the mask instead. *)
+
 (** {1 URLs} *)
 
 type url = {

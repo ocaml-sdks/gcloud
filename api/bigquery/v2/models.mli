@@ -89,6 +89,8 @@ val patch :
 
 {b Method:} [bigquery.models.patch].
 
+{b Removing members:} a merge patch: a member, or a map's entry, sent as [null] is removed (some scalars are cleared with their zero value instead); see [Gcloud_runtime.with_nulls].
+
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/bigquery], [https://www.googleapis.com/auth/cloud-platform].
 
 @param project_id Required. Project ID of the model to patch. Pattern: [^[^/]+$].

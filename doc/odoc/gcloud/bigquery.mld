@@ -13,7 +13,7 @@
 {- {b Datasets and tables}: [create_dataset], [get_dataset] ([None] if absent), [list_datasets], [delete_dataset ?delete_contents]; [create_table ~schema] ([Schema.t] is a list of [Type.field], built with [Type.field]; [~raw] for partitioning, clustering...), [get_table], [list_tables], [delete_table], [list_rows] ([tabledata.list], the same pages as a query's).}
 {- {b Loading}: [insert_all] (streaming inserts; the rows refused are returned, with their errors; retried only if every row has an insert id); [load] from [gs://] URIs, a string or a stream (the media upload of [jobs.insert]: multipart, resumable beyond 8 MiB), waited for.}
 {- {b Jobs}: [get_job], [wait_job] (polls [jobs.get], backoff, deadline), [cancel_job]. Extract and copy jobs are started with the generated [Gcloud_bigquery_v2.Jobs.insert] and waited for with [wait_job].}
-{- {b Errors}: [Gcloud_runtime.Error] for API errors (a query refused by [jobs.query], e.g. a syntax error or [bytesBilledLimitExceeded], is a 400), [Gcloud_bigquery.Job_failed] (the job's [errorResult] and [errors]) for a job that fails after it started, [Operation_timeout] after a deadline. [is_not_found].}}
+{- {b Errors}: {!Gcloud_runtime.Error} for API errors (a query refused by [jobs.query], e.g. a syntax error or [bytesBilledLimitExceeded], is a 400), [Gcloud_bigquery.Job_failed] (the job's [errorResult] and [errors]) for a job that fails after it started, [Operation_timeout] after a deadline. [is_not_found].}}
 
 {1 Examples}
 

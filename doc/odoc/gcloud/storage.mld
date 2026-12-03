@@ -24,7 +24,7 @@ Each instance is [Gcloud_storage.Make] applied to the runner ([Gcloud_lwt.Runner
 {- {b Signed URLs (V4)}: [Gcloud_storage.Signed_url] builds the canonical request and the string to sign (no I/O; Google's conformance vectors pass); [signed_url] signs with a [signer]: [key_signer] (a service-account key file, with [Gcloud_auth_service_account.signer]) or [iam_signer] (IAM Credentials' [signBlob], for credentials without a key: user, impersonated, metadata server; needs [iam.serviceAccounts.signBlob] on the account).}
 {- {b Helpers}: [parse_uri "gs://b/o"], [uri], [check_bucket_name], [check_object_name], [public_url], [encode_path]; [status], [is_not_found], [is_precondition_failed], [is_conflict]; [?user_project] (requester pays) on every operation (the client's quota project goes as [x-goog-user-project] anyway).}}
 
-Failures are [Gcloud_runtime.Error], as with the generated API.
+Failures are {!Gcloud_runtime.Error}, as with the generated API.
 
 {1 Retries}
 

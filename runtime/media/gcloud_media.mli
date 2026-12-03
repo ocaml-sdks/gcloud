@@ -192,7 +192,7 @@ module type RUNNER = sig
     client ->
     'a Gcloud_runtime.op ->
     'a io
-  (** The runner's [run]: fails with [Gcloud_runtime.Error]. *)
+  (** The runner's [run]: fails with {!Gcloud_runtime.Error}. *)
 
   val sleep : client -> float -> unit io
   val now : client -> float
@@ -211,7 +211,7 @@ module type RUNNER = sig
       operation's own base URL (a session URI: no base URL override). With
       [credentials], the client's [Authorization] and quota project (not an
       API key), and a 401 renews the token once. Fails with
-      [Gcloud_runtime.Error] without a response. *)
+      {!Gcloud_runtime.Error} without a response. *)
 
   val with_body :
     ?timeout:float ->
@@ -222,9 +222,9 @@ module type RUNNER = sig
   (** [with_body client op f]: one attempt (no retry), authorised as
       [run]; [f status headers read] with a 2xx response (header names in
       lowercase), [read ()] giving the body's next bytes ([None] at its
-      end, failing with [Gcloud_runtime.Error] if the transfer breaks
+      end, failing with {!Gcloud_runtime.Error} if the transfer breaks
       off). The transfer is released when [f]'s result is determined.
-      Other statuses fail with [Gcloud_runtime.Error]. *)
+      Other statuses fail with {!Gcloud_runtime.Error}. *)
 end
 
 (** The protocols over a runner. *)

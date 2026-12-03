@@ -109,7 +109,7 @@ let deploy client ~parent ~image =
 
 {1 Errors and retries}
 
-[Gcloud_runtime.Error] carries:
+{!Gcloud_runtime.Error} carries:
 
 {ul
 {- [Api e]: [e.code] (the HTTP status), [e.message], [e.status] ([NOT_FOUND], [ALREADY_EXISTS], ...), [e.details] and, for Storage, Compute and BigQuery, the older [e.errors] items; [Gcloud_runtime.Details] decodes the details ([ErrorInfo], [RetryInfo], [BadRequest], [QuotaFailure], ...) and [error_reason] the reason;}

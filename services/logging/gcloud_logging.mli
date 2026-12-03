@@ -198,7 +198,7 @@ type overflow =
 
 type failure =
   | Write_failed of { error : exn; entries : int }
-      (** A batch could not be written ([Gcloud_runtime.Error]); its
+      (** A batch could not be written ({!Gcloud_runtime.Error}); its
           entries are lost. *)
   | Dropped of { entries : int }
       (** Entries dropped: no room ([Drop], or {!S.add}), or the writer

@@ -3,7 +3,7 @@
    which every package depends on: references across packages do not
    resolve in dune's doc builds. Other relative links (examples, the
    README) go to the repository on GitHub: DIR is FILE's directory in
-   the repository. *)
+   the repository. Code spans naming {!references} become references. *)
 
 let repository = "https://github.com/vouillon/gcloud/tree/main/"
 
@@ -33,6 +33,8 @@ let pages =
     ("javascript", "javascript");
     ("limits", "limits");
   ]
+
+let references = [ "Gcloud_runtime.Error" ]
 
 let () =
   match Sys.argv with
@@ -67,7 +69,18 @@ let () =
             else "](" ^ resolve dir dest ^ ")")
           md
       in
-      print_string (Openapi_gen.Markdown_odoc.page ~link md)
+      (* Code spans naming these become references (in package gcloud,
+         as the pages). *)
+      let mld = Openapi_gen.Markdown_odoc.page ~link md in
+      let mld =
+        List.fold_left
+          (fun mld r ->
+            Str.global_replace
+              (Str.regexp_string ("[" ^ r ^ "]"))
+              ("{!" ^ r ^ "}") mld)
+          mld references
+      in
+      print_string mld
   | _ ->
       prerr_endline "usage: md2mld DIR FILE.md";
       exit 2

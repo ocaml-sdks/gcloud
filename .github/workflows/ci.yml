@@ -9,12 +9,18 @@ on:
   # workflow token start no workflow).
   workflow_dispatch:
 
+env:
+  # The packages for OCaml 4.14 (the Lwt side; with the API packages,
+  # gcloud-api-*.opam): Eio and Async (openapi-eio, openapi-async) need 5.1.
+  OCAML_414: gcloud gcloud-lwt gcloud-auth-service-account gcloud-gen gcloud-services gcloud-services-lwt
+
 jobs:
   native:
     strategy:
       fail-fast: false
       matrix:
-        # 5.1: the openapi-* packages' lower bound (and core's, async's).
+        # 5.1: the lower bound of the Eio and Async packages (openapi-eio's,
+        # openapi-async's, core's).
         ocaml-compiler: ["5.1", "5.4"]
     runs-on: ubuntu-latest
     steps:
@@ -89,10 +95,29 @@ jobs:
           cd ..
           opam exec -- dune build @serviceusage/regen ./main.exe
 
+  ocaml-4_14:
+    # The packages for OCaml 4.14 ($OCAML_414 and the API packages), each
+    # installed by opam with its tests (dune build -p PACKAGE @install
+    # @runtest), with logs (gcloud-services' depopt) installed first.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "4.14"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: opam pin add -n "git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam install logs
+      - run: opam install --with-test $(for p in $OCAML_414; do printf './%s.opam ' "$p"; done) ./gcloud-api-*.opam
+
   lower-bounds:
     # The oldest versions the opam files allow (as opam-repository's
-    # lower-bounds check), with the oldest compiler: the packages must
-    # build with them.
+    # lower-bounds check), with the oldest compiler of each set: the
+    # packages must build with them.
+    strategy:
+      fail-fast: false
+      matrix:
+        ocaml-compiler: ["4.14", "5.1"]
     runs-on: ubuntu-latest
     env:
       OPAMCRITERIA: "+removed,+count[version-lag,solution]"
@@ -102,22 +127,35 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ocaml/setup-ocaml@v3
         with:
-          ocaml-compiler: "5.1"
+          ocaml-compiler: ${{ matrix.ocaml-compiler }}
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
-      - run: opam install --deps-only ./*.opam
+      # 4.14: its packages; 5.1: all.
+      - run: |
+          if [ "${{ matrix.ocaml-compiler }}" = 4.14 ]; then
+            pkgs="$OCAML_414 $(ls gcloud-api-*.opam | sed 's|\.opam$||')"
+          else
+            pkgs=$(ls ./*.opam | sed 's|^\./||; s|\.opam$||')
+          fi
+          echo "PKGS=$(echo $pkgs | tr ' ' ,)" >> "$GITHUB_ENV"
+      - run: opam install --deps-only $(echo "$PKGS" | tr , '\n' | sed 's|^\(.*\)$|./\1.opam|')
       - run: opam list --installed --columns=name,version
-      - run: opam exec -- dune build -p "$(ls ./*.opam | sed 's|^\./||; s|\.opam$||' | paste -sd, -)" @install
+      - run: opam exec -- dune build -p "$PKGS" @install
 
   js:
     # gcloud-lwt with openapi-lwt-js's fetch (js_of_ocaml >= 6.4.0), run
-    # under node: an anonymous listing of a public bucket.
+    # under node: an anonymous listing of a public bucket. On 4.14 too
+    # (gcloud.runtime's lock is then none: no threads in JavaScript).
+    strategy:
+      fail-fast: false
+      matrix:
+        ocaml-compiler: ["4.14", "5.4"]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: ocaml/setup-ocaml@v3
         with:
-          ocaml-compiler: "5.4"
+          ocaml-compiler: ${{ matrix.ocaml-compiler }}
       - run: opam pin add -n "git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: opam install --deps-only ./gcloud.opam ./gcloud-lwt.opam ./gcloud-api-storage.opam
       - run: opam install openapi-lwt-js

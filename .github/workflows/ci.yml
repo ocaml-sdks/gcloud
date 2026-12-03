@@ -1,0 +1,122 @@
+# Build and test the OCaml packages. Offline, but for the anonymous
+# js_of_ocaml smoke test (a public bucket) and the examples' documents.
+name: CI
+
+on:
+  push:
+  pull_request:
+  # Started by the spec-update workflow on its branch (pushes with the
+  # workflow token start no workflow).
+  workflow_dispatch:
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        # 5.1: the openapi-* packages' lower bound (and core's, async's).
+        ocaml-compiler: ["5.1", "5.4"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: ${{ matrix.ocaml-compiler }}
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      # openapi-gen (the generator library, the runtime and the runners):
+      # not released yet. Pinned to the commit of vendor/OPENAPI_GEN_VERSION
+      # (also the opam files' pin-depends, dev/openapi-gen-pin.sh).
+      - run: opam pin add -n "git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam install --deps-only --with-test ./*.opam
+      # Not dependencies of any package: gen/gen-api.sh formats its output;
+      # logs builds gcloud-services.logging-logs (a depopt); the checks and
+      # examples link the curl and cohttp backends.
+      - run: opam install ocamlformat.0.30.0 logs openapi-lwt-curl openapi-lwt-cohttp
+      # The opam files (generated from dune-project and the templates) as
+      # opam-repository checks them.
+      - run: opam lint ./*.opam
+      # Everything: packages, checks (built, not run), the guides' examples.
+      - run: opam exec -- dune build
+      # The offline tests, and the guides' and README's OCaml blocks
+      # against doc/examples.
+      - run: opam exec -- dune test
+      - run: opam exec -- dune build @fmt
+      # api/, the API packages' stanzas and opam files must be what
+      # gen/gen-api.sh produces from gen/spec/ and gen/annotations/.
+      - run: |
+          opam exec -- ./gen/gen-api.sh
+          git diff --stat --exit-code
+          test -z "$(git status --porcelain)"
+      # The API documentation, with no odoc warning.
+      - run: opam install odoc
+      - run: |
+          set -o pipefail
+          opam exec -- dune build @doc 2>&1 | tee doc.log
+          ! grep -q -i warning doc.log
+
+  opam-install:
+    # Each package installed by opam from this checkout, as opam-repository
+    # builds it: on its own (dune build -p), against the others installed,
+    # with its tests; then the examples, outside the repository, against
+    # the installed packages.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: opam pin add -n "git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam install --with-test ./*.opam
+      - run: opam install openapi-lwt-curl logs
+      - run: |
+          cp -r examples "$RUNNER_TEMP/examples"
+          cd "$RUNNER_TEMP/examples"
+          opam exec -- dune build
+      # A binding generated in a user's project by the installed gcloud-gen,
+      # from a fetched document: dune.inc as committed.
+      - run: |
+          cp -r examples/generate_api "$RUNNER_TEMP/generate_api"
+          cd "$RUNNER_TEMP/generate_api/serviceusage"
+          opam exec -- gcloud-gen-fetch serviceusage v1
+          cd ..
+          opam exec -- dune build @serviceusage/regen ./main.exe
+
+  lower-bounds:
+    # The oldest versions the opam files allow (as opam-repository's
+    # lower-bounds check), with the oldest compiler: the packages must
+    # build with them.
+    runs-on: ubuntu-latest
+    env:
+      OPAMCRITERIA: "+removed,+count[version-lag,solution]"
+      OPAMFIXUPCRITERIA: "+removed,+count[version-lag,solution]"
+      OPAMUPGRADECRITERIA: "+removed,+count[version-lag,solution]"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.1"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: opam pin add -n "git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam install --deps-only ./*.opam
+      - run: opam list --installed --columns=name,version
+      - run: opam exec -- dune build -p "$(ls ./*.opam | sed 's|^\./||; s|\.opam$||' | paste -sd, -)" @install
+
+  js:
+    # gcloud-lwt with openapi-lwt-js's fetch (js_of_ocaml >= 6.4.0), run
+    # under node: an anonymous listing of a public bucket.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: opam pin add -n "git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam install --deps-only ./gcloud.opam ./gcloud-lwt.opam ./gcloud-api-storage.opam
+      - run: opam install openapi-lwt-js
+      - run: opam exec -- dune build -p gcloud,gcloud-lwt,gcloud-api-storage ./checks/js/smoke.bc.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node _build/default/checks/js/smoke.bc.js | tee smoke.out
+      - run: grep -q "bytes, created" smoke.out

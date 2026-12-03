@@ -485,6 +485,71 @@ module Make (R : RUNNER) = struct
       St.Objects.get_string ~generation:v1.generation c ~bucket ~name:"v"
     in
     ok "read the first version" (s = Some "first");
+    let* () = St.Objects.delete ~generation:v1.generation c ~bucket ~name:"v" in
+    let* vs =
+      St.to_list (St.Objects.list ~versions:true ~prefix:"v" c ~bucket)
+    in
+    ok "first version deleted by its generation" (List.length vs = 1);
+    let* l =
+      R.names
+        (St.Objects.list ~start_offset:"dir/" ~end_offset:"dir/y" c ~bucket)
+    in
+    pr "  from dir/ to dir/y (excluded): %s"
+      (String.concat " "
+         (List.map (fun s -> List.hd (String.split_on_char '#' s)) l));
+    ok "offsets"
+      (List.map (fun s -> List.hd (String.split_on_char '#' s)) l
+      = [ "dir/a.bin"; "dir/sub/z"; "dir/x" ]);
+    section "reserved characters";
+    let name = "odd/a+b c&d#e%f?g=\xc3\xa9.txt" in
+    let* o = St.Objects.put_string c ~bucket ~name "odd" in
+    ok "put" (o.name = name);
+    let* o = St.Objects.put_string c ~bucket ~name:"odd/plain+big" "x" in
+    ok "put plain+big" (o.name = "odd/plain+big");
+    let* st = St.Objects.stat c ~bucket ~name in
+    ok "stat"
+      (Option.map (fun (o : Gcloud_storage.obj) -> o.name) st = Some name);
+    let* s = St.Objects.get_string c ~bucket ~name in
+    ok "get_string" (s = Some "odd");
+    let* l = St.to_list (St.Objects.list ~prefix:"odd/a+b c&" c ~bucket) in
+    ok "list, prefix \"odd/a+b c&\""
+      (List.map (function Gcloud_storage.Object o -> o.name | Prefix p -> p) l
+      = [ name ]);
+    let* l =
+      St.to_list (St.Objects.list ~prefix:"odd/" ~delimiter:"+" c ~bucket)
+    in
+    pr "  list, prefix odd/, delimiter +: %s"
+      (String.concat " "
+         (List.map
+            (function
+              | Gcloud_storage.Object o -> o.name | Prefix p -> p ^ "(prefix)")
+            l));
+    ok "delimiter +"
+      (List.map (function Gcloud_storage.Object o -> o.name | Prefix p -> p) l
+      = [ "odd/a+"; "odd/plain+" ]);
+    let* () = St.Objects.delete c ~bucket ~name in
+    let* e = St.Objects.exists c ~bucket ~name in
+    ok "deleted" (not e);
+    return ()
+
+  let other_buckets c =
+    section "bucket settings, a plain bucket deletion";
+    let* b =
+      St.Buckets.update ~versioning:false ~soft_delete_retention:Ptime.Span.zero
+        c bucket
+    in
+    ok "versioning off, soft delete still 0"
+      ((not b.versioning) && b.soft_delete_retention = Some Ptime.Span.zero);
+    let* b = St.Buckets.update ~versioning:true c bucket in
+    ok "versioning on again" b.versioning;
+    let empty = bucket ^ "-e" in
+    let* _ =
+      St.Buckets.create ~project ~location:"US-EAST1"
+        ~soft_delete_retention:Ptime.Span.zero c empty
+    in
+    let* () = St.Buckets.delete c empty in
+    let* e = St.Buckets.exists c empty in
+    ok "an empty bucket, deleted" (not e);
     return ()
 
   let sessions () =
@@ -550,6 +615,21 @@ module Make (R : RUNNER) = struct
              = Some (crc session_data));
         let* s = St.Objects.get_string c2 ~bucket ~name:"session.bin" in
         ok "read back" (s = Some session_data);
+        let* s = St.Uploads.start c2 ~bucket ~name:"cancelled.bin" () in
+        let* () = St.Uploads.cancel c2 s in
+        let* () =
+          R.catch
+            (fun () ->
+              let* _ = St.Uploads.status c2 s in
+              incr failures;
+              pr "  status after cancel: unexpected success";
+              return ())
+            (fun e ->
+              pr "  status after cancel: %s" (describe e);
+              return ())
+        in
+        let* e = St.Objects.exists c2 ~bucket ~name:"cancelled.bin" in
+        ok "cancelled: nothing stored" (not e);
         return ()
 
   let main () =
@@ -563,6 +643,7 @@ module Make (R : RUNNER) = struct
           let* () = step "objects" (fun () -> objects c) in
           let* () = step "changes" (fun () -> changes c) in
           let* () = step "listings" (fun () -> listings c) in
+          let* () = step "bucket settings" (fun () -> other_buckets c) in
           step "sessions" sessions)
         (fun e ->
           incr failures;
@@ -570,6 +651,19 @@ module Make (R : RUNNER) = struct
           return ())
     in
     pr "== cleanup";
+    let* () =
+      R.catch
+        (fun () ->
+          let* e = St.Buckets.exists c (bucket ^ "-e") in
+          if e then (
+            pr "  the empty bucket is left: deleting it";
+            St.Buckets.delete ~contents:true c (bucket ^ "-e"))
+          else return ())
+        (fun e ->
+          incr failures;
+          pr "  the empty bucket: %s" (describe e);
+          return ())
+    in
     let* () =
       R.catch
         (fun () ->

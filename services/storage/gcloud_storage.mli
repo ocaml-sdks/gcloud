@@ -285,8 +285,8 @@ module type S = sig
         client's, {!Gcloud_storage.RUNNER.default_project}; [Invalid_argument] if there is
         none), in [location] (default [US]), with the default
         [storage_class] (default [STANDARD]) of its objects.
-        [uniform_access]: IAM only, no ACLs (default: the project's
-        organisation policy, usually [true]). [soft_delete_retention]: how
+        [uniform_access]: IAM only, no ACLs (default: Storage's, which an
+        organisation policy may impose). [soft_delete_retention]: how
         long deleted objects are kept, restorable (zero: not kept;
         default: Storage's, 7 days). Fails with 409 ({!Gcloud_storage.is_conflict}) if the
         name is taken, by anyone. Retried (Google's rules count it
@@ -372,7 +372,8 @@ module type S = sig
           live version, i.e. create only), and so on; else 412
           ({!Gcloud_storage.is_precondition_failed}).
         - Data of known length up to [resumable_threshold] bytes (default
-          8 MiB) is sent in one request, held in memory; longer data or a
+          8 MiB) is sent in one request, held in memory (a stream is read
+          first); longer data or a
           stream of unknown length is sent in a resumable session, in
           chunks of [chunk_size] bytes (default 8 MiB, a multiple of
           256 KiB), each held in memory until the server has it; after a
@@ -396,6 +397,7 @@ module type S = sig
       ?cache_control:string ->
       ?metadata:(string * string) list ->
       ?storage_class:string ->
+      ?kms_key_name:string ->
       ?if_generation_match:int64 ->
       ?if_generation_not_match:int64 ->
       ?if_metageneration_match:int64 ->

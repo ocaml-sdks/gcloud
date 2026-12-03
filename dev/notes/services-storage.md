@@ -13,7 +13,9 @@ three runners, and `js/` under node) in project
 | Item | State |
 |---|---|
 | Buckets: create, get/exists, list, update (labels, versioning, soft delete), delete (with contents) | offline and live, 3 runners |
-| Objects: put (string, streams of known and unknown length, resumable above a threshold, progress, CRC32C), get (string, writer, runner streams, ranges, generation), stat/exists, update, delete, copy, rewrite loop, compose, list (prefix, delimiter, pages, versions, offsets) | offline and live, 3 runners; `match_glob` passed through, not run |
+| Objects: put (string, streams of known and unknown length, resumable above a threshold, progress, CRC32C), get (string, writer, runner streams, ranges, generation), stat/exists, update, delete (also by generation), copy, rewrite loop, compose, list (prefix, delimiter, pages, versions, offsets) | offline and live, 3 runners; `match_glob` passed through, not run |
+| Names with `+`, space, `&`, `#`, `%`, `?`, `=`, non-ASCII; a `+` prefix and delimiter | offline and live, 3 runners (paths and queries: curl, cohttp-eio and Async's curl agree with the server) |
+| Buckets: update of versioning and soft delete, plain delete of an empty bucket; sessions cancelled (499) | live, 3 runners |
 | Preconditions (412), `is_not_found`, `is_precondition_failed`, `is_conflict` | offline and live (412 on put, get, delete, update, bucket update) |
 | Retries by precondition | offline only (fault injection: 503 then success, or no retry) |
 | Resumable sessions described by a string, resumed by another client | offline and live (two client instances in one process) |
@@ -57,9 +59,9 @@ three runners, and `js/` under node) in project
   `if_generation_match`. Session chunks and downloads: `Gcloud_media`'s.
   Session start: retried (creates nothing). `signBlob`: retried.
 - Uploads: up to `resumable_threshold` (8 MiB) bytes of known length, one
-  multipart request with the metadata; the CRC32C of a string is put in
-  the metadata (`crc32c`), which the server checks before storing (400,
-  live). Beyond, or of unknown length, a resumable session (`X-Goog-Hash`
+  multipart request with the metadata (a stream of known length is read
+  into memory first); the CRC32C of the data is put in the metadata
+  (`crc32c`), which the server checks before storing (400, live). Beyond, or of unknown length, a resumable session (`X-Goog-Hash`
   on the last chunk). `~crc32c` puts an expected CRC in the metadata of
   either: the server checks it (live, also for a session), which covers a
   session resumed from an offset, where the data's CRC cannot be computed;
@@ -113,6 +115,13 @@ this note failed: a usage limit), not from a fresh reading:
   `force` delete's 256-object cap (here: no cap, one request per version).
 
 ## Live (2026-12-03)
+
+Second round, after review: the same checks plus a first version
+deleted by its generation, start/end offsets, reserved characters in
+names, prefixes and a delimiter, versioning and soft delete updated, an
+empty bucket deleted plainly, a session cancelled (status then 499):
+all checks passed with the three runners, 0 buckets left; js again:
+all passed. The first round's output (Eio):
 
 `GCLOUD_CHECK_PROJECT=project-b50a3004-66ba-4b4d-83b
 _build/default/checks/services/storage/live_{lwt,eio,async}.exe`: the three
@@ -225,11 +234,16 @@ ok, SHA-256 of a million `a` right.
   (`Gcloud_media`'s tests).
 - `match_glob`, `kms_key_name`, `user_project` against a requester-pays
   bucket (offline: `userProject` in the query), `soft_delete_retention`
-  other than 0, `Buckets.update ~versioning`/`~soft_delete_retention`.
+  other than 0 (soft delete stays off in every check bucket), the default
+  of `uniform_access` (always given).
 - `default_project`: never used live (every call names the project, to
   stay in the one allowed).
 - Bucket deletion with soft-deleted objects (the check's bucket has soft
   delete off).
+- After the interruption of 2026-12-02/03 (a usage limit), leftovers were
+  listed with curl (`storage/v1/b?project=...&prefix=gcloud-ocaml-check-`,
+  `softDeleted` false and true), an ADC token held in a shell variable,
+  never printed: none.
 
 ## Vectors
 

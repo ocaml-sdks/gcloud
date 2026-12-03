@@ -209,7 +209,8 @@ let send fd = function
 
 (* Targets *)
 
-let pct_decode s =
+(* [plus]: '+' is a space (in a query, not in a path). *)
+let pct_decode ?(plus = true) s =
   let b = Buffer.create (String.length s) in
   let n = String.length s in
   let rec go i =
@@ -219,7 +220,7 @@ let pct_decode s =
           (Char.chr (int_of_string ("0x" ^ String.sub s (i + 1) 2)));
         go (i + 3))
       else (
-        Buffer.add_char b (if s.[i] = '+' then ' ' else s.[i]);
+        Buffer.add_char b (if plus && s.[i] = '+' then ' ' else s.[i]);
         go (i + 1))
   in
   go 0;
@@ -1132,7 +1133,7 @@ let api t req ~path ~query =
       | "GET", [ "storage"; "v1"; "b"; bucket; "o" ] ->
           list_objects t ~bucket query
       | "POST", [ "storage"; "v1"; "b"; bucket; "o"; name; "compose" ] ->
-          compose t req query ~bucket ~name:(pct_decode name)
+          compose t req query ~bucket ~name:(pct_decode ~plus:false name)
       | ( "POST",
           [
             "storage";
@@ -1148,9 +1149,11 @@ let api t req ~path ~query =
             dn;
           ] ) ->
           copy t req query ~rewrite:(op = "rewriteTo") ~src_bucket:sb
-            ~src_name:(pct_decode so) ~bucket:db ~name:(pct_decode dn)
+            ~src_name:(pct_decode ~plus:false so)
+            ~bucket:db
+            ~name:(pct_decode ~plus:false dn)
       | _, [ "storage"; "v1"; "b"; bucket; "o"; name ] ->
-          object_route t req query ~bucket ~name:(pct_decode name)
+          object_route t req query ~bucket ~name:(pct_decode ~plus:false name)
       | "POST", [ "v1"; "projects"; "-"; "serviceAccounts"; a ]
         when String.ends_with ~suffix:":signBlob" a ->
           sign_blob req
@@ -1261,7 +1264,7 @@ let handle t base req =
       | _ -> error 400 "uploadType")
   | "GET", [ "storage"; "v1"; "b"; bucket; "o"; name ], None
     when List.assoc_opt "alt" query = Some "media" ->
-      download t req ~bucket ~name:(pct_decode name) ~query
+      download t req ~bucket ~name:(pct_decode ~plus:false name) ~query
   | _ -> api t req ~path ~query
 
 let base_url t = Printf.sprintf "http://127.0.0.1:%d" t.port

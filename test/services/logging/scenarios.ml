@@ -250,6 +250,32 @@ module Make (R : RUNNER) = struct
     R.return ()
 
   let reading server lg =
+    (* Review 2, nit: a filter is one group whatever it holds, so that
+       ~since and ~until bound it. *)
+    pr "== %s: filters with ~since" R.name;
+    let since = Ptime.v (20000, 0L) in
+    List.iter
+      (fun f ->
+        pr "  %S: %s" f
+          (match R.Lg.list_entries_op ~filter:f ~since "p" with
+          | op -> (
+              match op.body with
+              | Some (Json_body (c, v)) -> (
+                  match Jsont_bytesrw.encode_string c v with
+                  | Ok b -> (
+                      match Option.bind (json_body b) (mem "filter") with
+                      | Some (Jsont.String (f, _)) -> f
+                      | _ -> "?")
+                  | Error e -> e)
+              | _ -> "?")
+          | exception Invalid_argument m -> "Invalid_argument: " ^ m))
+      [
+        {|severity>=ERROR|};
+        {|textPayload:"a) OR (b"|};
+        {|severity>=ERROR) OR (true|};
+        {|(severity>=ERROR|};
+        {|textPayload:"unterminated|};
+      ];
     pr "== %s: entries.list in pages, logs.list, logs.delete" R.name;
     Fake_api.set_handler server (fun r ->
         match (r.meth, r.target) with

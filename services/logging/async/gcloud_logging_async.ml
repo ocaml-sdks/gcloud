@@ -42,10 +42,14 @@ let entries ?project ?resource_names ?filter ?order ?since ?until ?page_size t =
              match project with Some p -> return p | None -> default_project t))
         ~f:(function
           | Error e -> Pipe.write_if_open w (Error e)
-          | Ok project ->
-              Pipe.transfer
-                (Gcloud_async.items (client t)
-                   (list_entries_op ?resource_names ?filter ?order ?since ?until
-                      ?page_size project))
-                w
-                ~f:(Result.map Gcloud_logging.Entry.of_raw)))
+          | Ok project -> (
+              match
+                list_entries_op ?resource_names ?filter ?order ?since ?until
+                  ?page_size project
+              with
+              | exception e -> Pipe.write_if_open w (Error e)
+              | op ->
+                  Pipe.transfer
+                    (Gcloud_async.items (client t) op)
+                    w
+                    ~f:(Result.map Gcloud_logging.Entry.of_raw))))

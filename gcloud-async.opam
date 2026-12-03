@@ -17,6 +17,7 @@ depends: [
   "async_kernel" {>= "v0.16"}
   "core" {>= "v0.16"}
   "async_unix" {>= "v0.16" & with-test}
+  "logs" {with-test}
   "gcloud-auth-service-account" {= version & with-test}
   "gcloud-api-compute" {= version & with-test}
   "gcloud-api-logging" {= version & with-test}

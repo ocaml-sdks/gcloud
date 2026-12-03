@@ -62,3 +62,62 @@
   async_kernel
   async_unix
   core))
+
+; Logs at Debug while each runner performs requests with a bearer token:
+; no message may carry the token or a body (a recording reporter).
+
+(library
+ (name logs_check)
+ (modules logs_check)
+ (optional)
+ (libraries fake_api gcloud.runtime gcloud-api-pubsub.v1 logs))
+
+(test
+ (name test_logs_lwt)
+ (modules test_logs_lwt)
+ (package gcloud-lwt)
+ (enabled_if %{lib-available:logs})
+ (action
+  (run %{test} curl))
+ (libraries
+  logs_check
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  openapi-lwt-curl
+  lwt))
+
+(test
+ (name test_logs_cohttp)
+ (modules test_logs_cohttp)
+ (package gcloud-lwt)
+ (enabled_if %{lib-available:logs})
+ (action
+  (run %{test} cohttp))
+ (libraries
+  logs_check
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  openapi-lwt-cohttp
+  lwt))
+
+(test
+ (name test_logs_eio)
+ (modules test_logs_eio)
+ (package gcloud-eio)
+ (enabled_if %{lib-available:logs})
+ (libraries logs_check fake_api gcloud.runtime gcloud-eio eio eio_main))
+
+(test
+ (name test_logs_async)
+ (modules test_logs_async)
+ (package gcloud-async)
+ (enabled_if %{lib-available:logs})
+ (libraries
+  logs_check
+  fake_api
+  gcloud.runtime
+  gcloud-async
+  async_kernel
+  async_unix))

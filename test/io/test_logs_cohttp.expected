@@ -1,0 +1,5 @@
+cohttp: messages from cohttp.lwt.io
+  bearer token: in 2 messages
+  request body: in 1 messages
+  response body: in 2 messages
+  KNOWN UPSTREAM ISSUE: cohttp-lwt-unix's IO (openapi-lwt-cohttp) logs every line written and read (source cohttp.lwt.io)

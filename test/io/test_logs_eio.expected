@@ -1,0 +1,5 @@
+eio: messages from cohttp.eio.io
+  bearer token: in 2 messages
+  request body: in 1 messages
+  response body: in 2 messages
+  KNOWN UPSTREAM ISSUE: openapi-eio writes and reads through cohttp-eio's IO, which logs every line (source cohttp.eio.io; openapi-gen ec58257 has its own IO)

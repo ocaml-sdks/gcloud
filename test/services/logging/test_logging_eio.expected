@@ -11,6 +11,9 @@
   on_error: 1 log entries dropped
 == Eio: flush while another fibre adds
   flush returned while the other fibre still added: true
+== Eio: add once the writer's switch has finished
+  add: returned
+  on_error: 1 log entries dropped
 == Eio: a failing API: reported, not raised; retried with insert ids
   > write [retried]
   > write [retried]

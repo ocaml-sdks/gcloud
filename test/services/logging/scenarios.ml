@@ -161,6 +161,28 @@ module Make (R : RUNNER) = struct
     Fake_api.clear server;
     R.return ()
 
+  (* Review 2, nit: failures never reach the code logging, even once the
+     writer's switch has finished (Eio's fork raises then). *)
+  let after_switch server lg =
+    pr "== %s: add once the writer's switch has finished" R.name;
+    Fake_api.set_handler server (fun _ -> ok);
+    let failures = ref [] in
+    let on_error f =
+      failures := Format.asprintf "%a" L.pp_failure f :: !failures
+    in
+    let w = ref None in
+    let* () =
+      R.with_switch (fun sw ->
+          w := Some (R.Lg.writer ~on_error lg sw);
+          R.return ())
+    in
+    (match R.Lg.add (Option.get !w) (L.Entry.text "late") with
+    | () -> pr "  add: returned"
+    | exception e -> pr "  add: raised %s" (Printexc.to_string e));
+    List.iter (pr "  on_error: %s") (List.rev !failures);
+    Fake_api.clear server;
+    R.return ()
+
   let failing server lg =
     pr "== %s: a failing API: reported, not raised; retried with insert ids"
       R.name;
@@ -360,6 +382,7 @@ module Make (R : RUNNER) = struct
     let* () = direct server lg in
     let* () = writer server lg in
     let* () = flush_busy server lg in
+    let* () = after_switch server lg in
     let* () = failing server lg in
     let* () = overflow server lg in
     let* () = reading server lg in

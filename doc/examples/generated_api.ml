@@ -94,6 +94,17 @@ module Errors = struct
   (* END errors *)
 end
 
+module Retries = struct
+  (* BEGIN retries *)
+  let client () =
+    Gcloud_lwt.Client.default
+      ~retry:(Gcloud_runtime.Retry.make ~max_retries:5 ~max_delay:30. ())
+      ~log:(Gcloud_runtime.Log.to_stderr ~name:"my-app")
+      ~cache:(Gcloud_runtime.Cache.lru ())
+      ()
+  (* END retries *)
+end
+
 module Patches = struct
   (* BEGIN patch *)
   module S = Gcloud_storage_v1

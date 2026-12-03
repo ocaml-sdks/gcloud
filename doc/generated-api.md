@@ -188,6 +188,19 @@ whatever the method; transport errors, 408 and 5xx only if the request is
 idempotent by its HTTP method (`GET`, `PUT`, `DELETE`), unless the call
 says `~idempotent:true`; never another 403 or a 409. The delay is
 `Retry-After`, else `RetryInfo`, else exponential backoff with jitter.
+A client's policy, log function and response cache (for `GET`s with an
+`ETag`) are `Gcloud_runtime.Retry`, `Log` and `Cache` (openapi-gen's
+`Openapi_runner`'s):
+
+<!-- example: generated_api.ml retries -->
+```ocaml
+let client () =
+  Gcloud_lwt.Client.default
+    ~retry:(Gcloud_runtime.Retry.make ~max_retries:5 ~max_delay:30. ())
+    ~log:(Gcloud_runtime.Log.to_stderr ~name:"my-app")
+    ~cache:(Gcloud_runtime.Cache.lru ())
+    ()
+```
 
 ## Patches
 

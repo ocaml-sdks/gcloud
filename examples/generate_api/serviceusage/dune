@@ -1,0 +1,18 @@
+; The binding of serviceusage:v1 (Service Usage), generated in this project
+; from its Discovery document, as the library gcloud_serviceusage_v1.
+; Fetch the document first (gcloud-gen-fetch serviceusage v1, here). The
+; rules are in dune.inc, which gcloud-gen writes: create it empty, then,
+; and after changing the document or gcloud-gen,
+; dune build @regen --auto-promote.
+
+(rule
+ (with-stdout-to
+  dune.inc.gen
+  (run gcloud-gen --dune-inc %{dep:serviceusage.v1.json} gcloud_serviceusage_v1)))
+
+(rule
+ (alias regen)
+ (action
+  (diff dune.inc dune.inc.gen)))
+
+(include dune.inc)

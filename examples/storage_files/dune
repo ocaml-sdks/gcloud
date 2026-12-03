@@ -1,0 +1,11 @@
+; Files to and from Cloud Storage, streamed, with the storage layer and Eio.
+
+(executable
+ (name main)
+ (libraries
+  gcloud-eio
+  gcloud-services.storage
+  gcloud-services-eio.storage
+  eio
+  eio_main
+  ptime))

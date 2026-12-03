@@ -1,0 +1,11 @@
+; Publish and subscribe with the Pub/Sub layer and Lwt (curl backend).
+
+(executable
+ (name main)
+ (libraries
+  gcloud-lwt
+  openapi-lwt-curl
+  gcloud-services.pubsub
+  gcloud-services-lwt.pubsub
+  lwt
+  lwt.unix))

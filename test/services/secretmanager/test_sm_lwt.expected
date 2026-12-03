@@ -1,0 +1,41 @@
+== names
+projects/p/secrets/s
+projects/p/locations/europe-west1/secrets/s
+projects/q/secrets/t
+projects/p/secrets/s/versions/3
+regional: https://secretmanager.l1.rep.googleapis.com/
+global: https://secretmanager.googleapis.com/
+crc32c of "hello": 2591144780, of 0xff bytes: 1655221059
+== no project
+get without project: Invalid_argument: Gcloud_secretmanager: no project given, and the client knows none
+== secrets
+created projects/p/secrets/s1, labels 1, automatic true, ttl 3600s
+created projects/p/secrets/s2, replicas 2
+created projects/p/locations/europe-west1/secrets/s3, replication false
+again: ALREADY_EXISTS
+regional with replication: Invalid_argument: Gcloud_secretmanager.create: a regional secret has no replication
+exists s1 true, nope false
+get_secret projects/p/secrets/s1
+labels: a=1,b=2
+fold_secrets: 2
+stream: projects/p/secrets/s1 projects/p/secrets/s2
+== versions
+added projects/p/secrets/s1/versions/1 ENABLED
+added projects/p/secrets/s1/versions/2 ENABLED
+latest: projects/p/secrets/s1/versions/2, 256 bytes, equal true, crc 2621708363
+get version 1: first
+get_opt nope: true, version 9: true
+corrupted: checksum mismatch
+disabled: DISABLED
+access disabled: FAILED_PRECONDITION
+get_opt disabled: FAILED_PRECONDITION
+enabled: ENABLED
+destroyed: DESTROYED
+get_version 1: DESTROYED
+get_version latest: projects/p/secrets/s1/versions/2
+fold_versions: 2
+stream: projects/p/secrets/s1/versions/2 projects/p/secrets/s1/versions/1
+== delete
+again: NOT_FOUND
+left: 0
+requests: 35

@@ -1,0 +1,14 @@
+== no project: Invalid_argument("Gcloud_pubsub: no project given, and the client knows none")
+topics, by the stream, pages of 1: projects/p/topics/t projects/p/topics/u
+publish: POST /v1/projects/p/topics/t:publish {"messages":[{"attributes":{"k":"v"},"data":"AP8=","orderingKey":"o"}]} -> 1
+== publisher
+20 published, distinct ids: 20
+== subscriber
+received 21 distinct (21 deliveries), acked 21
+left: 0
+== exactly-once
+ack: [], again: [invalid], modack: [invalid]
+== errors
+get: NOT_FOUND, publish: NOT_FOUND
+subscriber on a missing subscription: NOT_FOUND
+deleted: true

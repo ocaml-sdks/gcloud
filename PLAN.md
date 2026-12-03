@@ -556,10 +556,11 @@ checked with user credentials on a personal project, emulators and fakes.
   the same job. Confirm.
 - **`fields` (partial responses):** conflicts with typed decoding of required members; with
   lenient decoding it works. Expose it as a client or per-call setting?
-- **OCaml version:** the generated code and core need no effects; support 4.14 for Lwt and Async
-  users, as considered for smaws (§2.3)? Today 5.1, the `openapi-*` packages' bound; upstream will
-  support 4.14 on the Lwt side (decided 2026-12-03), the target then for gcloud's non-Eio,
-  non-Async packages; what stands in the way: `dev/RELEASE.md`.
+- **OCaml version:** decided 2026-12-03, as upstream (openapi-gen `2f40a4f`): OCaml 4.14 for
+  `gcloud`, `gcloud-lwt`, `gcloud-auth-service-account`, the `gcloud-api-*` packages,
+  `gcloud-gen`, `gcloud-services` and `gcloud-services-lwt`; 5.1 for `gcloud-eio`,
+  `gcloud-async`, `gcloud-services-eio` and `gcloud-services-async` (Async on 4.14 would need
+  an `openapi-async` for it). Done on branch `ocaml-414` (`dev/notes/ocaml-414.md`).
 - **Relation to `gapi-ocaml`:** read (`dev/notes/gapi-ocaml.md`). Blocking curl, a generator
   its README calls experimental, no application default credentials: sharing code is not
   realistic.

@@ -32,7 +32,11 @@ opam install gcloud-lwt openapi-lwt-curl gcloud-api-storage
 ```
 
 The opam files pin the `openapi-*` packages to the commit this repository
-is tested with. OCaml 5.1 or later.
+is tested with. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
+`gcloud-auth-service-account`, `gcloud-gen`, `gcloud-services`,
+`gcloud-services-lwt` and the `gcloud-api-*` packages; OCaml 5.1 or later
+for `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
+`gcloud-services-async`.
 
 Credentials, on a development machine:
 

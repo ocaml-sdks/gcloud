@@ -12,6 +12,9 @@ does not exist yet.
    schema used as a merge-patch body, taken by those PATCH methods; the
    guide's "Patches" section and `CHANGES.md` rewritten; the Storage
    layer's interface unchanged. To merge.
+   openapi-gen `2f40a4f` and OCaml 4.14 for the Lwt side: done on branch
+   `ocaml-414` (`dev/notes/ocaml-414.md`); to merge (then move the main
+   tree's `vendor/openapi-gen` checkout to `2f40a4f`).
 2. Decide the open questions below; apply the answers (`gen/apis`,
    `dune-project`, names).
 3. With the patch work merged: `dune build`, `dune test`, `dune build @doc`
@@ -78,42 +81,18 @@ None before openapi-gen: every package depends on `openapi-runtime`
 
 ## Open decisions (recommendations)
 
-1. **OCaml lower bound.** Now 5.1, the bound of every `openapi-*`
-   package. Upstream (decided 2026-12-03, on a branch, not pushed):
-   openapi-gen will support 4.14 on the Lwt side only (`openapi-runtime`,
-   `openapi-gen`, generated code, `openapi-lwt` with its curl, cohttp and
-   js backends); `openapi-async` and `openapi-eio` stay at 5.1. The
-   matching target here: 4.14 for `gcloud`, `gcloud-lwt`,
-   `gcloud-auth-service-account`, the `gcloud-api-*` packages,
-   `gcloud-gen`, `gcloud-services` and `gcloud-services-lwt`; 5.1 for
-   `gcloud-async`, `gcloud-eio`, `gcloud-services-async` and
-   `gcloud-services-eio`. The packages shared by all runners (`gcloud`,
-   `gcloud-services`, the generated APIs) must then compile with 4.14
-   although Eio and Async users are on 5.x, and CI needs a 4.14 job for
-   that set. What stands in the way, for that set only (found by comparing
-   the uses of the standard library with OCaml 4.14.1's interfaces, the
-   `eliom` switch; not compiled with 4.14; nothing rewritten):
-   - `Domain.DLS.get rng` (`Openapi_runtime.rng`, a `Domain.DLS` key),
-     five uses: `runtime/gcloud_runtime.ml` (retry jitter),
-     `runtime/media/gcloud_media.ml` (multipart boundaries),
-     `services/bigquery/gcloud_bigquery.ml` (two: request and job ids),
-     `services/logging/gcloud_logging.ml` (insert ids). Upstream will stop
-     exposing `Domain.DLS` (likely `val rng : unit -> Random.State.t`):
-     they become `rng ()` when the pin moves;
-   - `Mutex` from the standard library (5.0; in the `threads` library in
-     4.14): `runtime/gcloud_runtime.ml`; `Mutex.protect` (5.1):
-     `runtime/auth/service_account/gcloud_auth_service_account.ml`;
-   - `Filename.temp_dir` (5.1): `gen/src/main.ml` (`--dune-inc`),
-     `test/auth/auth_scenarios.ml`;
-   - the tests' fake servers run in a `Domain` (`Domain.spawn`/`join`:
-     `test/auth/fake_server.ml`, `test/io/fake_api.ml`,
-     `test/media/fake_gcs.ml`, which also uses `Mutex.protect`): threads
-     instead (they serve the Lwt tests too);
-   - dependencies of that set: jsont, bytesrw, lwt, logs, cmarkit,
-     mirage-crypto-rng ≥ 4.14; ptime, yojson, x509, mirage-crypto-pk,
-     curl, cohttp-lwt-unix older; js_of_ocaml ≥ 6.4 (4.14 supported).
-   Recommendation: 5.1 for 0.1.0 unless the upstream branch lands first;
-   then 4.14 for that set, with the 4.14 CI job.
+1. **OCaml lower bound.** Decided 2026-12-03 and done (branch `ocaml-414`,
+   `dev/notes/ocaml-414.md`), as openapi-gen (`2f40a4f`): OCaml 4.14 for
+   `gcloud`, `gcloud-lwt`, `gcloud-auth-service-account`, the
+   `gcloud-api-*` packages, `gcloud-gen`, `gcloud-services` and
+   `gcloud-services-lwt`; 5.1 for `gcloud-eio`, `gcloud-async`,
+   `gcloud-services-eio` and `gcloud-services-async` (`openapi-eio`'s and
+   `openapi-async`'s bound). The packages shared by all runners compile
+   with both; CI's `ocaml-4_14` job installs the 4.14 ones with their
+   tests, `lower-bounds` runs with 4.14 and 5.1, `js` with 4.14 and 5.4.
+   On 4.14, `gcloud.runtime`'s endpoint registry has no lock (written at
+   initialisation; `Mutex` is the threads library's there, which
+   js_of_ocaml cannot link).
 2. **Repository and package names.** `github.com/vouillon/gcloud`
    (assumed, by analogy with `vouillon/cloudflare`); packages `gcloud`,
    `gcloud-<runner>`, `gcloud-services*`, `gcloud-gen`, and

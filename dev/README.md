@@ -4,8 +4,7 @@ The plan and the decisions are in [PLAN.md](../PLAN.md); notes on each
 phase and study in `dev/notes/` (`phase0.md`, `phase1.md`, `auth.md`,
 `phase3.md`, `media.md`, `port.md` (the move to openapi-gen),
 `presence-impl.md`, `generator-pass-2.md`, `patch-constructors.md`,
-`services-*.md`; sizes:
-`size.md`); releasing in [RELEASE.md](RELEASE.md).
+`ocaml-414.md`, `services-*.md`; sizes: `size.md`); releasing in [RELEASE.md](RELEASE.md).
 
 ## openapi-gen
 
@@ -111,6 +110,12 @@ node _build/default/checks/js/smoke.bc.js   # js_of_ocaml, network, no credentia
 Each package builds alone, as opam builds it: `dune build -p PACKAGE
 @install @runtest`, with its dependencies installed (CI's `opam-install`
 job).
+
+OCaml 4.14 (`gcloud`, `gcloud-lwt`, `gcloud-auth-service-account`,
+`gcloud-gen`, `gcloud-services`, `gcloud-services-lwt`, the API packages;
+CI's `ocaml-4_14` job), in a 4.14 switch, without the Eio and Async
+packages: `dune build --build-dir _build_414 --only-packages LIST @install
+@runtest` (the checks' Lwt executables build the same way).
 
 ## Regenerating
 

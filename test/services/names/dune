@@ -1,0 +1,44 @@
+; Names with dot segments through the service layers and the generated API,
+; with Lwt (curl) and Eio, against test/io's fake: refused before any
+; request (review 2, finding 3).
+
+(library
+ (name names_scenarios)
+ (modules names_scenarios)
+ (libraries
+  fake_api
+  gcloud.runtime
+  gcloud-api-storage.v1
+  gcloud-api-secretmanager.v1))
+
+(test
+ (name test_names_lwt)
+ (modules test_names_lwt)
+ (package gcloud-services-lwt)
+ (libraries
+  names_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services-lwt.secretmanager
+  gcloud-services-lwt.pubsub
+  gcloud-services-lwt.storage
+  gcloud-services-lwt.logging
+  openapi-lwt-curl
+  lwt))
+
+(test
+ (name test_names_eio)
+ (modules test_names_eio)
+ (package gcloud-services-eio)
+ (libraries
+  names_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-eio
+  gcloud-services-eio.secretmanager
+  gcloud-services-eio.pubsub
+  gcloud-services-eio.storage
+  gcloud-services-eio.logging
+  eio
+  eio_main))

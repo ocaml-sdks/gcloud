@@ -126,7 +126,10 @@ end
 
 val log_name : project:string -> string -> string
 (** [log_name ~project id]: [projects/PROJECT/logs/ID], the id
-    percent-encoded as the API wants it ([/] as [%2F]). *)
+    percent-encoded as the API wants it ([/] as [%2F]). Raises
+    [Invalid_argument] if the project is empty, has a [/] or is [.] or
+    [..], or the id is empty, [.] or [..]; a full name given to the
+    functions below must have no [.] nor [..] segment. *)
 
 val trace_name : project:string -> string -> string
 (** [projects/PROJECT/traces/TRACE_ID]. *)

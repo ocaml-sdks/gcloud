@@ -52,6 +52,21 @@ let check_object_name s =
     Error "an object name does not start with .well-known/acme-challenge/"
   else Ok ()
 
+(* Before a name goes into a request: "." and ".." would be resolved as
+   dot segments by curl and fetch, %2E%2E included, and name the bucket or
+   another resource (review 2, finding 3). *)
+let valid_object ~what name =
+  match check_object_name name with
+  | Ok () -> ()
+  | Error m ->
+      invalid_arg (Printf.sprintf "Gcloud_storage.%s: %s (%S)" what m name)
+
+let valid_bucket ~what name =
+  match check_bucket_name name with
+  | Ok () -> ()
+  | Error m ->
+      invalid_arg (Printf.sprintf "Gcloud_storage.%s: %s (%S)" what m name)
+
 let parse_uri s =
   let p = "gs://" in
   if not (String.starts_with ~prefix:p s) then Error "not a gs:// URI"
@@ -84,6 +99,8 @@ let percent_encode ~keep s =
 let encode_path = percent_encode ~keep:"/"
 
 let public_url ?(host = "storage.googleapis.com") ~bucket name =
+  valid_bucket ~what:"public_url" bucket;
+  valid_object ~what:"public_url" name;
   "https://" ^ host ^ "/" ^ bucket ^ "/" ^ encode_path name
 
 (* Errors *)
@@ -405,6 +422,8 @@ module Signed_url = struct
       ?(query = []) ~email ~now ~expires ~bucket ?name () =
     if expires < 1 || expires > max_expires then
       invalid_arg "Gcloud_storage.Signed_url.prepare: expires out of 1..604800";
+    valid_bucket ~what:"Signed_url.prepare" bucket;
+    Option.iter (valid_object ~what:"Signed_url.prepare") name;
     let (y, mo, d), ((hh, mi, ss), _) = Ptime.to_date_time ~tz_offset_s:0 now in
     let date = Printf.sprintf "%04d%s%s" y (two mo) (two d) in
     let datetime =
@@ -1084,6 +1103,8 @@ module Make (R : RUNNER) = struct
         ?if_metageneration_match ?if_metageneration_not_match
         ?(resumable_threshold = default_threshold) ?chunk_size ?progress
         ?user_project client ~bucket ~name data =
+      guard @@ fun () ->
+      valid_object ~what:"Objects.put" name;
       match data with
       | Stream { read; length = Some n }
         when n <= Int64.of_int resumable_threshold ->
@@ -1139,6 +1160,7 @@ module Make (R : RUNNER) = struct
     let download ?generation ?if_generation_match ?if_generation_not_match
         ?if_metageneration_match ?if_metageneration_not_match ?user_project
         ~bucket ~name () =
+      valid_object ~what:"Objects.download" name;
       O.get_media ~bucket ~object_:name ?generation ?if_generation_match
         ?if_generation_not_match ?if_metageneration_match
         ?if_metageneration_not_match ?user_project ()
@@ -1146,6 +1168,7 @@ module Make (R : RUNNER) = struct
     let get_to ?range ?generation ?if_generation_match ?if_generation_not_match
         ?if_metageneration_match ?if_metageneration_not_match ?user_project
         client ~bucket ~name write =
+      guard @@ fun () ->
       let d =
         download ?generation ?if_generation_match ?if_generation_not_match
           ?if_metageneration_match ?if_metageneration_not_match ?user_project
@@ -1179,6 +1202,8 @@ module Make (R : RUNNER) = struct
 
     let stat ?generation ?if_generation_match ?if_metageneration_match
         ?user_project client ~bucket ~name =
+      guard @@ fun () ->
+      valid_object ~what:"Objects.stat" name;
       none_if_not_found (fun () ->
           map obj_of_raw
             (R.run ~idempotent:true client
@@ -1192,6 +1217,8 @@ module Make (R : RUNNER) = struct
         ?content_language ?cache_control ?metadata ?generation
         ?if_generation_match ?if_metageneration_match ?user_project client
         ~bucket ~name () =
+      guard @@ fun () ->
+      valid_object ~what:"Objects.update" name;
       (* A merge patch: "" removes a member (sent as null), a metadata key
          is set or removed, the rest is unchanged. *)
       let member = Option.map (function "" -> None | v -> Some v) in
@@ -1213,6 +1240,8 @@ module Make (R : RUNNER) = struct
 
     let delete ?generation ?if_generation_match ?if_metageneration_match
         ?user_project client ~bucket ~name =
+      guard @@ fun () ->
+      valid_object ~what:"Objects.delete" name;
       R.run
         ~idempotent:(generation <> None || if_generation_match <> None)
         client
@@ -1222,6 +1251,9 @@ module Make (R : RUNNER) = struct
     let copy ?src_generation ?if_generation_match ?if_metageneration_match
         ?if_source_generation_match ?if_source_metageneration_match
         ?user_project client ~src_bucket ~src_name ~bucket ~name () =
+      guard @@ fun () ->
+      valid_object ~what:"Objects.copy" src_name;
+      valid_object ~what:"Objects.copy" name;
       map obj_of_raw
         (R.run
            ~idempotent:(if_generation_match <> None)
@@ -1244,6 +1276,12 @@ module Make (R : RUNNER) = struct
         ?if_source_generation_match ?if_source_metageneration_match
         ?max_bytes_per_call ?token ?progress ?user_project client ~src_bucket
         ~src_name ~bucket ~name () =
+      let* () =
+        guard @@ fun () ->
+        valid_object ~what:"Objects.rewrite" src_name;
+        valid_object ~what:"Objects.rewrite" name;
+        return ()
+      in
       let* body, src_generation =
         if storage_class = None && content_type = None && metadata = None then
           return (V1.Object.make (), src_generation)
@@ -1309,6 +1347,8 @@ module Make (R : RUNNER) = struct
     let compose ?content_type ?metadata ?if_generation_match
         ?if_metageneration_match ?user_project client ~bucket ~name sources =
       guard @@ fun () ->
+      valid_object ~what:"Objects.compose" name;
+      List.iter (fun (s, _) -> valid_object ~what:"Objects.compose" s) sources;
       let n = List.length sources in
       if n < 1 || n > 32 then
         invalid_arg "Gcloud_storage.Objects.compose: 1 to 32 sources";
@@ -1379,6 +1419,8 @@ module Make (R : RUNNER) = struct
         ?if_generation_not_match ?if_metageneration_match
         ?if_metageneration_not_match ?length ?user_project client ~bucket ~name
         () =
+      guard @@ fun () ->
+      valid_object ~what:"Resumable.start" name;
       let body =
         object_body ~content_type ?content_encoding ?content_disposition
           ?content_language ?cache_control ?metadata ?storage_class ?crc32c

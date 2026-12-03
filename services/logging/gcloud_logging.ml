@@ -226,11 +226,26 @@ let encode_id id =
     id;
   Buffer.contents b
 
-let log_name ~project id = "projects/" ^ project ^ "/logs/" ^ encode_id id
+(* Review 2, finding 3: no name climbing out of its place once a path is
+   resolved (delete_log's path). *)
+let dot_segment s = s = "." || s = ".."
+
+let log_name ~project id =
+  if project = "" || dot_segment project || String.contains project '/' then
+    invalid_arg (Printf.sprintf "Gcloud_logging.log_name: project %S" project);
+  if id = "" || dot_segment id then
+    invalid_arg (Printf.sprintf "Gcloud_logging.log_name: log id %S" id);
+  "projects/" ^ project ^ "/logs/" ^ encode_id id
+
 let trace_name ~project id = "projects/" ^ project ^ "/traces/" ^ id
 
 let full_log_name ~project id =
-  if String.contains id '/' && String.starts_with ~prefix:"projects/" id then id
+  if String.contains id '/' && String.starts_with ~prefix:"projects/" id then
+    if List.exists dot_segment (String.split_on_char '/' id) then
+      invalid_arg
+        (Printf.sprintf
+           "Gcloud_logging: %S: a log name without . or .. segments" id)
+    else id
   else log_name ~project id
 
 module Structured = struct
@@ -554,9 +569,13 @@ module Make (R : RUNNER) = struct
 
   let write_entries ?log_name ?resource ?labels ?partial_success t entries =
     let* project = project t in
-    let body =
-      write_request ~project ?log_name ?resource ?labels ?partial_success
-        entries
+    let* body =
+      match
+        write_request ~project ?log_name ?resource ?labels ?partial_success
+          entries
+      with
+      | body -> return body
+      | exception e -> R.fail e
     in
     let* _ =
       R.run ~idempotent:(retry_safe entries) t.client
@@ -781,7 +800,11 @@ module Make (R : RUNNER) = struct
 
   let delete_log ?project t id =
     let* project = resolve ?project t in
-    let name = full_log_name ~project id in
+    let* name =
+      match full_log_name ~project id with
+      | n -> return n
+      | exception e -> R.fail e
+    in
     (* The name's %2F goes as %252F (path_reserved encodes %), which the
        server decodes back to the name (live: checks/live_api, "log
        names"). *)

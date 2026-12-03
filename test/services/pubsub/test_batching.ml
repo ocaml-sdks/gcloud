@@ -68,3 +68,17 @@ let () =
   B.flush t;
   List.iter (fun b -> ignore (B.finished t b ~ok:true)) (drain t []);
   pr "idle after all sent: %b" (B.idle t)
+
+(* Review 2, nit: max_bytes beyond the API's 10 MB request limit is capped
+   (sizes only: no data is held). *)
+let () =
+  pr "== max_bytes capped at 10 MB";
+  let t =
+    B.create { B.default with max_bytes = 50_000_000; max_messages = 1000 }
+  in
+  List.iter
+    (fun x -> ignore (B.add t ~key:"" ~size:4_000_000 x))
+    [ "a"; "b"; "c" ];
+  B.flush t;
+  pr "3 messages of 4 MB, max_bytes 50 MB: %s"
+    (String.concat " " (List.map show (drain t [])))

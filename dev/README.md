@@ -134,8 +134,9 @@ DISCOVERY.json...` runs odoc on the descriptions of documents.
 ## CI
 
 `.github/workflows/`: `ci.yml` (build, tests, docs, formatting, opam
-lint, each package with opam, the regeneration check, the examples outside
-the repository, js_of_ocaml), `spec-update.yml` (weekly: the latest
+lint, each package with opam, the OCaml 4.14 packages with 4.14, the
+regeneration check, the examples outside the repository, js_of_ocaml),
+`spec-update.yml` (weekly: the latest
 Discovery documents, a pull request with what changed), `live.yml`
 (manual, disabled until set up: the live checks with Workload Identity
 Federation; its header says what to set up).

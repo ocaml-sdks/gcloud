@@ -1,0 +1,151 @@
+(* Examples of doc/generated-api.md. *)
+
+let ( let* ) = Lwt.bind
+
+module Records = struct
+  (* BEGIN records *)
+  let topic =
+    Gcloud_pubsub_v1.Topic.make ~name:"projects/p/topics/t"
+      ~labels:(Gcloud_runtime.String_map.singleton "env" "dev")
+      ()
+
+  (* Plain members (proto3 fields without presence): *)
+  let _ : string = topic.name
+  let _ : string Gcloud_runtime.String_map.t = topic.labels
+
+  (* A message, a duration: options. *)
+  let _ : Ptime.Span.t option = topic.message_retention_duration
+
+  (* Storage is REST-first: every member is an option. *)
+  let bucket = Gcloud_storage_v1.Bucket.make ~name:"b" ~location:"EU" ()
+  let _ : string option = bucket.name
+  (* END records *)
+end
+
+module Pages = struct
+  (* BEGIN pages *)
+  let topics client ~project =
+    (* One page: the items, the next page token and the whole response. *)
+    let* page =
+      Gcloud_lwt.run client
+        (Gcloud_pubsub_v1.Projects.Topics.list ~project ~page_size:10 ())
+    in
+    Printf.printf "%d topics on the first page\n" (List.length page.items);
+    (* Every page, as a list or as they come. *)
+    let* all =
+      Gcloud_lwt.all client (Gcloud_pubsub_v1.Projects.Topics.list ~project ())
+    in
+    let* () =
+      Lwt_seq.iter
+        (fun (t : Gcloud_pubsub_v1.Topic.t) -> print_endline t.name)
+        (Gcloud_lwt.items client
+           (Gcloud_pubsub_v1.Projects.Topics.list ~project ()))
+    in
+    Lwt.return all
+  (* END pages *)
+end
+
+module Operations = struct
+  (* BEGIN operations *)
+  let deploy client ~parent ~image =
+    let service =
+      Gcloud_run_v2.Service.make
+        ~template:
+          (Gcloud_run_v2.Revision_template.make
+             ~containers:[ Gcloud_run_v2.Container.make ~image () ]
+             ())
+        ()
+    in
+    (* Gcloud_runtime.Operation.t, typed by its result: the service. *)
+    let* (s : Gcloud_run_v2.Service.t) =
+      Gcloud_lwt.Operation.run_and_wait ~deadline:600. client
+        (Gcloud_run_v2.Projects.Locations.Services.create ~parent
+           ~service_id:"hello" ~body:service ())
+    in
+    Lwt.return s.uri
+  (* END operations *)
+end
+
+module Errors = struct
+  (* BEGIN errors *)
+  let create_topic client ~name =
+    Lwt.catch
+      (fun () ->
+        Gcloud_lwt.run client
+          (Gcloud_pubsub_v1.Projects.Topics.create ~name
+             ~body:(Gcloud_pubsub_v1.Topic.make ~name ())
+             ()))
+      (function
+        | Gcloud_runtime.Error (Api e) when e.status = Some "ALREADY_EXISTS" ->
+            Gcloud_lwt.run client
+              (Gcloud_pubsub_v1.Projects.Topics.get ~topic:name ())
+        | Gcloud_runtime.Error (Api e) ->
+            (match Gcloud_runtime.Details.error_info e with
+            | Some { reason = "SERVICE_DISABLED"; metadata; _ } ->
+                prerr_endline
+                  ("enable "
+                  ^ Option.value
+                      (List.assoc_opt "service" metadata)
+                      ~default:"?")
+            | _ -> ());
+            Format.eprintf "%a@." Gcloud_runtime.pp_api_error e;
+            Lwt.fail (Gcloud_runtime.Error (Api e))
+        | e -> Lwt.fail e)
+  (* END errors *)
+end
+
+module Nulls = struct
+  (* BEGIN nulls *)
+  (* A merge patch (Storage, Compute, BigQuery): remove a label and the
+     lifecycle rules, change nothing else. *)
+  let clean client ~bucket =
+    Gcloud_lwt.run client
+      (Gcloud_runtime.with_nulls
+         [ [ "labels"; "env" ]; [ "lifecycle" ] ]
+         (Gcloud_storage_v1.Buckets.patch ~bucket
+            ~body:(Gcloud_storage_v1.Bucket.make ())
+            ()))
+  (* END nulls *)
+
+  (* BEGIN mask *)
+  (* Proto-backed APIs update what the mask names, zero values included. *)
+  let clear_labels client ~name =
+    Gcloud_lwt.run client
+      (Gcloud_pubsub_v1.Projects.Topics.patch ~name
+         ~body:
+           (Gcloud_pubsub_v1.Update_topic_request.make
+              ~topic:(Gcloud_pubsub_v1.Topic.make ~name ())
+              ~update_mask:[ "labels" ] ())
+         ())
+  (* END mask *)
+end
+
+module Endpoints = struct
+  (* BEGIN endpoints *)
+  let regional creds ~topic ~body =
+    (* Every request of this client goes to its API's endpoint in
+       europe-west1 (or fails if the API has none there). *)
+    let client =
+      Gcloud_lwt.Client.of_credentials ~location:"europe-west1" creds
+    in
+    Gcloud_lwt.run client
+      (Gcloud_pubsub_v1.Projects.Topics.publish ~topic ~body ())
+
+  (* One operation at a chosen endpoint. *)
+  let one client ~topic ~body =
+    Gcloud_lwt.run client
+      (Gcloud_runtime.Endpoint.at "europe-west1"
+         (Gcloud_pubsub_v1.Projects.Topics.publish ~topic ~body ()))
+  (* END endpoints *)
+end
+
+module Per_call = struct
+  (* BEGIN per-call *)
+  let get client ~bucket =
+    Gcloud_lwt.run ~timeout:5. ~idempotent:true
+      ~headers:[ ("x-goog-request-params", "bucket=" ^ bucket) ]
+      ~on_response:(fun ~status ~headers:_ -> Printf.eprintf "%d\n" status)
+      client
+      (Gcloud_storage_v1.Buckets.get ~bucket ())
+  (* END per-call *)
+end

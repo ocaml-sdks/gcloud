@@ -1,0 +1,131 @@
+# Development
+
+The plan and the decisions are in [PLAN.md](../PLAN.md); notes on each
+phase and study in `dev/notes/` (`phase0.md`, `phase1.md`, `auth.md`,
+`phase3.md`, `media.md`, `port.md` (the move to openapi-gen),
+`presence-impl.md`, `generator-pass-2.md`, `services-*.md`; sizes:
+`size.md`); releasing in [RELEASE.md](RELEASE.md).
+
+## openapi-gen
+
+The generator library, the runtime and the runners are
+[openapi-gen](https://github.com/vouillon/openapi-gen), not released.
+`vendor/OPENAPI_GEN_VERSION` is the commit this repository is tested
+with, and the one place it is written: the opam files pin it
+(`pin-depends`, from the `*.opam.template` files) and CI reads it.
+`dev/openapi-gen-pin.sh [REV]` moves the pin: it records the commit,
+rewrites the templates and regenerates and lints the opam files.
+
+Either pin it in the switch:
+
+```sh
+opam pin add -n git+https://github.com/vouillon/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)
+opam install --deps-only --with-test ./*.opam
+```
+
+or, to work on both, put a checkout of it at `vendor/openapi-gen`
+(git-ignored; dune builds it as a vendored directory, only what is used),
+e.g. a symbolic link to a sibling checkout at that commit:
+
+```sh
+git clone https://github.com/vouillon/openapi-gen.git ../openapi-gen
+git -C ../openapi-gen checkout --detach $(cat vendor/OPENAPI_GEN_VERSION)
+ln -s ../../openapi-gen vendor/openapi-gen
+```
+
+## Layout
+
+- `gen/`: the generator.
+  - `src/discovery.ml`: Discovery documents rewritten into the OpenAPI form
+    the generator reads, with `x-google-*` extensions;
+    `src/profile_google.ml`: the generator profile for Google APIs;
+    `src/main.ml`: `gcloud-gen` (one library per API version; `--dune-inc`
+    for users' projects; `--package` for this repository's package
+    stanzas).
+  - `apis`: the API versions packaged. `spec/`: their Discovery documents,
+    pinned to a commit of `googleapis/discovery-artifact-manager`
+    (`spec/VERSION`).
+  - `pages.json` (the items member of the paginated methods the
+    generator's rule does not resolve) and `annotations/` (the result types
+    of long-running operations, `dev/tools/lro_annotations.py`, and the
+    proto3 presence of members, `dev/tools/presence_annotations.py`): for
+    the 311 preferred versions, installed with `gcloud-gen`
+    (`share/gcloud-gen`, `gen/dune`), with `fetch.sh` (`gcloud-gen-fetch`).
+  - `test/`: the generator on a synthetic Discovery document.
+- `api/<api>/`: the generated packages (committed), `gcloud-api-<api>`,
+  with a library per version (`api/<api>/<version>/`,
+  `gcloud-api-<api>.<version>`) and an odoc index. Their stanzas in
+  `dune-project`, between markers, are generated too.
+- `runtime/`: `Gcloud_runtime` (`gcloud.runtime`), `auth/` (`gcloud.auth`;
+  `service_account/`: `gcloud-auth-service-account`), `media/`
+  (`gcloud.media`), and the runners `lwt/`, `eio/`, `async/`
+  (`Openapi_lwt.Make (Gcloud_runtime.Api)` and the like).
+- `services/<service>/`: the service layers (`gcloud-services.<service>`)
+  and their instances (`lwt/`, `eio/`, `async/`).
+- `test/`: offline tests, each in the most downstream package it links:
+  `test/` (errors, credentials, URLs, time types), `auth/` (credentials
+  against fakes of the token endpoints, metadata server, IAM Credentials,
+  STS), `io/` (pages, operations, retries against a fake API), `media/`
+  (uploads and downloads against a fake of Cloud Storage, with faults),
+  `services/` (the layers against fakes); with Lwt, Eio and Async.
+- `checks/`: what needs the network (not run by `dune test`): `live/`
+  (anonymous), `live_api/`, `media/`, `services/*/` (with credentials,
+  creating and deleting `gcloud-ocaml-check-*` resources in
+  `GCLOUD_CHECK_PROJECT`), `auth/` (which credentials this machine has),
+  `js/` (js_of_ocaml under node).
+- `doc/`: the guides (Markdown; `doc/odoc/` their odoc pages, promoted by
+  `doc/md2mld.exe`, and the packages' index pages); `doc/examples/`: the
+  guides' and the README's OCaml code, compiled; `doc/snippets.exe` copies
+  its regions into the Markdown, and `dune test` fails when they differ
+  (`dune promote` updates the Markdown).
+- `examples/`: complete programs, using the packages' public names, which
+  build outside this repository; `examples/generate_api` is a project of
+  its own (it runs the installed `gcloud-gen`), not built here.
+- `dev/`: `doccheck/` (odoc on the descriptions of Discovery documents),
+  `tools/` (annotations, names diff, studies), `genall.sh` (every
+  document generated and compiled), `openapi-gen-pin.sh`.
+
+## Building and testing
+
+```sh
+dune build
+dune test                                  # offline, and the guides' examples
+dune build @doc                            # no warning expected
+dune fmt
+./_build/default/checks/live/live_lwt.exe  # network, no credentials
+./_build/default/checks/live/live_eio.exe
+GCLOUD_CHECK_PROJECT=p ./_build/default/checks/live_api/live_lwt.exe  # creates and deletes
+GCLOUD_CHECK_PROJECT=p ./_build/default/checks/live_api/live_eio.exe  # resources in p
+GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_lwt.exe     # a bucket in p, ~4 MiB
+GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_eio.exe
+GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_lwt.exe  # and the other layers
+./_build/default/checks/auth/auth_check.exe # prints the ADC source; no token
+node _build/default/checks/js/smoke.bc.js   # js_of_ocaml, network, no credentials
+```
+
+Each package builds alone, as opam builds it: `dune build -p PACKAGE
+@install @runtest`, with its dependencies installed (CI's `opam-install`
+job).
+
+## Regenerating
+
+```sh
+gen/gen-api.sh            # api/, the API packages' stanzas and opam files, from gen/spec/
+gen/update-spec.sh [REV]  # gen/spec/ at discovery-artifact-manager REV, regenerate, summarise
+```
+
+`gen/gen-api.sh` twice gives the same tree (CI checks it). To package an
+API version, add a line to `gen/apis`, then run `gen/update-spec.sh` with
+the pinned commit (`gen/spec/VERSION`); its annotations are in
+`gen/annotations` if it is a preferred version, else run the annotation
+tools (`dev/notes/presence-impl.md`). `dev/doccheck/doccheck.sh
+DISCOVERY.json...` runs odoc on the descriptions of documents.
+
+## CI
+
+`.github/workflows/`: `ci.yml` (build, tests, docs, formatting, opam
+lint, each package with opam, the regeneration check, the examples outside
+the repository, js_of_ocaml), `spec-update.yml` (weekly: the latest
+Discovery documents, a pull request with what changed), `live.yml`
+(manual, disabled until set up: the live checks with Workload Identity
+Federation; its header says what to set up).

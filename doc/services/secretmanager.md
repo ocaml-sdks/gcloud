@@ -32,20 +32,37 @@ runner: `Gcloud_secretmanager_lwt`, `Gcloud_secretmanager_eio`,
 
 ## Examples
 
+Lwt:
+
+<!-- example: secretmanager.ml lwt -->
 ```ocaml
-(* Lwt *)
 let* client = Gcloud_lwt.Client.default () in
 let* password = Gcloud_secretmanager_lwt.get client "db-password" in
-let* token = Gcloud_secretmanager_lwt.get_opt ~version:"3" client "api-token" in
+let* token =
+  Gcloud_secretmanager_lwt.get_opt ~version:"3" client "api-token"
+in
+```
 
-(* Eio *)
+Eio:
+
+<!-- example: secretmanager.ml eio -->
+```ocaml
 let client = Gcloud_eio.Client.default conn in
 let password = Gcloud_secretmanager_eio.get client "db-password" in
-let _ = Gcloud_secretmanager_eio.create ~location:"europe-west1" client "regional" in
-let _ = Gcloud_secretmanager_eio.add_version ~location:"europe-west1" client "regional" "s3cr3t" in
+let _ =
+  Gcloud_secretmanager_eio.create ~location:"europe-west1" client "regional"
+in
+let _ =
+  Gcloud_secretmanager_eio.add_version ~location:"europe-west1" client
+    "regional" "s3cr3t"
+in
+```
 
-(* Async *)
-let%bind password = Gcloud_secretmanager_async.get client "db-password" in
+Async:
+
+<!-- example: secretmanager.ml async -->
+```ocaml
+Gcloud_secretmanager_async.get client "db-password" >>| fun password ->
 ```
 
 ## Limits
@@ -65,8 +82,12 @@ IAM, rotation, annotations, version aliases, customer-managed keys:
 secret's operations go to its endpoint by themselves); `resolve` gives a
 secret's full name:
 
+<!-- example: secretmanager.ml generated -->
 ```ocaml
-let* name = Gcloud_secretmanager_lwt.resolve ~location:"europe-west1" client "s" in
+let* name =
+  Gcloud_secretmanager_lwt.resolve ~location:"europe-west1" client "s"
+in
 Gcloud_lwt.run client
-  (Gcloud_secretmanager_v1.Projects.Locations.Secrets.get_iam_policy ~resource:name ())
+  (Gcloud_secretmanager_v1.Projects.Locations.Secrets.get_iam_policy
+     ~resource:name ())
 ```

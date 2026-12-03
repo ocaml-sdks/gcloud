@@ -1,0 +1,5 @@
+{0 gcloud-eio}
+
+Run Google API operations with Eio: {!Gcloud_eio}, over openapi-eio (cohttp-eio, tls-eio). The guides are in the documentation of [gcloud].
+
+{!modules: Gcloud_eio}

@@ -1,0 +1,165 @@
+; The odoc pages of gcloud: index.mld, and the guides from doc/*.md (all of
+; them here: references across packages do not resolve in dune's doc
+; builds). The guides' .mld files are generated in dev builds and promoted
+; (committed), so that release builds need neither md2mld nor openapi-gen.
+
+(documentation
+ (package gcloud)
+ (mld_files
+  index
+  getting_started
+  authentication
+  generated_api
+  media
+  services
+  storage
+  pubsub
+  secretmanager
+  bigquery
+  logging
+  generating
+  javascript
+  limits))
+
+(rule
+ (target getting_started.mld)
+ (deps ../../getting-started.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../getting-started.md))))
+
+(rule
+ (target authentication.mld)
+ (deps ../../authentication.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../authentication.md))))
+
+(rule
+ (target generated_api.mld)
+ (deps ../../generated-api.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../generated-api.md))))
+
+(rule
+ (target media.mld)
+ (deps ../../media.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../media.md))))
+
+(rule
+ (target services.mld)
+ (deps ../../services.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../services.md))))
+
+(rule
+ (target storage.mld)
+ (deps ../../services/storage.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../services/storage.md))))
+
+(rule
+ (target pubsub.mld)
+ (deps ../../services/pubsub.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../services/pubsub.md))))
+
+(rule
+ (target secretmanager.mld)
+ (deps ../../services/secretmanager.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../services/secretmanager.md))))
+
+(rule
+ (target bigquery.mld)
+ (deps ../../services/bigquery.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../services/bigquery.md))))
+
+(rule
+ (target logging.mld)
+ (deps ../../services/logging.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../services/logging.md))))
+
+(rule
+ (target generating.mld)
+ (deps ../../generating.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../generating.md))))
+
+(rule
+ (target javascript.mld)
+ (deps ../../javascript.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../javascript.md))))
+
+(rule
+ (target limits.mld)
+ (deps ../../limits.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} ../../limits.md))))

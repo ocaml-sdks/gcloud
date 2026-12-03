@@ -1,0 +1,55 @@
+; The guides' and the README's examples, compiled (not linked: some need
+; credentials or resources). doc/snippets.exe copies their regions into the
+; Markdown; runtest checks that they agree.
+
+(library
+ (name gcloud_doc_examples)
+ (enabled_if
+  (= %{profile} dev))
+ (flags
+  (:standard -w -32-69))
+ (libraries
+  gcloud.runtime
+  gcloud.auth
+  gcloud.media
+  gcloud-lwt
+  gcloud-eio
+  gcloud-async
+  gcloud-auth-service-account
+  gcloud-api-storage.v1
+  gcloud-api-pubsub.v1
+  gcloud-api-run.v2
+  gcloud-api-secretmanager.v1
+  gcloud-api-bigquery.v2
+  gcloud-api-logging.v2
+  gcloud-services.storage
+  gcloud-services.pubsub
+  gcloud-services.secretmanager
+  gcloud-services.bigquery
+  gcloud-services.logging
+  gcloud-services.logging-logs
+  gcloud-services-lwt.storage
+  gcloud-services-lwt.pubsub
+  gcloud-services-lwt.secretmanager
+  gcloud-services-lwt.bigquery
+  gcloud-services-lwt.logging
+  gcloud-services-eio.storage
+  gcloud-services-eio.pubsub
+  gcloud-services-eio.secretmanager
+  gcloud-services-eio.bigquery
+  gcloud-services-eio.logging
+  gcloud-services-async.storage
+  gcloud-services-async.pubsub
+  gcloud-services-async.secretmanager
+  gcloud-services-async.bigquery
+  gcloud-services-async.logging
+  logs
+  jsont
+  ptime
+  lwt
+  lwt.unix
+  eio
+  eio_main
+  async
+  async_kernel
+  core))

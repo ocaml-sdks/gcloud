@@ -686,9 +686,7 @@ let rec fix_docs (j : json) : json =
                  ( k,
                    `List
                      (List.map
-                        (function
-                          | `String d -> `String (fix_doc d)
-                          | x -> x)
+                        (function `String d -> `String (fix_doc d) | x -> x)
                         l) )
              | _ -> (k, fix_docs v))
            kv)

@@ -63,8 +63,10 @@ BigQuery's REST API (`gcloud-api-bigquery.v2`). Written once as a functor
 
 Lwt (link a backend, e.g. `openapi-lwt-curl`):
 
+<!-- example: bigquery.ml lwt -->
 ```ocaml
 let ( let* ) = Lwt.bind
+
 module Bq = Gcloud_bigquery_lwt
 module Row = Gcloud_bigquery.Row
 module Param = Gcloud_bigquery.Param
@@ -77,8 +79,9 @@ let main () =
   let* r =
     Bq.query bq ~maximum_bytes_billed:100_000_000L ~page_size:100
       ~params:(`Named [ ("corpus", Param.string "hamlet") ])
-      "SELECT word, word_count AS n FROM `bigquery-public-data.samples.shakespeare` \
-       WHERE corpus = @corpus ORDER BY n DESC LIMIT 1000"
+      "SELECT word, word_count AS n FROM \
+       `bigquery-public-data.samples.shakespeare` WHERE corpus = @corpus \
+       ORDER BY n DESC LIMIT 1000"
   in
   Lwt_seq.iter
     (fun row ->
@@ -91,6 +94,7 @@ let () = Lwt_main.run (main ())
 
 Eio (direct style; failures raise):
 
+<!-- example: bigquery.ml eio -->
 ```ocaml
 let () =
   Eio_main.run @@ fun env ->
@@ -98,22 +102,31 @@ let () =
     Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
   in
   let bq = Gcloud_bigquery_eio.v (Gcloud_eio.Client.default conn) in
-  let schema = Gcloud_bigquery.Type.[ field ~required:true "id" Int64; field "name" String ] in
+  let schema =
+    Gcloud_bigquery.Type.
+      [ field ~required:true "id" Int64; field "name" String ]
+  in
   let _ = Gcloud_bigquery_eio.create_dataset bq "my_dataset" in
-  let _ = Gcloud_bigquery_eio.create_table bq ~dataset:"my_dataset" ~schema "t" in
+  let _ =
+    Gcloud_bigquery_eio.create_table bq ~dataset:"my_dataset" ~schema "t"
+  in
   let job =
     Gcloud_bigquery_eio.load bq ~format:Ndjson ~dataset:"my_dataset" "t"
       (String "{\"id\": 1, \"name\": \"a\"}\n{\"id\": 2}\n")
   in
   ignore job;
-  let r = Gcloud_bigquery_eio.query bq ~maximum_bytes_billed:20_000_000L
-      "SELECT COUNT(*) AS n FROM my_dataset.t" in
-  Seq.iter (fun row -> Format.printf "%a@." Gcloud_bigquery.Row.pp row)
+  let r =
+    Gcloud_bigquery_eio.query bq ~maximum_bytes_billed:20_000_000L
+      "SELECT COUNT(*) AS n FROM my_dataset.t"
+  in
+  Seq.iter
+    (fun row -> Format.printf "%a@." Gcloud_bigquery.Row.pp row)
     (Gcloud_bigquery_eio.rows bq r.page)
 ```
 
 Async:
 
+<!-- example: bigquery.ml async -->
 ```ocaml
 let main () =
   let open Async_kernel in
@@ -129,11 +142,13 @@ let main () =
 Everything else is `Gcloud_bigquery_v2` with the same client: routines,
 models, row access policies, IAM, table patches, extract and copy jobs:
 
+<!-- example: bigquery.ml generated -->
 ```ocaml
 let* job =
   Gcloud_lwt.run client
     (Gcloud_bigquery_v2.Jobs.insert ~project_id:"p"
-       ~body:(Gcloud_bigquery_v2.Job.make ~configuration:extract ()) ())
+       ~body:(Gcloud_bigquery_v2.Job.make ~configuration:extract ())
+       ())
 in
 let* _ = Bq.wait_job bq (Bq.job_ref job) in
 ```

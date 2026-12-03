@@ -49,8 +49,10 @@ an instance per runner: `Gcloud_pubsub_lwt` (`gcloud-services-lwt.pubsub`),
 
 Lwt (link a backend, e.g. `openapi-lwt-curl`):
 
+<!-- example: pubsub.ml lwt -->
 ```ocaml
 let ( let* ) = Lwt.bind
+
 module Ps = Gcloud_pubsub_lwt
 
 let main () =
@@ -58,7 +60,10 @@ let main () =
   let* _ = Ps.create_topic client "orders" in
   let* _ = Ps.create_subscription client ~topic:"orders" "orders-worker" in
   let p = Ps.Publisher.create client "orders" in
-  let ids = List.init 100 (fun i -> Ps.Publisher.publish p (Gcloud_pubsub.outgoing (string_of_int i))) in
+  let ids =
+    List.init 100 (fun i ->
+        Ps.Publisher.publish p (Gcloud_pubsub.outgoing (string_of_int i)))
+  in
   let* () = Ps.Publisher.close p in
   let* _ids = Lwt.all ids in
   let s =
@@ -71,6 +76,7 @@ let main () =
 
 Eio (publishers and subscribers run in a switch):
 
+<!-- example: pubsub.ml eio -->
 ```ocaml
 module Ps = Gcloud_pubsub_eio
 
@@ -79,16 +85,23 @@ let main env =
   let client = Gcloud_eio.Client.default conn in
   Eio.Switch.run @@ fun sw ->
   let p = Ps.Publisher.create client "orders" ~sw in
-  let id = Ps.Publisher.publish p (Gcloud_pubsub.outgoing ~ordering_key:"user-1" "hello") in
+  let id =
+    Ps.Publisher.publish p
+      (Gcloud_pubsub.outgoing ~ordering_key:"user-1" "hello")
+  in
   Ps.Publisher.close p;
   print_endline (Eio.Promise.await_exn id);
-  let s = Ps.Subscriber.start client "orders-worker" ~sw (fun m -> print_endline m.data) in
+  let s =
+    Ps.Subscriber.start client "orders-worker" ~sw (fun m ->
+        print_endline m.data)
+  in
   Eio.Time.sleep env#clock 30.;
   Ps.Subscriber.stop s
 ```
 
 Async:
 
+<!-- example: pubsub.ml async -->
 ```ocaml
 open Async
 module Ps = Gcloud_pubsub_async
@@ -96,12 +109,15 @@ module Ps = Gcloud_pubsub_async
 let main client =
   let p = Ps.Publisher.create client "orders" in
   let id = Ps.Publisher.publish p (Gcloud_pubsub.outgoing "hello") in
-  let%bind () = Ps.Publisher.close p in
-  let%bind id = Ps.await id in
+  Ps.Publisher.close p >>= fun () ->
+  Ps.await id >>= fun id ->
   print_endline id;
-  let s = Ps.Subscriber.start client "orders-worker" (fun m -> print_endline m.data; return ()) in
-  let%bind () = after (Core.Time_float.Span.of_sec 30.) in
-  Ps.Subscriber.stop s
+  let s =
+    Ps.Subscriber.start client "orders-worker" (fun m ->
+        print_endline m.data;
+        return ())
+  in
+  after (Core.Time_float.Span.of_sec 30.) >>= fun () -> Ps.Subscriber.stop s
 ```
 
 ## The emulator
@@ -145,11 +161,14 @@ expiry).
 IAM, schemas, snapshot updates, BigQuery and Cloud Storage subscriptions,
 detaching: `Gcloud_pubsub_v1`, run with the same client:
 
+<!-- example: pubsub.ml generated -->
 ```ocaml
 let* policy =
   Gcloud_lwt.run client
     (Gcloud_pubsub_v1.Projects.Topics.get_iam_policy
-       ~resource:(Gcloud_pubsub.topic_name ~project "orders") ())
+       ~resource:(Gcloud_pubsub.topic_name ~project "orders")
+       ())
+in
 ```
 
 Messages keep the generated value (`m.raw : Received_message.t`), and

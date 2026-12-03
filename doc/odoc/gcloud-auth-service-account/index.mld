@@ -1,0 +1,5 @@
+{0 gcloud-auth-service-account}
+
+RS256 signing of service-account keys, for [~signer_of_pem]: {!Gcloud_auth_service_account}. Apart so that programs without keys do not link mirage-crypto and x509.
+
+{!modules: Gcloud_auth_service_account}

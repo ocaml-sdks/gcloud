@@ -1,0 +1,123 @@
+; md2mld FILE.md: the odoc page of a guide (doc/odoc/gcloud: the guides,
+; Markdown readable on GitHub, are the source of gcloud's odoc pages).
+; snippets FILE.md DIR: the guide with its OCaml blocks copied from the
+; compiled examples of DIR (doc/examples); runtest checks each guide
+; against it (dune promote updates the guide). Development tools: not in
+; any package.
+
+(executable
+ (name md2mld)
+ (modules md2mld)
+ (enabled_if
+  (= %{profile} dev))
+ (libraries openapi-gen str))
+
+(executable
+ (name snippets)
+ (modules snippets)
+ (enabled_if
+  (= %{profile} dev)))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    getting-started.md.checked
+    (run ./snippets.exe %{dep:getting-started.md} examples))
+   (diff getting-started.md getting-started.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    authentication.md.checked
+    (run ./snippets.exe %{dep:authentication.md} examples))
+   (diff authentication.md authentication.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    generated-api.md.checked
+    (run ./snippets.exe %{dep:generated-api.md} examples))
+   (diff generated-api.md generated-api.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    media.md.checked
+    (run ./snippets.exe %{dep:media.md} examples))
+   (diff media.md media.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    services.md.checked
+    (run ./snippets.exe %{dep:services.md} examples))
+   (diff services.md services.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    generating.md.checked
+    (run ./snippets.exe %{dep:generating.md} examples))
+   (diff generating.md generating.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    javascript.md.checked
+    (run ./snippets.exe %{dep:javascript.md} examples))
+   (diff javascript.md javascript.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    limits.md.checked
+    (run ./snippets.exe %{dep:limits.md} examples))
+   (diff limits.md limits.md.checked))))

@@ -730,8 +730,8 @@ let patch_items ~is_patch ~resolve ~qualify ~rec_names ~read_only (e : N.entry)
       \  val patch_of : ?before:t -> t -> patch\n\
       \  (** [patch_of ~before after]: the patch turning [before] into \
        [after], a changed copy of it ([Gcloud_runtime.Patch.diff]); without \
-       [before], the members [after] has, set. Read-only members (nested ones \
-       too) are left out. *)\n"
+       [before], the members [after] has, set. Read-only members, of nested \
+       objects too (not inside arrays or maps, sent whole), are left out. *)\n"
       (String.concat ""
          (List.map
             (fun (n, t, _) ->

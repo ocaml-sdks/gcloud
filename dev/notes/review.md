@@ -381,9 +381,9 @@ request, escaped again at each round).
 
 | # | Finding | Status | Commit | Test |
 |---|---|---|---|---|
-| 1 | Eio: tokens and bodies in `Logs` at Debug; the reporter over a writer feeds on its own requests | fixed: the writer drops the entries of its own work (`RUNNER.own`/`in_own`: an Eio fibre binding, an Lwt key, an Async execution-context local, around each send) and those written from `on_error` (a flag); `Gcloud_logging_logs.reporter ?filter`, by default no `Info`/`Debug` of the HTTP stacks' sources (`is_transport`); upstream `ec58257` (openapi-eio's own IO), pinned | `6000155`, `3b0a64f`, `63b40e6` | `test/io/test_logs_{lwt,cohttp,eio,async}` (a recording reporter at Debug, counts only); `test/services/logging/test_loop_{lwt,eio,async}` (four vectors: the transport, a client `~log` forwarded to Logs, `on_error` on failed writes, `on_error` after close; before: more than 5 requests in 1.5 s with each runner for the last three, Eio for all four, the token in 6; after: 1 request, `on_error` once); `test_logging_logs` (the filter) |
+| 1 | Eio: tokens and bodies in `Logs` at Debug; the reporter over a writer feeds on its own requests | fixed: the writer drops the entries of its own work (`RUNNER.own`/`in_own`: an Eio fibre binding, an Lwt key, an Async execution-context local, around each send) and those written from `on_error` (a flag); `Gcloud_logging_logs.reporter ?filter`, by default no `Info`/`Debug` of the HTTP stacks' sources (`is_transport`); upstream `ec58257` (openapi-eio's own IO), pinned | `6000155`, `3b0a64f`, `63b40e6`, `99178ec` | `test/io/test_logs_{lwt,cohttp,eio,async}` (plain HTTP: Eio over TLS still logs through `tls.tracing`, measured live, documented; below) (a recording reporter at Debug, counts only); `test/services/logging/test_loop_{lwt,eio,async,cohttp}` (four vectors: the transport, a client `~log` forwarded to Logs, `on_error` on failed writes, `on_error` after close; before: more than 5 requests in 1.5 s with each runner for the last three, Eio for all four, the token in 6; after: 1 request, `on_error` once; with cohttp every source kept, the mark alone); `test_logging_logs` (the filter) |
 | 2 | BigQuery `load`: any 409 taken for its own job | fixed: read back only with the call's own random job id, and only a load into the call's table; a job id given that is taken fails with the 409 (as google-cloud-python's `query_jobs_insert`) | `fd9307b` | `test/services/bigquery`: yesterday's id (another table: was returned as success; the same table), a lost answer (503) then 409 (read back), a 409 whose job loads another table |
-| 3 | Dot segments in ids and names | fixed: Pub/Sub and Secret Manager ids (no `/`, not `.`/`..`; full names without such segments), Storage object names (`check_object_name`, every object operation, `public_url`, signed URLs, with bucket names there), Logging log ids; the generated API: `Gcloud_runtime.path_segment`/`path_reserved` refused them until upstream's `ec58257` (pinned: removed) | `8227cb7`, `63b40e6` | `test/services/names` (Lwt with curl, Eio, against the fake): the review's examples, refused with `Invalid_argument` and no request (before: `GET .../tenant-b/secrets/db-password/...`, `DELETE /storage/v1/b/my-bucket/`, raw `..` with Eio) |
+| 3 | Dot segments in ids and names | fixed: Pub/Sub and Secret Manager ids (no `/`, not `.`/`..`; full names without such segments), Storage object names (`check_object_name`, every object operation, `public_url`, signed URLs, with bucket names there), Logging log ids; the generated API: `Gcloud_runtime.path_segment`/`path_reserved` refused them until upstream's `ec58257` (pinned: removed) | `8227cb7`, `63b40e6`, `0ce0360` | `test/services/names` (Lwt with curl, Eio, against the fake): the review's examples, refused with `Invalid_argument` and no request (before: `GET .../tenant-b/secrets/db-password/...`, `DELETE /storage/v1/b/my-bucket/`, raw `..` with Eio) |
 | 4 | Invalid UTF-8 in entries | fixed: U+FFFD for each invalid sequence, `Entry.to_raw` (all strings, payloads, HTTP request, resource) and `Structured.to_json` | `c89574d` | `test_logging_pure` "invalid UTF-8" |
 | 5 | `Publisher.flush` waits for idle | fixed: epochs (messages per flush call); the Logging writer's `flush` had the same flaw (fixed: entries accepted and finished; `close` refuses new entries first) | `2c2b84a` | pubsub virtual: flush at 0.1 s while publishing for 5 s (returned after 5 s, now at once); logging: while another fibre adds |
 | 6 | Ordering key after a handler failure | documented (mli, guide): the key's later messages are handled before the failed one comes again | `7937cd7` | pubsub virtual: `m000 m001 m002 m000 m001 m002` |
@@ -392,6 +392,17 @@ request, escaped again at each round).
 | 9 | `patch_of` without `~before`: read-only members | fixed: `Patch.diff ?omit` with the schema's read-only paths (nested too), given by the generator, with or without `~before` | `0b73637` | `gen/test/patch` (`id`, a nested `updateTime`) |
 | 10 | Nits | Eio `add` after the switch finished: the writer closes, drops and reports (`373fbd2`); universe domains must be host names (`6bd646f`); `list_entries` filters must balance their parentheses outside strings (`3a8fb14`); `destroy_version` returns a version found destroyed or scheduled after `FAILED_PRECONDITION` (`82b6a33`); Pub/Sub `max_bytes` capped at 10 MB (`b31ecd3`); CI `opam-alone` (each package alone) and the spec-update PR fence (`0df0fa6`) | see commits | `test_logging_*` "add once the writer's switch has finished", `test_runtime` "universe domains", `test_logging_*` "filters with ~since", `test_sm_*` (a lost answer), `test_batching`; CI: written, not run |
 | — | `test_media_lwt` killed by SIGPIPE | already fixed on main (`09ad323`: the fakes ignore it) | — | — |
+
+Memory (rule since 2026-12-03: every build, test and check under a
+cgroup limit, `systemd-run --user --scope -p MemoryMax=6G -p
+MemorySwapMax=0` for builds, 2G for one program, with a timeout). Peak
+RSS (`/usr/bin/time -v`) of the loop tests: broken (the guard removed or
+before the fix) 17 MB Lwt, 19 MB Eio, 37 MB Async, 19 MB Lwt cohttp, each
+under 4 s; fixed 17, 18, 37, 19 MB, 6 s (four scenarios of 1.5 s). The
+`test/io` Logs tests 15 to 35 MB; the names tests 18 and 20 MB. The 45
+test programs of the suite run one by one from their directories (final
+code): all pass, the largest `test_media_async` at 107 MB, then
+`test_media_eio` and `test_media_lwt` at 74 MB.
 
 Decisions. 1: the guard is in the writer, not the reporter (the reporter
 does not know the runner); "while" a send is the send's own fibre and
@@ -408,10 +419,20 @@ encoding survives curl or fetch, `%2E%2E` included: upstream checked
 libcurl 8.20); bucket names are checked where the layer builds URLs
 itself (public and signed URLs), not on every call (path_segment refuses
 dot segments). 7: the location is a routing choice among regional
-endpoints; with none listed, there is none to make. A Discovery document
+endpoints; with none listed, there is none to make. This relaxes the
+earlier strict rule for the users' own calls too, not only the layers'
+calls (the review's suggestion): a located client sends a user's IAM
+Credentials or Resource Manager call to the global endpoint instead of
+refusing it. The alternative (refuse, and route only the layers' own
+calls globally) needs a mark on the operation that upstream's `op` has no
+room for; to revert if the author prefers the error. A Discovery document
 missing an API's regional endpoints would make it global silently: the
 weekly spec update brings them. 8: a clear error before any request
 rather than a server's.
+
+`destroy_version`: that Secret Manager answers `FAILED_PRECONDITION` to
+destroying a destroyed version is assumed (the review's "probably"; the
+fake does so); not checked live.
 
 Changed public signatures: `Gcloud_runtime` (aliases, below;
 `Endpoint.check_universe`; `Patch.diff ?omit`); `Gcloud_logging.RUNNER`
@@ -460,4 +481,19 @@ unit removed; 4.14 set and js links checked).
    ya29.<MASKED>\r\nContent-Type: application/json\r\n...` and `<<<[68]
    {"name":...,"labels":{"k":"RESPONSE-BODY-MARKER"}}`. The same fix as
    for Eio (an IO without logging) would do.
-2. `Openapi_runtime.lock`/`locked` (now documented) replace gcloud's copy.
+2. Eio over TLS: the `tls` library's `tls.tracing` source hex-dumps
+   every record at `Debug` (`Tls.Core.Tracing.cs`, `engine.ml`
+   `application-data-out`, `application-data-in`, `wire-*`; and the
+   handshake's traffic secrets): with `Logs.set_level (Some Debug)` the
+   bearer token and the bodies reach the reporter, decrypted. Measured
+   live with openapi-eio at `07887a9` (counts only, the hexdumps decoded in
+   memory: the access token and the response body found;
+   `gcloud-scratch/fix2/tls-eio-evidence.txt`). Not openapi-eio's code,
+   but its users' exposure: worth a warning in its README, and
+   `checks/robust`'s Eio run over TLS would show it (it is plain HTTP).
+3. `Openapi_runtime.lock`/`locked` (now documented) replace gcloud's copy.
+4. The merge-patch port (`4bf4c75`): gcloud's `patch_of` now leaves out
+   read-only members (finding 9, `Patch.diff ?omit` with the schema's
+   read-only paths from the generator); the port should do the same, or
+   the task replacing gcloud's patches by upstream's brings finding 9
+   back.

@@ -55,11 +55,23 @@
   > POST /upload/bigquery/v2/projects/p/jobs?uploadType=multipart
   > GET /bigquery/v2/projects/p/jobs/load1?location=EU
   > GET /bigquery/v2/projects/p/jobs/load1?location=EU
-== Async: a load job whose insertion answers 409 (a retry's): read back
-  Job_failed: BigQuery job p:EU.load1 failed: bad row (invalid)
+== Async: a job id given, taken by another load (yesterday's, another table): the 409
+  Gcloud_runtime.Error: HTTP 409 X: Already Exists: Job p:EU.daily (duplicate)
   > POST /bigquery/v2/projects/p/jobs
-  > GET /bigquery/v2/projects/p/jobs/load1?location=EU
-  > GET /bigquery/v2/projects/p/jobs/load1?location=EU
+== Async: a job id given, taken by a load into the same table: the 409
+  Gcloud_runtime.Error: HTTP 409 X: Already Exists: Job p:EU.daily (duplicate)
+  > POST /bigquery/v2/projects/p/jobs
+== Async: no job id given, the first answer lost, the retry's 409: its job, read back
+  returned job p:EU.gcloud_ocaml_<random>
+  > POST /bigquery/v2/projects/p/jobs
+  > POST /bigquery/v2/projects/p/jobs
+  > GET /bigquery/v2/projects/p/jobs/gcloud_ocaml_<random>?location=EU
+  > GET /bigquery/v2/projects/p/jobs/gcloud_ocaml_<random>?location=EU
+== Async: no job id given, a 409 whose job loads another table: the 409
+  Gcloud_runtime.Error: HTTP 409 X: Already Exists: Job p:EU.gcloud_ocaml_<random> (duplicate)
+  > POST /bigquery/v2/projects/p/jobs
+  > POST /bigquery/v2/projects/p/jobs
+  > GET /bigquery/v2/projects/p/jobs/gcloud_ocaml_<random>?location=EU
 == Async: datasets and tables, tabledata.list in pages
   missing dataset: None
   dataset d: location EU

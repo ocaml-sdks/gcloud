@@ -652,9 +652,13 @@ module type S = sig
       to 8 MiB, resumable beyond). [format] defaults to [Csv] (BigQuery's);
       [create] (default [true]): create the table if needed
       ([CREATE_IF_NEEDED]; it then needs [schema] or [autodetect]);
-      [job_id] (default: a random [gcloud_ocaml_...] one): chosen by the
-      client, so that the insertion is retried safely (a job id already
-      taken is that job, read back); [configure]: other members of the load
+      [job_id] (default: a random [gcloud_ocaml_...] one, new at each
+      call): chosen by the client, so that the insertion is retried
+      safely: with the default, a job id found taken (409) after a retry
+      is the job of the call's first attempt, read back (it must load this
+      table); a [job_id] given that is taken fails with the 409, whoever
+      took it (an earlier job, or this call's first attempt whose answer
+      was lost: {!get_job} tells); [configure]: other members of the load
       configuration. Fails with {!Gcloud_bigquery.exception-Job_failed} if the job fails. *)
 
   (** {2 Jobs}

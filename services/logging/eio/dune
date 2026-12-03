@@ -1,0 +1,4 @@
+(library
+ (name gcloud_logging_eio)
+ (public_name gcloud-services-eio.logging)
+ (libraries gcloud_logging gcloud.runtime gcloud-eio eio))

@@ -67,11 +67,12 @@
 (package
  (name gcloud-services)
  (synopsis "Hand-written layers over Google APIs for the common tasks")
- (description "One library per service (gcloud-services.storage, gcloud-services.pubsub, gcloud-services.secretmanager, ...): a small interface for the common tasks, as a functor over a runner; instances in gcloud-services-lwt, gcloud-services-eio and gcloud-services-async.")
+ (description "One library per service (gcloud-services.storage, gcloud-services.pubsub, gcloud-services.secretmanager, gcloud-services.bigquery, gcloud-services.logging; gcloud-services.logging-logs, a Logs reporter, where logs is installed): a small interface for the common tasks, as a functor over a runner; instances in gcloud-services-lwt, gcloud-services-eio and gcloud-services-async.")
  (depends (bytesrw (>= 0.1.0)) dune (gcloud (= :version))
   (gcloud-api (= :version))
   (gcloud-auth-service-account (and (= :version) :with-test))
-  (jsont (>= 0.4.0)) (ocaml (>= 5.1)) openapi-runtime (ptime (>= 1.1.0))))
+  (jsont (>= 0.4.0)) (ocaml (>= 5.1)) openapi-runtime (ptime (>= 1.1.0)))
+ (depopts logs))
 
 (package
  (name gcloud-services-async)

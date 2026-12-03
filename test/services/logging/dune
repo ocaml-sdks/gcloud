@@ -1,0 +1,80 @@
+; The Logging layer offline: its pure part (batching with an injected
+; clock, the structured format, entries), the Logs reporter, and its
+; operations against a local fake of the API (test/io's fake_api): the
+; writer's thresholds, overflow and failures, reading, resource detection
+; from fake environments; with Lwt, Eio and Async.
+
+(test
+ (name test_logging_pure)
+ (modules test_logging_pure)
+ (package gcloud-services)
+ (libraries
+  gcloud_logging
+  gcloud.runtime
+  gcloud-api.logging.v2
+  jsont
+  jsont.bytesrw
+  ptime))
+
+(library
+ (name logging_scenarios)
+ (modules scenarios)
+ (libraries
+  fake_api
+  gcloud_logging
+  gcloud.runtime
+  gcloud-api.logging.v2
+  jsont
+  jsont.bytesrw
+  unix))
+
+(test
+ (name test_logging_lwt)
+ (modules test_logging_lwt)
+ (package gcloud-services-lwt)
+ (libraries
+  logging_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  gcloud_logging_lwt
+  openapi-runtime
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(test
+ (name test_logging_eio)
+ (modules test_logging_eio)
+ (package gcloud-services-eio)
+ (libraries
+  logging_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-eio
+  gcloud_logging_eio
+  openapi-runtime
+  eio
+  eio_main))
+
+(test
+ (name test_logging_async)
+ (modules test_logging_async)
+ (package gcloud-services-async)
+ (libraries
+  logging_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-async
+  gcloud_logging_async
+  openapi-runtime
+  async_kernel
+  async_unix
+  core))
+
+(test
+ (name test_logging_logs)
+ (modules test_logging_logs)
+ (package gcloud-services)
+ (enabled_if %{lib-available:logs})
+ (libraries gcloud_logging gcloud_logging_logs logs))

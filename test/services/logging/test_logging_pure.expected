@@ -39,3 +39,7 @@
   logs.delete of a/b sends the path /v2/projects/p/logs/a%252Fb (the name's %2F as %252F)
   logs.delete of a plain id: /v2/projects/p/logs/gcloud-ocaml-check-x
   severities in order: DEFAULT < DEBUG < INFO < NOTICE < WARNING < ERROR < CRITICAL < ALERT < EMERGENCY
+== invalid UTF-8
+  stdout line: valid true, "{\"severity\":\"INFO\",\"message\":\"file \239\191\189\239\191\189 name \239\191\189\",\"logging.googleapis.com/labels\":{\"k\239\191\189\":\"file \239\191\189\239\191\189 name \239\191\189\"},\"logging.googleapis.com/insertId\":\"i\239\191\189\",\"logging.googleapis.com/trace\":\"t\239\191\189\",\"httpRequest\":{\"userAgent\":\"file \239\191\189\239\191\189 name \239\191\189\"}}"
+  stdout line, JSON: valid true, "{\"severity\":\"DEFAULT\",\"m\239\191\189\":[\"file \239\191\189\239\191\189 name \239\191\189\"]}"
+  entries.write body: valid true, "{\"entries\":[{\"textPayload\":\"fine\"},{\"httpRequest\":{\"userAgent\":\"file \239\191\189\239\191\189 name \239\191\189\"},\"insertId\":\"i\239\191\189\",\"labels\":{\"k\239\191\189\":\"file \239\191\189\239\191\189 name \239\191\189\"},\"severity\":\"INFO\",\"textPayload\":\"file \239\191\189\239\191\189 name \239\191\189\",\"trace\":\"t\239\191\189\"},{\"jsonPayload\":{\"m\239\191\189\":[\"file \239\191\189\239\191\189 name \239\191\189\"]}}]}"

@@ -1239,13 +1239,13 @@ let dataset_ref ~project s =
   | None -> V2.Dataset_reference.make ~project_id:project ~dataset_id:s ()
 
 let random_hex n =
-  let st = Domain.DLS.get G.rng in
+  let st = G.rng () in
   String.init n (fun _ -> "0123456789abcdef".[Random.State.int st 16])
 
 (* A version 4 UUID: request ids are at most 36 characters. *)
 let uuid () =
   let h = random_hex 32 in
-  let variant = "89ab".[Random.State.int (Domain.DLS.get G.rng) 4] in
+  let variant = "89ab".[Random.State.int (G.rng ()) 4] in
   Printf.sprintf "%s-%s-4%s-%c%s-%s" (String.sub h 0 8) (String.sub h 8 4)
     (String.sub h 13 3) variant (String.sub h 17 3) (String.sub h 20 12)
 

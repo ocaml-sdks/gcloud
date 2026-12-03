@@ -549,7 +549,7 @@ module Make (R : RUNNER) = struct
     finish u ~computed:(Some (Crc32c.string data)) r
 
   let random_boundary data =
-    let st = Domain.DLS.get G.rng in
+    let st = G.rng () in
     let rec go () =
       let b =
         "gcloud_ocaml_"

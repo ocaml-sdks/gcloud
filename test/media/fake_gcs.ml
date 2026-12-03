@@ -1282,6 +1282,10 @@ let serve t fd =
       send fd action
 
 let start () =
+  (* A client may close its connection before the answer is written (a
+     cancelled download: the curl backend drops it at once): EPIPE, not a
+     SIGPIPE ending the test. *)
+  Sys.set_signal Sys.sigpipe Sys.Signal_ignore;
   let socket = Unix.socket Unix.PF_INET Unix.SOCK_STREAM 0 in
   Unix.setsockopt socket Unix.SO_REUSEADDR true;
   Unix.bind socket (Unix.ADDR_INET (Unix.inet_addr_loopback, 0));

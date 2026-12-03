@@ -468,7 +468,7 @@ module type S = sig
 end
 
 let random_id () =
-  let st = Domain.DLS.get G.rng in
+  let st = G.rng () in
   String.init 20 (fun _ ->
       "0123456789abcdefghijklmnopqrstuvwxyz".[Random.State.int st 36])
 

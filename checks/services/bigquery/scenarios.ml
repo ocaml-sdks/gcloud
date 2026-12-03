@@ -166,6 +166,15 @@ struct
         Interval
           { months = -18; days = 0; seconds = -1L; nanoseconds = -500_000_000 }
       );
+      ( "iv_max",
+        "INTERVAL '10000-0 3660000 87840000:0:0' YEAR TO SECOND",
+        Interval
+          {
+            months = 120000;
+            days = 3660000;
+            seconds = 316_224_000_000L;
+            nanoseconds = 0;
+          } );
       ( "r_date",
         "RANGE(DATE '2024-01-01', NULL)",
         Range { start = Date (2024, 1, 1); end_ = Null } );
@@ -265,6 +274,21 @@ struct
     in
     check_literals r;
     pr "  (with ISO 8601 timestamps)";
+    (* Sub-microsecond intervals: kept or refused? *)
+    let* r =
+      attempt (fun () ->
+          query "SELECT INTERVAL '0:0:0.123456789' HOUR TO SECOND AS iv")
+    in
+    (match r with
+    | Ok r -> (
+        match r.page.rows with
+        | [ row ] ->
+            pr "  INTERVAL '0:0:0.123456789' reads as %s"
+              (Format.asprintf "%a" B.Value.pp
+                 (Option.get (B.Row.get row "iv")))
+        | _ -> ())
+    | Error e ->
+        pr "  INTERVAL with 9 fractional digits: %s" (Printexc.to_string e));
     (* A typed decoder. *)
     let d =
       B.Row.(

@@ -221,8 +221,8 @@ let clear_labels client ~name =
 Operations go to their API's root URL ([https://pubsub.googleapis.com/]), except:
 
 {ul
-{- Secret Manager: a request naming a location ([projects/P/locations/europe-west1/secrets/S]) goes to that location's regional endpoint, which alone serves it; its other requests go to the global endpoint.}
-{- A client made with [~location:"europe-west1"] sends every request to its API's regional endpoint there, and fails with [Invalid_argument], before any request, for an API that lists none (use another client for those).}
+{- Secret Manager: a request naming a location ([projects/P/locations/europe-west1/secrets/S]) goes to that location's regional endpoint, which alone serves it ([Invalid_argument], before any request, if the API lists none there); its other requests go to the global endpoint.}
+{- A client made with [~location:"europe-west1"] sends every request to its API's regional endpoint there, and fails with [Invalid_argument], before any request, if the API lists regional endpoints but not there (no silent fallback to the global endpoint). An API that lists no regional endpoint at all (IAM Credentials, IAM, Resource Manager, Cloud Tasks, Cloud Functions, Monitoring among the packaged ones) has none to choose: its requests go to its global endpoint, so that a located client serves every API (a Storage client signing URLs through IAM Credentials).}
 {- [Gcloud_runtime.Endpoint.at] chooses the endpoint of one operation.}
 {- [~universe_domain] (else [GOOGLE_CLOUD_UNIVERSE_DOMAIN], else the credentials') moves [*.googleapis.com] hosts to another universe (offline tests only); [~base_url] replaces everything (emulators).}}
 

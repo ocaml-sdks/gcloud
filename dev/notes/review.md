@@ -399,10 +399,10 @@ MemorySwapMax=0` for builds, 2G for one program, with a timeout). Peak
 RSS (`/usr/bin/time -v`) of the loop tests: broken (the guard removed or
 before the fix) 17 MB Lwt, 19 MB Eio, 37 MB Async, 19 MB Lwt cohttp, each
 under 4 s; fixed 17, 18, 37, 19 MB, 6 s (four scenarios of 1.5 s). The
-`test/io` Logs tests 15 to 35 MB; the names tests 18 and 20 MB. The 45
-test programs of the suite run one by one from their directories (final
-code): all pass, the largest `test_media_async` at 107 MB, then
-`test_media_eio` and `test_media_lwt` at 74 MB.
+`test/io` Logs tests 15 to 35 MB; the names tests 18 and 20 MB. The 46 test
+programs of the suite run one by one from their directories (28f22df):
+the largest `test_media_async` at 107 MB, then `test_media_eio` and
+`test_media_lwt` at 74 MB.
 
 Decisions. 1: the guard is in the writer, not the reporter (the reporter
 does not know the runner); "while" a send is the send's own fibre and
@@ -505,7 +505,7 @@ unit removed; 4.14 set and js links checked).
    the task replacing gcloud's patches by upstream's brings finding 9
    back.
 
-## Checks (2026-12-03, code of 7c677ea, openapi-gen 07887a9)
+## Checks (2026-12-03, code of 7c677ea, then 28f22df; openapi-gen 07887a9)
 
 Every command under a cgroup limit (6G builds, 2G programs, 8G the
 all-documents run, no swap) and a timeout.
@@ -520,7 +520,7 @@ openapi-gen cloned at `07887a9` and the packages before it installed in a
 prefix: 30 of 30. All documents (`gcloud-scratch/fix2/scripts/genall_par.sh`,
 the generator of 7c677ea, `gen/annotations`): 523 of 523 generated, the
 usual 322 compiled, 0 failed (8.5 min; tree deleted). The 45 test programs
-one by one: all pass, the largest at 107 MB.
+one by one (7c5f326): the largest at 107 MB.
 
 OCaml 4.14 (`4.14.2` switch, dune 3.25; nothing installed there): the 4.14
 set in the workspace (`--build-dir _build_414 --only-packages`, cache
@@ -545,6 +545,20 @@ check of Pub/Sub's listings and Logging's `list_logs`, tests, docs). On
 live and soft-deleted, Run services, datasets, logs).
 Eio over TLS with `Logs` at Debug, one request: the token and the body in
 `tls.tracing`'s hexdumps (counts only).
+
+After `697fe8d` (`on_error` under the mark), again on `28f22df`: the
+clean 5.4 build and tests (46 outputs), `@doc` (0 warnings), `@fmt`; the
+46 test programs one by one (the largest `test_media_async`, 107 MB);
+the wall-clock tests (`test_loop_*`, `test_logging_*`) 10 times each, 4 at
+once, under the 2G limit: all as expected; each package alone, 30 of 30
+(5.4) and 26 of 26 (4.14); the 4.14 set (24 outputs); live, the two
+layers whose code changed after the first run: Logging and Pub/Sub, both
+runners on 5.4 and Lwt on 4.14 (0 failures each). On 4.14 neither
+`openapi_runtime.cmxa` nor `gcloud_runtime.cmxa` imports `Mutex`,
+`Thread` or `Condition` (`ocamlobjinfo`): the lock change links without
+threads (js_of_ocaml was not run on 4.14). `gen/gen-api.sh` and the
+all-documents run: unaffected by the later commits (no generator change
+after 7c677ea).
 
 Not run: the workflows on GitHub (`opam-alone` and the fence written, not
 run); OCaml 5.1; the cohttp backend live; `live.yml`.

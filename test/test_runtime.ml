@@ -490,3 +490,27 @@ let () =
     (secret "projects/p/secrets/s");
   where "Secret Manager, a secret in mars-1 (no endpoint listed)"
     (secret "projects/p/locations/mars-1/secrets/s")
+
+(* Universe domains are host names (review 2, nit): spliced into hosts. *)
+let () =
+  print_endline "== universe domains";
+  List.iter
+    (fun u ->
+      Printf.printf "  %S: %s\n" u
+        (match
+           Gcloud_runtime.Endpoint.in_universe u
+             "https://storage.googleapis.com/storage/v1/"
+         with
+        | url -> url
+        | exception Invalid_argument m -> "Invalid_argument: " ^ m))
+    [
+      "example.goog";
+      "s3nsapis.fr";
+      "evil.example/x?";
+      "evil.example#";
+      "user@evil.example";
+      "localhost";
+      "a..b";
+      "-a.b";
+      "";
+    ]

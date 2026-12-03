@@ -223,10 +223,15 @@ module Endpoint : sig
   val default_universe : string
   (** [googleapis.com]. *)
 
+  val check_universe : string -> string
+  (** The universe domain, if it is a host name of two labels or more
+      (letters, digits, [-]), else [Invalid_argument]. *)
+
   val in_universe : string -> string -> string
   (** [in_universe u url]: a URL whose host ends in [.googleapis.com], with
       that domain replaced by [u] ([https://pubsub.example.goog/] in
-      universe [example.goog]); others unchanged. *)
+      universe [example.goog]); others unchanged. Raises [Invalid_argument]
+      if [u] is not a host name ({!check_universe}). *)
 
   val universe : string -> 'a op -> 'a op
   (** The operation's base URL {!in_universe}. *)

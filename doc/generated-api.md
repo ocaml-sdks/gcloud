@@ -296,7 +296,8 @@ except:
   every API (a Storage client signing URLs through IAM Credentials).
 - `Gcloud_runtime.Endpoint.at` chooses the endpoint of one operation.
 - `~universe_domain` (else `GOOGLE_CLOUD_UNIVERSE_DOMAIN`, else the
-  credentials') moves `*.googleapis.com` hosts to another universe
+  credentials'; a host name, else `Invalid_argument`) moves
+  `*.googleapis.com` hosts to another universe
   (offline tests only); `~base_url` replaces everything (emulators).
 
 <!-- example: generated_api.ml endpoints -->

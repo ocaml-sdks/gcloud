@@ -58,12 +58,13 @@ module Client = struct
       project;
       location;
       universe_domain =
-        (match universe_domain with
-        | Some u -> u
-        | None -> (
-            match Sys.getenv_opt "GOOGLE_CLOUD_UNIVERSE_DOMAIN" with
-            | Some u when u <> "" -> u
-            | _ -> Gcloud_runtime.Endpoint.default_universe));
+        Gcloud_runtime.Endpoint.check_universe
+          (match universe_domain with
+          | Some u -> u
+          | None -> (
+              match Sys.getenv_opt "GOOGLE_CLOUD_UNIVERSE_DOMAIN" with
+              | Some u when u <> "" -> u
+              | _ -> Gcloud_runtime.Endpoint.default_universe));
       conn;
     }
 

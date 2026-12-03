@@ -570,3 +570,32 @@ GET https://example.googleapis.com/b/b/f/d%2Fe?alt=media
 GET https://example.googleapis.com/b/b/f/f:export?mimeType=text%2Fcsv&alt=media
   data: bytes
   status 200
+== endpoints
+root https://example.googleapis.com/, mtls https://example.mtls.googleapis.com/, by name false
+  europe-west1 regional https://batch-example.europe-west1.rep.googleapis.com/
+  europe-west1 regional https://example.europe-west1.rep.googleapis.com/
+  europe-west1 locational https://europe-west1-example.googleapis.com/
+  us-east1 regional https://example.us-east1.rep.googleapis.com/
+locations: europe-west1 us-east1; locational: europe-west1
+endpoint europe-west1: https://example.europe-west1.rep.googleapis.com/
+endpoint europe-west1, locational: https://europe-west1-example.googleapis.com/
+endpoint asia-east1: none
+registered: https://example.googleapis.com/
+get: https://example.googleapis.com/
+at europe-west1: https://example.europe-west1.rep.googleapis.com/
+at europe-west1, locational: https://europe-west1-example.googleapis.com/
+at asia-east1: Invalid_argument Gcloud_runtime.Endpoint.at: https://example.googleapis.com/ lists no regional endpoint for asia-east1 (it has: europe-west1, us-east1)
+at, not a root URL: Invalid_argument Gcloud_runtime.Endpoint.at: https://other.example/ is not an API's root URL
+resolve (not by name): https://example.googleapis.com/
+resolve, the client's location: https://example.europe-west1.rep.googleapis.com/
+resolve, a location without endpoint: Invalid_argument the client's ~location: https://example.googleapis.com/ lists no regional endpoint for asia-east1 (it has: europe-west1, us-east1)
+resolve, after at: https://example.us-east1.rep.googleapis.com/
+by name, located: https://byname.europe-west1.rep.googleapis.com/
+by name, located, the client elsewhere: https://byname.europe-west1.rep.googleapis.com/
+by name, global: https://byname.googleapis.com/
+by name, global, the client in europe-west1: https://byname.googleapis.com/
+by name, locations/global: https://byname.googleapis.com/
+by name, a location without endpoint: https://byname.googleapis.com/
+universe example.goog: https://example.europe-west1.rep.example.goog/
+universe googleapis.com: https://example.googleapis.com/
+universe, another host: http://localhost:8085/

@@ -12,9 +12,11 @@
     ([projects/P/secrets/S], [projects/P/locations/L/secrets/S]), in which
     case [~project] and [~location] are ignored. Regional secrets are
     reached through their location's endpoint
-    ([https://secretmanager.L.rep.googleapis.com/]): the global endpoint
-    refuses them (checked 2026-12-03); a client's [base_url] (an emulator,
-    a fake) still takes precedence. A version is a number, [latest], an
+    ([https://secretmanager.L.rep.googleapis.com/]), as every request of
+    {!Gcloud_secretmanager_v1} naming a location: the runners send them
+    there ({!Gcloud_runtime.Endpoint.resolve}; the global endpoint refuses
+    them, checked 2026-12-03); a client's [base_url] (an emulator, a fake)
+    still takes precedence. A version is a number, [latest], an
     alias, or a full version name.
 
     {b Retries.} Reads ([GET]: get, access, list), [delete] and the version
@@ -26,8 +28,8 @@
 
     {b Generated layer.} Anything else (IAM, rotation, annotations, aliases,
     customer-managed keys) is in {!Gcloud_secretmanager_v1}, run with the
-    same client and the runner's [run]; {!secret_name} and {!endpoint} give
-    the names and base URL it needs. *)
+    same client and the runner's [run]; {!secret_name} gives the names it
+    needs. *)
 
 module V1 = Gcloud_secretmanager_v1
 
@@ -43,9 +45,6 @@ val version_name : string -> string -> string
 
 val location_of_name : string -> string option
 (** The location of a regional resource name ([projects/P/locations/L/...]). *)
-
-val endpoint : string -> string
-(** A location's endpoint: [https://secretmanager.L.rep.googleapis.com/]. *)
 
 (** {1 Values} *)
 
@@ -290,10 +289,6 @@ module type S = sig
   (** The full name of a secret as the functions above resolve it. Fails
       with [Invalid_argument] for a short name if no project is given or
       known. *)
-
-  val regional : string -> 'a Gcloud_runtime.op -> 'a Gcloud_runtime.op
-  (** [regional name op]: [op] sent to the endpoint of [name]'s location,
-      if it has one (for operations of {!Gcloud_secretmanager.V1.Projects.Locations}). *)
 end
 
 module Make (R : RUNNER) :

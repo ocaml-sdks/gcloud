@@ -19,13 +19,6 @@ let location_of_name name =
   | "projects" :: _ :: "locations" :: l :: _ when l <> "" -> Some l
   | _ -> None
 
-let endpoint l = Printf.sprintf "https://secretmanager.%s.rep.googleapis.com/" l
-
-let regional name (op : _ G.op) =
-  match location_of_name name with
-  | Some l -> { op with base_url = Some (endpoint l) }
-  | None -> op
-
 type replication = Automatic | User_managed of string list
 type payload = { name : string; data : string; crc32c : int64 option }
 
@@ -201,8 +194,6 @@ module type S = sig
 
   val resolve :
     ?project:string -> ?location:string -> client -> string -> string io
-
-  val regional : string -> 'a G.op -> 'a G.op
 end
 
 module Make (R : RUNNER) = struct
@@ -214,7 +205,6 @@ module Make (R : RUNNER) = struct
   module Versions = V1.Projects.Secrets.Versions
 
   let ( let* ) = R.bind
-  let regional = regional
 
   let project ?project client =
     match project with
@@ -244,9 +234,7 @@ module Make (R : RUNNER) = struct
       | None -> "projects/" ^ project
       | Some l -> Printf.sprintf "projects/%s/locations/%s" project l)
 
-  let run ?idempotent client name op =
-    R.run ?idempotent client (regional name op)
-
+  let run ?idempotent client op = R.run ?idempotent client op
   let string_map l = G.String_map.of_seq (List.to_seq l)
 
   (* A full secret name as its parent and id. *)
@@ -295,11 +283,11 @@ module Make (R : RUNNER) = struct
           V1.Secret.make ?replication ~labels:(string_map labels) ?ttl
             ?expire_time ()
         in
-        run client parent (Secrets.create ~parent ~secret_id:id ~body ())
+        run client (Secrets.create ~parent ~secret_id:id ~body ())
 
   let get_secret ?project ?location client id =
     let* name = resolve ?project ?location client id in
-    run client name (Secrets.get ~name ())
+    run client (Secrets.get ~name ())
 
   let catch_not_found f none =
     R.catch f (fun e -> if is_not_found e then R.return none else R.fail e)
@@ -313,18 +301,18 @@ module Make (R : RUNNER) = struct
 
   let update_labels ?project ?location ?(etag = "") client id l =
     let* name = resolve ?project ?location client id in
-    run client name
+    run client
       (Secrets.patch ~name ~update_mask:[ "labels" ]
          ~body:(V1.Secret.make ~labels:(string_map l) ~etag ())
          ())
 
   let delete ?project ?location ?etag client id =
     let* name = resolve ?project ?location client id in
-    run client name (Secrets.delete ~name ?etag ())
+    run client (Secrets.delete ~name ?etag ())
 
   let list_secrets_op ?project ?location ?filter ?page_size client =
     let* parent = parent ?project ?location client in
-    R.return (regional parent (Secrets.list ~parent ?filter ?page_size ()))
+    R.return (Secrets.list ~parent ?filter ?page_size ())
 
   let fold_pages client f acc op =
     H.fold_pages client
@@ -345,7 +333,7 @@ module Make (R : RUNNER) = struct
   let add_version ?project ?location client id data =
     let* name = resolve ?project ?location client id in
     let payload = V1.Secret_payload.make ~data ~data_crc32c:(crc32c data) () in
-    run client name
+    run client
       (Secrets.add_version ~parent:name
          ~body:(V1.Add_secret_version_request.make ~payload ())
          ())
@@ -366,7 +354,7 @@ module Make (R : RUNNER) = struct
   let access ?project ?location ?(version = "latest") client id =
     let* secret = resolve ?project ?location client id in
     let name = version_name secret version in
-    let* r = run client name (Versions.access ~name ()) in
+    let* r = run client (Versions.access ~name ()) in
     let data, crc =
       match r.payload with
       | Some p -> (p.data, p.data_crc32c)
@@ -390,12 +378,12 @@ module Make (R : RUNNER) = struct
   let get_version ?project ?location ?(version = "latest") client id =
     let* secret = resolve ?project ?location client id in
     let name = version_name secret version in
-    run client name (Versions.get ~name ())
+    run client (Versions.get ~name ())
 
   let state_change op ?project ?location ?(etag = "") client id version =
     let* secret = resolve ?project ?location client id in
     let name = version_name secret version in
-    run ~idempotent:true client name (op ~name ~etag)
+    run ~idempotent:true client (op ~name ~etag)
 
   let enable_version =
     state_change (fun ~name ~etag ->
@@ -417,7 +405,7 @@ module Make (R : RUNNER) = struct
 
   let list_versions_op ?project ?location ?filter ?page_size client id =
     let* parent = resolve ?project ?location client id in
-    R.return (regional parent (Versions.list ~parent ?filter ?page_size ()))
+    R.return (Versions.list ~parent ?filter ?page_size ())
 
   let fold_versions ?project ?location ?filter ?page_size client id f acc =
     let* op =

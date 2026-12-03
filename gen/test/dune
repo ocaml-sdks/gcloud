@@ -16,13 +16,15 @@
 ; annotation and for a member without one); media variants (uploads with
 ; and without resumable, maxSize in bytes and in KB, not understood, without
 ; request body, without response, initiated with PUT; downloads with and
-; without response type; one of a method not generated). The generated
+; without response type; one of a method not generated); endpoints (regional,
+; locational, two for one location, an mTLS root). The generated
 ; library is compiled, and gen_test prints the generator's report, requests
 ; (media ones through Gcloud_media's protocols), and values decoded and
 ; encoded back.
 
 (rule
  (targets
+  api_endpoints.ml
   files.ml
   files.mli
   gcloud_example_v1.ml

@@ -82,6 +82,15 @@ let presence_excluded =
     ("container", "REST-first API (PLAN 6.6)");
   ]
 
+(* APIs whose resources of a location (projects/P/locations/L/...) are
+   served on that location's regional endpoint only: their operations are
+   sent there by the runners (Gcloud_runtime.Endpoint.resolve). Checked
+   live: Secret Manager (a regional secret on the global endpoint: 400
+   INVALID_ARGUMENT; dev/notes/generator-pass-2.md). Not added without a
+   live check: Run, Logging, KMS and others serve located names on their
+   global endpoint. *)
+let regional_names = [ "secretmanager" ]
+
 (* Media variants (dev/notes/media.md), by method id: the uploads whose
    last chunk carries the CRC32C of the whole data ([X-Goog-Hash]), which
    the server checks; and the downloads resumed on the version first served

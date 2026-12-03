@@ -9,6 +9,18 @@
 module Apis = Apis
 (** Resource [apis]. *)
 
+(** {1 Endpoints} *)
+
+(** The API's root URL ([https://www.googleapis.com/]) and the endpoints its Discovery document lists (none): see [Gcloud_runtime.Endpoint], and the runners' [Client.make ~location]. *)
+let endpoints = Api_endpoints.api
+
+(** The endpoint of [kind] (default [Regional]) for a location, if listed. *)
+let endpoint ?kind location =
+  Gcloud_runtime.Endpoint.url ?kind endpoints location
+
+(** The locations with an endpoint. *)
+let locations = Gcloud_runtime.Endpoint.locations endpoints
+
 (** {1 Schemas} *)
 
 module Directory_list_items_item_icons =

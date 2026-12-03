@@ -40,6 +40,8 @@ module Client : sig
     ?cache:Openapi_runtime.Cache.t ->
     ?quota_project:string ->
     ?project:string ->
+    ?location:string ->
+    ?universe_domain:string ->
     ?allow_http:bool ->
     Gcloud_runtime.auth ->
     t
@@ -62,7 +64,22 @@ module Client : sig
       URL and a digest of the request's headers, the access token
       included: they serve only the same token (renewed tokens start
       afresh), never other credentials. An API key is in the URL, so in the
-      keys, in clear: give such a client a store you would give the key. *)
+      keys, in clear: give such a client a store you would give the key.
+
+      Endpoints ({!Gcloud_runtime.Endpoint}): an operation goes to its API's
+      root URL ([https://pubsub.googleapis.com/]), but for an API that
+      serves located resources only on their location's regional endpoint
+      (Secret Manager), whose request names one
+      ([projects/P/locations/europe-west1/secrets/S]): that endpoint. With
+      [location], every other operation goes to its API's regional
+      endpoint for [location] ([https://pubsub.europe-west1.rep.googleapis.com/]),
+      and fails with [Invalid_argument] (before any request) if its API
+      lists none there: use a client without [location] for such APIs.
+      ({!Gcloud_runtime.Endpoint.at} picks an endpoint per operation.)
+      [universe_domain] (default [GOOGLE_CLOUD_UNIVERSE_DOMAIN], else
+      [googleapis.com]; for credentials, theirs): hosts ending in
+      [.googleapis.com] are moved to it ({!Gcloud_runtime.Endpoint.in_universe}).
+      mTLS endpoints are not supported. [base_url] replaces all of this. *)
 
   val of_credentials :
     ?base_url:string ->
@@ -72,6 +89,7 @@ module Client : sig
     ?user_agent:string ->
     ?cache:Openapi_runtime.Cache.t ->
     ?project:string ->
+    ?location:string ->
     ?allow_http:bool ->
     Auth.credentials ->
     t
@@ -92,6 +110,7 @@ module Client : sig
     ?scopes:string list ->
     ?quota_project:string ->
     ?project:string ->
+    ?location:string ->
     ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->
     unit ->
     t Lwt.t

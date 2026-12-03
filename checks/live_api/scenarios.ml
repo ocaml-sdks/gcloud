@@ -40,6 +40,9 @@ module type RUNNER = sig
 
   val wait : 'a G.Operation.t -> 'a io
   val sleep : float -> unit io
+
+  val run_in : location:string -> 'a G.op -> 'a io
+  (** With a client of the same credentials made with [~location]. *)
 end
 
 let project () =
@@ -1173,6 +1176,196 @@ module Make (R : RUNNER) = struct
       (List.mem b l);
     R.return ()
 
+  (* Endpoints (Gcloud_runtime.Endpoint), in europe-west1: what each API
+     answers on its regional endpoint (and Pub/Sub on its locational one,
+     which its document does not list) for global and located names. *)
+  let endpoints () =
+    let l = "europe-west1" in
+    let parent = "projects/" ^ project in
+    let show what f =
+      let* r =
+        attempt (fun () ->
+            R.catch f (function
+              | Invalid_argument m -> R.return ("Invalid_argument: " ^ m)
+              | e -> R.fail e))
+      in
+      pr "endpoints: %s: %s" what
+        (match r with
+        | Ok s -> s
+        | Error e -> Format.asprintf "%a" G.pp_error e);
+      R.return r
+    in
+    let global_root (op : _ G.op) =
+      (* Not the registered root URL (no final /): left alone. *)
+      { op with base_url = Some "https://secretmanager.googleapis.com" }
+    in
+    let replication =
+      Sm.Replication.make ~automatic:(Sm.Automatic.make ()) ()
+    in
+    (* Secret Manager: a regional secret, made and read with a plain
+       client (sent to its endpoint by name). *)
+    let rparent = parent ^ "/locations/" ^ l in
+    let* (rs : Sm.Secret.t) =
+      R.run
+        (Sm.Projects.Locations.Secrets.create ~parent:rparent
+           ~secret_id:(prefix ^ "-ep") ~body:(Sm.Secret.make ()) ())
+    in
+    on_cleanup ("secret " ^ rs.name) (fun () ->
+        R.run (Sm.Projects.Locations.Secrets.delete ~name:rs.name ()));
+    pr "endpoints: secretmanager: a regional secret created by a plain client";
+    let* _ =
+      show "secretmanager: regional secret, get (by name)" (fun () ->
+          let* (s : Sm.Secret.t) =
+            R.run (Sm.Projects.Locations.Secrets.get ~name:rs.name ())
+          in
+          R.return (string_of_bool (s.name = rs.name)))
+    in
+    let* _ =
+      show "secretmanager: regional secret, get on the global endpoint"
+        (fun () ->
+          let* _ =
+            R.run
+              (global_root (Sm.Projects.Locations.Secrets.get ~name:rs.name ()))
+          in
+          R.return "ok")
+    in
+    let* (gs : Sm.Secret.t) =
+      R.run
+        (Sm.Projects.Secrets.create ~parent ~secret_id:(prefix ^ "-epg")
+           ~body:(Sm.Secret.make ~replication ())
+           ())
+    in
+    on_cleanup ("secret " ^ gs.name) (fun () ->
+        R.run (Sm.Projects.Secrets.delete ~name:gs.name ()));
+    let* _ =
+      show "secretmanager: global secret, get on the regional endpoint (at)"
+        (fun () ->
+          let* _ =
+            R.run (G.Endpoint.at l (Sm.Projects.Secrets.get ~name:gs.name ()))
+          in
+          R.return "ok")
+    in
+    let* _ =
+      show "secretmanager: global secret, list on the regional endpoint (at)"
+        (fun () ->
+          let* p =
+            R.run (G.Endpoint.at l (Sm.Projects.Secrets.list ~parent ()))
+          in
+          R.return (Printf.sprintf "%d secrets" (List.length p.items)))
+    in
+    let* _ =
+      show "secretmanager: regional secret, get with a client in europe-west1"
+        (fun () ->
+          let* _ =
+            R.run_in ~location:l
+              (Sm.Projects.Locations.Secrets.get ~name:rs.name ())
+          in
+          R.return "ok")
+    in
+    let* () = R.run (Sm.Projects.Locations.Secrets.delete ~name:rs.name ()) in
+    cleaned ("secret " ^ rs.name);
+    let* () = R.run (Sm.Projects.Secrets.delete ~name:gs.name ()) in
+    cleaned ("secret " ^ gs.name);
+    (* Pub/Sub: global names; publishing on the regional endpoint needs a
+       storage policy in the region, enforced in transit. *)
+    let topic tag = parent ^ "/topics/" ^ prefix ^ "-" ^ tag in
+    let create tag policy =
+      let* (t : P.Topic.t) =
+        R.run
+          (P.Projects.Topics.create ~name:(topic tag)
+             ~body:(P.Topic.make ?message_storage_policy:policy ())
+             ())
+      in
+      on_cleanup ("topic " ^ t.name) (fun () ->
+          R.run (P.Projects.Topics.delete ~topic:t.name ()));
+      R.return t.name
+    in
+    let* enforced =
+      create "ep-in"
+        (Some
+           (P.Message_storage_policy.make ~allowed_persistence_regions:[ l ]
+              ~enforce_in_transit:true ()))
+    in
+    let* plain = create "ep-any" None in
+    let publish_with what run name =
+      show ("pubsub: publish, " ^ what) (fun () ->
+          let* (r : P.Publish_response.t) =
+            run
+              (P.Projects.Topics.publish ~topic:name
+                 ~body:
+                   (P.Publish_request.make
+                      ~messages:[ P.Pubsub_message.make ~data:"x" () ]
+                      ())
+                 ())
+          in
+          R.return (Printf.sprintf "%d id" (List.length r.message_ids)))
+    in
+    let* _ =
+      publish_with "client in europe-west1, policy europe-west1 enforced"
+        (R.run_in ~location:l) enforced
+    in
+    let* _ =
+      publish_with "client in europe-west1, no policy" (R.run_in ~location:l)
+        plain
+    in
+    let* _ =
+      publish_with "locational europe-west1-pubsub, no policy"
+        (fun op ->
+          R.run
+            {
+              op with
+              base_url = Some "https://europe-west1-pubsub.googleapis.com/";
+            })
+        plain
+    in
+    let* _ =
+      show "pubsub: list topics, client in europe-west1" (fun () ->
+          let* p =
+            R.run_in ~location:l (P.Projects.Topics.list ~project:parent ())
+          in
+          R.return
+            (Printf.sprintf "%d topics on the page" (List.length p.items)))
+    in
+    let* () =
+      iter
+        (fun name ->
+          let* () = R.run (P.Projects.Topics.delete ~topic:name ()) in
+          cleaned ("topic " ^ name);
+          R.return ())
+        [ enforced; plain ]
+    in
+    (* Run (located names, served on the global endpoint): its regional
+       and locational endpoints. *)
+    let list = Run.Projects.Locations.Services.list ~parent:rparent () in
+    let count (p : _ G.Page.t) =
+      R.return (Printf.sprintf "%d services" (List.length p.items))
+    in
+    let* _ = show "run: list, global" (fun () -> R.bind (R.run list) count) in
+    let* _ =
+      show "run: list, regional (client in europe-west1)" (fun () ->
+          R.bind (R.run_in ~location:l list) count)
+    in
+    let* _ =
+      show "run: list, locational (at ~kind:Locational)" (fun () ->
+          R.bind (R.run (G.Endpoint.at ~kind:Locational l list)) count)
+    in
+    let* _ =
+      show "resource manager (no endpoint), client in europe-west1" (fun () ->
+          let* _ = R.run_in ~location:l (Crm.Projects.get ~name:parent ()) in
+          R.return "sent?!")
+    in
+    let* _ =
+      show "storage: a US public bucket's metadata, client in europe-west1"
+        (fun () ->
+          let* (b : Gcloud_storage_v1.Bucket.t) =
+            R.run_in ~location:l
+              (Gcloud_storage_v1.Buckets.get ~bucket:"gcp-public-data-landsat"
+                 ())
+          in
+          R.return (Option.value ~default:"?" b.location))
+    in
+    R.return ()
+
   let leftovers () =
     let parent = "projects/" ^ project in
     let ours n = has_prefix prefix (Filename.basename n) in
@@ -1246,6 +1439,7 @@ module Make (R : RUNNER) = struct
           let* () = part "pubsub" pubsub in
           let* () = part "names" reserved_names in
           let* () = part "log names" log_names in
+          let* () = part "endpoints" endpoints in
           let* () = part "secretmanager" secretmanager in
           let* () = part "storage" storage in
           let* () = part "logging" logging in

@@ -33,8 +33,16 @@ module Container_status : sig
     build_status : Build_status.t option;
         (** Output only. The build status of the container image. *)
     image_digest : string;
-        (** ImageDigest holds the resolved digest for the image specified and resolved during the creation of Revision. This field holds the digest value regardless of whether a tag or digest was originally specified in the Container object. *)
-    name : string;  (** The name of the container, if specified. *)
+        [@ocaml.doc
+          "ImageDigest holds the resolved digest for the image specified and \
+           resolved during the creation of Revision. This field holds the \
+           digest value regardless of whether a tag or digest was originally \
+           specified in the Container object. Absent or null in a response: \
+           [\"\"], as an empty value."]
+    name : string;
+        [@ocaml.doc
+          "The name of the container, if specified. Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t

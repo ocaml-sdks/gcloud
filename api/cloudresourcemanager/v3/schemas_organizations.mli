@@ -41,15 +41,22 @@ module Organization : sig
            organization in the Google Cloud Console. This string is set by the \
            server and cannot be changed. The string will be set to the primary \
            domain (for example, \"google.com\") of the Google Workspace \
-           customer that owns the organization."]
+           customer that owns the organization. Absent or null in a response: \
+           [\"\"], as an empty value."]
     etag : string;
-        (** Output only. A checksum computed by the server based on the current value of the Organization resource. This may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. *)
+        [@ocaml.doc
+          "Output only. A checksum computed by the server based on the current \
+           value of the Organization resource. This may be sent on update and \
+           delete requests to ensure the client has an up-to-date value before \
+           proceeding. Absent or null in a response: [\"\"], as an empty \
+           value."]
     name : string;
         [@ocaml.doc
           "Output only. The resource name of the organization. This is the \
            organization's relative path in the API. Its format is \
            \"organizations/\\[organization_id\\]\". For example, \
-           \"organizations/1234\"."]
+           \"organizations/1234\". Absent or null in a response: [\"\"], as an \
+           empty value."]
     state : Organization_state.t;
         (** Output only. The organization's current lifecycle state. *)
     update_time : Ptime.t option;
@@ -79,7 +86,13 @@ end
 module Search_organizations_response : sig
   type t = {
     next_page_token : string;
-        (** A pagination token to be used to retrieve the next page of results. If the result is too large to fit within the page size specified in the request, this field will be set with a token that can be used to fetch the next page of results. If this field is empty, it indicates that this response contains the last page of results. *)
+        [@ocaml.doc
+          "A pagination token to be used to retrieve the next page of results. \
+           If the result is too large to fit within the page size specified in \
+           the request, this field will be set with a token that can be used \
+           to fetch the next page of results. If this field is empty, it \
+           indicates that this response contains the last page of results. \
+           Absent or null in a response: [\"\"], as an empty value."]
     organizations : Organization.t list;
         (** The list of Organizations that matched the search query, possibly paginated. *)
   }

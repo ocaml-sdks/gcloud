@@ -14,7 +14,8 @@ module Big_query_dataset : sig
            the naming restrictions of BigQuery datasets (alphanumeric \
            characters and underscores only).The dataset will have a resource \
            path of \
-           \"bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID\""]
+           \"bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID\" \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -61,7 +62,10 @@ module Link : sig
     create_time : Ptime.t option;
         (** Output only. The creation timestamp of the link. *)
     description : string;
-        (** Optional. Describes this link.The maximum length of the description is 8000 characters. *)
+        [@ocaml.doc
+          "Optional. Describes this link.The maximum length of the description \
+           is 8000 characters. Absent or null in a response: [\"\"], as an \
+           empty value."]
     lifecycle_state : Link_lifecycle_state.t;
         (** Output only. The resource lifecycle state. *)
     name : string;
@@ -74,7 +78,8 @@ module Link : sig
            \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
            \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
            For \
-           example:`projects/my-project/locations/global/buckets/my-bucket/links/my_link"]
+           example:[projects/my-project/locations/global/buckets/my-bucket/links/my_link \
+           Absent or null in a response: ]\"\"`, as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -98,7 +103,12 @@ module List_links_response : sig
   type t = {
     links : Link.t list;  (** A list of links. *)
     next_page_token : string;
-        (** If there might be more results than those appearing in this response, then nextPageToken is included. To get the next set of results, call the same method again using the value of nextPageToken as pageToken. *)
+        [@ocaml.doc
+          "If there might be more results than those appearing in this \
+           response, then nextPageToken is included. To get the next set of \
+           results, call the same method again using the value of \
+           nextPageToken as pageToken. Absent or null in a response: [\"\"], \
+           as an empty value."]
   }
 
   val jsont : t Jsont.t

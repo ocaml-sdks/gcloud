@@ -7,7 +7,10 @@
 @canonical Gcloud_secretmanager_v1.Secret_payload *)
 module Secret_payload : sig
   type t = {
-    data : string;  (** The secret data. Must be no larger than 64KiB. *)
+    data : string;
+        [@ocaml.doc
+          "The secret data. Must be no larger than 64KiB. Absent or null in a \
+           response: [\"\"], as an empty value."]
     data_crc32c : int64 option;
         (** Optional. If specified, SecretManagerService will verify the integrity of the received data on SecretManagerService.AddSecretVersion calls using the crc32c checksum and store it to include in future SecretManagerService.AccessSecretVersion responses. If a checksum is not provided in the SecretManagerService.AddSecretVersion request, the SecretManagerService will generate and store one for you. The CRC32C value is encoded as a Int64 for compatibility, and can be safely downconverted to uint32 in languages that support this type. https://cloud.google.com/apis/design/design_patterns#integer_types *)
   }
@@ -25,7 +28,11 @@ end
 module Customer_managed_encryption_status : sig
   type t = {
     kms_key_version_name : string;
-        (** Required. The resource name of the Cloud KMS CryptoKeyVersion used to encrypt the secret payload, in the following format: [projects/*/locations/*/keyRings/*/cryptoKeys/*/versions/*]. *)
+        [@ocaml.doc
+          "Required. The resource name of the Cloud KMS CryptoKeyVersion used \
+           to encrypt the secret payload, in the following format: \
+           [projects/*/locations/*/keyRings/*/cryptoKeys/*/versions/*]. Absent \
+           or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -64,7 +71,8 @@ module Replica_status : sig
     location : string;
         [@ocaml.doc
           "Output only. The canonical ID of the replica location. For example: \
-           [\"us-east1\"]."]
+           [\"us-east1\"]. Absent or null in a response: [\"\"], as an empty \
+           value."]
   }
 
   val jsont : t Jsont.t
@@ -153,9 +161,15 @@ module Secret_version : sig
     destroy_time : Ptime.t option;
         (** Output only. The time this SecretVersion was destroyed. Only present if state is DESTROYED. *)
     etag : string;
-        (** Output only. Etag of the currently stored SecretVersion. *)
+        [@ocaml.doc
+          "Output only. Etag of the currently stored SecretVersion. Absent or \
+           null in a response: [\"\"], as an empty value."]
     name : string;
-        (** Output only. The resource name of the SecretVersion in the format [projects/*/secrets/*/versions/*]. SecretVersion IDs in a Secret start at 1 and are incremented for each subsequent version of the secret. *)
+        [@ocaml.doc
+          "Output only. The resource name of the SecretVersion in the format \
+           [projects/*/secrets/*/versions/*]. SecretVersion IDs in a Secret \
+           start at 1 and are incremented for each subsequent version of the \
+           secret. Absent or null in a response: [\"\"], as an empty value."]
     replication_status : Replication_status.t option;
         (** The replication status of the SecretVersion. *)
     scheduled_destroy_time : Ptime.t option;

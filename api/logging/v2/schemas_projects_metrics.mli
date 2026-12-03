@@ -259,14 +259,17 @@ end
 module Metric_descriptor : sig
   type t = {
     description : string;
-        (** A detailed description of the metric, which can be used in documentation. *)
+        [@ocaml.doc
+          "A detailed description of the metric, which can be used in \
+           documentation. Absent or null in a response: [\"\"], as an empty \
+           value."]
     display_name : string;
         [@ocaml.doc
           "A concise name for the metric, which can be displayed in user \
            interfaces. Use sentence case without an ending period, for example \
            \"Request count\". This field is optional but it is recommended to \
            be set for any metrics associated with user-visible concepts, such \
-           as Quota."]
+           as Quota. Absent or null in a response: [\"\"], as an empty value."]
     labels : Schemas_118973f3.Label_descriptor.t list;
         (** The set of labels that can be used to describe a specific instance of this metric type. For example, the appengine.googleapis.com/http/server/response_latencies metric type has a label for the HTTP response code, response_code, so you can look at latencies for successful responses or just for responses that failed. *)
     launch_stage : Metric_descriptor_launch_stage.t;
@@ -277,7 +280,10 @@ module Metric_descriptor : sig
         (** Whether the metric records instantaneous values, changes to a value, etc. Some combinations of metric_kind and value_type might not be supported. *)
     monitored_resource_types : string list;
         (** Read-only. If present, then a time series, which is identified partially by a metric type and a MonitoredResourceDescriptor, that is associated with this metric type can only be associated with one of the monitored resource types listed here. *)
-    name : string;  (** The resource name of the metric descriptor. *)
+    name : string;
+        [@ocaml.doc
+          "The resource name of the metric descriptor. Absent or null in a \
+           response: [\"\"], as an empty value."]
     type_ : string;
         [@ocaml.doc
           "The metric type, including its DNS name prefix. The type is not \
@@ -286,7 +292,8 @@ module Metric_descriptor : sig
            should use a natural hierarchical grouping. For example: \
            \"custom.googleapis.com/invoice/paid/amount\" \
            \"external.googleapis.com/prometheus/up\" \
-           \"appengine.googleapis.com/http/server/response_latencies\""]
+           \"appengine.googleapis.com/http/server/response_latencies\" Absent \
+           or null in a response: [\"\"], as an empty value."]
     unit : string;
         [@ocaml.doc
           "The units in which the metric value is reported. It is only \
@@ -340,7 +347,8 @@ module Metric_descriptor : sig
            range of 0..100, and a metric value 3 means \"3 percent\"). 10^2.% \
            indicates a metric contains a ratio, typically in the range 0..1, \
            that will be multiplied by 100 and displayed as a percentage (so a \
-           metric value 0.03 means \"3 percent\")."]
+           metric value 0.03 means \"3 percent\"). Absent or null in a \
+           response: [\"\"], as an empty value."]
     value_type : Metric_descriptor_value_type.t;
         (** Whether the measurement is an integer, a floating-point number, etc. Some combinations of metric_kind and value_type might not be supported. *)
   }
@@ -390,13 +398,23 @@ end
 module Log_metric : sig
   type t = {
     bucket_name : string;
-        (** Optional. The resource name of the Log Bucket that owns the Log Metric. Only Log Buckets in projects are supported. The bucket has to be in the same project as the metric.For example:projects/my-project/locations/global/buckets/my-bucketIf empty, then the Log Metric is considered a non-Bucket Log Metric. *)
+        [@ocaml.doc
+          "Optional. The resource name of the Log Bucket that owns the Log \
+           Metric. Only Log Buckets in projects are supported. The bucket has \
+           to be in the same project as the metric.For \
+           example:projects/my-project/locations/global/buckets/my-bucketIf \
+           empty, then the Log Metric is considered a non-Bucket Log Metric. \
+           Absent or null in a response: [\"\"], as an empty value."]
     bucket_options : Bucket_options.t option;
         (** Optional. The bucket_options are required when the logs-based metric is using a DISTRIBUTION value type and it describes the bucket boundaries used to create a histogram of the extracted values. *)
     create_time : Ptime.t option;
         (** Output only. The creation timestamp of the metric.This field may not be present for older metrics. *)
     description : string;
-        (** Optional. A description of this metric, which is used in documentation. The maximum length of the description is 8000 characters. *)
+        [@ocaml.doc
+          "Optional. A description of this metric, which is used in \
+           documentation. The maximum length of the description is 8000 \
+           characters. Absent or null in a response: [\"\"], as an empty \
+           value."]
     disabled : bool;
         (** Optional. If set to True, then this metric is disabled and it does not generate any points. *)
     filter : string;
@@ -405,7 +423,8 @@ module Log_metric : sig
            (https://cloud.google.com/logging/docs/view/advanced_filters) which \
            is used to match log entries. Example: \"resource.type=gae_app AND \
            severity>=ERROR\" The maximum length of the filter is 20000 \
-           characters."]
+           characters. Absent or null in a response: [\"\"], as an empty \
+           value."]
     label_extractors : string Gcloud_runtime.String_map.t;
         (** Optional. A map from a label key string to an extractor expression which is used to extract data from a log entry field and assign as the label value. Each label key specified in the LabelDescriptor must have an associated extractor expression in this map. The syntax of the extractor expression is the same as for the value_extractor field.The extracted value is converted to the type defined in the label descriptor. If either the extraction or the type conversion fails, the label will have a default value. The default value for a string label is an empty string, for an integer label its 0, and for a boolean label its false.Note that there are upper bounds on the maximum number of labels and the number of active time series that are allowed in a project. *)
     metric_descriptor : Metric_descriptor.t option;
@@ -438,7 +457,8 @@ module Log_metric : sig
            \"projects/PROJECT_ID/metrics/METRIC_ID\". Example: If the resource \
            name of a metric is \
            \"projects/my-project/metrics/nginx%2Frequests\", this field's \
-           value is \"nginx/requests\"."]
+           value is \"nginx/requests\". Absent or null in a response: [\"\"], \
+           as an empty value."]
     resource_name : string option;
         [@ocaml.doc
           "Output only. The resource name of the metric: \
@@ -461,7 +481,8 @@ module Log_metric : sig
            double type, as the distribution always records double values. If \
            either the extraction or the conversion to double fails, then those \
            values are not recorded in the distribution.Example: \
-           REGEXP_EXTRACT(jsonPayload.request, \".{e quantity=(\\\\d+).}\")"]
+           REGEXP_EXTRACT(jsonPayload.request, \".{e quantity=(\\\\d+).}\") \
+           Absent or null in a response: [\"\"], as an empty value."]
     version : Log_metric_version.t;
         (** Deprecated. The API version that created or updated this metric. The v2 format is used by default and cannot be changed.
 
@@ -497,7 +518,11 @@ module List_log_metrics_response : sig
   type t = {
     metrics : Log_metric.t list;  (** A list of logs-based metrics. *)
     next_page_token : string;
-        (** If there might be more results than appear in this response, then nextPageToken is included. To get the next set of results, call this method again using the value of nextPageToken as pageToken. *)
+        [@ocaml.doc
+          "If there might be more results than appear in this response, then \
+           nextPageToken is included. To get the next set of results, call \
+           this method again using the value of nextPageToken as pageToken. \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t

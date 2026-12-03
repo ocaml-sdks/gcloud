@@ -5,13 +5,26 @@
 module Expr : sig
   type t = {
     description : string;
-        (** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. *)
+        [@ocaml.doc
+          "Optional. Description of the expression. This is a longer text \
+           which describes the expression, e.g. when hovered over it in a UI. \
+           Absent or null in a response: [\"\"], as an empty value."]
     expression : string;
-        (** Textual representation of an expression in Common Expression Language syntax. *)
+        [@ocaml.doc
+          "Textual representation of an expression in Common Expression \
+           Language syntax. Absent or null in a response: [\"\"], as an empty \
+           value."]
     location : string;
-        (** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. *)
+        [@ocaml.doc
+          "Optional. String indicating the location of the expression for \
+           error reporting, e.g. a file name and a position in the file. \
+           Absent or null in a response: [\"\"], as an empty value."]
     title : string;
-        (** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. *)
+        [@ocaml.doc
+          "Optional. Title for the expression, i.e. a short string describing \
+           its purpose. This can be used e.g. in UIs which allow to enter the \
+           expression. Absent or null in a response: [\"\"], as an empty \
+           value."]
   }
 
   val jsont : t Jsont.t

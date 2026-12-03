@@ -7,9 +7,18 @@
 @canonical Gcloud_run_v2.Cloud_storage_source *)
 module Cloud_storage_source : sig
   type t = {
-    bucket : string;  (** Required. The Cloud Storage bucket name. *)
-    generation : int64;  (** Optional. The Cloud Storage object generation. *)
-    object_ : string;  (** Required. The Cloud Storage object name. *)
+    bucket : string;
+        [@ocaml.doc
+          "Required. The Cloud Storage bucket name. Absent or null in a \
+           response: [\"\"], as an empty value."]
+    generation : int64;
+        [@ocaml.doc
+          "Optional. The Cloud Storage object generation. Absent or null in a \
+           response: [\"\"], as an empty value."]
+    object_ : string;
+        [@ocaml.doc
+          "Required. The Cloud Storage object name. Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t

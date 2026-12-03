@@ -14,12 +14,14 @@ module Create_bucket_request : sig
           "Required. A client-assigned identifier such as \"my-bucket\". \
            Identifiers are limited to 100 characters and can include only \
            letters, digits, underscores, hyphens, and periods. Bucket \
-           identifiers must start with an alphanumeric character."]
+           identifiers must start with an alphanumeric character. Absent or \
+           null in a response: [\"\"], as an empty value."]
     parent : string;
         [@ocaml.doc
           "Required. The resource in which to create the log bucket: \
            \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]\" For \
-           example:\"projects/my-project/locations/global\""]
+           example:\"projects/my-project/locations/global\" Absent or null in \
+           a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -76,7 +78,8 @@ module Update_bucket_request : sig
            \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
            \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
            For \
-           example:\"projects/my-project/locations/global/buckets/my-bucket\""]
+           example:\"projects/my-project/locations/global/buckets/my-bucket\" \
+           Absent or null in a response: [\"\"], as an empty value."]
     update_mask : string list option;
         (** Required. Field mask that specifies the fields in bucket that need an update. A bucket field will be overwritten if, and only if, it is in the update mask. name and output only fields cannot be updated.For a detailed FieldMask definition, see: https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMaskFor example: updateMask=retention_days *)
   }
@@ -180,7 +183,8 @@ module Copy_log_entries_metadata : sig
           "The IAM identity of a service account that must be granted access \
            to the destination.If the service account is not granted permission \
            to the destination within an hour, the operation will be \
-           cancelled.For example: \"serviceAccount:foo\\@bar.com\""]
+           cancelled.For example: \"serviceAccount:foo\\@bar.com\" Absent or \
+           null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -209,12 +213,17 @@ module Create_link_request : sig
   type t = {
     link : Schemas_4da8ee71.Link.t option;  (** Required. The new link. *)
     link_id : string;
-        (** Required. The ID to use for the link. The link_id can have up to 100 characters. A valid link_id must only have alphanumeric characters and underscores within it. *)
+        [@ocaml.doc
+          "Required. The ID to use for the link. The link_id can have up to \
+           100 characters. A valid link_id must only have alphanumeric \
+           characters and underscores within it. Absent or null in a response: \
+           [\"\"], as an empty value."]
     parent : string;
         [@ocaml.doc
           "Required. The full resource name of the bucket to create a link \
            for. \
-           \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\""]
+           \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]\" \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -240,7 +249,8 @@ module Delete_link_request : sig
            \"projects/\\[PROJECT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
            \"organizations/\\[ORGANIZATION_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
            \"billingAccounts/\\[BILLING_ACCOUNT_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
-           \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\""]
+           \"folders/\\[FOLDER_ID\\]/locations/\\[LOCATION_ID\\]/buckets/\\[BUCKET_ID\\]/links/\\[LINK_ID\\]\" \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -356,10 +366,23 @@ end
 module Source_location : sig
   type t = {
     file : string;
-        (** Source file name. Depending on the runtime environment, this might be a simple name or a fully-qualified name. *)
+        [@ocaml.doc
+          "Source file name. Depending on the runtime environment, this might \
+           be a simple name or a fully-qualified name. Absent or null in a \
+           response: [\"\"], as an empty value."]
     function_name : string;
-        (** Human-readable name of the function or method being invoked, with optional context such as the class or package name. This information is used in contexts such as the logs viewer, where a file and line number are less meaningful. The format can vary by language. For example: qual.if.ied.Class.method (Java), dir/package.func (Go), function (Python). *)
-    line : int64;  (** Line within the source file. *)
+        [@ocaml.doc
+          "Human-readable name of the function or method being invoked, with \
+           optional context such as the class or package name. This \
+           information is used in contexts such as the logs viewer, where a \
+           file and line number are less meaningful. The format can vary by \
+           language. For example: qual.if.ied.Class.method (Java), \
+           dir/package.func (Go), function (Python). Absent or null in a \
+           response: [\"\"], as an empty value."]
+    line : int64;
+        [@ocaml.doc
+          "Line within the source file. Absent or null in a response: [\"\"], \
+           as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -374,7 +397,10 @@ end
 @canonical Gcloud_logging_v2.Log_line *)
 module Log_line : sig
   type t = {
-    log_message : string;  (** App-provided log message. *)
+    log_message : string;
+        [@ocaml.doc
+          "App-provided log message. Absent or null in a response: [\"\"], as \
+           an empty value."]
     severity : Log_line_severity.t;  (** Severity of this log entry. *)
     source_location : Source_location.t option;
         (** Where in the source code this log message was written. *)
@@ -402,11 +428,13 @@ module Source_reference : sig
     repository : string;
         [@ocaml.doc
           "Optional. A URI string identifying the repository. Example: \
-           \"https://github.com/GoogleCloudPlatform/kubernetes.git\""]
+           \"https://github.com/GoogleCloudPlatform/kubernetes.git\" Absent or \
+           null in a response: [\"\"], as an empty value."]
     revision_id : string;
         [@ocaml.doc
           "The canonical and persistent identifier of the deployed revision. \
-           Example (git): \"0035781c50ec7aa23385dc841529ce8a4b70db1b\""]
+           Example (git): \"0035781c50ec7aa23385dc841529ce8a4b70db1b\" Absent \
+           or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -421,8 +449,14 @@ end
 @canonical Gcloud_logging_v2.Request_log *)
 module Request_log : sig
   type t = {
-    app_engine_release : string;  (** App Engine release version. *)
-    app_id : string;  (** Application that handled this request. *)
+    app_engine_release : string;
+        [@ocaml.doc
+          "App Engine release version. Absent or null in a response: [\"\"], \
+           as an empty value."]
+    app_id : string;
+        [@ocaml.doc
+          "Application that handled this request. Absent or null in a \
+           response: [\"\"], as an empty value."]
     cost : float;
         (** An indication of the relative cost of serving this request. *)
     end_time : Ptime.t option;  (** Time when the request finished. *)
@@ -430,39 +464,72 @@ module Request_log : sig
     first : bool;
         (** Whether this is the first RequestLog entry for this request. If an active request has several RequestLog entries written to Stackdriver Logging, then this field will be set for one of them. *)
     host : string;
-        (** Internet host and port number of the resource being requested. *)
+        [@ocaml.doc
+          "Internet host and port number of the resource being requested. \
+           Absent or null in a response: [\"\"], as an empty value."]
     http_version : string;
-        [@ocaml.doc "HTTP version of request. Example: \"HTTP/1.1\"."]
+        [@ocaml.doc
+          "HTTP version of request. Example: \"HTTP/1.1\". Absent or null in a \
+           response: [\"\"], as an empty value."]
     instance_id : string;
-        (** An identifier for the instance that handled the request. *)
+        [@ocaml.doc
+          "An identifier for the instance that handled the request. Absent or \
+           null in a response: [\"\"], as an empty value."]
     instance_index : int;
         (** If the instance processing this request belongs to a manually scaled module, then this is the 0-based index of the instance. Otherwise, this value is -1. *)
-    ip : string;  (** Origin IP address. *)
+    ip : string;
+        [@ocaml.doc
+          "Origin IP address. Absent or null in a response: [\"\"], as an \
+           empty value."]
     latency : Ptime.Span.t option;  (** Latency of the request. *)
     line : Log_line.t list;
         (** A list of log lines emitted by the application while serving this request. *)
     mega_cycles : int64;
-        (** Number of CPU megacycles used to process request. *)
+        [@ocaml.doc
+          "Number of CPU megacycles used to process request. Absent or null in \
+           a response: [\"\"], as an empty value."]
     method_ : string;
         [@ocaml.doc
           "Request method. Example: \"GET\", \"HEAD\", \"PUT\", \"POST\", \
-           \"DELETE\"."]
+           \"DELETE\". Absent or null in a response: [\"\"], as an empty \
+           value."]
     module_id : string;
-        (** Module of the application that handled this request. *)
+        [@ocaml.doc
+          "Module of the application that handled this request. Absent or null \
+           in a response: [\"\"], as an empty value."]
     nickname : string;
-        (** The logged-in user who made the request.Most likely, this is the part of the user's email before the \@ sign. The field value is the same for different requests from the same user, but different users can have similar names. This information is also available to the application via the App Engine Users API.This field will be populated starting with App Engine 1.9.21. *)
+        [@ocaml.doc
+          "The logged-in user who made the request.Most likely, this is the \
+           part of the user's email before the \\@ sign. The field value is \
+           the same for different requests from the same user, but different \
+           users can have similar names. This information is also available to \
+           the application via the App Engine Users API.This field will be \
+           populated starting with App Engine 1.9.21. Absent or null in a \
+           response: [\"\"], as an empty value."]
     pending_time : Ptime.Span.t option;
         (** Time this request spent in the pending request queue. *)
-    referrer : string;  (** Referrer URL of request. *)
+    referrer : string;
+        [@ocaml.doc
+          "Referrer URL of request. Absent or null in a response: [\"\"], as \
+           an empty value."]
     request_id : string;
-        (** Globally unique identifier for a request, which is based on the request start time. Request IDs for requests which started later will compare greater as strings than those for requests which started earlier. *)
+        [@ocaml.doc
+          "Globally unique identifier for a request, which is based on the \
+           request start time. Request IDs for requests which started later \
+           will compare greater as strings than those for requests which \
+           started earlier. Absent or null in a response: [\"\"], as an empty \
+           value."]
     resource : string;
         [@ocaml.doc
           "Contains the path and query portion of the URL that was requested. \
            For example, if the URL was \"http://example.com/app?name=val\", \
            the resource would be \"/app?name=val\". The fragment identifier, \
-           which is identified by the # character, is not included."]
-    response_size : int64;  (** Size in bytes sent back to client by request. *)
+           which is identified by the # character, is not included. Absent or \
+           null in a response: [\"\"], as an empty value."]
+    response_size : int64;
+        [@ocaml.doc
+          "Size in bytes sent back to client by request. Absent or null in a \
+           response: [\"\"], as an empty value."]
     source_reference : Source_reference.t list;
         (** Source code for the application that handled this request. There can be more than one source reference per deployed application if source code is distributed among multiple repositories. *)
     span_id : string option;
@@ -470,16 +537,31 @@ module Request_log : sig
     start_time : Ptime.t option;  (** Time when the request started. *)
     status : int;  (** HTTP response status code. Example: 200, 404. *)
     task_name : string;
-        (** Task name of the request, in the case of an offline request. *)
+        [@ocaml.doc
+          "Task name of the request, in the case of an offline request. Absent \
+           or null in a response: [\"\"], as an empty value."]
     task_queue_name : string;
-        (** Queue name of the request, in the case of an offline request. *)
-    trace_id : string;  (** Stackdriver Trace identifier for this request. *)
+        [@ocaml.doc
+          "Queue name of the request, in the case of an offline request. \
+           Absent or null in a response: [\"\"], as an empty value."]
+    trace_id : string;
+        [@ocaml.doc
+          "Stackdriver Trace identifier for this request. Absent or null in a \
+           response: [\"\"], as an empty value."]
     trace_sampled : bool;
         (** If true, the value in the 'trace_id' field was sampled for storage in a trace backend. *)
-    url_map_entry : string;  (** File or class that handled the request. *)
-    user_agent : string;  (** User agent that made the request. *)
+    url_map_entry : string;
+        [@ocaml.doc
+          "File or class that handled the request. Absent or null in a \
+           response: [\"\"], as an empty value."]
+    user_agent : string;
+        [@ocaml.doc
+          "User agent that made the request. Absent or null in a response: \
+           [\"\"], as an empty value."]
     version_id : string;
-        (** Version of the application that handled this request. *)
+        [@ocaml.doc
+          "Version of the application that handled this request. Absent or \
+           null in a response: [\"\"], as an empty value."]
     was_loading_request : bool;
         (** Whether this was a loading request for the instance. *)
   }

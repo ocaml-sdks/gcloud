@@ -45,9 +45,17 @@ end
 module Secret_key_selector : sig
   type t = {
     secret : string;
-        (** Required. The name of the secret in Cloud Secret Manager. Format: \{secret_name\} if the secret is in the same project. projects/\{project\}/secrets/\{secret_name\} if the secret is in a different project. *)
+        [@ocaml.doc
+          "Required. The name of the secret in Cloud Secret Manager. Format: \
+           \\{secret_name\\} if the secret is in the same project. \
+           projects/\\{project\\}/secrets/\\{secret_name\\} if the secret is \
+           in a different project. Absent or null in a response: [\"\"], as an \
+           empty value."]
     version : string;
-        (** The Cloud Secret Manager secret version. Can be 'latest' for the latest version, an integer for a specific version, or a version alias. *)
+        [@ocaml.doc
+          "The Cloud Secret Manager secret version. Can be 'latest' for the \
+           latest version, an integer for a specific version, or a version \
+           alias. Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -79,7 +87,10 @@ end
 module Env_var : sig
   type t = {
     name : string;
-        (** Required. Name of the environment variable. Must not exceed 32768 characters. *)
+        [@ocaml.doc
+          "Required. Name of the environment variable. Must not exceed 32768 \
+           characters. Absent or null in a response: [\"\"], as an empty \
+           value."]
     value : string option;
         [@ocaml.doc
           "Literal value of the environment variable. Defaults to \"\", and \
@@ -176,9 +187,14 @@ end
 module Build_info : sig
   type t = {
     function_target : string;
-        (** Output only. Entry point of the function when the image is a Cloud Run function. *)
+        [@ocaml.doc
+          "Output only. Entry point of the function when the image is a Cloud \
+           Run function. Absent or null in a response: [\"\"], as an empty \
+           value."]
     source_location : string;
-        (** Output only. Source code location of the image. *)
+        [@ocaml.doc
+          "Output only. Source code location of the image. Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -391,7 +407,10 @@ module Condition : sig
     last_transition_time : Ptime.t option;
         (** Output only. Last time the condition transitioned from one status to another. *)
     message : string;
-        (** Output only. Human readable message indicating details about the current status. *)
+        [@ocaml.doc
+          "Output only. Human readable message indicating details about the \
+           current status. Absent or null in a response: [\"\"], as an empty \
+           value."]
     reason : Condition_reason.t option;
         (** Output only. A common (service-level) reason for this condition. *)
     revision_reason : Condition_revision_reason.t option;
@@ -405,7 +424,8 @@ module Condition : sig
            reconciliation process. See also: \
            https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting \
            Types common to all resources include: * \"Ready\": True when the \
-           Resource is ready."]
+           Resource is ready. Absent or null in a response: [\"\"], as an \
+           empty value."]
   }
 
   val jsont : t Jsont.t
@@ -434,7 +454,12 @@ module Grpc_action : sig
     port : int;
         (** Optional. Port number of the gRPC service. Number must be in the range 1 to 65535. If not specified, defaults to the exposed port of the container, which is the value of container.ports\[0\].containerPort. *)
     service : string;
-        (** Optional. Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md ). If this is not specified, the default behavior is defined by gRPC. *)
+        [@ocaml.doc
+          "Optional. Service is the name of the service to place in the gRPC \
+           HealthCheckRequest (see \
+           https://github.com/grpc/grpc/blob/master/doc/health-checking.md ). \
+           If this is not specified, the default behavior is defined by gRPC. \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -449,8 +474,14 @@ end
 @canonical Gcloud_run_v2.Http_header *)
 module Http_header : sig
   type t = {
-    name : string;  (** Required. The header field name *)
-    value : string;  (** Optional. The header field value *)
+    name : string;
+        [@ocaml.doc
+          "Required. The header field name Absent or null in a response: \
+           [\"\"], as an empty value."]
+    value : string;
+        [@ocaml.doc
+          "Optional. The header field value Absent or null in a response: \
+           [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -468,7 +499,9 @@ module Http_get_action : sig
     http_headers : Http_header.t list;
         (** Optional. Custom headers to set in the request. HTTP allows repeated headers. *)
     path : string;
-        (** Optional. Path to access on the HTTP server. Defaults to '/'. *)
+        [@ocaml.doc
+          "Optional. Path to access on the HTTP server. Defaults to '/'. \
+           Absent or null in a response: [\"\"], as an empty value."]
     port : int;
         (** Optional. Port number to access on the container. Must be in the range 1 to 65535. If not specified, defaults to the exposed port of the container, which is the value of container.ports\[0\].containerPort. *)
   }
@@ -544,7 +577,8 @@ module Container_port : sig
     name : string;
         [@ocaml.doc
           "If specified, used to specify which protocol to use. Allowed values \
-           are \"http1\" and \"h2c\"."]
+           are \"http1\" and \"h2c\". Absent or null in a response: [\"\"], as \
+           an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -585,7 +619,13 @@ end
 module Source_file : sig
   type t = {
     content : string;
-        (** Required. Input only. Represents the exact, literal, and complete source code of the file. Placeholders like [...] or comments such as [# [rest of code]] should NEVER be used as omission. Every character in this field will be built into the final container. Any omission will result in a broken application. *)
+        [@ocaml.doc
+          "Required. Input only. Represents the exact, literal, and complete \
+           source code of the file. Placeholders like [...] or comments such \
+           as [# [rest of code]] should NEVER be used as omission. Every \
+           character in this field will be built into the final container. Any \
+           omission will result in a broken application. Absent or null in a \
+           response: [\"\"], as an empty value."]
     filename : string;
         [@ocaml.doc
           "Required. Input only. The file name for the source code. e.g., \
@@ -593,7 +633,7 @@ module Source_file : sig
            must be less than 255 characters and cannot contain [..], [./], \
            [//], or end with a [/]. Cloud Run will place the files in the \
            container subdirectories, please use relative path to access the \
-           file."]
+           file. Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -646,13 +686,24 @@ end
 module Volume_mount : sig
   type t = {
     mount_path : string;
-        (** Required. Path within the container at which the volume should be mounted. Must not contain ':'. For Cloud SQL volumes, it can be left empty, or must otherwise be [/cloudsql]. All instances defined in the Volume will be available as [/cloudsql/[instance]]. For more information on Cloud SQL volumes, visit https://cloud.google.com/sql/docs/mysql/connect-run *)
-    name : string;  (** Required. This must match the Name of a Volume. *)
+        [@ocaml.doc
+          "Required. Path within the container at which the volume should be \
+           mounted. Must not contain ':'. For Cloud SQL volumes, it can be \
+           left empty, or must otherwise be [/cloudsql]. All instances defined \
+           in the Volume will be available as [/cloudsql/[instance]]. For more \
+           information on Cloud SQL volumes, visit \
+           https://cloud.google.com/sql/docs/mysql/connect-run Absent or null \
+           in a response: [\"\"], as an empty value."]
+    name : string;
+        [@ocaml.doc
+          "Required. This must match the Name of a Volume. Absent or null in a \
+           response: [\"\"], as an empty value."]
     sub_path : string;
         [@ocaml.doc
           "Optional. Path within the volume from which the container's volume \
            should be mounted. Defaults to \"\" (volume's root). This field is \
-           currently rejected in Secret volume mounts."]
+           currently rejected in Secret volume mounts. Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -670,7 +721,10 @@ module Container : sig
     args : string list;
         (** Arguments to the entrypoint. The docker image's CMD is used if this is not provided. *)
     base_image_uri : string;
-        (** Base image for this container. Only supported for services. If set, it indicates that the service is enrolled into automatic base image update. *)
+        [@ocaml.doc
+          "Base image for this container. Only supported for services. If set, \
+           it indicates that the service is enrolled into automatic base image \
+           update. Absent or null in a response: [\"\"], as an empty value."]
     build_config : Build_configuration.t option;
         (** Optional. The build configuration for the container image. *)
     build_info : Build_info.t option;
@@ -682,11 +736,17 @@ module Container : sig
     env : Env_var.t list;
         (** List of environment variables to set in the container. *)
     image : string;
-        (** Required. Name of the container image in Dockerhub, Google Artifact Registry, or Google Container Registry. If the host is not provided, Dockerhub is assumed. *)
+        [@ocaml.doc
+          "Required. Name of the container image in Dockerhub, Google Artifact \
+           Registry, or Google Container Registry. If the host is not \
+           provided, Dockerhub is assumed. Absent or null in a response: \
+           [\"\"], as an empty value."]
     liveness_probe : Probe.t option;
         (** Periodic probe of container liveness. Container will be restarted if the probe fails. *)
     name : string;
-        (** Name of the container specified as a DNS_LABEL (RFC 1123). *)
+        [@ocaml.doc
+          "Name of the container specified as a DNS_LABEL (RFC 1123). Absent \
+           or null in a response: [\"\"], as an empty value."]
     ports : Container_port.t list;
         (** List of ports to expose from the container. Only a single port can be specified. The specified ports must be listening on all interfaces (0.0.0.0) within the container to be accessible. If omitted, a port number will be chosen and passed to the container through the PORT environment variable for the container to listen on. *)
     readiness_probe : Probe.t option;
@@ -702,7 +762,11 @@ module Container : sig
     volume_mounts : Volume_mount.t list;
         (** Volume to mount into the container's filesystem. *)
     working_dir : string;
-        (** Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. *)
+        [@ocaml.doc
+          "Container's working directory. If not specified, the container \
+           runtime's default will be used, which might be configured in the \
+           container image. Absent or null in a response: [\"\"], as an empty \
+           value."]
   }
 
   val jsont : t Jsont.t
@@ -761,7 +825,18 @@ module Empty_dir_volume_source : sig
     medium : Empty_dir_volume_source_medium.t;
         (** The medium on which the data is stored. Acceptable values are [MEMORY], [DISK], or unset ([MEDIUM_UNSPECIFIED]). When unset, the default is currently memory-backed but could change over time. *)
     size_limit : string;
-        (** Limit on the storage usable by this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers. The default is nil which means that the limit is undefined. For more information, see {{:https://cloud.google.com/run/docs/configuring/in-memory-volumes#configure-volume} Configure in-memory volume mounts} and the {{:https://kubernetes.io/docs/concepts/storage/volumes/#emptydir} Kubernetes [emptyDir] volume documentation}. *)
+        [@ocaml.doc
+          "Limit on the storage usable by this EmptyDir volume. The size limit \
+           is also applicable for memory medium. The maximum usage on memory \
+           medium EmptyDir would be the minimum value between the SizeLimit \
+           specified here and the sum of memory limits of all containers. The \
+           default is nil which means that the limit is undefined. For more \
+           information, see \
+           {{:https://cloud.google.com/run/docs/configuring/in-memory-volumes#configure-volume} \
+           Configure in-memory volume mounts} and the \
+           {{:https://kubernetes.io/docs/concepts/storage/volumes/#emptydir} \
+           Kubernetes [emptyDir] volume documentation}. Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -778,7 +853,9 @@ end
 module Node_selector : sig
   type t = {
     accelerator : string;
-        (** Required. GPU accelerator type to attach to an instance. *)
+        [@ocaml.doc
+          "Required. GPU accelerator type to attach to an instance. Absent or \
+           null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -800,13 +877,22 @@ module Sandbox_template : sig
     env : Env_var.t list;
         (** Optional. List of environment variables to set in the sandbox. *)
     image : string;
-        (** Required. Name of the container image in Dockerhub or Artifact Registry. If the host is not provided, Dockerhub is assumed. *)
+        [@ocaml.doc
+          "Required. Name of the container image in Dockerhub or Artifact \
+           Registry. If the host is not provided, Dockerhub is assumed. Absent \
+           or null in a response: [\"\"], as an empty value."]
     name : string;
-        (** Required. Name of the sandbox specified as a DNS_LABEL (RFC 1123). *)
+        [@ocaml.doc
+          "Required. Name of the sandbox specified as a DNS_LABEL (RFC 1123). \
+           Absent or null in a response: [\"\"], as an empty value."]
     volume_mounts : Volume_mount.t list;
         (** Optional. Volume to mount into the container's filesystem. *)
     working_dir : string;
-        (** Optional. Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. *)
+        [@ocaml.doc
+          "Optional. Container's working directory. If not specified, the \
+           container runtime's default will be used, which might be configured \
+           in the container image. Absent or null in a response: [\"\"], as an \
+           empty value."]
   }
 
   val jsont : t Jsont.t
@@ -846,7 +932,10 @@ end
 @canonical Gcloud_run_v2.Gcs_volume_source *)
 module Gcs_volume_source : sig
   type t = {
-    bucket : string;  (** Cloud Storage Bucket name. *)
+    bucket : string;
+        [@ocaml.doc
+          "Cloud Storage Bucket name. Absent or null in a response: [\"\"], as \
+           an empty value."]
     mount_options : string list;
         [@ocaml.doc
           "A list of additional flags to pass to the gcsfuse CLI. Options \
@@ -868,10 +957,16 @@ end
 @canonical Gcloud_run_v2.Nfs_volume_source *)
 module Nfs_volume_source : sig
   type t = {
-    path : string;  (** Path that is exported by the NFS server. *)
+    path : string;
+        [@ocaml.doc
+          "Path that is exported by the NFS server. Absent or null in a \
+           response: [\"\"], as an empty value."]
     read_only : bool;
         (** If true, the volume will be mounted as read only for all mounts. *)
-    server : string;  (** Hostname or IP address of the NFS server *)
+    server : string;
+        [@ocaml.doc
+          "Hostname or IP address of the NFS server Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -889,9 +984,14 @@ module Version_to_path : sig
     mode : int;
         (** Integer octal mode bits to use on this file, must be a value between 01 and 0777 (octal). If 0 or not set, the Volume's default mode will be used. Notes * Internally, a umask of 0222 will be applied to any non-zero value. * This is an integer representation of the mode bits. So, the octal integer value should look exactly as the chmod numeric notation with a leading zero. Some examples: for chmod 640 (u=rw,g=r), set to 0640 (octal) or 416 (base-10). For chmod 755 (u=rwx,g=rx,o=rx), set to 0755 (octal) or 493 (base-10). * This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. *)
     path : string;
-        (** Required. The relative path of the secret in the container. *)
+        [@ocaml.doc
+          "Required. The relative path of the secret in the container. Absent \
+           or null in a response: [\"\"], as an empty value."]
     version : string;
-        (** The Cloud Secret Manager secret version. Can be 'latest' for the latest value, or an integer or a secret alias for a specific version. *)
+        [@ocaml.doc
+          "The Cloud Secret Manager secret version. Can be 'latest' for the \
+           latest value, or an integer or a secret alias for a specific \
+           version. Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -911,7 +1011,12 @@ module Secret_volume_source : sig
     items : Version_to_path.t list;
         (** If unspecified, the volume will expose a file whose name is the secret, relative to VolumeMount.mount_path + VolumeMount.sub_path. If specified, the key will be used as the version to fetch from Cloud Secret Manager and the path will be the name of the file exposed in the volume. When items are defined, they must specify a path and a version. *)
     secret : string;
-        (** Required. The name of the secret in Cloud Secret Manager. Format: \{secret\} if the secret is in the same project. projects/\{project\}/secrets/\{secret\} if the secret is in a different project. *)
+        [@ocaml.doc
+          "Required. The name of the secret in Cloud Secret Manager. Format: \
+           \\{secret\\} if the secret is in the same project. \
+           projects/\\{project\\}/secrets/\\{secret\\} if the secret is in a \
+           different project. Absent or null in a response: [\"\"], as an \
+           empty value."]
   }
 
   val jsont : t Jsont.t
@@ -937,7 +1042,10 @@ module Volume : sig
         (** Ephemeral storage used as a shared volume. *)
     gcs : Gcs_volume_source.t option;
         (** Persistent storage backed by a Google Cloud Storage bucket. *)
-    name : string;  (** Required. Volume's name. *)
+    name : string;
+        [@ocaml.doc
+          "Required. Volume's name. Absent or null in a response: [\"\"], as \
+           an empty value."]
     nfs : Nfs_volume_source.t option;
         (** For NFS Voumes, contains the path to the nfs Volume *)
     secret : Secret_volume_source.t option;
@@ -987,9 +1095,22 @@ end
 module Network_interface : sig
   type t = {
     network : string;
-        (** Optional. The VPC network that the Cloud Run resource will be able to send traffic to. At least one of network or subnetwork must be specified. If both network and subnetwork are specified, the given VPC subnetwork must belong to the given VPC network. If network is not specified, it will be looked up from the subnetwork. *)
+        [@ocaml.doc
+          "Optional. The VPC network that the Cloud Run resource will be able \
+           to send traffic to. At least one of network or subnetwork must be \
+           specified. If both network and subnetwork are specified, the given \
+           VPC subnetwork must belong to the given VPC network. If network is \
+           not specified, it will be looked up from the subnetwork. Absent or \
+           null in a response: [\"\"], as an empty value."]
     subnetwork : string;
-        (** Optional. The VPC subnetwork that the Cloud Run resource will get IPs from. At least one of network or subnetwork must be specified. If both network and subnetwork are specified, the given VPC subnetwork must belong to the given VPC network. If subnetwork is not specified, the subnetwork with the same name with the network will be used. *)
+        [@ocaml.doc
+          "Optional. The VPC subnetwork that the Cloud Run resource will get \
+           IPs from. At least one of network or subnetwork must be specified. \
+           If both network and subnetwork are specified, the given VPC \
+           subnetwork must belong to the given VPC network. If subnetwork is \
+           not specified, the subnetwork with the same name with the network \
+           will be used. Absent or null in a response: [\"\"], as an empty \
+           value."]
     tags : string list;
         (** Optional. Network tags applied to this Cloud Run resource. *)
   }
@@ -1008,7 +1129,13 @@ end
 module Vpc_access : sig
   type t = {
     connector : string;
-        (** VPC Access connector name. Format: [projects/{project}/locations/{location}/connectors/{connector}], where [{project}] can be project id or number. For more information on sending traffic to a VPC network via a connector, visit https://cloud.google.com/run/docs/configuring/vpc-connectors. *)
+        [@ocaml.doc
+          "VPC Access connector name. Format: \
+           [projects/{project}/locations/{location}/connectors/{connector}], \
+           where [{project}] can be project id or number. For more information \
+           on sending traffic to a VPC network via a connector, visit \
+           https://cloud.google.com/run/docs/configuring/vpc-connectors. \
+           Absent or null in a response: [\"\"], as an empty value."]
     egress : Vpc_access_egress.t;
         (** Optional. Traffic VPC egress settings. If not provided, it defaults to PRIVATE_RANGES_ONLY. *)
     network_interfaces : Network_interface.t list;

@@ -57,9 +57,19 @@ module Project : sig
     delete_time : Ptime.t option;
         (** Output only. The time at which this resource was requested for deletion. *)
     display_name : string;
-        (** Optional. A user-assigned display name of the project. When present it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, single-quote, double-quote, space, and exclamation point. Example: [My Project] *)
+        [@ocaml.doc
+          "Optional. A user-assigned display name of the project. When present \
+           it must be between 4 to 30 characters. Allowed characters are: \
+           lowercase and uppercase letters, numbers, hyphen, single-quote, \
+           double-quote, space, and exclamation point. Example: [My Project] \
+           Absent or null in a response: [\"\"], as an empty value."]
     etag : string;
-        (** Output only. A checksum computed by the server based on the current value of the Project resource. This may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. *)
+        [@ocaml.doc
+          "Output only. A checksum computed by the server based on the current \
+           value of the Project resource. This may be sent on update and \
+           delete requests to ensure the client has an up-to-date value before \
+           proceeding. Absent or null in a response: [\"\"], as an empty \
+           value."]
     is_management_project : bool option;
         (** Output only. If [true], this project is a Management Project. A Management Project manages dedicated project groups for specific purposes (e.g., agent management or app management). *)
     labels : string Gcloud_runtime.String_map.t;
@@ -80,11 +90,20 @@ module Project : sig
         [@ocaml.doc
           "Output only. The unique resource name of the project. It is an \
            int64 generated number prefixed by \"projects/\". Example: \
-           [projects/415104041262]"]
+           [projects/415104041262] Absent or null in a response: [\"\"], as an \
+           empty value."]
     parent : string;
-        (** Optional. A reference to a parent Resource. eg., [organizations/123] or [folders/876]. *)
+        [@ocaml.doc
+          "Optional. A reference to a parent Resource. eg., \
+           [organizations/123] or [folders/876]. Absent or null in a response: \
+           [\"\"], as an empty value."]
     project_id : string;
-        (** Immutable. The unique, user-assigned id of the project. It must be 6 to 30 lowercase ASCII letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited. Example: [tokyo-rain-123] *)
+        [@ocaml.doc
+          "Immutable. The unique, user-assigned id of the project. It must be \
+           6 to 30 lowercase ASCII letters, digits, or hyphens. It must start \
+           with a letter. Trailing hyphens are prohibited. Example: \
+           [tokyo-rain-123] Absent or null in a response: [\"\"], as an empty \
+           value."]
     state : Project_state.t;  (** Output only. The project lifecycle state. *)
     tags : string Gcloud_runtime.String_map.t option;
         [@ocaml.doc
@@ -126,7 +145,15 @@ end
 module List_projects_response : sig
   type t = {
     next_page_token : string;
-        (** Pagination token. If the result set is too large to fit in a single response, this token is returned. It encodes the position of the current result cursor. Feeding this value into a new list request with the [page_token] parameter gives the next page of the results. When [next_page_token] is not filled in, there is no next page and the list returned is the last page in the result set. Pagination tokens have a limited lifetime. *)
+        [@ocaml.doc
+          "Pagination token. If the result set is too large to fit in a single \
+           response, this token is returned. It encodes the position of the \
+           current result cursor. Feeding this value into a new list request \
+           with the [page_token] parameter gives the next page of the results. \
+           When [next_page_token] is not filled in, there is no next page and \
+           the list returned is the last page in the result set. Pagination \
+           tokens have a limited lifetime. Absent or null in a response: \
+           [\"\"], as an empty value."]
     projects : Project.t list;
         (** The list of Projects under the parent. This list can be paginated. *)
   }
@@ -144,7 +171,9 @@ end
 module Move_project_request : sig
   type t = {
     destination_parent : string;
-        (** Required. The new parent to move the Project under. *)
+        [@ocaml.doc
+          "Required. The new parent to move the Project under. Absent or null \
+           in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -160,7 +189,15 @@ end
 module Search_projects_response : sig
   type t = {
     next_page_token : string;
-        (** Pagination token. If the result set is too large to fit in a single response, this token is returned. It encodes the position of the current result cursor. Feeding this value into a new list request with the [page_token] parameter gives the next page of the results. When [next_page_token] is not filled in, there is no next page and the list returned is the last page in the result set. Pagination tokens have a limited lifetime. *)
+        [@ocaml.doc
+          "Pagination token. If the result set is too large to fit in a single \
+           response, this token is returned. It encodes the position of the \
+           current result cursor. Feeding this value into a new list request \
+           with the [page_token] parameter gives the next page of the results. \
+           When [next_page_token] is not filled in, there is no next page and \
+           the list returned is the last page in the result set. Pagination \
+           tokens have a limited lifetime. Absent or null in a response: \
+           [\"\"], as an empty value."]
     projects : Project.t list;
         (** The list of Projects that matched the list filter query. This list can be paginated. *)
   }

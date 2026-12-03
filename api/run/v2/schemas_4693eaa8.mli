@@ -28,7 +28,10 @@ end
 module Workload_identity_config : sig
   type t = {
     identity : string;
-        (** Optional. The Revision's SPIFFE workload identity. Enables provisioning of SPIFFE workload certificates. *)
+        [@ocaml.doc
+          "Optional. The Revision's SPIFFE workload identity. Enables \
+           provisioning of SPIFFE workload certificates. Absent or null in a \
+           response: [\"\"], as an empty value."]
     identity_certificate_enabled : bool option;
         (** Optional. Controls whether an instance receives a MWLID certificate. Corresponds to the intention of the original --\[no-\]identity-certificate flag. *)
     identity_type : Workload_identity_config_identity_type.t;

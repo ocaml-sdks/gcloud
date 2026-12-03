@@ -8,7 +8,11 @@
 module Service_mesh : sig
   type t = {
     mesh : string;
-        (** The Mesh resource name. Format: [projects/{project}/locations/global/meshes/{mesh}], where [{project}] can be project id or number. *)
+        [@ocaml.doc
+          "The Mesh resource name. Format: \
+           [projects/{project}/locations/global/meshes/{mesh}], where \
+           [{project}] can be project id or number. Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t

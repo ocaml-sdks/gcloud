@@ -105,13 +105,19 @@ module Copy_log_entries_request : sig
     destination : string;
         [@ocaml.doc
           "Required. Destination to which to copy log entries. For example: \
-           \"storage.googleapis.com/GCS_BUCKET\""]
+           \"storage.googleapis.com/GCS_BUCKET\" Absent or null in a response: \
+           [\"\"], as an empty value."]
     filter : string;
-        (** Optional. A filter specifying which log entries to copy. The filter must be no more than 20k characters. An empty filter matches all log entries. *)
+        [@ocaml.doc
+          "Optional. A filter specifying which log entries to copy. The filter \
+           must be no more than 20k characters. An empty filter matches all \
+           log entries. Absent or null in a response: [\"\"], as an empty \
+           value."]
     name : string;
         [@ocaml.doc
           "Required. Log bucket from which to copy log entries.For \
-           example:\"projects/my-project/locations/global/buckets/my-source-bucket\""]
+           example:\"projects/my-project/locations/global/buckets/my-source-bucket\" \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -126,7 +132,10 @@ end
 @canonical Gcloud_logging_v2.Copy_log_entries_response *)
 module Copy_log_entries_response : sig
   type t = {
-    log_entries_copied_count : int64;  (** Number of log entries copied. *)
+    log_entries_copied_count : int64;
+        [@ocaml.doc
+          "Number of log entries copied. Absent or null in a response: [\"\"], \
+           as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -142,7 +151,10 @@ end
 module Http_request : sig
   type t = {
     cache_fill_bytes : int64;
-        (** The number of HTTP response bytes inserted into cache. Set only when a cache fill was attempted. *)
+        [@ocaml.doc
+          "The number of HTTP response bytes inserted into cache. Set only \
+           when a cache fill was attempted. Absent or null in a response: \
+           [\"\"], as an empty value."]
     cache_hit : bool;
         (** Whether or not an entity was served from cache (with or without validation). *)
     cache_lookup : bool;  (** Whether or not a cache lookup was attempted. *)
@@ -152,37 +164,53 @@ module Http_request : sig
         (** The request processing latency on the server, from the time the request was received until the response was sent. For WebSocket connections, this field refers to the entire time duration of the connection. *)
     protocol : string;
         [@ocaml.doc
-          "Protocol used for the request. Examples: \"HTTP/1.1\", \"HTTP/2\""]
+          "Protocol used for the request. Examples: \"HTTP/1.1\", \"HTTP/2\" \
+           Absent or null in a response: [\"\"], as an empty value."]
     referer : string;
-        (** The referer URL of the request, as defined in HTTP/1.1 Header Field Definitions (https://datatracker.ietf.org/doc/html/rfc2616#section-14.36). *)
+        [@ocaml.doc
+          "The referer URL of the request, as defined in HTTP/1.1 Header Field \
+           Definitions \
+           (https://datatracker.ietf.org/doc/html/rfc2616#section-14.36). \
+           Absent or null in a response: [\"\"], as an empty value."]
     remote_ip : string;
         [@ocaml.doc
           "The IP address (IPv4 or IPv6) of the client that issued the HTTP \
            request. This field can include port information. Examples: \
-           \"192.168.1.1\", \"10.0.0.1:80\", \"FE80::0202:B3FF:FE1E:8329\"."]
+           \"192.168.1.1\", \"10.0.0.1:80\", \"FE80::0202:B3FF:FE1E:8329\". \
+           Absent or null in a response: [\"\"], as an empty value."]
     request_method : string;
         [@ocaml.doc
-          "The request method. Examples: \"GET\", \"HEAD\", \"PUT\", \"POST\"."]
+          "The request method. Examples: \"GET\", \"HEAD\", \"PUT\", \"POST\". \
+           Absent or null in a response: [\"\"], as an empty value."]
     request_size : int64;
-        (** The size of the HTTP request message in bytes, including the request headers and the request body. *)
+        [@ocaml.doc
+          "The size of the HTTP request message in bytes, including the \
+           request headers and the request body. Absent or null in a response: \
+           [\"\"], as an empty value."]
     request_url : string;
         [@ocaml.doc
           "The scheme (http, https), the host name, the path and the query \
            portion of the URL that was requested. Example: \
-           \"http://example.com/some/info?color=red\"."]
+           \"http://example.com/some/info?color=red\". Absent or null in a \
+           response: [\"\"], as an empty value."]
     response_size : int64;
-        (** The size of the HTTP response message sent back to the client, in bytes, including the response headers and the response body. *)
+        [@ocaml.doc
+          "The size of the HTTP response message sent back to the client, in \
+           bytes, including the response headers and the response body. Absent \
+           or null in a response: [\"\"], as an empty value."]
     server_ip : string;
         [@ocaml.doc
           "The IP address (IPv4 or IPv6) of the origin server that the request \
            was sent to. This field can include port information. Examples: \
-           \"192.168.1.1\", \"10.0.0.1:80\", \"FE80::0202:B3FF:FE1E:8329\"."]
+           \"192.168.1.1\", \"10.0.0.1:80\", \"FE80::0202:B3FF:FE1E:8329\". \
+           Absent or null in a response: [\"\"], as an empty value."]
     status : int;
         (** The response code indicating the status of response. Examples: 200, 404. *)
     user_agent : string;
         [@ocaml.doc
           "The user agent sent by the client. Example: \"Mozilla/4.0 \
-           (compatible; MSIE 6.0; Windows 98; Q312461; .NET CLR 1.0.3705)\"."]
+           (compatible; MSIE 6.0; Windows 98; Q312461; .NET CLR 1.0.3705)\". \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -215,7 +243,20 @@ end
 module List_log_entries_request : sig
   type t = {
     filter : string;
-        (** Optional. A filter that chooses which log entries to return. For more information, see Logging query language (https://docs.cloud.google.com/logging/docs/view/logging-query-language).Only log entries that match the filter are returned. An empty filter matches all log entries in the resources listed in resource_names. Referencing a parent resource that is not listed in resource_names will cause the filter to return no results. The maximum length of a filter is 20,000 characters.To make queries faster, you can make the filter more selective by using restrictions on indexed fields (https://docs.cloud.google.com/logging/docs/view/logging-query-language#indexed-fields) as well as limit the time range of the query by adding range restrictions on the timestamp field. *)
+        [@ocaml.doc
+          "Optional. A filter that chooses which log entries to return. For \
+           more information, see Logging query language \
+           (https://docs.cloud.google.com/logging/docs/view/logging-query-language).Only \
+           log entries that match the filter are returned. An empty filter \
+           matches all log entries in the resources listed in resource_names. \
+           Referencing a parent resource that is not listed in resource_names \
+           will cause the filter to return no results. The maximum length of a \
+           filter is 20,000 characters.To make queries faster, you can make \
+           the filter more selective by using restrictions on indexed fields \
+           (https://docs.cloud.google.com/logging/docs/view/logging-query-language#indexed-fields) \
+           as well as limit the time range of the query by adding range \
+           restrictions on the timestamp field. Absent or null in a response: \
+           [\"\"], as an empty value."]
     order_by : string;
         [@ocaml.doc
           "Optional. How the results should be sorted. Presently, the only \
@@ -227,11 +268,17 @@ module List_log_entries_request : sig
            insert_id values.We recommend setting the order_by field to \
            \"timestamp desc\" when listing recently ingested log entries. If \
            not set, the default value of \"timestamp asc\" may take a long \
-           time to fetch matching logs that are only recently ingested."]
+           time to fetch matching logs that are only recently ingested. Absent \
+           or null in a response: [\"\"], as an empty value."]
     page_size : int;
         (** Optional. The maximum number of results to return from this request. Default is 50. If the value is negative, the request is rejected.The presence of next_page_token in the response indicates that more results might be available. *)
     page_token : string;
-        (** Optional. If present, then retrieve the next batch of results from the preceding call to this method. page_token must be the value of next_page_token from the previous response. The values of other method parameters should be identical to those in the previous call. *)
+        [@ocaml.doc
+          "Optional. If present, then retrieve the next batch of results from \
+           the preceding call to this method. page_token must be the value of \
+           next_page_token from the previous response. The values of other \
+           method parameters should be identical to those in the previous \
+           call. Absent or null in a response: [\"\"], as an empty value."]
     project_ids : string list option;
         [@ocaml.doc
           "Optional. Deprecated. Use resource_names instead. One or more \
@@ -320,7 +367,10 @@ module Log_entry_operation : sig
     first : bool;
         (** Optional. Set this to True if this is the first log entry in the operation. *)
     id : string;
-        (** Optional. An arbitrary operation identifier. Log entries with the same identifier are assumed to be part of the same operation. *)
+        [@ocaml.doc
+          "Optional. An arbitrary operation identifier. Log entries with the \
+           same identifier are assumed to be part of the same operation. \
+           Absent or null in a response: [\"\"], as an empty value."]
     last : bool;
         (** Optional. Set this to True if this is the last log entry in the operation. *)
     producer : string;
@@ -328,7 +378,8 @@ module Log_entry_operation : sig
           "Optional. An arbitrary producer identifier. The combination of id \
            and producer must be globally unique. Examples for producer: \
            \"MyDivision.MyBigCompany.com\", \
-           \"github.com/MyProject/MyApplication\"."]
+           \"github.com/MyProject/MyApplication\". Absent or null in a \
+           response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -348,7 +399,13 @@ module Monitored_resource : sig
            instances use the labels \"project_id\", \"instance_id\", and \
            \"zone\"."]
     type_ : string;
-        (** Required. The monitored resource type. This field must match the type field of a MonitoredResourceDescriptor object. For example, the type of a Compute Engine VM instance is gce_instance. Some descriptors include the service name in the type; for example, the type of a Datastream stream is datastream.googleapis.com/Stream. *)
+        [@ocaml.doc
+          "Required. The monitored resource type. This field must match the \
+           type field of a MonitoredResourceDescriptor object. For example, \
+           the type of a Compute Engine VM instance is gce_instance. Some \
+           descriptors include the service name in the type; for example, the \
+           type of a Datastream stream is datastream.googleapis.com/Stream. \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -407,11 +464,24 @@ end
 module Log_entry_source_location : sig
   type t = {
     file : string;
-        (** Optional. Source file name. Depending on the runtime environment, this might be a simple name or a fully-qualified name. *)
+        [@ocaml.doc
+          "Optional. Source file name. Depending on the runtime environment, \
+           this might be a simple name or a fully-qualified name. Absent or \
+           null in a response: [\"\"], as an empty value."]
     function_ : string;
-        (** Optional. Human-readable name of the function or method being invoked, with optional context such as the class or package name. This information may be used in contexts such as the logs viewer, where a file and line number are less meaningful. The format can vary by language. For example: qual.if.ied.Class.method (Java), dir/package.func (Go), function (Python). *)
+        [@ocaml.doc
+          "Optional. Human-readable name of the function or method being \
+           invoked, with optional context such as the class or package name. \
+           This information may be used in contexts such as the logs viewer, \
+           where a file and line number are less meaningful. The format can \
+           vary by language. For example: qual.if.ied.Class.method (Java), \
+           dir/package.func (Go), function (Python). Absent or null in a \
+           response: [\"\"], as an empty value."]
     line : int64;
-        (** Optional. Line within the source file. 1-based; 0 indicates no line number available. *)
+        [@ocaml.doc
+          "Optional. Line within the source file. 1-based; 0 indicates no line \
+           number available. Absent or null in a response: [\"\"], as an empty \
+           value."]
   }
 
   val jsont : t Jsont.t
@@ -431,7 +501,11 @@ module Log_split : sig
     total_splits : int;
         (** The total number of log entries that the original LogEntry was split into. *)
     uid : string;
-        (** A globally unique identifier for all log entries in a sequence of split log entries. All log entries with the same |LogSplit.uid| are assumed to be part of the same sequence of split log entries. *)
+        [@ocaml.doc
+          "A globally unique identifier for all log entries in a sequence of \
+           split log entries. All log entries with the same |LogSplit.uid| are \
+           assumed to be part of the same sequence of split log entries. \
+           Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -464,7 +538,17 @@ module Log_entry : sig
     http_request : Http_request.t option;
         (** Optional. Information about the HTTP request associated with this log entry, if applicable. *)
     insert_id : string;
-        (** Optional. A unique identifier for the log entry. If you provide a value, then Logging considers other log entries in the same project, with the same timestamp, and with the same insert_id to be duplicates which are removed in a single query result. However, there are no guarantees of de-duplication in the export of logs.If the insert_id is omitted when writing a log entry, the Logging API assigns its own unique identifier in this field.In queries, the insert_id is also used to order log entries that have the same log_name and timestamp values. *)
+        [@ocaml.doc
+          "Optional. A unique identifier for the log entry. If you provide a \
+           value, then Logging considers other log entries in the same \
+           project, with the same timestamp, and with the same insert_id to be \
+           duplicates which are removed in a single query result. However, \
+           there are no guarantees of de-duplication in the export of logs.If \
+           the insert_id is omitted when writing a log entry, the Logging API \
+           assigns its own unique identifier in this field.In queries, the \
+           insert_id is also used to order log entries that have the same \
+           log_name and timestamp values. Absent or null in a response: \
+           [\"\"], as an empty value."]
     json_payload : Jsont.json Gcloud_runtime.String_map.t option;
         (** The log entry payload, represented as a structure that is expressed as a JSON object. *)
     labels : string Gcloud_runtime.String_map.t;
@@ -488,7 +572,8 @@ module Log_entry : sig
            /projects/..., then the log entry is processed as usual, but the \
            forward-slash is removed. Listing the log entry will not show the \
            leading slash and filtering for a log name with a leading slash \
-           will never return any results."]
+           will never return any results. Absent or null in a response: \
+           [\"\"], as an empty value."]
     metadata : Monitored_resource_metadata.t option;
         (** Output only. Deprecated. This field is not used by Logging. Any value written to it is cleared.
 
@@ -514,7 +599,27 @@ module Log_entry : sig
     source_location : Log_entry_source_location.t option;
         (** Optional. Source code location information associated with the log entry, if any. *)
     span_id : string;
-        (** Optional. The ID of the Cloud Trace (https://docs.cloud.google.com/trace/docs) span associated with the current operation in which the log is being written.A Span (https://docs.cloud.google.com/trace/docs/reference/v2/rest/v2/projects.traces/batchWrite#Span) represents a single operation within a trace. Whereas a trace may involve multiple different microservices running on multiple different machines, a span generally corresponds to a single logical operation being performed in a single instance of a microservice on one specific machine. Spans are the nodes within the tree that is a trace.Applications that are instrumented for tracing (https://docs.cloud.google.com/trace/docs/setup) will generally assign a new, unique span ID on each incoming request. It is also common to create and record additional spans corresponding to internal processing elements as well as issuing requests to dependencies.The span ID is expected to be a 16-character, hexadecimal encoding of an 8-byte array and should not be zero. It should be unique within the trace and should, ideally, be generated in a manner that is uniformly random.Example values: 000000000000004a 7a2190356c3fc94b 0000f00300090021 d39223e101960076 *)
+        [@ocaml.doc
+          "Optional. The ID of the Cloud Trace \
+           (https://docs.cloud.google.com/trace/docs) span associated with the \
+           current operation in which the log is being written.A Span \
+           (https://docs.cloud.google.com/trace/docs/reference/v2/rest/v2/projects.traces/batchWrite#Span) \
+           represents a single operation within a trace. Whereas a trace may \
+           involve multiple different microservices running on multiple \
+           different machines, a span generally corresponds to a single \
+           logical operation being performed in a single instance of a \
+           microservice on one specific machine. Spans are the nodes within \
+           the tree that is a trace.Applications that are instrumented for \
+           tracing (https://docs.cloud.google.com/trace/docs/setup) will \
+           generally assign a new, unique span ID on each incoming request. It \
+           is also common to create and record additional spans corresponding \
+           to internal processing elements as well as issuing requests to \
+           dependencies.The span ID is expected to be a 16-character, \
+           hexadecimal encoding of an 8-byte array and should not be zero. It \
+           should be unique within the trace and should, ideally, be generated \
+           in a manner that is uniformly random.Example values: \
+           000000000000004a 7a2190356c3fc94b 0000f00300090021 d39223e101960076 \
+           Absent or null in a response: [\"\"], as an empty value."]
     split : Log_split.t option;
         (** Optional. Information indicating this LogEntry is part of a sequence of multiple log entries split from a single LogEntry. *)
     text_payload : string option;
@@ -533,7 +638,8 @@ module Log_entry : sig
            recommended. An example trace REST resource name is similar to \
            \"projects/my-trace-project/traces/12345\".The trace field provides \
            the link between logs and traces. By using this field, you can \
-           navigate from a log entry to a trace."]
+           navigate from a log entry to a trace. Absent or null in a response: \
+           [\"\"], as an empty value."]
     trace_sampled : bool;
         (** Optional. The sampling decision of the span associated with the log entry at the time the log entry was created. This field corresponds to the sampled flag in the W3C trace-context specification (https://www.w3.org/TR/trace-context/#sampled-flag). A non-sampled trace value is still useful as a request correlation identifier. The default is False. *)
   }
@@ -578,7 +684,18 @@ module List_log_entries_response : sig
     entries : Log_entry.t list;
         (** A list of log entries. If entries is empty, nextPageToken may still be returned, indicating that more entries may exist. See nextPageToken for more information. *)
     next_page_token : string;
-        (** If there might be more results than those appearing in this response, then nextPageToken is included. To get the next set of results, call this method again using the value of nextPageToken as pageToken.If a value for next_page_token appears and the entries field is empty, it means that the search found no log entries so far but it did not have time to search all the possible log entries. Retry the method with this value for page_token to continue the search. Alternatively, consider speeding up the search by changing your filter to specify a single log name or resource type, or to narrow the time range of the search. *)
+        [@ocaml.doc
+          "If there might be more results than those appearing in this \
+           response, then nextPageToken is included. To get the next set of \
+           results, call this method again using the value of nextPageToken as \
+           pageToken.If a value for next_page_token appears and the entries \
+           field is empty, it means that the search found no log entries so \
+           far but it did not have time to search all the possible log \
+           entries. Retry the method with this value for page_token to \
+           continue the search. Alternatively, consider speeding up the search \
+           by changing your filter to specify a single log name or resource \
+           type, or to narrow the time range of the search. Absent or null in \
+           a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -637,7 +754,16 @@ module Tail_log_entries_request : sig
     buffer_window : Ptime.Span.t option;
         (** Optional. The amount of time to buffer log entries at the server before being returned to prevent out of order results due to late arriving log entries. Valid values are between 0-60000 milliseconds. Defaults to 2000 milliseconds. *)
     filter : string;
-        (** Optional. A filter that chooses which log entries to return. For more information, see Logging query language (https://docs.cloud.google.com/logging/docs/view/logging-query-language).Only log entries that match the filter are returned. An empty filter matches all log entries in the resources listed in resource_names. Referencing a parent resource that is not listed in resource_names will cause the filter to return no results. The maximum length of a filter is 20,000 characters. *)
+        [@ocaml.doc
+          "Optional. A filter that chooses which log entries to return. For \
+           more information, see Logging query language \
+           (https://docs.cloud.google.com/logging/docs/view/logging-query-language).Only \
+           log entries that match the filter are returned. An empty filter \
+           matches all log entries in the resources listed in resource_names. \
+           Referencing a parent resource that is not listed in resource_names \
+           will cause the filter to return no results. The maximum length of a \
+           filter is 20,000 characters. Absent or null in a response: [\"\"], \
+           as an empty value."]
     resource_names : string list;
         (** Required. Name of a parent resource from which to retrieve log entries: projects/\[PROJECT_ID\] organizations/\[ORGANIZATION_ID\] billingAccounts/\[BILLING_ACCOUNT_ID\] folders/\[FOLDER_ID\]May alternatively be one or more views: projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\] organizations/\[ORGANIZATION_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\] billingAccounts/\[BILLING_ACCOUNT_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\] folders/\[FOLDER_ID\]/locations/\[LOCATION_ID\]/buckets/\[BUCKET_ID\]/views/\[VIEW_ID\] *)
   }
@@ -701,7 +827,8 @@ module Write_log_entries_request : sig
            organization, billing account, or folder that is receiving new log \
            entries, whether the resource is specified in logName or in an \
            individual log entry.Only platform services can write logs to \
-           billing accounts."]
+           billing accounts. Absent or null in a response: [\"\"], as an empty \
+           value."]
     partial_success : bool;
         (** Optional. Whether a batch's valid entries should be written even if some other entry failed due to a permanent error such as INVALID_ARGUMENT or PERMISSION_DENIED. If any entry failed, then the response status is the response status of one of the failed entries. The response will include error details in WriteLogEntriesPartialErrors.log_entry_errors keyed by the entries' zero-based index in the entries. Failed requests for which no entries are written will not include per-entry errors. *)
     resource : Monitored_resource.t option;

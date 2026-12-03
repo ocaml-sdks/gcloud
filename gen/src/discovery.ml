@@ -789,6 +789,34 @@ let mark_plain ~presence ~ignored name (original : json) (lifted : json) =
                           (fun (m, p) ->
                             match p with
                             | `Assoc pk when List.mem_assoc m marked ->
+                                (* A plain string ([""] for absent or null):
+                                   said where it is documented, for byte
+                                   strings above all (an empty signature
+                                   and none read alike). *)
+                                let pk =
+                                  match
+                                    ( List.assoc_opt "type" pk,
+                                      List.assoc_opt "enum" pk,
+                                      List.assoc_opt "description" pk )
+                                  with
+                                  | ( Some (`String "string"),
+                                      None,
+                                      Some (`String d) ) ->
+                                      let note =
+                                        "Absent or null in a response: `\"\"`, \
+                                         as an empty value."
+                                      in
+                                      List.map
+                                        (function
+                                          | "description", _ ->
+                                              ( "description",
+                                                `String
+                                                  (String.trim d ^ " " ^ note)
+                                              )
+                                          | kv -> kv)
+                                        pk
+                                  | _ -> pk
+                                in
                                 ( m,
                                   `Assoc
                                     (pk @ [ ("x-zero-default", `Bool true) ]) )

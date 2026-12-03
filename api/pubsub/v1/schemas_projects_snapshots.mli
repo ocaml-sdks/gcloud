@@ -10,7 +10,17 @@ module Create_snapshot_request : sig
     labels : string Gcloud_runtime.String_map.t;
         (** Optional. See {{:https://cloud.google.com/pubsub/docs/labels} Creating and managing labels}. *)
     subscription : string;
-        (** Required. The subscription whose backlog the snapshot retains. Specifically, the created snapshot is guaranteed to retain: (a) The existing backlog on the subscription. More precisely, this is defined as the messages in the subscription's backlog that are unacknowledged upon the successful completion of the [CreateSnapshot] request; as well as: (b) Any messages published to the subscription's topic following the successful completion of the CreateSnapshot request. Format is [projects/{project}/subscriptions/{sub}]. *)
+        [@ocaml.doc
+          "Required. The subscription whose backlog the snapshot retains. \
+           Specifically, the created snapshot is guaranteed to retain: (a) The \
+           existing backlog on the subscription. More precisely, this is \
+           defined as the messages in the subscription's backlog that are \
+           unacknowledged upon the successful completion of the \
+           [CreateSnapshot] request; as well as: (b) Any messages published to \
+           the subscription's topic following the successful completion of the \
+           CreateSnapshot request. Format is \
+           [projects/{project}/subscriptions/{sub}]. Absent or null in a \
+           response: [\"\"], as an empty value."]
     tags : string Gcloud_runtime.String_map.t;
         [@ocaml.doc
           "Optional. Input only. Immutable. Tag keys/values directly bound to \
@@ -41,9 +51,15 @@ module Snapshot : sig
         (** Optional. The snapshot is guaranteed to exist up until this time. A newly-created snapshot expires no later than 7 days from the time of its creation. Its exact lifetime is determined at creation by the existing backlog in the source subscription. Specifically, the lifetime of the snapshot is [7 days - (age of oldest unacked message in the subscription)]. For example, consider a subscription whose oldest unacked message is 3 days old. If a snapshot is created from this subscription, the snapshot -- which will always capture this 3-day-old backlog as long as the snapshot exists -- will expire in 4 days. The service will refuse to create a snapshot that would expire in less than 1 hour after creation. *)
     labels : string Gcloud_runtime.String_map.t;
         (** Optional. See {{:https://cloud.google.com/pubsub/docs/labels} Creating and managing labels}. *)
-    name : string;  (** Optional. The name of the snapshot. *)
+    name : string;
+        [@ocaml.doc
+          "Optional. The name of the snapshot. Absent or null in a response: \
+           [\"\"], as an empty value."]
     topic : string;
-        (** Optional. The name of the topic from which this snapshot is retaining messages. *)
+        [@ocaml.doc
+          "Optional. The name of the topic from which this snapshot is \
+           retaining messages. Absent or null in a response: [\"\"], as an \
+           empty value."]
   }
 
   val jsont : t Jsont.t
@@ -65,7 +81,11 @@ end
 module List_snapshots_response : sig
   type t = {
     next_page_token : string;
-        (** Optional. If not empty, indicates that there may be more snapshot that match the request; this value should be passed in a new [ListSnapshotsRequest]. *)
+        [@ocaml.doc
+          "Optional. If not empty, indicates that there may be more snapshot \
+           that match the request; this value should be passed in a new \
+           [ListSnapshotsRequest]. Absent or null in a response: [\"\"], as an \
+           empty value."]
     snapshots : Snapshot.t list;  (** Optional. The resulting snapshots. *)
   }
 

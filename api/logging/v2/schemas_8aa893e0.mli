@@ -9,7 +9,10 @@ module Log_view : sig
   type t = {
     create_time : Ptime.t option;
         (** Output only. The creation timestamp of the view. *)
-    description : string;  (** Optional. Describes this view. *)
+    description : string;
+        [@ocaml.doc
+          "Optional. Describes this view. Absent or null in a response: \
+           [\"\"], as an empty value."]
     filter : string;
         [@ocaml.doc
           "Optional. Filter that restricts which log entries in a bucket are \
@@ -20,9 +23,13 @@ module Log_view : sig
            resource type. LOG_ID(), which identifies the log.They can also use \
            the negations of these qualifiers with the NOT operator.For \
            example:SOURCE(\"projects/myproject\") AND resource.type = \
-           \"gce_instance\" AND NOT LOG_ID(\"stdout\")"]
+           \"gce_instance\" AND NOT LOG_ID(\"stdout\") Absent or null in a \
+           response: [\"\"], as an empty value."]
     name : string;
-        (** Output only. The resource name of the view.For example:projects/my-project/locations/global/buckets/my-bucket/views/my-view *)
+        [@ocaml.doc
+          "Output only. The resource name of the view.For \
+           example:projects/my-project/locations/global/buckets/my-bucket/views/my-view \
+           Absent or null in a response: [\"\"], as an empty value."]
     update_time : Ptime.t option;
         (** Output only. The last update timestamp of the view. *)
   }
@@ -47,7 +54,11 @@ end
 module List_views_response : sig
   type t = {
     next_page_token : string;
-        (** If there might be more results than appear in this response, then nextPageToken is included. To get the next set of results, call the same method again using the value of nextPageToken as pageToken. *)
+        [@ocaml.doc
+          "If there might be more results than appear in this response, then \
+           nextPageToken is included. To get the next set of results, call the \
+           same method again using the value of nextPageToken as pageToken. \
+           Absent or null in a response: [\"\"], as an empty value."]
     views : Log_view.t list;  (** A list of views. *)
   }
 

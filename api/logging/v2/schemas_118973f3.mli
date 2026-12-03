@@ -27,8 +27,14 @@ end
 @canonical Gcloud_logging_v2.Label_descriptor *)
 module Label_descriptor : sig
   type t = {
-    description : string;  (** A human-readable description for the label. *)
-    key : string;  (** The label key. *)
+    description : string;
+        [@ocaml.doc
+          "A human-readable description for the label. Absent or null in a \
+           response: [\"\"], as an empty value."]
+    key : string;
+        [@ocaml.doc
+          "The label key. Absent or null in a response: [\"\"], as an empty \
+           value."]
     value_type : Label_descriptor_value_type.t;
         (** The type of data that can be assigned to the label. *)
   }

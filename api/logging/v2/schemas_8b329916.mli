@@ -26,7 +26,8 @@ module Cmek_settings : sig
            has been revoked.To disable CMEK for the Log Router, set this field \
            to an empty string.See Configure CMEK for Cloud Logging \
            (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) \
-           for more information."]
+           for more information. Absent or null in a response: [\"\"], as an \
+           empty value."]
     kms_key_version_name : string;
         [@ocaml.doc
           "Output only. The CryptoKeyVersion resource name for the configured \
@@ -38,10 +39,24 @@ module Cmek_settings : sig
            CryptoKeyVersion of kms_key that has been configured. It will be \
            populated in cases where the CMEK settings are bound to a single \
            key version.If this field is populated, the kms_key is tied to a \
-           specific CryptoKeyVersion."]
-    name : string;  (** Output only. The resource name of the CMEK settings. *)
+           specific CryptoKeyVersion. Absent or null in a response: [\"\"], as \
+           an empty value."]
+    name : string;
+        [@ocaml.doc
+          "Output only. The resource name of the CMEK settings. Absent or null \
+           in a response: [\"\"], as an empty value."]
     service_account_id : string;
-        (** Output only. The service account that will be used by the Log Router to access your Cloud KMS key.Before enabling CMEK for Log Router, you must first assign the cloudkms.cryptoKeyEncrypterDecrypter role to the service account that the Log Router will use to access your Cloud KMS key. Use GetCmekSettings to obtain the service account ID.See Configure CMEK for Cloud Logging (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) for more information. *)
+        [@ocaml.doc
+          "Output only. The service account that will be used by the Log \
+           Router to access your Cloud KMS key.Before enabling CMEK for Log \
+           Router, you must first assign the \
+           cloudkms.cryptoKeyEncrypterDecrypter role to the service account \
+           that the Log Router will use to access your Cloud KMS key. Use \
+           GetCmekSettings to obtain the service account ID.See Configure CMEK \
+           for Cloud Logging \
+           (https://docs.cloud.google.com/logging/docs/routing/managed-encryption) \
+           for more information. Absent or null in a response: [\"\"], as an \
+           empty value."]
   }
 
   val jsont : t Jsont.t

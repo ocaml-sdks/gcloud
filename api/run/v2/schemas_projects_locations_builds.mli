@@ -7,21 +7,39 @@
 @canonical Gcloud_run_v2.Buildpacks_build *)
 module Buildpacks_build : sig
   type t = {
-    base_image : string;  (** Optional. The base image to use for the build. *)
+    base_image : string;
+        [@ocaml.doc
+          "Optional. The base image to use for the build. Absent or null in a \
+           response: [\"\"], as an empty value."]
     cache_image_uri : string;
-        (** Optional. cache_image_uri is the GCR/AR URL where the cache image will be stored. cache_image_uri is optional and omitting it will disable caching. This URL must be stable across builds. It is used to derive a build-specific temporary URL by substituting the tag with the build ID. The build will clean up the temporary image on a best-effort basis. *)
+        [@ocaml.doc
+          "Optional. cache_image_uri is the GCR/AR URL where the cache image \
+           will be stored. cache_image_uri is optional and omitting it will \
+           disable caching. This URL must be stable across builds. It is used \
+           to derive a build-specific temporary URL by substituting the tag \
+           with the build ID. The build will clean up the temporary image on a \
+           best-effort basis. Absent or null in a response: [\"\"], as an \
+           empty value."]
     enable_automatic_updates : bool;
         (** Optional. Whether or not the application container will be enrolled in automatic base image updates. When true, the application will be built on a scratch base image, so the base layers can be appended at run time. *)
     environment_variables : string Gcloud_runtime.String_map.t;
         (** Optional. User-provided build-time environment variables. *)
     function_target : string;
-        (** Optional. Name of the function target if the source is a function source. Required for function builds. *)
+        [@ocaml.doc
+          "Optional. Name of the function target if the source is a function \
+           source. Required for function builds. Absent or null in a response: \
+           [\"\"], as an empty value."]
     project_descriptor : string;
-        (** Optional. project_descriptor stores the path to the project descriptor file. When empty, it means that there is no project descriptor file in the source. *)
+        [@ocaml.doc
+          "Optional. project_descriptor stores the path to the project \
+           descriptor file. When empty, it means that there is no project \
+           descriptor file in the source. Absent or null in a response: \
+           [\"\"], as an empty value."]
     runtime : string;
-        (** The runtime name, e.g. 'go113'. Leave blank for generic builds.
-
-{b Deprecated.} *)
+        [@ocaml.doc
+          "The runtime name, e.g. 'go113'. Leave blank for generic builds. \
+           Absent or null in a response: [\"\"], as an empty value.\n\n\
+           {b Deprecated.}"]
   }
 
   val jsont : t Jsont.t
@@ -57,11 +75,21 @@ end
 module Storage_source : sig
   type t = {
     bucket : string;
-        (** Required. Google Cloud Storage bucket containing the source (see {{:https://cloud.google.com/storage/docs/bucket-naming#requirements} Bucket Name Requirements}). *)
+        [@ocaml.doc
+          "Required. Google Cloud Storage bucket containing the source (see \
+           {{:https://cloud.google.com/storage/docs/bucket-naming#requirements} \
+           Bucket Name Requirements}). Absent or null in a response: [\"\"], \
+           as an empty value."]
     generation : int64;
-        (** Optional. Google Cloud Storage generation for the object. If the generation is omitted, the latest generation will be used. *)
+        [@ocaml.doc
+          "Optional. Google Cloud Storage generation for the object. If the \
+           generation is omitted, the latest generation will be used. Absent \
+           or null in a response: [\"\"], as an empty value."]
     object_ : string;
-        (** Required. Google Cloud Storage object containing the source. This object must be a gzipped archive file ([.tar.gz]) containing source to build. *)
+        [@ocaml.doc
+          "Required. Google Cloud Storage object containing the source. This \
+           object must be a gzipped archive file ([.tar.gz]) containing source \
+           to build. Absent or null in a response: [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -116,22 +144,41 @@ module Submit_build_request : sig
     buildpack_build : Buildpacks_build.t option;
         (** Build the source using Buildpacks. *)
     client : string;
-        (** Optional. The client that initiated the build request. *)
+        [@ocaml.doc
+          "Optional. The client that initiated the build request. Absent or \
+           null in a response: [\"\"], as an empty value."]
     docker_build : Docker_build.t option;
         (** Build the source using Docker. This means the source has a Dockerfile. *)
     image_uri : string;
-        (** Required. Artifact Registry URI to store the built image. *)
+        [@ocaml.doc
+          "Required. Artifact Registry URI to store the built image. Absent or \
+           null in a response: [\"\"], as an empty value."]
     machine_type : string;
-        (** Optional. The machine type from default pool to use for the build. If left blank, cloudbuild will use a sensible default. Currently only E2_HIGHCPU_8 is supported. If worker_pool is set, this field will be ignored. *)
+        [@ocaml.doc
+          "Optional. The machine type from default pool to use for the build. \
+           If left blank, cloudbuild will use a sensible default. Currently \
+           only E2_HIGHCPU_8 is supported. If worker_pool is set, this field \
+           will be ignored. Absent or null in a response: [\"\"], as an empty \
+           value."]
     release_track : Submit_build_request_release_track.t;
         (** Optional. The release track of the client that initiated the build request. *)
     service_account : string;
-        (** Optional. The service account to use for the build. If not set, the default Cloud Build service account for the project will be used. *)
+        [@ocaml.doc
+          "Optional. The service account to use for the build. If not set, the \
+           default Cloud Build service account for the project will be used. \
+           Absent or null in a response: [\"\"], as an empty value."]
     storage_source : Storage_source.t option;
         (** Required. Source for the build. *)
     tags : string list;  (** Optional. Additional tags to annotate the build. *)
     worker_pool : string;
-        (** Optional. Name of the Cloud Build private pool that should be used to build the function. The format of this field is [projects/{project}/locations/{region}/workerPools/{workerPool}] where [{project}] and [{region}] are the project id and region respectively where the worker pool is defined and [{workerPool}] is the short name of the worker pool. *)
+        [@ocaml.doc
+          "Optional. Name of the Cloud Build private pool that should be used \
+           to build the function. The format of this field is \
+           [projects/{project}/locations/{region}/workerPools/{workerPool}] \
+           where [{project}] and [{region}] are the project id and region \
+           respectively where the worker pool is defined and [{workerPool}] is \
+           the short name of the worker pool. Absent or null in a response: \
+           [\"\"], as an empty value."]
   }
 
   val jsont : t Jsont.t
@@ -159,8 +206,14 @@ end
 module Submit_build_response : sig
   type t = {
     base_image_uri : string;
-        (** URI of the base builder image in Artifact Registry being used in the build. Used to opt into automatic base image updates. *)
-    base_image_warning : string;  (** Warning message for the base image. *)
+        [@ocaml.doc
+          "URI of the base builder image in Artifact Registry being used in \
+           the build. Used to opt into automatic base image updates. Absent or \
+           null in a response: [\"\"], as an empty value."]
+    base_image_warning : string;
+        [@ocaml.doc
+          "Warning message for the base image. Absent or null in a response: \
+           [\"\"], as an empty value."]
     build_operation : Schemas_a25343a3.Operation.t option;
         (** Cloud Build operation to be polled via CloudBuild API. *)
   }

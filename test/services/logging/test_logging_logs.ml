@@ -32,7 +32,8 @@ let () =
   Sys.remove out
 
 (* The transport's details are not forwarded by default (review 2,
-   finding 1): cohttp's IO logs tokens and bodies at Debug. *)
+   finding 1): tls.tracing, and cohttp's IOs, log tokens and bodies at
+   Debug. *)
 let () =
   let got = ref [] in
   let report ?filter () =

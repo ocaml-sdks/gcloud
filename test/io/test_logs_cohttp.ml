@@ -14,13 +14,5 @@ let () =
   Lwt_main.run
     (Lwt.bind (Gcloud_lwt.run c Logs_check.get) (fun _ ->
          Lwt.map ignore (Gcloud_lwt.run c Logs_check.post)));
-  let known =
-    match name with
-    | "cohttp" ->
-        Some
-          "cohttp-lwt-unix's IO (openapi-lwt-cohttp) logs every line written \
-           and read (source cohttp.lwt.io)"
-    | _ -> None
-  in
-  Logs_check.report ?known name;
+  Logs_check.report name;
   Fake_api.stop server

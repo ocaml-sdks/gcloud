@@ -59,8 +59,9 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   timeouts and response hooks, conditional requests, logs with secrets
   redacted. `Gcloud_runtime.Retry`, `Log`, `Cache`, `Config` and the
   other runner settings are openapi-gen's `Openapi_runner`'s, aliased.
-  With `Logs` at `Debug`, Lwt's cohttp backend logs tokens and bodies
-  (cohttp-lwt-unix's IO; the curl backend, Eio and Async log nothing).
+  With `Logs` at `Debug`, no runner's messages carry tokens or bodies
+  (since openapi-gen a3214d6 for Lwt's cohttp backend); Eio over TLS:
+  the `tls` library's `tls.tracing` source does.
 - Application default credentials (`Gcloud_auth`, written once over the
   runners): user credentials, the metadata server, service-account keys
   (`gcloud-auth-service-account`), impersonation, workload identity

@@ -166,7 +166,7 @@ The [PATCH] methods of APIs with merge-patch semantics (Storage, Compute, BigQue
 {- A nested object takes its own patch ([Bucket_lifecycle.patch]), merged member by member; [X.patch_of v] sets what a record [v] has, [X.patch_of ~before v] replaces the object exactly.}
 {- An array is replaced whole; read-only members are not arguments.}}
 
-[patch_of ~before after] is the patch turning [before] into [after] (a copy of it, changed): equal members left out, removed ones [null]. A patch is JSON ([(p :> Jsont.json)], [patch_jsont]). Records, and the [update] ([PUT]) methods replacing a resource, are unchanged; [PATCH] methods taking an [updateMask] keep their record. [Gcloud_runtime.with_nulls] adds [null]s to any request body.
+[patch_of ~before after] is the patch turning [before] into [after] (a copy of it, changed): equal members left out, removed ones [null]; read-only members left out, nested ones too ([X.patch_read_only] lists them; not those reached only through a schema defined in terms of [X]). A patch is JSON ([(p :> Jsont.json)], [patch_jsont]). Records, and the [update] ([PUT]) methods replacing a resource, are unchanged; [PATCH] methods taking an [updateMask] keep their record. [Gcloud_runtime.with_nulls] adds [null]s to any request body.
 
 <!-- example: generated_api.ml patch -->
 

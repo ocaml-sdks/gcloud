@@ -39,8 +39,10 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   left out is unchanged, `None` removes it, `Some v` sets it; map entries
   set or removed one by one; nested objects patched) or `patch_of ~before
   after` (the difference of two records; read-only members left out, as
-  `patch` leaves them out); `Gcloud_runtime.with_nulls` adds
-  `null`s to any body.
+  `patch` leaves them out: `patch_read_only`); `Gcloud_runtime.with_nulls`
+  adds `null`s to any body. The constructors are openapi-gen's
+  (`Profile.merge_patch`; `Gcloud_runtime.Patch` is `Openapi_runtime.Patch`),
+  gcloud's rule choosing the methods.
 - Endpoints: regional endpoints by the resource's location (Secret
   Manager; a location without one refused), by the client's `~location`
   (strict; the APIs without any regional endpoint, such as IAM

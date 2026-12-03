@@ -83,6 +83,7 @@ module Bucket : sig
     ...
     unit -> patch
   val patch_of : ?before:t -> t -> patch
+  val patch_read_only : string list list
 end
 
 val Buckets.patch :
@@ -120,6 +121,11 @@ val Buckets.patch :
   a changed copy of `before` (a record built from scratch removes
   everything it lacks); members the decoding dropped are untouched.
   Equality is `Jsont.Json.equal` (numbers as floats, `Meta` ignored).
+  Read-only members are left out, as `patch` leaves them out (review 2,
+  finding 9), nested ones too: `Patch.diff ~omit:patch_read_only`, the
+  module's read-only paths and those of its nested patch modules
+  (`patch_read_only`, public), not through the schema itself or one of
+  its group of mutually recursive schemas (see below).
 - **Methods:** the body's type is replaced, no variant beside it: a record
   is still sent as `patch_of r`, and nothing is released. Media variants
   take the patch as metadata (Drive's `files.update`, and in `gen/test`).
@@ -127,30 +133,54 @@ val Buckets.patch :
 
 ## Where the code is
 
-In the driver (`gen/src`), nothing upstream:
+Since 2026-12-03 the constructors are openapi-gen's (its port of gcloud's,
+`4bf4c75`, and `75cae67`, read-only members): `Profile.merge_patch`
+selects the operations, `Normalise.patches` the schemas,
+`Emit.patch_mli`/`patch_ml` write the items, `Openapi_runtime.Patch` is
+the runtime (`Gcloud_runtime.Patch` through `Gcloud_runtime`'s include).
+In gcloud:
 
-- `Discovery.convert ~merge_patch`: the rule, `extra.merge_patch` (the
-  body schema) and `x-google-merge-patch` on the operation (its doc
-  paragraph, `Profile_google.docs`).
-- `main.ml`: the schemas with a patch (closure from the bodies in
-  `Shared`'s entries, aliases followed), their items inserted into the
-  units `Shared.emit_units` returned, before the `end` of each module's
-  signature and structure (generation fails if a module is not found),
-  and the methods' body type: a `Profile.scalar` whose OCaml type is
-  `M.patch` and codec `M.patch_jsont` (`Emit` prints scalars as given).
-- In a recursive group the final modules follow each other, so a later
-  member's `patch_jsont` is not defined yet: inside the group the codec of
-  a nested patch is `Jsont.json` (its `patch` is `Jsont.json` there); in
-  other units, `patch_jsont` (their `patch` is abstract). The `_rec`
-  module names are recomputed as `Emit.emit_entries` makes them.
+- `Discovery.convert ~merge_patch`: the rule above, `extra.merge_patch`
+  (the body schema) and `x-google-merge-patch` on the operation.
+- `Profile_google.google.merge_patch`: the operations so marked.
+- `main.ml`: `Shared.plan ~patch_roots` (the body schemas, from
+  `extra.merge_patch`), `Emit.generate ~patches:shared.patched` for the
+  resources' modules, and the media variants' bodies through
+  `Emit.patch_body` (with `Emit.group_patches`, as `Emit.generate`).
 
-What upstream would need to do it without editing text: a hook in
-`Emit.emit_entries` (and `Shared.emit_units`), `?extra:(env -> entry ->
-(string * string) option)`, giving items appended to the module's
-signature and structure, called with the emitter's `env` (its `in_group`
-for recursive groups); and a body or `ty` naming a type of a module other
-than its `t` (e.g. `Named_ty of string * string`, printed `M.patch` with
-codec `M.patch_jsont`) instead of the scalar.
+Before, gcloud inserted the items into the text of the units
+`Shared.emit_units` returned (before the `end` of each module), and gave
+the methods a `Profile.scalar` body type `M.patch` (codec
+`M.patch_jsont`); `Gcloud_runtime.Patch` was its own (the same code,
+`diff ?omit` included).
+
+Differences from gcloud's former output, measured on `api/`
+(`gen/gen-api.sh`, the `.mli` and `.ml` files parsed and printed without
+docs, compared with `main` at `c3ab2b8`):
+
+- Signatures: each of the 227 patch modules (Storage 37, BigQuery 40,
+  Compute 150) has `val patch_read_only : string list list`; nothing else
+  (the 115 changed `.mli` files otherwise differ in docs only).
+- Bodies: `patch` unchanged; `patch_of` leaves out the same paths in all
+  227 modules (gcloud's static `~omit` lists against openapi-gen's
+  `patch_read_only` evaluated: 58 non-empty, 15 with nested paths, 333
+  paths). openapi-gen does not descend through the schema itself or a
+  schema of its recursive group (gcloud descended until a schema
+  repeated): no read-only member of `api/` is reached that way.
+  `gen/test/patch` has one (`Pong.etag`, through `Ping`): it is now sent
+  (gcloud's output left it out); the other bodies are unchanged.
+- Docs: openapi-gen's (`patch` and `patch_of`); a method's "Merge
+  patch" paragraph names its body's module as the code does
+  (`Schemas_buckets.Bucket.patch`, not a link to
+  `Gcloud_storage_v1.Bucket.patch`), after the OAuth scopes.
+- A schema with a member named `self` and an array of itself made
+  gcloud's output fail to compile (`Jsont.rec' self` shadowed): fine with
+  openapi-gen's (`gen/test/patch`: a schema `Patch` with members `patch`,
+  `self` and `jsont`).
+- openapi-gen's other differences do not occur in Discovery documents:
+  a map with nullable values (plain options; Discovery has no `null`
+  type), and JSON bodies without `application/json` (sent with their own
+  type; Discovery's are all `application/json`).
 
 ## Field masks: no derivation
 
@@ -200,7 +230,9 @@ wall, under other load.
   it, a schema of its own, a recursive one, two mutually recursive ones;
   `patch_of` (unchanged, changed, without `before`); a read-only member
   left out; the methods that keep a record (mask parameter, mask in the
-  request, a map body, `PUT`); a media variant; `with_nulls` on a patch.
+  request, a map body, `PUT`); a media variant; `with_nulls` on a patch;
+  a schema named `Patch` with members `patch`, `self`, `jsont`; read-only
+  members nested and through mutual recursion (`patch_read_only`).
   Exact JSON bodies in `patch_test.expected`.
 - All 523 documents generate (580 merge-patch methods, 1,761 patch types,
   in 24 documents); the 322 compiled before (311 preferred and the

@@ -7,6 +7,6 @@
  (libraries
   gcloud.runtime
   gcloud.media
-  gcloud-api.secretmanager.v1
+  gcloud-api-secretmanager.v1
   openapi-runtime
   ptime))

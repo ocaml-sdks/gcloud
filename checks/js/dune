@@ -9,7 +9,7 @@
  (libraries
   gcloud.runtime
   gcloud-lwt
-  gcloud-api.storage.v1
+  gcloud-api-storage.v1
   openapi-lwt-js
   lwt))
 
@@ -23,7 +23,7 @@
  (libraries
   gcloud.runtime
   gcloud-lwt
-  gcloud-api.storage.v1
+  gcloud-api-storage.v1
   openapi-lwt-js
   js_of_ocaml
   lwt))

@@ -1,5 +1,5 @@
 (** BigQuery: queries, typed rows, datasets and tables, loading data and
-    jobs, over the generated API ([gcloud-api.bigquery.v2],
+    jobs, over the generated API ([gcloud-api-bigquery.v2],
     {!Gcloud_bigquery_v2}).
 
     The pure part (types, values, rows, parameters, schemas) is here; the

@@ -4,4 +4,4 @@
 (library
  (name gcloud_pubsub)
  (public_name gcloud-services.pubsub)
- (libraries gcloud.runtime gcloud-api.pubsub.v1 ptime))
+ (libraries gcloud.runtime gcloud-api-pubsub.v1 ptime))

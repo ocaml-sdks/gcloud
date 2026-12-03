@@ -4,12 +4,12 @@
 
 (test
  (name test_runtime)
- (package gcloud-api)
+ (package gcloud-services)
  (libraries
   gcloud.runtime
-  gcloud-api.storage.v1
-  gcloud-api.pubsub.v1
-  gcloud-api.run.v2
+  gcloud-api-storage.v1
+  gcloud-api-pubsub.v1
+  gcloud-api-run.v2
   jsont
   jsont.bytesrw
   ptime))

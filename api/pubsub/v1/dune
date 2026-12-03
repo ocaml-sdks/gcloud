@@ -2,7 +2,7 @@
 
 (library
  (name gcloud_pubsub_v1)
- (public_name gcloud-api.pubsub.v1)
+ (public_name gcloud-api-pubsub.v1)
  (libraries gcloud.runtime jsont ptime)
  (flags
   (:standard -w -a)))

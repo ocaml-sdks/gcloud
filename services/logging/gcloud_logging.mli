@@ -1,6 +1,6 @@
 (** Cloud Logging: writing entries (directly or through a batching writer),
     structured logs on stdout, reading entries, the monitored resource
-    this program runs as; over the generated API ([gcloud-api.logging.v2],
+    this program runs as; over the generated API ([gcloud-api-logging.v2],
     {!Gcloud_logging_v2}).
 
     The pure part (entries, severities, resources, the stdout format, the

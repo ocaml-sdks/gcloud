@@ -3,7 +3,7 @@
  (public_name gcloud-services-eio.pubsub)
  (libraries
   gcloud-services.pubsub
-  gcloud-api.pubsub.v1
+  gcloud-api-pubsub.v1
   gcloud.runtime
   gcloud-eio
   eio))

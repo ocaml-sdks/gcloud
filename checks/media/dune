@@ -8,7 +8,7 @@
 (library
  (name media_scenarios_live)
  (modules media_scenarios_live)
- (libraries gcloud.media gcloud.runtime gcloud-api.storage.v1))
+ (libraries gcloud.media gcloud.runtime gcloud-api-storage.v1))
 
 (executable
  (name live_lwt)

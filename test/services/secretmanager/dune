@@ -9,7 +9,7 @@
   gcloud.runtime
   gcloud.media
   gcloud-services.secretmanager
-  gcloud-api.secretmanager.v1
+  gcloud-api-secretmanager.v1
   jsont
   jsont.bytesrw
   ptime))
@@ -24,7 +24,7 @@
   gcloud.runtime
   gcloud-lwt
   gcloud-services-lwt.secretmanager
-  gcloud-api.secretmanager.v1
+  gcloud-api-secretmanager.v1
   openapi-lwt-curl
   lwt
   lwt.unix))
@@ -39,7 +39,7 @@
   gcloud.runtime
   gcloud-eio
   gcloud-services-eio.secretmanager
-  gcloud-api.secretmanager.v1
+  gcloud-api-secretmanager.v1
   eio
   eio_main))
 
@@ -53,7 +53,7 @@
   gcloud.runtime
   gcloud-async
   gcloud-services-async.secretmanager
-  gcloud-api.secretmanager.v1
+  gcloud-api-secretmanager.v1
   async_kernel
   async_unix
   core))

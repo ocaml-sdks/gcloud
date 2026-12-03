@@ -1,0 +1,9 @@
+{0 gcloud-api-storage}
+
+Cloud Storage JSON API ([storage:v1]), generated from its Discovery document by [gcloud-gen]; see the guides in the documentation of [gcloud].
+
+{1 Libraries}
+
+{ul
+{- [gcloud-api-storage.v1]: {!Gcloud_storage_v1} (Google's documentation: {{:https://developers.google.com/storage/docs/json_api/}https://developers.google.com/storage/docs/json_api/})}
+}

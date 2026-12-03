@@ -2,7 +2,7 @@
 
 (library
  (name gcloud_iamcredentials_v1)
- (public_name gcloud-api.iamcredentials.v1)
+ (public_name gcloud-api-iamcredentials.v1)
  (libraries gcloud.runtime jsont ptime)
  (flags
   (:standard -w -a)))

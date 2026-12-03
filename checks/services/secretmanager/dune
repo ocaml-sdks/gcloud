@@ -8,7 +8,7 @@
  (libraries
   gcloud.runtime
   gcloud-services.secretmanager
-  gcloud-api.secretmanager.v1
+  gcloud-api-secretmanager.v1
   ptime))
 
 (executable
@@ -19,7 +19,7 @@
   gcloud.runtime
   gcloud-lwt
   gcloud-services-lwt.secretmanager
-  gcloud-api.secretmanager.v1
+  gcloud-api-secretmanager.v1
   openapi-lwt-curl
   lwt
   lwt.unix))
@@ -32,6 +32,6 @@
   gcloud.runtime
   gcloud-eio
   gcloud-services-eio.secretmanager
-  gcloud-api.secretmanager.v1
+  gcloud-api-secretmanager.v1
   eio
   eio_main))

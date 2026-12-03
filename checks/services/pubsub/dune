@@ -5,7 +5,7 @@
 (library
  (name ps_live_scenario)
  (modules scenario)
- (libraries gcloud.runtime gcloud-services.pubsub gcloud-api.pubsub.v1 ptime))
+ (libraries gcloud.runtime gcloud-services.pubsub gcloud-api-pubsub.v1 ptime))
 
 (executable
  (name live_lwt)
@@ -15,7 +15,7 @@
   gcloud.runtime
   gcloud-lwt
   gcloud-services-lwt.pubsub
-  gcloud-api.pubsub.v1
+  gcloud-api-pubsub.v1
   openapi-lwt-curl
   lwt
   lwt.unix))
@@ -28,6 +28,6 @@
   gcloud.runtime
   gcloud-eio
   gcloud-services-eio.pubsub
-  gcloud-api.pubsub.v1
+  gcloud-api-pubsub.v1
   eio
   eio_main))

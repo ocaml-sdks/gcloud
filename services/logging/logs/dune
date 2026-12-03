@@ -6,4 +6,4 @@
  (name gcloud_logging_logs)
  (public_name gcloud-services.logging-logs)
  (optional)
- (libraries gcloud_logging logs ptime))
+ (libraries gcloud-services.logging logs ptime))

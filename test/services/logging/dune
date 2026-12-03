@@ -9,9 +9,9 @@
  (modules test_logging_pure)
  (package gcloud-services)
  (libraries
-  gcloud_logging
+  gcloud-services.logging
   gcloud.runtime
-  gcloud-api.logging.v2
+  gcloud-api-logging.v2
   jsont
   jsont.bytesrw
   ptime))
@@ -21,9 +21,9 @@
  (modules scenarios)
  (libraries
   fake_api
-  gcloud_logging
+  gcloud-services.logging
   gcloud.runtime
-  gcloud-api.logging.v2
+  gcloud-api-logging.v2
   jsont
   jsont.bytesrw
   unix))
@@ -37,7 +37,7 @@
   fake_api
   gcloud.runtime
   gcloud-lwt
-  gcloud_logging_lwt
+  gcloud-services-lwt.logging
   openapi-runtime
   openapi-lwt-curl
   lwt
@@ -52,7 +52,7 @@
   fake_api
   gcloud.runtime
   gcloud-eio
-  gcloud_logging_eio
+  gcloud-services-eio.logging
   openapi-runtime
   eio
   eio_main))
@@ -66,7 +66,7 @@
   fake_api
   gcloud.runtime
   gcloud-async
-  gcloud_logging_async
+  gcloud-services-async.logging
   openapi-runtime
   async_kernel
   async_unix
@@ -77,4 +77,4 @@
  (modules test_logging_logs)
  (package gcloud-services)
  (enabled_if %{lib-available:logs})
- (libraries gcloud_logging gcloud_logging_logs logs))
+ (libraries gcloud-services.logging gcloud-services.logging-logs logs))

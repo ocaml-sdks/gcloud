@@ -1,8 +1,11 @@
 #!/bin/sh
 # gen/update-spec.sh [REV]: update gen/spec/ to the Discovery documents of
 # googleapis/discovery-artifact-manager at REV (a commit, default: the
-# latest on master), for the API versions in gen/apis, and regenerate api/.
-# Review the changes with git diff, then commit gen/spec and api/ together.
+# latest on master), for the API versions in gen/apis, regenerate api/, and
+# print what changed in the interfaces: per API version, the schemas whose
+# module was renamed (dev/tools/names_diff.py) and the files of api/
+# changed. Review the changes with git diff, then commit gen/spec, api/,
+# dune-project and the opam files together.
 set -eu
 cd "$(dirname "$0")/.."
 REV=${1:-master}
@@ -12,12 +15,27 @@ SHA=$(printf '%s' "$info" | sed -n 's/^  "sha": "\([0-9a-f]*\)".*/\1/p' | head -
 DATE=$(printf '%s' "$info" | sed -n 's/.*"date": "\([0-9-]*\)T.*/\1/p' | head -1)
 [ -n "$SHA" ] || { echo "cannot parse the commit of $REPO@$REV" >&2; exit 1; }
 echo "spec: $(cat gen/spec/VERSION) -> $REPO@$SHA ($DATE)"
+dune build ./gen/src/main.exe
+GEN=./${DUNE_BUILD_DIR:-_build}/default/gen/src/main.exe
+CMP=$(mktemp -d)
+trap 'rm -rf "$CMP"' EXIT INT TERM
+mkdir "$CMP/old" "$CMP/new" "$CMP/gen_old" "$CMP/gen_new" "$CMP/out"
+names() { # names DIR SPEC: the schema module names of SPEC into DIR
+  b=$(basename "$2" .json)
+  "$GEN" --pages gen/pages.json --annotations gen/annotations --names "$1/$b.names" "$2" "$CMP/out" x x > /dev/null
+  rm -rf "$CMP/out" && mkdir "$CMP/out"
+}
 grep -v '^#' gen/apis | while read -r name version; do
   [ -n "$name" ] || continue
   f="gen/spec/$name.$version.json"
+  if [ -f "$f" ]; then cp "$f" "$CMP/old/"; names "$CMP/gen_old" "$f"; fi
   curl -sfL "https://raw.githubusercontent.com/$REPO/$SHA/discoveries/$name.$version.json" -o "$f.new" \
     || { echo "cannot fetch $name.$version" >&2; rm -f "$f.new"; exit 1; }
   mv "$f.new" "$f"
+  if [ -f "$CMP/old/$name.$version.json" ]; then cp "$f" "$CMP/new/"; names "$CMP/gen_new" "$f"; fi
 done
 echo "$REPO@$SHA ($DATE)" > gen/spec/VERSION
 ./gen/gen-api.sh
+python3 -I dev/tools/names_diff.py "$CMP"
+# Interfaces (.mli) changed, added or removed, per API version.
+git status --porcelain --untracked-files=all -- api | awk '$2 ~ /\.mli$/ { split($2, p, "/"); n[p[2] ":" p[3]]++ } END { for (k in n) print k ": " n[k] " interfaces changed" }' | sort

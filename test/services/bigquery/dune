@@ -10,9 +10,9 @@
  (deps
   (glob_files fixtures/*.json))
  (libraries
-  gcloud_bigquery
+  gcloud-services.bigquery
   gcloud.runtime
-  gcloud-api.bigquery.v2
+  gcloud-api-bigquery.v2
   jsont
   jsont.bytesrw))
 
@@ -21,9 +21,9 @@
  (modules scenarios)
  (libraries
   fake_api
-  gcloud_bigquery
+  gcloud-services.bigquery
   gcloud.runtime
-  gcloud-api.bigquery.v2
+  gcloud-api-bigquery.v2
   jsont
   jsont.bytesrw))
 
@@ -36,7 +36,7 @@
   fake_api
   gcloud.runtime
   gcloud-lwt
-  gcloud_bigquery_lwt
+  gcloud-services-lwt.bigquery
   openapi-runtime
   openapi-lwt-curl
   lwt
@@ -51,7 +51,7 @@
   fake_api
   gcloud.runtime
   gcloud-eio
-  gcloud_bigquery_eio
+  gcloud-services-eio.bigquery
   openapi-runtime
   eio
   eio_main))
@@ -64,9 +64,9 @@
   bigquery_scenarios
   fake_api
   gcloud.runtime
-  gcloud_bigquery
+  gcloud-services.bigquery
   gcloud-async
-  gcloud_bigquery_async
+  gcloud-services-async.bigquery
   openapi-runtime
   async_kernel
   async_unix

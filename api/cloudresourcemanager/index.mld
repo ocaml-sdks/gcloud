@@ -1,0 +1,9 @@
+{0 gcloud-api-cloudresourcemanager}
+
+Cloud Resource Manager API ([cloudresourcemanager:v3]), generated from its Discovery document by [gcloud-gen]; see the guides in the documentation of [gcloud].
+
+{1 Libraries}
+
+{ul
+{- [gcloud-api-cloudresourcemanager.v3]: {!Gcloud_cloudresourcemanager_v3} (Google's documentation: {{:https://cloud.google.com/resource-manager}https://cloud.google.com/resource-manager})}
+}

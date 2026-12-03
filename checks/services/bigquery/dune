@@ -6,9 +6,9 @@
  (name bigquery_live_scenarios)
  (modules scenarios)
  (libraries
-  gcloud_bigquery
+  gcloud-services.bigquery
   gcloud.runtime
-  gcloud-api.bigquery.v2
+  gcloud-api-bigquery.v2
   jsont
   ptime))
 
@@ -17,8 +17,8 @@
  (modules live_lwt)
  (libraries
   bigquery_live_scenarios
-  gcloud_bigquery
-  gcloud_bigquery_lwt
+  gcloud-services.bigquery
+  gcloud-services-lwt.bigquery
   gcloud.runtime
   gcloud-lwt
   openapi-lwt-curl
@@ -30,8 +30,8 @@
  (modules live_eio)
  (libraries
   bigquery_live_scenarios
-  gcloud_bigquery
-  gcloud_bigquery_eio
+  gcloud-services.bigquery
+  gcloud-services-eio.bigquery
   gcloud.runtime
   gcloud-eio
   eio

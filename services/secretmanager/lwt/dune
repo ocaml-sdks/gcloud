@@ -3,7 +3,7 @@
  (public_name gcloud-services-lwt.secretmanager)
  (libraries
   gcloud-services.secretmanager
-  gcloud-api.secretmanager.v1
+  gcloud-api-secretmanager.v1
   gcloud.runtime
   gcloud-lwt
   lwt))

@@ -107,7 +107,8 @@ module Patches = struct
          ~body:
            (S.Bucket.patch
               ~labels:
-                (Some (String_map.of_list [ ("env", None); ("team", Some "a") ]))
+                (Some
+                   String_map.(empty |> add "env" None |> add "team" (Some "a")))
               ~lifecycle:None ())
          ())
 

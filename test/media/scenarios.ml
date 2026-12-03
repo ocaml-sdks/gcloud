@@ -32,8 +32,12 @@ let bucket = "b"
 
 (* Pseudo-random bytes, reproducible. *)
 let data ?(seed = 1) n =
-  let st = Random.State.make [| seed |] in
-  String.init n (fun _ -> Char.chr (Random.State.int st 256))
+  (* A linear congruential generator, not Random, whose sequence differs
+     between OCaml 4.14 and 5. *)
+  let x = ref seed in
+  String.init n (fun _ ->
+      x := ((!x * 1664525) + 1013904223) land 0xffffffff;
+      Char.chr (!x lsr 24))
 
 let crc s = Gcloud_media.Crc32c.(to_base64 (string s))
 

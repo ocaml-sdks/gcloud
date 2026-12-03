@@ -145,7 +145,9 @@ module Patch = struct
             ("Gcloud_runtime.Patch.diff: " ^ what ^ " is not an object")
     in
     let a = obj "after" after in
-    let d = match before with None -> a | Some b -> diff_json (obj "before" b) a in
+    let d =
+      match before with None -> a | Some b -> diff_json (obj "before" b) a
+    in
     if omit = [] then d else drop omit d
 end
 
@@ -448,9 +450,36 @@ module Endpoint = struct
 
   let default_universe = "googleapis.com"
 
+  (* Spliced into host names: a DNS name, nothing that could end the host
+     (review 2, nit). *)
+  let check_universe u =
+    let label l =
+      let n = String.length l in
+      n >= 1 && n <= 63
+      && String.for_all
+           (function
+             | 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '-' -> true | _ -> false)
+           l
+      && l.[0] <> '-'
+      && l.[n - 1] <> '-'
+    in
+    let labels = String.split_on_char '.' u in
+    if
+      String.length u > 253
+      || List.length labels < 2
+      || not (List.for_all label labels)
+    then
+      invalid_arg
+        (Printf.sprintf
+           "a universe domain is a host name (labels of letters, digits and \
+            -): %S"
+           u);
+    u
+
   let in_universe universe u =
     if universe = default_universe then u
     else
+      let universe = check_universe universe in
       match parse_url u with
       | Some p when String.ends_with ~suffix:("." ^ default_universe) p.host ->
           let host =

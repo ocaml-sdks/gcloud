@@ -379,14 +379,17 @@ let file_universe (file : File.t) =
 let check_universe ~universe_domain (file : File.t) =
   let expected = normal_universe universe_domain in
   let u = file_universe file in
-  if u = expected then Ok ()
-  else
-    Error
-      (Invalid_credentials
-         (Printf.sprintf
-            "%s: universe_domain %s, not the expected %s (to accept it: \
-             ~universe_domain:%S, or GOOGLE_CLOUD_UNIVERSE_DOMAIN=%s)"
-            (File.kind file) u expected u u))
+  match Gcloud_runtime.Endpoint.check_universe expected with
+  | exception Invalid_argument m ->
+      Error (Invalid_credentials (File.kind file ^ ": " ^ m))
+  | _ when u = expected -> Ok ()
+  | _ ->
+      Error
+        (Invalid_credentials
+           (Printf.sprintf
+              "%s: universe_domain %s, not the expected %s (to accept it: \
+               ~universe_domain:%S, or GOOGLE_CLOUD_UNIVERSE_DOMAIN=%s)"
+              (File.kind file) u expected u u))
 
 (* The hosts of STS and IAM Credentials in universe U, from
    google-auth-library-python 2.7.0 to 2.16.0 (google/auth/external_account.py

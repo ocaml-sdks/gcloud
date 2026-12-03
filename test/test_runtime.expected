@@ -149,3 +149,13 @@ PATCH https://run.googleapis.com/v2/projects/p/locations/l/services/s?updateMask
   Secret Manager, a regional secret in europe-west1: https://secretmanager.europe-west1.rep.googleapis.com/
   Secret Manager, a global secret, client in us-east1: https://secretmanager.googleapis.com/
   Secret Manager, a secret in mars-1 (no endpoint listed): Invalid_argument: the resource name's location: https://secretmanager.googleapis.com/ lists no regional endpoint for mars-1
+== universe domains
+  "example.goog": https://storage.example.goog/storage/v1/
+  "s3nsapis.fr": https://storage.s3nsapis.fr/storage/v1/
+  "evil.example/x?": Invalid_argument: a universe domain is a host name (labels of letters, digits and -): "evil.example/x?"
+  "evil.example#": Invalid_argument: a universe domain is a host name (labels of letters, digits and -): "evil.example#"
+  "user@evil.example": Invalid_argument: a universe domain is a host name (labels of letters, digits and -): "user@evil.example"
+  "localhost": Invalid_argument: a universe domain is a host name (labels of letters, digits and -): "localhost"
+  "a..b": Invalid_argument: a universe domain is a host name (labels of letters, digits and -): "a..b"
+  "-a.b": Invalid_argument: a universe domain is a host name (labels of letters, digits and -): "-a.b"
+  "": Invalid_argument: a universe domain is a host name (labels of letters, digits and -): ""

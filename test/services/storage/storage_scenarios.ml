@@ -45,7 +45,7 @@ let describe = function
   | Gcloud_runtime.Error (Gcloud_runtime.Api a) ->
       Printf.sprintf "HTTP %d (%s)" a.code a.message
   | Gcloud_runtime.Error
-      (Gcloud_runtime.Other (Openapi_runtime.Unexpected { status; body; _ }))
+      (Gcloud_runtime.Other (Openapi_runner.Unexpected { status; body; _ }))
     when status >= 400 ->
       Printf.sprintf "HTTP %d (%s)" status body
   | Gcloud_runtime.Error e -> Format.asprintf "%a" Gcloud_runtime.pp_error e

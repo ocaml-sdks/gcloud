@@ -18,14 +18,14 @@ let result p =
   Lwt.catch
     (fun () -> Lwt.map Result.ok p)
     (function
-      | Openapi_runtime.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
+      | Openapi_runner.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
 
 let http ?timeout ?log ?user_agent ?(now = R.now) () =
   Auth.make_http ~now ~run:(fun ~timeout:t ~retry op ->
       let timeout = match t with Some _ -> t | None -> timeout in
       result
         (R.run ?timeout ~retry ?log ?user_agent
-           ~auth:(Openapi_runtime.Headers []) op))
+           ~auth:(Openapi_runner.Headers []) op))
 
 module Client = struct
   type credentials =
@@ -67,7 +67,7 @@ module Client = struct
     {
       runner =
         R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
-          (Openapi_runtime.Headers []);
+          (Openapi_runner.Headers []);
       credentials = Provider c;
       quota_project = None;
       project;
@@ -153,7 +153,7 @@ let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
           Lwt.catch
             (fun () -> send op)
             (function
-              | Openapi_runtime.Error e ->
+              | Openapi_runner.Error e ->
                   Lwt.fail
                     (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
               | e -> Lwt.fail e)
@@ -214,7 +214,7 @@ end
 
 let runner_errors f =
   Lwt.catch f (function
-    | Openapi_runtime.Error e ->
+    | Openapi_runner.Error e ->
         Lwt.fail (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
     | e -> Lwt.fail e)
 
@@ -264,8 +264,8 @@ module Media = struct
       let config = R.Client.config client.runner in
       let auth =
         match config.auth with
-        | Openapi_runtime.Token _ when not credentials ->
-            Openapi_runtime.Headers []
+        | Openapi_runner.Token _ when not credentials ->
+            Openapi_runner.Headers []
         | a -> a
       in
       let runner = R.Client.of_config { config with base_url = None; auth } in
@@ -275,9 +275,9 @@ module Media = struct
             (* So that a provider renews its token. *)
             if r.status = 401 && credentials then
               Lwt.fail
-                (Openapi_runtime.Error
+                (Openapi_runner.Error
                    (fst
-                      (Openapi_runtime.Retry.failure
+                      (Openapi_runner.Retry.failure
                          ~rules:Gcloud_runtime.retry_rules ~now:(R.now ())
                          ~headers:r.headers ~status:r.status r.body)))
             else Lwt.return r)

@@ -197,7 +197,7 @@ module type RUNNER = sig
   val sleep : client -> float -> unit io
   val now : client -> float
 
-  val retry_policy : client -> Openapi_runtime.Retry.t
+  val retry_policy : client -> Openapi_runner.Retry.t
   (** The client's retry policy (backoff, attempts); which statuses are
       retried is {!Gcloud_runtime.classify}'s. *)
 
@@ -312,7 +312,7 @@ module type S = sig
 
   val download_to :
     ?range:int64 * int64 option ->
-    ?retry:Openapi_runtime.Retry.t ->
+    ?retry:Openapi_runner.Retry.t ->
     ?timeout:float ->
     ?on_head:(media -> unit io) ->
     client ->

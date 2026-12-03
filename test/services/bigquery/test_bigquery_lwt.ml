@@ -1,7 +1,7 @@
 (* The scenarios with Gcloud_bigquery_lwt (curl backend). *)
 
 let retry =
-  { Openapi_runtime.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
+  { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
 module S = Bigquery_scenarios.Scenarios.Make (struct
   type 'a io = 'a Lwt.t

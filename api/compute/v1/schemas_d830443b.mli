@@ -435,7 +435,7 @@ For external forwarding rules, two or more forwarding rules cannot use the same 
 
 For internal forwarding rules within the same VPC network, two or more forwarding rules cannot use the same \[IPAddress, IPProtocol\] pair, and cannot have overlapping portRanges.
 
-\@pattern: \\d+(?:-\\d+)? *)
+\@pattern: \d+(?:-\d+)? *)
     ports : string list option;
         (** The ports, portRange, and allPorts fields are mutually exclusive. Only packets addressed to ports in the specified range will be forwarded to the backends configured with this forwarding rule.
 
@@ -450,7 +450,7 @@ For external forwarding rules, two or more forwarding rules cannot use the same 
 
 For internal forwarding rules within the same VPC network, two or more forwarding rules cannot use the same \[IPAddress, IPProtocol\] pair if they share at least one port number.
 
-\@pattern: \\d+(?:-\\d+)? *)
+\@pattern: \d+(?:-\d+)? *)
     psc_connection_id : int64 option;
         (** \[Output Only\] The PSC connection id of the PSC forwarding rule. *)
     psc_connection_status : Forwarding_rule_psc_connection_status.t option;

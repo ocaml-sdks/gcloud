@@ -169,10 +169,9 @@ val search :
    parent.type and parent.id.| | parent.type | Parent's type: `folder` or \
    `organization`. | | parent.id | Parent's id number (for example: 123) | | \
    id, projectId | Filters by projectId. | | state, lifecycleState | Filters \
-   by state. | | labels | Filters by label name or value. | | labels.\\\\ \
-   (where *key* is the name of a label) | Filters by label name.|] Search \
-   expressions are case insensitive. Some examples queries: [| Query | \
-   Description | \
+   by state. | | labels | Filters by label name or value. | | labels.\\ (where \
+   *key* is the name of a label) | Filters by label name.|] Search expressions \
+   are case insensitive. Some examples queries: [| Query | Description | \
    |------------------|-----------------------------------------------------| \
    | name:how* | The project's name starts with \"how\". | | name:Howl | The \
    project's name is `Howl` or `howl`. | | name:HOWL | Equivalent to above. | \

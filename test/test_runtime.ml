@@ -8,7 +8,7 @@ module P = Gcloud_pubsub_v1
    Gcloud_runtime's. *)
 let error ~status body =
   let op = S.Buckets.get ~bucket:"b" () in
-  match Openapi_runtime.of_http op ~status body with
+  match Openapi_runner.of_http op ~status body with
   | Ok _ -> print_endline "ok?!"
   | Error e -> (
       match Gcloud_runtime.of_runner_error e with
@@ -27,7 +27,7 @@ let request ?base_url ?(auth = Gcloud_runtime.Anonymous) ?user_agent op =
          ~default:Gcloud_runtime.Api.base_url op)
   in
   let r =
-    Openapi_runtime.to_http ~base_url ~agent:Gcloud_runtime.Api.user_agent
+    Openapi_runner.to_http ~base_url ~agent:Gcloud_runtime.Api.user_agent
       ?user_agent
       ~auth:(Gcloud_runtime.runner_auth auth)
       (Gcloud_runtime.authorize auth op)
@@ -157,7 +157,7 @@ let () =
       Printf.printf "  %d: %d %s\n" code e.code (Option.get e.status))
     [ 1; 3; 5; 6; 7; 8; 9; 14; 16; 99 ];
   print_endline "== idempotent methods";
-  let module Retry = Openapi_runtime.Retry in
+  let module Retry = Openapi_runner.Retry in
   let rules = Gcloud_runtime.retry_rules in
   let verdict status = Gcloud_runtime.classify ~now:0. ~status ~headers:[] "" in
   (* Whether the first attempt's failure with this status is retried. *)
@@ -170,8 +170,7 @@ let () =
       let idempotent ?idempotent () =
         snd
           (Retry.prepare ~rules ?idempotent op
-             (Openapi_runtime.to_http ~base_url:"https://x" ~auth:(Headers [])
-                op))
+             (Openapi_runner.to_http ~base_url:"https://x" ~auth:(Headers []) op))
       in
       let i = idempotent () in
       Printf.printf
@@ -369,8 +368,8 @@ let () =
           match Gcloud_runtime.Operation.get op with
           | get ->
               let r =
-                Openapi_runtime.to_http ~base_url:(Option.get get.base_url)
-                  ~auth:(Openapi_runtime.Headers []) get
+                Openapi_runner.to_http ~base_url:(Option.get get.base_url)
+                  ~auth:(Openapi_runner.Headers []) get
               in
               Printf.printf "  %s -> %s\n" link r.url
           | exception Invalid_argument m -> Printf.printf "  %s -> %s\n" link m))

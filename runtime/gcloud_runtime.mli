@@ -27,7 +27,7 @@ type auth =
 val authorize : auth -> 'a op -> 'a op
 (** The operation with the credentials' query parameter ([key]), if any. *)
 
-val runner_auth : auth -> Openapi_runtime.auth
+val runner_auth : auth -> Openapi_runner.auth
 (** The credentials as the runners take them: a bearer token, or no header
     (an API key is a query parameter, {!authorize}). *)
 
@@ -409,7 +409,7 @@ val of_status : Jsont.json -> api_error
 type error =
   | Api of api_error  (** The API answered with an error. *)
   | Auth of auth_error  (** No access token could be obtained. *)
-  | Other of Openapi_runtime.error
+  | Other of Openapi_runner.error
       (** Anything else the runner reports: a transport failure or timeout,
           an undecodable response, an error status whose body is not
           Google's (a rate limit whose body is Google's is [Api]). *)
@@ -428,7 +428,7 @@ type error =
 exception Error of error
 (** How [Gcloud_lwt] and [Gcloud_eio] report failures. *)
 
-val of_runner_error : Openapi_runtime.error -> error
+val of_runner_error : Openapi_runner.error -> error
 (** Google's error, from the body kept by the runner's error (inside a
     [Rate_limited] too). *)
 
@@ -445,8 +445,8 @@ val classify :
   status:int ->
   headers:(string * string) list ->
   string ->
-  Retry.verdict
-(** Which failed responses are retried ({!Openapi_runtime.Retry.val-classify}):
+  Openapi_runner.Retry.verdict
+(** Which failed responses are retried ({!Openapi_runner.Retry.val-classify}):
     rate limits (429) whatever the method; 408 and 5xx only for idempotent
     requests; not 409, which Google uses for conflicts. A 403 is a
     permission error, never retried (whatever its [Retry-After] or rate
@@ -466,7 +466,7 @@ val rate_limited_403 : api_error -> bool
 (** A 403 with an item of the older [errors] list whose [reason] is one of
     {!rate_limit_reasons}: a rate limit. *)
 
-val retry_rules : Retry.rules
+val retry_rules : Openapi_runner.Retry.rules
 (** {!classify}; idempotent requests are those whose method is ([GET],
     [PUT], [DELETE]: RFC 9110), unless the call says otherwise
     ([~idempotent]): Google's [POST] methods include reads ([:batchGet],
@@ -476,20 +476,83 @@ val retry_rules : Retry.rules
 val log_redact : string list
 (** The query parameters whose values are secrets, replaced in logged URLs
     and in this library's messages:
-    {!Openapi_runtime.Log.default_redact} ([key], [access_token],
+    {!Openapi_runner.Log.default_redact} ([key], [access_token],
     [upload_id], signed URLs' [X-Goog-Signature]...) and Discovery's
     [oauth_token]. *)
 
 val redact_url : string -> string
 (** A URL with the values of the {!log_redact} parameters replaced by
-    [REDACTED] ({!Openapi_runtime.Log.redact_url}). *)
+    [REDACTED] ({!Openapi_runner.Log.redact_url}). *)
 
-module Api : API
+module Api : Openapi_runner.API
 (** Google's APIs for the runners ([Openapi_lwt.Make (Api)], ...): no
     default base URL (each operation has its API's root URL), the
     {!val-user_agent}, {!retry_rules}, no pacing, logs on stderr with
     [GCLOUD_LOG=debug] (every request) or [info] (retries and failures),
     their URLs redacted ({!log_redact}: API keys, session URIs). *)
+
+(** {1 The runners' settings}
+
+    {!Openapi_runner}'s modules, types and values, by the names this module
+    gave them before openapi-gen moved them out of [Openapi_runtime]: a
+    client's retry policy ([Gcloud_lwt.Client.make ~retry:(Retry.make
+    ...)]), log events and their function ([~log]), response cache
+    ([~cache]), redirects, pacing, settings. [Openapi_runner]'s [error],
+    [Error], [pp_error], [auth], [with_headers] and [RUNNER] are not here:
+    this module has its own ({!type-error}, {!exception-Error}...); a
+    runner's error is {!Openapi_runner.error} ([Other]). *)
+
+module Retry = Openapi_runner.Retry
+module Redirect = Openapi_runner.Redirect
+module Pacing = Openapi_runner.Pacing
+module Cache = Openapi_runner.Cache
+module Log = Openapi_runner.Log
+module Config = Openapi_runner.Config
+
+module type IO = Openapi_runner.IO
+module type API = Openapi_runner.API
+
+module Env_api = Openapi_runner.Env_api
+module Default_api = Openapi_runner.Default_api
+
+val poll_interval : (string * string) list -> float option
+(** {!Openapi_runner.poll_interval}. *)
+
+val version : string
+(** This library's version (["dev"] outside releases). *)
+
+val default_user_agent : string
+(** {!Openapi_runner.default_user_agent}, openapi-gen's: Google's requests
+    send {!val-user_agent}. *)
+
+type message = Openapi_runner.message
+type http_request = Openapi_runner.http_request
+
+val to_http :
+  base_url:string ->
+  ?agent:string ->
+  ?user_agent:string ->
+  auth:Openapi_runner.auth ->
+  'a op ->
+  http_request
+(** {!Openapi_runner.to_http}. *)
+
+val of_http :
+  ?headers:(string * string) list ->
+  'a op ->
+  status:int ->
+  string ->
+  ('a, Openapi_runner.error) result
+(** {!Openapi_runner.of_http}. *)
+
+val rate_limit_headers : (string * string) list -> (string * string) list
+(** {!Openapi_runner.rate_limit_headers}. *)
+
+val utc : float -> string
+(** {!Openapi_runner.utc}. *)
+
+val failure_jsont : (message list * message list) Jsont.t
+(** {!Openapi_runner.failure_jsont}. *)
 
 (** {1 Pages}
 
@@ -650,7 +713,7 @@ module type RUNNER = sig
 
   val run :
     ?timeout:float ->
-    ?retry:Retry.t ->
+    ?retry:Openapi_runner.Retry.t ->
     ?idempotent:bool ->
     client ->
     'a op ->

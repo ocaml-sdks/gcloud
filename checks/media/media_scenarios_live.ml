@@ -35,7 +35,7 @@ module type RUNNER = sig
   val download_stream : Gm.download -> (Gm.media * string) io
   (** Through the runner's streaming download. *)
 
-  val events : unit -> Openapi_runtime.Log.event list
+  val events : unit -> Openapi_runner.Log.event list
   (** Logged since the last call. *)
 end
 
@@ -114,7 +114,7 @@ module Make (R : RUNNER) = struct
   let describe = function
     | G.Error e when Gm.checksum_mismatch e -> "checksum mismatch"
     | G.Error (G.Api a) -> Printf.sprintf "HTTP %d (%s)" a.code a.message
-    | G.Error (G.Other (Openapi_runtime.Unexpected { status; body; _ }))
+    | G.Error (G.Other (Openapi_runner.Unexpected { status; body; _ }))
       when status >= 400 ->
         Printf.sprintf "HTTP %d (%s)" status (String.trim body)
     | G.Error e -> Format.asprintf "%a" G.pp_error e
@@ -141,7 +141,7 @@ module Make (R : RUNNER) = struct
   let show_requests () =
     List.iter
       (function
-        | Openapi_runtime.Log.Request { meth; url; _ } ->
+        | Openapi_runner.Log.Request { meth; url; _ } ->
             let path, query =
               match String.index_opt url '?' with
               | Some i ->
@@ -377,7 +377,7 @@ module Make (R : RUNNER) = struct
                     R.fail
                       (G.Error
                          (G.Other
-                            (Openapi_runtime.Transport "interrupted on purpose"))))
+                            (Openapi_runner.Transport "interrupted on purpose"))))
                   else return ())
             in
             show_requests ();

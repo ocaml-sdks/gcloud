@@ -1,7 +1,7 @@
 (* Scenarios with Gcloud_eio. *)
 
 let retry =
-  { Openapi_runtime.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
+  { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
 let () =
   Scenarios.pure ();

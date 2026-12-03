@@ -30,7 +30,7 @@ val create :
 
 @param parent Required. Gemini Enterprise and Looker only. The parent tenant to create SCIM token. Format: 'locations/\{location\}/workforcePools/\{workforce_pool\}/providers/\{provider\}/scimTenants/\{scim_tenant\}' Pattern: [^locations/[^/]+/workforcePools/[^/]+/providers/[^/]+/scimTenants/[^/]+$].
 
-@param workforce_pool_provider_scim_token_id Required. Gemini Enterprise and Looker only. The ID to use for the SCIM token, which becomes the final component of the resource name. This value should be 4-32 characters and follow the pattern: [([a-z]([a-z0-9\\\\-]{2,30}[a-z0-9]))] *)
+@param workforce_pool_provider_scim_token_id Required. Gemini Enterprise and Looker only. The ID to use for the SCIM token, which becomes the final component of the resource name. This value should be 4-32 characters and follow the pattern: [([a-z]([a-z0-9\\-]{2,30}[a-z0-9]))] *)
 
 val delete :
   name:string ->

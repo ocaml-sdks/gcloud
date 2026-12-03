@@ -1,7 +1,7 @@
 (* Scenarios with Gcloud_eio, and cancelling a wait. *)
 
 let retry =
-  { Openapi_runtime.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
+  { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
 let () =
   let server = Fake_api.start () in
@@ -22,7 +22,7 @@ let () =
 
         let client_with ?allow_http ?log ?(retries = false) ~base_url auth =
           Gcloud_eio.Client.make ?allow_http ?log ~base_url ~timeout:10.
-            ~retry:(if retries then retry else Openapi_runtime.Retry.none)
+            ~retry:(if retries then retry else Openapi_runner.Retry.none)
             auth conn
 
         let return x = x
@@ -40,8 +40,8 @@ let () =
 
         let cached_client ~base_url auth =
           Gcloud_eio.Client.make ~base_url ~timeout:10.
-            ~retry:Openapi_runtime.Retry.none
-            ~cache:(Openapi_runtime.Cache.lru ())
+            ~retry:Openapi_runner.Retry.none
+            ~cache:(Openapi_runner.Cache.lru ())
             auth conn
 
         let fold_pages = Gcloud_eio.fold_pages

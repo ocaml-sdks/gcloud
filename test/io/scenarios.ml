@@ -13,7 +13,7 @@ module type RUNNER = sig
 
   val client_with :
     ?allow_http:bool ->
-    ?log:(Openapi_runtime.Log.event -> unit) ->
+    ?log:(Openapi_runner.Log.event -> unit) ->
     ?retries:bool ->
     base_url:string ->
     Gcloud_runtime.auth ->
@@ -772,7 +772,7 @@ module Make (R : RUNNER) = struct
               (fun _ -> R.return "sent"))
           (function
             | Invalid_argument m -> R.return ("refused: " ^ m)
-            | G.Error (G.Other (Openapi_runtime.Transport _)) ->
+            | G.Error (G.Other (Openapi_runner.Transport _)) ->
                 R.return "sent (no such host)"
             | e -> R.return (Printexc.to_string e))
       in
@@ -811,7 +811,7 @@ module Make (R : RUNNER) = struct
       let client =
         R.client_with ~retries:true ~base_url
           ~log:(fun e ->
-            events := Format.asprintf "%a" Openapi_runtime.Log.pp e :: !events)
+            events := Format.asprintf "%a" Openapi_runner.Log.pp e :: !events)
           auth
       in
       let* r =

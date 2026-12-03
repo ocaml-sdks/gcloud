@@ -109,8 +109,8 @@ and Projected_field : sig
            \".(autoscaler.*)[\" will be converted to \
            REGEXP_EXTRACT(JSON_VALUE(field),\"request(.*(autoscaler.*)])\")in \
            SQL. - \"(test_value)[\" will be converted to \
-           REGEXP_EXTRACT(JSON_VALUE(field),\"request(\\\\(test_value\\\\)])\") \
-           in SQL."]
+           REGEXP_EXTRACT(JSON_VALUE(field),\"request(\\(test_value\\)])\") in \
+           SQL."]
     sql_aggregation_function : Function_application.t option;
         (** The function to apply to the field. *)
     truncation_granularity : string option;
@@ -146,7 +146,7 @@ and Field_source : sig
     column_type : string option;
         (** The type of the selected field. This comes from the schema. Can be one of the BigQuery data types: - STRING - INT64 - FLOAT64 - BOOL - TIMESTAMP - DATE - RECORD - JSON *)
     field : string option;
-        (** The fully qualified, dot-delimited path to the selected atomic field (the leaf value). This path is used for primary selection and actions like drill-down or projection.The path components should match the exact field names or keys as they appear in the underlying data schema. For JSON fields, this means respecting the original casing (e.g., camelCase or snake_case as present in the JSON).To reference field names containing special characters (e.g., hyphens, spaces), enclose the individual path segment in backticks ([).Examples: * json_payload.labels.message * json_payload.request_id * httpRequest.status * json_payload.\\my-custom-field].value *jsonPayload.[my key with spaces].data` *)
+        (** The fully qualified, dot-delimited path to the selected atomic field (the leaf value). This path is used for primary selection and actions like drill-down or projection.The path components should match the exact field names or keys as they appear in the underlying data schema. For JSON fields, this means respecting the original casing (e.g., camelCase or snake_case as present in the JSON).To reference field names containing special characters (e.g., hyphens, spaces), enclose the individual path segment in backticks ([).Examples: * json_payload.labels.message * json_payload.request_id * httpRequest.status * json_payload.\my-custom-field].value *jsonPayload.[my key with spaces].data` *)
     is_json : bool option;
         (** Whether the field is a JSON field, or has a parent that is a JSON field. This value is used to determine JSON extractions in generated SQL queries. Note that this is_json flag may be true when the column_type is not JSON if the parent is a JSON field. Ex: - A json_payload.message field might have is_json=true, since the 'json_payload' parent is of type JSON, and columnType='STRING' if the 'message' field is of type STRING. *)
     parent_path : string option;

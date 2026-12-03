@@ -17,7 +17,7 @@ module Auth : Gcloud_auth.S with type 'a io = 'a Lwt.t
 
 val http :
   ?timeout:float ->
-  ?log:(Openapi_runtime.Log.event -> unit) ->
+  ?log:(Openapi_runner.Log.event -> unit) ->
   ?user_agent:string ->
   ?now:(unit -> float) ->
   unit ->
@@ -34,10 +34,10 @@ module Client : sig
   val make :
     ?base_url:string ->
     ?timeout:float ->
-    ?retry:Openapi_runtime.Retry.t ->
-    ?log:(Openapi_runtime.Log.event -> unit) ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?log:(Openapi_runner.Log.event -> unit) ->
     ?user_agent:string ->
-    ?cache:Openapi_runtime.Cache.t ->
+    ?cache:Openapi_runner.Cache.t ->
     ?quota_project:string ->
     ?project:string ->
     ?location:string ->
@@ -53,14 +53,14 @@ module Client : sig
       (default [false]). [timeout]: per attempt, in seconds (default
       60). [user_agent] is prepended to {!Gcloud_runtime.user_agent}.
       [quota_project] is sent as [x-goog-user-project]. [retry]: the policy
-      (default {!Openapi_runtime.Retry.default}: 2 retries); what is retried
+      (default {!Openapi_runner.Retry.default}: 2 retries); what is retried
       is {!Gcloud_runtime.retry_rules}'s. Logs ([log], or
       [GCLOUD_LOG=debug|info] by default) report URLs, API key included.
 
-      [cache] (none by default; e.g. [Openapi_runtime.Cache.lru ()]): {!run}
+      [cache] (none by default; e.g. [Openapi_runner.Cache.lru ()]): {!run}
       and the page functions send a [GET] answered before with an [ETag]
       again with [If-None-Match], and decode the stored response on a
-      [304] ({!Openapi_runtime.Cache}; not media). Entries are keyed by the
+      [304] ({!Openapi_runner.Cache}; not media). Entries are keyed by the
       URL and a digest of the request's headers, the access token
       included: they serve only the same token (renewed tokens start
       afresh), never other credentials. An API key is in the URL, so in the
@@ -86,10 +86,10 @@ module Client : sig
   val of_credentials :
     ?base_url:string ->
     ?timeout:float ->
-    ?retry:Openapi_runtime.Retry.t ->
-    ?log:(Openapi_runtime.Log.event -> unit) ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?log:(Openapi_runner.Log.event -> unit) ->
     ?user_agent:string ->
-    ?cache:Openapi_runtime.Cache.t ->
+    ?cache:Openapi_runner.Cache.t ->
     ?project:string ->
     ?location:string ->
     ?allow_http:bool ->
@@ -102,10 +102,10 @@ module Client : sig
   val default :
     ?base_url:string ->
     ?timeout:float ->
-    ?retry:Openapi_runtime.Retry.t ->
-    ?log:(Openapi_runtime.Log.event -> unit) ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?log:(Openapi_runner.Log.event -> unit) ->
     ?user_agent:string ->
-    ?cache:Openapi_runtime.Cache.t ->
+    ?cache:Openapi_runner.Cache.t ->
     ?allow_http:bool ->
     ?trust_urls:bool ->
     ?universe_domain:string ->
@@ -137,7 +137,7 @@ end
 
 val run :
   ?timeout:float ->
-  ?retry:Openapi_runtime.Retry.t ->
+  ?retry:Openapi_runner.Retry.t ->
   ?idempotent:bool ->
   ?headers:(string * string) list ->
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
@@ -246,7 +246,7 @@ module Media : sig
 
   val download :
     ?range:int64 * int64 option ->
-    ?retry:Openapi_runtime.Retry.t ->
+    ?retry:Openapi_runner.Retry.t ->
     ?timeout:float ->
     Client.t ->
     Gcloud_media.download ->
@@ -259,7 +259,7 @@ module Media : sig
 
   val download_string :
     ?range:int64 * int64 option ->
-    ?retry:Openapi_runtime.Retry.t ->
+    ?retry:Openapi_runner.Retry.t ->
     ?timeout:float ->
     Client.t ->
     Gcloud_media.download ->

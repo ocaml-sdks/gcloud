@@ -4,4 +4,9 @@
 (library
  (name gcloud_media)
  (public_name gcloud.media)
- (libraries gcloud.runtime openapi-runtime jsont jsont.bytesrw))
+ (libraries
+  gcloud.runtime
+  openapi-runtime
+  openapi-runtime.runner
+  jsont
+  jsont.bytesrw))

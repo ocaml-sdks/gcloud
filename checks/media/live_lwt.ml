@@ -7,7 +7,7 @@ let events = ref []
 let hosts = ref []
 
 let host = function
-  | Openapi_runtime.Log.Request { url; _ } -> (
+  | Openapi_runner.Log.Request { url; _ } -> (
       match Gcloud_runtime.parse_url url with
       | Some u when not (List.mem u.host !hosts) -> hosts := u.host :: !hosts
       | _ -> ())

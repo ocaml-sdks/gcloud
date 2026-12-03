@@ -15,9 +15,7 @@ let show what (p : P.Widget.patch) =
 
 (* The body a method sends, as a runner sends it. *)
 let body what op =
-  match
-    Openapi_runtime.to_http ~base_url:"https://x/" ~auth:(Headers []) op
-  with
+  match Openapi_runner.to_http ~base_url:"https://x/" ~auth:(Headers []) op with
   | r ->
       Printf.printf "%s: %s %s %s\n" what r.meth r.url
         (Option.value ~default:"(no body)" r.body)

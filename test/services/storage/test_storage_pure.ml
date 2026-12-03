@@ -279,8 +279,7 @@ let errors () =
   and unexpected status =
     Gcloud_runtime.Error
       (Gcloud_runtime.Other
-         (Openapi_runtime.Unexpected
-            { status; reason = "r"; body = "Not Found" }))
+         (Openapi_runner.Unexpected { status; reason = "r"; body = "Not Found" }))
   in
   List.iter
     (fun (what, e) ->
@@ -298,10 +297,10 @@ let errors () =
       ( "Rate_limited 429",
         Gcloud_runtime.Error
           (Gcloud_runtime.Other
-             (Openapi_runtime.Rate_limited
+             (Openapi_runner.Rate_limited
                 {
                   error =
-                    Openapi_runtime.Unexpected
+                    Openapi_runner.Unexpected
                       { status = 429; reason = "r"; body = "" };
                   retry_after = None;
                   reset = None;
@@ -309,7 +308,7 @@ let errors () =
                 })) );
       ( "Transport",
         Gcloud_runtime.Error
-          (Gcloud_runtime.Other (Openapi_runtime.Transport "x")) );
+          (Gcloud_runtime.Other (Openapi_runner.Transport "x")) );
       ("Not_found", Not_found);
     ]
 

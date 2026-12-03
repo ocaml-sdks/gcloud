@@ -733,7 +733,7 @@ Networks connect resources to each other and to the internet. For more informati
 module Network : sig
   type t = {
     i_pv4_range : string option;
-        (** Deprecated in favor of subnet mode networks. The range of internal addresses that are legal on this network. This range is aCIDR specification, for example:192.168.0.0/16. Provided by the client when the network is created. Pattern: [[0-9]{1,3}(?:\\.[0-9]{1,3}){3}/[0-9]{1,2}].
+        (** Deprecated in favor of subnet mode networks. The range of internal addresses that are legal on this network. This range is aCIDR specification, for example:192.168.0.0/16. Provided by the client when the network is created. Pattern: [[0-9]{1,3}(?:\.[0-9]{1,3}){3}/[0-9]{1,2}].
 
 {b Deprecated.} *)
     additional_tags : string list option;
@@ -755,7 +755,7 @@ For custom mode VPC networks, you can add subnets using the subnetworksinsert me
     firewall_policy : string option;
         (** Output only. \[Output Only\] URL of the firewall policy the network is associated with. *)
     gateway_i_pv4 : string option;
-        (** \[Output Only\] The gateway address for default routing out of the network, selected by Google Cloud. Pattern: [[0-9]{1,3}(?:\\.[0-9]{1,3}){3}]. *)
+        (** \[Output Only\] The gateway address for default routing out of the network, selected by Google Cloud. Pattern: [[0-9]{1,3}(?:\.[0-9]{1,3}){3}]. *)
     id : int64 option;
         (** Output only. \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. *)
     internal_ipv6_range : string option;

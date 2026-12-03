@@ -8,7 +8,7 @@
 
 {ol
 {- the file named by [GOOGLE_APPLICATION_CREDENTIALS];}
-{- gcloud's well-known file, [~/.config/gcloud/application_default_credentials.json] ([%APPDATA%\\gcloud\\...] on Windows), which [gcloud auth application-default login] writes;}
+{- gcloud's well-known file, [~/.config/gcloud/application_default_credentials.json] ([%APPDATA%\gcloud\...] on Windows), which [gcloud auth application-default login] writes;}
 {- the metadata server, on Google Cloud (Compute Engine, GKE, Cloud Run, Cloud Functions, App Engine). Off Google Cloud, finding none takes about 1 s (a probe of [169.254.169.254]); [NO_GCE_CHECK=true] skips it.}}
 
 <!-- example: authentication.ml default -->

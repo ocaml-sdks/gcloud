@@ -42,7 +42,7 @@ module type RUNNER = sig
   val names : Gcloud_storage.entry St.stream -> string list io
   (** Through the runner's listing stream. *)
 
-  val events : unit -> Openapi_runtime.Log.event list
+  val events : unit -> Openapi_runner.Log.event list
   (** Logged since the last call. *)
 end
 
@@ -66,7 +66,7 @@ let crc s = Gcloud_media.Crc32c.(to_base64 (string s))
 let describe = function
   | G.Error e when Gcloud_media.checksum_mismatch e -> "checksum mismatch"
   | G.Error (G.Api a) -> Printf.sprintf "HTTP %d (%s)" a.code a.message
-  | G.Error (G.Other (Openapi_runtime.Unexpected { status; body; _ }))
+  | G.Error (G.Other (Openapi_runner.Unexpected { status; body; _ }))
     when status >= 400 ->
       Printf.sprintf "HTTP %d (%s)" status (String.trim body)
   | G.Error e -> Format.asprintf "%a" G.pp_error e
@@ -119,7 +119,7 @@ module Make (R : RUNNER) = struct
   let requests () =
     List.filter_map
       (function
-        | Openapi_runtime.Log.Request { meth; url; _ } ->
+        | Openapi_runner.Log.Request { meth; url; _ } ->
             let path =
               match String.index_opt url '?' with
               | Some i -> String.sub url 0 i

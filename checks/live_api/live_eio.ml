@@ -31,6 +31,8 @@ let () =
              (Option.get (Gcloud_eio.Client.credentials client))
              conn)
           op
+
+      let upload u data = Gcloud_eio.Media.upload client u (String data)
     end) in
     S.main ()
   in

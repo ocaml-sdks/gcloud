@@ -181,8 +181,8 @@ let list ~project ?max_results ?page_token ?prefix ?projection
       (Stdlib.List.concat
          [
            [ ("project", Stdlib.Fun.id project) ];
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
            Gcloud_runtime.Query.opt "projection" Projection.to_string projection;

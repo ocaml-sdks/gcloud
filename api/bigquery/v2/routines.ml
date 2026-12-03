@@ -82,8 +82,8 @@ let list ~project_id ~dataset_id ?filter ?max_results ?page_token ?read_mask ()
       (Stdlib.List.concat
          [
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "readMask"
              Gcloud_runtime.field_mask_to_string read_mask;

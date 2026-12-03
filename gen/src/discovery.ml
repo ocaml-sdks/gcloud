@@ -546,6 +546,19 @@ let parameter ~rename ~reserved ~local (name, p) =
                        [ "location"; "required"; "repeated"; "description" ]))
                 base))
   in
+  (* uint32 parameters are ints, range-checked when the request is made
+     (Profile_google.formats): members stay Uint32.t. *)
+  let s =
+    match s with
+    | `Assoc kv when List.assoc_opt "format" kv = Some (`String "uint32") ->
+        `Assoc
+          (List.map
+             (function
+               | "format", _ -> ("format", `String "uint32-parameter")
+               | kv -> kv)
+             kv)
+    | s -> s
+  in
   let s =
     if member "repeated" p = Some (`Bool true) then
       `Assoc [ ("type", `String "array"); ("items", s) ]

@@ -132,8 +132,8 @@ let list ~project_id ?all ?filter ?max_results ?page_token () =
          [
            Gcloud_runtime.Query.opt "all" Stdlib.string_of_bool all;
            Gcloud_runtime.Query.opt "filter" Stdlib.Fun.id filter;
-           Gcloud_runtime.Query.opt "maxResults" Gcloud_runtime.Uint32.to_string
-             max_results;
+           Gcloud_runtime.Query.opt "maxResults"
+             Gcloud_runtime.uint32_int_to_string max_results;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
     ~paging:Gcloud_runtime.Page.query

@@ -23,7 +23,7 @@ val get_service_account :
 @param project_id Required. ID of the project. Pattern: [^[^/]+$]. *)
 
 val list :
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   ?page_token:string ->
   unit ->
   ( Schemas_projects.Project_list.t,

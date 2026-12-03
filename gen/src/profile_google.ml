@@ -36,6 +36,11 @@ let formats ~typ ~format : Profile.scalar option =
       scalar "Ptime.Span.t" "duration" "duration_to_string"
   | "string", "google-fieldmask" ->
       scalar "string list" "field_mask" "field_mask_to_string"
+  (* uint32 parameters (Discovery's uint32, renamed by Discovery.parameter):
+     an int, checked to be in [0, 2^32-1] when the request is made, so
+     that a literal reads ~max_results:3. *)
+  | "integer", "uint32-parameter" ->
+      scalar ~zero:"0" "int" "uint32_int" "uint32_int_to_string"
   (* date-time and date as Ptime values, uint32 (beyond an int's 31 bits
      with wasm_of_ocaml and 32 with js_of_ocaml: Compute's 4-byte ASNs) as
      a Uint32.t: openapi-gen's, named in Gcloud_runtime. *)
@@ -118,8 +123,8 @@ let docs ?lib o =
                 presence_excluded ->
         [
           "{b Removing members:} a merge patch: a member, or a map's entry, \
-           sent as [null] is removed (some scalars are cleared with their \
-           zero value instead); see [Gcloud_runtime.with_nulls].";
+           sent as [null] is removed (some scalars are cleared with their zero \
+           value instead); see [Gcloud_runtime.with_nulls].";
         ]
     | _ -> [])
   @ (match Profile.strings "x-google-scopes" o with

@@ -32,7 +32,7 @@ val list :
   project:string ->
   region:string ->
   ?filter:string ->
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->
@@ -124,7 +124,7 @@ val list_instances :
   region:string ->
   instance_group:string ->
   ?filter:string ->
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
   body:

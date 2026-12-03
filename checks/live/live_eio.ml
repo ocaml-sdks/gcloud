@@ -33,8 +33,7 @@ let () =
   let p =
     Gcloud_eio.run client
       (S.Objects.list ~bucket:"gcp-public-data-landsat" ~delimiter:"/"
-         ~max_results:(Gcloud_runtime.Uint32.of_int_exn 5)
-         ())
+         ~max_results:5 ())
   in
   Printf.printf
     "storage.objects.list gcp-public-data-landsat ~delimiter:/: prefixes %s\n"

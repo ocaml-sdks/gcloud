@@ -201,7 +201,7 @@ val insert :
 
 val list :
   project:string ->
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   ?page_token:string ->
   ?prefix:string ->
   ?projection:Projection.t ->

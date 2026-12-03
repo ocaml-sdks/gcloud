@@ -42,7 +42,7 @@ val aggregated_list :
   project:string ->
   ?filter:string ->
   ?include_all_scopes:bool ->
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
   ?service_project_number:int64 ->
@@ -280,7 +280,7 @@ val list :
   project:string ->
   zone:string ->
   ?filter:string ->
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->
@@ -372,7 +372,7 @@ val list_nodes :
   zone:string ->
   node_group:string ->
   ?filter:string ->
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->

@@ -32,7 +32,7 @@ This method fails if the quota information is unavailable for the region and if 
 val list :
   project:string ->
   ?filter:string ->
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->

@@ -81,7 +81,7 @@ The request ID must be a valid UUID with the exception that zero UUID is not sup
 val list :
   project:string ->
   ?filter:string ->
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->

@@ -917,7 +917,7 @@ module Make (R : RUNNER) = struct
     in
     next
 
-  let page_size n = Option.map G.Uint32.of_int_exn n
+  let page_size n = n
 
   let project client = function
     | Some p -> return p

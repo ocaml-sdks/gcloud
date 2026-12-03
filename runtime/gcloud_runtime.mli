@@ -193,6 +193,17 @@ end
     value: they are options, [null], absent and [""] being [None]
     ({!optional}); a malformed value fails decoding. *)
 
+val uint32_int_to_string : int -> string
+(** A [uint32] parameter's text ([~max_results:3]): parameters are [int]s,
+    members {!Uint32.t}. Raises [Invalid_argument] outside
+    \[0;2{^32}-1\], when the request is made. (On js_of_ocaml and
+    wasm_of_ocaml an [int] has 32 and 31 bits: the larger values cannot be
+    given there; no [uint32] parameter of Google's needs them.) *)
+
+val uint32_int : int Jsont.t
+(** The same as a JSON number (not used by generated code: parameters are
+    not JSON). *)
+
 val duration : Ptime.Span.t Jsont.t
 (** A [google.protobuf.Duration]: seconds, with up to 9 fractional digits,
     negative or not, and the suffix [s] (["3.5s"], ["-0.000000001s"]),

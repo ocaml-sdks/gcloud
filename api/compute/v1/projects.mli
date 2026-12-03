@@ -130,7 +130,7 @@ val get_xpn_host :
 val get_xpn_resources :
   project:string ->
   ?filter:string ->
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
   unit ->
@@ -217,7 +217,7 @@ val get_xpn_resources :
 val list_xpn_hosts :
   project:string ->
   ?filter:string ->
-  ?max_results:Gcloud_runtime.Uint32.t ->
+  ?max_results:int ->
   ?order_by:string ->
   ?page_token:string ->
   body:Schemas_projects.Projects_list_xpn_hosts_request.t ->

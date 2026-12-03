@@ -76,7 +76,7 @@ sizes: `dev/notes/size.md`.
 let client = Gcloud_lwt.Client.make Gcloud_runtime.Anonymous in
 Gcloud_lwt.run client
   (Gcloud_storage_v1.Objects.list ~bucket:"gcp-public-data-landsat"
-     ~max_results:(Gcloud_runtime.Uint32.of_int_exn 3) ())
+     ~max_results:3 ())
 ```
 
 ## Records
@@ -101,7 +101,9 @@ let topic = Gcloud_pubsub_v1.Topic.make ~name:"projects/p/topics/t" () in
 Formats (PLAN 6.7): `google-datetime` and `date-time` are `Ptime.t`,
 `date` is `Ptime.date`, `google-duration` is `Ptime.Span.t` (`"3.5s"`),
 `google-fieldmask` is a `string list` (`updateMask`), `int64` and
-`uint64` are `int64`, `uint32` is `Gcloud_runtime.Uint32.t` (`~max_results:(Gcloud_runtime.Uint32.of_int_exn 10)`),
+`uint64` are `int64`, `uint32` is `Gcloud_runtime.Uint32.t` for members
+(`Gcloud_runtime.Uint32.of_int_exn 10`) and `int` for parameters
+(`~max_results:10`, checked when the request is made),
 `byte` is decoded bytes. Times, durations and masks
 are always `option`s (no zero value); a malformed value fails decoding, and
 a value read back is the same instant, not the same text

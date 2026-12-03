@@ -1,0 +1,16 @@
+; Structured logging: the Logs reporter of the Logging layer, to Cloud
+; Logging through a batching writer, or as JSON lines on stdout.
+
+(executable
+ (name main)
+ (libraries
+  gcloud-lwt
+  openapi-lwt-curl
+  gcloud-services.logging
+  gcloud-services.logging-logs
+  gcloud-services-lwt.logging
+  logs
+  ptime
+  lwt
+  lwt.unix
+  unix))

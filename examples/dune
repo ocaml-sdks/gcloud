@@ -1,0 +1,4 @@
+; generate_api is a project of its own, built outside this repository (it
+; runs gcloud-gen as installed, with its data, on a fetched document).
+
+(dirs :standard \ generate_api)

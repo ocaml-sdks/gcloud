@@ -1,0 +1,10 @@
+; A BigQuery query into typed rows, with the BigQuery layer and Eio.
+
+(executable
+ (name main)
+ (libraries
+  gcloud-eio
+  gcloud-services.bigquery
+  gcloud-services-eio.bigquery
+  eio
+  eio_main))

@@ -1,0 +1,5 @@
+; The buckets of a project, with the generated API and Lwt (curl backend).
+
+(executable
+ (name main)
+ (libraries gcloud-lwt openapi-lwt-curl gcloud-api-storage.v1 lwt lwt.unix))

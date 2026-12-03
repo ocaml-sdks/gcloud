@@ -77,7 +77,8 @@ let () =
           (fun mld r ->
             Str.global_replace
               (Str.regexp_string ("[" ^ r ^ "]"))
-              ("{!" ^ r ^ "}") mld)
+              ("{!" ^ r ^ "}")
+              mld)
           mld references
       in
       print_string mld

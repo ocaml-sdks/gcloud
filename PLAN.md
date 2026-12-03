@@ -127,7 +127,9 @@ overrides, LRO result types --+--> Discovery front end --> openapi-gen (normalis
   service path, regional endpoint template, mTLS root), as smaws operations do, and the runner
   resolves the URL from it and the client's settings (location, universe domain, an override for
   emulators). One client then serves every API. Phase 0 needs this at once: `discovery` and
-  `storage` are on different hosts.
+  `storage` are on different hosts. Done differently (2026-12-03): operations carry their root URL;
+  each library registers its endpoints by root URL (`Gcloud_runtime.Endpoint`), which the
+  runners look up.
 - **A Discovery front end** rewrites a Discovery document into the OpenAPI form `normalise`
   already reads, as `openapi31.ml` does for 3.1. What OpenAPI cannot say travels in `x-google-*`
   extensions, read by `Profile.google`. The rewriting is mostly mechanical:
@@ -236,6 +238,11 @@ In this order, each usable on its own:
 4. **Errors and retries** as described in section 2, with the fault-injection checks of
    `checks/robust_check`.
 5. **Endpoints:** regional endpoints (78 APIs), mTLS (later, if asked), private universes.
+   Done (2026-12-03, `dev/notes/generator-pass-2.md`): each library registers its document's
+   endpoints (`Gcloud_runtime.Endpoint`), operations stay on their root URL and the runners
+   resolve the endpoint: by the resource name's location for Secret Manager (checked live), the
+   client's `~location` (strict), `Endpoint.at` per call; the universe domain rewrites
+   `googleapis.com` hosts. mTLS: not done.
 6. **Server streaming** over REST (`alt=sse`, e.g. Vertex AI's `streamGenerateContent`) with
    `Openapi_runtime.Sse`. To do: find which methods stream, since Discovery does not mark them.
 
@@ -412,6 +419,9 @@ record members:
 Related: the 875 methods with `updateMask` (a typed field mask, or helpers building one from the
 members set), and APIs with merge-patch semantics (Storage, Compute), where `null` clears a member
 (the generator's `'a option option` for types sent in requests).
+Done (2026-12-03): merge patches send `null` with `Gcloud_runtime.with_nulls`, an operation
+transformer (paths of members, map keys included), rather than through the types
+(`dev/notes/generator-pass-2.md`).
 
 Decided (2026-12-02), replacing the earlier recommendation of (c), which the measurements
 contradict (`dev/notes/optionality.md`, `dev/notes/presence.md`): **the proto3 presence rule**.

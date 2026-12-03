@@ -66,10 +66,10 @@ three runners, and `js/` under node) in project
   either: the server checks it (live, also for a session), which covers a
   session resumed from an offset, where the data's CRC cannot be computed;
   `Uploads.send` from an offset also compares the object's CRC with it.
-- `Objects.update` and `Buckets.update` send JSON with `null` for
-  removals (`metadata.k: null`, `cacheControl: null`), which the generated
-  record types cannot express: the generated `patch` operation with its
-  body replaced.
+- `Objects.update` and `Buckets.update` send `null` for removals
+  (`metadata.k: null`, `cacheControl: null`): the generated record and
+  `Gcloud_runtime.with_nulls` (since `generator-pass-2`; the generated
+  `patch` operation with its body replaced by JSON before).
 - `Objects.rewrite`: metadata in a rewrite request body replaces all of
   the source's (live: `{"storageClass":"NEARLINE"}` alone gave an object
   with no content type nor custom metadata). With `storage_class`,
@@ -250,7 +250,7 @@ ok, SHA-256 of a million `a` right.
   other than 0 (soft delete stays off in every check bucket), the default
   of `uniform_access` (always given).
 - `default_project`: never used live (every call names the project, to
-  stay in the one allowed).
+  stay in the one allowed). Since `generator-pass-2`: `Client.project`.
 - Bucket deletion with soft-deleted objects (the check's bucket has soft
   delete off).
 - After the interruption of 2026-12-02/03 (a usage limit), leftovers were
@@ -284,14 +284,15 @@ It's fine for it to be public." 28 of the 29 signing cases run:
   `schemas_buckets.mli`): map members (`metadata`, `labels`) are
   `string String_map.t option`, and string members plain options, so a
   patch cannot say "remove" (`null`). Worked around here (the generated
-  `patch` op with a `Jsont.json` body). Fix: for `PATCH` methods'
-  request bodies, a `nullable` variant of the record or of map values
-  (`string option String_map.t`), or a generated `patch_json` taking JSON.
+  `patch` op with a `Jsont.json` body). Fixed (2026-12-03,
+  `generator-pass-2.md`): `Gcloud_runtime.with_nulls`.
 - Generated API, `api/iamcredentials/v1/schemas_projects_service_accounts.ml`:
   `signedBlob` is decoded with `lenient ""`, so a malformed or absent
   signature becomes `""` silently. Checked here (an empty signature
   fails). Fix: none needed in general (presence rules), but a generated
-  doc line saying that `""` can mean "malformed" would help.
+  doc line saying that `""` can mean "malformed" would help. Done
+  (`generator-pass-2.md`): plain string members' docs say that absent or
+  null reads as `""`; a malformed value fails decoding (not `""`).
 - Runtime, `runtime/gcloud_runtime.mli` (`RUNNER.run`'s doc): `{!Error}`
   does not resolve once the signature is included elsewhere (odoc warning
   in the includer). Worked around by writing the signature out. Fix:

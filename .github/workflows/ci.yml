@@ -12,7 +12,7 @@ on:
 env:
   # The packages for OCaml 4.14 (the Lwt side; with the API packages,
   # gcloud-api-*.opam): Eio and Async (openapi-eio, openapi-async) need 5.1.
-  OCAML_414: gcloud gcloud-lwt gcloud-auth-service-account gcloud-gen gcloud-services gcloud-services-lwt
+  OCAML_414: gcloud gcloud-lwt gcloud-auth-service-account gcloud-auth-consent gcloud-gen gcloud-services gcloud-services-lwt
 
 jobs:
   native:
@@ -113,6 +113,7 @@ jobs:
           - gcloud-eio
           - gcloud-async
           - gcloud-auth-service-account
+          - gcloud-auth-consent
           - gcloud-gen
           - gcloud-services
           - gcloud-services-lwt

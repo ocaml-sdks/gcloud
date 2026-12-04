@@ -72,6 +72,13 @@
   (jsont (and (>= 0.4.0) :with-test))))
 
 (package
+ (name gcloud-auth-consent)
+ (synopsis "The OAuth 2.0 consent flow of installed applications, for gcloud's credentials")
+ (description "Gcloud_auth_consent: a user's consent for a command-line or desktop program with its own OAuth client (Gmail, Drive, Sheets...), natively: a loopback listener on 127.0.0.1, randomness from the system (mirage-crypto-rng), the credential file written with mode 0600. Gcloud_auth.Consent (in gcloud) is the pure part; the code exchange is the runners'.")
+ (depends (ocaml (>= 4.14)) dune (gcloud (= :version))
+  (mirage-crypto-rng (>= 1.2.0))))
+
+(package
  (name gcloud-services)
  (synopsis "Hand-written layers over Google APIs for the common tasks")
  (description "One library per service, as a functor over a runner: gcloud-services.storage (Cloud Storage), gcloud-services.pubsub, gcloud-services.secretmanager, gcloud-services.bigquery, gcloud-services.logging, and gcloud-services.logging-logs (a Logs reporter, where logs is installed). Instances: gcloud-services-lwt, gcloud-services-eio, gcloud-services-async.")

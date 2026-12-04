@@ -33,8 +33,8 @@ opam install gcloud-lwt openapi-lwt-curl gcloud-api-storage
 
 The opam files pin the `openapi-*` packages to the commit this repository
 is tested with. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
-`gcloud-auth-service-account`, `gcloud-gen`, `gcloud-services`,
-`gcloud-services-lwt` and the `gcloud-api-*` packages; OCaml 5.1 or later
+`gcloud-auth-service-account`, `gcloud-auth-consent`, `gcloud-gen`,
+`gcloud-services`, `gcloud-services-lwt` and the `gcloud-api-*` packages; OCaml 5.1 or later
 for `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
 `gcloud-services-async`.
 
@@ -141,7 +141,8 @@ included.
 | `gcloud-eio` | `Gcloud_eio`: with Eio (cohttp-eio, tls-eio) |
 | `gcloud-async` | `Gcloud_async`: with Async (libcurl) |
 | `gcloud-auth-service-account` | RS256 signing for service-account keys (mirage-crypto, x509) |
-| `gcloud-api-<api>` | `gcloud-api-<api>.<version>` (`Gcloud_<api>_<version>`), one package per API: `artifactregistry` (v1), `bigquery` (v2), `cloudfunctions` (v2), `cloudkms` (v1), `cloudresourcemanager` (v3), `cloudscheduler` (v1), `cloudtasks` (v2), `compute` (v1), `datastore` (v1), `discovery` (v1), `firestore` (v1), `iam` (v1), `iamcredentials` (v1), `logging` (v2), `monitoring` (v3), `pubsub` (v1), `run` (v2), `secretmanager` (v1), `storage` (v1), `sts` (v1) |
+| `gcloud-auth-consent` | A user's consent for a program with its own OAuth client (Gmail, Drive, Sheets): the loopback listener, the system's randomness, the 0600 credential file (native) |
+| `gcloud-api-<api>` | `gcloud-api-<api>.<version>` (`Gcloud_<api>_<version>`), one package per API: `artifactregistry` (v1), `bigquery` (v2), `cloudfunctions` (v2), `cloudkms` (v1), `cloudresourcemanager` (v3), `cloudscheduler` (v1), `cloudtasks` (v2), `compute` (v1), `datastore` (v1), `discovery` (v1), `drive` (v3), `firestore` (v1), `gmail` (v1), `iam` (v1), `iamcredentials` (v1), `logging` (v2), `monitoring` (v3), `pubsub` (v1), `run` (v2), `secretmanager` (v1), `sheets` (v4), `storage` (v1), `sts` (v1) |
 | `gcloud-services` | The service layers, as functors over a runner: `gcloud-services.storage`, `.pubsub`, `.secretmanager`, `.bigquery`, `.logging`, `.logging-logs` |
 | `gcloud-services-lwt`, `-eio`, `-async` | Their instances (`gcloud-services-lwt.storage`: `Gcloud_storage_lwt`, ...) |
 | `gcloud-gen` | The generator, its data, and `gcloud-gen-fetch`: bindings to any API version in your project |

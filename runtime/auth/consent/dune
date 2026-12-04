@@ -1,0 +1,9 @@
+; The consent flow of installed applications, natively: a CSPRNG
+; (mirage-crypto-rng's getrandom), the loopback listener (Unix sockets,
+; blocking, one thread), the 0600 file writer. Gcloud_auth.Consent is the
+; pure part; the code exchange is the runners' (Auth.exchange_code).
+
+(library
+ (name gcloud_auth_consent)
+ (public_name gcloud-auth-consent)
+ (libraries gcloud.auth unix mirage-crypto-rng.unix))

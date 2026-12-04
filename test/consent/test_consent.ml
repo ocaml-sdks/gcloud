@@ -1,0 +1,483 @@
+(* The consent flow of installed applications offline: Gcloud_auth.Consent
+   (SHA-256 and PKCE against published vectors, client files, the
+   authorization URL, what each request to the listener gets), and
+   Gcloud_auth_consent (randomness, the loopback listener against a
+   simulated browser in a thread, the 0600 file). Every wait is bounded:
+   the listener's deadlines, the browser's socket timeouts. *)
+
+module A = Gcloud_auth
+module C = Gcloud_auth.Consent
+module L = Gcloud_auth_consent
+
+let hex s =
+  String.concat ""
+    (List.init (String.length s) (fun i ->
+         Printf.sprintf "%02x" (Char.code s.[i])))
+
+let pp_error e = Format.asprintf "%a" A.pp_error e
+
+(* Deterministic bytes, for outputs that do not change: not random. *)
+let counter seed =
+  let c = ref seed in
+  fun n ->
+    String.init n (fun _ ->
+        incr c;
+        Char.chr (!c * 37 land 255))
+
+let secret = "GOCSPX-test-secret"
+
+let client_json ?(extra = "")
+    ?(auth_uri = "https://accounts.google.com/o/oauth2/auth")
+    ?(token_uri = "https://oauth2.googleapis.com/token") () =
+  Printf.sprintf
+    {|{"installed":{"client_id":"123-abc.apps.googleusercontent.com","project_id":"proj","auth_uri":"%s","token_uri":"%s","auth_provider_x509_cert_url":"https://www.googleapis.com/oauth2/v1/certs","client_secret":"%s","redirect_uris":["http://localhost"]%s}}|}
+    auth_uri token_uri secret extra
+
+let no_env _ = None
+
+let client () =
+  match C.client_of_string ~getenv:no_env (client_json ()) with
+  | Ok c -> c
+  | Error e -> failwith (pp_error e)
+
+let check_no_secret what s =
+  List.iter
+    (fun x ->
+      let n = String.length x and m = String.length s in
+      let rec has i = i + n <= m && (String.sub s i n = x || has (i + 1)) in
+      if has 0 then Printf.printf "LEAK in %s: %s\n" what x)
+    [ secret; "4/0Atest-code"; "1//refresh" ]
+
+let sha256 () =
+  print_endline "== SHA-256 (FIPS 180-4 examples) and PKCE (RFC 7636 B)";
+  List.iter
+    (fun (name, s) -> Printf.printf "%s: %s\n" name (hex (A.sha256 s)))
+    [
+      ("empty", "");
+      ("abc", "abc");
+      ("448 bits", "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq");
+      ("a x 1000000", String.make 1_000_000 'a');
+    ];
+  Printf.printf "challenge: %s\n"
+    (C.challenge "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk");
+  let v = C.verifier ~random:L.random in
+  Printf.printf "verifier: %d chars, unreserved: %b\n" (String.length v)
+    (String.for_all
+       (function
+         | 'A' .. 'Z' | 'a' .. 'z' | '0' .. '9' | '-' | '_' -> true | _ -> false)
+       v);
+  (match C.verifier ~random:(fun _ -> "short") with
+  | _ -> print_endline "short random: accepted"
+  | exception Invalid_argument m -> print_endline ("short random: " ^ m));
+  let a = L.random 32 and b = L.random 32 in
+  Printf.printf "Gcloud_auth_consent.random: %d and %d bytes, equal: %b\n"
+    (String.length a) (String.length b) (a = b)
+
+let client_files () =
+  print_endline "== client files";
+  let show what ?trust_urls ?universe_domain ?(getenv = no_env) s =
+    match C.client_of_string ?trust_urls ?universe_domain ~getenv s with
+    | Ok c ->
+        Printf.printf "%s: client %s, project %s\n" what c.client_id
+          (Option.value ~default:"-" c.project_id)
+    | Error e ->
+        let m = pp_error e in
+        check_no_secret what m;
+        Printf.printf "%s: %s\n" what m
+  in
+  show "desktop" (client_json ());
+  show "v2 auth_uri, older token_uri"
+    (client_json ~auth_uri:"https://accounts.google.com/o/oauth2/v2/auth"
+       ~token_uri:"https://accounts.google.com/o/oauth2/token" ());
+  show "token_uri elsewhere"
+    (client_json ~token_uri:"https://evil.example/token?key=SECRET" ());
+  show "token_uri elsewhere, trusted" ~trust_urls:true
+    (client_json ~token_uri:"https://evil.example/token" ());
+  show "auth_uri elsewhere"
+    (client_json
+       ~auth_uri:"https://accounts.google.com.evil.example/o/oauth2/auth" ());
+  show "auth_uri over http"
+    (client_json ~auth_uri:"http://accounts.google.com/o/oauth2/auth" ());
+  show "web client"
+    {|{"web":{"client_id":"x","client_secret":"GOCSPX-test-secret"}}|};
+  show "no secret" {|{"installed":{"client_id":"x"}}|};
+  show "not a client file" {|{"type":"authorized_user"}|};
+  show "not JSON" "GOCSPX-test-secret";
+  show "another universe"
+    (client_json ~extra:{|,"universe_domain":"example.test"|} ());
+  show "another universe, expected" ~universe_domain:"example.test"
+    (client_json ~extra:{|,"universe_domain":"example.test"|} ());
+  show "caller in another universe"
+    ~getenv:(function
+      | "GOOGLE_CLOUD_UNIVERSE_DOMAIN" -> Some "example.test" | _ -> None)
+    (client_json ())
+
+let pct_decode s =
+  let b = Buffer.create (String.length s) in
+  let rec go i =
+    if i < String.length s then
+      match s.[i] with
+      | '%' when i + 2 < String.length s ->
+          Buffer.add_char b
+            (Char.chr (int_of_string ("0x" ^ String.sub s (i + 1) 2)));
+          go (i + 3)
+      | c ->
+          Buffer.add_char b c;
+          go (i + 1)
+  in
+  go 0;
+  Buffer.contents b
+
+let query_of url =
+  match String.index_opt url '?' with
+  | None -> []
+  | Some i ->
+      List.map
+        (fun kv ->
+          match String.index_opt kv '=' with
+          | Some j ->
+              ( String.sub kv 0 j,
+                pct_decode (String.sub kv (j + 1) (String.length kv - j - 1)) )
+          | None -> (kv, ""))
+        (String.split_on_char '&'
+           (String.sub url (i + 1) (String.length url - i - 1)))
+
+let url () =
+  print_endline "== the authorization URL";
+  let s =
+    C.start ~random:(counter 0) ~login_hint:"user@example.com"
+      ~prompt:[ "consent" ] ~port:43210
+      ~scopes:[ "https://www.googleapis.com/auth/gmail.readonly"; "openid" ]
+      (client ())
+  in
+  print_endline (List.hd (String.split_on_char '?' (C.url s)));
+  List.iter (fun (k, v) -> Printf.printf "  %s = %s\n" k v) (query_of (C.url s));
+  check_no_secret "URL" (C.url s);
+  Printf.printf "redirect URI: %s\n" (C.redirect_uri s);
+  (* Random sessions: states differ. *)
+  let st s = List.assoc "state" (query_of (C.url s)) in
+  let mk () =
+    C.start ~random:L.random ~port:1 ~scopes:[ "openid" ] (client ())
+  in
+  Printf.printf "two sessions, same state: %b\n" (st (mk ()) = st (mk ()));
+  List.iter
+    (fun (what, f) ->
+      match f () with
+      | _ -> Printf.printf "%s: accepted\n" what
+      | exception Invalid_argument m -> Printf.printf "%s: %s\n" what m)
+    [
+      ( "no scope",
+        fun () ->
+          ignore (C.start ~random:L.random ~port:1 ~scopes:[] (client ())) );
+      ( "port 0",
+        fun () ->
+          ignore (C.start ~random:L.random ~port:0 ~scopes:[ "s" ] (client ()))
+      );
+      ( "constant random",
+        fun () ->
+          ignore
+            (C.start
+               ~random:(fun n -> String.make n 'x')
+               ~port:1 ~scopes:[ "s" ] (client ())) );
+      ( "params setting state",
+        fun () ->
+          ignore
+            (C.start ~random:L.random
+               ~params:[ ("state", "x") ]
+               ~port:1 ~scopes:[ "s" ] (client ())) );
+    ]
+
+let session () =
+  C.start ~random:(counter 0) ~port:43210 ~scopes:[ "openid" ] (client ())
+
+let state s = List.assoc "state" (query_of (C.url s))
+let status_line page = List.hd (String.split_on_char '\r' page)
+
+let show_outcome what (o, page) =
+  Printf.printf "%s: %s, %s\n" what
+    (match o with
+    | C.Ignored -> "ignored"
+    | C.Code _ -> "code"
+    | C.Failed e ->
+        let m = pp_error e in
+        check_no_secret what m;
+        "failed: " ^ m)
+    (status_line page);
+  check_no_secret (what ^ " (page)") page
+
+let get ?(host = "127.0.0.1:43210") ?(meth = "GET") target =
+  Printf.sprintf "%s %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: test\r\n" meth
+    target host
+
+let handle () =
+  print_endline "== requests to the listener";
+  let s = session () in
+  let st = state s in
+  let h what req = show_outcome what (C.handle s req) in
+  h "the redirect" (get ("/?state=" ^ st ^ "&code=4/0Atest-code&scope=openid"));
+  h "percent-encoded code" (get ("/?code=4%2F0Atest-code&state=" ^ st));
+  h "favicon" (get "/favicon.ico");
+  h "another path with the state" (get ("/x?state=" ^ st ^ "&code=c"));
+  h "another host"
+    (get ~host:"evil.example:43210" ("/?state=" ^ st ^ "&code=c"));
+  h "localhost" (get ~host:"localhost:43210" ("/?state=" ^ st ^ "&code=c"));
+  h "no host" (Printf.sprintf "GET /?state=%s&code=c HTTP/1.1\r\n" st);
+  h "POST" (get ~meth:"POST" ("/?state=" ^ st ^ "&code=c"));
+  h "not HTTP" "hello";
+  h "no state" (get "/?code=4/0Atest-code");
+  h "another state" (get "/?state=AAAA&code=4/0Atest-code");
+  h "the state cut short" (get ("/?state=" ^ String.sub st 0 42 ^ "&code=c"));
+  h "the state twice" (get ("/?state=" ^ st ^ "&state=" ^ st ^ "&code=c"));
+  h "the code twice" (get ("/?state=" ^ st ^ "&code=a&code=b"));
+  h "no code" (get ("/?state=" ^ st));
+  h "empty code" (get ("/?state=" ^ st ^ "&code="));
+  h "access denied" (get ("/?error=access_denied&state=" ^ st));
+  h "an error with a description"
+    (get
+       ("/?error=invalid_scope&error_description=Some%20scope%0D%0A%1B[31m<script>&state="
+      ^ st));
+  h "an error, another state" (get "/?error=access_denied&state=AAAA");
+  h "an error without state" (get "/?error=access_denied")
+
+(* A browser in a thread: raw requests on fresh connections, the
+   responses read until the server closes (5 s at most each). *)
+let connect port =
+  let fd = Unix.socket ~cloexec:true Unix.PF_INET Unix.SOCK_STREAM 0 in
+  Unix.setsockopt_float fd Unix.SO_RCVTIMEO 5.;
+  Unix.setsockopt_float fd Unix.SO_SNDTIMEO 5.;
+  Unix.connect fd (Unix.ADDR_INET (Unix.inet_addr_loopback, port));
+  fd
+
+let exchange port raw =
+  let fd = connect port in
+  Fun.protect
+    ~finally:(fun () -> Unix.close fd)
+    (fun () ->
+      (try ignore (Unix.write_substring fd raw 0 (String.length raw))
+       with Unix.Unix_error _ -> ());
+      let b = Buffer.create 512 and chunk = Bytes.create 1024 in
+      let rec read () =
+        match Unix.read fd chunk 0 1024 with
+        | 0 -> ()
+        | n ->
+            Buffer.add_subbytes b chunk 0 n;
+            if Buffer.length b < 65536 then read ()
+        | exception Unix.Unix_error _ -> ()
+      in
+      read ();
+      Buffer.contents b)
+
+let first_line r =
+  match String.index_opt r '\r' with Some i -> String.sub r 0 i | None -> r
+
+let listener () =
+  print_endline "== the listener";
+  let l = L.listen () in
+  let port = L.port l in
+  let s = C.start ~random:L.random ~port ~scopes:[ "openid" ] (client ()) in
+  let st = state s in
+  let log = ref [] in
+  let req ?(host = Printf.sprintf "127.0.0.1:%d" port) target =
+    Printf.sprintf "GET %s HTTP/1.1\r\nHost: %s\r\n\r\n" target host
+  in
+  let browser () =
+    (* An idle connection first (browsers preconnect), kept open. *)
+    let idle = connect port in
+    let r1 = exchange port (req "/favicon.ico") in
+    let r2 =
+      exchange port (req ~host:"evil.example" ("/?code=x&state=" ^ st))
+    in
+    let r3 =
+      exchange port
+        ("GET / HTTP/1.1\r\nHost: 127.0.0.1\r\nX: " ^ String.make 9000 'a'
+       ^ "\r\n\r\n")
+    in
+    let r4 = exchange port (req ("/?state=" ^ st ^ "&code=4/0Atest-code")) in
+    (* The idle connection was closed when the wait ended. *)
+    let b = Bytes.create 1 in
+    let idle_closed =
+      match Unix.read idle b 0 1 with
+      | 0 -> "closed"
+      | _ -> "data"
+      | exception Unix.Unix_error (e, _, _) -> Unix.error_message e
+    in
+    Unix.close idle;
+    log :=
+      [
+        ("favicon", first_line r1);
+        ("another host", first_line r2);
+        ("9000-byte header", first_line r3);
+        ("the redirect", first_line r4);
+        ("idle connection", idle_closed);
+      ]
+  in
+  let t = Thread.create browser () in
+  let r = L.wait ~timeout:20. l s in
+  Thread.join t;
+  L.close l;
+  List.iter (fun (k, v) -> Printf.printf "  %s: %s\n" k v) !log;
+  Printf.printf "wait: %s\n"
+    (match r with Ok _ -> "a code" | Error e -> pp_error e);
+  (* The page says nothing of the request. *)
+  check_no_secret "listener" (String.concat " " (List.map snd !log));
+  (* An error redirect. *)
+  let l = L.listen () in
+  let s =
+    C.start ~random:L.random ~port:(L.port l) ~scopes:[ "openid" ] (client ())
+  in
+  let t =
+    Thread.create
+      (fun () ->
+        ignore
+          (exchange (L.port l)
+             (Printf.sprintf
+                "GET /?error=access_denied&state=%s HTTP/1.1\r\n\
+                 Host: 127.0.0.1:%d\r\n\
+                 \r\n"
+                (state s) (L.port l))))
+      ()
+  in
+  let r = L.wait ~timeout:20. l s in
+  Thread.join t;
+  L.close l;
+  Printf.printf "error redirect: %s\n"
+    (match r with Ok _ -> "a code" | Error e -> pp_error e);
+  (* Nothing comes: the deadline. *)
+  let l = L.listen () in
+  let s =
+    C.start ~random:L.random ~port:(L.port l) ~scopes:[ "openid" ] (client ())
+  in
+  let t0 = Unix.gettimeofday () in
+  let r = L.wait ~timeout:0.3 l s in
+  L.close l;
+  Printf.printf "nothing: %s (within 2 s: %b)\n"
+    (match r with Ok _ -> "a code" | Error e -> pp_error e)
+    (Unix.gettimeofday () -. t0 < 2.);
+  (* An idle connection only: the read timeout closes it, then the
+     deadline. *)
+  let l = L.listen () in
+  let s =
+    C.start ~random:L.random ~port:(L.port l) ~scopes:[ "openid" ] (client ())
+  in
+  let idle = connect (L.port l) in
+  let r = L.wait ~timeout:0.6 ~read_timeout:0.2 l s in
+  let b = Bytes.create 1 in
+  Printf.printf "idle only: %s; the connection: %s\n"
+    (match r with Ok _ -> "a code" | Error e -> pp_error e)
+    (match Unix.read idle b 0 1 with
+    | 0 -> "closed"
+    | _ -> "data"
+    | exception Unix.Unix_error (e, _, _) -> Unix.error_message e);
+  Unix.close idle;
+  L.close l;
+  (* Requests elsewhere only: max_requests. *)
+  let l = L.listen () in
+  let port = L.port l in
+  let s = C.start ~random:L.random ~port ~scopes:[ "openid" ] (client ()) in
+  let t =
+    Thread.create
+      (fun () ->
+        for _ = 1 to 3 do
+          ignore (exchange port (req "/x"))
+        done)
+      ()
+  in
+  let r = L.wait ~timeout:20. ~max_requests:3 l s in
+  Thread.join t;
+  L.close l;
+  Printf.printf "3 requests elsewhere, at most 3: %s\n"
+    (match r with Ok _ -> "a code" | Error e -> pp_error e);
+  (* A session of another port. *)
+  let l = L.listen () in
+  (match L.wait ~timeout:1. l (session ()) with
+  | _ -> print_endline "another port: waited"
+  | exception Invalid_argument m -> print_endline ("another port: " ^ m));
+  L.close l;
+  L.close l
+
+let tmp_dir () =
+  let d =
+    Filename.concat
+      (Filename.get_temp_dir_name ())
+      ("gcloud-consent-" ^ hex (L.random 6))
+  in
+  Unix.mkdir d 0o700;
+  d
+
+let files () =
+  print_endline "== the credential file";
+  let d = tmp_dir () in
+  let path = Filename.concat d "user.json" in
+  let u : A.File.authorized_user =
+    {
+      client_id = "123-abc.apps.googleusercontent.com";
+      client_secret = secret;
+      refresh_token = "1//refresh";
+      quota_project_id = Some "billing";
+      universe_domain = None;
+    }
+  in
+  (* An existing file readable by all, and a link to another file. *)
+  let oc = open_out path in
+  output_string oc "old";
+  close_out oc;
+  Unix.chmod path 0o644;
+  let mode p = (Unix.lstat p).st_perm in
+  (match L.save path u with
+  | Ok () -> Printf.printf "saved over a 0644 file: mode %o\n" (mode path)
+  | Error m -> print_endline m);
+  (match L.load path with
+  | Ok v -> Printf.printf "loaded back: same: %b\n" (v = u)
+  | Error m -> print_endline m);
+  (match A.File.of_string (A.File.authorized_user_to_string u) with
+  | Ok (A.File.Authorized_user v) ->
+      Printf.printf "of_string: same: %b\n" (v = u)
+  | _ -> print_endline "of_string: not read back");
+  let other = Filename.concat d "other"
+  and link = Filename.concat d "link.json" in
+  let oc = open_out other in
+  output_string oc "other";
+  close_out oc;
+  Unix.symlink other link;
+  (match L.save link u with
+  | Ok () ->
+      Printf.printf
+        "saved over a link: a link still: %b, its target untouched: %b, mode %o\n"
+        ((Unix.lstat link).st_kind = Unix.S_LNK)
+        (In_channel.with_open_bin other In_channel.input_all = "other")
+        (mode link)
+  | Error m -> print_endline m);
+  let missing = Filename.concat d "no/such/dir/user.json" in
+  (match L.save missing u with
+  | Ok () -> print_endline "saved in a missing directory"
+  | Error m ->
+      check_no_secret "save error" m;
+      print_endline "missing directory: an error");
+  Printf.printf "files left: %s\n"
+    (String.concat " " (List.sort compare (Array.to_list (Sys.readdir d))));
+  List.iter
+    (fun f -> Sys.remove (Filename.concat d f))
+    (Array.to_list (Sys.readdir d));
+  Unix.rmdir d
+
+let browser () =
+  print_endline "== open_browser (refusals only: nothing is opened)";
+  List.iter
+    (fun u ->
+      match L.open_browser u with
+      | Ok () -> print_endline "opened!"
+      | Error m -> print_endline m)
+    [
+      "https://evil.example/";
+      "file:///etc/passwd";
+      C.authorization_endpoint ^ "?a=b c";
+    ]
+
+let () =
+  sha256 ();
+  client_files ();
+  url ();
+  handle ();
+  listener ();
+  files ();
+  browser ()

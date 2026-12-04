@@ -1,0 +1,312 @@
+(* The consent flow's I/O, runner-independent and blocking: run it in a
+   thread of its own under Lwt, Eio or Async (dev/notes/workspace.md). *)
+
+module C = Gcloud_auth.Consent
+
+(* getrandom(2), getentropy(3), BCryptGenRandom: the system's generator,
+   as mirage-crypto-rng's Unix seeding (gcloud-auth-service-account). *)
+let random n = Mirage_crypto_rng_unix.getrandom n
+
+(* The listener *)
+
+type listener = { fd : Unix.file_descr; port : int; mutable closed : bool }
+
+let listen () =
+  let fd = Unix.socket ~cloexec:true Unix.PF_INET Unix.SOCK_STREAM 0 in
+  match
+    Unix.bind fd (Unix.ADDR_INET (Unix.inet_addr_loopback, 0));
+    Unix.listen fd 8;
+    Unix.set_nonblock fd;
+    Unix.getsockname fd
+  with
+  | Unix.ADDR_INET (_, port) -> { fd; port; closed = false }
+  | Unix.ADDR_UNIX _ ->
+      Unix.close fd;
+      failwith "Gcloud_auth_consent.listen: not an inet socket"
+  | exception e ->
+      Unix.close fd;
+      raise e
+
+let port l = l.port
+
+let close l =
+  if not l.closed then (
+    l.closed <- true;
+    try Unix.close l.fd with Unix.Unix_error _ -> ())
+
+let is_loopback = function
+  | Unix.ADDR_INET (a, _) ->
+      String.starts_with ~prefix:"127." (Unix.string_of_inet_addr a)
+  | Unix.ADDR_UNIX _ -> false
+
+type conn = {
+  cfd : Unix.file_descr;
+  buf : Buffer.t;
+  until : float;  (** Its read deadline. *)
+}
+
+let close_fd fd = try Unix.close fd with Unix.Unix_error _ -> ()
+
+(* The whole page, or as much as the peer takes within [timeout]: a
+   browser that went away is not an error (EPIPE: SIGPIPE is ignored while
+   waiting). *)
+let send fd page ~timeout =
+  let until = Unix.gettimeofday () +. timeout in
+  let rec go off =
+    if off < String.length page then
+      match Unix.write_substring fd page off (String.length page - off) with
+      | n -> go (off + n)
+      | exception Unix.Unix_error ((Unix.EAGAIN | Unix.EWOULDBLOCK), _, _) -> (
+          let left = until -. Unix.gettimeofday () in
+          if left > 0. then
+            match Unix.select [] [ fd ] [] left with
+            | _ -> go off
+            | exception Unix.Unix_error (Unix.EINTR, _, _) -> go off
+            | exception Unix.Unix_error _ -> ())
+  in
+  go 0
+
+(* The head of a request, once its blank line has come: [`Too_large] if
+   it is longer than Consent.max_request, even when complete. *)
+let head b =
+  let n = Buffer.length b in
+  let rec go i =
+    if i + 4 > n then if n > C.max_request then `Too_large else `Partial
+    else if
+      Buffer.nth b i = '\r'
+      && Buffer.nth b (i + 1) = '\n'
+      && Buffer.nth b (i + 2) = '\r'
+      && Buffer.nth b (i + 3) = '\n'
+    then if i > C.max_request then `Too_large else `Head (Buffer.sub b 0 i)
+    else go (i + 1)
+  in
+  go 0
+
+let with_sigpipe_ignored f =
+  match Sys.signal Sys.sigpipe Sys.Signal_ignore with
+  | old -> Fun.protect ~finally:(fun () -> Sys.set_signal Sys.sigpipe old) f
+  | exception (Invalid_argument _ | Sys_error _) -> f ()
+
+let timed_out timeout =
+  Error
+    (Gcloud_auth.No_credentials
+       (Printf.sprintf "consent: no redirect reached the listener within %gs"
+          timeout))
+
+let wait ?(timeout = 300.) ?(read_timeout = 10.) ?(max_connections = 8)
+    ?(max_requests = 64) l session =
+  if l.closed then invalid_arg "Gcloud_auth_consent.wait: closed listener";
+  if C.port session <> l.port then
+    invalid_arg "Gcloud_auth_consent.wait: the session is for another port";
+  let deadline = Unix.gettimeofday () +. timeout in
+  let conns = ref [] and served = ref 0 in
+  let drop c =
+    close_fd c.cfd;
+    conns := List.filter (fun x -> x != c) !conns
+  in
+  let finish r =
+    List.iter (fun c -> close_fd c.cfd) !conns;
+    conns := [];
+    r
+  in
+  (* A complete head (or one too large): answered, then closed. *)
+  let answer c head =
+    let outcome, page =
+      match head with
+      | Some h -> C.handle session h
+      | None -> (C.Ignored, C.page_too_large)
+    in
+    send c.cfd page ~timeout:read_timeout;
+    drop c;
+    incr served;
+    outcome
+  in
+  let rec loop () =
+    let now = Unix.gettimeofday () in
+    if now >= deadline then finish (timed_out timeout)
+    else if !served >= max_requests then
+      finish
+        (Error
+           (Gcloud_auth.No_credentials
+              (Printf.sprintf
+                 "consent: %d requests reached the listener, none the redirect"
+                 !served)))
+    else (
+      List.iter (fun c -> if now >= c.until then drop c) !conns;
+      let accepting = List.length !conns < max_connections in
+      let rfds =
+        (if accepting then [ l.fd ] else []) @ List.map (fun c -> c.cfd) !conns
+      in
+      let wake =
+        List.fold_left (fun m c -> Float.min m c.until) deadline !conns
+      in
+      let ready =
+        match Unix.select rfds [] [] (Float.max 0.001 (wake -. now)) with
+        | r, _, _ -> r
+        | exception Unix.Unix_error (Unix.EINTR, _, _) -> []
+      in
+      (if accepting && List.memq l.fd ready then
+         match Unix.accept ~cloexec:true l.fd with
+         | cfd, peer when is_loopback peer ->
+             Unix.set_nonblock cfd;
+             conns :=
+               { cfd; buf = Buffer.create 1024; until = now +. read_timeout }
+               :: !conns
+         | cfd, _ -> close_fd cfd
+         | exception Unix.Unix_error _ -> ());
+      let rec read_ready = function
+        | [] -> loop ()
+        | c :: rest when List.memq c.cfd ready -> (
+            let chunk = Bytes.create 2048 in
+            match Unix.read c.cfd chunk 0 2048 with
+            | 0 ->
+                drop c;
+                read_ready rest
+            | n -> (
+                Buffer.add_subbytes c.buf chunk 0 n;
+                match head c.buf with
+                | `Head h -> (
+                    match answer c (Some h) with
+                    | C.Ignored -> read_ready rest
+                    | C.Code code -> finish (Ok code)
+                    | C.Failed e -> finish (Error e))
+                | `Too_large ->
+                    ignore (answer c None);
+                    read_ready rest
+                | `Partial -> read_ready rest)
+            | exception
+                Unix.Unix_error
+                  ((Unix.EAGAIN | Unix.EWOULDBLOCK | Unix.EINTR), _, _) ->
+                read_ready rest
+            | exception Unix.Unix_error _ ->
+                drop c;
+                read_ready rest)
+        | _ :: rest -> read_ready rest
+      in
+      read_ready !conns)
+  in
+  with_sigpipe_ignored loop
+
+let authorize ?timeout ?(random = random) ?login_hint ?prompt ?params ~show
+    ~scopes client =
+  let l = listen () in
+  Fun.protect
+    ~finally:(fun () -> close l)
+    (fun () ->
+      let session =
+        C.start ~random ?login_hint ?prompt ?params ~port:l.port ~scopes client
+      in
+      show (C.url session);
+      Result.map (fun code -> (session, code)) (wait ?timeout l session))
+
+(* Files *)
+
+let hex s =
+  String.concat ""
+    (List.init (String.length s) (fun i ->
+         Printf.sprintf "%02x" (Char.code s.[i])))
+
+let save path (u : Gcloud_auth.File.authorized_user) =
+  let data = Gcloud_auth.File.authorized_user_to_string u in
+  let dir = Filename.dirname path and base = Filename.basename path in
+  let rec create n =
+    let tmp =
+      Filename.concat dir (Printf.sprintf ".%s.%s.tmp" base (hex (random 6)))
+    in
+    match
+      Unix.openfile tmp
+        [ Unix.O_WRONLY; Unix.O_CREAT; Unix.O_EXCL; Unix.O_CLOEXEC ]
+        0o600
+    with
+    | fd -> Ok (tmp, fd)
+    | exception Unix.Unix_error (Unix.EEXIST, _, _) when n < 10 -> create (n + 1)
+    | exception Unix.Unix_error (e, _, _) ->
+        Error (Printf.sprintf "%s: %s" dir (Unix.error_message e))
+  in
+  match create 0 with
+  | Error _ as e -> e
+  | Ok (tmp, fd) -> (
+      match
+        Fun.protect
+          ~finally:(fun () -> close_fd fd)
+          (fun () ->
+            (* Exactly 0600, whatever the umask. *)
+            (try Unix.fchmod fd 0o600
+             with Unix.Unix_error (Unix.ENOSYS, _, _) -> ());
+            let rec write off =
+              if off < String.length data then
+                write
+                  (off
+                  + Unix.write_substring fd data off (String.length data - off)
+                  )
+            in
+            write 0;
+            try Unix.fsync fd with Unix.Unix_error (Unix.EINVAL, _, _) -> ());
+        Unix.rename tmp path
+      with
+      | () -> Ok ()
+      | exception Unix.Unix_error (e, _, _) ->
+          (try Unix.unlink tmp with Unix.Unix_error _ -> ());
+          Error (Printf.sprintf "%s: %s" path (Unix.error_message e)))
+
+let load path =
+  match open_in_bin path with
+  | exception Sys_error m -> Error m
+  | ic -> (
+      let s =
+        Fun.protect
+          ~finally:(fun () -> close_in ic)
+          (fun () -> really_input_string ic (in_channel_length ic))
+      in
+      match Gcloud_auth.File.of_string s with
+      | Ok (Gcloud_auth.File.Authorized_user u) -> Ok u
+      | Ok f ->
+          Error
+            (path ^ ": a " ^ Gcloud_auth.File.kind f
+           ^ " file, not authorized_user")
+      | Error m -> Error (path ^ ": " ^ m))
+
+(* Browsers *)
+
+let in_path prog =
+  match Sys.getenv_opt "PATH" with
+  | None -> None
+  | Some p ->
+      List.find_map
+        (fun d ->
+          let f = Filename.concat d prog in
+          if d <> "" && Sys.file_exists f then Some f else None)
+        (String.split_on_char ':' p)
+
+let open_browser url =
+  if not (String.starts_with ~prefix:(C.authorization_endpoint ^ "?") url) then
+    Error
+      "Gcloud_auth_consent.open_browser: not an authorization URL of Google's"
+  else if String.exists (fun c -> c <= ' ' || c > '~') url then
+    Error "Gcloud_auth_consent.open_browser: not a URL"
+  else
+    match
+      if Sys.os_type <> "Unix" then None
+      else
+        match in_path "xdg-open" with
+        | Some p -> Some p
+        | None -> in_path "open"
+    with
+    | None -> Error "no xdg-open or open: open the URL yourself"
+    | Some prog -> (
+        let null =
+          Unix.openfile "/dev/null" [ Unix.O_RDWR; Unix.O_CLOEXEC ] 0
+        in
+        match
+          Fun.protect
+            ~finally:(fun () -> close_fd null)
+            (fun () -> Unix.create_process prog [| prog; url |] null null null)
+        with
+        | exception Unix.Unix_error (e, _, _) ->
+            Error (prog ^ ": " ^ Unix.error_message e)
+        | pid -> (
+            match snd (Unix.waitpid [] pid) with
+            | Unix.WEXITED 0 -> Ok ()
+            | Unix.WEXITED n ->
+                Error (Printf.sprintf "%s exited with %d" prog n)
+            | _ -> Error (prog ^ " was killed")))

@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of datacatalog:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of datacatalog:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.datacatalog.v1"
@@ -41,6 +41,9 @@
           "hasCredential": {"class": "scalar"},
           "cloudSql": {"class": "oneof", "oneof": "connection_spec"},
           "connectionType": {"class": "enum", "zero": "CONNECTION_TYPE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "connection_spec": ["cloudSql"]
         }
       },
       "GoogleCloudDatacatalogV1BigQueryDateShardedSpec": {
@@ -64,6 +67,9 @@
           "viewSpec": {"class": "oneof", "oneof": "type_spec"},
           "tableSpec": {"class": "oneof", "oneof": "type_spec"},
           "tableSourceType": {"class": "enum", "zero": "TABLE_SOURCE_TYPE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "type_spec": ["viewSpec", "tableSpec"]
         }
       },
       "GoogleCloudDatacatalogV1BusinessContext": {
@@ -116,6 +122,9 @@
           "lookerColumnSpec": {"class": "oneof", "oneof": "system_spec"},
           "mode": {"class": "scalar"},
           "gcRule": {"class": "scalar"}
+        },
+        "oneofs": {
+          "system_spec": ["lookerColumnSpec"]
         }
       },
       "GoogleCloudDatacatalogV1ColumnSchemaFieldElementType": {
@@ -162,6 +171,9 @@
           "sourceEntry": {"class": "scalar"},
           "resource": {"class": "scalar"},
           "storageProperties": {"class": "oneof", "oneof": "properties"}
+        },
+        "oneofs": {
+          "properties": ["storageProperties"]
         }
       },
       "GoogleCloudDatacatalogV1DataSourceConnectionSpec": {
@@ -184,6 +196,9 @@
           "sqlQuery": {"class": "oneof", "oneof": "source_definition"},
           "baseTable": {"class": "oneof", "oneof": "source_definition"},
           "viewType": {"class": "enum", "zero": "VIEW_TYPE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "source_definition": ["baseTable", "sqlQuery"]
         }
       },
       "GoogleCloudDatacatalogV1DataplexExternalTable": {
@@ -222,12 +237,18 @@
         "message": "google.cloud.datacatalog.v1.DatasetSpec",
         "members": {
           "vertexDatasetSpec": {"class": "oneof", "oneof": "system_spec"}
+        },
+        "oneofs": {
+          "system_spec": ["vertexDatasetSpec"]
         }
       },
       "GoogleCloudDatacatalogV1DumpItem": {
         "message": "google.cloud.datacatalog.v1.DumpItem",
         "members": {
           "taggedEntry": {"class": "oneof", "oneof": "item"}
+        },
+        "oneofs": {
+          "item": ["taggedEntry"]
         }
       },
       "GoogleCloudDatacatalogV1Entry": {
@@ -264,7 +285,14 @@
           "labels": {"class": "map"},
           "datasetSpec": {"class": "oneof", "oneof": "spec"}
         },
-        "unmatched": ["graphSpec", "spannerTableSpec"]
+        "unmatched": ["graphSpec", "spannerTableSpec"],
+        "oneofs": {
+          "entry_type": ["type", "userSpecifiedType"],
+          "system": ["integratedSystem", "userSpecifiedSystem"],
+          "system_spec": ["sqlDatabaseSystemSpec", "lookerSystemSpec", "cloudBigtableSystemSpec"],
+          "type_spec": ["gcsFilesetSpec", "bigqueryTableSpec", "bigqueryDateShardedSpec"],
+          "spec": ["databaseTableSpec", "dataSourceConnectionSpec", "routineSpec", "datasetSpec", "filesetSpec", "serviceSpec", "modelSpec", "featureOnlineStoreSpec"]
+        }
       },
       "GoogleCloudDatacatalogV1EntryOverview": {
         "message": "google.cloud.datacatalog.v1.EntryOverview",
@@ -344,6 +372,9 @@
         "members": {
           "inlineSource": {"class": "oneof", "oneof": "source"},
           "crossRegionalSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["inlineSource", "crossRegionalSource"]
         }
       },
       "GoogleCloudDatacatalogV1ImportTaxonomiesResponse": {
@@ -395,6 +426,9 @@
         "message": "google.cloud.datacatalog.v1.ModelSpec",
         "members": {
           "vertexModelSpec": {"class": "oneof", "oneof": "system_spec"}
+        },
+        "oneofs": {
+          "system_spec": ["vertexModelSpec"]
         }
       },
       "GoogleCloudDatacatalogV1OrganizationConfig": {
@@ -419,6 +453,9 @@
           "orc": {"class": "oneof", "oneof": "schema"},
           "csv": {"class": "oneof", "oneof": "schema"},
           "thrift": {"class": "oneof", "oneof": "schema"}
+        },
+        "oneofs": {
+          "schema": ["avro", "thrift", "protobuf", "parquet", "orc", "csv"]
         }
       },
       "GoogleCloudDatacatalogV1PhysicalSchemaAvroSchema": {
@@ -479,6 +516,9 @@
           "bigqueryRoutineSpec": {"class": "oneof", "oneof": "system_spec"},
           "routineArguments": {"class": "repeated"},
           "definitionBody": {"class": "scalar"}
+        },
+        "oneofs": {
+          "system_spec": ["bigqueryRoutineSpec"]
         }
       },
       "GoogleCloudDatacatalogV1RoutineSpecArgument": {
@@ -539,6 +579,9 @@
           "displayName": {"class": "scalar"},
           "searchResultType": {"class": "enum", "zero": "SEARCH_RESULT_TYPE_UNSPECIFIED"},
           "relativeResourceName": {"class": "scalar"}
+        },
+        "oneofs": {
+          "system": ["integratedSystem", "userSpecifiedSystem"]
         }
       },
       "GoogleCloudDatacatalogV1SerializedPolicyTag": {
@@ -563,6 +606,9 @@
         "message": "google.cloud.datacatalog.v1.ServiceSpec",
         "members": {
           "cloudBigtableInstanceSpec": {"class": "oneof", "oneof": "system_spec"}
+        },
+        "oneofs": {
+          "system_spec": ["cloudBigtableInstanceSpec"]
         }
       },
       "GoogleCloudDatacatalogV1SetConfigRequest": {
@@ -570,6 +616,9 @@
         "members": {
           "tagTemplateMigration": {"class": "oneof", "oneof": "configuration", "zero": "TAG_TEMPLATE_MIGRATION_UNSPECIFIED"},
           "catalogUiExperience": {"class": "oneof", "oneof": "configuration", "zero": "CATALOG_UI_EXPERIENCE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "configuration": ["tagTemplateMigration", "catalogUiExperience"]
         }
       },
       "GoogleCloudDatacatalogV1SpannerTableSpec": {
@@ -626,6 +675,9 @@
           "name": {"class": "scalar"},
           "dataplexTransferStatus": {"class": "enum", "zero": "DATAPLEX_TRANSFER_STATUS_UNSPECIFIED"},
           "template": {"class": "scalar"}
+        },
+        "oneofs": {
+          "scope": ["column"]
         }
       },
       "GoogleCloudDatacatalogV1TagField": {
@@ -639,6 +691,9 @@
           "enumValue": {"class": "oneof", "oneof": "kind"},
           "timestampValue": {"class": "oneof", "wkt": "Timestamp", "oneof": "kind"},
           "order": {"class": "scalar"}
+        },
+        "oneofs": {
+          "kind": ["doubleValue", "stringValue", "boolValue", "timestampValue", "enumValue", "richtextValue"]
         }
       },
       "GoogleCloudDatacatalogV1TagFieldEnumValue": {
@@ -653,6 +708,9 @@
           "v1Entry": {"class": "oneof", "oneof": "entry"},
           "presentTags": {"class": "repeated"},
           "absentTags": {"class": "repeated"}
+        },
+        "oneofs": {
+          "entry": ["v1Entry"]
         }
       },
       "GoogleCloudDatacatalogV1Taxonomy": {
@@ -738,6 +796,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "Policy": {

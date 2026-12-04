@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of firestore:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of firestore:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.firestore.admin.v1",
@@ -14,6 +14,9 @@
           "avg": {"class": "oneof", "oneof": "operator"},
           "count": {"class": "oneof", "oneof": "operator"},
           "alias": {"class": "scalar"}
+        },
+        "oneofs": {
+          "operator": ["count", "sum", "avg"]
         }
       },
       "AggregationResult": {
@@ -43,6 +46,9 @@
           "documents": {"class": "repeated"},
           "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_selector"},
           "requestOptions": {"class": "message"}
+        },
+        "oneofs": {
+          "consistency_selector": ["transaction", "newTransaction", "readTime"]
         }
       },
       "BatchGetDocumentsResponse": {
@@ -52,6 +58,9 @@
           "transaction": {"class": "scalar"},
           "readTime": {"class": "message", "wkt": "Timestamp"},
           "found": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["found", "missing"]
         }
       },
       "BatchWriteRequest": {
@@ -199,6 +208,10 @@
           "structuredPipeline": {"class": "oneof", "oneof": "pipeline_type"},
           "transaction": {"class": "oneof", "oneof": "consistency_selector"},
           "requestOptions": {"class": "message"}
+        },
+        "oneofs": {
+          "pipeline_type": ["structuredPipeline"],
+          "consistency_selector": ["transaction", "newTransaction", "readTime"]
         }
       },
       "ExecutePipelineResponse": {
@@ -270,6 +283,9 @@
           "minimum": {"class": "oneof", "oneof": "transform_type"},
           "fieldPath": {"class": "scalar"},
           "setToServerValue": {"class": "oneof", "oneof": "transform_type", "zero": "SERVER_VALUE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "transform_type": ["setToServerValue", "increment", "maximum", "minimum", "appendMissingElements", "removeAllFromArray"]
         }
       },
       "Filter": {
@@ -278,6 +294,9 @@
           "unaryFilter": {"class": "oneof", "oneof": "filter_type"},
           "compositeFilter": {"class": "oneof", "oneof": "filter_type"},
           "fieldFilter": {"class": "oneof", "oneof": "filter_type"}
+        },
+        "oneofs": {
+          "filter_type": ["compositeFilter", "fieldFilter", "unaryFilter"]
         }
       },
       "FindNearest": {
@@ -320,6 +339,9 @@
           "updateTime": {"class": "message", "wkt": "Timestamp"},
           "dailyRecurrence": {"class": "oneof", "oneof": "recurrence"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "recurrence": ["dailyRecurrence", "weeklyRecurrence"]
         }
       },
       "GoogleFirestoreAdminV1BackupSource": {
@@ -424,6 +446,9 @@
           "googleDefaultEncryption": {"class": "oneof", "oneof": "encryption_type"},
           "useSourceEncryption": {"class": "oneof", "oneof": "encryption_type"},
           "customerManagedEncryption": {"class": "oneof", "oneof": "encryption_type"}
+        },
+        "oneofs": {
+          "encryption_type": ["googleDefaultEncryption", "useSourceEncryption", "customerManagedEncryption"]
         }
       },
       "GoogleFirestoreAdminV1ExportDocumentsMetadata": {
@@ -536,6 +561,9 @@
           "fieldPath": {"class": "scalar"},
           "searchConfig": {"class": "oneof", "oneof": "value_mode"},
           "vectorConfig": {"class": "oneof", "oneof": "value_mode"}
+        },
+        "oneofs": {
+          "value_mode": ["order", "arrayConfig", "vectorConfig", "searchConfig"]
         }
       },
       "GoogleFirestoreAdminV1IndexOperationMetadata": {
@@ -672,6 +700,9 @@
         "members": {
           "backup": {"class": "oneof", "oneof": "source"},
           "operation": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source": ["backup"]
         }
       },
       "GoogleFirestoreAdminV1Stats": {
@@ -709,6 +740,9 @@
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "name": {"class": "scalar"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "UserCredsIdentity": ["resourceIdentity"]
         }
       },
       "GoogleFirestoreAdminV1VectorConfig": {
@@ -716,6 +750,9 @@
         "members": {
           "dimension": {"class": "scalar"},
           "flat": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["flat"]
         }
       },
       "GoogleFirestoreAdminV1WeeklyRecurrence": {
@@ -740,6 +777,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "done": {"class": "scalar"},
           "metadata": {"class": "message", "wkt": "Any"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "LatLng": {
@@ -756,6 +796,9 @@
           "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_selector"},
           "pageToken": {"class": "scalar"},
           "requestOptions": {"class": "message"}
+        },
+        "oneofs": {
+          "consistency_selector": ["readTime"]
         }
       },
       "ListCollectionIdsResponse": {
@@ -786,6 +829,9 @@
           "requestOptions": {"class": "message"},
           "addTarget": {"class": "oneof", "oneof": "target_change"},
           "removeTarget": {"class": "oneof", "oneof": "target_change"}
+        },
+        "oneofs": {
+          "target_change": ["addTarget", "removeTarget"]
         }
       },
       "ListenResponse": {
@@ -796,6 +842,9 @@
           "documentRemove": {"class": "oneof", "oneof": "response_type"},
           "targetChange": {"class": "oneof", "oneof": "response_type"},
           "documentChange": {"class": "oneof", "oneof": "response_type"}
+        },
+        "oneofs": {
+          "response_type": ["targetChange", "documentChange", "documentDelete", "documentRemove", "filter"]
         }
       },
       "Location": {
@@ -830,6 +879,10 @@
           "structuredQuery": {"class": "oneof", "oneof": "query_type"},
           "pageToken": {"class": "scalar"},
           "pageSize": {"class": "scalar"}
+        },
+        "oneofs": {
+          "query_type": ["structuredQuery"],
+          "consistency_selector": ["readTime"]
         }
       },
       "PartitionQueryResponse": {
@@ -856,6 +909,9 @@
         "members": {
           "exists": {"class": "oneof", "oneof": "condition_type"},
           "updateTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "condition_type"}
+        },
+        "oneofs": {
+          "condition_type": ["exists", "updateTime"]
         }
       },
       "Projection": {
@@ -869,12 +925,18 @@
         "members": {
           "parent": {"class": "scalar"},
           "structuredQuery": {"class": "oneof", "oneof": "query_type"}
+        },
+        "oneofs": {
+          "query_type": ["structuredQuery"]
         }
       },
       "ReadOnly": {
         "message": "google.firestore.v1.TransactionOptions.ReadOnly",
         "members": {
           "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_selector"}
+        },
+        "oneofs": {
+          "consistency_selector": ["readTime"]
         }
       },
       "ReadWrite": {
@@ -906,6 +968,10 @@
           "structuredAggregationQuery": {"class": "oneof", "oneof": "query_type"},
           "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_selector"},
           "requestOptions": {"class": "message"}
+        },
+        "oneofs": {
+          "query_type": ["structuredAggregationQuery"],
+          "consistency_selector": ["transaction", "newTransaction", "readTime"]
         }
       },
       "RunAggregationQueryResponse": {
@@ -926,6 +992,10 @@
           "transaction": {"class": "oneof", "oneof": "consistency_selector"},
           "requestOptions": {"class": "message"},
           "structuredQuery": {"class": "oneof", "oneof": "query_type"}
+        },
+        "oneofs": {
+          "query_type": ["structuredQuery"],
+          "consistency_selector": ["transaction", "newTransaction", "readTime"]
         }
       },
       "RunQueryResponse": {
@@ -937,6 +1007,9 @@
           "done": {"class": "oneof", "oneof": "continuation_selector"},
           "transaction": {"class": "scalar"},
           "explainMetrics": {"class": "message"}
+        },
+        "oneofs": {
+          "continuation_selector": ["done"]
         }
       },
       "Stage": {
@@ -960,6 +1033,9 @@
         "members": {
           "aggregations": {"class": "repeated"},
           "structuredQuery": {"class": "oneof", "oneof": "query_type"}
+        },
+        "oneofs": {
+          "query_type": ["structuredQuery"]
         }
       },
       "StructuredPipeline": {
@@ -999,6 +1075,10 @@
           "targetId": {"class": "scalar"},
           "expectedCount": {"class": "message", "wrapper": "Int32Value"},
           "once": {"class": "scalar"}
+        },
+        "oneofs": {
+          "target_type": ["query", "documents"],
+          "resume_type": ["resumeToken", "readTime"]
         }
       },
       "TargetChange": {
@@ -1016,6 +1096,9 @@
         "members": {
           "readOnly": {"class": "oneof", "oneof": "mode"},
           "readWrite": {"class": "oneof", "oneof": "mode"}
+        },
+        "oneofs": {
+          "mode": ["readOnly", "readWrite"]
         }
       },
       "UnaryFilter": {
@@ -1023,6 +1106,9 @@
         "members": {
           "op": {"class": "enum", "zero": "OPERATOR_UNSPECIFIED"},
           "field": {"class": "oneof", "oneof": "operand_type"}
+        },
+        "oneofs": {
+          "operand_type": ["field"]
         }
       },
       "Value": {
@@ -1043,6 +1129,9 @@
           "doubleValue": {"class": "oneof", "oneof": "value_type"},
           "functionValue": {"class": "oneof", "oneof": "value_type"},
           "mapValue": {"class": "oneof", "oneof": "value_type"}
+        },
+        "oneofs": {
+          "value_type": ["nullValue", "booleanValue", "integerValue", "doubleValue", "timestampValue", "stringValue", "bytesValue", "referenceValue", "geoPointValue", "arrayValue", "mapValue", "fieldReferenceValue", "variableReferenceValue", "functionValue", "pipelineValue"]
         }
       },
       "Write": {
@@ -1054,6 +1143,9 @@
           "transform": {"class": "oneof", "oneof": "operation"},
           "currentDocument": {"class": "message"},
           "updateMask": {"class": "message"}
+        },
+        "oneofs": {
+          "operation": ["update", "delete", "transform"]
         }
       },
       "WriteRequest": {

@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of oracledatabase:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of oracledatabase:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.oracledatabase.v1"
@@ -457,6 +457,10 @@
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "connectionString": {"class": "scalar"},
           "labels": {"class": "map"}
+        },
+        "oneofs": {
+          "wallet_source": ["walletSecretVersion"],
+          "network_configuration": ["odbNetwork"]
         }
       },
       "DatabaseConnectionStringProfile": {
@@ -891,6 +895,9 @@
           "connectionUrl": {"class": "scalar"},
           "technologyType": {"class": "scalar"},
           "username": {"class": "scalar"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"]
         }
       },
       "GoldengateAmazonS3ConnectionProperties": {
@@ -926,6 +933,9 @@
           "password": {"class": "oneof", "oneof": "connection_password_options"},
           "connectionString": {"class": "scalar"},
           "username": {"class": "scalar"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"]
         }
       },
       "GoldengateBackupSchedule": {
@@ -1015,6 +1025,9 @@
           "routingMethod": {"class": "enum", "zero": "GOLDENGATE_CONNECTION_ROUTING_METHOD_UNSPECIFIED"},
           "oracleNosqlConnectionProperties": {"class": "oneof", "oneof": "connection_details"},
           "snowflakeConnectionProperties": {"class": "oneof", "oneof": "connection_details"}
+        },
+        "oneofs": {
+          "connection_details": ["oracleConnectionProperties", "goldengateConnectionProperties", "genericConnectionProperties", "googleCloudStorageConnectionProperties", "googleBigQueryConnectionProperties", "mysqlConnectionProperties", "kafkaConnectionProperties", "kafkaSchemaRegistryConnectionProperties", "ociObjectStorageConnectionProperties", "azureDataLakeStorageConnectionProperties", "azureSynapseAnalyticsConnectionProperties", "postgresqlConnectionProperties", "microsoftSqlserverConnectionProperties", "amazonS3ConnectionProperties", "hdfsConnectionProperties", "javaMessageServiceConnectionProperties", "mongodbConnectionProperties", "oracleNosqlConnectionProperties", "snowflakeConnectionProperties", "amazonRedshiftConnectionProperties", "elasticsearchConnectionProperties", "amazonKinesisConnectionProperties", "db2ConnectionProperties", "redisConnectionProperties", "databricksConnectionProperties", "googlePubsubConnectionProperties", "microsoftFabricConnectionProperties", "oracleAiDataPlatformConnectionProperties", "icebergConnectionProperties"]
         }
       },
       "GoldengateConnectionType": {
@@ -1036,6 +1049,9 @@
           "clientId": {"class": "scalar"},
           "technologyType": {"class": "scalar"},
           "password": {"class": "oneof", "oneof": "connection_password_options"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"]
         }
       },
       "GoldengateDb2ConnectionProperties": {
@@ -1053,6 +1069,9 @@
           "securityProtocol": {"class": "enum", "zero": "DB2_SECURITY_PROTOCOL_UNSPECIFIED"},
           "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"},
           "port": {"class": "scalar"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"]
         }
       },
       "GoldengateDeployment": {
@@ -1189,6 +1208,9 @@
           "password": {"class": "oneof", "oneof": "connection_password_options"},
           "technologyType": {"class": "scalar"},
           "authenticationType": {"class": "enum", "zero": "ELASTICSEARCH_AUTHENTICATION_TYPE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"]
         }
       },
       "GoldengateGenericConnectionProperties": {
@@ -1208,6 +1230,9 @@
           "password": {"class": "oneof", "oneof": "connection_password_options"},
           "username": {"class": "scalar"},
           "goldengateDeploymentId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"]
         }
       },
       "GoldengateGoogleBigQueryConnectionProperties": {
@@ -1280,6 +1305,12 @@
           "securityProtocol": {"class": "enum", "zero": "JMS_SECURITY_PROTOCOL_UNSPECIFIED"},
           "connectionUrl": {"class": "scalar"},
           "keyStorePasswordSecretVersion": {"class": "oneof", "oneof": "key_store_password_options"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"],
+          "trust_store_password_options": ["trustStorePassword", "trustStorePasswordSecretVersion"],
+          "key_store_password_options": ["keyStorePassword", "keyStorePasswordSecretVersion"],
+          "ssl_key_password_options": ["sslKeyPassword", "sslKeyPasswordSecretVersion"]
         }
       },
       "GoldengateKafkaConnectionProperties": {
@@ -1304,6 +1335,12 @@
           "sslKeyPasswordSecretVersion": {"class": "oneof", "oneof": "ssl_key_password_options"},
           "keyStorePasswordSecretVersion": {"class": "oneof", "oneof": "key_store_password_options"},
           "keyStoreFile": {"class": "scalar"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"],
+          "trust_store_password_options": ["trustStorePassword", "trustStorePasswordSecretVersion"],
+          "key_store_password_options": ["keyStorePassword", "keyStorePasswordSecretVersion"],
+          "ssl_key_password_options": ["sslKeyPassword", "sslKeyPasswordSecretVersion"]
         }
       },
       "GoldengateKafkaSchemaRegistryConnectionProperties": {
@@ -1323,6 +1360,12 @@
           "trustStorePassword": {"class": "oneof", "oneof": "trust_store_password_options"},
           "sslKeyPassword": {"class": "oneof", "oneof": "ssl_key_password_options"},
           "keyStorePassword": {"class": "oneof", "oneof": "key_store_password_options"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"],
+          "trust_store_password_options": ["trustStorePassword", "trustStorePasswordSecretVersion"],
+          "key_store_password_options": ["keyStorePassword", "keyStorePasswordSecretVersion"],
+          "ssl_key_password_options": ["sslKeyPassword", "sslKeyPasswordSecretVersion"]
         }
       },
       "GoldengateMaintenanceConfig": {
@@ -1366,6 +1409,9 @@
           "password": {"class": "oneof", "oneof": "connection_password_options"},
           "securityProtocol": {"class": "enum", "zero": "MICROSOFT_SQLSERVER_SECURITY_PROTOCOL_UNSPECIFIED"},
           "passwordSecretVersion": {"class": "oneof", "oneof": "connection_password_options"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"]
         }
       },
       "GoldengateMongodbConnectionProperties": {
@@ -1382,6 +1428,10 @@
           "technologyType": {"class": "scalar"},
           "databaseId": {"class": "scalar"},
           "password": {"class": "oneof", "oneof": "connection_password_options"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"],
+          "tls_certificate_key_file_password_options": ["tlsCertificateKeyFilePassword", "tlsCertificateKeyFilePasswordSecretVersion"]
         }
       },
       "GoldengateMysqlConnectionProperties": {
@@ -1402,6 +1452,9 @@
           "sslCaFile": {"class": "scalar"},
           "port": {"class": "scalar"},
           "sslMode": {"class": "enum", "zero": "SSL_MODE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"]
         }
       },
       "GoldengateOciObjectStorageConnectionProperties": {
@@ -1430,6 +1483,9 @@
           "adminPassword": {"class": "oneof", "oneof": "deployment_password_options"},
           "groupRolesMapping": {"class": "message"},
           "passwordSecretId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "deployment_password_options": ["adminPassword", "adminPasswordSecretVersion"]
         }
       },
       "GoldengateOracleAIDataPlatformConnectionProperties": {
@@ -1458,6 +1514,9 @@
           "walletFile": {"class": "scalar"},
           "gcpOracleDatabaseId": {"class": "scalar"},
           "password": {"class": "oneof", "oneof": "connection_password_options"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"]
         }
       },
       "GoldengateOracleNosqlConnectionProperties": {
@@ -1498,6 +1557,9 @@
           "sslMode": {"class": "enum", "zero": "POSTGRESQL_SSL_MODE_UNSPECIFIED"},
           "dbSystemId": {"class": "scalar"},
           "username": {"class": "scalar"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"]
         }
       },
       "GoldengateRedisConnectionProperties": {
@@ -1517,6 +1579,11 @@
           "keyStoreFile": {"class": "scalar"},
           "username": {"class": "scalar"},
           "keyStorePasswordSecretVersion": {"class": "oneof", "oneof": "key_store_password_options"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"],
+          "trust_store_password_options": ["trustStorePassword", "trustStorePasswordSecretVersion"],
+          "key_store_password_options": ["keyStorePassword", "keyStorePasswordSecretVersion"]
         }
       },
       "GoldengateSnowflakeConnectionProperties": {
@@ -1530,6 +1597,9 @@
           "authenticationType": {"class": "enum", "zero": "AUTHENTICATION_TYPE_UNSPECIFIED"},
           "password": {"class": "oneof", "oneof": "connection_password_options"},
           "connectionUrl": {"class": "scalar"}
+        },
+        "oneofs": {
+          "connection_password_options": ["password", "passwordSecretVersion"]
         }
       },
       "GoogleCloudStorageIcebergStorage": {
@@ -1548,6 +1618,9 @@
           "polarisIcebergCatalog": {"class": "oneof", "oneof": "catalog_details"},
           "glueIcebergCatalog": {"class": "oneof", "oneof": "catalog_details"},
           "restIcebergCatalog": {"class": "oneof", "oneof": "catalog_details"}
+        },
+        "oneofs": {
+          "catalog_details": ["glueIcebergCatalog", "nessieIcebergCatalog", "polarisIcebergCatalog", "restIcebergCatalog"]
         }
       },
       "IcebergStorage": {
@@ -1557,6 +1630,9 @@
           "azureDataLakeStorageIcebergStorage": {"class": "oneof", "oneof": "storage_details"},
           "amazonS3IcebergStorage": {"class": "oneof", "oneof": "storage_details"},
           "googleCloudStorageIcebergStorage": {"class": "oneof", "oneof": "storage_details"}
+        },
+        "oneofs": {
+          "storage_details": ["amazonS3IcebergStorage", "googleCloudStorageIcebergStorage", "azureDataLakeStorageIcebergStorage"]
         }
       },
       "IdentityConnector": {
@@ -1943,6 +2019,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "name": {"class": "scalar"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {

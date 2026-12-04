@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of recommendationengine:v1beta1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of recommendationengine:v1beta1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.recommendationengine.v1beta1"
@@ -48,6 +48,9 @@
           "description": {"class": "scalar"},
           "id": {"class": "scalar"},
           "languageCode": {"class": "scalar"}
+        },
+        "oneofs": {
+          "recommendation_type": ["productMetadata"]
         }
       },
       "GoogleCloudRecommendationengineV1beta1CatalogItemCategoryHierarchy": {
@@ -131,6 +134,9 @@
         "message": "google.cloud.recommendationengine.v1beta1.ImportErrorsConfig",
         "members": {
           "gcsPrefix": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsPrefix"]
         }
       },
       "GoogleCloudRecommendationengineV1beta1ImportMetadata": {
@@ -167,7 +173,10 @@
           "gcsSource": {"class": "oneof", "oneof": "source"},
           "userEventInlineSource": {"class": "oneof", "oneof": "source"}
         },
-        "unmatched": ["bigQuerySource"]
+        "unmatched": ["bigQuerySource"],
+        "oneofs": {
+          "source": ["catalogInlineSource", "gcsSource", "userEventInlineSource"]
+        }
       },
       "GoogleCloudRecommendationengineV1beta1ListCatalogItemsResponse": {
         "message": "google.cloud.recommendationengine.v1beta1.ListCatalogItemsResponse",
@@ -241,6 +250,9 @@
           "exactPrice": {"class": "oneof", "oneof": "price"},
           "images": {"class": "repeated"},
           "costs": {"class": "map"}
+        },
+        "oneofs": {
+          "price": ["exactPrice", "priceRange"]
         }
       },
       "GoogleCloudRecommendationengineV1beta1ProductCatalogItemExactPrice": {
@@ -370,6 +382,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleRpcStatus": {

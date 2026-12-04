@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of dataform:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of dataform:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.dataform.v1"
@@ -26,6 +26,9 @@
           "replace": {"class": "oneof", "oneof": "mode"},
           "unique": {"class": "oneof", "oneof": "mode"},
           "maximum": {"class": "oneof", "oneof": "mode"}
+        },
+        "oneofs": {
+          "mode": ["replace", "append", "maximum", "unique"]
         }
       },
       "ActionSqlDefinition": {
@@ -178,6 +181,9 @@
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "gcsRepositorySnapshotMetadata": {"class": "message"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source": ["gitCommitish", "workspace", "releaseConfig"]
         }
       },
       "CompilationResultAction": {
@@ -194,6 +200,9 @@
           "relation": {"class": "oneof", "oneof": "compiled_object"},
           "notebook": {"class": "oneof", "oneof": "compiled_object"},
           "target": {"class": "message"}
+        },
+        "oneofs": {
+          "compiled_object": ["relation", "operations", "assertion", "declaration", "notebook", "dataPreparation", "bigqueryUnitTest"]
         }
       },
       "ComputeRepositoryAccessTokenStatusResponse": {
@@ -224,6 +233,9 @@
           "tags": {"class": "repeated"},
           "dependencyTargets": {"class": "repeated"},
           "contentsYaml": {"class": "oneof", "oneof": "definition"}
+        },
+        "oneofs": {
+          "definition": ["contentsYaml", "contentsSql"]
         }
       },
       "DataPreparationAction": {
@@ -233,6 +245,9 @@
           "contentsYaml": {"class": "oneof", "oneof": "definition"},
           "jobId": {"class": "scalar"},
           "generatedSql": {"class": "scalar"}
+        },
+        "oneofs": {
+          "definition": ["contentsYaml", "contentsSql"]
         }
       },
       "Declaration": {
@@ -259,6 +274,9 @@
           "metadata": {"class": "message"},
           "file": {"class": "oneof", "oneof": "entry"},
           "directory": {"class": "oneof", "oneof": "entry"}
+        },
+        "oneofs": {
+          "entry": ["file", "directory"]
         }
       },
       "DirectorySearchResult": {
@@ -333,6 +351,9 @@
         "members": {
           "writeFile": {"class": "oneof", "oneof": "operation"},
           "deleteFile": {"class": "oneof", "oneof": "operation"}
+        },
+        "oneofs": {
+          "operation": ["writeFile", "deleteFile"]
         }
       },
       "FileSearchResult": {
@@ -366,6 +387,9 @@
         "members": {
           "repository": {"class": "oneof", "oneof": "entry"},
           "folder": {"class": "oneof", "oneof": "entry"}
+        },
+        "oneofs": {
+          "entry": ["folder", "repository"]
         }
       },
       "GcsRepositorySnapshotDestination": {
@@ -513,6 +537,9 @@
           "unique": {"class": "oneof", "oneof": "mode"},
           "maximum": {"class": "oneof", "oneof": "mode"},
           "append": {"class": "oneof", "oneof": "mode"}
+        },
+        "oneofs": {
+          "mode": ["replace", "append", "maximum", "unique"]
         }
       },
       "Location": {
@@ -580,6 +607,10 @@
           "aiPlatformNotebookRuntimeTemplate": {"class": "scalar"},
           "gcsOutputBucket": {"class": "oneof", "oneof": "execution_sink"},
           "gcsRepositorySnapshotDestination": {"class": "oneof", "oneof": "repository_snapshot_storage"}
+        },
+        "oneofs": {
+          "execution_sink": ["gcsOutputBucket"],
+          "repository_snapshot_storage": ["gcsRepositorySnapshotDestination"]
         }
       },
       "OAuthConfig": {
@@ -596,6 +627,9 @@
           "name": {"class": "scalar"},
           "error": {"class": "oneof", "oneof": "result"},
           "metadata": {"class": "message", "wkt": "Any"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -801,6 +835,9 @@
         "members": {
           "folder": {"class": "oneof", "oneof": "entry"},
           "repository": {"class": "oneof", "oneof": "entry"}
+        },
+        "oneofs": {
+          "entry": ["folder", "repository"]
         }
       },
       "ScheduledExecutionRecord": {
@@ -809,6 +846,9 @@
           "workflowInvocation": {"class": "oneof", "oneof": "result"},
           "executionTime": {"class": "message", "wkt": "Timestamp"},
           "errorStatus": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["workflowInvocation", "errorStatus"]
         }
       },
       "ScheduledReleaseRecord": {
@@ -817,6 +857,9 @@
           "compilationResult": {"class": "oneof", "oneof": "result"},
           "errorStatus": {"class": "oneof", "oneof": "result"},
           "releaseTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "result": ["compilationResult", "errorStatus"]
         }
       },
       "SearchFilesResponse": {
@@ -831,6 +874,9 @@
         "members": {
           "file": {"class": "oneof", "oneof": "entry"},
           "directory": {"class": "oneof", "oneof": "entry"}
+        },
+        "oneofs": {
+          "entry": ["file", "directory"]
         }
       },
       "SearchTeamFoldersResponse": {
@@ -893,12 +939,18 @@
         "members": {
           "folder": {"class": "oneof", "oneof": "entry"},
           "repository": {"class": "oneof", "oneof": "entry"}
+        },
+        "oneofs": {
+          "entry": ["folder", "repository"]
         }
       },
       "TeamFolderSearchResult": {
         "message": "google.cloud.dataform.v1.SearchTeamFoldersResponse.TeamFolderSearchResult",
         "members": {
           "teamFolder": {"class": "oneof", "oneof": "entry"}
+        },
+        "oneofs": {
+          "entry": ["teamFolder"]
         }
       },
       "TestIamPermissionsRequest": {
@@ -949,6 +1001,9 @@
           "internalMetadata": {"class": "optional"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "compilation_source": ["compilationResult", "workflowConfig"]
         }
       },
       "WorkflowInvocationAction": {
@@ -964,6 +1019,9 @@
           "bigqueryAction": {"class": "oneof", "oneof": "action"},
           "internalMetadata": {"class": "optional"},
           "notebookAction": {"class": "oneof", "oneof": "action"}
+        },
+        "oneofs": {
+          "action": ["bigqueryAction", "notebookAction", "dataPreparationAction", "bigqueryUnitTestAction"]
         }
       },
       "Workspace": {

@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of securitycenter:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of securitycenter:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.securitycenter.v1"
@@ -625,6 +625,9 @@
         "members": {
           "exportStartTime": {"class": "message", "wkt": "Timestamp"},
           "bigQueryDestination": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["bigQueryDestination"]
         }
       },
       "Expr": {
@@ -869,6 +872,9 @@
           "notificationConfigName": {"class": "scalar"},
           "resource": {"class": "message"},
           "deletedFinding": {"class": "scalar"}
+        },
+        "oneofs": {
+          "event": ["finding"]
         }
       },
       "GoogleCloudSecuritycenterV1Property": {
@@ -898,7 +904,10 @@
           "cloudProvider": {"class": "enum", "zero": "CLOUD_PROVIDER_UNSPECIFIED"},
           "resourcePathString": {"class": "scalar"}
         },
-        "unmatched": ["adcApplication", "adcApplicationTemplate", "adcSharedTemplate", "application"]
+        "unmatched": ["adcApplication", "adcApplicationTemplate", "adcSharedTemplate", "application"],
+        "oneofs": {
+          "cloud_provider_metadata": ["awsMetadata", "azureMetadata"]
+        }
       },
       "GoogleCloudSecuritycenterV1ResourceApplication": {
         "message": null,
@@ -1006,6 +1015,9 @@
           "resource": {"class": "message"},
           "notificationConfigName": {"class": "scalar"},
           "finding": {"class": "oneof", "oneof": "event"}
+        },
+        "oneofs": {
+          "event": ["finding"]
         }
       },
       "GoogleCloudSecuritycenterV1p1beta1Resource": {
@@ -1712,6 +1724,9 @@
           "denied": {"class": "oneof", "oneof": "rules"},
           "destinationIpRanges": {"class": "repeated"},
           "exposedServices": {"class": "repeated"}
+        },
+        "oneofs": {
+          "rules": ["allowed", "denied"]
         }
       },
       "GoogleCloudSecuritycenterV2Issue": {
@@ -1858,6 +1873,9 @@
         "message": "google.cloud.securitycenter.v2.LogEntry",
         "members": {
           "cloudLoggingEntry": {"class": "oneof", "oneof": "log_entry"}
+        },
+        "oneofs": {
+          "log_entry": ["cloudLoggingEntry"]
         }
       },
       "GoogleCloudSecuritycenterV2MemoryHashSignature": {
@@ -1933,6 +1951,9 @@
           "deletedFinding": {"class": "scalar"},
           "notificationConfigName": {"class": "scalar"},
           "finding": {"class": "oneof", "oneof": "event"}
+        },
+        "oneofs": {
+          "event": ["finding"]
         }
       },
       "GoogleCloudSecuritycenterV2Object": {
@@ -2017,6 +2038,9 @@
           "memoryHashSignature": {"class": "oneof", "oneof": "signature"},
           "signatureType": {"class": "enum", "zero": "SIGNATURE_TYPE_UNSPECIFIED"},
           "yaraRuleSignature": {"class": "oneof", "oneof": "signature"}
+        },
+        "oneofs": {
+          "signature": ["memoryHashSignature", "yaraRuleSignature"]
         }
       },
       "GoogleCloudSecuritycenterV2Reference": {
@@ -2050,7 +2074,10 @@
           "displayName": {"class": "scalar"},
           "name": {"class": "scalar"}
         },
-        "unmatched": ["adcApplication", "adcApplicationTemplate", "adcSharedTemplate", "application"]
+        "unmatched": ["adcApplication", "adcApplicationTemplate", "adcSharedTemplate", "application"],
+        "oneofs": {
+          "cloud_provider_metadata": ["gcpMetadata", "awsMetadata", "azureMetadata"]
+        }
       },
       "GoogleCloudSecuritycenterV2ResourceApplication": {
         "message": null,
@@ -2355,6 +2382,9 @@
           "sourceIpRanges": {"class": "repeated"},
           "allowed": {"class": "oneof", "oneof": "rules"},
           "destinationIpRanges": {"class": "repeated"}
+        },
+        "oneofs": {
+          "rules": ["allowed", "denied"]
         }
       },
       "Job": {
@@ -2542,6 +2572,9 @@
         "message": "google.cloud.securitycenter.v1.LogEntry",
         "members": {
           "cloudLoggingEntry": {"class": "oneof", "oneof": "log_entry"}
+        },
+        "oneofs": {
+          "log_entry": ["cloudLoggingEntry"]
         }
       },
       "MemoryHashSignature": {
@@ -2605,6 +2638,9 @@
           "description": {"class": "scalar"},
           "serviceAccount": {"class": "scalar"},
           "deletionNotificationsEnabled": {"class": "scalar"}
+        },
+        "oneofs": {
+          "notify_config": ["streamingConfig"]
         }
       },
       "Object": {
@@ -2625,6 +2661,9 @@
           "done": {"class": "scalar"},
           "metadata": {"class": "message", "wkt": "Any"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OrgPolicy": {
@@ -2731,6 +2770,9 @@
           "memoryHashSignature": {"class": "oneof", "oneof": "signature"},
           "yaraRuleSignature": {"class": "oneof", "oneof": "signature"},
           "signatureType": {"class": "enum", "zero": "SIGNATURE_TYPE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "signature": ["memoryHashSignature", "yaraRuleSignature"]
         }
       },
       "Reference": {
@@ -2767,7 +2809,10 @@
           "organization": {"class": "scalar"},
           "service": {"class": "scalar"}
         },
-        "unmatched": ["adcApplication", "adcApplicationTemplate", "adcSharedTemplate", "application", "parentName", "projectName"]
+        "unmatched": ["adcApplication", "adcApplicationTemplate", "adcSharedTemplate", "application", "parentName", "projectName"],
+        "oneofs": {
+          "cloud_provider_metadata": ["awsMetadata", "azureMetadata"]
+        }
       },
       "ResourcePath": {
         "message": "google.cloud.securitycenter.v1.ResourcePath",
@@ -2928,6 +2973,9 @@
           "noViolation": {"class": "oneof", "wkt": "Empty", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"},
           "finding": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["finding", "noViolation", "error"]
         }
       },
       "Simulation": {

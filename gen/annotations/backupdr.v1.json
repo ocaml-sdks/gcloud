@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of backupdr:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of backupdr:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.backupdr.v1"
@@ -200,7 +200,12 @@
           "diskBackupProperties": {"class": "oneof", "oneof": "backup_properties"},
           "alloyDbBackupProperties": {"class": "oneof", "oneof": "backup_properties"}
         },
-        "unmatched": ["filestoreInstanceBackupProperties", "netappVolumeBackupProperties"]
+        "unmatched": ["filestoreInstanceBackupProperties", "netappVolumeBackupProperties"],
+        "oneofs": {
+          "backup_properties": ["computeInstanceBackupProperties", "cloudSqlInstanceBackupProperties", "backupApplianceBackupProperties", "alloyDbBackupProperties", "diskBackupProperties"],
+          "plan_info": ["gcpBackupPlanInfo"],
+          "source_resource": ["gcpResource"]
+        }
       },
       "BackupApplianceBackupConfig": {
         "message": "google.cloud.backupdr.v1.BackupApplianceBackupConfig",
@@ -232,6 +237,9 @@
           "backupImage": {"class": "oneof", "oneof": "lock_source"},
           "backupApplianceId": {"class": "scalar"},
           "lockReason": {"class": "scalar"}
+        },
+        "oneofs": {
+          "lock_source": ["jobName", "backupImage", "slaId"]
         }
       },
       "BackupConfigDetails": {
@@ -248,6 +256,9 @@
           "latestSuccessfulBackupTime": {"class": "message", "wkt": "Timestamp"},
           "backupDrPlanConfig": {"class": "oneof", "oneof": "plan_specific_config"},
           "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "plan_specific_config": ["backupDrPlanConfig", "backupDrTemplateConfig"]
         }
       },
       "BackupConfigInfo": {
@@ -258,6 +269,9 @@
           "lastBackupError": {"class": "message"},
           "gcpBackupConfig": {"class": "oneof", "oneof": "backup_config"},
           "backupApplianceBackupConfig": {"class": "oneof", "oneof": "backup_config"}
+        },
+        "oneofs": {
+          "backup_config": ["gcpBackupConfig", "backupApplianceBackupConfig"]
         }
       },
       "BackupDrPlanConfig": {
@@ -301,6 +315,9 @@
           "lockUntilTime": {"class": "message", "wkt": "Timestamp"},
           "serviceLockInfo": {"class": "oneof", "oneof": "ClientLockInfo"},
           "backupApplianceLockInfo": {"class": "oneof", "oneof": "ClientLockInfo"}
+        },
+        "oneofs": {
+          "ClientLockInfo": ["backupApplianceLockInfo", "serviceLockInfo"]
         }
       },
       "BackupPlan": {
@@ -342,7 +359,10 @@
           "name": {"class": "scalar"},
           "backupPlanRevisionName": {"class": "scalar"}
         },
-        "unmatched": ["filestoreInstanceBackupPlanAssociationProperties", "netappVolumeBackupPlanAssociationProperties"]
+        "unmatched": ["filestoreInstanceBackupPlanAssociationProperties", "netappVolumeBackupPlanAssociationProperties"],
+        "oneofs": {
+          "resource_properties": ["cloudSqlInstanceBackupPlanAssociationProperties", "alloydbClusterBackupPlanAssociationProperties"]
+        }
       },
       "BackupPlanDetail": {
         "message": "google.cloud.backupdr.v1.BackupPlanDetail",
@@ -367,12 +387,18 @@
           "standardSchedule": {"class": "oneof", "oneof": "backup_schedule_oneof"},
           "backupRetentionDays": {"class": "scalar"},
           "ruleId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "backup_schedule_oneof": ["standardSchedule"]
         }
       },
       "BackupSelectionConfig": {
         "message": "google.cloud.backupdr.v1.BackupSelectionConfig",
         "members": {
           "dataSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["dataSource"]
         }
       },
       "BackupVault": {
@@ -581,6 +607,9 @@
           "rawKey": {"class": "oneof", "oneof": "key"},
           "kmsKeyServiceAccount": {"class": "optional"},
           "kmsKeyName": {"class": "oneof", "oneof": "key"}
+        },
+        "oneofs": {
+          "key": ["rawKey", "rsaEncryptedKey", "kmsKeyName"]
         }
       },
       "DataSource": {
@@ -599,6 +628,9 @@
           "dataSourceGcpResource": {"class": "oneof", "oneof": "source_resource"},
           "labels": {"class": "map"},
           "etag": {"class": "optional"}
+        },
+        "oneofs": {
+          "source_resource": ["dataSourceGcpResource", "dataSourceBackupApplianceApplication"]
         }
       },
       "DataSourceBackupApplianceApplication": {
@@ -631,7 +663,10 @@
           "alloyDbClusterDatasourceProperties": {"class": "oneof", "oneof": "gcp_resource_properties"},
           "cloudSqlInstanceDatasourceProperties": {"class": "oneof", "oneof": "gcp_resource_properties"}
         },
-        "unmatched": ["filestoreInstanceDatasourceProperties", "netappVolumeDatasourceProperties"]
+        "unmatched": ["filestoreInstanceDatasourceProperties", "netappVolumeDatasourceProperties"],
+        "oneofs": {
+          "gcp_resource_properties": ["computeInstanceDatasourceProperties", "cloudSqlInstanceDatasourceProperties", "alloyDbClusterDatasourceProperties", "diskDatasourceProperties"]
+        }
       },
       "DataSourceGcpResourceInfo": {
         "message": "google.cloud.backupdr.v1.DataSourceGcpResourceInfo",
@@ -641,7 +676,10 @@
           "location": {"class": "scalar"},
           "cloudSqlInstanceProperties": {"class": "oneof", "oneof": "resource_properties"}
         },
-        "unmatched": ["alloyDbClusterProperties", "filestoreInstanceProperties", "netappVolumeProperties"]
+        "unmatched": ["alloyDbClusterProperties", "filestoreInstanceProperties", "netappVolumeProperties"],
+        "oneofs": {
+          "resource_properties": ["cloudSqlInstanceProperties"]
+        }
       },
       "DataSourceReference": {
         "message": "google.cloud.backupdr.v1.DataSourceReference",
@@ -890,7 +928,10 @@
           "requestId": {"class": "scalar"},
           "cloudSqlInstanceInitializationConfig": {"class": "oneof", "oneof": "initialization_config"}
         },
-        "unmatched": ["backupPlanLocation", "serviceAgentOnly", "validateOnly"]
+        "unmatched": ["backupPlanLocation", "serviceAgentOnly", "validateOnly"],
+        "oneofs": {
+          "initialization_config": ["cloudSqlInstanceInitializationConfig"]
+        }
       },
       "InitiateBackupRequest": {
         "message": null,
@@ -1119,6 +1160,9 @@
         "message": "google.cloud.backupdr.v1.MatchingCondition",
         "members": {
           "labelCondition": {"class": "oneof", "oneof": "condition"}
+        },
+        "oneofs": {
+          "condition": ["labelCondition"]
         }
       },
       "Metadata": {
@@ -1191,6 +1235,9 @@
           "done": {"class": "scalar"},
           "error": {"class": "oneof", "oneof": "result"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "PitrSettings": {
@@ -1221,6 +1268,9 @@
         "members": {
           "cloudRunJob": {"class": "oneof", "oneof": "post_restore_action"},
           "timeout": {"class": "message", "wkt": "Duration"}
+        },
+        "oneofs": {
+          "post_restore_action": ["cloudRunJob"]
         }
       },
       "PostRestorePhaseInfo": {
@@ -1232,6 +1282,9 @@
           "postRestoreConfig": {"class": "message"},
           "phaseState": {"class": "enum", "zero": "PHASE_STATE_UNSPECIFIED"},
           "startTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "result": ["cloudRunExecution"]
         }
       },
       "PreRestoreConfig": {
@@ -1239,6 +1292,9 @@
         "members": {
           "timeout": {"class": "message", "wkt": "Duration"},
           "cloudRunJob": {"class": "oneof", "oneof": "pre_restore_action"}
+        },
+        "oneofs": {
+          "pre_restore_action": ["cloudRunJob"]
         }
       },
       "PreRestorePhaseInfo": {
@@ -1250,6 +1306,9 @@
           "startTime": {"class": "message", "wkt": "Timestamp"},
           "phaseState": {"class": "enum", "zero": "PHASE_STATE_UNSPECIFIED"},
           "error": {"class": "message"}
+        },
+        "oneofs": {
+          "result": ["cloudRunExecution"]
         }
       },
       "PreparePhaseInfo": {
@@ -1302,6 +1361,10 @@
           "requestId": {"class": "scalar"},
           "diskTargetEnvironment": {"class": "oneof", "oneof": "target_environment"},
           "computeInstanceTargetEnvironment": {"class": "oneof", "oneof": "target_environment"}
+        },
+        "oneofs": {
+          "target_environment": ["computeInstanceTargetEnvironment", "diskTargetEnvironment", "regionDiskTargetEnvironment"],
+          "instance_properties": ["computeInstanceRestoreProperties", "diskRestoreProperties"]
         }
       },
       "RestoreBackupResponse": {
@@ -1397,6 +1460,9 @@
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "triggerSummary": {"class": "message"},
           "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "association": ["restoreTemplate"]
         }
       },
       "RuleConfigInfo": {
@@ -1490,6 +1556,9 @@
         "message": "google.cloud.backupdr.v1.TargetResource",
         "members": {
           "gcpResource": {"class": "oneof", "oneof": "target_resource_info"}
+        },
+        "oneofs": {
+          "target_resource_info": ["gcpResource"]
         }
       },
       "TestIamPermissionsRequest": {
@@ -1542,6 +1611,9 @@
         "members": {
           "timeout": {"class": "message", "wkt": "Duration"},
           "cloudRunJob": {"class": "oneof", "oneof": "verification_action"}
+        },
+        "oneofs": {
+          "verification_action": ["cloudRunJob"]
         }
       },
       "VerificationPhaseInfo": {
@@ -1553,6 +1625,9 @@
           "error": {"class": "message"},
           "verificationConfig": {"class": "message"},
           "cloudRunExecution": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["cloudRunExecution"]
         }
       },
       "VerificationSummary": {

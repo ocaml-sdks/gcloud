@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of dialogflow:v3 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of dialogflow:v3 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.dialogflow.cx.v3"
@@ -16,6 +16,9 @@
           "flowInvocation": {"class": "oneof", "oneof": "action"},
           "playbookTransition": {"class": "oneof", "oneof": "action"},
           "userUtterance": {"class": "oneof", "oneof": "action"}
+        },
+        "oneofs": {
+          "action": ["userUtterance", "agentUtterance", "toolUse", "playbookInvocation", "flowInvocation", "playbookTransition", "flowTransition"]
         }
       },
       "GoogleCloudDialogflowCxV3AdvancedSettings": {
@@ -81,6 +84,9 @@
           "enableStackdriverLogging": {"class": "scalar"},
           "satisfiesPzs": {"class": "optional"},
           "speechToTextSettings": {"class": "message"}
+        },
+        "oneofs": {
+          "session_entry_resource": ["startFlow", "startPlaybook"]
         }
       },
       "GoogleCloudDialogflowCxV3AgentAnswerFeedbackSettings": {
@@ -107,6 +113,9 @@
         "message": "google.cloud.dialogflow.cx.v3.Agent.GitIntegrationSettings",
         "members": {
           "githubSettings": {"class": "oneof", "oneof": "git_settings"}
+        },
+        "oneofs": {
+          "git_settings": ["githubSettings"]
         }
       },
       "GoogleCloudDialogflowCxV3AgentGitIntegrationSettingsGithubSettings": {
@@ -236,6 +245,9 @@
           "transitionCoverage": {"class": "oneof", "oneof": "coverage_type"},
           "intentCoverage": {"class": "oneof", "oneof": "coverage_type"},
           "agent": {"class": "scalar"}
+        },
+        "oneofs": {
+          "coverage_type": ["intentCoverage", "transitionCoverage", "routeGroupCoverage"]
         }
       },
       "GoogleCloudDialogflowCxV3Changelog": {
@@ -526,6 +538,9 @@
           "name": {"class": "scalar"},
           "targetPage": {"class": "oneof", "oneof": "target"},
           "targetPlaybook": {"class": "oneof", "oneof": "target"}
+        },
+        "oneofs": {
+          "target": ["targetPage", "targetFlow", "targetPlaybook"]
         }
       },
       "GoogleCloudDialogflowCxV3EventInput": {
@@ -575,6 +590,9 @@
         "members": {
           "condition": {"class": "scalar"},
           "versionVariants": {"class": "oneof", "oneof": "variants"}
+        },
+        "oneofs": {
+          "variants": ["versionVariants"]
         }
       },
       "GoogleCloudDialogflowCxV3ExperimentResult": {
@@ -601,6 +619,9 @@
           "confidenceInterval": {"class": "message"},
           "ratio": {"class": "oneof", "oneof": "value"},
           "type": {"class": "enum", "zero": "METRIC_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "value": ["ratio", "count"]
         }
       },
       "GoogleCloudDialogflowCxV3ExperimentResultVersionMetrics": {
@@ -634,6 +655,9 @@
           "agentUri": {"class": "oneof", "oneof": "agent"},
           "agentContent": {"class": "oneof", "oneof": "agent"},
           "commitSha": {"class": "oneof", "oneof": "agent"}
+        },
+        "oneofs": {
+          "agent": ["agentUri", "agentContent", "commitSha"]
         }
       },
       "GoogleCloudDialogflowCxV3ExportEntityTypesRequest": {
@@ -644,6 +668,9 @@
           "dataFormat": {"class": "enum", "zero": "DATA_FORMAT_UNSPECIFIED"},
           "entityTypesUri": {"class": "oneof", "oneof": "destination"},
           "entityTypesContentInline": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["entityTypesUri", "entityTypesContentInline"]
         }
       },
       "GoogleCloudDialogflowCxV3ExportEntityTypesResponse": {
@@ -651,6 +678,9 @@
         "members": {
           "entityTypesContent": {"class": "oneof", "oneof": "exported_entity_types"},
           "entityTypesUri": {"class": "oneof", "oneof": "exported_entity_types"}
+        },
+        "oneofs": {
+          "exported_entity_types": ["entityTypesUri", "entityTypesContent"]
         }
       },
       "GoogleCloudDialogflowCxV3ExportFlowRequest": {
@@ -665,6 +695,9 @@
         "members": {
           "flowUri": {"class": "oneof", "oneof": "flow"},
           "flowContent": {"class": "oneof", "oneof": "flow"}
+        },
+        "oneofs": {
+          "flow": ["flowUri", "flowContent"]
         }
       },
       "GoogleCloudDialogflowCxV3ExportIntentsRequest": {
@@ -674,6 +707,9 @@
           "dataFormat": {"class": "enum", "zero": "DATA_FORMAT_UNSPECIFIED"},
           "intentsContentInline": {"class": "oneof", "oneof": "destination"},
           "intentsUri": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["intentsUri", "intentsContentInline"]
         }
       },
       "GoogleCloudDialogflowCxV3ExportIntentsResponse": {
@@ -681,6 +717,9 @@
         "members": {
           "intentsContent": {"class": "oneof", "oneof": "intents"},
           "intentsUri": {"class": "oneof", "oneof": "intents"}
+        },
+        "oneofs": {
+          "intents": ["intentsUri", "intentsContent"]
         }
       },
       "GoogleCloudDialogflowCxV3ExportPlaybookRequest": {
@@ -696,6 +735,9 @@
           "dataFormat": {"class": "enum", "zero": "DATA_FORMAT_UNSPECIFIED"},
           "gcsUri": {"class": "oneof", "oneof": "destination"},
           "filter": {"class": "scalar"}
+        },
+        "oneofs": {
+          "destination": ["gcsUri"]
         }
       },
       "GoogleCloudDialogflowCxV3ExportTestCasesResponse": {
@@ -703,6 +745,9 @@
         "members": {
           "gcsUri": {"class": "oneof", "oneof": "destination"},
           "content": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsUri", "content"]
         }
       },
       "GoogleCloudDialogflowCxV3FilterSpecs": {
@@ -849,6 +894,9 @@
         "members": {
           "additionalCases": {"class": "oneof", "oneof": "cases_or_message"},
           "message": {"class": "oneof", "oneof": "cases_or_message"}
+        },
+        "oneofs": {
+          "cases_or_message": ["message", "additionalCases"]
         }
       },
       "GoogleCloudDialogflowCxV3FulfillmentGeneratorSettings": {
@@ -941,6 +989,9 @@
         "members": {
           "eventHandler": {"class": "oneof", "oneof": "handler"},
           "lifecycleHandler": {"class": "oneof", "oneof": "handler"}
+        },
+        "oneofs": {
+          "handler": ["eventHandler", "lifecycleHandler"]
         }
       },
       "GoogleCloudDialogflowCxV3HandlerEventHandler": {
@@ -966,6 +1017,9 @@
           "mergeOption": {"class": "enum", "zero": "MERGE_OPTION_UNSPECIFIED"},
           "entityTypesContent": {"class": "oneof", "oneof": "entity_types"},
           "entityTypesUri": {"class": "oneof", "oneof": "entity_types"}
+        },
+        "oneofs": {
+          "entity_types": ["entityTypesUri", "entityTypesContent"]
         }
       },
       "GoogleCloudDialogflowCxV3ImportEntityTypesResponse": {
@@ -989,6 +1043,9 @@
           "flowContent": {"class": "oneof", "oneof": "flow"},
           "importOption": {"class": "enum", "zero": "IMPORT_OPTION_UNSPECIFIED"},
           "flowImportStrategy": {"class": "message"}
+        },
+        "oneofs": {
+          "flow": ["flowUri", "flowContent"]
         }
       },
       "GoogleCloudDialogflowCxV3ImportFlowResponse": {
@@ -1003,6 +1060,9 @@
           "intentsContent": {"class": "oneof", "oneof": "intents"},
           "mergeOption": {"class": "enum", "zero": "MERGE_OPTION_UNSPECIFIED"},
           "intentsUri": {"class": "oneof", "oneof": "intents"}
+        },
+        "oneofs": {
+          "intents": ["intentsUri", "intentsContent"]
         }
       },
       "GoogleCloudDialogflowCxV3ImportIntentsResponse": {
@@ -1025,6 +1085,9 @@
           "playbookUri": {"class": "oneof", "oneof": "playbook"},
           "importStrategy": {"class": "message"},
           "playbookContent": {"class": "oneof", "oneof": "playbook"}
+        },
+        "oneofs": {
+          "playbook": ["playbookUri", "playbookContent"]
         }
       },
       "GoogleCloudDialogflowCxV3ImportTestCasesMetadata": {
@@ -1038,6 +1101,9 @@
         "members": {
           "gcsUri": {"class": "oneof", "oneof": "source"},
           "content": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["gcsUri", "content"]
         }
       },
       "GoogleCloudDialogflowCxV3ImportTestCasesResponse": {
@@ -1145,6 +1211,9 @@
           "targetFlow": {"class": "oneof", "oneof": "target"},
           "enabled": {"class": "scalar"},
           "targetPage": {"class": "oneof", "oneof": "target"}
+        },
+        "oneofs": {
+          "target": ["targetPage", "targetFlow"]
         }
       },
       "GoogleCloudDialogflowCxV3LanguageInfo": {
@@ -1364,6 +1433,9 @@
           "text": {"class": "oneof", "oneof": "query"},
           "currentPage": {"class": "message"},
           "transcript": {"class": "oneof", "oneof": "query"}
+        },
+        "oneofs": {
+          "query": ["text", "triggerIntent", "transcript", "triggerEvent"]
         }
       },
       "GoogleCloudDialogflowCxV3NluSettings": {
@@ -1500,6 +1572,9 @@
         "members": {
           "steps": {"class": "repeated"},
           "text": {"class": "oneof", "oneof": "instruction"}
+        },
+        "oneofs": {
+          "instruction": ["text"]
         }
       },
       "GoogleCloudDialogflowCxV3PlaybookTraceMetadata": {
@@ -1536,6 +1611,9 @@
           "dtmf": {"class": "oneof", "oneof": "input"},
           "languageCode": {"class": "scalar"},
           "intent": {"class": "oneof", "oneof": "input"}
+        },
+        "oneofs": {
+          "input": ["text", "intent", "audio", "event", "dtmf", "toolCallResult"]
         }
       },
       "GoogleCloudDialogflowCxV3QueryParameters": {
@@ -1585,6 +1663,9 @@
           "transcript": {"class": "oneof", "oneof": "query"},
           "languageCode": {"class": "scalar"},
           "advancedSettings": {"class": "message"}
+        },
+        "oneofs": {
+          "query": ["text", "triggerIntent", "transcript", "triggerEvent", "dtmf"]
         }
       },
       "GoogleCloudDialogflowCxV3ResourceName": {
@@ -1610,6 +1691,9 @@
           "payload": {"class": "oneof", "wkt": "Struct", "oneof": "message"},
           "responseType": {"class": "enum", "zero": "RESPONSE_TYPE_UNSPECIFIED"},
           "playAudio": {"class": "oneof", "oneof": "message"}
+        },
+        "oneofs": {
+          "message": ["text", "payload", "conversationSuccess", "outputAudioText", "liveAgentHandoff", "endInteraction", "playAudio", "mixedAudio", "telephonyTransferCall", "knowledgeInfoCard", "toolCall"]
         }
       },
       "GoogleCloudDialogflowCxV3ResponseMessageConversationSuccess": {
@@ -1636,6 +1720,9 @@
           "allowPlaybackInterruption": {"class": "scalar"},
           "audio": {"class": "oneof", "oneof": "content"},
           "uri": {"class": "oneof", "oneof": "content"}
+        },
+        "oneofs": {
+          "content": ["audio", "uri"]
         }
       },
       "GoogleCloudDialogflowCxV3ResponseMessageOutputAudioText": {
@@ -1644,6 +1731,9 @@
           "ssml": {"class": "oneof", "oneof": "source"},
           "allowPlaybackInterruption": {"class": "scalar"},
           "text": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["text", "ssml"]
         }
       },
       "GoogleCloudDialogflowCxV3ResponseMessagePlayAudio": {
@@ -1657,6 +1747,9 @@
         "message": "google.cloud.dialogflow.cx.v3.ResponseMessage.TelephonyTransferCall",
         "members": {
           "phoneNumber": {"class": "oneof", "oneof": "endpoint"}
+        },
+        "oneofs": {
+          "endpoint": ["phoneNumber"]
         }
       },
       "GoogleCloudDialogflowCxV3ResponseMessageText": {
@@ -1673,6 +1766,9 @@
           "restoreOption": {"class": "enum", "zero": "RESTORE_OPTION_UNSPECIFIED"},
           "gitSource": {"class": "oneof", "oneof": "agent"},
           "agentContent": {"class": "oneof", "oneof": "agent"}
+        },
+        "oneofs": {
+          "agent": ["agentUri", "agentContent", "gitSource"]
         }
       },
       "GoogleCloudDialogflowCxV3RestoreAgentRequestGitSource": {
@@ -1798,6 +1894,9 @@
           "audioExportSettings": {"class": "message"},
           "displayName": {"class": "scalar"},
           "retentionStrategy": {"class": "oneof", "oneof": "data_retention", "zero": "RETENTION_STRATEGY_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "data_retention": ["retentionWindowDays", "retentionStrategy"]
         }
       },
       "GoogleCloudDialogflowCxV3SecuritySettingsAudioExportSettings": {
@@ -1943,6 +2042,9 @@
           "openApiSpec": {"class": "oneof", "oneof": "specification"},
           "functionSpec": {"class": "oneof", "oneof": "specification"},
           "toolType": {"class": "enum", "zero": "TOOL_TYPE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "specification": ["openApiSpec", "dataStoreSpec", "functionSpec"]
         }
       },
       "GoogleCloudDialogflowCxV3ToolAuthentication": {
@@ -1953,6 +2055,9 @@
           "apiKeyConfig": {"class": "oneof", "oneof": "auth_config"},
           "serviceAccountAuthConfig": {"class": "oneof", "oneof": "auth_config"},
           "serviceAgentAuthConfig": {"class": "oneof", "oneof": "auth_config"}
+        },
+        "oneofs": {
+          "auth_config": ["apiKeyConfig", "oauthConfig", "serviceAgentAuthConfig", "bearerTokenConfig", "serviceAccountAuthConfig"]
         }
       },
       "GoogleCloudDialogflowCxV3ToolAuthenticationApiKeyConfig": {
@@ -2009,6 +2114,9 @@
           "outputParameters": {"class": "oneof", "wkt": "Struct", "oneof": "result"},
           "tool": {"class": "scalar"},
           "error": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "outputParameters"]
         }
       },
       "GoogleCloudDialogflowCxV3ToolCallResultError": {
@@ -2038,6 +2146,9 @@
           "textSchema": {"class": "oneof", "oneof": "schema"},
           "serviceDirectoryConfig": {"class": "message"},
           "tlsConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "schema": ["textSchema"]
         }
       },
       "GoogleCloudDialogflowCxV3ToolServiceDirectoryConfig": {
@@ -2091,6 +2202,9 @@
           "startTime": {"class": "message", "wkt": "Timestamp"},
           "speechProcessingMetadata": {"class": "oneof", "oneof": "trace_metadata"},
           "endState": {"class": "enum", "zero": "OUTPUT_STATE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "trace_metadata": ["playbookTraceMetadata", "flowTraceMetadata", "speechProcessingMetadata"]
         }
       },
       "GoogleCloudDialogflowCxV3TransitionCoverage": {
@@ -2109,6 +2223,9 @@
           "source": {"class": "message"},
           "target": {"class": "message"},
           "transitionRoute": {"class": "oneof", "oneof": "detail"}
+        },
+        "oneofs": {
+          "detail": ["transitionRoute", "eventHandler"]
         }
       },
       "GoogleCloudDialogflowCxV3TransitionCoverageTransitionNode": {
@@ -2116,6 +2233,9 @@
         "members": {
           "page": {"class": "oneof", "oneof": "kind"},
           "flow": {"class": "oneof", "oneof": "kind"}
+        },
+        "oneofs": {
+          "kind": ["page", "flow"]
         }
       },
       "GoogleCloudDialogflowCxV3TransitionRoute": {
@@ -2128,6 +2248,9 @@
           "intent": {"class": "scalar"},
           "triggerFulfillment": {"class": "message"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "target": ["targetPage", "targetFlow"]
         }
       },
       "GoogleCloudDialogflowCxV3TransitionRouteGroup": {
@@ -2169,6 +2292,9 @@
         "members": {
           "inlineSchema": {"class": "oneof", "oneof": "schema"},
           "schemaReference": {"class": "oneof", "oneof": "schema"}
+        },
+        "oneofs": {
+          "schema": ["inlineSchema", "schemaReference"]
         }
       },
       "GoogleCloudDialogflowCxV3TypeSchemaSchemaReference": {
@@ -2211,6 +2337,9 @@
         "members": {
           "updateTime": {"class": "message", "wkt": "Timestamp"},
           "versionVariants": {"class": "oneof", "oneof": "variants"}
+        },
+        "oneofs": {
+          "variants": ["versionVariants"]
         }
       },
       "GoogleCloudDialogflowCxV3Version": {
@@ -2254,6 +2383,9 @@
           "disabled": {"class": "scalar"},
           "name": {"class": "scalar"},
           "genericWebService": {"class": "oneof", "oneof": "webhook"}
+        },
+        "oneofs": {
+          "webhook": ["genericWebService", "serviceDirectory"]
         }
       },
       "GoogleCloudDialogflowCxV3WebhookGenericWebService": {
@@ -2315,6 +2447,9 @@
           "pageInfo": {"class": "message"},
           "fulfillmentInfo": {"class": "message"},
           "sessionInfo": {"class": "message"}
+        },
+        "oneofs": {
+          "query": ["text", "triggerIntent", "transcript", "triggerEvent", "dtmfDigits"]
         }
       },
       "GoogleCloudDialogflowCxV3WebhookRequestFulfillmentInfo": {
@@ -2355,6 +2490,9 @@
           "pageInfo": {"class": "message"},
           "fulfillmentResponse": {"class": "message"},
           "sessionInfo": {"class": "message"}
+        },
+        "oneofs": {
+          "transition": ["targetPage", "targetFlow"]
         }
       },
       "GoogleCloudDialogflowCxV3WebhookResponseFulfillmentResponse": {
@@ -2549,6 +2687,9 @@
           "targetPlaybook": {"class": "oneof", "oneof": "target"},
           "triggerFulfillment": {"class": "message"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "target": ["targetPage", "targetFlow", "targetPlaybook"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1EventInput": {
@@ -2563,6 +2704,9 @@
           "commitSha": {"class": "oneof", "oneof": "agent"},
           "agentUri": {"class": "oneof", "oneof": "agent"},
           "agentContent": {"class": "oneof", "oneof": "agent"}
+        },
+        "oneofs": {
+          "agent": ["agentUri", "agentContent", "commitSha"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1ExportEntityTypesResponse": {
@@ -2570,6 +2714,9 @@
         "members": {
           "entityTypesContent": {"class": "oneof", "oneof": "exported_entity_types"},
           "entityTypesUri": {"class": "oneof", "oneof": "exported_entity_types"}
+        },
+        "oneofs": {
+          "exported_entity_types": ["entityTypesUri", "entityTypesContent"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1ExportFlowResponse": {
@@ -2577,6 +2724,9 @@
         "members": {
           "flowUri": {"class": "oneof", "oneof": "flow"},
           "flowContent": {"class": "oneof", "oneof": "flow"}
+        },
+        "oneofs": {
+          "flow": ["flowUri", "flowContent"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1ExportIntentsResponse": {
@@ -2584,6 +2734,9 @@
         "members": {
           "intentsContent": {"class": "oneof", "oneof": "intents"},
           "intentsUri": {"class": "oneof", "oneof": "intents"}
+        },
+        "oneofs": {
+          "intents": ["intentsUri", "intentsContent"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1ExportTestCasesResponse": {
@@ -2591,6 +2744,9 @@
         "members": {
           "content": {"class": "oneof", "oneof": "destination"},
           "gcsUri": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsUri", "content"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1Form": {
@@ -2652,6 +2808,9 @@
         "members": {
           "additionalCases": {"class": "oneof", "oneof": "cases_or_message"},
           "message": {"class": "oneof", "oneof": "cases_or_message"}
+        },
+        "oneofs": {
+          "cases_or_message": ["message", "additionalCases"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1FulfillmentGeneratorSettings": {
@@ -2793,6 +2952,9 @@
           "enabled": {"class": "scalar"},
           "targetPage": {"class": "oneof", "oneof": "target"},
           "targetFlow": {"class": "oneof", "oneof": "target"}
+        },
+        "oneofs": {
+          "target": ["targetPage", "targetFlow"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1LanguageInfo": {
@@ -2852,6 +3014,9 @@
           "intent": {"class": "oneof", "oneof": "input"},
           "dtmf": {"class": "oneof", "oneof": "input"},
           "audio": {"class": "oneof", "oneof": "input"}
+        },
+        "oneofs": {
+          "input": ["text", "intent", "audio", "event", "dtmf", "toolCallResult"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1ResponseMessage": {
@@ -2869,6 +3034,9 @@
           "channel": {"class": "scalar"},
           "telephonyTransferCall": {"class": "oneof", "oneof": "message"},
           "knowledgeInfoCard": {"class": "oneof", "oneof": "message"}
+        },
+        "oneofs": {
+          "message": ["text", "payload", "conversationSuccess", "outputAudioText", "liveAgentHandoff", "endInteraction", "playAudio", "mixedAudio", "telephonyTransferCall", "knowledgeInfoCard", "toolCall"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1ResponseMessageConversationSuccess": {
@@ -2895,6 +3063,9 @@
           "uri": {"class": "oneof", "oneof": "content"},
           "audio": {"class": "oneof", "oneof": "content"},
           "allowPlaybackInterruption": {"class": "scalar"}
+        },
+        "oneofs": {
+          "content": ["audio", "uri"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1ResponseMessageOutputAudioText": {
@@ -2903,6 +3074,9 @@
           "allowPlaybackInterruption": {"class": "scalar"},
           "ssml": {"class": "oneof", "oneof": "source"},
           "text": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["text", "ssml"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1ResponseMessagePlayAudio": {
@@ -2916,6 +3090,9 @@
         "message": "google.cloud.dialogflow.cx.v3beta1.ResponseMessage.TelephonyTransferCall",
         "members": {
           "phoneNumber": {"class": "oneof", "oneof": "endpoint"}
+        },
+        "oneofs": {
+          "endpoint": ["phoneNumber"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1ResponseMessageText": {
@@ -3024,6 +3201,9 @@
           "outputParameters": {"class": "oneof", "wkt": "Struct", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"},
           "action": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "outputParameters"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1ToolCallResultError": {
@@ -3042,6 +3222,9 @@
           "condition": {"class": "scalar"},
           "triggerFulfillment": {"class": "message"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "target": ["targetPage", "targetFlow"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1TurnSignals": {
@@ -3057,6 +3240,9 @@
           "name": {"class": "scalar"},
           "genericWebService": {"class": "oneof", "oneof": "webhook"},
           "serviceDirectory": {"class": "oneof", "oneof": "webhook"}
+        },
+        "oneofs": {
+          "webhook": ["genericWebService", "serviceDirectory"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1WebhookGenericWebService": {
@@ -3118,6 +3304,9 @@
           "text": {"class": "oneof", "oneof": "query"},
           "dtmfDigits": {"class": "oneof", "oneof": "query"},
           "intentInfo": {"class": "message"}
+        },
+        "oneofs": {
+          "query": ["text", "triggerIntent", "transcript", "triggerEvent", "dtmfDigits"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1WebhookRequestFulfillmentInfo": {
@@ -3158,6 +3347,9 @@
           "fulfillmentResponse": {"class": "message"},
           "targetFlow": {"class": "oneof", "oneof": "transition"},
           "targetPage": {"class": "oneof", "oneof": "transition"}
+        },
+        "oneofs": {
+          "transition": ["targetPage", "targetFlow"]
         }
       },
       "GoogleCloudDialogflowCxV3beta1WebhookResponseFulfillmentResponse": {
@@ -3334,6 +3526,9 @@
           "errorStatus": {"class": "message"},
           "newRecognitionResultPayload": {"class": "oneof", "oneof": "payload"},
           "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "payload": ["newMessagePayload", "newRecognitionResultPayload"]
         }
       },
       "GoogleCloudDialogflowV2ConversationModel": {
@@ -3349,6 +3544,9 @@
           "languageCode": {"class": "scalar"},
           "smartReplyModelMetadata": {"class": "oneof", "oneof": "model_metadata"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "model_metadata": ["articleSuggestionModelMetadata", "smartReplyModelMetadata"]
         }
       },
       "GoogleCloudDialogflowV2CreateConversationDatasetOperationMetadata": {
@@ -3429,6 +3627,9 @@
         "members": {
           "agentUri": {"class": "oneof", "oneof": "agent"},
           "agentContent": {"class": "oneof", "oneof": "agent"}
+        },
+        "oneofs": {
+          "agent": ["agentUri", "agentContent"]
         }
       },
       "GoogleCloudDialogflowV2ExportOperationMetadata": {
@@ -3491,6 +3692,9 @@
           "freeFormSuggestion": {"class": "oneof", "oneof": "suggestion"},
           "agentCoachingSuggestion": {"class": "oneof", "oneof": "suggestion"},
           "toolCallInfo": {"class": "repeated"}
+        },
+        "oneofs": {
+          "suggestion": ["freeFormSuggestion", "summarySuggestion", "agentCoachingSuggestion"]
         }
       },
       "GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo": {
@@ -3505,6 +3709,9 @@
         "members": {
           "retrievedContext": {"class": "oneof", "oneof": "chunk_type"},
           "web": {"class": "oneof", "oneof": "chunk_type"}
+        },
+        "oneofs": {
+          "chunk_type": ["web", "retrievedContext"]
         }
       },
       "GoogleCloudDialogflowV2GroundingChunkRetrievedContext": {
@@ -3668,6 +3875,9 @@
           "image": {"class": "oneof", "oneof": "message"},
           "browseCarouselCard": {"class": "oneof", "oneof": "message"},
           "mediaContent": {"class": "oneof", "oneof": "message"}
+        },
+        "oneofs": {
+          "message": ["text", "image", "quickReplies", "card", "payload", "simpleResponses", "basicCard", "suggestions", "linkOutSuggestion", "listSelect", "carouselSelect", "browseCarouselCard", "tableCard", "mediaContent"]
         }
       },
       "GoogleCloudDialogflowV2IntentMessageBasicCard": {
@@ -3801,6 +4011,9 @@
           "largeImage": {"class": "oneof", "oneof": "image"},
           "icon": {"class": "oneof", "oneof": "image"},
           "description": {"class": "scalar"}
+        },
+        "oneofs": {
+          "image": ["largeImage", "icon"]
         }
       },
       "GoogleCloudDialogflowV2IntentMessageQuickReplies": {
@@ -3928,6 +4141,9 @@
           "eventSource": {"class": "oneof", "oneof": "source"},
           "generativeSource": {"class": "oneof", "oneof": "source"},
           "answerText": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source": ["faqSource", "generativeSource", "playbookSource", "eventSource"]
         }
       },
       "GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerEventSource": {
@@ -4026,6 +4242,9 @@
           "doneTime": {"class": "message", "wkt": "Timestamp"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "exportOperationMetadata": {"class": "oneof", "oneof": "operation_metadata"}
+        },
+        "oneofs": {
+          "operation_metadata": ["exportOperationMetadata"]
         }
       },
       "GoogleCloudDialogflowV2Message": {
@@ -4088,6 +4307,9 @@
           "mixedAudio": {"class": "oneof", "oneof": "message"},
           "endInteraction": {"class": "oneof", "oneof": "message"},
           "liveAgentHandoff": {"class": "oneof", "oneof": "message"}
+        },
+        "oneofs": {
+          "message": ["text", "payload", "liveAgentHandoff", "endInteraction", "mixedAudio", "telephonyTransferCall"]
         }
       },
       "GoogleCloudDialogflowV2ResponseMessageLiveAgentHandoff": {
@@ -4108,6 +4330,9 @@
           "uri": {"class": "oneof", "oneof": "content"},
           "allowPlaybackInterruption": {"class": "scalar"},
           "audio": {"class": "oneof", "oneof": "content"}
+        },
+        "oneofs": {
+          "content": ["audio", "uri"]
         }
       },
       "GoogleCloudDialogflowV2ResponseMessageTelephonyTransferCall": {
@@ -4115,6 +4340,9 @@
         "members": {
           "phoneNumber": {"class": "oneof", "oneof": "endpoint"},
           "sipUri": {"class": "oneof", "oneof": "endpoint"}
+        },
+        "oneofs": {
+          "endpoint": ["phoneNumber", "sipUri"]
         }
       },
       "GoogleCloudDialogflowV2ResponseMessageText": {
@@ -4261,6 +4489,9 @@
           "suggestSmartRepliesResponse": {"class": "oneof", "oneof": "suggestion_response"},
           "suggestKnowledgeAssistResponse": {"class": "oneof", "oneof": "suggestion_response"},
           "generateSuggestionsResponse": {"class": "oneof", "oneof": "suggestion_response"}
+        },
+        "oneofs": {
+          "suggestion_response": ["error", "suggestArticlesResponse", "suggestKnowledgeAssistResponse", "suggestFaqAnswersResponse", "suggestSmartRepliesResponse", "generateSuggestionsResponse", "generateCompanionSuggestionsResponse"]
         }
       },
       "GoogleCloudDialogflowV2SummarySuggestion": {
@@ -4290,6 +4521,9 @@
           "toolDisplayDetails": {"class": "scalar"},
           "inputParameters": {"class": "message", "wkt": "Struct"},
           "cesToolset": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["tool", "cesTool", "cesToolset", "cesApp"]
         }
       },
       "GoogleCloudDialogflowV2ToolCallResult": {
@@ -4305,6 +4539,10 @@
           "rawContent": {"class": "oneof", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"},
           "tool": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["tool", "cesToolset", "cesTool", "cesApp"],
+          "result": ["error", "rawContent", "content"]
         }
       },
       "GoogleCloudDialogflowV2ToolCallResultError": {
@@ -4503,6 +4741,9 @@
           "conversation": {"class": "scalar"},
           "newMessagePayload": {"class": "oneof", "oneof": "payload"},
           "errorStatus": {"class": "message"}
+        },
+        "oneofs": {
+          "payload": ["newMessagePayload", "newRecognitionResultPayload"]
         }
       },
       "GoogleCloudDialogflowV2beta1DialogflowAssistAnswer": {
@@ -4511,6 +4752,9 @@
           "queryResult": {"class": "oneof", "oneof": "result"},
           "intentSuggestion": {"class": "oneof", "oneof": "result"},
           "answerRecord": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["queryResult", "intentSuggestion"]
         }
       },
       "GoogleCloudDialogflowV2beta1EncryptionSpec": {
@@ -4551,6 +4795,9 @@
         "members": {
           "agentUri": {"class": "oneof", "oneof": "agent"},
           "agentContent": {"class": "oneof", "oneof": "agent"}
+        },
+        "oneofs": {
+          "agent": ["agentUri", "agentContent"]
         }
       },
       "GoogleCloudDialogflowV2beta1ExportOperationMetadata": {
@@ -4613,6 +4860,9 @@
           "agentCoachingSuggestion": {"class": "oneof", "oneof": "suggestion"},
           "freeFormSuggestion": {"class": "oneof", "oneof": "suggestion"},
           "toolCallInfo": {"class": "repeated"}
+        },
+        "oneofs": {
+          "suggestion": ["freeFormSuggestion", "summarySuggestion", "agentCoachingSuggestion"]
         }
       },
       "GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo": {
@@ -4627,6 +4877,9 @@
         "members": {
           "web": {"class": "oneof", "oneof": "chunk_type"},
           "retrievedContext": {"class": "oneof", "oneof": "chunk_type"}
+        },
+        "oneofs": {
+          "chunk_type": ["web", "retrievedContext"]
         }
       },
       "GoogleCloudDialogflowV2beta1GroundingChunkRetrievedContext": {
@@ -4776,6 +5029,9 @@
           "image": {"class": "oneof", "oneof": "message"},
           "rbmCarouselRichCard": {"class": "oneof", "oneof": "message"},
           "telephonyPlayAudio": {"class": "oneof", "oneof": "message"}
+        },
+        "oneofs": {
+          "message": ["text", "image", "quickReplies", "card", "payload", "simpleResponses", "basicCard", "suggestions", "linkOutSuggestion", "listSelect", "carouselSelect", "telephonyPlayAudio", "telephonySynthesizeSpeech", "telephonyTransferCall", "rbmText", "rbmStandaloneRichCard", "rbmCarouselRichCard", "browseCarouselCard", "tableCard", "mediaContent"]
         }
       },
       "GoogleCloudDialogflowV2beta1IntentMessageBasicCard": {
@@ -4909,6 +5165,9 @@
           "description": {"class": "scalar"},
           "largeImage": {"class": "oneof", "oneof": "image"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "image": ["largeImage", "icon"]
         }
       },
       "GoogleCloudDialogflowV2beta1IntentMessageQuickReplies": {
@@ -4958,6 +5217,9 @@
           "dial": {"class": "oneof", "oneof": "action"},
           "openUrl": {"class": "oneof", "oneof": "action"},
           "postbackData": {"class": "scalar"}
+        },
+        "oneofs": {
+          "action": ["dial", "openUrl", "shareLocation"]
         }
       },
       "GoogleCloudDialogflowV2beta1IntentMessageRbmSuggestedActionRbmSuggestedActionDial": {
@@ -4984,6 +5246,9 @@
         "members": {
           "reply": {"class": "oneof", "oneof": "suggestion"},
           "action": {"class": "oneof", "oneof": "suggestion"}
+        },
+        "oneofs": {
+          "suggestion": ["reply", "action"]
         }
       },
       "GoogleCloudDialogflowV2beta1IntentMessageRbmText": {
@@ -5061,6 +5326,9 @@
         "members": {
           "ssml": {"class": "oneof", "oneof": "source"},
           "text": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["text", "ssml"]
         }
       },
       "GoogleCloudDialogflowV2beta1IntentMessageTelephonyTransferCall": {
@@ -5094,6 +5362,9 @@
           "displayName": {"class": "scalar"},
           "description": {"class": "scalar"},
           "intentV2": {"class": "oneof", "oneof": "intent"}
+        },
+        "oneofs": {
+          "intent": ["intentV2"]
         }
       },
       "GoogleCloudDialogflowV2beta1IntentTrainingPhrase": {
@@ -5154,6 +5425,9 @@
           "generativeSource": {"class": "oneof", "oneof": "source"},
           "playbookSource": {"class": "oneof", "oneof": "source"},
           "faqSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["faqSource", "generativeSource", "playbookSource", "eventSource"]
         }
       },
       "GoogleCloudDialogflowV2beta1KnowledgeAssistAnswerKnowledgeAnswerEventSource": {
@@ -5252,6 +5526,9 @@
           "exportOperationMetadata": {"class": "oneof", "oneof": "operation_metadata"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "doneTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "operation_metadata": ["exportOperationMetadata"]
         }
       },
       "GoogleCloudDialogflowV2beta1Message": {
@@ -5315,6 +5592,9 @@
           "payload": {"class": "oneof", "wkt": "Struct", "oneof": "message"},
           "text": {"class": "oneof", "oneof": "message"},
           "mixedAudio": {"class": "oneof", "oneof": "message"}
+        },
+        "oneofs": {
+          "message": ["text", "payload", "liveAgentHandoff", "endInteraction", "mixedAudio", "telephonyTransferCall"]
         }
       },
       "GoogleCloudDialogflowV2beta1ResponseMessageLiveAgentHandoff": {
@@ -5335,6 +5615,9 @@
           "uri": {"class": "oneof", "oneof": "content"},
           "audio": {"class": "oneof", "oneof": "content"},
           "allowPlaybackInterruption": {"class": "scalar"}
+        },
+        "oneofs": {
+          "content": ["audio", "uri"]
         }
       },
       "GoogleCloudDialogflowV2beta1ResponseMessageTelephonyTransferCall": {
@@ -5342,6 +5625,9 @@
         "members": {
           "sipUri": {"class": "oneof", "oneof": "endpoint"},
           "phoneNumber": {"class": "oneof", "oneof": "endpoint"}
+        },
+        "oneofs": {
+          "endpoint": ["phoneNumber", "sipUri"]
         }
       },
       "GoogleCloudDialogflowV2beta1ResponseMessageText": {
@@ -5494,6 +5780,9 @@
           "generateCompanionSuggestionsResponse": {"class": "oneof", "oneof": "suggestion_response"},
           "suggestDialogflowAssistsResponse": {"class": "oneof", "oneof": "suggestion_response"},
           "suggestFaqAnswersResponse": {"class": "oneof", "oneof": "suggestion_response"}
+        },
+        "oneofs": {
+          "suggestion_response": ["error", "suggestArticlesResponse", "suggestKnowledgeAssistResponse", "suggestFaqAnswersResponse", "suggestSmartRepliesResponse", "suggestDialogflowAssistsResponse", "suggestEntityExtractionResponse", "generateSuggestionsResponse", "generateCompanionSuggestionsResponse"]
         }
       },
       "GoogleCloudDialogflowV2beta1SummarySuggestion": {
@@ -5529,6 +5818,9 @@
           "cesApp": {"class": "oneof", "oneof": "source"},
           "toolDisplayDetails": {"class": "scalar"},
           "tool": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["tool", "cesTool", "cesToolset", "cesApp"]
         }
       },
       "GoogleCloudDialogflowV2beta1ToolCallResult": {
@@ -5544,6 +5836,10 @@
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "rawContent": {"class": "oneof", "oneof": "result"},
           "answerRecord": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source": ["tool", "cesTool", "cesToolset", "cesApp"],
+          "result": ["error", "rawContent", "content"]
         }
       },
       "GoogleCloudDialogflowV2beta1ToolCallResultError": {
@@ -5625,6 +5921,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleRpcStatus": {

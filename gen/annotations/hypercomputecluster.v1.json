@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of hypercomputecluster:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of hypercomputecluster:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.hypercomputecluster.v1"
@@ -62,6 +62,9 @@
           "newReservedInstances": {"class": "oneof", "oneof": "config"},
           "newFlexStartInstances": {"class": "oneof", "oneof": "config"},
           "newOnDemandInstances": {"class": "oneof", "oneof": "config"}
+        },
+        "oneofs": {
+          "config": ["newOnDemandInstances", "newSpotInstances", "newReservedInstances", "newFlexStartInstances"]
         }
       },
       "CreateFilestoreInstance": {
@@ -238,6 +241,9 @@
         "members": {
           "config": {"class": "message"},
           "network": {"class": "oneof", "oneof": "reference"}
+        },
+        "oneofs": {
+          "reference": ["network"]
         }
       },
       "NetworkResourceConfig": {
@@ -245,6 +251,9 @@
         "members": {
           "existingNetwork": {"class": "oneof", "oneof": "config"},
           "newNetwork": {"class": "oneof", "oneof": "config"}
+        },
+        "oneofs": {
+          "config": ["newNetwork", "existingNetwork"]
         }
       },
       "NewBucketConfig": {
@@ -254,6 +263,9 @@
           "storageClass": {"class": "oneof", "oneof": "option", "zero": "STORAGE_CLASS_UNSPECIFIED"},
           "autoclass": {"class": "oneof", "oneof": "option"},
           "hierarchicalNamespace": {"class": "message"}
+        },
+        "oneofs": {
+          "option": ["autoclass", "storageClass"]
         }
       },
       "NewFilestoreConfig": {
@@ -302,6 +314,9 @@
         "message": "google.cloud.hypercomputecluster.v1.NewReservedInstancesConfig",
         "members": {
           "reservation": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["reservation"]
         }
       },
       "NewSpotInstancesConfig": {
@@ -320,6 +335,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "metadata": {"class": "message", "wkt": "Any"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -367,12 +385,18 @@
           "createLoginNode": {"class": "oneof", "oneof": "type"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "deleteStorageBucket": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["createNetwork", "createPrivateServiceAccess", "createFilestoreInstance", "createStorageBucket", "createLustreInstance", "createOrchestrator", "createNodeset", "createPartition", "createLoginNode", "checkClusterHealth", "updateOrchestrator", "updateNodeset", "updatePartition", "updateLoginNode", "deleteOrchestrator", "deleteNodeset", "deletePartition", "deleteLoginNode", "deleteFilestoreInstance", "deleteStorageBucket", "deleteLustreInstance", "deletePrivateServiceAccess", "deleteNetwork"]
         }
       },
       "Orchestrator": {
         "message": "google.cloud.hypercomputecluster.v1.Orchestrator",
         "members": {
           "slurm": {"class": "oneof", "oneof": "option"}
+        },
+        "oneofs": {
+          "option": ["slurm"]
         }
       },
       "ServiceAccount": {
@@ -405,7 +429,10 @@
           "computeInstance": {"class": "oneof", "oneof": "type"},
           "id": {"class": "scalar"}
         },
-        "unmatched": ["serviceAccount"]
+        "unmatched": ["serviceAccount"],
+        "oneofs": {
+          "type": ["computeInstance"]
+        }
       },
       "SlurmOrchestrator": {
         "message": "google.cloud.hypercomputecluster.v1.SlurmOrchestrator",
@@ -447,6 +474,9 @@
           "config": {"class": "message"},
           "bucket": {"class": "oneof", "oneof": "reference"},
           "filestore": {"class": "oneof", "oneof": "reference"}
+        },
+        "oneofs": {
+          "reference": ["filestore", "bucket", "lustre"]
         }
       },
       "StorageResourceConfig": {
@@ -458,6 +488,9 @@
           "newFilestore": {"class": "oneof", "oneof": "config"},
           "existingFilestore": {"class": "oneof", "oneof": "config"},
           "newLustre": {"class": "oneof", "oneof": "config"}
+        },
+        "oneofs": {
+          "config": ["newFilestore", "existingFilestore", "newBucket", "existingBucket", "newLustre", "existingLustre"]
         }
       },
       "UpdateNodeset": {

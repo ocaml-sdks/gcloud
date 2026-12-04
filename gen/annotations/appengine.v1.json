@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of appengine:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of appengine:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.appengine.v1"
@@ -198,6 +198,9 @@
         "message": "google.appengine.v1.Entrypoint",
         "members": {
           "shell": {"class": "oneof", "oneof": "command"}
+        },
+        "oneofs": {
+          "command": ["shell"]
         }
       },
       "ErrorHandler": {
@@ -447,6 +450,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"},
           "metadata": {"class": "message", "wkt": "Any"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadataV1": {
@@ -460,6 +466,9 @@
           "ephemeralMessage": {"class": "scalar"},
           "target": {"class": "scalar"},
           "insertTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "method_metadata": ["createVersionMetadata"]
         }
       },
       "OperationMetadataV1Alpha": {
@@ -477,6 +486,9 @@
           "warning": {"class": "repeated"},
           "createVersionMetadata": {"class": "oneof", "oneof": "method_metadata"},
           "target": {"class": "scalar"}
+        },
+        "oneofs": {
+          "method_metadata": ["createVersionMetadata"]
         }
       },
       "ProjectEvent": {
@@ -616,6 +628,9 @@
           "authFailAction": {"class": "enum", "zero": "AUTH_FAIL_ACTION_UNSPECIFIED"},
           "urlRegex": {"class": "scalar"},
           "login": {"class": "enum", "zero": "LOGIN_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "handler_type": ["staticFiles", "script", "apiEndpoint"]
         }
       },
       "Version": {
@@ -662,7 +677,10 @@
           "envVariables": {"class": "map"},
           "errorHandlers": {"class": "repeated"}
         },
-        "unmatched": ["appEngineBundledServices", "flexibleRuntimeSettings", "generatedCustomerMetadata", "vpcAccess"]
+        "unmatched": ["appEngineBundledServices", "flexibleRuntimeSettings", "generatedCustomerMetadata", "vpcAccess"],
+        "oneofs": {
+          "scaling": ["automaticScaling", "basicScaling", "manualScaling"]
+        }
       },
       "Volume": {
         "message": "google.appengine.v1.Volume",

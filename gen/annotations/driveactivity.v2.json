@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of driveactivity:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of driveactivity:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.apps.drive.activity.v2"
@@ -14,6 +14,9 @@
           "timeRange": {"class": "oneof", "oneof": "time"},
           "actor": {"class": "message"},
           "detail": {"class": "message"}
+        },
+        "oneofs": {
+          "time": ["timestamp", "timeRange"]
         }
       },
       "ActionDetail": {
@@ -31,6 +34,9 @@
           "create": {"class": "oneof", "oneof": "action_detail"},
           "restore": {"class": "oneof", "oneof": "action_detail"},
           "edit": {"class": "oneof", "oneof": "action_detail"}
+        },
+        "oneofs": {
+          "action_detail": ["create", "edit", "move", "rename", "delete", "restore", "permissionChange", "comment", "dlpChange", "reference", "settingsChange", "appliedLabelChange"]
         }
       },
       "Actor": {
@@ -41,6 +47,9 @@
           "impersonation": {"class": "oneof", "oneof": "type"},
           "anonymous": {"class": "oneof", "oneof": "type"},
           "user": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["user", "anonymous", "impersonation", "system", "administrator"]
         }
       },
       "ApplicationReference": {
@@ -78,6 +87,9 @@
           "suggestion": {"class": "oneof", "oneof": "type"},
           "post": {"class": "oneof", "oneof": "type"},
           "mentionedUsers": {"class": "repeated"}
+        },
+        "oneofs": {
+          "type": ["post", "assignment", "suggestion"]
         }
       },
       "ConsolidationStrategy": {
@@ -85,6 +97,9 @@
         "members": {
           "none": {"class": "oneof", "oneof": "strategy"},
           "legacy": {"class": "oneof", "oneof": "strategy"}
+        },
+        "oneofs": {
+          "strategy": ["none", "legacy"]
         }
       },
       "Copy": {
@@ -99,6 +114,9 @@
           "new": {"class": "oneof", "oneof": "origin"},
           "copy": {"class": "oneof", "oneof": "origin"},
           "upload": {"class": "oneof", "oneof": "origin"}
+        },
+        "oneofs": {
+          "origin": ["new", "upload", "copy"]
         }
       },
       "DataLeakPreventionChange": {
@@ -143,6 +161,9 @@
           "timestamp": {"class": "oneof", "wkt": "Timestamp", "oneof": "time"},
           "timeRange": {"class": "oneof", "oneof": "time"},
           "targets": {"class": "repeated"}
+        },
+        "oneofs": {
+          "time": ["timestamp", "timeRange"]
         }
       },
       "DriveFolder": {
@@ -162,6 +183,9 @@
           "name": {"class": "scalar"},
           "title": {"class": "scalar"},
           "file": {"class": "message"}
+        },
+        "oneofs": {
+          "item_type": ["driveFile", "driveFolder"]
         }
       },
       "DriveItemReference": {
@@ -173,6 +197,9 @@
           "driveFile": {"class": "oneof", "oneof": "item_type"},
           "driveFolder": {"class": "oneof", "oneof": "item_type"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "item_type": ["driveFile", "driveFolder"]
         }
       },
       "DriveReference": {
@@ -193,6 +220,9 @@
           "user": {"class": "oneof", "oneof": "value"},
           "selection": {"class": "oneof", "oneof": "value"},
           "text": {"class": "oneof", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["text", "textList", "selection", "selectionList", "integer", "user", "userList", "date"]
         }
       },
       "FieldValueChange": {
@@ -259,6 +289,9 @@
           "user": {"class": "oneof", "oneof": "owner"},
           "drive": {"class": "oneof", "oneof": "owner"},
           "domain": {"class": "message"}
+        },
+        "oneofs": {
+          "owner": ["user", "drive"]
         }
       },
       "Permission": {
@@ -270,6 +303,9 @@
           "domain": {"class": "oneof", "oneof": "scope"},
           "anyone": {"class": "oneof", "oneof": "scope"},
           "role": {"class": "enum", "zero": "ROLE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "scope": ["user", "group", "domain", "anyone"]
         }
       },
       "PermissionChange": {
@@ -294,6 +330,9 @@
           "ancestorName": {"class": "oneof", "oneof": "key"},
           "consolidationStrategy": {"class": "message"},
           "itemName": {"class": "oneof", "oneof": "key"}
+        },
+        "oneofs": {
+          "key": ["itemName", "ancestorName"]
         }
       },
       "QueryDriveActivityResponse": {
@@ -367,6 +406,9 @@
           "fileComment": {"class": "oneof", "oneof": "object"},
           "drive": {"class": "oneof", "oneof": "object"},
           "teamDrive": {"class": "message"}
+        },
+        "oneofs": {
+          "object": ["driveItem", "drive", "fileComment"]
         }
       },
       "TargetReference": {
@@ -375,6 +417,9 @@
           "driveItem": {"class": "oneof", "oneof": "object"},
           "teamDrive": {"class": "message"},
           "drive": {"class": "oneof", "oneof": "object"}
+        },
+        "oneofs": {
+          "object": ["driveItem", "drive"]
         }
       },
       "TeamDrive": {
@@ -417,6 +462,9 @@
           "knownUser": {"class": "oneof", "oneof": "type"},
           "deletedUser": {"class": "oneof", "oneof": "type"},
           "unknownUser": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["knownUser", "deletedUser", "unknownUser"]
         }
       },
       "UserList": {

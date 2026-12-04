@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of dataplex:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of dataplex:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.dataplex.v1"
@@ -25,6 +25,9 @@
           "invalidDataOrganization": {"class": "oneof", "oneof": "details"},
           "zone": {"class": "scalar"},
           "failedSecurityPolicyApply": {"class": "oneof", "oneof": "details"}
+        },
+        "oneofs": {
+          "details": ["invalidDataFormat", "incompatibleDataSchema", "invalidDataPartition", "missingData", "missingResource", "unauthorizedResource", "failedSecurityPolicyApply", "invalidDataOrganization"]
         }
       },
       "GoogleCloudDataplexV1ActionFailedSecurityPolicyApply": {
@@ -171,6 +174,9 @@
           "jsonOptions": {"class": "message"},
           "schedule": {"class": "oneof", "oneof": "trigger"},
           "excludePatterns": {"class": "repeated"}
+        },
+        "oneofs": {
+          "trigger": ["schedule"]
         }
       },
       "GoogleCloudDataplexV1AssetDiscoverySpecCsvOptions": {
@@ -306,7 +312,10 @@
           "resource": {"class": "scalar"},
           "deleteGlossaryTerm": {"class": "oneof", "oneof": "change_payload"}
         },
-        "unmatched": ["batchChangeMetadataRequest", "batchChangeMetadataResponse", "reviewerComment"]
+        "unmatched": ["batchChangeMetadataRequest", "batchChangeMetadataResponse", "reviewerComment"],
+        "oneofs": {
+          "change_payload": ["createEntry", "updateEntry", "deleteEntry", "createEntryLink", "deleteEntryLink", "createGlossary", "updateGlossary", "deleteGlossary", "createGlossaryCategory", "updateGlossaryCategory", "deleteGlossaryCategory", "createGlossaryTerm", "updateGlossaryTerm", "deleteGlossaryTerm", "dataProductAccessRequest"]
+        }
       },
       "GoogleCloudDataplexV1ContactIdentity": {
         "message": null,
@@ -410,6 +419,9 @@
         "members": {
           "storageConfig": {"class": "oneof", "oneof": "resource_config"},
           "bigqueryPublishingConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "resource_config": ["storageConfig"]
         }
       },
       "GoogleCloudDataplexV1DataDiscoverySpecBigQueryPublishingConfig": {
@@ -453,6 +465,9 @@
           "dataProductResult": {"class": "oneof", "oneof": "result"},
           "tableResult": {"class": "oneof", "oneof": "result"},
           "datasetResult": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["datasetResult", "tableResult", "dataProductResult"]
         }
       },
       "GoogleCloudDataplexV1DataDocumentationResultDataProductResult": {
@@ -593,6 +608,9 @@
         "members": {
           "serviceAccount": {"class": "optional"},
           "googleGroup": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["googleGroup"]
         }
       },
       "GoogleCloudDataplexV1DataProfileResult": {
@@ -642,6 +660,9 @@
           "doubleProfile": {"class": "oneof", "oneof": "field_info"},
           "nullRatio": {"class": "scalar"},
           "stringProfile": {"class": "oneof", "oneof": "field_info"}
+        },
+        "oneofs": {
+          "field_info": ["stringProfile", "integerProfile", "doubleProfile"]
         }
       },
       "GoogleCloudDataplexV1DataProfileResultProfileFieldProfileInfoDoubleFieldInfo": {
@@ -793,6 +814,9 @@
           "nonNullExpectation": {"class": "oneof", "oneof": "rule_type"},
           "suspended": {"class": "scalar"},
           "statisticRangeExpectation": {"class": "oneof", "oneof": "rule_type"}
+        },
+        "oneofs": {
+          "rule_type": ["rangeExpectation", "nonNullExpectation", "setExpectation", "regexExpectation", "uniquenessExpectation", "statisticRangeExpectation", "rowConditionExpectation", "tableConditionExpectation", "sqlAssertion", "templateReference"]
         }
       },
       "GoogleCloudDataplexV1DataQualityRuleDebugQuery": {
@@ -862,6 +886,9 @@
         "members": {
           "entryLinkSource": {"class": "oneof", "oneof": "source_type"},
           "entrySource": {"class": "oneof", "oneof": "source_type"}
+        },
+        "oneofs": {
+          "source_type": ["entrySource", "entryLinkSource"]
         }
       },
       "GoogleCloudDataplexV1DataQualityRuleRuleSourceRulePathElementEntryLinkSource": {
@@ -1033,6 +1060,10 @@
           "type": {"class": "enum", "zero": "DATA_SCAN_TYPE_UNSPECIFIED"},
           "data": {"class": "message"},
           "executionIdentity": {"class": "message"}
+        },
+        "oneofs": {
+          "spec": ["dataQualitySpec", "dataProfileSpec", "dataDiscoverySpec", "dataDocumentationSpec"],
+          "result": ["dataQualityResult", "dataProfileResult", "dataDiscoveryResult", "dataDocumentationResult"]
         }
       },
       "GoogleCloudDataplexV1DataScanCatalogPublishingStatus": {
@@ -1062,7 +1093,11 @@
           "dataSource": {"class": "scalar"},
           "dataQualityConfigs": {"class": "oneof", "oneof": "appliedConfigs"}
         },
-        "unmatched": ["dataDocumentation"]
+        "unmatched": ["dataDocumentation"],
+        "oneofs": {
+          "result": ["dataProfile", "dataQuality"],
+          "appliedConfigs": ["dataProfileConfigs", "dataQualityConfigs"]
+        }
       },
       "GoogleCloudDataplexV1DataScanEventDataDocumentationResult": {
         "message": null,
@@ -1123,6 +1158,9 @@
         "members": {
           "trigger": {"class": "message"},
           "field": {"class": "oneof", "oneof": "incremental"}
+        },
+        "oneofs": {
+          "incremental": ["field"]
         }
       },
       "GoogleCloudDataplexV1DataScanExecutionStatus": {
@@ -1153,6 +1191,10 @@
           "dataQualityResult": {"class": "oneof", "oneof": "result"},
           "dataProfileSpec": {"class": "oneof", "oneof": "spec"},
           "endTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "spec": ["dataQualitySpec", "dataProfileSpec", "dataDiscoverySpec", "dataDocumentationSpec"],
+          "result": ["dataQualityResult", "dataProfileResult", "dataDiscoveryResult", "dataDocumentationResult"]
         }
       },
       "GoogleCloudDataplexV1DataSource": {
@@ -1160,6 +1202,9 @@
         "members": {
           "entity": {"class": "oneof", "oneof": "source"},
           "resource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["entity", "resource"]
         }
       },
       "GoogleCloudDataplexV1DeleteEntryLinkRequest": {
@@ -1208,6 +1253,9 @@
           "message": {"class": "scalar"},
           "datascanId": {"class": "scalar"},
           "dataLocation": {"class": "scalar"}
+        },
+        "oneofs": {
+          "details": ["config", "entity", "partition", "action", "table"]
         }
       },
       "GoogleCloudDataplexV1DiscoveryEventActionDetails": {
@@ -1425,6 +1473,9 @@
           "userCredential": {"class": "oneof", "oneof": "identity"},
           "serviceAccount": {"class": "oneof", "oneof": "identity"},
           "dataplexServiceAgent": {"class": "oneof", "oneof": "identity"}
+        },
+        "oneofs": {
+          "identity": ["dataplexServiceAgent", "userCredential", "serviceAccount"]
         }
       },
       "GoogleCloudDataplexV1ExecutionIdentityServiceAccount": {
@@ -1778,6 +1829,9 @@
           "scope": {"class": "message"},
           "labels": {"class": "map"},
           "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "endpoint": ["pubsubTopic"]
         }
       },
       "GoogleCloudDataplexV1MetadataFeedFilters": {
@@ -1810,6 +1864,10 @@
           "name": {"class": "scalar"},
           "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
           "labels": {"class": "map"}
+        },
+        "oneofs": {
+          "spec": ["importSpec", "exportSpec"],
+          "result": ["importResult", "exportResult"]
         }
       },
       "GoogleCloudDataplexV1MetadataJobExportJobResult": {
@@ -1959,6 +2017,9 @@
         "message": "google.cloud.dataplex.v1.ScannedData",
         "members": {
           "incrementalField": {"class": "oneof", "oneof": "data_range"}
+        },
+        "oneofs": {
+          "data_range": ["incrementalField"]
         }
       },
       "GoogleCloudDataplexV1ScannedDataIncrementalField": {
@@ -2029,6 +2090,9 @@
           "sessionId": {"class": "scalar"},
           "eventSucceeded": {"class": "scalar"},
           "userId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "detail": ["query"]
         }
       },
       "GoogleCloudDataplexV1SessionEventQueryDetail": {
@@ -2057,6 +2121,9 @@
           "json": {"class": "oneof", "oneof": "options"},
           "format": {"class": "enum", "zero": "FORMAT_UNSPECIFIED"},
           "iceberg": {"class": "oneof", "oneof": "options"}
+        },
+        "oneofs": {
+          "options": ["csv", "json", "iceberg"]
         }
       },
       "GoogleCloudDataplexV1StorageFormatCsvOptions": {
@@ -2096,6 +2163,9 @@
           "updateTime": {"class": "message", "wkt": "Timestamp"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "triggerSpec": {"class": "message"}
+        },
+        "oneofs": {
+          "config": ["spark", "notebook"]
         }
       },
       "GoogleCloudDataplexV1TaskExecutionSpec": {
@@ -2121,6 +2191,11 @@
           "vpcNetwork": {"class": "oneof", "oneof": "network"},
           "containerImage": {"class": "oneof", "oneof": "runtime"},
           "batch": {"class": "oneof", "oneof": "resources"}
+        },
+        "oneofs": {
+          "resources": ["batch"],
+          "runtime": ["containerImage"],
+          "network": ["vpcNetwork"]
         }
       },
       "GoogleCloudDataplexV1TaskInfrastructureSpecBatchComputeResources": {
@@ -2145,6 +2220,9 @@
           "networkTags": {"class": "repeated"},
           "network": {"class": "oneof", "oneof": "network_name"},
           "subNetwork": {"class": "oneof", "oneof": "network_name"}
+        },
+        "oneofs": {
+          "network_name": ["network", "subNetwork"]
         }
       },
       "GoogleCloudDataplexV1TaskNotebookTaskConfig": {
@@ -2167,6 +2245,9 @@
           "archiveUris": {"class": "repeated"},
           "infrastructureSpec": {"class": "message"},
           "fileUris": {"class": "repeated"}
+        },
+        "oneofs": {
+          "driver": ["mainJarFileUri", "mainClass", "pythonScriptFile", "sqlScriptFile", "sqlScript"]
         }
       },
       "GoogleCloudDataplexV1TaskTriggerSpec": {
@@ -2177,6 +2258,9 @@
           "startTime": {"class": "message", "wkt": "Timestamp"},
           "disabled": {"class": "scalar"},
           "maxRetries": {"class": "scalar"}
+        },
+        "oneofs": {
+          "trigger": ["schedule"]
         }
       },
       "GoogleCloudDataplexV1Trigger": {
@@ -2185,6 +2269,9 @@
           "schedule": {"class": "oneof", "oneof": "mode"},
           "oneTime": {"class": "oneof", "oneof": "mode"},
           "onDemand": {"class": "oneof", "oneof": "mode"}
+        },
+        "oneofs": {
+          "mode": ["onDemand", "schedule", "oneTime"]
         }
       },
       "GoogleCloudDataplexV1TriggerOneTime": {
@@ -2265,6 +2352,9 @@
           "jsonOptions": {"class": "message"},
           "csvOptions": {"class": "message"},
           "includePatterns": {"class": "repeated"}
+        },
+        "oneofs": {
+          "trigger": ["schedule"]
         }
       },
       "GoogleCloudDataplexV1ZoneDiscoverySpecCsvOptions": {
@@ -2379,6 +2469,9 @@
           "name": {"class": "scalar"},
           "metadata": {"class": "message", "wkt": "Any"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleRpcStatus": {

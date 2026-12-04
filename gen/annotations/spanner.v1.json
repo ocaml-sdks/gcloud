@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of spanner:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of spanner:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.spanner.adapter.v1",
@@ -86,6 +86,10 @@
           "minProcessingUnits": {"class": "oneof", "oneof": "min_limit"},
           "minNodes": {"class": "oneof", "oneof": "min_limit"},
           "maxProcessingUnits": {"class": "oneof", "oneof": "max_limit"}
+        },
+        "oneofs": {
+          "min_limit": ["minNodes", "minProcessingUnits"],
+          "max_limit": ["maxNodes", "maxProcessingUnits"]
         }
       },
       "AutoscalingTargets": {
@@ -146,12 +150,18 @@
           "name": {"class": "scalar"},
           "retentionDuration": {"class": "message", "wkt": "Duration"},
           "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "backup_type_spec": ["fullBackupSpec", "incrementalBackupSpec"]
         }
       },
       "BackupScheduleSpec": {
         "message": "google.spanner.admin.database.v1.BackupScheduleSpec",
         "members": {
           "cronSpec": {"class": "oneof", "oneof": "schedule_spec"}
+        },
+        "oneofs": {
+          "schedule_spec": ["cronSpec"]
         }
       },
       "BatchCreateSessionsRequest": {
@@ -215,6 +225,9 @@
           "partitionEndRecord": {"class": "oneof", "oneof": "record"},
           "partitionStartRecord": {"class": "oneof", "oneof": "record"},
           "partitionEventRecord": {"class": "oneof", "oneof": "record"}
+        },
+        "oneofs": {
+          "record": ["dataChangeRecord", "heartbeatRecord", "partitionStartRecord", "partitionEndRecord", "partitionEventRecord"]
         }
       },
       "ChildLink": {
@@ -250,6 +263,9 @@
           "mutations": {"class": "repeated"},
           "requestOptions": {"class": "message"},
           "returnCommitStats": {"class": "scalar"}
+        },
+        "oneofs": {
+          "transaction": ["transactionId", "singleUseTransaction"]
         }
       },
       "CommitResponse": {
@@ -261,6 +277,9 @@
           "snapshotTimestamp": {"class": "message", "wkt": "Timestamp"},
           "isolationLevel": {"class": "enum", "zero": "ISOLATION_LEVEL_UNSPECIFIED"},
           "commitTimestamp": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "MultiplexedSessionRetry": ["precommitToken"]
         }
       },
       "CommitStats": {
@@ -471,6 +490,9 @@
         "members": {
           "includeReplicas": {"class": "oneof", "oneof": "replicas"},
           "excludeReplicas": {"class": "oneof", "oneof": "replicas"}
+        },
+        "oneofs": {
+          "replicas": ["includeReplicas", "excludeReplicas"]
         }
       },
       "EncryptionConfig": {
@@ -666,6 +688,9 @@
           "etag": {"class": "scalar"},
           "displayName": {"class": "scalar"},
           "config": {"class": "scalar"}
+        },
+        "oneofs": {
+          "compute_capacity": ["nodeCount", "processingUnits"]
         }
       },
       "InstanceReplicaSelection": {
@@ -685,6 +710,10 @@
           "startClosed": {"class": "oneof", "wkt": "ListValue", "oneof": "start_key_type"},
           "startOpen": {"class": "oneof", "wkt": "ListValue", "oneof": "start_key_type"},
           "endOpen": {"class": "oneof", "wkt": "ListValue", "oneof": "end_key_type"}
+        },
+        "oneofs": {
+          "start_key_type": ["startClosed", "startOpen"],
+          "end_key_type": ["endClosed", "endOpen"]
         }
       },
       "KeyRangeInfo": {
@@ -869,6 +898,9 @@
           "insertOrUpdate": {"class": "oneof", "oneof": "operation"},
           "replace": {"class": "oneof", "oneof": "operation"},
           "ack": {"class": "oneof", "oneof": "operation"}
+        },
+        "oneofs": {
+          "operation": ["insert", "update", "insertOrUpdate", "replace", "delete", "send", "ack"]
         }
       },
       "MutationGroup": {
@@ -885,6 +917,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "name": {"class": "scalar"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationProgress": {
@@ -1038,6 +1073,9 @@
           "maxStaleness": {"class": "oneof", "wkt": "Duration", "oneof": "timestamp_bound"},
           "readTimestamp": {"class": "oneof", "wkt": "Timestamp", "oneof": "timestamp_bound"},
           "strong": {"class": "oneof", "oneof": "timestamp_bound"}
+        },
+        "oneofs": {
+          "timestamp_bound": ["strong", "minReadTimestamp", "maxStaleness", "readTimestamp", "exactStaleness"]
         }
       },
       "ReadRequest": {
@@ -1071,6 +1109,9 @@
           "replicaSelection": {"class": "message"},
           "processingUnits": {"class": "oneof", "oneof": "compute_capacity"},
           "nodeCount": {"class": "oneof", "oneof": "compute_capacity"}
+        },
+        "oneofs": {
+          "compute_capacity": ["nodeCount", "processingUnits"]
         }
       },
       "ReplicaInfo": {
@@ -1114,6 +1155,9 @@
           "optimizeDatabaseOperationName": {"class": "scalar"},
           "sourceType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
           "cancelTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "source_info": ["backupInfo"]
         }
       },
       "RestoreDatabaseRequest": {
@@ -1122,6 +1166,9 @@
           "backup": {"class": "oneof", "oneof": "source"},
           "encryptionConfig": {"class": "message"},
           "databaseId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source": ["backup"]
         }
       },
       "RestoreInfo": {
@@ -1129,6 +1176,9 @@
         "members": {
           "sourceType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
           "backupInfo": {"class": "oneof", "oneof": "source_info"}
+        },
+        "oneofs": {
+          "source_info": ["backupInfo"]
         }
       },
       "ResultSet": {
@@ -1155,6 +1205,9 @@
           "queryStats": {"class": "message", "wkt": "Struct"},
           "rowCountExact": {"class": "oneof", "oneof": "row_count"},
           "queryPlan": {"class": "message"}
+        },
+        "oneofs": {
+          "row_count": ["rowCountExact", "rowCountLowerBound"]
         }
       },
       "RollbackRequest": {
@@ -1260,6 +1313,9 @@
           "readWrite": {"class": "oneof", "oneof": "mode"},
           "excludeTxnFromChangeStreams": {"class": "scalar"},
           "readOnly": {"class": "oneof", "oneof": "mode"}
+        },
+        "oneofs": {
+          "mode": ["readWrite", "partitionedDml", "readOnly"]
         }
       },
       "TransactionSelector": {
@@ -1268,6 +1324,9 @@
           "id": {"class": "oneof", "oneof": "selector"},
           "begin": {"class": "oneof", "oneof": "selector"},
           "singleUse": {"class": "oneof", "oneof": "selector"}
+        },
+        "oneofs": {
+          "selector": ["singleUse", "id", "begin"]
         }
       },
       "Type": {

@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of testing:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of testing:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.devtools.testing.v1"
@@ -10,6 +10,9 @@
         "message": "google.devtools.testing.v1.Account",
         "members": {
           "googleAuto": {"class": "oneof", "oneof": "account_type"}
+        },
+        "oneofs": {
+          "account_type": ["googleAuto"]
         }
       },
       "AndroidDevice": {
@@ -48,7 +51,10 @@
           "shardingOption": {"class": "message"},
           "testPackageId": {"class": "scalar"}
         },
-        "unmatched": ["instrumentInPrivateComputeCore"]
+        "unmatched": ["instrumentInPrivateComputeCore"],
+        "oneofs": {
+          "app_under_test": ["appApk", "appBundle"]
+        }
       },
       "AndroidMatrix": {
         "message": "google.devtools.testing.v1.AndroidMatrix",
@@ -95,6 +101,9 @@
           "maxDepth": {"class": "scalar"},
           "maxSteps": {"class": "scalar"},
           "roboMode": {"class": "enum", "zero": "ROBO_MODE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "app_under_test": ["appApk", "appBundle"]
         }
       },
       "AndroidRuntimeConfiguration": {
@@ -112,6 +121,9 @@
           "scenarioLabels": {"class": "repeated"},
           "appBundle": {"class": "oneof", "oneof": "app_under_test"},
           "scenarios": {"class": "repeated"}
+        },
+        "oneofs": {
+          "app_under_test": ["appApk", "appBundle"]
         }
       },
       "AndroidVersion": {
@@ -166,7 +178,10 @@
         "members": {
           "bundleLocation": {"class": "oneof", "oneof": "bundle"}
         },
-        "unmatched": ["apks"]
+        "unmatched": ["apks"],
+        "oneofs": {
+          "bundle": ["bundleLocation"]
+        }
       },
       "CancelTestMatrixResponse": {
         "message": "google.devtools.testing.v1.CancelTestMatrixResponse",
@@ -201,6 +216,9 @@
         "members": {
           "regularFile": {"class": "oneof", "oneof": "device_file"},
           "obbFile": {"class": "oneof", "oneof": "device_file"}
+        },
+        "oneofs": {
+          "device_file": ["obbFile", "regularFile"]
         }
       },
       "DeviceIpBlock": {
@@ -230,6 +248,9 @@
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "state": {"class": "enum", "zero": "SESSION_STATE_UNSPECIFIED"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "expiration": ["ttl", "expireTime"]
         }
       },
       "DirectAccessVersionInfo": {
@@ -251,6 +272,9 @@
         "members": {
           "androidDevice": {"class": "oneof", "oneof": "environment"},
           "iosDevice": {"class": "oneof", "oneof": "environment"}
+        },
+        "oneofs": {
+          "environment": ["androidDevice", "iosDevice"]
         }
       },
       "EnvironmentMatrix": {
@@ -259,6 +283,9 @@
           "androidMatrix": {"class": "oneof", "oneof": "environment_matrix"},
           "iosDeviceList": {"class": "oneof", "oneof": "environment_matrix"},
           "androidDeviceList": {"class": "oneof", "oneof": "environment_matrix"}
+        },
+        "oneofs": {
+          "environment_matrix": ["androidMatrix", "androidDeviceList", "iosDeviceList"]
         }
       },
       "EnvironmentVariable": {
@@ -272,6 +299,9 @@
         "message": "google.devtools.testing.v1.FileReference",
         "members": {
           "gcsPath": {"class": "oneof", "oneof": "file"}
+        },
+        "oneofs": {
+          "file": ["gcsPath"]
         }
       },
       "GetApkDetailsResponse": {
@@ -519,6 +549,9 @@
           "launcherActivity": {"class": "oneof", "oneof": "starting_intent"},
           "noActivity": {"class": "oneof", "oneof": "starting_intent"},
           "timeout": {"class": "message", "wkt": "Duration"}
+        },
+        "oneofs": {
+          "starting_intent": ["launcherActivity", "startActivity", "noActivity"]
         }
       },
       "Service": {
@@ -551,6 +584,9 @@
           "uniformSharding": {"class": "oneof", "oneof": "option"},
           "manualSharding": {"class": "oneof", "oneof": "option"},
           "smartSharding": {"class": "oneof", "oneof": "option"}
+        },
+        "oneofs": {
+          "option": ["uniformSharding", "manualSharding", "smartSharding"]
         }
       },
       "SmartSharding": {
@@ -588,6 +624,9 @@
           "networkConfigurationCatalog": {"class": "oneof", "oneof": "environment_catalog"},
           "deviceIpBlockCatalog": {"class": "oneof", "oneof": "environment_catalog"},
           "iosDeviceCatalog": {"class": "oneof", "oneof": "environment_catalog"}
+        },
+        "oneofs": {
+          "environment_catalog": ["androidDeviceCatalog", "iosDeviceCatalog", "networkConfigurationCatalog", "softwareCatalog", "deviceIpBlockCatalog"]
         }
       },
       "TestExecution": {
@@ -652,6 +691,10 @@
           "iosTestLoop": {"class": "oneof", "oneof": "test"},
           "iosTestSetup": {"class": "oneof", "oneof": "setup"},
           "testSetup": {"class": "oneof", "oneof": "setup"}
+        },
+        "oneofs": {
+          "setup": ["testSetup", "iosTestSetup"],
+          "test": ["androidInstrumentationTest", "androidRoboTest", "androidTestLoop", "iosXcTest", "iosTestLoop", "iosRoboTest"]
         }
       },
       "TestTargetsForShard": {

@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of redis:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of redis:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.redis.cluster.v1",
@@ -88,6 +88,9 @@
           "retention": {"class": "optional", "wkt": "Duration"},
           "automatedBackupMode": {"class": "enum", "zero": "AUTOMATED_BACKUP_MODE_UNSPECIFIED"},
           "fixedFrequencySchedule": {"class": "oneof", "oneof": "schedule"}
+        },
+        "oneofs": {
+          "schedule": ["fixedFrequencySchedule"]
         }
       },
       "AvailabilityConfiguration": {
@@ -167,6 +170,9 @@
         "members": {
           "managedServerCa": {"class": "oneof", "oneof": "server_ca"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "server_ca": ["managedServerCa"]
         }
       },
       "Cluster": {
@@ -209,7 +215,10 @@
           "rotateServerCertificate": {"class": "optional"},
           "kmsKey": {"class": "optional"}
         },
-        "unmatched": ["aclPolicyInSync", "allowFewerZonesDeployment", "availableMaintenanceVersions", "effectiveMaintenanceVersion", "labels", "maintenanceVersion", "ondemandMaintenance", "satisfiesPzi", "satisfiesPzs", "simulateMaintenanceEvent"]
+        "unmatched": ["aclPolicyInSync", "allowFewerZonesDeployment", "availableMaintenanceVersions", "effectiveMaintenanceVersion", "labels", "maintenanceVersion", "ondemandMaintenance", "satisfiesPzi", "satisfiesPzs", "simulateMaintenanceEvent"],
+        "oneofs": {
+          "import_sources": ["gcsSource", "managedBackupSource"]
+        }
       },
       "ClusterAclPolicyAttachment": {
         "message": "google.cloud.redis.cluster.v1.ClusterAclPolicyAttachment",
@@ -267,6 +276,9 @@
         "members": {
           "pscAutoConnection": {"class": "oneof", "oneof": "connection"},
           "pscConnection": {"class": "oneof", "oneof": "connection"}
+        },
+        "oneofs": {
+          "connection": ["pscAutoConnection", "pscConnection"]
         }
       },
       "CrossClusterReplicationConfig": {
@@ -336,6 +348,9 @@
         "message": "google.cloud.redis.cluster.v1.ExportBackupRequest",
         "members": {
           "gcsBucket": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsBucket"]
         }
       },
       "ExportInstanceRequest": {
@@ -406,6 +421,9 @@
         "message": "google.cloud.redis.v1.InputConfig",
         "members": {
           "gcsSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["gcsSource"]
         }
       },
       "Instance": {
@@ -612,6 +630,9 @@
           "name": {"class": "scalar"},
           "done": {"class": "scalar"},
           "metadata": {"class": "message", "wkt": "Any"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationError": {
@@ -626,6 +647,9 @@
         "message": "google.cloud.redis.v1.OutputConfig",
         "members": {
           "gcsDestination": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsDestination"]
         }
       },
       "PersistenceConfig": {
@@ -750,6 +774,9 @@
         "members": {
           "managedServerCa": {"class": "oneof", "oneof": "server_ca"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "server_ca": ["managedServerCa"]
         }
       },
       "SignalMetadata": {
@@ -760,6 +787,9 @@
         "message": "google.cloud.redis.cluster.v1.Cluster.StateInfo",
         "members": {
           "updateInfo": {"class": "oneof", "oneof": "info"}
+        },
+        "oneofs": {
+          "info": ["updateInfo"]
         }
       },
       "Status": {

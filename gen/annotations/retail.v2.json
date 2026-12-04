@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of retail:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of retail:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.retail.v2"
@@ -48,6 +48,9 @@
           "gcsPath": {"class": "scalar"},
           "userEvent": {"class": "oneof", "oneof": "line_content"},
           "product": {"class": "oneof", "oneof": "line_content"}
+        },
+        "oneofs": {
+          "line_content": ["catalogItem", "product", "userEvent"]
         }
       },
       "GoogleCloudRetailLoggingServiceContext": {
@@ -135,6 +138,9 @@
           "gcsStagingDir": {"class": "scalar"},
           "dataSchema": {"class": "scalar"},
           "datasetId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "partition": ["partitionDate"]
         }
       },
       "GoogleCloudRetailV2Catalog": {
@@ -205,6 +211,9 @@
           "rawJson": {"class": "scalar"},
           "uri": {"class": "scalar"},
           "ets": {"class": "scalar"}
+        },
+        "oneofs": {
+          "conversion_rule": ["prebuiltRule"]
         }
       },
       "GoogleCloudRetailV2ColorInfo": {
@@ -262,6 +271,9 @@
         "message": "google.cloud.retail.v2.CompletionDataInputConfig",
         "members": {
           "bigQuerySource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["bigQuerySource"]
         }
       },
       "GoogleCloudRetailV2CompletionDetail": {
@@ -303,6 +315,9 @@
           "associatedServingConfigIds": {"class": "repeated"},
           "name": {"class": "scalar"},
           "solutionTypes": {"class": "repeated"}
+        },
+        "oneofs": {
+          "control": ["rule"]
         }
       },
       "GoogleCloudRetailV2ConversationalSearchCustomizationConfig": {
@@ -346,6 +361,9 @@
         "members": {
           "selectedAnswer": {"class": "oneof", "oneof": "type"},
           "textAnswer": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["textAnswer", "selectedAnswer"]
         }
       },
       "GoogleCloudRetailV2ConversationalSearchRequestUserAnswerSelectedAnswer": {
@@ -424,6 +442,9 @@
         "members": {
           "experiment": {"class": "scalar"},
           "servingConfigExperiment": {"class": "oneof", "oneof": "experiment_metadata"}
+        },
+        "oneofs": {
+          "experiment_metadata": ["servingConfigExperiment"]
         }
       },
       "GoogleCloudRetailV2ExperimentInfoServingConfigExperiment": {
@@ -452,6 +473,9 @@
         "message": "google.cloud.retail.v2.ExportErrorsConfig",
         "members": {
           "gcsPrefix": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsPrefix"]
         }
       },
       "GoogleCloudRetailV2ExportMetadata": {
@@ -534,6 +558,9 @@
         "message": "google.cloud.retail.v2.ImportErrorsConfig",
         "members": {
           "gcsPrefix": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsPrefix"]
         }
       },
       "GoogleCloudRetailV2ImportMetadata": {
@@ -603,6 +630,10 @@
           "exclusiveMaximum": {"class": "oneof", "oneof": "max"},
           "minimum": {"class": "oneof", "oneof": "min"},
           "maximum": {"class": "oneof", "oneof": "max"}
+        },
+        "oneofs": {
+          "min": ["minimum", "exclusiveMinimum"],
+          "max": ["maximum", "exclusiveMaximum"]
         }
       },
       "GoogleCloudRetailV2ListCatalogsResponse": {
@@ -685,6 +716,9 @@
         "message": "google.cloud.retail.v2.Model.ModelFeaturesConfig",
         "members": {
           "frequentlyBoughtTogetherConfig": {"class": "oneof", "oneof": "type_dedicated_config"}
+        },
+        "oneofs": {
+          "type_dedicated_config": ["frequentlyBoughtTogetherConfig"]
         }
       },
       "GoogleCloudRetailV2ModelServingConfigList": {
@@ -698,6 +732,9 @@
         "members": {
           "gcsDestination": {"class": "oneof", "oneof": "destination"},
           "bigqueryDestination": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsDestination", "bigqueryDestination"]
         }
       },
       "GoogleCloudRetailV2OutputConfigBigQueryDestination": {
@@ -822,6 +859,9 @@
           "audience": {"class": "message"},
           "conditions": {"class": "repeated"},
           "images": {"class": "repeated"}
+        },
+        "oneofs": {
+          "expiration": ["expireTime", "ttl"]
         }
       },
       "GoogleCloudRetailV2ProductAttributeInterval": {
@@ -857,6 +897,9 @@
           "bigQuerySource": {"class": "oneof", "oneof": "source"},
           "gcsSource": {"class": "oneof", "oneof": "source"},
           "productInlineSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["productInlineSource", "gcsSource", "bigQuerySource"]
         }
       },
       "GoogleCloudRetailV2ProductLevelConfig": {
@@ -989,6 +1032,9 @@
           "removeFacetAction": {"class": "oneof", "oneof": "action"},
           "replacementAction": {"class": "oneof", "oneof": "action"},
           "condition": {"class": "message"}
+        },
+        "oneofs": {
+          "action": ["boostAction", "redirectAction", "onewaySynonymsAction", "doNotAssociateAction", "replacementAction", "ignoreAction", "filterAction", "twowaySynonymsAction", "forceReturnFacetAction", "removeFacetAction", "pinAction"]
         }
       },
       "GoogleCloudRetailV2RuleBoostAction": {
@@ -1138,6 +1184,9 @@
         "members": {
           "textAnswer": {"class": "oneof", "oneof": "type"},
           "selectedAnswer": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["textAnswer", "selectedAnswer"]
         }
       },
       "GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswerSelectedAnswer": {
@@ -1260,6 +1309,9 @@
           "value": {"class": "oneof", "oneof": "facet_value"},
           "interval": {"class": "oneof", "oneof": "facet_value"},
           "maxValue": {"class": "scalar"}
+        },
+        "oneofs": {
+          "facet_value": ["value", "interval"]
         }
       },
       "GoogleCloudRetailV2SearchResponseQueryExpansionInfo": {
@@ -1341,6 +1393,9 @@
           "productAttributeInterval": {"class": "oneof", "oneof": "product_attribute"},
           "productAttributeValue": {"class": "oneof", "oneof": "product_attribute"},
           "representativeProductId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "product_attribute": ["productAttributeValue", "productAttributeInterval"]
         }
       },
       "GoogleCloudRetailV2TuneModelMetadata": {
@@ -1402,6 +1457,9 @@
           "gcsSource": {"class": "oneof", "oneof": "source"},
           "bigQuerySource": {"class": "oneof", "oneof": "source"},
           "userEventInlineSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["userEventInlineSource", "gcsSource", "bigQuerySource"]
         }
       },
       "GoogleCloudRetailV2UserInfo": {
@@ -1451,6 +1509,9 @@
         "message": "google.cloud.retail.v2alpha.ExportErrorsConfig",
         "members": {
           "gcsPrefix": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsPrefix"]
         }
       },
       "GoogleCloudRetailV2alphaExportMetadata": {
@@ -1492,6 +1553,9 @@
         "message": "google.cloud.retail.v2alpha.ImportErrorsConfig",
         "members": {
           "gcsPrefix": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsPrefix"]
         }
       },
       "GoogleCloudRetailV2alphaImportMetadata": {
@@ -1563,6 +1627,9 @@
           "trainingState": {"class": "enum", "zero": "TRAINING_STATE_UNSPECIFIED"},
           "pageOptimizationConfig": {"class": "oneof", "oneof": "training_config"},
           "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "training_config": ["pageOptimizationConfig"]
         }
       },
       "GoogleCloudRetailV2alphaModelFrequentlyBoughtTogetherFeaturesConfig": {
@@ -1575,6 +1642,9 @@
         "message": "google.cloud.retail.v2alpha.Model.ModelFeaturesConfig",
         "members": {
           "frequentlyBoughtTogetherConfig": {"class": "oneof", "oneof": "type_dedicated_config"}
+        },
+        "oneofs": {
+          "type_dedicated_config": ["frequentlyBoughtTogetherConfig"]
         }
       },
       "GoogleCloudRetailV2alphaModelPageOptimizationConfig": {
@@ -1589,6 +1659,9 @@
         "message": "google.cloud.retail.v2alpha.Model.PageOptimizationConfig.Candidate",
         "members": {
           "servingConfigId": {"class": "oneof", "oneof": "candidate"}
+        },
+        "oneofs": {
+          "candidate": ["servingConfigId"]
         }
       },
       "GoogleCloudRetailV2alphaModelPageOptimizationConfigPanel": {
@@ -1685,6 +1758,9 @@
         "message": "google.cloud.retail.v2beta.ExportErrorsConfig",
         "members": {
           "gcsPrefix": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsPrefix"]
         }
       },
       "GoogleCloudRetailV2betaExportMetadata": {
@@ -1726,6 +1802,9 @@
         "message": "google.cloud.retail.v2beta.ImportErrorsConfig",
         "members": {
           "gcsPrefix": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsPrefix"]
         }
       },
       "GoogleCloudRetailV2betaImportMetadata": {
@@ -1784,6 +1863,9 @@
         "message": "google.cloud.retail.v2beta.Model.ModelFeaturesConfig",
         "members": {
           "frequentlyBoughtTogetherConfig": {"class": "oneof", "oneof": "type_dedicated_config"}
+        },
+        "oneofs": {
+          "type_dedicated_config": ["frequentlyBoughtTogetherConfig"]
         }
       },
       "GoogleCloudRetailV2betaModelServingConfigList": {
@@ -1856,6 +1938,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "name": {"class": "scalar"},
           "error": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleRpcStatus": {

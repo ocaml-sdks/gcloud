@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of datamigration:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of datamigration:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.clouddms.v1"
@@ -31,12 +31,18 @@
           "connectionProfile": {"class": "oneof", "oneof": "destination"},
           "filter": {"class": "scalar"},
           "dryRun": {"class": "scalar"}
+        },
+        "oneofs": {
+          "destination": ["connectionProfile"]
         }
       },
       "ApplyHash": {
         "message": "google.cloud.clouddms.v1.ApplyHash",
         "members": {
           "uuidFromBytes": {"class": "oneof", "wkt": "Empty", "oneof": "hash_function"}
+        },
+        "oneofs": {
+          "hash_function": ["uuidFromBytes"]
         }
       },
       "ApplyJobDetails": {
@@ -84,6 +90,9 @@
           "startTime": {"class": "message", "wkt": "Timestamp"},
           "importRulesJobDetails": {"class": "oneof", "oneof": "job_details"},
           "id": {"class": "scalar"}
+        },
+        "oneofs": {
+          "job_details": ["seedJobDetails", "importRulesJobDetails", "convertJobDetails", "applyJobDetails"]
         }
       },
       "BadRequest": {
@@ -174,6 +183,9 @@
           "customFeatures": {"class": "message", "wkt": "Struct"},
           "sourceNumericFilter": {"class": "oneof", "oneof": "source_filter"},
           "sourceTextFilter": {"class": "oneof", "oneof": "source_filter"}
+        },
+        "oneofs": {
+          "source_filter": ["sourceTextFilter", "sourceNumericFilter"]
         }
       },
       "ConnectionProfile": {
@@ -193,7 +205,10 @@
           "error": {"class": "message"},
           "oracle": {"class": "oneof", "oneof": "connection_profile"}
         },
-        "unmatched": ["role", "satisfiesPzi", "satisfiesPzs", "sqlserver"]
+        "unmatched": ["role", "satisfiesPzi", "satisfiesPzs", "sqlserver"],
+        "oneofs": {
+          "connection_profile": ["mysql", "postgresql", "oracle", "cloudsql", "alloydb"]
+        }
       },
       "ConstraintEntity": {
         "message": "google.cloud.clouddms.v1.ConstraintEntity",
@@ -282,6 +297,9 @@
           "udt": {"class": "oneof", "oneof": "entity_body"},
           "tree": {"class": "enum", "zero": "TREE_TYPE_UNSPECIFIED"},
           "materializedView": {"class": "oneof", "oneof": "entity_body"}
+        },
+        "oneofs": {
+          "entity_body": ["database", "schema", "table", "view", "sequence", "storedProcedure", "databaseFunction", "synonym", "databasePackage", "udt", "materializedView"]
         }
       },
       "DatabaseInstanceEntity": {
@@ -447,6 +465,9 @@
           "privateKey": {"class": "oneof", "oneof": "authentication_method"},
           "port": {"class": "scalar"},
           "hostname": {"class": "scalar"}
+        },
+        "oneofs": {
+          "authentication_method": ["password", "privateKey"]
         }
       },
       "FunctionEntity": {
@@ -467,6 +488,9 @@
           "vmCreationConfig": {"class": "oneof", "oneof": "vm_config"},
           "vmPort": {"class": "scalar"},
           "vm": {"class": "scalar"}
+        },
+        "oneofs": {
+          "vm_config": ["vmCreationConfig", "vmSelectionConfig"]
         }
       },
       "GenerateTcpProxyScriptRequest": {
@@ -657,6 +681,9 @@
           "filter": {"class": "message"},
           "sourceSqlChange": {"class": "oneof", "oneof": "details"},
           "ruleScope": {"class": "enum", "zero": "DATABASE_ENTITY_TYPE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "details": ["singleEntityRename", "multiEntityRename", "entityMove", "singleColumnChange", "multiColumnDataTypeChange", "conditionalColumnSetValue", "convertRowidColumn", "setTablePrimaryKey", "singlePackageChange", "sourceSqlChange", "filterTableColumns"]
         }
       },
       "MappingRuleFilter": {
@@ -705,7 +732,10 @@
           "vpcPeeringConnectivity": {"class": "oneof", "oneof": "connectivity"},
           "source": {"class": "scalar"}
         },
-        "unmatched": ["dumpType", "mysqlHomogeneousConfig", "objectsConfig", "oracleToPostgresConfig", "originalMigrationName", "postgresHomogeneousConfig", "postgresToSqlserverConfig", "purpose", "satisfiesPzi", "satisfiesPzs", "sqlserverHomogeneousMigrationJobConfig", "sqlserverToPostgresConfig"]
+        "unmatched": ["dumpType", "mysqlHomogeneousConfig", "objectsConfig", "oracleToPostgresConfig", "originalMigrationName", "postgresHomogeneousConfig", "postgresToSqlserverConfig", "purpose", "satisfiesPzi", "satisfiesPzs", "sqlserverHomogeneousMigrationJobConfig", "sqlserverToPostgresConfig"],
+        "oneofs": {
+          "connectivity": ["reverseSshConnectivity", "vpcPeeringConnectivity", "staticIpConnectivity"]
+        }
       },
       "MigrationJobObject": {
         "message": null,
@@ -735,6 +765,9 @@
           "overrideFractionalSecondsPrecision": {"class": "scalar"},
           "sourceNumericFilter": {"class": "oneof", "oneof": "source_filter"},
           "newDataType": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source_filter": ["sourceTextFilter", "sourceNumericFilter"]
         }
       },
       "MultiEntityRename": {
@@ -769,6 +802,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "done": {"class": "scalar"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OracleAsmConfig": {
@@ -789,7 +825,10 @@
           "forwardSshConnectivity": {"class": "oneof", "oneof": "connectivity"},
           "privateConnectivity": {"class": "oneof", "oneof": "connectivity"}
         },
-        "unmatched": ["oracleAsmConfig"]
+        "unmatched": ["oracleAsmConfig"],
+        "oneofs": {
+          "connectivity": ["staticServiceIpConnectivity", "forwardSshConnectivity", "privateConnectivity"]
+        }
       },
       "OracleSourceConfig": {
         "message": null,
@@ -846,7 +885,10 @@
           "host": {"class": "scalar"},
           "port": {"class": "scalar"}
         },
-        "unmatched": ["alloydbClusterId", "database", "enableIamAuthentication", "forwardSshConnectivity", "privateConnectivity"]
+        "unmatched": ["alloydbClusterId", "database", "enableIamAuthentication", "forwardSshConnectivity", "privateConnectivity"],
+        "oneofs": {
+          "connectivity": ["staticIpConnectivity", "privateServiceConnectConnectivity"]
+        }
       },
       "PostgresDestinationConfig": {
         "message": null,
@@ -895,7 +937,10 @@
           "vpcPeeringConfig": {"class": "oneof", "oneof": "connectivity"},
           "updateTime": {"class": "message", "wkt": "Timestamp"}
         },
-        "unmatched": ["pscInterfaceConfig", "reservedPublicIpConfig", "satisfiesPzi", "satisfiesPzs"]
+        "unmatched": ["pscInterfaceConfig", "reservedPublicIpConfig", "satisfiesPzi", "satisfiesPzs"],
+        "oneofs": {
+          "connectivity": ["vpcPeeringConfig"]
+        }
       },
       "PrivateConnectivity": {
         "message": "google.cloud.clouddms.v1.PrivateConnectivity",
@@ -993,7 +1038,10 @@
           "destinationConnectionProfile": {"class": "oneof", "oneof": "seed_from"},
           "autoCommit": {"class": "scalar"}
         },
-        "unmatched": ["gcsSource"]
+        "unmatched": ["gcsSource"],
+        "oneofs": {
+          "seed_from": ["sourceConnectionProfile", "destinationConnectionProfile"]
+        }
       },
       "SeedJobDetails": {
         "message": "google.cloud.clouddms.v1.BackgroundJobLogEntry.SeedJobDetails",
@@ -1106,6 +1154,9 @@
           "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"},
           "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
           "label": {"class": "scalar"}
+        },
+        "oneofs": {
+          "expiration": ["expireTime", "ttl"]
         }
       },
       "SqlIpConfig": {
@@ -1275,6 +1326,10 @@
           "intComparison": {"class": "oneof", "oneof": "filter"},
           "applyHash": {"class": "oneof", "oneof": "action"},
           "assignSpecificValue": {"class": "oneof", "oneof": "action"}
+        },
+        "oneofs": {
+          "filter": ["isNull", "valueList", "intComparison", "doubleComparison"],
+          "action": ["assignNull", "assignSpecificValue", "assignMinValue", "assignMaxValue", "roundScale", "applyHash"]
         }
       },
       "VerifyMigrationJobRequest": {

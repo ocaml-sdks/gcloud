@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of vmwareengine:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of vmwareengine:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.vmwareengine.v1"
@@ -212,6 +212,9 @@
           "ipAddress": {"class": "oneof", "oneof": "ip_range"},
           "ipAddressRange": {"class": "oneof", "oneof": "ip_range"},
           "externalAddress": {"class": "oneof", "oneof": "ip_range"}
+        },
+        "oneofs": {
+          "ip_range": ["ipAddress", "ipAddressRange", "externalAddress"]
         }
       },
       "ListAnnouncementsResponse": {
@@ -419,6 +422,9 @@
           "updateTime": {"class": "message", "wkt": "Timestamp"},
           "vmwareEngineNetwork": {"class": "oneof", "oneof": "bind_network"},
           "uid": {"class": "scalar"}
+        },
+        "oneofs": {
+          "bind_network": ["vpcNetwork", "vmwareEngineNetwork"]
         }
       },
       "MigrateManagementVmsRequest": {
@@ -538,6 +544,9 @@
           "name": {"class": "scalar"},
           "error": {"class": "oneof", "oneof": "result"},
           "metadata": {"class": "message", "wkt": "Any"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -577,6 +586,9 @@
         "members": {
           "serviceAccount": {"class": "oneof", "oneof": "principal"},
           "user": {"class": "oneof", "oneof": "principal"}
+        },
+        "oneofs": {
+          "principal": ["user", "serviceAccount"]
         }
       },
       "PrivateCloud": {

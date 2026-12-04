@@ -3,7 +3,7 @@
 by different tools: each replaces its own and keeps the others.
 
 The presence section is written one member per line (and the names of
-unmatched members on one), the rest as
+unmatched members on one, each group of "oneofs" on one), the rest as
 json.dump(indent=2)."""
 import json
 import os
@@ -19,8 +19,9 @@ def load(path):
 def _dump(v, indent, path):
     pad = '  ' * indent
     if isinstance(v, dict) and v:
-        # Under presence.schemas.<schema>.members: one line per member.
-        if path[:2] == ['presence', 'schemas'] and len(path) == 4 and path[3] == 'members':
+        # Under presence.schemas.<schema>.members and .oneofs: one line per
+        # member, per group.
+        if path[:2] == ['presence', 'schemas'] and len(path) == 4 and path[3] in ('members', 'oneofs'):
             items = [pad + '  ' + json.dumps(k) + ': ' + json.dumps(x, separators=(', ', ': '))
                      for k, x in v.items()]
         else:

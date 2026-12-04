@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of bigquerydatatransfer:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of bigquerydatatransfer:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.bigquery.datatransfer.v1"
@@ -164,6 +164,9 @@
           "timeBasedSchedule": {"class": "oneof", "oneof": "schedule"},
           "manualSchedule": {"class": "oneof", "oneof": "schedule"},
           "eventDrivenSchedule": {"class": "oneof", "oneof": "schedule"}
+        },
+        "oneofs": {
+          "schedule": ["timeBasedSchedule", "manualSchedule", "eventDrivenSchedule"]
         }
       },
       "ScheduleTransferRunsRequest": {
@@ -184,6 +187,9 @@
         "members": {
           "requestedTimeRange": {"class": "oneof", "oneof": "time"},
           "requestedRunTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "time"}
+        },
+        "oneofs": {
+          "time": ["requestedTimeRange", "requestedRunTime"]
         }
       },
       "StartManualTransferRunsResponse": {
@@ -243,7 +249,10 @@
           "nextRunTime": {"class": "message", "wkt": "Timestamp"},
           "userId": {"class": "scalar"}
         },
-        "unmatched": ["managedTableType", "metadataDestination", "paramConfig"]
+        "unmatched": ["managedTableType", "metadataDestination", "paramConfig"],
+        "oneofs": {
+          "destination": ["destinationDatasetId"]
+        }
       },
       "TransferMessage": {
         "message": "google.cloud.bigquery.datatransfer.v1.TransferMessage",
@@ -280,7 +289,10 @@
           "notificationPubsubTopic": {"class": "scalar"},
           "runTime": {"class": "message", "wkt": "Timestamp"}
         },
-        "unmatched": ["parameterConfig"]
+        "unmatched": ["parameterConfig"],
+        "oneofs": {
+          "destination": ["destinationDatasetId"]
+        }
       },
       "TransferRunBrief": {
         "message": null,

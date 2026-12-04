@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of vmmigration:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of vmmigration:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.vmmigration.v1"
@@ -76,6 +76,9 @@
           "inventorySecurityGroupNames": {"class": "repeated"},
           "migrationResourcesUserTags": {"class": "map"},
           "publicIp": {"class": "scalar"}
+        },
+        "oneofs": {
+          "credentials_type": ["accessKeyCreds"]
         }
       },
       "AwsSourceDiskDetails": {
@@ -145,6 +148,9 @@
           "azureLocation": {"class": "scalar"},
           "migrationResourcesUserTags": {"class": "map"},
           "clientSecretCreds": {"class": "oneof", "oneof": "credentials_type"}
+        },
+        "oneofs": {
+          "credentials_type": ["clientSecretCreds"]
         }
       },
       "AzureSourceVmDetails": {
@@ -190,6 +196,9 @@
           "diskType": {"class": "enum", "zero": "COMPUTE_ENGINE_DISK_TYPE_UNSPECIFIED"},
           "deviceName": {"class": "scalar"},
           "encryption": {"class": "message"}
+        },
+        "oneofs": {
+          "source": ["image"]
         }
       },
       "ClientSecretCredentials": {
@@ -212,6 +221,9 @@
           "endTime": {"class": "message", "wkt": "Timestamp"},
           "stateTime": {"class": "message", "wkt": "Timestamp"},
           "error": {"class": "message"}
+        },
+        "oneofs": {
+          "target_vm_details": ["computeEngineTargetDetails", "computeEngineDisksTargetDetails"]
         }
       },
       "CloneStep": {
@@ -222,6 +234,9 @@
           "instantiatingMigratedVm": {"class": "oneof", "oneof": "step"},
           "preparingVmDisks": {"class": "oneof", "oneof": "step"},
           "adaptingOs": {"class": "oneof", "oneof": "step"}
+        },
+        "oneofs": {
+          "step": ["adaptingOs", "preparingVmDisks", "instantiatingMigratedVm"]
         }
       },
       "ComputeEngineDisk": {
@@ -241,6 +256,10 @@
           "disks": {"class": "repeated"},
           "zone": {"class": "oneof", "oneof": "location"},
           "targetProject": {"class": "scalar"}
+        },
+        "oneofs": {
+          "location": ["zone"],
+          "vm_target": ["disksTargetDefaults", "vmTargetDefaults"]
         }
       },
       "ComputeEngineDisksTargetDetails": {
@@ -249,6 +268,9 @@
           "vmTargetDetails": {"class": "oneof", "oneof": "vm_target"},
           "disksTargetDetails": {"class": "oneof", "oneof": "vm_target"},
           "disks": {"class": "repeated"}
+        },
+        "oneofs": {
+          "vm_target": ["disksTargetDetails", "vmTargetDetails"]
         }
       },
       "ComputeEngineTargetDefaults": {
@@ -341,6 +363,9 @@
           "progressPercent": {"class": "scalar"},
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "computeEngineTargetDetails": {"class": "oneof", "oneof": "target_vm_details"}
+        },
+        "oneofs": {
+          "target_vm_details": ["computeEngineTargetDetails", "computeEngineDisksTargetDetails"]
         }
       },
       "CutoverStep": {
@@ -353,6 +378,9 @@
           "finalSync": {"class": "oneof", "oneof": "step"},
           "preparingVmDisks": {"class": "oneof", "oneof": "step"},
           "instantiatingMigratedVm": {"class": "oneof", "oneof": "step"}
+        },
+        "oneofs": {
+          "step": ["previousReplicationCycle", "shuttingDownSourceVm", "finalSync", "preparingVmDisks", "instantiatingMigratedVm"]
         }
       },
       "CycleStep": {
@@ -363,6 +391,9 @@
           "endTime": {"class": "message", "wkt": "Timestamp"},
           "initializingReplication": {"class": "oneof", "oneof": "step"},
           "startTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "step": ["initializingReplication", "replicating", "postProcessing"]
         }
       },
       "DataDiskImageImport": {
@@ -417,6 +448,9 @@
           "osAdaptationParameters": {"class": "oneof", "oneof": "os_adaptation_config"},
           "singleRegionStorage": {"class": "scalar"},
           "imageName": {"class": "scalar"}
+        },
+        "oneofs": {
+          "os_adaptation_config": ["osAdaptationParameters", "dataDiskImageImport"]
         }
       },
       "DiskMigrationJob": {
@@ -430,6 +464,9 @@
           "awsSourceDiskDetails": {"class": "oneof", "oneof": "source_disk_details"},
           "targetDetails": {"class": "message"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source_disk_details": ["awsSourceDiskDetails"]
         }
       },
       "DiskMigrationJobTargetDetails": {
@@ -439,6 +476,9 @@
           "targetDisk": {"class": "oneof", "oneof": "target_storage"},
           "targetProject": {"class": "scalar"},
           "labels": {"class": "map"}
+        },
+        "oneofs": {
+          "target_storage": ["targetDisk"]
         }
       },
       "DiskMigrationStep": {
@@ -449,6 +489,9 @@
           "startTime": {"class": "message", "wkt": "Timestamp"},
           "copyingSourceDiskSnapshot": {"class": "oneof", "oneof": "step"},
           "endTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "step": ["creatingSourceDiskSnapshot", "copyingSourceDiskSnapshot", "provisioningTargetDisk"]
         }
       },
       "DisksMigrationVmTargetDefaults": {
@@ -500,7 +543,10 @@
           "azureVms": {"class": "oneof", "oneof": "SourceVms"},
           "vmwareVms": {"class": "oneof", "oneof": "SourceVms"}
         },
-        "unmatched": ["nextPageToken"]
+        "unmatched": ["nextPageToken"],
+        "oneofs": {
+          "SourceVms": ["vmwareVms", "awsVms", "azureVms"]
+        }
       },
       "FetchStorageInventoryResponse": {
         "message": "google.cloud.vmmigration.v1.FetchStorageInventoryResponse",
@@ -531,6 +577,10 @@
           "machineImageTargetDefaults": {"class": "oneof", "oneof": "target_defaults"},
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "recentImageImportJobs": {"class": "repeated"}
+        },
+        "oneofs": {
+          "source": ["cloudStorageUri"],
+          "target_defaults": ["diskImageTargetDefaults", "machineImageTargetDefaults"]
         }
       },
       "ImageImportJob": {
@@ -547,6 +597,10 @@
           "name": {"class": "scalar"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "cloudStorageUri": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["cloudStorageUri"],
+          "target_details": ["diskImageTargetDetails", "machineImageTargetDetails"]
         }
       },
       "ImageImportOsAdaptationParameters": {
@@ -567,6 +621,9 @@
           "loadingSourceFiles": {"class": "oneof", "oneof": "step"},
           "endTime": {"class": "message", "wkt": "Timestamp"},
           "initializing": {"class": "oneof", "oneof": "step"}
+        },
+        "oneofs": {
+          "step": ["initializing", "loadingSourceFiles", "adaptingOs", "creatingImage"]
         }
       },
       "Link": {
@@ -727,6 +784,9 @@
           "description": {"class": "scalar"},
           "targetProject": {"class": "scalar"},
           "machineImageName": {"class": "scalar"}
+        },
+        "oneofs": {
+          "os_adaptation_config": ["osAdaptationParameters", "skipOsAdaptation"]
         }
       },
       "MigratingVm": {
@@ -756,6 +816,10 @@
           "vmwareSourceVmDetails": {"class": "oneof", "oneof": "source_vm_details"},
           "group": {"class": "scalar"},
           "sourceVmId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "target_vm_defaults": ["computeEngineTargetDefaults", "computeEngineDisksTargetDefaults"],
+          "source_vm_details": ["vmwareSourceVmDetails", "awsSourceVmDetails", "azureSourceVmDetails"]
         }
       },
       "MigrationError": {
@@ -813,6 +877,9 @@
           "metadata": {"class": "message", "wkt": "Any"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -923,12 +990,18 @@
           "vmware": {"class": "oneof", "oneof": "source_details"},
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "encryption": {"class": "message"}
+        },
+        "oneofs": {
+          "source_details": ["vmware", "aws", "azure"]
         }
       },
       "SourceStorageResource": {
         "message": "google.cloud.vmmigration.v1.SourceStorageResource",
         "members": {
           "awsDiskDetails": {"class": "oneof", "oneof": "StorageResource"}
+        },
+        "oneofs": {
+          "StorageResource": ["awsDiskDetails"]
         }
       },
       "Status": {
@@ -1006,6 +1079,9 @@
           "vmwareVmDetails": {"class": "oneof", "oneof": "VmDetails"},
           "utilization": {"class": "message"},
           "vmId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "VmDetails": ["vmwareVmDetails"]
         }
       },
       "VmUtilizationMetrics": {

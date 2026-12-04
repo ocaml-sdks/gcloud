@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of documentai:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of documentai:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.documentai.v1"
@@ -359,6 +359,9 @@
         "members": {
           "gcsPrefix": {"class": "oneof", "oneof": "source"},
           "gcsDocuments": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["gcsPrefix", "gcsDocuments"]
         }
       },
       "GoogleCloudDocumentaiV1BatchProcessMetadata": {
@@ -453,6 +456,9 @@
           "chunkedDocument": {"class": "message"},
           "documentLayout": {"class": "message"},
           "docid": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source": ["uri", "content"]
         }
       },
       "GoogleCloudDocumentaiV1DocumentAnnotations": {
@@ -492,6 +498,9 @@
         "members": {
           "imageChunkField": {"class": "oneof", "oneof": "field_type"},
           "tableChunkField": {"class": "oneof", "oneof": "field_type"}
+        },
+        "oneofs": {
+          "field_type": ["imageChunkField", "tableChunkField"]
         }
       },
       "GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkChunkPageFooter": {
@@ -522,6 +531,9 @@
           "gcsUri": {"class": "oneof", "oneof": "image_source"},
           "blobAssetId": {"class": "oneof", "oneof": "image_source"},
           "annotations": {"class": "message"}
+        },
+        "oneofs": {
+          "image_source": ["blobAssetId", "gcsUri", "dataUri"]
         }
       },
       "GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkTableChunkField": {
@@ -546,6 +558,9 @@
           "blockId": {"class": "scalar"},
           "pageSpan": {"class": "message"},
           "tableBlock": {"class": "oneof", "oneof": "block"}
+        },
+        "oneofs": {
+          "block": ["textBlock", "tableBlock", "listBlock", "imageBlock"]
         }
       },
       "GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutImageBlock": {
@@ -557,6 +572,9 @@
           "dataUri": {"class": "oneof", "oneof": "image_source"},
           "blobAssetId": {"class": "oneof", "oneof": "image_source"},
           "imageText": {"class": "scalar"}
+        },
+        "oneofs": {
+          "image_source": ["blobAssetId", "gcsUri", "dataUri"]
         }
       },
       "GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutListBlock": {
@@ -649,6 +667,9 @@
           "dateValue": {"class": "oneof", "oneof": "structured_value"},
           "datetimeValue": {"class": "oneof", "oneof": "structured_value"},
           "text": {"class": "scalar"}
+        },
+        "oneofs": {
+          "structured_value": ["moneyValue", "dateValue", "datetimeValue", "addressValue", "booleanValue", "integerValue", "floatValue", "signatureValue"]
         }
       },
       "GoogleCloudDocumentaiV1DocumentEntityRelation": {
@@ -680,6 +701,9 @@
         "message": "google.cloud.documentai.v1.DocumentOutputConfig",
         "members": {
           "gcsOutputConfig": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsOutputConfig"]
         }
       },
       "GoogleCloudDocumentaiV1DocumentOutputConfigGcsOutputConfig": {
@@ -938,6 +962,9 @@
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "id": {"class": "scalar"},
           "parentIds": {"class": "repeated"}
+        },
+        "oneofs": {
+          "source": ["agent", "processor"]
         }
       },
       "GoogleCloudDocumentaiV1DocumentRevisionHumanReview": {
@@ -965,6 +992,9 @@
           "displayName": {"class": "scalar"},
           "properties": {"class": "repeated"},
           "enumValues": {"class": "oneof", "oneof": "value_source"}
+        },
+        "oneofs": {
+          "value_source": ["enumValues"]
         }
       },
       "GoogleCloudDocumentaiV1DocumentSchemaEntityTypeEnumValues": {
@@ -1269,6 +1299,9 @@
           "schemaOverride": {"class": "message"},
           "fromStart": {"class": "oneof", "oneof": "page_range"},
           "layoutConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "page_range": ["individualPageSelector", "fromStart", "fromEnd"]
         }
       },
       "GoogleCloudDocumentaiV1ProcessOptionsIndividualPageSelector": {
@@ -1305,6 +1338,9 @@
           "imagelessMode": {"class": "scalar"},
           "rawDocument": {"class": "oneof", "oneof": "source"},
           "inlineDocument": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["inlineDocument", "rawDocument", "gcsDocument"]
         }
       },
       "GoogleCloudDocumentaiV1ProcessResponse": {
@@ -1387,6 +1423,9 @@
         "members": {
           "customGenAiModelInfo": {"class": "oneof", "oneof": "model_info"},
           "foundationGenAiModelInfo": {"class": "oneof", "oneof": "model_info"}
+        },
+        "oneofs": {
+          "model_info": ["foundationGenAiModelInfo", "customGenAiModelInfo"]
         }
       },
       "GoogleCloudDocumentaiV1ProcessorVersionGenAiModelInfoCustomGenAiModelInfo": {
@@ -1429,6 +1468,9 @@
           "priority": {"class": "enum", "zero": "DEFAULT"},
           "enableSchemaValidation": {"class": "scalar"},
           "inlineDocument": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["inlineDocument"]
         }
       },
       "GoogleCloudDocumentaiV1ReviewDocumentResponse": {
@@ -1489,6 +1531,9 @@
           "inputData": {"class": "message"},
           "processorVersion": {"class": "message"},
           "documentSchema": {"class": "message"}
+        },
+        "oneofs": {
+          "processor_flags": ["customDocumentExtractionOptions", "foundationModelTuningOptions"]
         }
       },
       "GoogleCloudDocumentaiV1TrainProcessorVersionRequestCustomDocumentExtractionOptions": {
@@ -1587,6 +1632,9 @@
           "satisfiesPzs": {"class": "scalar"},
           "satisfiesPzi": {"class": "scalar"},
           "unmanagedDatasetConfig": {"class": "oneof", "oneof": "storage_source"}
+        },
+        "oneofs": {
+          "storage_source": ["gcsManagedConfig", "documentWarehouseConfig", "unmanagedDatasetConfig"]
         }
       },
       "GoogleCloudDocumentaiV1beta3DatasetDocumentWarehouseConfig": {
@@ -1632,6 +1680,9 @@
           "gcsManagedDocId": {"class": "oneof", "oneof": "type"},
           "unmanagedDocId": {"class": "oneof", "oneof": "type"},
           "revisionRef": {"class": "message"}
+        },
+        "oneofs": {
+          "type": ["gcsManagedDocId", "unmanagedDocId"]
         }
       },
       "GoogleCloudDocumentaiV1beta3DocumentIdGCSManagedDocumentId": {
@@ -1667,6 +1718,9 @@
           "description": {"class": "scalar"},
           "name": {"class": "scalar"},
           "properties": {"class": "repeated"}
+        },
+        "oneofs": {
+          "value_source": ["enumValues"]
         }
       },
       "GoogleCloudDocumentaiV1beta3DocumentSchemaEntityTypeEnumValues": {
@@ -1863,6 +1917,9 @@
         "members": {
           "customGenAiModelInfo": {"class": "oneof", "oneof": "model_info"},
           "foundationGenAiModelInfo": {"class": "oneof", "oneof": "model_info"}
+        },
+        "oneofs": {
+          "model_info": ["foundationGenAiModelInfo", "customGenAiModelInfo"]
         }
       },
       "GoogleCloudDocumentaiV1beta3ProcessorVersionGenAiModelInfoCustomGenAiModelInfo": {
@@ -1911,6 +1968,9 @@
           "latestProcessorVersion": {"class": "oneof", "oneof": "source"},
           "revisionCase": {"class": "oneof", "oneof": "source", "zero": "REVISION_CASE_UNSPECIFIED"},
           "revisionId": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["revisionCase", "revisionId", "latestProcessorVersion"]
         }
       },
       "GoogleCloudDocumentaiV1beta3SetDefaultProcessorVersionMetadata": {
@@ -2000,6 +2060,9 @@
           "metadata": {"class": "message", "wkt": "Any"},
           "error": {"class": "oneof", "oneof": "result"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleRpcStatus": {
@@ -2039,6 +2102,9 @@
           "minutes": {"class": "scalar"},
           "nanos": {"class": "scalar"},
           "timeZone": {"class": "oneof", "oneof": "time_offset"}
+        },
+        "oneofs": {
+          "time_offset": ["utcOffset", "timeZone"]
         }
       },
       "GoogleTypeMoney": {

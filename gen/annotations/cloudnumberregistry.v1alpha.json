@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of cloudnumberregistry:v1alpha matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of cloudnumberregistry:v1alpha matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.numberregistry.v1alpha"
@@ -47,6 +47,9 @@
           "description": {"class": "scalar"},
           "name": {"class": "scalar"},
           "realm": {"class": "scalar"}
+        },
+        "oneofs": {
+          "ip_cidr_range": ["ipv4CidrRange", "ipv6CidrRange"]
         }
       },
       "DisableIpamAdminScopeRequest": {
@@ -71,6 +74,9 @@
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "ipv4CidrRange": {"class": "oneof", "oneof": "ip_cidr_range"},
           "childCidrOverlapAllowed": {"class": "scalar"}
+        },
+        "oneofs": {
+          "ip_cidr_range": ["ipv4CidrRange", "ipv6CidrRange"]
         }
       },
       "DiscoveryMetadata": {
@@ -195,6 +201,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "done": {"class": "scalar"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -219,6 +228,9 @@
           "customRange": {"class": "oneof", "oneof": "range"},
           "utilization": {"class": "message"},
           "discoveredRange": {"class": "oneof", "oneof": "range"}
+        },
+        "oneofs": {
+          "range": ["customRange", "discoveredRange"]
         }
       },
       "RangeUtilization": {
@@ -293,6 +305,9 @@
         "members": {
           "range": {"class": "oneof", "oneof": "result"},
           "realm": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["range", "realm"]
         }
       },
       "ShowCustomRangeUtilizationResponse": {

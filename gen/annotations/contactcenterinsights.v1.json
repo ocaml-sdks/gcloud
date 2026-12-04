@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of contactcenterinsights:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of contactcenterinsights:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.contactcenterinsights.v1"
@@ -62,6 +62,9 @@
         "members": {
           "callAnalysisMetadata": {"class": "oneof", "oneof": "metadata"},
           "endTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "metadata": ["callAnalysisMetadata"]
         }
       },
       "GoogleCloudContactcenterinsightsV1AnalysisResultCallAnalysisMetadata": {
@@ -96,6 +99,9 @@
         "members": {
           "transcriptIndex": {"class": "scalar"},
           "wordIndex": {"class": "oneof", "oneof": "detailed_boundary"}
+        },
+        "oneofs": {
+          "detailed_boundary": ["wordIndex"]
         }
       },
       "GoogleCloudContactcenterinsightsV1AnnotatorSelector": {
@@ -121,6 +127,9 @@
         "message": "google.cloud.contactcenterinsights.v1.AnnotatorSelector.QaConfig",
         "members": {
           "scorecardList": {"class": "oneof", "oneof": "scorecard_source"}
+        },
+        "oneofs": {
+          "scorecard_source": ["scorecardList"]
         }
       },
       "GoogleCloudContactcenterinsightsV1AnnotatorSelectorQaConfigScorecardList": {
@@ -135,7 +144,10 @@
           "summarizationModel": {"class": "oneof", "oneof": "model_source", "zero": "SUMMARIZATION_MODEL_UNSPECIFIED"},
           "conversationProfile": {"class": "oneof", "oneof": "model_source"}
         },
-        "unmatched": ["generator"]
+        "unmatched": ["generator"],
+        "oneofs": {
+          "model_source": ["conversationProfile", "summarizationModel"]
+        }
       },
       "GoogleCloudContactcenterinsightsV1AnswerFeedback": {
         "message": "google.cloud.contactcenterinsights.v1.AnswerFeedback",
@@ -266,7 +278,10 @@
           "templateQaScorecardId": {"class": "repeated"},
           "maxDownloadCount": {"class": "scalar"}
         },
-        "unmatched": ["sheetsDestination"]
+        "unmatched": ["sheetsDestination"],
+        "oneofs": {
+          "destination": ["gcsDestination"]
+        }
       },
       "GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequestGcsDestination": {
         "message": "google.cloud.contactcenterinsights.v1.BulkDownloadFeedbackLabelsRequest.GcsDestination",
@@ -288,7 +303,10 @@
           "gcsSource": {"class": "oneof", "oneof": "source"},
           "validateOnly": {"class": "scalar"}
         },
-        "unmatched": ["sheetsSource"]
+        "unmatched": ["sheetsSource"],
+        "oneofs": {
+          "source": ["gcsSource"]
+        }
       },
       "GoogleCloudContactcenterinsightsV1BulkUploadFeedbackLabelsRequestGcsSource": {
         "message": "google.cloud.contactcenterinsights.v1.BulkUploadFeedbackLabelsRequest.GcsSource",
@@ -354,6 +372,9 @@
           "interruptionData": {"class": "oneof", "oneof": "data"},
           "issueMatchData": {"class": "oneof", "oneof": "data"},
           "entityMentionData": {"class": "oneof", "oneof": "data"}
+        },
+        "oneofs": {
+          "data": ["interruptionData", "sentimentData", "silenceData", "holdData", "entityMentionData", "intentMatchData", "phraseMatchData", "issueMatchData"]
         }
       },
       "GoogleCloudContactcenterinsightsV1CesEndSessionAnnotation": {
@@ -414,7 +435,11 @@
           "languageCode": {"class": "scalar"},
           "medium": {"class": "enum", "zero": "MEDIUM_UNSPECIFIED"}
         },
-        "unmatched": ["correlationInfo", "satisfiesPzi", "satisfiesPzs"]
+        "unmatched": ["correlationInfo", "satisfiesPzi", "satisfiesPzs"],
+        "oneofs": {
+          "metadata": ["callMetadata"],
+          "expiration": ["expireTime", "ttl"]
+        }
       },
       "GoogleCloudContactcenterinsightsV1ConversationCallMetadata": {
         "message": "google.cloud.contactcenterinsights.v1.Conversation.CallMetadata",
@@ -445,7 +470,10 @@
           "gcsSource": {"class": "oneof", "oneof": "source"},
           "dialogflowSource": {"class": "oneof", "oneof": "source"}
         },
-        "unmatched": ["metadataUri", "turnLevelAudios"]
+        "unmatched": ["metadataUri", "turnLevelAudios"],
+        "oneofs": {
+          "source": ["gcsSource", "dialogflowSource"]
+        }
       },
       "GoogleCloudContactcenterinsightsV1ConversationDataSourceTurnLevelAudio": {
         "message": null,
@@ -473,6 +501,9 @@
           "dialogflowParticipantName": {"class": "oneof", "oneof": "participant"},
           "obfuscatedExternalUserId": {"class": "scalar"},
           "dialogflowParticipant": {"class": "scalar"}
+        },
+        "oneofs": {
+          "participant": ["dialogflowParticipantName", "userId"]
         }
       },
       "GoogleCloudContactcenterinsightsV1ConversationQualityMetadata": {
@@ -737,7 +768,10 @@
           "dimensionKey": {"class": "enum", "zero": "DIMENSION_KEY_UNSPECIFIED"},
           "qaQuestionAnswerDimensionMetadata": {"class": "oneof", "oneof": "dimension_metadata"}
         },
-        "unmatched": ["clientSentimentCategoryDimensionMetadata", "conversationProfileDimensionMetadata", "conversationalAgentsPlaybookDimensionMetadata", "conversationalAgentsToolDimensionMetadata", "labelDimensionMetadata", "mediumDimensionMetadata", "qaScorecardDimensionMetadata"]
+        "unmatched": ["clientSentimentCategoryDimensionMetadata", "conversationProfileDimensionMetadata", "conversationalAgentsPlaybookDimensionMetadata", "conversationalAgentsToolDimensionMetadata", "labelDimensionMetadata", "mediumDimensionMetadata", "qaScorecardDimensionMetadata"],
+        "oneofs": {
+          "dimension_metadata": ["issueDimensionMetadata", "agentDimensionMetadata", "qaQuestionDimensionMetadata", "qaQuestionAnswerDimensionMetadata"]
+        }
       },
       "GoogleCloudContactcenterinsightsV1DimensionAgentDimensionMetadata": {
         "message": "google.cloud.contactcenterinsights.v1.Dimension.AgentDimensionMetadata",
@@ -852,7 +886,10 @@
           "writeDisposition": {"class": "enum", "zero": "WRITE_DISPOSITION_UNSPECIFIED"},
           "parent": {"class": "scalar"}
         },
-        "unmatched": ["exportSchemaVersion"]
+        "unmatched": ["exportSchemaVersion"],
+        "oneofs": {
+          "destination": ["bigQueryDestination"]
+        }
       },
       "GoogleCloudContactcenterinsightsV1ExportInsightsDataRequestBigQueryDestination": {
         "message": "google.cloud.contactcenterinsights.v1.ExportInsightsDataRequest.BigQueryDestination",
@@ -875,6 +912,9 @@
         "members": {
           "gcsDestination": {"class": "oneof", "oneof": "Destination"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "Destination": ["gcsDestination"]
         }
       },
       "GoogleCloudContactcenterinsightsV1ExportIssueModelRequestGcsDestination": {
@@ -904,7 +944,10 @@
           "label": {"class": "oneof", "oneof": "label_type"},
           "createTime": {"class": "message", "wkt": "Timestamp"}
         },
-        "unmatched": ["satisfiesPzi", "satisfiesPzs"]
+        "unmatched": ["satisfiesPzi", "satisfiesPzs"],
+        "oneofs": {
+          "label_type": ["label", "qaAnswerLabel"]
+        }
       },
       "GoogleCloudContactcenterinsightsV1GcsSource": {
         "message": "google.cloud.contactcenterinsights.v1.GcsSource",
@@ -1004,6 +1047,9 @@
           "createNewModel": {"class": "scalar"},
           "parent": {"class": "scalar"},
           "gcsSource": {"class": "oneof", "oneof": "Source"}
+        },
+        "oneofs": {
+          "Source": ["gcsSource"]
         }
       },
       "GoogleCloudContactcenterinsightsV1ImportIssueModelRequestGcsSource": {
@@ -1046,6 +1092,10 @@
           "gcsSource": {"class": "oneof", "oneof": "source"},
           "sampleSize": {"class": "optional"},
           "conversationConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "source": ["gcsSource"],
+          "object_config": ["transcriptObjectConfig"]
         }
       },
       "GoogleCloudContactcenterinsightsV1IngestConversationsRequestConversationConfig": {
@@ -1325,7 +1375,10 @@
         "members": {
           "exactMatchConfig": {"class": "oneof", "oneof": "config"}
         },
-        "unmatched": ["regexMatchConfig"]
+        "unmatched": ["regexMatchConfig"],
+        "oneofs": {
+          "config": ["exactMatchConfig"]
+        }
       },
       "GoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup": {
         "message": "google.cloud.contactcenterinsights.v1.PhraseMatchRuleGroup",
@@ -1380,7 +1433,10 @@
           "naValue": {"class": "oneof", "oneof": "value"},
           "strValue": {"class": "oneof", "oneof": "value"}
         },
-        "unmatched": ["skipValue"]
+        "unmatched": ["skipValue"],
+        "oneofs": {
+          "value": ["strValue", "numValue", "boolValue", "naValue"]
+        }
       },
       "GoogleCloudContactcenterinsightsV1QaQuestion": {
         "message": "google.cloud.contactcenterinsights.v1.QaQuestion",
@@ -1408,6 +1464,9 @@
           "key": {"class": "scalar"},
           "naValue": {"class": "oneof", "oneof": "value"},
           "score": {"class": "optional"}
+        },
+        "oneofs": {
+          "value": ["strValue", "numValue", "boolValue", "naValue"]
         }
       },
       "GoogleCloudContactcenterinsightsV1QaQuestionMetrics": {
@@ -1537,7 +1596,10 @@
           "conversationMeasure": {"class": "oneof", "oneof": "measure"},
           "interval": {"class": "message"}
         },
-        "unmatched": ["dialogflowInteractionMeasure"]
+        "unmatched": ["dialogflowInteractionMeasure"],
+        "oneofs": {
+          "measure": ["conversationMeasure"]
+        }
       },
       "GoogleCloudContactcenterinsightsV1QueryMetricsResponseSliceDataPointConversationMeasure": {
         "message": "google.cloud.contactcenterinsights.v1.QueryMetricsResponse.Slice.DataPoint.ConversationMeasure",
@@ -1615,7 +1677,10 @@
           "smartComposeSuggestion": {"class": "oneof", "oneof": "data"},
           "articleSuggestion": {"class": "oneof", "oneof": "data"}
         },
-        "unmatched": ["cesEndSessionAnnotation", "cesTurnAnnotation"]
+        "unmatched": ["cesEndSessionAnnotation", "cesTurnAnnotation"],
+        "oneofs": {
+          "data": ["articleSuggestion", "faqAnswer", "smartReply", "smartComposeSuggestion", "dialogflowInteraction", "conversationSummarizationSuggestion"]
+        }
       },
       "GoogleCloudContactcenterinsightsV1RuntimeAnnotationUserInput": {
         "message": "google.cloud.contactcenterinsights.v1.RuntimeAnnotation.UserInput",
@@ -3237,6 +3302,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "metadata": {"class": "message", "wkt": "Any"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleRpcStatus": {

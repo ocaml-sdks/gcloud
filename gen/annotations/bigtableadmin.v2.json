@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of bigtableadmin:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of bigtableadmin:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.bigtable.admin.v2"
@@ -17,6 +17,10 @@
           "multiClusterRoutingUseAny": {"class": "oneof", "oneof": "routing_policy"},
           "description": {"class": "scalar"},
           "dataBoostIsolationReadOnly": {"class": "oneof", "oneof": "isolation"}
+        },
+        "oneofs": {
+          "routing_policy": ["multiClusterRoutingUseAny", "singleClusterRouting"],
+          "isolation": ["priority", "standardIsolation", "dataBoostIsolationReadOnly"]
         }
       },
       "AuditConfig": {
@@ -40,6 +44,9 @@
           "deletionProtection": {"class": "scalar"},
           "etag": {"class": "scalar"},
           "subsetView": {"class": "oneof", "oneof": "authorized_view"}
+        },
+        "oneofs": {
+          "authorized_view": ["subsetView"]
         }
       },
       "AutomatedBackupPolicy": {
@@ -118,6 +125,9 @@
           "standardReadRemoteWrites": {"class": "oneof", "oneof": "mode"},
           "consistencyToken": {"class": "scalar"},
           "dataBoostReadLocalWrites": {"class": "oneof", "oneof": "mode"}
+        },
+        "oneofs": {
+          "mode": ["standardReadRemoteWrites", "dataBoostReadLocalWrites"]
         }
       },
       "CheckConsistencyResponse": {
@@ -137,6 +147,9 @@
           "encryptionConfig": {"class": "message"},
           "nodeScalingFactor": {"class": "enum", "zero": "NODE_SCALING_FACTOR_UNSPECIFIED"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "config": ["clusterConfig"]
         }
       },
       "ClusterAutoscalingConfig": {
@@ -308,6 +321,9 @@
         "members": {
           "rowKeyPrefix": {"class": "oneof", "oneof": "target"},
           "deleteAllDataFromTable": {"class": "oneof", "oneof": "target"}
+        },
+        "oneofs": {
+          "target": ["rowKeyPrefix", "deleteAllDataFromTable"]
         }
       },
       "EncryptionConfig": {
@@ -340,6 +356,9 @@
           "maxAge": {"class": "oneof", "wkt": "Duration", "oneof": "rule"},
           "maxNumVersions": {"class": "oneof", "oneof": "rule"},
           "intersection": {"class": "oneof", "oneof": "rule"}
+        },
+        "oneofs": {
+          "rule": ["maxNumVersions", "maxAge", "intersection", "union"]
         }
       },
       "GenerateConsistencyTokenResponse": {
@@ -391,6 +410,9 @@
           "sum": {"class": "oneof", "oneof": "aggregator"},
           "min": {"class": "oneof", "oneof": "aggregator"},
           "max": {"class": "oneof", "oneof": "aggregator"}
+        },
+        "oneofs": {
+          "aggregator": ["sum", "hllppUniqueCount", "max", "min"]
         }
       },
       "GoogleBigtableAdminV2TypeArray": {
@@ -413,6 +435,9 @@
         "message": "google.bigtable.admin.v2.Type.Bytes.Encoding",
         "members": {
           "raw": {"class": "oneof", "oneof": "encoding"}
+        },
+        "oneofs": {
+          "encoding": ["raw"]
         }
       },
       "GoogleBigtableAdminV2TypeBytesEncodingRaw": {
@@ -445,6 +470,9 @@
         "members": {
           "orderedCodeBytes": {"class": "oneof", "oneof": "encoding"},
           "bigEndianBytes": {"class": "oneof", "oneof": "encoding"}
+        },
+        "oneofs": {
+          "encoding": ["bigEndianBytes", "orderedCodeBytes"]
         }
       },
       "GoogleBigtableAdminV2TypeInt64EncodingBigEndianBytes": {
@@ -478,6 +506,9 @@
         "members": {
           "utf8Raw": {"class": "oneof", "oneof": "encoding"},
           "utf8Bytes": {"class": "oneof", "oneof": "encoding"}
+        },
+        "oneofs": {
+          "encoding": ["utf8Raw", "utf8Bytes"]
         }
       },
       "GoogleBigtableAdminV2TypeStringEncodingUtf8Bytes": {
@@ -497,6 +528,9 @@
           "delimitedBytes": {"class": "oneof", "oneof": "encoding"},
           "orderedCodeBytes": {"class": "oneof", "oneof": "encoding"},
           "singleton": {"class": "oneof", "oneof": "encoding"}
+        },
+        "oneofs": {
+          "encoding": ["singleton", "delimitedBytes", "orderedCodeBytes"]
         }
       },
       "GoogleBigtableAdminV2TypeStructEncodingDelimitedBytes": {
@@ -522,6 +556,9 @@
         "message": "google.bigtable.admin.v2.Type.Timestamp.Encoding",
         "members": {
           "unixMicrosInt64": {"class": "oneof", "oneof": "encoding"}
+        },
+        "oneofs": {
+          "encoding": ["unixMicrosInt64"]
         }
       },
       "HotTablet": {
@@ -700,6 +737,9 @@
           "id": {"class": "scalar"},
           "create": {"class": "oneof", "oneof": "mod"},
           "update": {"class": "oneof", "oneof": "mod"}
+        },
+        "oneofs": {
+          "mod": ["create", "update", "drop"]
         }
       },
       "ModifyColumnFamiliesRequest": {
@@ -714,6 +754,9 @@
         "members": {
           "clusterIds": {"class": "repeated"},
           "rowAffinity": {"class": "oneof", "oneof": "affinity"}
+        },
+        "oneofs": {
+          "affinity": ["rowAffinity"]
         }
       },
       "Operation": {
@@ -724,6 +767,9 @@
           "metadata": {"class": "message", "wkt": "Any"},
           "name": {"class": "scalar"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationProgress": {
@@ -783,6 +829,9 @@
         "members": {
           "sourceType": {"class": "enum", "zero": "RESTORE_SOURCE_TYPE_UNSPECIFIED"},
           "backupInfo": {"class": "oneof", "oneof": "source_info"}
+        },
+        "oneofs": {
+          "source_info": ["backupInfo"]
         }
       },
       "RestoreTableMetadata": {
@@ -793,6 +842,9 @@
           "sourceType": {"class": "enum", "zero": "RESTORE_SOURCE_TYPE_UNSPECIFIED"},
           "progress": {"class": "message"},
           "optimizeTableOperationName": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source_info": ["backupInfo"]
         }
       },
       "RestoreTableRequest": {
@@ -800,6 +852,9 @@
         "members": {
           "backup": {"class": "oneof", "oneof": "source"},
           "tableId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source": ["backup"]
         }
       },
       "SchemaBundle": {
@@ -809,6 +864,9 @@
           "name": {"class": "scalar"},
           "protoSchema": {"class": "oneof", "oneof": "type"},
           "etag": {"class": "scalar"}
+        },
+        "oneofs": {
+          "type": ["protoSchema", "avroSchema"]
         }
       },
       "SetIamPolicyRequest": {
@@ -861,7 +919,10 @@
           "columnFamilies": {"class": "map"},
           "granularity": {"class": "enum", "zero": "TIMESTAMP_GRANULARITY_UNSPECIFIED"}
         },
-        "unmatched": ["stats"]
+        "unmatched": ["stats"],
+        "oneofs": {
+          "automated_backup_config": ["automatedBackupPolicy"]
+        }
       },
       "TableProgress": {
         "message": "google.bigtable.admin.v2.CreateClusterMetadata.TableProgress",
@@ -897,6 +958,9 @@
         "message": "google.bigtable.admin.v2.TieredStorageRule",
         "members": {
           "includeIfOlderThan": {"class": "oneof", "wkt": "Duration", "oneof": "rule"}
+        },
+        "oneofs": {
+          "rule": ["includeIfOlderThan"]
         }
       },
       "Type": {
@@ -917,7 +981,10 @@
           "bytesType": {"class": "oneof", "oneof": "kind"},
           "float32Type": {"class": "oneof", "oneof": "kind"}
         },
-        "unmatched": ["geographyType", "int32Type"]
+        "unmatched": ["geographyType", "int32Type"],
+        "oneofs": {
+          "kind": ["bytesType", "stringType", "int64Type", "float32Type", "float64Type", "boolType", "timestampType", "dateType", "aggregateType", "structType", "arrayType", "mapType", "protoType", "enumType"]
+        }
       },
       "UndeleteTableMetadata": {
         "message": "google.bigtable.admin.v2.UndeleteTableMetadata",

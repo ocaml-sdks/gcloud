@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of workstations:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of workstations:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.workstations.v1"
@@ -76,6 +76,9 @@
         "members": {
           "gcePd": {"class": "oneof", "oneof": "directory_type"},
           "mountPath": {"class": "scalar"}
+        },
+        "oneofs": {
+          "directory_type": ["gcePd"]
         }
       },
       "Expr": {
@@ -175,6 +178,9 @@
           "port": {"class": "scalar"},
           "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"},
           "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"}
+        },
+        "oneofs": {
+          "expiration": ["expireTime", "ttl"]
         }
       },
       "GenerateAccessTokenResponse": {
@@ -188,6 +194,9 @@
         "message": "google.cloud.workstations.v1.WorkstationConfig.Host",
         "members": {
           "gceInstance": {"class": "oneof", "oneof": "config"}
+        },
+        "oneofs": {
+          "config": ["gceInstance"]
         }
       },
       "ListLocationsResponse": {
@@ -263,6 +272,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "name": {"class": "scalar"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -283,6 +295,9 @@
           "gcePd": {"class": "oneof", "oneof": "directory_type"},
           "gceHd": {"class": "oneof", "oneof": "directory_type"},
           "mountPath": {"class": "scalar"}
+        },
+        "oneofs": {
+          "directory_type": ["gcePd", "gceHd"]
         }
       },
       "Policy": {
@@ -321,6 +336,9 @@
         "message": "google.cloud.workstations.v1.Workstation.RuntimeHost",
         "members": {
           "gceInstanceHost": {"class": "oneof", "oneof": "host_type"}
+        },
+        "oneofs": {
+          "host_type": ["gceInstanceHost"]
         }
       },
       "SetIamPolicyRequest": {

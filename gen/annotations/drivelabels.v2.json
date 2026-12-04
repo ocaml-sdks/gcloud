@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of drivelabels:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of drivelabels:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.apps.drive.labels.v2"
@@ -136,6 +136,9 @@
           "disableField": {"class": "oneof", "oneof": "kind"},
           "createField": {"class": "oneof", "oneof": "kind"},
           "updateField": {"class": "oneof", "oneof": "kind"}
+        },
+        "oneofs": {
+          "kind": ["updateLabel", "createField", "updateField", "updateFieldType", "enableField", "disableField", "deleteField", "createSelectionChoice", "updateSelectionChoiceProperties", "enableSelectionChoice", "disableSelectionChoice", "deleteSelectionChoice"]
         }
       },
       "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestUpdateFieldPropertiesRequest": {
@@ -156,6 +159,9 @@
           "userOptions": {"class": "oneof", "oneof": "type_options"},
           "textOptions": {"class": "oneof", "oneof": "type_options"},
           "selectionOptions": {"class": "oneof", "oneof": "type_options"}
+        },
+        "oneofs": {
+          "type_options": ["textOptions", "integerOptions", "dateOptions", "selectionOptions", "userOptions"]
         }
       },
       "GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestUpdateLabelPropertiesRequest": {
@@ -210,6 +216,9 @@
           "enableField": {"class": "oneof", "oneof": "response"},
           "deleteField": {"class": "oneof", "oneof": "response"},
           "disableSelectionChoice": {"class": "oneof", "oneof": "response"}
+        },
+        "oneofs": {
+          "response": ["updateLabel", "createField", "updateField", "updateFieldType", "enableField", "disableField", "deleteField", "createSelectionChoice", "updateSelectionChoiceProperties", "enableSelectionChoice", "disableSelectionChoice", "deleteSelectionChoice"]
         }
       },
       "GoogleAppsDriveLabelsV2DeltaUpdateLabelResponseUpdateFieldPropertiesResponse": {
@@ -265,6 +274,9 @@
           "disabler": {"class": "message"},
           "lockStatus": {"class": "message"},
           "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "type": ["textOptions", "integerOptions", "dateOptions", "selectionOptions", "userOptions"]
         }
       },
       "GoogleAppsDriveLabelsV2FieldAppliedCapabilities": {
@@ -520,6 +532,9 @@
           "email": {"class": "scalar"},
           "name": {"class": "scalar"},
           "group": {"class": "oneof", "oneof": "principal"}
+        },
+        "oneofs": {
+          "principal": ["person", "group", "audience"]
         }
       },
       "GoogleAppsDriveLabelsV2LabelProperties": {
@@ -665,6 +680,9 @@
         "message": "google.apps.drive.labels.v2.WriteControl",
         "members": {
           "requiredRevisionId": {"class": "oneof", "oneof": "control"}
+        },
+        "oneofs": {
+          "control": ["requiredRevisionId"]
         }
       },
       "GoogleTypeColor": {

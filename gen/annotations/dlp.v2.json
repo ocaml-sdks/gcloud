@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of dlp:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of dlp:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.privacy.dlp.v2"
@@ -17,12 +17,18 @@
           "publishToStackdriver": {"class": "oneof", "oneof": "action"},
           "publishFindingsToDataplexCatalog": {"class": "oneof", "oneof": "action"},
           "publishSummaryToCscc": {"class": "oneof", "oneof": "action"}
+        },
+        "oneofs": {
+          "action": ["saveFindings", "pubSub", "publishSummaryToCscc", "publishFindingsToCloudDataCatalog", "publishFindingsToDataplexCatalog", "deidentify", "jobNotificationEmails", "publishToStackdriver"]
         }
       },
       "GooglePrivacyDlpV2ActionDetails": {
         "message": "google.privacy.dlp.v2.ActionDetails",
         "members": {
           "deidentifyDetails": {"class": "oneof", "oneof": "details"}
+        },
+        "oneofs": {
+          "details": ["deidentifyDetails"]
         }
       },
       "GooglePrivacyDlpV2AdjustByImageFindings": {
@@ -47,6 +53,9 @@
           "likelihoodAdjustment": {"class": "message"},
           "adjustByImageFindings": {"class": "oneof", "oneof": "conditions"},
           "adjustByMatchingInfoTypes": {"class": "oneof", "oneof": "conditions"}
+        },
+        "oneofs": {
+          "conditions": ["adjustByMatchingInfoTypes", "adjustByImageFindings"]
         }
       },
       "GooglePrivacyDlpV2AmazonS3Bucket": {
@@ -82,6 +91,9 @@
           "deltaPresenceEstimationResult": {"class": "oneof", "oneof": "result"},
           "requestedSourceTable": {"class": "message"},
           "lDiversityResult": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["numericalStatsResult", "categoricalStatsResult", "kAnonymityResult", "lDiversityResult", "kMapEstimationResult", "deltaPresenceEstimationResult"]
         }
       },
       "GooglePrivacyDlpV2AuxiliaryTable": {
@@ -109,12 +121,18 @@
         "members": {
           "allAssetInventoryAssets": {"class": "oneof", "oneof": "scope"},
           "accountId": {"class": "oneof", "oneof": "scope"}
+        },
+        "oneofs": {
+          "scope": ["accountId", "allAssetInventoryAssets"]
         }
       },
       "GooglePrivacyDlpV2BatchContentItem": {
         "message": "google.privacy.dlp.v2.BatchContentItem",
         "members": {
           "stringValueBatch": {"class": "oneof", "oneof": "batch"}
+        },
+        "oneofs": {
+          "batch": ["stringValueBatch"]
         }
       },
       "GooglePrivacyDlpV2BatchContentLocation": {
@@ -130,6 +148,9 @@
           "disabled": {"class": "oneof", "oneof": "frequency"},
           "conditions": {"class": "message"},
           "filter": {"class": "message"}
+        },
+        "oneofs": {
+          "frequency": ["cadence", "disabled"]
         }
       },
       "GooglePrivacyDlpV2BigQueryField": {
@@ -184,6 +205,9 @@
         "message": "google.privacy.dlp.v2.BigQueryTableCollection",
         "members": {
           "includeRegexes": {"class": "oneof", "oneof": "pattern"}
+        },
+        "oneofs": {
+          "pattern": ["includeRegexes"]
         }
       },
       "GooglePrivacyDlpV2BigQueryTableTypes": {
@@ -258,6 +282,9 @@
         "members": {
           "commonCharactersToIgnore": {"class": "oneof", "oneof": "characters", "zero": "COMMON_CHARS_TO_IGNORE_UNSPECIFIED"},
           "charactersToSkip": {"class": "oneof", "oneof": "characters"}
+        },
+        "oneofs": {
+          "characters": ["charactersToSkip", "commonCharactersToIgnore"]
         }
       },
       "GooglePrivacyDlpV2CloudSqlDiscoveryTarget": {
@@ -267,6 +294,9 @@
           "generationCadence": {"class": "oneof", "oneof": "cadence"},
           "disabled": {"class": "oneof", "oneof": "cadence"},
           "conditions": {"class": "message"}
+        },
+        "oneofs": {
+          "cadence": ["generationCadence", "disabled"]
         }
       },
       "GooglePrivacyDlpV2CloudSqlProperties": {
@@ -277,6 +307,9 @@
           "databaseEngine": {"class": "enum", "zero": "DATABASE_ENGINE_UNKNOWN"},
           "cloudSqlIam": {"class": "oneof", "oneof": "credential"},
           "connectionName": {"class": "scalar"}
+        },
+        "oneofs": {
+          "credential": ["usernamePassword", "cloudSqlIam"]
         }
       },
       "GooglePrivacyDlpV2CloudStorageDiscoveryTarget": {
@@ -286,6 +319,9 @@
           "filter": {"class": "message"},
           "generationCadence": {"class": "oneof", "oneof": "cadence"},
           "conditions": {"class": "message"}
+        },
+        "oneofs": {
+          "cadence": ["generationCadence", "disabled"]
         }
       },
       "GooglePrivacyDlpV2CloudStorageFileSet": {
@@ -387,6 +423,9 @@
           "name": {"class": "scalar"},
           "state": {"class": "enum", "zero": "CONNECTION_STATE_UNSPECIFIED"},
           "errors": {"class": "repeated"}
+        },
+        "oneofs": {
+          "properties": ["cloudSql"]
         }
       },
       "GooglePrivacyDlpV2Container": {
@@ -410,6 +449,9 @@
           "byteItem": {"class": "oneof", "oneof": "data_item"},
           "batchContentItem": {"class": "oneof", "oneof": "data_item"},
           "contentMetadata": {"class": "message"}
+        },
+        "oneofs": {
+          "data_item": ["value", "table", "byteItem", "conversation", "batchContentItem"]
         }
       },
       "GooglePrivacyDlpV2ContentLocation": {
@@ -424,6 +466,9 @@
           "conversationLocation": {"class": "oneof", "oneof": "location"},
           "imageLocation": {"class": "oneof", "oneof": "location"},
           "recordLocation": {"class": "oneof", "oneof": "location"}
+        },
+        "oneofs": {
+          "location": ["recordLocation", "imageLocation", "documentLocation", "metadataLocation", "conversationLocation", "batchContentLocation"]
         }
       },
       "GooglePrivacyDlpV2ContentMetadata": {
@@ -461,6 +506,9 @@
         "members": {
           "messageIndex": {"class": "oneof", "oneof": "location"},
           "allMessages": {"class": "oneof", "oneof": "location"}
+        },
+        "oneofs": {
+          "location": ["messageIndex", "allMessages"]
         }
       },
       "GooglePrivacyDlpV2ConversationMessage": {
@@ -507,6 +555,9 @@
           "locationId": {"class": "scalar"},
           "jobId": {"class": "scalar"},
           "riskJob": {"class": "oneof", "oneof": "job"}
+        },
+        "oneofs": {
+          "job": ["inspectJob", "riskJob"]
         }
       },
       "GooglePrivacyDlpV2CreateInspectTemplateRequest": {
@@ -553,6 +604,9 @@
           "transient": {"class": "oneof", "oneof": "source"},
           "kmsWrapped": {"class": "oneof", "oneof": "source"},
           "unwrapped": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["transient", "unwrapped", "kmsWrapped"]
         }
       },
       "GooglePrivacyDlpV2CryptoReplaceFfxFpeConfig": {
@@ -564,6 +618,9 @@
           "context": {"class": "message"},
           "surrogateInfoType": {"class": "message"},
           "cryptoKey": {"class": "message"}
+        },
+        "oneofs": {
+          "alphabet": ["commonAlphabet", "customAlphabet", "radix"]
         }
       },
       "GooglePrivacyDlpV2CustomInfoType": {
@@ -580,6 +637,9 @@
           "dictionary": {"class": "oneof", "oneof": "type"},
           "exclusionType": {"class": "enum", "zero": "EXCLUSION_TYPE_UNSPECIFIED"},
           "metadataKeyValueExpression": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["dictionary", "regex", "surrogateType", "storedType", "metadataKeyValueExpression", "fileLabelInfoType"]
         }
       },
       "GooglePrivacyDlpV2DataProfileAction": {
@@ -591,6 +651,9 @@
           "exportData": {"class": "oneof", "oneof": "action"},
           "publishToChronicle": {"class": "oneof", "oneof": "action"},
           "publishToDataplexCatalog": {"class": "oneof", "oneof": "action"}
+        },
+        "oneofs": {
+          "action": ["exportData", "pubSubNotification", "publishToChronicle", "publishToScc", "tagResources", "publishToDataplexCatalog"]
         }
       },
       "GooglePrivacyDlpV2DataProfileBigQueryRowSchema": {
@@ -599,6 +662,9 @@
           "fileStoreProfile": {"class": "oneof", "oneof": "data_profile"},
           "tableProfile": {"class": "oneof", "oneof": "data_profile"},
           "columnProfile": {"class": "oneof", "oneof": "data_profile"}
+        },
+        "oneofs": {
+          "data_profile": ["tableProfile", "columnProfile", "fileStoreProfile"]
         }
       },
       "GooglePrivacyDlpV2DataProfileConfigSnapshot": {
@@ -631,6 +697,9 @@
         "members": {
           "containerName": {"class": "scalar"},
           "dataProfileFindingRecordLocation": {"class": "oneof", "oneof": "location_extra_details"}
+        },
+        "oneofs": {
+          "location_extra_details": ["dataProfileFindingRecordLocation"]
         }
       },
       "GooglePrivacyDlpV2DataProfileFindingRecordLocation": {
@@ -654,6 +723,9 @@
         "members": {
           "organizationId": {"class": "oneof", "oneof": "location"},
           "folderId": {"class": "oneof", "oneof": "location"}
+        },
+        "oneofs": {
+          "location": ["organizationId", "folderId"]
         }
       },
       "GooglePrivacyDlpV2DataProfilePubSubCondition": {
@@ -686,6 +758,9 @@
         "message": "google.privacy.dlp.v2.DatabaseResourceCollection",
         "members": {
           "includeRegexes": {"class": "oneof", "oneof": "pattern"}
+        },
+        "oneofs": {
+          "pattern": ["includeRegexes"]
         }
       },
       "GooglePrivacyDlpV2DatabaseResourceReference": {
@@ -732,6 +807,9 @@
           "cryptoKey": {"class": "oneof", "oneof": "method"},
           "context": {"class": "message"},
           "upperBoundDays": {"class": "scalar"}
+        },
+        "oneofs": {
+          "method": ["cryptoKey"]
         }
       },
       "GooglePrivacyDlpV2DateTime": {
@@ -750,6 +828,9 @@
           "transformationDetailsStorageConfig": {"class": "message"},
           "fileTypesToTransform": {"class": "repeated"},
           "transformationConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "output": ["cloudStorageOutput"]
         }
       },
       "GooglePrivacyDlpV2DeidentifyConfig": {
@@ -759,6 +840,9 @@
           "recordTransformations": {"class": "oneof", "oneof": "transformation"},
           "infoTypeTransformations": {"class": "oneof", "oneof": "transformation"},
           "transformationErrorHandling": {"class": "message"}
+        },
+        "oneofs": {
+          "transformation": ["infoTypeTransformations", "recordTransformations", "imageTransformations"]
         }
       },
       "GooglePrivacyDlpV2DeidentifyContentRequest": {
@@ -840,6 +924,9 @@
         "message": "google.privacy.dlp.v2.CustomInfoType.DetectionRule",
         "members": {
           "hotwordRule": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["hotwordRule"]
         }
       },
       "GooglePrivacyDlpV2Dictionary": {
@@ -847,6 +934,9 @@
         "members": {
           "cloudStoragePath": {"class": "oneof", "oneof": "source"},
           "wordList": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["wordList", "cloudStoragePath"]
         }
       },
       "GooglePrivacyDlpV2DiscoveryBigQueryConditions": {
@@ -856,6 +946,9 @@
           "createdAfter": {"class": "message", "wkt": "Timestamp"},
           "orConditions": {"class": "message"},
           "typeCollection": {"class": "oneof", "oneof": "included_types", "zero": "BIG_QUERY_COLLECTION_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "included_types": ["types", "typeCollection"]
         }
       },
       "GooglePrivacyDlpV2DiscoveryBigQueryFilter": {
@@ -864,6 +957,9 @@
           "tables": {"class": "oneof", "oneof": "filter"},
           "otherTables": {"class": "oneof", "oneof": "filter"},
           "tableReference": {"class": "oneof", "oneof": "filter"}
+        },
+        "oneofs": {
+          "filter": ["tables", "otherTables", "tableReference"]
         }
       },
       "GooglePrivacyDlpV2DiscoveryCloudSqlConditions": {
@@ -879,6 +975,9 @@
           "others": {"class": "oneof", "oneof": "filter"},
           "databaseResourceReference": {"class": "oneof", "oneof": "filter"},
           "collection": {"class": "oneof", "oneof": "filter"}
+        },
+        "oneofs": {
+          "filter": ["collection", "others", "databaseResourceReference"]
         }
       },
       "GooglePrivacyDlpV2DiscoveryCloudSqlGenerationCadence": {
@@ -902,6 +1001,9 @@
           "collection": {"class": "oneof", "oneof": "filter"},
           "cloudStorageResourceReference": {"class": "oneof", "oneof": "filter"},
           "others": {"class": "oneof", "oneof": "filter"}
+        },
+        "oneofs": {
+          "filter": ["collection", "cloudStorageResourceReference", "others"]
         }
       },
       "GooglePrivacyDlpV2DiscoveryCloudStorageGenerationCadence": {
@@ -935,6 +1037,9 @@
           "cloudStorageConditions": {"class": "oneof", "oneof": "conditions"},
           "createdAfter": {"class": "message", "wkt": "Timestamp"},
           "minAge": {"class": "message", "wkt": "Duration"}
+        },
+        "oneofs": {
+          "conditions": ["cloudStorageConditions"]
         }
       },
       "GooglePrivacyDlpV2DiscoveryGenerationCadence": {
@@ -957,6 +1062,9 @@
         "members": {
           "minAge": {"class": "message", "wkt": "Duration"},
           "amazonS3BucketConditions": {"class": "oneof", "oneof": "conditions"}
+        },
+        "oneofs": {
+          "conditions": ["amazonS3BucketConditions"]
         }
       },
       "GooglePrivacyDlpV2DiscoveryOtherCloudFilter": {
@@ -965,6 +1073,9 @@
           "others": {"class": "oneof", "oneof": "filter"},
           "collection": {"class": "oneof", "oneof": "filter"},
           "singleResource": {"class": "oneof", "oneof": "filter"}
+        },
+        "oneofs": {
+          "filter": ["collection", "singleResource", "others"]
         }
       },
       "GooglePrivacyDlpV2DiscoveryOtherCloudGenerationCadence": {
@@ -986,6 +1097,9 @@
         "members": {
           "folderId": {"class": "oneof", "oneof": "location"},
           "organizationId": {"class": "oneof", "oneof": "location"}
+        },
+        "oneofs": {
+          "location": ["organizationId", "folderId"]
         }
       },
       "GooglePrivacyDlpV2DiscoveryTableModifiedCadence": {
@@ -1004,6 +1118,9 @@
           "bigQueryTarget": {"class": "oneof", "oneof": "target"},
           "secretsTarget": {"class": "oneof", "oneof": "target"},
           "cloudSqlTarget": {"class": "oneof", "oneof": "target"}
+        },
+        "oneofs": {
+          "target": ["bigQueryTarget", "cloudSqlTarget", "secretsTarget", "cloudStorageTarget", "otherCloudTarget", "vertexDatasetTarget"]
         }
       },
       "GooglePrivacyDlpV2DiscoveryVertexDatasetConditions": {
@@ -1019,6 +1136,9 @@
           "others": {"class": "oneof", "oneof": "filter"},
           "collection": {"class": "oneof", "oneof": "filter"},
           "vertexDatasetResourceReference": {"class": "oneof", "oneof": "filter"}
+        },
+        "oneofs": {
+          "filter": ["collection", "vertexDatasetResourceReference", "others"]
         }
       },
       "GooglePrivacyDlpV2DiscoveryVertexDatasetGenerationCadence": {
@@ -1043,6 +1163,9 @@
           "lastModified": {"class": "message", "wkt": "Timestamp"},
           "type": {"class": "enum", "zero": "DLP_JOB_TYPE_UNSPECIFIED"},
           "startTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "details": ["riskDetails", "inspectDetails"]
         }
       },
       "GooglePrivacyDlpV2DocumentFallbackLocation": {
@@ -1108,6 +1231,9 @@
           "dictionary": {"class": "oneof", "oneof": "type"},
           "matchingType": {"class": "enum", "zero": "MATCHING_TYPE_UNSPECIFIED"},
           "excludeInfoTypes": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["dictionary", "regex", "excludeInfoTypes", "excludeByHotword", "excludeByImageFindings"]
         }
       },
       "GooglePrivacyDlpV2Export": {
@@ -1122,6 +1248,9 @@
         "members": {
           "logicalOperator": {"class": "enum", "zero": "LOGICAL_OPERATOR_UNSPECIFIED"},
           "conditions": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["conditions"]
         }
       },
       "GooglePrivacyDlpV2FieldId": {
@@ -1137,6 +1266,9 @@
           "primitiveTransformation": {"class": "oneof", "oneof": "transformation"},
           "infoTypeTransformations": {"class": "oneof", "oneof": "transformation"},
           "fields": {"class": "repeated"}
+        },
+        "oneofs": {
+          "transformation": ["primitiveTransformation", "infoTypeTransformations"]
         }
       },
       "GooglePrivacyDlpV2FileClusterSummary": {
@@ -1156,6 +1288,9 @@
         "message": "google.privacy.dlp.v2.FileClusterType",
         "members": {
           "cluster": {"class": "oneof", "oneof": "file_cluster_type", "zero": "CLUSTER_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "file_cluster_type": ["cluster"]
         }
       },
       "GooglePrivacyDlpV2FileExtensionInfo": {
@@ -1169,6 +1304,9 @@
         "members": {
           "sensitivityLabel": {"class": "oneof", "oneof": "type"},
           "googleDriveLabel": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["sensitivityLabel", "googleDriveLabel"]
         }
       },
       "GooglePrivacyDlpV2FileLabelInfoType": {
@@ -1176,6 +1314,9 @@
         "members": {
           "sensitivityLabel": {"class": "oneof", "oneof": "type"},
           "googleDriveLabel": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["sensitivityLabel", "googleDriveLabel"]
         }
       },
       "GooglePrivacyDlpV2FileSet": {
@@ -1190,6 +1331,9 @@
         "members": {
           "includeRegexes": {"class": "oneof", "oneof": "pattern"},
           "includeTags": {"class": "message"}
+        },
+        "oneofs": {
+          "pattern": ["includeRegexes"]
         }
       },
       "GooglePrivacyDlpV2FileStoreDataProfile": {
@@ -1234,6 +1378,9 @@
         "message": "google.privacy.dlp.v2.FileStoreRegex",
         "members": {
           "cloudStorageRegex": {"class": "oneof", "oneof": "resource_regex"}
+        },
+        "oneofs": {
+          "resource_regex": ["cloudStorageRegex"]
         }
       },
       "GooglePrivacyDlpV2FileStoreRegexes": {
@@ -1350,6 +1497,9 @@
           "fullyInside": {"class": "oneof", "oneof": "type"},
           "encloses": {"class": "oneof", "oneof": "type"},
           "overlaps": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["encloses", "fullyInside", "overlaps"]
         }
       },
       "GooglePrivacyDlpV2ImageFallbackLocation": {
@@ -1372,6 +1522,9 @@
           "redactionColor": {"class": "message"},
           "infoType": {"class": "oneof", "oneof": "target"},
           "redactAllText": {"class": "oneof", "oneof": "target"}
+        },
+        "oneofs": {
+          "target": ["infoType", "redactAllText"]
         }
       },
       "GooglePrivacyDlpV2ImageTransformation": {
@@ -1381,6 +1534,9 @@
           "redactionColor": {"class": "message"},
           "allText": {"class": "oneof", "oneof": "target"},
           "allInfoTypes": {"class": "oneof", "oneof": "target"}
+        },
+        "oneofs": {
+          "target": ["selectedInfoTypes", "allInfoTypes", "allText"]
         }
       },
       "GooglePrivacyDlpV2ImageTransformations": {
@@ -1403,6 +1559,9 @@
           "locationCategory": {"class": "oneof", "oneof": "category", "zero": "LOCATION_UNSPECIFIED"},
           "typeCategory": {"class": "oneof", "oneof": "category", "zero": "TYPE_UNSPECIFIED"},
           "industryCategory": {"class": "oneof", "oneof": "category", "zero": "INDUSTRY_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "category": ["locationCategory", "industryCategory", "typeCategory"]
         }
       },
       "GooglePrivacyDlpV2InfoTypeCondition": {
@@ -1411,6 +1570,9 @@
           "minCount": {"class": "scalar"},
           "infoTypes": {"class": "oneof", "oneof": "info_type_condition"},
           "anyInfoType": {"class": "oneof", "wkt": "Empty", "oneof": "info_type_condition"}
+        },
+        "oneofs": {
+          "info_type_condition": ["infoTypes", "anyInfoType"]
         }
       },
       "GooglePrivacyDlpV2InfoTypeDescription": {
@@ -1546,6 +1708,9 @@
           "adjustmentRule": {"class": "oneof", "oneof": "type"},
           "hotwordRule": {"class": "oneof", "oneof": "type"},
           "exclusionRule": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["hotwordRule", "exclusionRule", "adjustmentRule"]
         }
       },
       "GooglePrivacyDlpV2InspectionRuleSet": {
@@ -1568,6 +1733,9 @@
           "inspectJob": {"class": "oneof", "oneof": "job"},
           "updateTime": {"class": "message", "wkt": "Timestamp"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "job": ["inspectJob"]
         }
       },
       "GooglePrivacyDlpV2KAnonymityConfig": {
@@ -1716,6 +1884,9 @@
           "outputPath": {"class": "message"},
           "bigQueryField": {"class": "oneof", "oneof": "source"},
           "cloudStorageFileSet": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["cloudStorageFileSet", "bigQueryField"]
         }
       },
       "GooglePrivacyDlpV2LargeCustomDictionaryStats": {
@@ -1729,6 +1900,9 @@
         "members": {
           "fixedLikelihood": {"class": "oneof", "oneof": "adjustment", "zero": "LIKELIHOOD_UNSPECIFIED"},
           "relativeLikelihood": {"class": "oneof", "oneof": "adjustment"}
+        },
+        "oneofs": {
+          "adjustment": ["fixedLikelihood", "relativeLikelihood"]
         }
       },
       "GooglePrivacyDlpV2ListColumnDataProfilesResponse": {
@@ -1849,6 +2023,9 @@
         "message": "google.privacy.dlp.v2.ContentPolicy.LoggingConfig",
         "members": {
           "logToBigQuery": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["logToBigQuery"]
         }
       },
       "GooglePrivacyDlpV2MessagePart": {
@@ -1868,6 +2045,9 @@
           "type": {"class": "enum", "zero": "METADATATYPE_UNSPECIFIED"},
           "keyValueMetadataLabel": {"class": "oneof", "oneof": "label"},
           "storageLabel": {"class": "oneof", "oneof": "label"}
+        },
+        "oneofs": {
+          "label": ["storageLabel", "keyValueMetadataLabel"]
         }
       },
       "GooglePrivacyDlpV2NumericalStatsConfig": {
@@ -1902,6 +2082,9 @@
         "message": "google.privacy.dlp.v2.OtherCloudDiscoveryStartingLocation",
         "members": {
           "awsLocation": {"class": "oneof", "oneof": "location"}
+        },
+        "oneofs": {
+          "location": ["awsLocation"]
         }
       },
       "GooglePrivacyDlpV2OtherCloudDiscoveryTarget": {
@@ -1912,18 +2095,27 @@
           "filter": {"class": "message"},
           "conditions": {"class": "message"},
           "generationCadence": {"class": "oneof", "oneof": "cadence"}
+        },
+        "oneofs": {
+          "cadence": ["generationCadence", "disabled"]
         }
       },
       "GooglePrivacyDlpV2OtherCloudResourceCollection": {
         "message": "google.privacy.dlp.v2.OtherCloudResourceCollection",
         "members": {
           "includeRegexes": {"class": "oneof", "oneof": "pattern"}
+        },
+        "oneofs": {
+          "pattern": ["includeRegexes"]
         }
       },
       "GooglePrivacyDlpV2OtherCloudResourceRegex": {
         "message": "google.privacy.dlp.v2.OtherCloudResourceRegex",
         "members": {
           "amazonS3BucketRegex": {"class": "oneof", "oneof": "resource_regex"}
+        },
+        "oneofs": {
+          "resource_regex": ["amazonS3BucketRegex"]
         }
       },
       "GooglePrivacyDlpV2OtherCloudResourceRegexes": {
@@ -1936,6 +2128,9 @@
         "message": "google.privacy.dlp.v2.OtherCloudSingleResourceReference",
         "members": {
           "amazonS3Bucket": {"class": "oneof", "oneof": "resource"}
+        },
+        "oneofs": {
+          "resource": ["amazonS3Bucket"]
         }
       },
       "GooglePrivacyDlpV2OtherInfoTypeSummary": {
@@ -1952,6 +2147,9 @@
           "table": {"class": "oneof", "oneof": "type"},
           "outputSchema": {"class": "enum", "zero": "OUTPUT_SCHEMA_UNSPECIFIED"},
           "storagePath": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["table", "storagePath"]
         }
       },
       "GooglePrivacyDlpV2PartitionId": {
@@ -1967,18 +2165,27 @@
           "id": {"class": "oneof", "oneof": "id_type"},
           "kind": {"class": "scalar"},
           "name": {"class": "oneof", "oneof": "id_type"}
+        },
+        "oneofs": {
+          "id_type": ["id", "name"]
         }
       },
       "GooglePrivacyDlpV2PolicyAction": {
         "message": "google.privacy.dlp.v2.ContentPolicy.PolicyAction",
         "members": {
           "returnVerdict": {"class": "oneof", "oneof": "action", "zero": "CONTENT_POLICY_VERDICT_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "action": ["returnVerdict"]
         }
       },
       "GooglePrivacyDlpV2PolicyCondition": {
         "message": "google.privacy.dlp.v2.ContentPolicy.PolicyRule.PolicyCondition",
         "members": {
           "infoTypeCondition": {"class": "oneof", "oneof": "condition"}
+        },
+        "oneofs": {
+          "condition": ["infoTypeCondition"]
         }
       },
       "GooglePrivacyDlpV2PolicyRule": {
@@ -2003,6 +2210,9 @@
           "timePartConfig": {"class": "oneof", "oneof": "transformation"},
           "cryptoHashConfig": {"class": "oneof", "oneof": "transformation"},
           "fixedSizeBucketingConfig": {"class": "oneof", "oneof": "transformation"}
+        },
+        "oneofs": {
+          "transformation": ["replaceConfig", "redactConfig", "characterMaskConfig", "cryptoReplaceFfxFpeConfig", "fixedSizeBucketingConfig", "bucketingConfig", "replaceWithInfoTypeConfig", "timePartConfig", "cryptoHashConfig", "dateShiftConfig", "cryptoDeterministicConfig", "replaceDictionaryConfig"]
         }
       },
       "GooglePrivacyDlpV2PrivacyMetric": {
@@ -2014,6 +2224,9 @@
           "categoricalStatsConfig": {"class": "oneof", "oneof": "type"},
           "kMapEstimationConfig": {"class": "oneof", "oneof": "type"},
           "lDiversityConfig": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["numericalStatsConfig", "categoricalStatsConfig", "kAnonymityConfig", "lDiversityConfig", "kMapEstimationConfig", "deltaPresenceEstimationConfig"]
         }
       },
       "GooglePrivacyDlpV2ProcessingLocation": {
@@ -2055,6 +2268,9 @@
         "members": {
           "minimumRiskScore": {"class": "oneof", "oneof": "value", "zero": "PROFILE_SCORE_BUCKET_UNSPECIFIED"},
           "minimumSensitivityScore": {"class": "oneof", "oneof": "value", "zero": "PROFILE_SCORE_BUCKET_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "value": ["minimumRiskScore", "minimumSensitivityScore"]
         }
       },
       "GooglePrivacyDlpV2PubSubExpressions": {
@@ -2092,6 +2308,9 @@
           "field": {"class": "message"},
           "inferred": {"class": "oneof", "wkt": "Empty", "oneof": "tag"},
           "customTag": {"class": "oneof", "oneof": "tag"}
+        },
+        "oneofs": {
+          "tag": ["infoType", "customTag", "inferred"]
         }
       },
       "GooglePrivacyDlpV2QuasiIdField": {
@@ -2112,6 +2331,9 @@
         "message": "google.privacy.dlp.v2.QuoteInfo",
         "members": {
           "dateTime": {"class": "oneof", "oneof": "parsed_quote"}
+        },
+        "oneofs": {
+          "parsed_quote": ["dateTime"]
         }
       },
       "GooglePrivacyDlpV2Range": {
@@ -2133,6 +2355,9 @@
           "bigQueryKey": {"class": "oneof", "oneof": "type"},
           "idValues": {"class": "repeated"},
           "datastoreKey": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["datastoreKey", "bigQueryKey"]
         }
       },
       "GooglePrivacyDlpV2RecordLocation": {
@@ -2219,6 +2444,9 @@
         "message": "google.privacy.dlp.v2.ReplaceDictionaryConfig",
         "members": {
           "wordList": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["wordList"]
         }
       },
       "GooglePrivacyDlpV2ReplaceValueConfig": {
@@ -2288,6 +2516,9 @@
         "message": "google.privacy.dlp.v2.Schedule",
         "members": {
           "recurrencePeriodDuration": {"class": "oneof", "wkt": "Duration", "oneof": "option"}
+        },
+        "oneofs": {
+          "option": ["recurrencePeriodDuration"]
         }
       },
       "GooglePrivacyDlpV2SchemaModifiedCadence": {
@@ -2351,6 +2582,9 @@
           "datastoreOptions": {"class": "oneof", "oneof": "type"},
           "timespanConfig": {"class": "message"},
           "bigQueryOptions": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["datastoreOptions", "cloudStorageOptions", "bigQueryOptions", "hybridOptions"]
         }
       },
       "GooglePrivacyDlpV2StorageMetadataLabel": {
@@ -2375,12 +2609,18 @@
           "largeCustomDictionary": {"class": "oneof", "oneof": "type"},
           "description": {"class": "scalar"},
           "dictionary": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["largeCustomDictionary", "dictionary", "regex"]
         }
       },
       "GooglePrivacyDlpV2StoredInfoTypeStats": {
         "message": "google.privacy.dlp.v2.StoredInfoTypeStats",
         "members": {
           "largeCustomDictionary": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["largeCustomDictionary"]
         }
       },
       "GooglePrivacyDlpV2StoredInfoTypeVersion": {
@@ -2489,6 +2729,9 @@
         "members": {
           "tag": {"class": "message"},
           "sensitivityScore": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["sensitivityScore"]
         }
       },
       "GooglePrivacyDlpV2TagFilter": {
@@ -2496,6 +2739,9 @@
         "members": {
           "namespacedTagValue": {"class": "oneof", "oneof": "format"},
           "namespacedTagKey": {"class": "oneof", "oneof": "format"}
+        },
+        "oneofs": {
+          "format": ["namespacedTagValue", "namespacedTagKey"]
         }
       },
       "GooglePrivacyDlpV2TagFilters": {
@@ -2516,6 +2762,9 @@
         "message": "google.privacy.dlp.v2.DataProfileAction.TagResources.TagValue",
         "members": {
           "namespacedValue": {"class": "oneof", "oneof": "format"}
+        },
+        "oneofs": {
+          "format": ["namespacedValue"]
         }
       },
       "GooglePrivacyDlpV2TaggedField": {
@@ -2525,6 +2774,9 @@
           "infoType": {"class": "oneof", "oneof": "tag"},
           "field": {"class": "message"},
           "inferred": {"class": "oneof", "wkt": "Empty", "oneof": "tag"}
+        },
+        "oneofs": {
+          "tag": ["infoType", "customTag", "inferred"]
         }
       },
       "GooglePrivacyDlpV2TimePartConfig": {
@@ -2580,6 +2832,9 @@
         "message": "google.privacy.dlp.v2.TransformationDetailsStorageConfig",
         "members": {
           "table": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["table"]
         }
       },
       "GooglePrivacyDlpV2TransformationErrorHandling": {
@@ -2587,6 +2842,9 @@
         "members": {
           "leaveUntransformed": {"class": "oneof", "oneof": "mode"},
           "throwError": {"class": "oneof", "oneof": "mode"}
+        },
+        "oneofs": {
+          "mode": ["throwError", "leaveUntransformed"]
         }
       },
       "GooglePrivacyDlpV2TransformationLocation": {
@@ -2595,6 +2853,9 @@
           "findingId": {"class": "oneof", "oneof": "location_type"},
           "recordTransformation": {"class": "oneof", "oneof": "location_type"},
           "containerType": {"class": "enum", "zero": "TRANSFORM_UNKNOWN_CONTAINER"}
+        },
+        "oneofs": {
+          "location_type": ["findingId", "recordTransformation"]
         }
       },
       "GooglePrivacyDlpV2TransformationOverview": {
@@ -2634,6 +2895,9 @@
         "members": {
           "schedule": {"class": "oneof", "oneof": "trigger"},
           "manual": {"class": "oneof", "oneof": "trigger"}
+        },
+        "oneofs": {
+          "trigger": ["schedule", "manual"]
         }
       },
       "GooglePrivacyDlpV2UnwrappedCryptoKey": {
@@ -2702,6 +2966,9 @@
           "stringValue": {"class": "oneof", "oneof": "type"},
           "dateValue": {"class": "oneof", "oneof": "type"},
           "floatValue": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["integerValue", "floatValue", "stringValue", "booleanValue", "timestampValue", "timeValue", "dateValue", "dayOfWeekValue"]
         }
       },
       "GooglePrivacyDlpV2ValueFrequency": {
@@ -2722,6 +2989,9 @@
         "message": "google.privacy.dlp.v2.VertexDatasetCollection",
         "members": {
           "vertexDatasetRegexes": {"class": "oneof", "oneof": "pattern"}
+        },
+        "oneofs": {
+          "pattern": ["vertexDatasetRegexes"]
         }
       },
       "GooglePrivacyDlpV2VertexDatasetDiscoveryTarget": {
@@ -2731,6 +3001,9 @@
           "filter": {"class": "message"},
           "disabled": {"class": "oneof", "oneof": "cadence"},
           "generationCadence": {"class": "oneof", "oneof": "cadence"}
+        },
+        "oneofs": {
+          "cadence": ["generationCadence", "disabled"]
         }
       },
       "GooglePrivacyDlpV2VertexDatasetRegex": {

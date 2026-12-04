@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of clouddeploy:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of clouddeploy:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.deploy.v1"
@@ -139,6 +139,9 @@
           "advanceRolloutRule": {"class": "oneof", "oneof": "rule"},
           "timedPromoteReleaseRule": {"class": "oneof", "oneof": "rule"},
           "repairRolloutRule": {"class": "oneof", "oneof": "rule"}
+        },
+        "oneofs": {
+          "rule": ["promoteReleaseRule", "advanceRolloutRule", "repairRolloutRule", "timedPromoteReleaseRule"]
         }
       },
       "AutomationRuleCondition": {
@@ -146,6 +149,9 @@
         "members": {
           "targetsPresentCondition": {"class": "message"},
           "timedPromoteReleaseCondition": {"class": "oneof", "oneof": "rule_type_condition"}
+        },
+        "oneofs": {
+          "rule_type_condition": ["timedPromoteReleaseCondition"]
         }
       },
       "AutomationRun": {
@@ -170,7 +176,10 @@
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "stateDescription": {"class": "scalar"}
         },
-        "unmatched": ["uid"]
+        "unmatched": ["uid"],
+        "oneofs": {
+          "operation": ["promoteReleaseOperation", "advanceRolloutOperation", "repairRolloutOperation", "timedPromoteReleaseOperation"]
+        }
       },
       "AutomationRunEvent": {
         "message": "google.cloud.deploy.v1.AutomationRunEvent",
@@ -205,6 +214,9 @@
           "customCanaryDeployment": {"class": "oneof", "oneof": "mode"},
           "canaryDeployment": {"class": "oneof", "oneof": "mode"},
           "runtimeConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "mode": ["canaryDeployment", "customCanaryDeployment"]
         }
       },
       "CanaryDeployment": {
@@ -340,7 +352,10 @@
           "uid": {"class": "scalar"},
           "description": {"class": "scalar"}
         },
-        "unmatched": ["tasks"]
+        "unmatched": ["tasks"],
+        "oneofs": {
+          "definition": ["customActions"]
+        }
       },
       "CustomTargetTypeNotificationEvent": {
         "message": "google.cloud.deploy.v1.CustomTargetTypeNotificationEvent",
@@ -380,6 +395,9 @@
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "annotations": {"class": "map"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "pipeline": ["serialPipeline"]
         }
       },
       "DeliveryPipelineAttribute": {
@@ -501,6 +519,9 @@
           "usages": {"class": "repeated"},
           "workerPool": {"class": "scalar"},
           "privatePool": {"class": "oneof", "oneof": "execution_environment"}
+        },
+        "oneofs": {
+          "execution_environment": ["defaultPool", "privatePool"]
         }
       },
       "Expr": {
@@ -563,7 +584,10 @@
           "jobRun": {"class": "scalar"},
           "skipMessage": {"class": "scalar"}
         },
-        "unmatched": ["analysisJob"]
+        "unmatched": ["analysisJob"],
+        "oneofs": {
+          "job_type": ["deployJob", "verifyJob", "predeployJob", "postdeployJob", "createChildRolloutJob", "advanceChildRolloutJob"]
+        }
       },
       "JobRun": {
         "message": "google.cloud.deploy.v1.JobRun",
@@ -584,7 +608,10 @@
           "predeployJobRun": {"class": "oneof", "oneof": "job_run"},
           "verifyJobRun": {"class": "oneof", "oneof": "job_run"}
         },
-        "unmatched": ["analysisJobRun"]
+        "unmatched": ["analysisJobRun"],
+        "oneofs": {
+          "job_run": ["deployJobRun", "verifyJobRun", "predeployJobRun", "postdeployJobRun", "createChildRolloutJobRun", "advanceChildRolloutJobRun"]
+        }
       },
       "JobRunNotificationEvent": {
         "message": "google.cloud.deploy.v1.JobRunNotificationEvent",
@@ -605,6 +632,9 @@
         "members": {
           "gatewayServiceMesh": {"class": "oneof", "oneof": "service_definition"},
           "serviceNetworking": {"class": "oneof", "oneof": "service_definition"}
+        },
+        "oneofs": {
+          "service_definition": ["gatewayServiceMesh", "serviceNetworking"]
         }
       },
       "KubernetesRenderMetadata": {
@@ -739,6 +769,9 @@
           "done": {"class": "scalar"},
           "error": {"class": "oneof", "oneof": "result"},
           "metadata": {"class": "message", "wkt": "Any"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -761,6 +794,9 @@
           "skipMessage": {"class": "scalar"},
           "id": {"class": "scalar"},
           "childRolloutJobs": {"class": "oneof", "oneof": "jobs"}
+        },
+        "oneofs": {
+          "jobs": ["deploymentJobs", "childRolloutJobs"]
         }
       },
       "PhaseArtifact": {
@@ -811,6 +847,9 @@
         "message": "google.cloud.deploy.v1.PolicyRule",
         "members": {
           "rolloutRestriction": {"class": "oneof", "oneof": "rule"}
+        },
+        "oneofs": {
+          "rule": ["rolloutRestriction"]
         }
       },
       "PolicyViolation": {
@@ -983,6 +1022,9 @@
         "members": {
           "retry": {"class": "oneof", "oneof": "repair_phase"},
           "rollback": {"class": "oneof", "oneof": "repair_phase"}
+        },
+        "oneofs": {
+          "repair_phase": ["retry", "rollback"]
         }
       },
       "RepairPhaseConfig": {
@@ -990,6 +1032,9 @@
         "members": {
           "rollback": {"class": "oneof", "oneof": "repair_phase"},
           "retry": {"class": "oneof", "oneof": "repair_phase"}
+        },
+        "oneofs": {
+          "repair_phase": ["retry", "rollback"]
         }
       },
       "RepairRolloutOperation": {
@@ -1162,6 +1207,9 @@
         "members": {
           "cloudRun": {"class": "oneof", "oneof": "runtime_config"},
           "kubernetes": {"class": "oneof", "oneof": "runtime_config"}
+        },
+        "oneofs": {
+          "runtime_config": ["kubernetes", "cloudRun"]
         }
       },
       "SerialPipeline": {
@@ -1216,6 +1264,9 @@
           "git": {"class": "oneof", "oneof": "source"},
           "configs": {"class": "repeated"},
           "googleCloudStorage": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["git", "googleCloudStorage", "googleCloudBuildRepo"]
         }
       },
       "SkaffoldSupportedCondition": {
@@ -1267,6 +1318,9 @@
         "members": {
           "canary": {"class": "oneof", "oneof": "deployment_strategy"},
           "standard": {"class": "oneof", "oneof": "deployment_strategy"}
+        },
+        "oneofs": {
+          "deployment_strategy": ["standard", "canary"]
         }
       },
       "Target": {
@@ -1290,6 +1344,9 @@
           "run": {"class": "oneof", "oneof": "deployment_target"},
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "targetId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "deployment_target": ["gke", "anthosCluster", "run", "multiTarget", "customTarget"]
         }
       },
       "TargetArtifact": {
@@ -1299,6 +1356,9 @@
           "artifactUri": {"class": "oneof", "oneof": "uri"},
           "phaseArtifacts": {"class": "map"},
           "manifestPath": {"class": "scalar"}
+        },
+        "oneofs": {
+          "uri": ["artifactUri"]
         }
       },
       "TargetAttribute": {

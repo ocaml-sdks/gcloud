@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of databasecenter:v1beta matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of databasecenter:v1beta matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.databasecenter.v1beta"
@@ -22,6 +22,9 @@
           "backupRunInfo": {"class": "oneof", "oneof": "detail"},
           "inefficientQueryInfo": {"class": "oneof", "oneof": "detail"},
           "deletionProtectionInfo": {"class": "oneof", "oneof": "detail"}
+        },
+        "oneofs": {
+          "detail": ["shortBackupRetentionInfo", "backupRunInfo", "sccInfo", "recommendationInfo", "automatedBackupPolicyInfo", "deletionProtectionInfo", "resourceSuspensionInfo", "inefficientQueryInfo", "outdatedMinorVersionInfo", "maintenanceRecommendationInfo"]
         }
       },
       "Affiliation": {
@@ -192,6 +195,9 @@
           "resourceType": {"class": "oneof", "oneof": "dimension"},
           "managementType": {"class": "oneof", "oneof": "dimension", "zero": "MANAGEMENT_TYPE_UNSPECIFIED"},
           "labelValue": {"class": "oneof", "oneof": "dimension"}
+        },
+        "oneofs": {
+          "dimension": ["container", "productType", "productEngine", "productVersion", "location", "resourceType", "subResourceType", "resourceCategory", "managementType", "edition", "tagKey", "tagValue", "tagSource", "tagInherited", "labelKey", "labelValue", "labelSource", "hasMaintenanceSchedule", "hasDenyMaintenanceSchedules"]
         }
       },
       "InefficientQueryInfo": {
@@ -452,6 +458,9 @@
           "timestampBasedRetentionTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "retention"},
           "subResource": {"class": "message"},
           "durationBasedRetention": {"class": "oneof", "wkt": "Duration", "oneof": "retention"}
+        },
+        "oneofs": {
+          "retention": ["quantityBasedRetention", "durationBasedRetention", "timestampBasedRetentionTime"]
         }
       },
       "SCCInfo": {
@@ -534,6 +543,9 @@
         "members": {
           "int64Value": {"class": "oneof", "oneof": "value"},
           "doubleValue": {"class": "oneof", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["doubleValue", "int64Value"]
         }
       },
       "UpcomingMaintenance": {

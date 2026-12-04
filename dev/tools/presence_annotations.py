@@ -34,16 +34,25 @@ Per API version:
   message-typed field also says "wkt" (Timestamp, Duration, FieldMask,
   Struct, Value, ListValue, Any, Empty) or "wrapper" (BoolValue...); an
   enum its value 0 ("zero").
+- A schema's "oneofs": for each real oneof of its message with a member
+  annotated "oneof", the JSON names of all its alternatives (whether the
+  document has them or not): a group is a union in the generated code
+  only if all are annotated members (dev/notes/oneof.md).
 
 Stability guard: when OUT_DIR already has a presence section, a member
 whose class changes between plain (scalar, enum, repeated, map) and option
 (the others, or no longer matched) changes the generated OCaml type: it is
 reported and its old entry kept, unless accepted with --accept (all, or
 SCHEMA.MEMBER names, comma-separated). The members not matched are listed
-too ("unmatched"), so that one matched later as plain is such a change. Other changes (new members, one
-option class for another, oneof names, enum zeros) are written and
-reported. Exit status 3 if a change was kept back; 4 if a document of LIST
-is missing or protoc fails (the other versions are written).
+too ("unmatched"), so that one matched later as plain is such a change.
+Then oneof_guard.py: a union formed or dissolved, or an alternative
+removed from one or moved, changes the record's fields: kept back (the old
+entries of the group's members and its old "oneofs" list), unless
+accepted (--accept all, or SCHEMA.GROUP); an alternative added to a union
+is written and reported. Other changes (new members, one option class for
+another, oneof names outside unions, enum zeros) are written and reported.
+Exit status 3 if a change was kept back; 4 if a document of LIST is
+missing or protoc fails (the other versions are written).
 
 Presence: proto3's (optional fields), proto2's (every singular field) and
 editions' (the field_presence feature, EXPLICIT by default)."""
@@ -59,6 +68,7 @@ import tempfile
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import annotations_file  # noqa: E402
+import oneof_guard  # noqa: E402
 
 args = sys.argv[1:]
 accept = set()
@@ -190,7 +200,13 @@ def messages(fds):
                     'oneof': (m.oneof_decl[f.oneof_index].name
                               if f.HasField('oneof_index') and not f.proto3_optional else None),
                 })
-            msgs[full] = {'map_entry': m.options.map_entry, 'fields': fields}
+            # The real oneofs (not proto3 optional's synthetic ones): their
+            # alternatives' JSON names.
+            oneofs = {}
+            for f in m.field:
+                if f.HasField('oneof_index') and not f.proto3_optional:
+                    oneofs.setdefault(m.oneof_decl[f.oneof_index].name, []).append(f.json_name)
+            msgs[full] = {'map_entry': m.options.map_entry, 'fields': fields, 'oneofs': oneofs}
             pkg_of[full] = fd.package
             for e in m.enum_type:
                 enum(full, e)
@@ -328,6 +344,10 @@ def annotate(doc):
             stats['members matched'] += len(members)
             stats['plain'] += sum(1 for e in members.values() if e['class'] in PLAIN)
             entry['members'] = members
+            groups = {e['oneof'] for e in members.values() if e['class'] == 'oneof'}
+            oneofs = {g: alts for g, alts in msgs[full]['oneofs'].items() if g in groups}
+            if oneofs:
+                entry['oneofs'] = oneofs
         if unmatched:
             entry['unmatched'] = sorted(unmatched)
         schemas[sname] = entry
@@ -435,13 +455,19 @@ def main():
             for k in other:
                 print('  changed ' + k)
             kept_all += kept
+            kept, other = oneof_guard.guard(data['presence'], section, doc.get('schemas', {}), accept, api)
+            for k in kept:
+                print('  KEPT (union changed; --accept SCHEMA.GROUP to apply) ' + k)
+            for k in other:
+                print('  changed ' + k)
+            kept_all += kept
         stats = {k: stats[k] for k in ('schemas', 'schemas matched', 'members', 'members matched',
                                       'plain', 'shape mismatches')}
         print('%s: %s' % (api, ', '.join('%s %d' % kv for kv in stats.items())))
         total.update(stats)
         total['annotated'] += 1
         data['presence'] = {
-            '_comment': 'gen/annotations: proto3 presence of the members of %s matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum\'s value 0. Members not listed stay option.' % api,
+            '_comment': 'gen/annotations: proto3 presence of the members of %s matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum\'s value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).' % api,
             'googleapis': sha,
             'packages': section['packages'],
             'schemas': section['schemas'],

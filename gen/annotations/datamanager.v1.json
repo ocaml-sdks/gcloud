@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of datamanager:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of datamanager:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.ads.datamanager.v1"
@@ -43,6 +43,15 @@
           "measurementAllowed": {"class": "optional"},
           "userData": {"class": "message"},
           "medium": {"class": "scalar"}
+        },
+        "oneofs": {
+          "event_subtype_oneof": ["eventSubtype", "eventSubtypeString"],
+          "ad_type_oneof": ["adType", "adTypeString"],
+          "ad_format_oneof": ["adFormat", "adFormatString"],
+          "ad_placement_oneof": ["adPlacement", "adPlacementString"],
+          "targeting_type_oneof": ["targetingType", "targetingTypeString"],
+          "platform_type_oneof": ["platformType", "platformTypeString"],
+          "platform_oneof": ["platform", "platformString"]
         }
       },
       "AdIdentifiers": {
@@ -88,6 +97,9 @@
           "compositeData": {"class": "oneof", "oneof": "data"},
           "googleUserIdData": {"class": "oneof", "oneof": "data"},
           "consent": {"class": "message"}
+        },
+        "oneofs": {
+          "data": ["userData", "pairData", "mobileData", "userIdData", "ppidData", "compositeData", "googleUserIdData", "partnerProvidedIdData"]
         }
       },
       "AwsWrappedKeyInfo": {
@@ -104,6 +116,9 @@
         "members": {
           "baselineLocation": {"class": "oneof", "oneof": "baseline"},
           "locationAutoDetectionEnabled": {"class": "oneof", "oneof": "baseline"}
+        },
+        "oneofs": {
+          "baseline": ["baselineLocation", "locationAutoDetectionEnabled"]
         }
       },
       "CallInfo": {
@@ -207,6 +222,9 @@
           "gcpWrappedKeyInfo": {"class": "oneof", "oneof": "wrapped_key"},
           "awsWrappedKeyInfo": {"class": "oneof", "oneof": "wrapped_key"},
           "coordinatorKeyInfo": {"class": "oneof", "oneof": "wrapped_key"}
+        },
+        "oneofs": {
+          "wrapped_key": ["gcpWrappedKeyInfo", "awsWrappedKeyInfo", "coordinatorKeyInfo"]
         }
       },
       "ErrorCount": {
@@ -338,6 +356,9 @@
           "mobileDataIngestionStatus": {"class": "oneof", "oneof": "status"},
           "pairDataIngestionStatus": {"class": "oneof", "oneof": "status"},
           "userDataIngestionStatus": {"class": "oneof", "oneof": "status"}
+        },
+        "oneofs": {
+          "status": ["userDataIngestionStatus", "mobileDataIngestionStatus", "pairDataIngestionStatus", "userIdDataIngestionStatus", "ppidDataIngestionStatus", "compositeDataIngestionStatus", "googleUserIdDataIngestionStatus", "partnerProvidedIdDataIngestionStatus"]
         }
       },
       "IngestCompositeDataStatus": {
@@ -726,6 +747,9 @@
           "partnerProvidedIdDataRemovalStatus": {"class": "oneof", "oneof": "status"},
           "pairDataRemovalStatus": {"class": "oneof", "oneof": "status"},
           "mobileDataRemovalStatus": {"class": "oneof", "oneof": "status"}
+        },
+        "oneofs": {
+          "status": ["userDataRemovalStatus", "mobileDataRemovalStatus", "pairDataRemovalStatus", "userIdDataRemovalStatus", "ppidDataRemovalStatus", "compositeDataRemovalStatus", "googleUserIdDataRemovalStatus", "partnerProvidedIdDataRemovalStatus"]
         }
       },
       "RemoveCompositeDataStatus": {
@@ -811,6 +835,9 @@
           "eventsIngestionStatus": {"class": "oneof", "oneof": "status"},
           "errorInfo": {"class": "message"},
           "warningInfo": {"class": "message"}
+        },
+        "oneofs": {
+          "status": ["audienceMembersIngestionStatus", "eventsIngestionStatus", "audienceMembersRemovalStatus", "removeAllAudienceMembersStatus"]
         }
       },
       "RetrieveInsightsRequest": {
@@ -907,6 +934,9 @@
           "phoneNumber": {"class": "oneof", "oneof": "identifier"},
           "address": {"class": "oneof", "oneof": "identifier"},
           "emailAddress": {"class": "oneof", "oneof": "identifier"}
+        },
+        "oneofs": {
+          "identifier": ["emailAddress", "phoneNumber", "address"]
         }
       },
       "UserList": {
@@ -926,6 +956,9 @@
           "name": {"class": "scalar"},
           "accountAccessStatus": {"class": "optional", "zero": "ACCESS_STATUS_UNSPECIFIED"},
           "sizeInfo": {"class": "message"}
+        },
+        "oneofs": {
+          "user_list_info": ["ingestedUserListInfo"]
         }
       },
       "UserListDirectLicense": {

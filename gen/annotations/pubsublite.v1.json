@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of pubsublite:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of pubsublite:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.pubsublite.v1"
@@ -81,6 +81,9 @@
           "deadLetterTopic": {"class": "scalar"},
           "currentState": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "desiredState": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "destination": ["pubsubConfig"]
         }
       },
       "ListOperationsResponse": {
@@ -141,6 +144,9 @@
           "done": {"class": "scalar"},
           "name": {"class": "scalar"},
           "metadata": {"class": "message", "wkt": "Any"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -158,6 +164,9 @@
           "scale": {"class": "oneof", "oneof": "dimension"},
           "capacity": {"class": "oneof", "oneof": "dimension"},
           "count": {"class": "scalar"}
+        },
+        "oneofs": {
+          "dimension": ["scale", "capacity"]
         }
       },
       "PartitionCursor": {
@@ -198,6 +207,9 @@
         "members": {
           "namedTarget": {"class": "oneof", "oneof": "target", "zero": "NAMED_TARGET_UNSPECIFIED"},
           "timeTarget": {"class": "oneof", "oneof": "target"}
+        },
+        "oneofs": {
+          "target": ["namedTarget", "timeTarget"]
         }
       },
       "Status": {
@@ -222,6 +234,9 @@
         "members": {
           "publishTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "time"},
           "eventTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "time"}
+        },
+        "oneofs": {
+          "time": ["publishTime", "eventTime"]
         }
       },
       "Topic": {

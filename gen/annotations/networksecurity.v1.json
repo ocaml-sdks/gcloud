@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of networksecurity:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of networksecurity:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.networksecurity.v1"
@@ -128,6 +128,9 @@
           "prefix": {"class": "oneof", "oneof": "match_pattern"},
           "suffix": {"class": "oneof", "oneof": "match_pattern"},
           "ignoreCase": {"class": "scalar"}
+        },
+        "oneofs": {
+          "match_pattern": ["exact", "prefix", "suffix", "contains"]
         }
       },
       "AuthzPolicyAuthzRuleTo": {
@@ -348,6 +351,9 @@
           "sessionMatcher": {"class": "scalar"},
           "basicProfile": {"class": "oneof", "oneof": "profile", "zero": "BASIC_PROFILE_UNSPECIFIED"},
           "description": {"class": "scalar"}
+        },
+        "oneofs": {
+          "profile": ["basicProfile"]
         }
       },
       "GoogleCloudNetworksecurityV1CertificateProvider": {
@@ -355,6 +361,9 @@
         "members": {
           "certificateProviderInstance": {"class": "oneof", "oneof": "type"},
           "grpcEndpoint": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["grpcEndpoint", "certificateProviderInstance"]
         }
       },
       "GoogleCloudNetworksecurityV1GrpcEndpoint": {
@@ -418,6 +427,9 @@
         "members": {
           "regexMatch": {"class": "oneof", "oneof": "type"},
           "headerName": {"class": "scalar"}
+        },
+        "oneofs": {
+          "type": ["regexMatch"]
         }
       },
       "InterceptDeployment": {
@@ -878,6 +890,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "metadata": {"class": "message", "wkt": "Any"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -952,7 +967,10 @@
           "description": {"class": "scalar"},
           "name": {"class": "scalar"}
         },
-        "unmatched": ["wildfireAnalysisProfile"]
+        "unmatched": ["wildfireAnalysisProfile"],
+        "oneofs": {
+          "profile": ["threatPreventionProfile", "customMirroringProfile", "customInterceptProfile", "urlFilteringProfile"]
+        }
       },
       "SecurityProfileGroup": {
         "message": "google.cloud.networksecurity.v1.SecurityProfileGroup",
@@ -1067,6 +1085,9 @@
         "members": {
           "grpcEndpoint": {"class": "oneof", "oneof": "type"},
           "certificateProviderInstance": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["grpcEndpoint", "certificateProviderInstance"]
         }
       },
       "WildfireAnalysisProfile": {

@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of analyticsadmin:v1beta matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of analyticsadmin:v1beta matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.analytics.admin.v1beta"
@@ -46,6 +46,9 @@
           "inListFilter": {"class": "oneof", "oneof": "one_filter"},
           "betweenFilter": {"class": "oneof", "oneof": "one_filter"},
           "fieldName": {"class": "scalar"}
+        },
+        "oneofs": {
+          "one_filter": ["stringFilter", "inListFilter", "numericFilter", "betweenFilter"]
         }
       },
       "GoogleAnalyticsAdminV1betaAccessFilterExpression": {
@@ -55,6 +58,9 @@
           "andGroup": {"class": "oneof", "oneof": "one_expression"},
           "accessFilter": {"class": "oneof", "oneof": "one_expression"},
           "notExpression": {"class": "oneof", "oneof": "one_expression"}
+        },
+        "oneofs": {
+          "one_expression": ["andGroup", "orGroup", "notExpression", "accessFilter"]
         }
       },
       "GoogleAnalyticsAdminV1betaAccessFilterExpressionList": {
@@ -101,6 +107,9 @@
           "desc": {"class": "scalar"},
           "dimension": {"class": "oneof", "oneof": "one_order_by"},
           "metric": {"class": "oneof", "oneof": "one_order_by"}
+        },
+        "oneofs": {
+          "one_order_by": ["metric", "dimension"]
         }
       },
       "GoogleAnalyticsAdminV1betaAccessOrderByDimensionOrderBy": {
@@ -195,6 +204,9 @@
           "googleAdsLink": {"class": "oneof", "oneof": "resource"},
           "conversionEvent": {"class": "oneof", "oneof": "resource"},
           "firebaseLink": {"class": "oneof", "oneof": "resource"}
+        },
+        "oneofs": {
+          "resource": ["account", "property", "firebaseLink", "googleAdsLink", "conversionEvent", "measurementProtocolSecret", "dataRetentionSettings", "dataStream"]
         }
       },
       "GoogleAnalyticsAdminV1betaChangeHistoryEvent": {
@@ -281,6 +293,9 @@
           "androidAppStreamData": {"class": "oneof", "oneof": "stream_data"},
           "type": {"class": "enum", "zero": "DATA_STREAM_TYPE_UNSPECIFIED"},
           "webStreamData": {"class": "oneof", "oneof": "stream_data"}
+        },
+        "oneofs": {
+          "stream_data": ["webStreamData", "androidAppStreamData", "iosAppStreamData"]
         }
       },
       "GoogleAnalyticsAdminV1betaDataStreamAndroidAppStreamData": {
@@ -434,6 +449,9 @@
         "members": {
           "int64Value": {"class": "oneof", "oneof": "one_value"},
           "doubleValue": {"class": "oneof", "oneof": "one_value"}
+        },
+        "oneofs": {
+          "one_value": ["int64Value", "doubleValue"]
         }
       },
       "GoogleAnalyticsAdminV1betaProperty": {

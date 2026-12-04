@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of serviceusage:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of serviceusage:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.api.serviceusage.v1"
@@ -108,6 +108,9 @@
           "deadline": {"class": "scalar"},
           "minDeadline": {"class": "scalar"},
           "operationDeadline": {"class": "scalar"}
+        },
+        "oneofs": {
+          "authentication": ["jwtAudience", "disableAuth"]
         }
       },
       "BatchCreateAdminOverridesResponse": {
@@ -557,6 +560,9 @@
           "responseBody": {"class": "scalar"},
           "selector": {"class": "scalar"},
           "body": {"class": "scalar"}
+        },
+        "oneofs": {
+          "pattern": ["get", "put", "post", "delete", "patch", "custom"]
         }
       },
       "Impact": {
@@ -596,6 +602,9 @@
           "query": {"class": "oneof", "oneof": "in"},
           "valuePrefix": {"class": "scalar"},
           "header": {"class": "oneof", "oneof": "in"}
+        },
+        "oneofs": {
+          "in": ["header", "query", "cookie"]
         }
       },
       "LabelDescriptor": {
@@ -767,6 +776,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "metadata": {"class": "message", "wkt": "Any"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {

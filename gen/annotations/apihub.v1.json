@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of apihub:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of apihub:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.apihub.v1"
@@ -51,6 +51,9 @@
         "members": {
           "allDataAddonConfig": {"class": "oneof", "oneof": "config"},
           "gatewayPluginAddonConfig": {"class": "oneof", "oneof": "config"}
+        },
+        "oneofs": {
+          "config": ["gatewayPluginAddonConfig", "allDataAddonConfig"]
         }
       },
       "GoogleCloudApihubV1AgentRegistrySyncConfig": {
@@ -104,6 +107,9 @@
         "message": "google.cloud.apihub.v1.ApiData",
         "members": {
           "apiMetadataList": {"class": "oneof", "oneof": "Data"}
+        },
+        "oneofs": {
+          "Data": ["apiMetadataList"]
         }
       },
       "GoogleCloudApihubV1ApiHubInstance": {
@@ -128,6 +134,9 @@
           "api": {"class": "oneof", "oneof": "resource"},
           "version": {"class": "oneof", "oneof": "resource"},
           "operation": {"class": "oneof", "oneof": "resource"}
+        },
+        "oneofs": {
+          "resource": ["api", "operation", "deployment", "spec", "definition", "version"]
         }
       },
       "GoogleCloudApihubV1ApiKeyConfig": {
@@ -162,6 +171,9 @@
         "members": {
           "mcpToolView": {"class": "oneof", "oneof": "view"},
           "mcpServerView": {"class": "oneof", "oneof": "view"}
+        },
+        "oneofs": {
+          "view": ["mcpServerView", "mcpToolView"]
         }
       },
       "GoogleCloudApihubV1ApigeeEdgeConfig": {
@@ -223,6 +235,9 @@
           "uriValues": {"class": "oneof", "oneof": "Value"},
           "jsonValues": {"class": "oneof", "oneof": "Value"},
           "enumValues": {"class": "oneof", "oneof": "Value"}
+        },
+        "oneofs": {
+          "Value": ["enumValues", "stringValues", "jsonValues", "uriValues"]
         }
       },
       "GoogleCloudApihubV1AuthConfig": {
@@ -233,6 +248,9 @@
           "apiKeyConfig": {"class": "oneof", "oneof": "config"},
           "userPasswordConfig": {"class": "oneof", "oneof": "config"},
           "oauth2ClientCredentialsConfig": {"class": "oneof", "oneof": "config"}
+        },
+        "oneofs": {
+          "config": ["googleServiceAccountConfig", "userPasswordConfig", "apiKeyConfig", "oauth2ClientCredentialsConfig"]
         }
       },
       "GoogleCloudApihubV1AuthConfigTemplate": {
@@ -288,6 +306,9 @@
           "stringValue": {"class": "oneof", "oneof": "value"},
           "multiIntValues": {"class": "oneof", "oneof": "value"},
           "secretValue": {"class": "oneof", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["stringValue", "intValue", "boolValue", "secretValue", "enumValue", "multiSelectValues", "multiStringValues", "multiIntValues"]
         }
       },
       "GoogleCloudApihubV1ConfigVariableTemplate": {
@@ -306,6 +327,9 @@
         "message": "google.cloud.apihub.v1.ConfigureAndDeployServerRequest",
         "members": {
           "mcpServerConfig": {"class": "oneof", "oneof": "server_config"}
+        },
+        "oneofs": {
+          "server_config": ["mcpServerConfig"]
         }
       },
       "GoogleCloudApihubV1Curation": {
@@ -328,6 +352,9 @@
         "members": {
           "curationType": {"class": "enum", "zero": "CURATION_TYPE_UNSPECIFIED"},
           "customCuration": {"class": "oneof", "oneof": "curation_config"}
+        },
+        "oneofs": {
+          "curation_config": ["customCuration"]
         }
       },
       "GoogleCloudApihubV1CustomCuration": {
@@ -346,6 +373,9 @@
           "schema": {"class": "oneof", "oneof": "value"},
           "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "value": ["schema"]
         }
       },
       "GoogleCloudApihubV1Dependency": {
@@ -369,6 +399,9 @@
           "displayName": {"class": "scalar"},
           "externalApiResourceName": {"class": "oneof", "oneof": "identifier"},
           "operationResourceName": {"class": "oneof", "oneof": "identifier"}
+        },
+        "oneofs": {
+          "identifier": ["operationResourceName", "externalApiResourceName"]
         }
       },
       "GoogleCloudApihubV1DependencyErrorDetail": {
@@ -451,6 +484,9 @@
           "name": {"class": "scalar"},
           "firstSeenTime": {"class": "message", "wkt": "Timestamp"},
           "lastSeenTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "operation": ["httpOperation"]
         }
       },
       "GoogleCloudApihubV1Documentation": {
@@ -469,6 +505,9 @@
         "message": "google.cloud.apihub.v1.Endpoint",
         "members": {
           "applicationIntegrationEndpointDetails": {"class": "oneof", "oneof": "endpoint_details"}
+        },
+        "oneofs": {
+          "endpoint_details": ["applicationIntegrationEndpointDetails"]
         }
       },
       "GoogleCloudApihubV1EnumAttributeValues": {
@@ -547,6 +586,9 @@
           "apigeeEdgeConfig": {"class": "oneof", "oneof": "config"},
           "apigeeOpdkConfig": {"class": "oneof", "oneof": "config"},
           "apigeeXHybridConfig": {"class": "oneof", "oneof": "config"}
+        },
+        "oneofs": {
+          "config": ["apigeeXHybridConfig", "apigeeEdgeConfig", "apigeeOpdkConfig"]
         }
       },
       "GoogleCloudApihubV1GenerateSpecRequest": {
@@ -816,6 +858,9 @@
         "members": {
           "apigeeXTargetDetails": {"class": "oneof", "oneof": "target"},
           "tools": {"class": "repeated"}
+        },
+        "oneofs": {
+          "target": ["apigeeXTargetDetails"]
         }
       },
       "GoogleCloudApihubV1McpTool": {
@@ -882,6 +927,9 @@
         "members": {
           "httpOperation": {"class": "oneof", "oneof": "identifier"},
           "operation": {"class": "oneof", "oneof": "identifier"}
+        },
+        "oneofs": {
+          "identifier": ["operation", "httpOperation"]
         }
       },
       "GoogleCloudApihubV1OperationDetails": {
@@ -892,6 +940,9 @@
           "httpOperation": {"class": "oneof", "oneof": "operation"},
           "mcpTool": {"class": "oneof", "oneof": "operation"},
           "deprecated": {"class": "scalar"}
+        },
+        "oneofs": {
+          "operation": ["httpOperation", "mcpTool"]
         }
       },
       "GoogleCloudApihubV1OperationMetadata": {
@@ -910,6 +961,9 @@
         "message": "google.cloud.apihub.v1.OperationSchema",
         "members": {
           "jsonSchema": {"class": "oneof", "wkt": "Struct", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["jsonSchema"]
         }
       },
       "GoogleCloudApihubV1Owner": {
@@ -988,6 +1042,9 @@
           "hubInstanceAction": {"class": "oneof", "oneof": "action_status"},
           "serviceAccount": {"class": "scalar"},
           "resourceConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "action_status": ["hubInstanceAction"]
         }
       },
       "GoogleCloudApihubV1PluginInstanceActionID": {
@@ -1100,6 +1157,9 @@
           "originalResourceUpdateTime": {"class": "message", "wkt": "Timestamp"},
           "originalResourceCreateTime": {"class": "message", "wkt": "Timestamp"},
           "originalResourceId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source": ["pluginInstanceActionSource"]
         }
       },
       "GoogleCloudApihubV1Spec": {
@@ -1134,6 +1194,9 @@
         "members": {
           "description": {"class": "scalar"},
           "openApiSpecDetails": {"class": "oneof", "oneof": "details"}
+        },
+        "oneofs": {
+          "details": ["openApiSpecDetails"]
         }
       },
       "GoogleCloudApihubV1SpecMetadata": {
@@ -1269,6 +1332,9 @@
           "metadata": {"class": "message", "wkt": "Any"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleRpcStatus": {

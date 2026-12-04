@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of metastore:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of metastore:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.metastore.v1"
@@ -92,6 +92,9 @@
           "endpointUri": {"class": "scalar"},
           "subnetwork": {"class": "oneof", "oneof": "vpc_resource"},
           "endpointLocation": {"class": "scalar"}
+        },
+        "oneofs": {
+          "vpc_resource": ["subnetwork"]
         }
       },
       "CustomRegionMetadata": {
@@ -145,6 +148,9 @@
           "destinationGcsFolder": {"class": "oneof", "oneof": "destination"},
           "databaseDumpType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
           "requestId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "destination": ["destinationGcsFolder"]
         }
       },
       "Expr": {
@@ -300,6 +306,9 @@
           "databaseDumpType": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
           "startTime": {"class": "message", "wkt": "Timestamp"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "destination": ["destinationGcsUri"]
         }
       },
       "MetadataImport": {
@@ -312,6 +321,9 @@
           "updateTime": {"class": "message", "wkt": "Timestamp"},
           "databaseDump": {"class": "oneof", "oneof": "metadata"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "metadata": ["databaseDump"]
         }
       },
       "MetadataIntegration": {
@@ -363,6 +375,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -429,7 +444,10 @@
           "instanceSize": {"class": "oneof", "oneof": "scaling_model", "zero": "INSTANCE_SIZE_UNSPECIFIED"},
           "scalingFactor": {"class": "oneof", "oneof": "scaling_model"}
         },
-        "unmatched": ["autoscalingConfig"]
+        "unmatched": ["autoscalingConfig"],
+        "oneofs": {
+          "scaling_model": ["instanceSize", "scalingFactor"]
+        }
       },
       "ScheduledBackup": {
         "message": null,
@@ -439,6 +457,9 @@
         "message": "google.cloud.metastore.v1.Secret",
         "members": {
           "cloudSecret": {"class": "oneof", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["cloudSecret"]
         }
       },
       "Service": {
@@ -466,7 +487,10 @@
           "labels": {"class": "map"},
           "createTime": {"class": "message", "wkt": "Timestamp"}
         },
-        "unmatched": ["deletionProtection", "lakehouseProxyConfig", "metadataIntegration", "scheduledBackup", "tags"]
+        "unmatched": ["deletionProtection", "lakehouseProxyConfig", "metadataIntegration", "scheduledBackup", "tags"],
+        "oneofs": {
+          "metastore_config": ["hiveMetastoreConfig"]
+        }
       },
       "SetIamPolicyRequest": {
         "message": "google.iam.v1.SetIamPolicyRequest",

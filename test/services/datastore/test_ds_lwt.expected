@@ -157,5 +157,6 @@ cancelled: Lwt.cancel, the promise failed with Canceled
   begin tx20 (read-write)
   rollback tx20
 the routing header: project_id=p&database_id=dsdb
+requests without exactly one routing header: 0
 requests: 322
 two concurrent transactions: {balance: 70}

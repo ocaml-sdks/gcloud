@@ -911,7 +911,7 @@ module Make (R : RUNNER) = struct
     | Error e ->
         print_endline ("exchange: " ^ pp_auth_error e);
         return ()
-    | Ok g ->
+    | Ok g -> (
         Printf.printf "grant: refresh token %s, client %s, first token %s\n"
           g.user.refresh_token g.user.client_id (show_token g.token);
         Printf.printf "  granted: %s\n" (String.concat " " g.granted_scopes);
@@ -941,7 +941,21 @@ module Make (R : RUNNER) = struct
         let d = Auth.describe c in
         leaks "describe" d;
         Printf.printf "describe: %s\n" d;
-        return ()
+        (* of_grant used once its first token has expired (review 3, 10):
+           the refresh grant, not "already expired" first. *)
+        clock := t0;
+        let* r = Auth.exchange_code h s (redirect_code s "4/0Agood") in
+        F.clear (srv ());
+        match r with
+        | Error e ->
+            print_endline ("exchange: " ^ pp_auth_error e);
+            return ()
+        | Ok g ->
+            let c = Auth.of_grant h g in
+            clock := t0 +. 4000.;
+            let* () = get "of_grant, used after its first token expired" c in
+            requests ();
+            return ())
 
   let delegation () =
     print_endline "== domain-wide delegation";

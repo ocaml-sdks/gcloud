@@ -400,8 +400,10 @@ module Consent : sig
   (** A session whose redirect URI is [http://127.0.0.1:PORT/] ([port]: the
       loopback listener's). [login_hint]: the account to propose;
       [prompt]: e.g. [["consent"]], [["select_account"]]; [params]: other
-      parameters of the authorization URL (not those {!start} sets:
-      [Invalid_argument]). [Invalid_argument] without scopes, for a port
+      parameters of the authorization URL, e.g. [include_granted_scopes]
+      (not those {!start} sets, [login_hint] and [prompt] included, nor
+      [response_mode], which would make the redirect a [POST], nor
+      [client_secret]: [Invalid_argument]). [Invalid_argument] without scopes, for a port
       outside \[1, 65535\], or when [random] gives the same bytes twice. *)
 
   val url : session -> string
@@ -603,8 +605,9 @@ module type S = sig
     ?describe:string ->
     Consent.grant ->
     credentials
-  (** Credentials from a consent: its access token first, then the refresh
-      grant of {!authorized_user} (renewed as any credentials). *)
+  (** Credentials from a consent: its access token first (unless it has
+      expired by then), then the refresh grant of {!authorized_user}
+      (renewed as any credentials). *)
 
   val external_authorized_user :
     http ->

@@ -1094,16 +1094,23 @@ module Consent = struct
       invalid_arg
         "Gcloud_auth.Consent.start: ~random gave the same bytes twice (not a \
          random source)";
+    (* What start sets (login_hint and prompt: their own arguments), and
+       what would change the flow: response_mode=form_post makes the
+       redirect a POST, which the listener does not take. *)
     let reserved =
       [
         "client_id";
         "redirect_uri";
         "response_type";
+        "response_mode";
         "scope";
         "state";
         "code_challenge";
         "code_challenge_method";
         "access_type";
+        "login_hint";
+        "prompt";
+        "client_secret";
       ]
     in
     List.iter
@@ -1904,7 +1911,8 @@ module Make (Io : IO) = struct
            | Ok _, None ->
                Error
                  "no refresh_token in the response (the grant gives an access \
-                  token only)"
+                  token only; Google documents one for installed applications: \
+                  ~prompt:[\"consent\"] asks the user again, which gives one)"
            | Ok token, Some refresh_token ->
                let granted =
                  match str j "scope" with
@@ -1938,6 +1946,11 @@ module Make (Io : IO) = struct
     let refresh = authorized_user http g.user in
     credentials ?quota_project ~now:http.now ~describe (fun () ->
         match !first with
+        (* Not once it has expired (used late, the cache would take it
+           as a failure once before refreshing). *)
+        | Some { expiry = Some e; _ } when http.now () >= e ->
+            first := None;
+            refresh ()
         | Some t ->
             first := None;
             return (Ok t)

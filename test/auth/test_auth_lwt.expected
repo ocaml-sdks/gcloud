@@ -228,9 +228,16 @@ an hour later: refreshed-1, expires at t0+7200
     client_id = cid
     client_secret = GOCSPX-secret
     refresh_token = 1//consent
-no refresh token: https://oauth2.googleapis.com/token: no refresh_token in the response (the grant gives an access token only)
+no refresh token: https://oauth2.googleapis.com/token: no refresh_token in the response (the grant gives an access token only; Google documents one for installed applications: ~prompt:["consent"] asks the user again, which gives one)
 a code refused: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Malformed auth code.
 describe: user credentials (consent)
+of_grant, used after its first token expired: refreshed-2, expires at t0+7600
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = GOCSPX-secret
+    refresh_token = 1//consent
 == domain-wide delegation
 with a key: dwd-1, expires at t0+3600
   > POST /oauth2/token

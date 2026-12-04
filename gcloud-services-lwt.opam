@@ -15,6 +15,7 @@ depends: [
   "gcloud-lwt" {= version}
   "logs" {with-test}
   "gcloud-services" {= version}
+  "gcloud-api-datastore" {= version}
   "gcloud-api-firestore" {= version}
   "gcloud-api-pubsub" {= version}
   "gcloud-api-secretmanager" {= version}

@@ -1,0 +1,10 @@
+(library
+ (name gcloud_datastore_eio)
+ (public_name gcloud-services-eio.datastore)
+ (libraries
+  gcloud-services.datastore
+  gcloud-services-eio.runner
+  gcloud-api-datastore.v1
+  gcloud.runtime
+  gcloud-eio
+  eio))

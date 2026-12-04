@@ -1075,6 +1075,7 @@ module Consent = struct
     port : int;
     state : string;
     verifier : string;
+    login_hint : string option;
     url : string;
   }
 
@@ -1141,6 +1142,7 @@ module Consent = struct
       port;
       state;
       verifier;
+      login_hint;
       url = authorization_endpoint ^ "?" ^ form_encode query;
     }
 
@@ -1149,6 +1151,7 @@ module Consent = struct
   let port s = s.port
   let client s = s.client
   let scopes s = s.scopes
+  let login_hint s = s.login_hint
 
   (* The redirect *)
 
@@ -1339,11 +1342,89 @@ module Consent = struct
               | Ok (Some _), _, Ok None -> failed "the redirect has no code")
         | _ -> (Ignored, page_bad_method))
 
+  type identity = {
+    sub : string;
+    email : string option;
+    email_verified : bool;
+    hosted_domain : string option;
+  }
+
+  let google_issuers = [ "https://accounts.google.com"; "accounts.google.com" ]
+
+  (* The claims of the ID token of a token response, read but not
+     verified: received from Google's token endpoint over TLS, in
+     exchange for the code, the client's secret and the PKCE verifier,
+     which OpenID Connect Core 1.0, 3.1.3.7, item 6 allows in place of
+     checking the signature ("If the ID Token is received via direct
+     communication between the Client and the Token Endpoint ..., the TLS
+     server validation MAY be used to validate the issuer in place of
+     checking the token signature"), as Google's OpenID Connect page says
+     for this case. The issuer, the audience (the client id) and the
+     expiry are checked (items 2, 3, 9). Anything else: no identity. *)
+  let identity_of_id_token ~client_id ~now jwt =
+    match Jwt.claims jwt with
+    | None -> None
+    | Some c -> (
+        let aud_ok =
+          match mem "aud" c with
+          | Some (Jsont.String (a, _)) -> a = client_id
+          | Some (Jsont.Array _) -> List.mem client_id (strings c "aud")
+          | _ -> false
+        in
+        let iss_ok =
+          match str c "iss" with
+          | Some i -> List.mem i google_issuers
+          | None -> false
+        in
+        let exp_ok =
+          match num c "exp" with Some e -> now < e | None -> false
+        in
+        match str_nonempty c "sub" with
+        | Some sub when aud_ok && iss_ok && exp_ok ->
+            Some
+              {
+                sub;
+                email = str_nonempty c "email";
+                email_verified =
+                  (match mem "email_verified" c with
+                  | Some (Jsont.Bool (b, _)) -> b
+                  | Some (Jsont.String (s, _)) -> s = "true"
+                  | _ -> false);
+                hosted_domain = str_nonempty c "hd";
+              }
+        | _ -> None)
+
   type grant = {
     user : File.authorized_user;
     token : token;
     granted_scopes : string list;
+    identity : identity option;
   }
+
+  let check_login_hint s g =
+    let fail m = Error (Invalid_credentials ("consent: " ^ m)) in
+    match (s.login_hint, g.identity) with
+    | None, _ -> fail "no login_hint to check the account against"
+    | Some _, None ->
+        fail
+          "no usable ID token in the grant to check the account (ask for the \
+           scopes openid and email)"
+    | Some hint, Some id when not (String.contains hint '@') ->
+        if String.equal hint id.sub then Ok ()
+        else fail "the account that consented is not login_hint's (its sub)"
+    | Some _, Some { email = None; _ } ->
+        fail
+          "no email in the grant's ID token to check the account (ask for the \
+           email scope)"
+    | Some _, Some { email_verified = false; _ } ->
+        fail "the email of the grant's ID token is not verified"
+    | Some hint, Some { email = Some e; _ } ->
+        if String.lowercase_ascii hint = String.lowercase_ascii e then Ok ()
+        else
+          fail
+            (Printf.sprintf
+               "the account that consented (%s) is not login_hint's"
+               (sanitize ~max:254 e))
 end
 
 module type S = sig
@@ -1936,6 +2017,11 @@ module Make (Io : IO) = struct
                      };
                    token;
                    granted_scopes = granted;
+                   identity =
+                     Option.bind
+                       (str_nonempty j "id_token")
+                       (Consent.identity_of_id_token ~client_id:client.client_id
+                          ~now:(http.now ()));
                  })
          r)
 

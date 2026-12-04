@@ -883,7 +883,36 @@ module Make (R : RUNNER) = struct
         let n = String.length x and m = String.length s in
         let rec has i = i + n <= m && (String.sub s i n = x || has (i + 1)) in
         if has 0 then Printf.printf "  LEAK in %s: %s\n" what x)
-      [ "GOCSPX-secret"; "4/0A"; "1//consent" ]
+      [ "GOCSPX-secret"; "4/0A"; "1//consent"; "idtoken-signature" ]
+
+  (* An ID token as Google's token endpoint returns it (the signature not
+     checked: a marker, looked for in errors). *)
+  let id_token ?(aud = "cid") ?(iss = "https://accounts.google.com")
+      ?(exp = t0 +. 3600.) ?email ?(verified = true) sub =
+    let b64 = Gcloud_auth.Jwt.base64url in
+    b64 {|{"alg":"RS256","kid":"k","typ":"JWT"}|}
+    ^ "."
+    ^ b64
+        (Printf.sprintf {|{"iss":"%s","aud":"%s","sub":"%s","exp":%.0f%s}|} iss
+           aud sub exp
+           (match email with
+           | Some e ->
+               Printf.sprintf {|,"email":"%s","email_verified":%b|} e verified
+           | None -> ""))
+    ^ ".idtoken-signature"
+
+  let id_tokens =
+    [
+      ("user", id_token ~email:"user@example.com" "1001");
+      ("other", id_token ~email:"other@example.com" "1002");
+      ("unverified", id_token ~email:"user@example.com" ~verified:false "1001");
+      ("no-email", id_token "1001");
+      ("expired", id_token ~email:"user@example.com" ~exp:(t0 -. 10.) "1001");
+      ( "another-audience",
+        id_token ~aud:"other-client" ~email:"user@example.com" "1001" );
+      ( "another-issuer",
+        id_token ~iss:"https://evil.example" ~email:"user@example.com" "1001" );
+    ]
 
   let consent () =
     print_endline "== consent: the code exchange";
@@ -900,6 +929,18 @@ module Make (R : RUNNER) = struct
         | Some "authorization_code", Some c
           when pct_decode c = "4/0Aaccess-only" ->
             token_json "first"
+        | Some "authorization_code", Some c
+          when String.starts_with ~prefix:"4/0Aid-" (pct_decode c) ->
+            let name =
+              let c = pct_decode c in
+              String.sub c 7 (String.length c - 7)
+            in
+            token_json
+              ~extra:
+                (Printf.sprintf
+                   {|,"refresh_token":"1//consent","scope":"openid email","id_token":"%s"|}
+                   (List.assoc name id_tokens))
+              "first"
         | Some "authorization_code", _ ->
             oauth_error "invalid_grant" "Malformed auth code."
         | _ -> token_json (Printf.sprintf "refreshed-%d" (next ())));
@@ -955,6 +996,55 @@ module Make (R : RUNNER) = struct
             clock := t0 +. 4000.;
             let* () = get "of_grant, used after its first token expired" c in
             requests ();
+            (* Who consented: the ID token's claims, checked against
+               login_hint (review 3, 3). *)
+            clock := t0;
+            print_endline "-- the account that consented";
+            let identity (g : Gcloud_auth.Consent.grant) =
+              match g.identity with
+              | None -> "no identity"
+              | Some i ->
+                  Printf.sprintf "sub %s, email %s%s" i.sub
+                    (Option.value i.email ~default:"none")
+                    (if i.email_verified then " (verified)" else "")
+            in
+            Printf.printf "x.y.z (not decodable): %s\n" (identity g);
+            let hinted hint =
+              Gcloud_auth.Consent.start ~random:(fixed_random ())
+                ?login_hint:hint ~port:5555 ~scopes:[ "openid"; "email" ]
+                consent_client
+            in
+            let check what s g =
+              match Gcloud_auth.Consent.check_login_hint s g with
+              | Ok () -> Printf.printf "  %s: the same account\n" what
+              | Error e ->
+                  let m = pp_auth_error e in
+                  leaks what m;
+                  Printf.printf "  %s: %s\n" what m
+            in
+            let rec each = function
+              | [] -> return ()
+              | (name, _) :: rest -> (
+                  let s = hinted (Some "User@Example.com") in
+                  let* r =
+                    Auth.exchange_code h s (redirect_code s ("4/0Aid-" ^ name))
+                  in
+                  F.clear (srv ());
+                  match r with
+                  | Error e ->
+                      Printf.printf "%s: %s\n" name (pp_auth_error e);
+                      each rest
+                  | Ok g ->
+                      Printf.printf "%s: %s\n" name (identity g);
+                      check "login_hint User@Example.com" s g;
+                      check "login_hint 1001 (a sub)" (hinted (Some "1001")) g;
+                      check "no login_hint" (hinted None) g;
+                      each rest)
+            in
+            let* () = each id_tokens in
+            check "x.y.z, login_hint user@example.com"
+              (hinted (Some "user@example.com"))
+              g;
             return ())
 
   let delegation () =

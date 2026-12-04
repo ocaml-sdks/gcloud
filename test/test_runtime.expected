@@ -170,3 +170,4 @@ PATCH https://run.googleapis.com/v2/projects/p/locations/l/services/s?updateMask
   a list's pages,  nextPageToken : pageSize=2&fields= nextPageToken 
   a list's pages, *: pageSize=2&fields=*
   a list's pages, : pageSize=2&fields=nextPageToken
+  a list whose next token is pageToken: pageSize=2&fields=pageToken,rows,totalRows

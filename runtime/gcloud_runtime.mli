@@ -574,11 +574,13 @@ module Page : sig
   (** A page, from the codec of the response and how to read its items and
       next page token. *)
 
-  val with_fields : string -> ('r, 'i) t op -> ('r, 'i) t op
+  val with_fields : ?next:string -> string -> ('r, 'i) t op -> ('r, 'i) t op
   (** {!Gcloud_runtime.with_fields} for a paginated list: the mask also
-      names [nextPageToken] (added at its top level unless there, or
+      names the member holding the next page token, [next] (default
+      [nextPageToken]; added at the mask's top level unless there, or
       [*]), so that the runners' [all], [items] and [fold_pages] follow
-      the pages. *)
+      the pages. Of the packaged APIs, BigQuery's [tabledata.list] and
+      [jobs.getQueryResults] answer it as [pageToken]: [~next:"pageToken"]. *)
 
   val query : paging
   (** The page token is the [pageToken] query parameter. *)

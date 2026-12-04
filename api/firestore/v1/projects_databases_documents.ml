@@ -19,7 +19,9 @@ let batch_get ~database ~body () =
            body ))
     ~response:
       (Gcloud_runtime.Json
-         Schemas_projects_databases_documents.Batch_get_documents_response.jsont)
+         (Jsont.list
+            Schemas_projects_databases_documents.Batch_get_documents_response
+            .jsont))
     ()
 
 let batch_write ~database ~body () =
@@ -135,7 +137,8 @@ let execute_pipeline ~database ~body () =
            body ))
     ~response:
       (Gcloud_runtime.Json
-         Schemas_projects_databases_documents.Execute_pipeline_response.jsont)
+         (Jsont.list
+            Schemas_projects_databases_documents.Execute_pipeline_response.jsont))
     ()
 
 let get ~name ?mask_field_paths ?read_time ?request_options_request_tags
@@ -388,8 +391,9 @@ let run_aggregation_query ~parent ~body () =
            body ))
     ~response:
       (Gcloud_runtime.Json
-         Schemas_projects_databases_documents.Run_aggregation_query_response
-         .jsont)
+         (Jsont.list
+            Schemas_projects_databases_documents.Run_aggregation_query_response
+            .jsont))
     ()
 
 let run_query ~parent ~body () =
@@ -406,7 +410,8 @@ let run_query ~parent ~body () =
          (Schemas_projects_databases_documents.Run_query_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
-         Schemas_projects_databases_documents.Run_query_response.jsont)
+         (Jsont.list
+            Schemas_projects_databases_documents.Run_query_response.jsont))
     ()
 
 let write ~database ~body () =

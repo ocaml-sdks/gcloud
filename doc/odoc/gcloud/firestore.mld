@@ -160,7 +160,7 @@ Reads ([batchGet], [runQuery], [runAggregationQuery], [listDocuments], [listColl
 {- {b No real-time updates}: [Listen] is a bidirectional gRPC stream, which this library does not have; there are no listeners or snapshots, and polling is not offered in their place.}
 {- Native mode only; for databases in Datastore mode, the Datastore layer ({{!page-datastore} datastore.md}).}
 {- Documents are at most 1 MiB, a request 10 MiB; a commit has no limit on its number of writes since 2023, but a document takes at most 500 field transforms per commit; at most 30 disjunctions in a query's filter ([in_] counts one per value), one [not_in] or [ne] per query.}
-{- Ids with [+] or a [:] in them: the layer encodes paths so that Firestore reads them right (live, Firestore reads a [+] in a path as a space and a final [:verb] as a method); the generated operations do not, for such ids.}
+{- Ids with [+] or a [:] in them: the generated operations (and so the layer) keep only letters, digits, [-._~] and slashes of a name in a URL ([Gcloud_runtime.path_strict]), so that Firestore reads them right (live, Firestore reads a [+] in a path as a space and a final [:verb] as a method, and decodes [%2B], [%3A] and [%28default%29]).}
 {- Names in answers carry the project id; references to another project or database are read as such ([doc_database]).}
 {- {b Billing}: the free tier (a daily quota of 50,000 reads, 20,000 writes and 20,000 deletes, 1 GiB stored) applies to one database per project ("Cloud Firestore allows exactly one free database per project", quotas page); other databases, named ones included, are billed from their first operation. Creating or deleting a database costs nothing in itself.}}
 

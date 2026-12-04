@@ -20,16 +20,17 @@ only; Datastore mode: see the end. Run unless it says otherwise.
   `missing` element, a missing database an error (`GET` answers 404 for
   both). `exists` is a `get` with an empty mask.
 - Every operation with a document path in its URL (list, runQuery,
-  runAggregationQuery, listCollectionIds) gets its path from the layer:
-  the database's documents as the generated code writes them, then the
-  path, every byte but unreserved ones and `/` percent-encoded, then the
-  method unencoded. Live (2026-12-04, curl backend): Firestore reads a
-  `+` in a path as a space (`GET .../pl+us`: 404 for `pl us`; a runQuery
-  under it: silently empty) and a final `:verb` as a method
-  (`GET .../x:commit`: 200 `{}`); `%2B` and `%3A` are read as `+` and
-  `:`. Commit, batchGet, beginTransaction, rollback and batchWrite name
-  only the database in their URL and are the generated operations
-  unchanged.
+  runAggregationQuery, listCollectionIds) is the generated operation,
+  whose names keep only unreserved characters and `/`
+  (`Gcloud_runtime.path_strict`, chosen for the Firestore API by
+  `Profile_google.strict_paths`; until the section "Paths through
+  `path_strict`" below, the layer's own `encode_path` and `with_path`).
+  Live (2026-12-04, curl backend): Firestore reads a `+` in a path as a
+  space (`GET .../pl+us`: 404 for `pl us`; a runQuery under it: silently
+  empty) and a final `:verb` as a method (`GET .../x:commit`: 200 `{}`);
+  `%2B` and `%3A` are read as `+` and `:`. Commit, batchGet,
+  beginTransaction, rollback and batchWrite name only the database in
+  their URL.
 - Server streams (`batchGet`, `runQuery`, `runAggregationQuery`) are read
   as a `Jsont.json list` and each element checked for an `error` member
   before it is decoded: the generated list codec would read a mid-stream
@@ -144,11 +145,10 @@ Committed before the layer (branch `firestore`):
   `decode_error_body`): a stream's error comes as `[{"error": ...}]`
   (HTTP 400, live); it was `Other (Unexpected "Expected failure object
   but found array")`, it is `Api`.
-- For upstream (openapi-gen), not done: the generated Firestore
-  operations build paths with `path_reserved`, which keeps `+` and `:`;
-  ids with them are misread by Firestore (above). A per-API path
-  encoding (all but unreserved and `/`) in the generator would fix the
-  generated layer; the service layer does it itself.
+- For upstream (openapi-gen): the generated Firestore operations built
+  paths with `path_reserved`, which keeps `+` and `:`; ids with them are
+  misread by Firestore (above). Upstream added `Profile.path_encoder` and
+  `path_strict` (`bb8f151`), which the Firestore API now uses (below).
 
 ## Offline tests
 
@@ -179,7 +179,7 @@ errors in Firestore's shapes (stream errors in an array), and faults: an
 answer replaced (503, 429), a request applied then answered 503, an
 error after a stream's first element. Paths are read as Firestore reads
 them (`+` a space, a final `:verb` a method), so the scenarios'
-`pl+us` and `x:commit` ids fail without the layer's encoding.
+`pl+us` and `x:commit` ids fail without `path_strict`.
 
 Not modelled by the fake: `in`/`not_in` limits, index
 requirements, the 20 s lock wait, transaction expiry, `executePipeline`,
@@ -271,6 +271,125 @@ these documents"; optimistic: the outside write went through and the
 transaction's commit was `409 ABORTED`; a rollback of a committed
 transaction answers 200; `runQuery` with no result answers
 `[{"readTime": ...}]`.
+
+## Paths through `path_strict` (2026-12-04)
+
+The layer's `encode_path` and `with_path` are gone: the generated
+Firestore API encodes its names itself, with openapi-gen's
+`Profile.path_encoder` returning `path_strict` for every reserved
+(`{+name}`, `{+parent}`, `{+database}`) parameter of the Firestore API
+(`Profile_google.strict_paths`; 60 parameters in 10 files of
+`api/firestore/v1`, `path_reserved` replaced, nothing else). Run, unless
+it says otherwise; a probe executable (scratch, not committed) with Lwt
+(curl) and Eio, project `<test-project>`.
+
+**What Firestore accepts (live).**
+
+- No database: every template shape (`documents.get`, `list`,
+  `runQuery`, `listCollectionIds`, `commit`, `batchGet`, `databases.get`,
+  `collectionGroups/x/fields/*`) answers the same with
+  `databases/(default)` and `databases/%28default%29` (404 "The database
+  (default) does not exist", or "Project '...' or database '(default)'
+  does not exist", or "Requested database was not found"), and the same
+  with `(defaulx)` and `%28defaulx%29` (400 "Invalid database id
+  (defaulx)"): the segment is decoded, on the data and the admin plane.
+  A domain-scoped project that does not exist, `example.com:...` and
+  `example.com%3A...`: the same 403 "Permission denied on resource
+  project example.com:..." (decoded; no real domain-scoped project to
+  address).
+- A named database created for the probe (Eio), then a `(default)`
+  database created for it (Lwt; none existed; Native, europe-west1, free
+  tier true), each deleted at the end (then `get`: 404). `databases.get`
+  and `fields/*` (as `%2A`) read the same through both encodings. 31
+  document ids (`plain`, `pl+us`, `x:commit`, `x:runQuery`, `sp ace`,
+  `(par)`, `a=b&c`, `%41`, `%2F`, `a%2Bb`, `été`, an emoji, `q?x#y`, `!`,
+  `*`, `'q'`, `a,b;c`, `@at`, `$d`, `~t`, `a.b`, `...`, `[br]`, a
+  backquoted id, `{c}`, a backslash, `|p|`, `^c`, a double-quoted id,
+  `<lt>`, a tab): written by `PATCH` with `path_strict`, read by `GET` with
+  the layer's encoding and by `Fs.get` (batchGet): the same document;
+  written with the layer's encoding, read with `path_strict`: the same;
+  a subdocument written by the layer found by `runQuery`, `list` and
+  `listCollectionIds` under the id with both encodings. With
+  `path_reserved` (the generated code before), `pl+us` names `pl us`
+  (read: 404; written: another document; queries under it: empty) and
+  `x:commit`, `x:runQuery` are methods (`GET`: 200 `{}`; `PATCH`: 400
+  "lacks \"/\""); the other ids were the same documents.
+
+**`path_strict` and `encode_path`** (`encode_path` was copied into a
+scratch test and compared over the 256 bytes): the same output for every
+byte and every string but the dot segments. `path_strict` raises
+`Invalid_argument` for a `.` or `..` segment, as `path_reserved` did;
+`encode_path` sent them. The layer cannot reach that case: `check_id`
+refuses `.` and `..` (`collection`, `doc`, `subcollection`,
+`doc_of_path`, `doc_of_name`), and project and database ids cannot be
+dots. Against `path_reserved`, `path_strict` encodes `! $ & ' ( ) * + ,
+: ; = @`; both encode `%`, space, `?`, `#`, `[]{}|\^` and the others, and
+non-ASCII bytes.
+
+| Characters | `encode_path` (layer, before) | `path_strict` | `path_reserved` (generated, before) |
+|---|---|---|---|
+| letters, digits, `-._~`, `/` | kept | kept | kept |
+| `+` `:` `(` `)` `!` `$` `&` `'` `*` `,` `;` `=` `@` | encoded | encoded | kept |
+| `%`, space, `?`, `#`, brackets, braces, the vertical bar, `\^`, backquote, `"<>`, controls, bytes ≥ 0x80 | encoded | encoded | encoded |
+| a `.` or `..` segment | sent | `Invalid_argument` | `Invalid_argument` |
+
+**Requests that changed.** The layer's project and database segments
+were `path_reserved`'s (`(default)`, `example.com:p` kept); now
+`%28default%29`, `example.com%3Ap`, which Firestore reads the same
+(above). The documents' part is byte for byte what `encode_path` sent.
+Expected outputs: `test_fs_{lwt,eio,async}.expected` lines 6 to 8 (the
+paths of `list_documents_op` for three project ids: `(default)` as
+`%28default%29`, `example.com:my-project` as `example.com%3Amy-project`),
+the request count at the end (243 to 276, the new section's requests),
+and the new section below. Nothing else changed.
+
+**Offline tests.** `test/services/firestore` ("special ids, through the
+generated operations"): 14 ids written by the layer, read by the
+generated `get` (the target as the fake received it printed: the same
+with curl, Eio and Async, so no backend rewrites the escapes); the
+generated `run_query`, `list` and `list_collection_ids` under `x:commit`;
+`.` and `..` segments refused by the generated `get` (`Invalid_argument`
+from `path_strict`, raised when the operation is built, as with
+`path_reserved` before: the generated operations' documented behaviour,
+not the layer's, which refuses such ids itself first).
+
+**Scope.** The whole Firestore API rather than its documents' methods:
+the admin names hold user-chosen ids too (collection group ids, which
+are collection ids; field paths in `fields/{field_id}`, any character
+when backquoted), and the admin plane decodes as the data plane does
+(above). Not every API: Pub/Sub takes `%2B` in a `{+topic}` path
+literally (a topic `r+s` would be created as `r%2Bs`; `review.md`,
+"Reserved expansion"), so `path_reserved` stays the default. For the
+other APIs `path_reserved` already encodes `%`, space, `?` and `#`
+(`generator-pass-2.md`): Storage's JSON API takes object names as one
+segment (`{object}`, `path_segment`: `api/storage/v1/objects.ml`, read),
+its XML and public URLs through `Gcloud_storage.encode_path`; Secret
+Manager's documented secret ids are letters, digits, `_` and `-` (its
+documentation, recalled, not checked here); Logging's encoded log ids
+were checked live (`generator-pass-2.md`). Datastore: the only user
+data in its paths is the project id, a `path_segment` already
+(`example.com%3Ap`); database ids, namespaces, kinds and names travel in
+bodies; its `{+name}` parameters are operations' names. Nothing changes
+for it.
+
+Left as it is: `Gcloud_runtime.Operation` polls a long-running operation
+at its API's `operations.get` template, which it expands itself with
+`path_reserved` (`{+name}`), whatever the API's encoder; Firestore's
+operation names hold only server-made ids and a database id, which read
+the same either way (above; `Operation.wait` on the creation and
+deletion of `(default)` worked). For upstream: nothing; the profile hook
+was enough.
+
+**Checks.** 5.4: `dune build @install @runtest @fmt`, `@doc` (0
+warnings). 4.14.2: the CI set (`OCAML_414` and the 23 API packages,
+`dune build -p`, `@install @runtest`, its own build directory, cache
+disabled; 33 test outputs). `gen/gen-api.sh` twice: the same `api/`.
+Live, the check project, after the change: `checks/services/firestore`
+and `checks/services/datastore` with Lwt (curl) and Eio, each on a
+database of its own, created and deleted: 0 failures (Firestore's ids
+`pl+us`, `x:commit` and the others in gets, queries and collection ids
+through the generated paths). Nothing left (`gcloud firestore databases
+list` empty, the leftovers script empty); no token in the logs.
 
 ## Costs and quotas
 

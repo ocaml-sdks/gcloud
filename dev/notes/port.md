@@ -538,9 +538,10 @@ redirect to another origin; `?credentials:false` on each call sends
 neither the static auth nor the provider's headers; `with_credentials`,
 `with_auth` dropping the provider. Generator: a schema named `Ptime` is
 `Ptime_`. Then (`1f712be..bb8f151`, 4 commits): `Profile.path_encoder`
-and `Openapi_runtime.path_strict` (not used here: Firestore's
+and `Openapi_runtime.path_strict` (not used then: Firestore's
 `encode_path` would need `(default)` sent as `%28default%29` confirmed
-live first); `Profile.default` to start profiles from; `op.mutation`
+live first; since, the Firestore API's: `services-firestore.md`, "Paths
+through `path_strict`"); `Profile.default` to start profiles from; `op.mutation`
 (`make ?mutation`) for pacing (gcloud builds no `op` record by hand:
 nothing broke); and, after this port, a provider giving the rejected
 headers back declines the renewal (the 401 stands, nothing resent, no

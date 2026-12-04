@@ -66,6 +66,14 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   names only).
 - Path parameters `.` or `..` are refused (openapi-runtime's
   `path_segment`, `path_reserved`): curl and fetch would resolve them.
+- Firestore's resource names in paths (`{+name}`, `{+parent}`,
+  `{+database}`) keep only letters, digits, `-._~` and slashes
+  (openapi-gen's `Profile.path_encoder` with `path_strict`), as the
+  Firestore layer did on its own: Firestore reads a `+` in a path as a
+  space and a final `:verb` as a method, so a document id `pl+us` or
+  `x:commit` named another document, or none, through the generated
+  operations. Other APIs keep `path_reserved` (Pub/Sub takes `%2B`
+  literally).
 - Doubles as proto3 JSON writes them: NaN and the infinities sent and
   read as `"NaN"`, `"Infinity"`, `"-Infinity"` (`Gcloud_runtime.double`;
   openapi-gen's codec writes them as `null`, which Firestore stores as

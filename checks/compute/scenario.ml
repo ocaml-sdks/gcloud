@@ -6,6 +6,9 @@
      iterator), zones.get, regions.get (quotas: doubles),
      machineTypes.get, an aggregated list (machineTypes, filtered) by small
      pages: what pages of a map give;
+   - API versions: that aggregated list with and without
+     returnPartialSuccess, with and without an X-Goog-Api-Version header
+     (2026-09-01, 2026-11-01), and a method of the dated version only;
    - responses decoded with the generated codecs and encoded back,
      compared with the raw JSON (members the schema lacks, values written
      otherwise: int64 as strings, enums);
@@ -462,6 +465,109 @@ module Make (R : RUNNER) = struct
     in
     R.return ()
 
+  (* API versions (dev/notes/compute.md, "API versions"): the committed
+     Discovery document is Compute's dated version 2026-11-01 (its methods'
+     apiVersion), which has no returnPartialSuccess; the operations send no
+     X-Goog-Api-Version, so Compute answers as its legacy v1, which has it.
+     An aggregated list with and without the parameter, with and without
+     the header; a misspelt parameter, a value not a boolean and an unknown
+     version as controls; a method of the dated version only. Observations,
+     read only. *)
+  let api_versions () =
+    let filter = "name = e2-micro" in
+    let agg = C.Machine_types.aggregated_list ~project ~filter () in
+    let variant ?version ?(query = []) (op : _ G.op) =
+      let op = { op with query = query @ op.query } in
+      match version with
+      | None -> op
+      | Some v -> G.with_headers [ ("x-goog-api-version", v) ] op
+    in
+    let keys : Jsont.json -> string list = function
+      | Object (ms, _) -> List.map (fun ((n, _), _) -> n) ms
+      | _ -> []
+    in
+    let codec = match agg.response with G.Json c -> c in
+    let scopes = ref [] in
+    let probe what ?version ?query () =
+      let op = variant ?version ?query agg in
+      let* r =
+        attempt (fun () -> R.run { op with response = G.Json Jsont.json })
+      in
+      (match r with
+      | Error e -> pr "%s: %s" what (show_error e)
+      | Ok raw -> (
+          match Jsont.Json.decode codec raw with
+          | Error e ->
+              incr failures;
+              pr "%s: does not decode: %s" what e
+          | Ok (p : (C.Machine_type_aggregated_list.t, _) G.Page.t) ->
+              let s = List.sort compare (List.map fst p.items) in
+              scopes := (what, s) :: !scopes;
+              pr "%s: %d scopes, members %s, unreachables %s" what
+                (List.length s)
+                (String.concat " " (keys raw))
+                (match p.response.unreachables with
+                | None -> "absent"
+                | Some l -> Printf.sprintf "[%s]" (String.concat " " l))));
+      R.return ()
+    in
+    let rps = [ ("returnPartialSuccess", "true") ] in
+    let* () = probe "aggregatedList, as generated" () in
+    let* () = probe "  with returnPartialSuccess=true" ~query:rps () in
+    let* () =
+      probe "  with returnPartialSucces=true (misspelt)"
+        ~query:[ ("returnPartialSucces", "true") ]
+        ()
+    in
+    let* () =
+      probe "  with returnPartialSuccess=maybe (not a boolean)"
+        ~query:[ ("returnPartialSuccess", "maybe") ]
+        ()
+    in
+    let* () = probe "  version 2026-09-01" ~version:"2026-09-01" () in
+    let* () =
+      probe "  version 2026-09-01, returnPartialSuccess=true"
+        ~version:"2026-09-01" ~query:rps ()
+    in
+    let* () =
+      probe "  version 2026-09-01, returnPartialSuccess=maybe"
+        ~version:"2026-09-01"
+        ~query:[ ("returnPartialSuccess", "maybe") ]
+        ()
+    in
+    let* () = probe "  version 2026-11-01" ~version:"2026-11-01" () in
+    let* () =
+      probe "  version 2026-11-01, returnPartialSuccess=true"
+        ~version:"2026-11-01" ~query:rps ()
+    in
+    let* () =
+      probe "  version 1999-01-01 (none such)" ~version:"1999-01-01" ()
+    in
+    (match List.rev !scopes with
+    | (_, s0) :: rest ->
+        check "api versions: the same scopes in every successful answer"
+          (List.for_all (fun (_, s) -> s = s0) rest)
+    | [] -> check "api versions: the aggregated list as generated" false);
+    (* sslPolicies.getIamPolicy is in the dated document only. *)
+    let iam ?version what =
+      let op =
+        variant ?version
+          (C.Ssl_policies.get_iam_policy ~project
+             ~resource:(prefix ^ "-missing") ())
+      in
+      let* r =
+        attempt (fun () -> R.run { op with response = G.Json Jsont.json })
+      in
+      (match r with
+      | Ok raw ->
+          pr "%s: answered, members %s" what (String.concat " " (keys raw))
+      | Error e -> pr "%s: %s" what (show_error e));
+      R.return ()
+    in
+    let* () = iam "sslPolicies.getIamPolicy (a missing policy), no version" in
+    iam ~version:"2026-11-01"
+      "sslPolicies.getIamPolicy (a missing policy), version 2026-11-01"
+
   let network () =
     let net = prefix ^ "-net" in
     let what = "network " ^ net in
@@ -898,6 +1004,7 @@ module Make (R : RUNNER) = struct
       R.return ()
     in
     let* () = part "read only" read_only in
+    let* () = part "api versions" api_versions in
     let* () = part "errors" errors in
     let* () = part "network" network in
     let* () = part "disk" disk in

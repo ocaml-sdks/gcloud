@@ -475,6 +475,14 @@ module Make (R : RUNNER) = struct
     in
     pr "fold_query by 2, offset 1, limit 4: %s" (String.concat " " (List.rev n));
     let* n =
+      R.fold_query ~page_size:2 c
+        Fs.Query.(q |> select [ fp "name" ] |> order_by (fp "age"))
+        (fun acc d -> R.return (show_doc d :: acc))
+        []
+    in
+    pr "fold_query by 2, select name, by age: %s"
+      (String.concat "; " (List.rev n));
+    let* n =
       R.fold_query ~page_size:2 c q (fun acc _ -> R.return (acc + 1)) 0
     in
     pr "fold_query by 2: %d" n;

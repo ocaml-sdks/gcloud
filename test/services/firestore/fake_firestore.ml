@@ -1108,8 +1108,21 @@ let verb_of target =
   let _, verb, _ = split_target target in
   verb
 
+(* Server streams answer their errors in an array (live: HTTP 400 with
+   [[{"error": ...}]]). *)
+let as_stream verb (resp : F.response) =
+  if
+    List.mem verb [ "batchGet"; "runQuery"; "runAggregationQuery" ]
+    && resp.status >= 400
+    && String.length resp.body > 0
+    && resp.body.[0] = '{'
+  then { resp with body = "[" ^ resp.body ^ "]" }
+  else resp
+
 let handle t (r : F.request) =
   let verb = verb_of r.target in
+  as_stream verb
+  @@
   let fault =
     match List.partition (fun (v, _) -> v = verb) t.faults with
     | (_, f) :: rest_same, others ->

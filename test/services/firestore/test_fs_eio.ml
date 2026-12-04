@@ -35,16 +35,23 @@ let () =
         let cancel_in_transaction c db f =
           let started, resolve = Eio.Promise.create () in
           let never, _ = Eio.Promise.create () in
-          Eio.Fiber.first
-            (fun () ->
-              Fs.run_transaction c db (fun tx ->
-                  f tx;
-                  Eio.Promise.resolve resolve ();
-                  Eio.Promise.await never);
-              "not cancelled")
-            (fun () ->
-              Eio.Promise.await started;
-              "the fiber cancelled (Fiber.first)")
+          (* Bounded: 5 s. *)
+          match
+            Eio.Time.with_timeout (Eio.Stdenv.clock env) 5. (fun () ->
+                Ok
+                  (Eio.Fiber.first
+                     (fun () ->
+                       Fs.run_transaction c db (fun tx ->
+                           f tx;
+                           Eio.Promise.resolve resolve ();
+                           Eio.Promise.await never);
+                       "not cancelled")
+                     (fun () ->
+                       Eio.Promise.await started;
+                       "the fiber cancelled (Fiber.first)")))
+          with
+          | Ok s -> s
+          | Error `Timeout -> "not cancelled after 5 s"
       end) in
       S.main server);
   Fake_api.stop server

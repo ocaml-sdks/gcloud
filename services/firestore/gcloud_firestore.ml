@@ -146,11 +146,13 @@ let encode_path s =
     s;
   Buffer.contents b
 
-(* The path of a request: [path] encoded, then the method ([:runQuery]),
-   not. *)
-let with_path ?verb path (op : _ G.op) =
+(* The path of a request: the database's documents as the generated
+   operations write them, then the path of a document or collection,
+   encoded, then the method ([:runQuery]), not encoded. *)
+let with_path ?verb db rel (op : _ G.op) =
   let verb = match verb with Some v -> ":" ^ v | None -> "" in
-  { op with G.path = "/v1/" ^ encode_path path ^ verb }
+  let rel = if rel = "" then "" else "/" ^ encode_path rel in
+  { op with G.path = "/v1/" ^ documents_root db ^ rel ^ verb }
 
 (* Values *)
 
@@ -601,6 +603,20 @@ let rec insert fields path v =
       in
       (n, Map (insert inner rest v)) :: List.remove_assoc n fields
 
+(* Sorted by name, in maps too. *)
+let rec sort_deep fields =
+  List.map
+    (fun (k, v) -> (k, match v with Map m -> Map (sort_deep m) | v -> v))
+    (sort_fields fields)
+
+(* These fields only. *)
+let project fields paths =
+  sort_deep
+    (List.fold_left
+       (fun acc p ->
+         match field fields p with Some v -> insert acc p v | None -> acc)
+       [] paths)
+
 (* The leaves of the data (non-empty maps are not leaves). *)
 let rec leaves prefix fields =
   List.concat_map
@@ -879,6 +895,7 @@ module Query = struct
   let parent q =
     match q.parent with None -> documents_root q.db | Some d -> doc_name d
 
+  let rel q = match q.parent with None -> "" | Some d -> doc_path d
   let database q = q.db
 
   (* The orders as Firestore completes them: without order, the fields of
@@ -1259,6 +1276,8 @@ module Make (R : RUNNER) = struct
             ()
         in
         let* rs = run_stream client op V1.Batch_get_documents_response.jsont in
+        (* By path: the names given back may not be written as sent (a
+           project number for its id). *)
         let* found =
           of_result
             (all_ok
@@ -1268,16 +1287,25 @@ module Make (R : RUNNER) = struct
                     | Some (Found d) ->
                         Some
                           (Result.map
-                             (fun x -> (d.name, Some x))
+                             (fun x -> (doc_path x.doc, Some x))
                              (document_of_raw d))
-                    | Some (Missing n) -> Some (Ok (n, None))
+                    | Some (Missing n) ->
+                        Some
+                          (Result.map
+                             (fun d -> (doc_path d, None))
+                             (doc_of_name n))
                     | None -> None)
                   rs))
         in
-        R.return
-          (List.map
-             (fun d -> (d, Option.join (List.assoc_opt (doc_name d) found)))
-             docs)
+        let rec answers acc = function
+          | [] -> R.return (List.rev acc)
+          | d :: rest -> (
+              match List.assoc_opt (doc_path d) found with
+              | Some x -> answers ((d, x) :: acc) rest
+              | None ->
+                  R.fail (unexpected ("batchGet: no answer for " ^ doc_name d)))
+        in
+        answers [] docs
 
   let get_all ?mask ?read_time client docs =
     batch_get ?mask
@@ -1306,7 +1334,7 @@ module Make (R : RUNNER) = struct
       ?mask_field_paths:(Option.map (List.map Field_path.to_string) mask)
       ?read_time:(Option.map truncate_time read_time)
       ?show_missing ()
-    |> with_path (parent ^ "/" ^ collection_id)
+    |> with_path c.c_db (collection_path c)
 
   let each f acc l =
     let rec go acc = function
@@ -1329,8 +1357,10 @@ module Make (R : RUNNER) = struct
       acc op
 
   let fold_collection_ids ?page_size ?read_time client parent f acc =
-    let parent =
-      match parent with `Root db -> documents_root db | `Doc d -> doc_name d
+    let db, rel, parent =
+      match parent with
+      | `Root db -> (db, "", documents_root db)
+      | `Doc d -> (d.d_db, doc_path d, doc_name d)
     in
     let op =
       D.list_collection_ids ~parent
@@ -1339,7 +1369,7 @@ module Make (R : RUNNER) = struct
              ?read_time:(Option.map truncate_time read_time)
              ())
         ()
-      |> with_path ~verb:"listCollectionIds" parent
+      |> with_path ~verb:"listCollectionIds" db rel
     in
     H.fold_pages client
       (fun acc (p : _ G.Page.t) -> each f acc p.items)
@@ -1444,7 +1474,7 @@ module Make (R : RUNNER) = struct
                   consistency)
              ())
         ()
-      |> with_path ~verb:"runQuery" parent
+      |> with_path ~verb:"runQuery" q.Query.db (Query.rel q)
     in
     let* rs = run_stream client op V1.Run_query_response.jsont in
     let* docs =
@@ -1468,12 +1498,33 @@ module Make (R : RUNNER) = struct
     else if page_size <= 0 then
       R.fail (Invalid_argument "Gcloud_firestore.fold_query: page_size")
     else
+      (* A projection gets the fields of the orders too, for the cursors
+         (taken away from the documents given to [f]). *)
+      let q, strip =
+        match q.select with
+        | None -> (q, Fun.id)
+        | Some ps -> (
+            let extra =
+              List.filter
+                (fun (o, _) ->
+                  o <> Field_path.document_id
+                  && not (List.exists (fun p -> Field_path.is_prefix p o) ps))
+                (Query.normalized_orders q)
+              |> List.map fst
+            in
+            match extra with
+            | [] -> (q, Fun.id)
+            | extra ->
+                ( { q with select = Some (ps @ extra) },
+                  fun (d : document) -> { d with fields = project d.fields ps }
+                ))
+      in
       let rec page q remaining acc =
         let n =
           match remaining with Some r -> min r page_size | None -> page_size
         in
         let* docs = run_query ?read_time client (Query.limit n q) in
-        let* acc = each f acc docs in
+        let* acc = each f acc (List.map strip docs) in
         let got = List.length docs in
         let remaining = Option.map (fun r -> r - got) remaining in
         match (List.rev docs, remaining) with
@@ -1517,7 +1568,7 @@ module Make (R : RUNNER) = struct
                   consistency)
              ())
         ()
-      |> with_path ~verb:"runAggregationQuery" parent
+      |> with_path ~verb:"runAggregationQuery" q.Query.db (Query.rel q)
     in
     let* rs = run_stream client op V1.Run_aggregation_query_response.jsont in
     match

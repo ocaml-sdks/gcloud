@@ -336,6 +336,29 @@ metadata server: metadata server (FAKE); quota project -; project my-project; un
     metadata-flavor: Google
   > GET /computeMetadata/v1/instance/service-accounts/default/token
     metadata-flavor: Google
+-- ~subject (domain-wide delegation) through the chain
+service account: service_account (TMP/key.json); quota project -; project key-project; universe googleapis.com; token source-user, expires at t0+3600
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = urn:ietf:params:oauth:grant-type:jwt-bearer
+    assertion = JWT {"alg":"RS256","typ":"JWT","kid":"kid"} {"iss":"sa@key-project.iam.gserviceaccount.com","scope":"https://www.googleapis.com/auth/cloud-platform","aud":"https://oauth2.googleapis.com/token","iat":1800000000,"exp":1800003600,"sub":"user@example.com"} (signature: 342 chars)
+impersonated: impersonated_service_account (TMP/imp.json); quota project imp-quota; project -; universe googleapis.com; token source-user, expires at t0+3600
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = s
+    refresh_token = 1//rt
+  > POST /iam/v1/projects/-/serviceAccounts/t@p.iam.gserviceaccount.com:signJwt
+    authorization: Bearer source-user
+    content-type: application/json
+    {"payload":"{\"iss\":\"t@p.iam.gserviceaccount.com\",\"scope\":\"https://www.googleapis.com/auth/cloud-platform\",\"aud\":\"https://oauth2.googleapis.com/token\",\"iat\":1800000000,\"exp\":1800003600,\"sub\":\"user@example.com\"}"}
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = urn:ietf:params:oauth:grant-type:jwt-bearer
+    assertion = JWT {"alg":"RS256"} {"sub":"u"} (signature: 4 chars)
+user: error: unsupported credentials: ~subject (domain-wide delegation) with authorized_user credentials: it needs a service account (a key, or impersonation: impersonated_service_account, or impersonated ~subject)
+metadata server: error: unsupported credentials: ~subject (domain-wide delegation) with the metadata server's credentials: impersonate the attached service account (impersonated ~subject, which signs with signJwt)
 -- the project id not found at first (review-auth 12)
 project: -, then my-project, then my-project
 == untrusted files

@@ -682,7 +682,10 @@ module type S = sig
       domain-wide delegation, the Google Workspace user the token acts as
       (the JWT's [sub] claim, as google-auth's [with_subject]); the
       service account's client id must be allowed these scopes in the
-      domain's Admin console. *)
+      domain's Admin console. With [subject], [scopes] is required
+      (delegating [cloud-platform] is almost never what is allowed, and
+      Google's answer, [unauthorized_client], does not say why); without
+      it, or with an empty [subject]: [Invalid_argument]. *)
 
   val self_signed_jwt :
     now:(unit -> float) ->
@@ -807,7 +810,9 @@ module type S = sig
       service account of a VM or Cloud Run, on itself), then exchanged at
       {!Gcloud_auth.oauth_token_url} ([jwt-bearer]). Only in
       [googleapis.com] ({!Gcloud_auth.Unsupported} elsewhere, as by
-      google-auth and Go's impersonate). *)
+      google-auth and Go's impersonate). With [subject], [scopes] is
+      required, as for {!service_account} ([Invalid_argument] without it,
+      or with an empty [subject]). *)
 
   val impersonated_id_token :
     http ->
@@ -888,7 +893,15 @@ module type S = sig
       [googleapis.com], where keys use self-signed JWTs, as google-auth
       refuses it); for an [impersonated_service_account] file,
       {!impersonated}'s [subject]; {!Gcloud_auth.Unsupported} for the other
-      types. *)
+      types. With [subject], [scopes] must be given and not empty, and
+      [subject] not empty ({!Gcloud_auth.Invalid_credentials} otherwise,
+      before any request).
+
+      [scopes] (default {!Gcloud_auth.cloud_platform_scope}) and an
+      [impersonated_service_account] file's own [scopes]: the caller's
+      when given (not empty), else the file's, as google-auth's
+      [load_credentials_from_file] (2.62.0: [scopes or info.get("scopes")]);
+      {!default} prefers the file's. *)
 
   val default :
     http ->
@@ -918,7 +931,11 @@ module type S = sig
       [file_exists] to [Sys.file_exists]. [trust_urls] and
       [universe_domain] and [subject] as in {!of_file} (the metadata
       server's credentials take no [subject]: {!Gcloud_auth.Unsupported};
-      impersonate the attached service account instead, {!impersonated}). *)
+      impersonate the attached service account instead, {!impersonated}).
+      An [impersonated_service_account] file's own [scopes], when it has
+      some, come before [scopes], as in google-auth's [default()] (2.62.0:
+      [with_scopes_if_required] scopes only credentials that have none);
+      with [subject], [scopes] (required) are used. *)
 end
 
 module Make (Io : IO) : S with type 'a io = 'a Io.t

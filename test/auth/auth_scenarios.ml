@@ -1097,15 +1097,15 @@ module Make (R : RUNNER) = struct
         (creds
            (Auth.impersonated h
               ~source:(Auth.static "source-token")
-              ~universe_domain:"example.test" ~subject:"user@example.com"
-              "target@p.iam.gserviceaccount.com"))
+              ~universe_domain:"example.test" ~scopes
+              ~subject:"user@example.com" "target@p.iam.gserviceaccount.com"))
     in
     let file ?universe_domain what f =
       match
         Auth.of_file h ?universe_domain
           ~getenv:(fun _ -> None)
           ~signer_of_pem:(fun _ -> Ok (signer ()))
-          ~subject:"user@example.com" f
+          ~scopes ~subject:"user@example.com" f
       with
       | Ok _ -> Printf.printf "%s: credentials\n" what
       | Error e -> Printf.printf "%s: %s\n" what (pp_auth_error e)
@@ -1235,6 +1235,158 @@ module Make (R : RUNNER) = struct
 
   let user_file =
     {|{"type":"authorized_user","client_id":"cid","client_secret":"s","refresh_token":"1//rt","quota_project_id":"file-quota"}|}
+
+  (* The scopes asked for: IAM Credentials' bodies, the claims of the
+     assertions sent to the token endpoint. *)
+  let scopes_sent () =
+    List.iter
+      (fun (r : F.request) ->
+        let t = pct_decode r.target in
+        if
+          String.ends_with ~suffix:":generateAccessToken" t
+          || String.ends_with ~suffix:":signJwt" t
+        then
+          Printf.printf "  > %s %s\n"
+            (List.nth
+               (String.split_on_char ':' t)
+               (List.length (String.split_on_char ':' t) - 1))
+            (scrub r.body)
+        else
+          match form_value "assertion" (form_fields r.body) with
+          | Some a -> (
+              match jwt_parts (pct_decode a) with
+              | Some (_, c, _) -> Printf.printf "  > assertion %s\n" c
+              | None -> ())
+          | None -> ())
+      (F.requests (srv ()));
+    F.clear (srv ())
+
+  (* An impersonated_service_account file's scopes against the caller's
+     (review 3, 6: as google-auth 2.62.0, load_credentials_from_file's
+     scopes first, default's the file's first); ~subject without ~scopes
+     or with an empty one (review 3, 7). *)
+  let scopes_and_subjects () =
+    print_endline "== scopes of an impersonated file; ~subject and ~scopes";
+    clock := t0;
+    handle (fun r ->
+        if String.ends_with ~suffix:":signJwt" r.target then
+          F.json
+            {|{"keyId":"k1","signedJwt":"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ1In0.c2ln"}|}
+        else
+          match form_value "grant_type" (form_fields r.body) with
+          | Some g
+            when pct_decode g = "urn:ietf:params:oauth:grant-type:jwt-bearer" ->
+              token_json "dwd"
+          | _ -> iam_handler r);
+    let h = http () in
+    let imp_json =
+      {|{"type":"impersonated_service_account","service_account_impersonation_url":"https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/t@p.iam.gserviceaccount.com:generateAccessToken","scopes":["https://www.googleapis.com/auth/file-scope"],"source_credentials":|}
+      ^ user_file ^ "}"
+    in
+    let imp =
+      match Gcloud_auth.File.of_string imp_json with
+      | Ok f -> f
+      | Error m -> failwith m
+    in
+    let mine = [ "https://www.googleapis.com/auth/mine" ] in
+    let run what f =
+      match f () with
+      | Ok c ->
+          let* t = Auth.token c in
+          (match t with
+          | Ok _ -> Printf.printf "%s:\n" what
+          | Error e -> Printf.printf "%s: %s\n" what (pp_auth_error e));
+          scopes_sent ();
+          return ()
+      | Error e ->
+          Printf.printf "%s: %s\n" what (pp_auth_error e);
+          F.clear (srv ());
+          return ()
+      | exception Invalid_argument m ->
+          Printf.printf "%s: Invalid_argument %s\n" what m;
+          return ()
+    in
+    let no_env _ = None in
+    let path = write_file "imp-scopes.json" imp_json in
+    let adc =
+      let l = [ ("GOOGLE_APPLICATION_CREDENTIALS", path); ("HOME", !tmp) ] in
+      fun k -> List.assoc_opt k l
+    in
+    let key_signer _ = Ok (signer ()) in
+    let* () =
+      run "of_file, no ~scopes" (fun () -> Auth.of_file h ~getenv:no_env imp)
+    in
+    let* () =
+      run "of_file ~scopes" (fun () ->
+          Auth.of_file h ~getenv:no_env ~scopes:mine imp)
+    in
+    let* () =
+      run "of_file ~scopes:[]" (fun () ->
+          Auth.of_file h ~getenv:no_env ~scopes:[] imp)
+    in
+    let* () =
+      run "of_file ~subject ~scopes" (fun () ->
+          Auth.of_file h ~getenv:no_env ~scopes:mine ~subject:"user@example.com"
+            imp)
+    in
+    let* () =
+      let* r = Auth.default h ~getenv:adc ~scopes:mine () in
+      run "default ~scopes" (fun () -> r)
+    in
+    let* () =
+      let* r =
+        Auth.default h ~getenv:adc ~scopes:mine ~subject:"user@example.com" ()
+      in
+      run "default ~subject ~scopes" (fun () -> r)
+    in
+    (* ~subject without ~scopes, or empty. *)
+    let* () =
+      run "service_account ~subject, no ~scopes" (fun () ->
+          Ok
+            (creds
+               (Auth.service_account h ~signer:(signer ())
+                  ~subject:"user@example.com" key)))
+    in
+    let* () =
+      run "impersonated ~subject, no ~scopes" (fun () ->
+          Ok
+            (creds
+               (Auth.impersonated h
+                  ~source:(Auth.static "source-token")
+                  ~subject:"user@example.com" "target@p.iam.gserviceaccount.com")))
+    in
+    let* () =
+      run "of_file, a key, ~subject, no ~scopes" (fun () ->
+          Auth.of_file h ~getenv:no_env ~signer_of_pem:key_signer
+            ~subject:"user@example.com" (Gcloud_auth.File.Service_account key))
+    in
+    let* () =
+      run "of_file, impersonated, ~subject, ~scopes:[]" (fun () ->
+          Auth.of_file h ~getenv:no_env ~scopes:[] ~subject:"user@example.com"
+            imp)
+    in
+    let* () =
+      let* r = Auth.default h ~getenv:adc ~subject:"user@example.com" () in
+      run "default ~subject, no ~scopes" (fun () -> r)
+    in
+    let* () =
+      run "service_account ~subject:\"\"" (fun () ->
+          Ok
+            (creds
+               (Auth.service_account h ~signer:(signer ()) ~scopes:mine
+                  ~subject:"" key)))
+    in
+    let* () =
+      run "of_file, a key, ~subject:\"\"" (fun () ->
+          Auth.of_file h ~getenv:no_env ~signer_of_pem:key_signer ~scopes:mine
+            ~subject:"" (Gcloud_auth.File.Service_account key))
+    in
+    let* () =
+      run "of_file, a key, no ~subject, no ~scopes" (fun () ->
+          Auth.of_file h ~getenv:no_env ~signer_of_pem:key_signer
+            (Gcloud_auth.File.Service_account key))
+    in
+    return ()
 
   let adc () =
     print_endline "== default chain";
@@ -1387,24 +1539,25 @@ module Make (R : RUNNER) = struct
         then metadata_handler next r
         else iam_handler r);
     F.clear (srv ());
-    let subject = "user@example.com" in
+    let subject = "user@example.com"
+    and scopes = [ "https://www.googleapis.com/auth/gmail.readonly" ] in
     let* r =
       Auth.default h ~getenv:key_env
-        ~signer_of_pem:Gcloud_auth_service_account.signer ~subject ()
+        ~signer_of_pem:Gcloud_auth_service_account.signer ~scopes ~subject ()
     in
     let* () = show_creds "service account" r in
     requests ();
     let* r =
       Auth.default h
         ~getenv:(env (("GOOGLE_APPLICATION_CREDENTIALS", imp) :: base))
-        ~subject ()
+        ~scopes ~subject ()
     in
     let* () = show_creds "impersonated" r in
     requests ();
     let* r =
       Auth.default h
         ~getenv:(env (("GOOGLE_APPLICATION_CREDENTIALS", user) :: base))
-        ~subject ()
+        ~scopes ~subject ()
     in
     let* () = show_creds "user" r in
     let* r =
@@ -1416,7 +1569,7 @@ module Make (R : RUNNER) = struct
                ("GCE_METADATA_HOST", fake ());
                ("GCE_METADATA_IP", fake ());
              ])
-        ~read_file:no_dmi ~subject ()
+        ~read_file:no_dmi ~scopes ~subject ()
     in
     let* () = show_creds "metadata server" r in
     requests ();
@@ -1704,6 +1857,7 @@ module Make (R : RUNNER) = struct
         impersonation;
         consent;
         delegation;
+        scopes_and_subjects;
         federation;
         adc;
         untrusted;

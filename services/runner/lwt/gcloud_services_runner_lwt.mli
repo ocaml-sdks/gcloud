@@ -1,6 +1,6 @@
 (** [Gcloud_lwt.Runner] as a {!Gcloud_services_runner.RUNNER}: the cleanup
-    of {!on_failure} also runs when the promise is cancelled, and is not
-    cancellable itself. *)
+    of {!Gcloud_services_runner.RUNNER.on_failure} also runs when the
+    promise is cancelled, and is not cancellable itself. *)
 
 include
   Gcloud_services_runner.RUNNER

@@ -1,5 +1,6 @@
 (** [Gcloud_async.Runner] as a {!Gcloud_services_runner.RUNNER} (Async has
-    no cancellation: {!on_failure}'s cleanup runs after a failure). *)
+    no cancellation: the cleanup of
+    {!Gcloud_services_runner.RUNNER.on_failure} runs after a failure). *)
 
 include
   Gcloud_services_runner.RUNNER

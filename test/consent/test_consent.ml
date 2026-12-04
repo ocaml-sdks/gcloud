@@ -395,6 +395,68 @@ let listener () =
   L.close l;
   L.close l
 
+(* authorize: listen, start, show, wait, close. The browser is a thread
+   started by [show], with the port and state read from the URL. *)
+let authorize () =
+  print_endline "== authorize";
+  let port_of url =
+    let r = List.assoc "redirect_uri" (query_of url) in
+    (* http://127.0.0.1:PORT/ *)
+    let p = String.sub r 17 (String.length r - 18) in
+    (String.sub r 0 17, int_of_string p)
+  in
+  let browser = ref None and seen = ref (0, "") in
+  let show url =
+    let prefix, port = port_of url in
+    let st = List.assoc "state" (query_of url) in
+    seen := (port, prefix);
+    browser :=
+      Some
+        (Thread.create
+           (fun () ->
+             ignore
+               (exchange port
+                  (Printf.sprintf
+                     "GET /?state=%s&code=4%%2F0Atest-code&scope=openid \
+                      HTTP/1.1\r\n\
+                      Host: 127.0.0.1:%d\r\n\
+                      \r\n"
+                     st port)))
+           ())
+  in
+  let r = L.authorize ~timeout:20. ~show ~scopes:[ "openid" ] (client ()) in
+  Option.iter Thread.join !browser;
+  let port, prefix = !seen in
+  Printf.printf "redirect URI: %sPORT/\n" prefix;
+  (match r with
+  | Ok (s, _) ->
+      Printf.printf "a code, for the session of that port: %b\n"
+        (C.port s = port)
+  | Error e -> print_endline (pp_error e));
+  Printf.printf "the port afterwards: %s\n"
+    (match connect port with
+    | fd ->
+        Unix.close fd;
+        "still listening"
+    | exception Unix.Unix_error (e, _, _) -> Unix.error_message e);
+  (* show raising: the listener is closed too. *)
+  let port = ref 0 in
+  (match
+     L.authorize ~timeout:20.
+       ~show:(fun url ->
+         port := snd (port_of url);
+         failwith "show failed")
+       ~scopes:[ "openid" ] (client ())
+   with
+  | _ -> print_endline "show raising: returned"
+  | exception Failure m -> print_endline ("show raising: " ^ m));
+  Printf.printf "the port afterwards: %s\n"
+    (match connect !port with
+    | fd ->
+        Unix.close fd;
+        "still listening"
+    | exception Unix.Unix_error (e, _, _) -> Unix.error_message e)
+
 let tmp_dir () =
   let d =
     Filename.concat
@@ -461,7 +523,53 @@ let files () =
   Unix.rmdir d
 
 let browser () =
-  print_endline "== open_browser (refusals only: nothing is opened)";
+  print_endline "== open_browser (with a fake xdg-open: nothing is opened)";
+  let d = tmp_dir () in
+  let old_path = Sys.getenv_opt "PATH" in
+  Unix.putenv "PATH" d;
+  let url = C.url (session ()) in
+  let arg = Filename.concat d "arg" in
+  let run what body =
+    let p = Filename.concat d "xdg-open" in
+    Out_channel.with_open_bin p (fun oc ->
+        Printf.fprintf oc "#!/bin/sh\necho \"$1\" > %s\n%s" arg body);
+    Unix.chmod p 0o700;
+    let t0 = Unix.gettimeofday () in
+    let r = L.open_browser url in
+    let elapsed = Unix.gettimeofday () -. t0 in
+    (* The script may still be writing: 1 s at most. *)
+    let rec seen n =
+      Sys.file_exists arg
+      && In_channel.with_open_bin arg In_channel.input_all = url ^ "\n"
+      || n > 0
+         &&
+         (Unix.sleepf 0.05;
+          seen (n - 1))
+    in
+    Printf.printf "%s: %s (within 3 s: %b; the URL as its only argument: %b)\n"
+      what
+      (match r with
+      | Ok () -> "Ok"
+      | Error m ->
+          if String.ends_with ~suffix:"exited with 3" m then "exited with 3"
+          else m)
+      (elapsed < 3.) (seen 20);
+    try Sys.remove arg with Sys_error _ -> ()
+  in
+  run "returning at once" "exit 0\n";
+  run "failing" "exit 3\n";
+  (* A browser in the foreground: open_browser returns, the command runs on
+     (5 s, then it exits). *)
+  run "running on" "PATH=/usr/bin:/bin exec sleep 5\n";
+  Sys.remove (Filename.concat d "xdg-open");
+  (match L.open_browser url with
+  | Ok () -> print_endline "no command: opened!"
+  | Error m -> print_endline ("no command: " ^ m));
+  Unix.putenv "PATH" (Option.value ~default:"" old_path);
+  List.iter
+    (fun f -> Sys.remove (Filename.concat d f))
+    (Array.to_list (Sys.readdir d));
+  Unix.rmdir d;
   List.iter
     (fun u ->
       match L.open_browser u with
@@ -479,5 +587,6 @@ let () =
   url ();
   handle ();
   listener ();
+  authorize ();
   files ();
   browser ()

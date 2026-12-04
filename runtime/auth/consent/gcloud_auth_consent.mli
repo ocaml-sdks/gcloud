@@ -95,5 +95,8 @@ val load : string -> (Gcloud_auth.File.authorized_user, string) result
 val open_browser : string -> (unit, string) result
 (** Open an authorization URL ({!Gcloud_auth.Consent.url}; any other is
     refused) with [xdg-open], else [open] (macOS), given as an argument
-    (no shell), and wait for that command. [Error] elsewhere (Windows), or
-    when it fails: print the URL instead. *)
+    (no shell), and wait for that command 2 seconds at most (it may run
+    the browser in the foreground: then it is left running). [Error]
+    elsewhere (Windows), or when the command fails: print the URL
+    instead. Call it from [show], which {!authorize} calls before it
+    listens for the redirect. *)

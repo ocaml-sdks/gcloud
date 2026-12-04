@@ -72,6 +72,12 @@ nothing: no credentials: consent: no redirect reached the listener within 0.3s (
 idle only: no credentials: consent: no redirect reached the listener within 0.6s; the connection: closed
 3 requests elsewhere, at most 3: no credentials: consent: 3 requests reached the listener, none the redirect
 another port: Gcloud_auth_consent.wait: the session is for another port
+== authorize
+redirect URI: http://127.0.0.1:PORT/
+a code, for the session of that port: true
+the port afterwards: Connection refused
+show raising: show failed
+the port afterwards: Connection refused
 == the credential file
 saved over a 0644 file: mode 600
 loaded back: same: true
@@ -79,7 +85,11 @@ of_string: same: true
 saved over a link: a link still: false, its target untouched: true, mode 600
 missing directory: an error
 files left: link.json other user.json
-== open_browser (refusals only: nothing is opened)
+== open_browser (with a fake xdg-open: nothing is opened)
+returning at once: Ok (within 3 s: true; the URL as its only argument: true)
+failing: exited with 3 (within 3 s: true; the URL as its only argument: true)
+running on: Ok (within 3 s: true; the URL as its only argument: true)
+no command: no xdg-open or open: open the URL yourself
 Gcloud_auth_consent.open_browser: not an authorization URL of Google's
 Gcloud_auth_consent.open_browser: not an authorization URL of Google's
 Gcloud_auth_consent.open_browser: not a URL

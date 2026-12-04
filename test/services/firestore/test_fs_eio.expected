@@ -95,6 +95,15 @@ b < 9 and a > 1, order by x: d3 d5 d4 | by 1: d3 d5 d4 | by 2: d3 d5 d4 | after 
 a > 0, order by a desc: d4 d5 d1 d3 d2 | by 1: d4 d5 d1 d3 d2 | by 2: d4 d5 d1 d3 d2 | after the 2nd: d1 d3 d2 | before the 4th: d4 d5 d1 | last 2: d3 d2
 == stream errors, retries
 an error after the first result: ABORTED
+the generated run_query, an error after the first result: ABORTED
+an error not read strictly after the first result: HTTP 200, unexpected response: an error in the stream, not read: Expected [1merror item object[0m but found [1mnumber[0m
+File "-":
+File "-": at index [1m0[0m of
+File "-": [1marray<error item object>[0m
+File "-": in member [1merrors[0m of
+File "-": [1merror object[0m
+File "-": in member [1merror[0m of
+File "-": [1merror response object[0m
 after a 503 (retried): alice
 get after a 503 (retried): found
 commit applied, answered 503 (not retried): HTTP 503 UNAVAILABLE: unavailable; n = 1
@@ -160,4 +169,4 @@ Tx.delete: absent
 cancelled: the fiber cancelled (Fiber.first)
   begin tx16 (pessimistic)
   rollback tx16
-requests: 233
+requests: 235

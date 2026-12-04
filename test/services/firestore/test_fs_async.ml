@@ -13,6 +13,7 @@ module S = Fs_scenarios.Scenarios.Make (struct
            ~rate_limit_delay:0.01 ())
       Gcloud_runtime.Anonymous
 
+  let run_op c op = Gcloud_async.run c op
   let return = Deferred.return
   let bind x f = Deferred.bind x ~f
   let catch = Gcloud_async.Io.catch

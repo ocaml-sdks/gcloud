@@ -19,6 +19,7 @@ let () =
                  ~rate_limit_delay:0.01 ())
             Gcloud_runtime.Anonymous conn
 
+        let run_op c op = Gcloud_eio.run c op
         let return x = x
         let bind x f = f x
         let catch = Gcloud_eio.Io.catch

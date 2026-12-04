@@ -1,7 +1,7 @@
 ## 0.1.0 (unreleased)
 
 First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
-`gcloud-auth-service-account`, the API packages, `gcloud-gen`,
+`gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
 `gcloud-services-async`. On openapi-gen `53389ad` (pinned).
@@ -14,12 +14,12 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   resource (nested as the API's: `Gcloud_pubsub_v1.Projects.Topics`), the
   API's documentation converted to odoc. Every one of the 523 documents of
   the Discovery directory generates and compiles.
-- 20 API packages, `gcloud-api-<api>` with a library per version
+- 23 API packages, `gcloud-api-<api>` with a library per version
   (`gcloud-api-storage.v1`, `Gcloud_storage_v1`): Artifact Registry,
   BigQuery, Cloud Functions, Cloud KMS, Resource Manager, Cloud Scheduler,
-  Cloud Tasks, Compute Engine, Datastore, Discovery, Firestore, IAM, IAM
-  Credentials, Logging, Monitoring, Pub/Sub, Cloud Run, Secret Manager,
-  Cloud Storage, STS. Any other API is generated in a user's project
+  Cloud Tasks, Compute Engine, Datastore, Discovery, Drive, Firestore,
+  Gmail, IAM, IAM Credentials, Logging, Monitoring, Pub/Sub, Cloud Run,
+  Secret Manager, Sheets, Cloud Storage, STS. Any other API is generated in a user's project
   (`gcloud-gen --dune-inc`, a dune rule), with the pagination overrides
   and annotations of the 311 preferred versions installed with
   `gcloud-gen`, and `gcloud-gen-fetch`.
@@ -80,7 +80,18 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   federation (file and URL sources), federated users; ID tokens; quota
   project, project id and universe domain as Google's libraries find
   them; credential files checked before use (universe, URLs, plain
-  `http`).
+  `http`). Domain-wide delegation (`~subject`): with a key, or keyless
+  through IAM Credentials' `signJwt`.
+- A user's consent for a program with its own OAuth client, for Gmail,
+  Drive, Sheets and the other Workspace APIs: `Gcloud_auth.Consent` (the
+  PKCE authorization URL, the client file read as untrusted, what the
+  loopback redirect is answered), `Auth.exchange_code` and
+  `Auth.of_grant`, and `gcloud-auth-consent` (native: the listener on
+  127.0.0.1, the system's randomness, the credentials saved with mode
+  0600, `open_browser`); the secrets in no error, printer or log.
+- `Gcloud_runtime.with_fields` and `Page.with_fields`: partial responses
+  (`fields`), the next page token kept for lists. Bytes the API documents
+  as base64url (Gmail's `raw`) are sent in that alphabet.
 - Media (`Gcloud_media`): simple, multipart and resumable uploads,
   resumable from another process; streamed downloads with ranges, resumed
   after a broken transfer; CRC32C checked both ways.

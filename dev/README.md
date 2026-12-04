@@ -4,7 +4,8 @@ The plan and the decisions are in [PLAN.md](../PLAN.md); notes on each
 phase and study in `dev/notes/` (`phase0.md`, `phase1.md`, `auth.md`,
 `phase3.md`, `media.md`, `port.md` (the move to openapi-gen),
 `presence-impl.md`, `generator-pass-2.md`, `patch-constructors.md`,
-`oneof.md` (proto oneof groups as unions),
+`oneof.md` (proto oneof groups as unions), `workspace.md` (Gmail,
+Sheets, Drive: the consent flow, delegation, batch requests' design),
 `ocaml-414.md`, `review.md` (the reviews' findings and their fixes),
 `services-*.md`; sizes: `size.md`); releasing in [RELEASE.md](RELEASE.md).
 
@@ -79,6 +80,8 @@ ln -s ../../openapi-gen vendor/openapi-gen
   (anonymous), `live_api/`, `media/`, `services/*/` (with credentials,
   creating and deleting `gcloud-ocaml-check-*` resources in
   `GCLOUD_CHECK_PROJECT`), `auth/` (which credentials this machine has),
+  `workspace/` (a user's consent, Gmail read only, Sheets and Drive on
+  `gcloud-ocaml-check-*` files: `dev/notes/workspace.md`),
   `js/` (js_of_ocaml under node).
 - `doc/`: the guides (Markdown; `doc/odoc/` their odoc pages, promoted by
   `doc/md2mld.exe`, and the packages' index pages); `doc/examples/`: the

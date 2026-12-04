@@ -801,6 +801,20 @@ module Make (R : RUNNER) = struct
     pr "the routing header: %s"
       (Option.value ~default:"none"
          (List.assoc_opt "x-goog-request-params" last.headers));
+    (* Review 4, not reviewed: the routing header on every request, once
+       (the layer's functions take no headers, and its runner signature
+       none: a caller cannot displace it). *)
+    pr "requests without exactly one routing header: %d"
+      (List.length
+         (List.filter
+            (fun (r : Fake_api.request) ->
+              List.length
+                (List.filter
+                   (fun (k, _) ->
+                     String.lowercase_ascii k = "x-goog-request-params")
+                   r.headers)
+              <> 1)
+            (Fake_api.requests server)));
     pr "requests: %d" (requests server);
     (* Last: how many attempts depends on how the requests interleave. *)
     let* _ = R.upsert c (Ds.entity account [ ("balance", Ds.int 100) ]) in

@@ -30,9 +30,12 @@
   (openapi-lwt-curl :with-test) (openapi-lwt-cohttp :with-test) (logs :with-test)
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-compute (and (= :version) :with-test))
+  (gcloud-api-drive (and (= :version) :with-test))
+  (gcloud-api-gmail (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
   (gcloud-api-pubsub (and (= :version) :with-test))
   (gcloud-api-run (and (= :version) :with-test))
+  (gcloud-api-sheets (and (= :version) :with-test))
   (gcloud-api-storage (and (= :version) :with-test))))
 
 (package

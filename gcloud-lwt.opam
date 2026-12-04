@@ -20,9 +20,12 @@ depends: [
   "logs" {with-test}
   "gcloud-auth-service-account" {= version & with-test}
   "gcloud-api-compute" {= version & with-test}
+  "gcloud-api-drive" {= version & with-test}
+  "gcloud-api-gmail" {= version & with-test}
   "gcloud-api-logging" {= version & with-test}
   "gcloud-api-pubsub" {= version & with-test}
   "gcloud-api-run" {= version & with-test}
+  "gcloud-api-sheets" {= version & with-test}
   "gcloud-api-storage" {= version & with-test}
   "odoc" {with-doc}
 ]

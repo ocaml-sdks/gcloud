@@ -23,9 +23,9 @@ GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    merged. openapi-gen `834216d` (on `main` and `release-0.1.0`; `236c149`
    with gen/test/oneof declared as openapi-gen's): the read-only paths
    computed by the generator (no public `patch_read_only`), and oneof
-   groups as unions (`x-oneof`, `dev/notes/oneof.md`): done on branch
-   `oneof-unions`; to merge (then move the main tree's
-   `vendor/openapi-gen` checkout to `834216d`).
+   groups as unions (`x-oneof`, `dev/notes/oneof.md`); merged. Then
+   openapi-gen `53389ad` (its 0.1.0 candidate: the graphql packages moved
+   out, nothing gcloud uses changed).
 2. Decide the open questions below; apply the answers (`gen/apis`,
    `dune-project`, names).
 3. With the patch work merged: `dune build`, `dune test`, `dune build @doc`

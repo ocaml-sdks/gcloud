@@ -48,7 +48,8 @@ type conn = {
 let close_fd fd = try Unix.close fd with Unix.Unix_error _ -> ()
 
 (* The whole page, or as much as the peer takes within [timeout]: a
-   browser that went away is not an error (EPIPE: SIGPIPE is ignored while
+   browser that went away is not an error. Any error but EAGAIN and EINTR
+   means the peer is gone (ECONNRESET, EPIPE: SIGPIPE is ignored while
    waiting). *)
 let send fd page ~timeout =
   let until = Unix.gettimeofday () +. timeout in
@@ -56,6 +57,7 @@ let send fd page ~timeout =
     if off < String.length page then
       match Unix.write_substring fd page off (String.length page - off) with
       | n -> go (off + n)
+      | exception Unix.Unix_error (Unix.EINTR, _, _) -> go off
       | exception Unix.Unix_error ((Unix.EAGAIN | Unix.EWOULDBLOCK), _, _) -> (
           let left = until -. Unix.gettimeofday () in
           if left > 0. then
@@ -63,6 +65,7 @@ let send fd page ~timeout =
             | _ -> go off
             | exception Unix.Unix_error (Unix.EINTR, _, _) -> go off
             | exception Unix.Unix_error _ -> ())
+      | exception Unix.Unix_error _ -> ()
   in
   go 0
 
@@ -104,12 +107,15 @@ let wait ?(timeout = 300.) ?(read_timeout = 10.) ?(max_connections = 8)
     close_fd c.cfd;
     conns := List.filter (fun x -> x != c) !conns
   in
-  let finish r =
+  (* Every accepted connection is closed on every path (exceptions too:
+     the [finally] below). *)
+  let close_all () =
     List.iter (fun c -> close_fd c.cfd) !conns;
-    conns := [];
-    r
+    conns := []
   in
-  (* A complete head (or one too large): answered, then closed. *)
+  (* A complete head (or one too large): answered, then closed. The
+     outcome stands whether or not the page could be sent (a redirect
+     whose browser went away still gives its code). *)
   let answer c head =
     let outcome, page =
       match head with
@@ -123,14 +129,13 @@ let wait ?(timeout = 300.) ?(read_timeout = 10.) ?(max_connections = 8)
   in
   let rec loop () =
     let now = Unix.gettimeofday () in
-    if now >= deadline then finish (timed_out timeout)
+    if now >= deadline then timed_out timeout
     else if !served >= max_requests then
-      finish
-        (Error
-           (Gcloud_auth.No_credentials
-              (Printf.sprintf
-                 "consent: %d requests reached the listener, none the redirect"
-                 !served)))
+      Error
+        (Gcloud_auth.No_credentials
+           (Printf.sprintf
+              "consent: %d requests reached the listener, none the redirect"
+              !served))
     else (
       List.iter (fun c -> if now >= c.until then drop c) !conns;
       let accepting = List.length !conns < max_connections in
@@ -168,8 +173,8 @@ let wait ?(timeout = 300.) ?(read_timeout = 10.) ?(max_connections = 8)
                 | `Head h -> (
                     match answer c (Some h) with
                     | C.Ignored -> read_ready rest
-                    | C.Code code -> finish (Ok code)
-                    | C.Failed e -> finish (Error e))
+                    | C.Code code -> Ok code
+                    | C.Failed e -> Error e)
                 | `Too_large ->
                     ignore (answer c None);
                     read_ready rest
@@ -185,7 +190,7 @@ let wait ?(timeout = 300.) ?(read_timeout = 10.) ?(max_connections = 8)
       in
       read_ready !conns)
   in
-  with_sigpipe_ignored loop
+  with_sigpipe_ignored (fun () -> Fun.protect ~finally:close_all loop)
 
 let authorize ?timeout ?(random = random) ?login_hint ?prompt ?params ~show
     ~scopes client =

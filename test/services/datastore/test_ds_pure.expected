@@ -1,0 +1,93 @@
+== values and entities through JSON
+500 random entities: 0 failures
+as sent: {"key":{"partitionId":{"databaseId":"db-1","projectId":"p"},"path":[{"kind":"K","name":"k"}]},"properties":{"arr":{"arrayValue":{"values":[{"excludeFromIndexes":true,"integerValue":"1"},{"excludeFromIndexes":true,"stringValue":"x"}]}},"emb":{"entityValue":{"properties":{"a":{"integerValue":"1"}}},"excludeFromIndexes":true},"empty":{"arrayValue":{}},"nan":{"doubleValue":"NaN"},"t":{"timestampValue":"1970-01-01T00:00:01.123456Z"}}}
+read back: p/db-1:K:"k" {arr*: [1, "x"], emb*: {a: 1}, empty: [], nan: NaN, t: 1970-01-01T00:00:01.123456Z}
+an array of indexed and unindexed elements: property "a": an array with indexed and unindexed elements (all or none, for this layer)
+an array in an array: Invalid_argument: Gcloud_datastore: an array in an array
+a property twice: Invalid_argument: Gcloud_datastore: the property "a" is given twice
+a key without project: a key without project
+a key with an incomplete ancestor: a key with an incomplete ancestor
+a key of the default database: K:5
+== keys and names
+300 random keys through JSON: 0 failures
+a key: p/db-1:K:1/L:"x"
+an empty path: Invalid_argument: Gcloud_datastore: an empty key path
+kind __x: Invalid_argument: Gcloud_datastore: "__x" is not a kind: reserved (__)
+an empty kind: Invalid_argument: Gcloud_datastore: "" is not a kind: empty
+id 0: Invalid_argument: Gcloud_datastore: an id of 0
+a negative id: p/db-1:K:-3
+name __x__: Invalid_argument: Gcloud_datastore: "__x__" is not a name: reserved
+name __x: p/db-1:K:"__x"
+an empty name: Invalid_argument: Gcloud_datastore: "" is not a name: empty
+a name of 1,501 bytes: Invalid_argument: Gcloud_datastore: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"... is not a name: longer than 1,500 bytes
+a name not UTF-8: Invalid_argument: Gcloud_datastore: "\255" is not a name: not UTF-8
+100 elements: 100
+101 elements: Invalid_argument: Gcloud_datastore: a key path of 101 elements (at most 100)
+an incomplete key under a parent: p/db-1:K:1/L:?
+under an incomplete parent: Invalid_argument: Gcloud_datastore: an incomplete parent key
+a parent of another partition: Invalid_argument: Gcloud_datastore: a parent key of another partition
+database (default): p
+database Bad: Invalid_argument: Gcloud_datastore: "Bad" is not a database id ("" or (default), or 4 to 63 of a-z, 0-9 and -, from a letter, not ending with -)
+database ab-: Invalid_argument: Gcloud_datastore: "ab-" is not a database id ("" or (default), or 4 to 63 of a-z, 0-9 and -, from a letter, not ending with -)
+namespace __x__: Invalid_argument: Gcloud_datastore: "__x__" is not a namespace (at most 100 of A-Z, a-z, 0-9, ., - and _, not __.*__)
+namespace a/b: Invalid_argument: Gcloud_datastore: "a/b" is not a namespace (at most 100 of A-Z, a-z, 0-9, ., - and _, not __.*__)
+project "": Invalid_argument: Gcloud_datastore: "" is not a project id
+routing headers: project_id=my-proj | project_id=p%3Aq&database_id=db-1
+parent p/db-1:K:2; kind K; incomplete complete false
+== property paths
+[a] -> a
+[a; b] -> a.b
+[a.b] -> `a.b`
+[_x1; 1x] -> _x1.`1x`
+[back`tick; back\slash] -> `back\`tick`.`back\\slash`
+[été] -> `été`
+[__key__] -> __key__
+[] -> Invalid_argument: Gcloud_datastore: an empty property path
+[a; ] -> Invalid_argument: Gcloud_datastore: an empty property name
+300 random paths parsed back: 0 failures
+== cursors
+200 random cursors through strings: 0 failures
+\x00\xff\x80a: AP-AYQ==
+"AP-AYQ": "\000\255\128a"
+"AP-AYQ==": "\000\255\128a"
+"not base64!": "not base64!" is not a cursor (base64)
+"": ""
+== mutations, filters and queries as sent
+insert: {"insert":{"key":{"partitionId":{"databaseId":"db-1","projectId":"p"},"path":[{"kind":"K","name":"k"}]},"properties":{"n":{"integerValue":"1"}}}}
+upsert, mask, transforms, version, fail: {"baseVersion":"7","conflictResolutionStrategy":"FAIL","propertyMask":{"paths":["n","`a.b`"]},"propertyTransforms":[{"property":"t","setToServerValue":"REQUEST_TIME"},{"increment":{"integerValue":"2"},"property":"n"},{"maximum":{"doubleValue":1.5},"property":"x"},{"minimum":{"integerValue":"0"},"property":"y"},{"appendMissingElements":{"values":[{"stringValue":"a"}]},"property":"tags"},{"property":"tags","removeAllFromArray":{"values":[{"stringValue":"b"}]}}],"upsert":{"key":{"partitionId":{"databaseId":"db-1","projectId":"p"},"path":[{"kind":"K","name":"k"}]},"properties":{"n":{"integerValue":"1"}}}}
+update, update time: {"update":{"key":{"partitionId":{"databaseId":"db-1","projectId":"p"},"path":[{"kind":"K","name":"k"}]},"properties":{"n":{"integerValue":"1"}}},"updateTime":"1970-01-01T00:00:01.5Z"}
+delete: {"delete":{"partitionId":{"databaseId":"db-1","projectId":"p"},"path":[{"kind":"K","name":"k"}]}}
+an update of an incomplete key: Invalid_argument: Gcloud_datastore: update: an incomplete key
+a delete of an incomplete key: Invalid_argument: Gcloud_datastore: delete: an incomplete key
+an insert without key: Invalid_argument: Gcloud_datastore: insert: an entity without key
+on_conflict without condition: Invalid_argument: Gcloud_datastore: on_conflict without condition
+a query: {"distinctOn":[{"name":"tag"}],"filter":{"compositeFilter":{"filters":[{"propertyFilter":{"op":"GREATER_THAN_OR_EQUAL","property":{"name":"n"},"value":{"integerValue":"1"}}},{"propertyFilter":{"op":"IN","property":{"name":"tag"},"value":{"arrayValue":{"values":[{"stringValue":"a"},{"stringValue":"b"}]}}}},{"compositeFilter":{"filters":[{"propertyFilter":{"op":"HAS_ANCESTOR","property":{"name":"__key__"},"value":{"keyValue":{"partitionId":{"databaseId":"db-1","projectId":"p"},"path":[{"kind":"K","name":"k"}]}}}},{"propertyFilter":{"op":"NOT_IN","property":{"name":"x"},"value":{"arrayValue":{"values":[{"nullValue":null}]}}}}],"op":"OR"}}],"op":"AND"}},"kind":[{"name":"K"}],"limit":5,"offset":2,"order":[{"direction":"DESCENDING","property":{"name":"n"}}],"projection":[{"property":{"name":"n"}},{"property":{"name":"tag"}}],"startCursor":"AQ=="}
+keys only, limit 0: {"limit":0,"projection":[{"property":{"name":"__key__"}}]}
+and_ of one: {"propertyFilter":{"op":"EQUAL","property":{"name":"a"},"value":{"booleanValue":true}}}
+in_ []: Invalid_argument: Gcloud_datastore: in_: no values
+or_ []: Invalid_argument: Gcloud_datastore: or_: no filters
+has_ancestor of an incomplete key: Invalid_argument: Gcloud_datastore: has_ancestor: an incomplete key
+a negative limit: Invalid_argument: Gcloud_datastore: a negative limit
+== the paging rule (next_query)
+offset 5, limit 10; 3 skipped, not finished: from "c1", offset 2, limit 10
+5 skipped, 4 results, not finished: from "c1", offset 0, limit 6
+limit 10; 10 results, not finished: done
+no limit; 3 results: from "c1", offset 0, limit none
+more after the limit: done
+more after the cursor: done
+no more results: done
+not finished, no cursor: error: a batch NOT_FINISHED without end cursor
+not finished, no progress: error: a batch NOT_FINISHED without progress
+== decoders
+p/db-1:K:"k": Ann, 30, 2023-11-14T22:13:20.123456-00:00, Paris, -, -
+tags as strings: property "tags[1]": expected a string, got 2
+city as an int: property "address.city": expected an integer that fits in an int, got "Paris"
+an absent property: property "zip": absent
+name as a key: property "name": expected a key, got "Ann"
+a value: 1., -, 2.5
+[0.1, 1e+300, 1970-01-01T00:00:00.000000Z]
+== wire shapes of the API
+key: {"partitionId":{"projectId":"p"},"path":[{"id":"5629499534213120","kind":"K"},{"kind":"L"}]}
+commit: {"mutations":[{"baseVersion":"7","upsert":{"key":{"partitionId":{"projectId":"p"},"path":[{"id":"5629499534213120","kind":"K"},{"kind":"L"}]},"properties":{"d":{"doubleValue":"NaN"},"n":{"excludeFromIndexes":true,"nullValue":null}}}}],"transaction":"Af4="}
+begin: {"databaseId":"d","transactionOptions":{"readWrite":{"previousTransaction":"gA=="}}}
+a batch: p/d:K:"a" {b: b"\000\255", d: Infinity}, version 12, cursor "\001", more "NOT_FINISHED"

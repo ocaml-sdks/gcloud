@@ -1,0 +1,148 @@
+== partitions and keys
+p/dsdb | p/dsdb[ns]
+(default): database ""
+p/dsdb:Task:"t1" | p/dsdb:Task:"t1"/Sub:7, parent p/dsdb:Task:"t1"; an incomplete key complete: false
+a reserved kind: Gcloud_datastore: "__Bad__" is not a kind: reserved (__)
+== values
+upsert: p/dsdb:V:"all" version 2, created 2023-11-14T22:13:22Z, updated 2023-11-14T22:13:22Z
+read back: p/dsdb:V:"all" {arr*: [1, "x", null], b: true, big: 9223372036854775807, blob*: b"\000\255\128", d: 1.5, emb: {city: "Paris", zip*: 75001}, empty: [], geo: geo(48.85, 2.35), i: -42, inf: -Infinity, key: key(p/dsdb[ns]:Place:1), nan: NaN, null: null, s: "h\195\169 \"q\"", t: 2024-02-29T12:00:01.000000Z}
+equal: true; version 2, created 2023-11-14T22:13:22Z
+an indexed string of 2,000 bytes: INVALID_ARGUMENT: The value of property "long" is longer than 1500 bytes.
+unindexed: ok
+== mutations
+insert: p/dsdb:M:"ins" version 5, created 2023-11-14T22:13:25Z, updated 2023-11-14T22:13:25Z
+insert again: ALREADY_EXISTS
+update missing: NOT_FOUND
+delete missing: p/dsdb:M:"nobody" version 8, created -, updated -
+a stale version, skip: p/dsdb:M:"ins" version 9, created -, updated -, conflict detected; then {n: 2}
+a stale version, fail: FAILED_PRECONDITION
+the current update time: p/dsdb:M:"ins" version 12, created 2023-11-14T22:13:25Z, updated 2023-11-14T22:13:32Z
+delete, a stale version: conflict true; then {n: 4}
+on_conflict without condition: Invalid_argument: Gcloud_datastore: on_conflict without condition
+== transforms and masks
+transforms: p/dsdb:M:"transforms" version 15, created 2023-11-14T22:13:34Z, updated 2023-11-14T22:13:35Z, transforms [102, 2023-11-14T22:13:35.000000Z, 5, null, 0.5]
+after mask [n] (n 100 then incremented, keep kept): {at: 2023-11-14T22:13:35.000000Z, hi: 5, keep: true, n: 102, tags: ["a", "b", "c"], x: 0.5}
+remove_all, minimum, an empty mask: {at: 2023-11-14T22:13:35.000000Z, hi: 5, keep: true, lo: 1, n: 102, tags: ["b", "c"], x: 0.5}
+mask a.b (the property b of a): {a: {b: 20}, a.b: 1}
+mask `a.b` (the property a.b): {a: {b: 20}, a.b: 10}
+lookup with mask a.b: {a: {b: 20}}
+mask a\.b: INVALID_ARGUMENT: not a property path: a\.b
+== ids
+insert with an incomplete key: p/dsdb:Auto:1001
+allocate_ids: p/dsdb:Auto:1002, p/dsdb:Task:"t1"/Auto:1003
+after reserving 1005: p/dsdb:Auto:1004, p/dsdb:Auto:1006
+allocate_ids of a complete key: Invalid_argument: Gcloud_datastore: allocate_ids: a complete key
+no keys, no mutations: 0 requests
+== commits
+atomic, the second failing: NOT_FOUND; c1 absent
+non-atomic, the second failing: NOT_FOUND; c1 {n: 1}
+non-atomic, an entity twice: INVALID_ARGUMENT: A non-transactional commit may not contain multiple mutations affecting the same entity.
+atomic, an entity twice: 4 results (p/dsdb:C:"c1", p/dsdb:C:"c1", p/dsdb:C:1007, p/dsdb:C:"c2"); c1 {n: 3}
+two databases: Invalid_argument: Gcloud_datastore: commit: keys of several databases (p/dsdb and p/other)
+== lookups
+in order, repeated, missing: transforms:found, nobody:missing, c1:found, transforms:found
+2 keys deferred: 2 found, 2 requests
+always deferred: HTTP 200, unexpected response: lookup: keys still deferred after 128 rounds (128 requests)
+1,003 keys: 1003 answers, 2 requests
+an incomplete key: Invalid_argument: Gcloud_datastore: lookup: an incomplete key
+two databases: Invalid_argument: Gcloud_datastore: lookup: keys of several databases (p/dsdb and p/other)
+== queries
+all (by key: e0-e2 under parent): e3 e4 e5 e6 e7 e8 e9 parent e0 e1 e2
+n >= 7: e7 e8 e9 parent
+n desc, limit 3: parent e9 e8
+n in [2; 4; 6] (6 unindexed): e4 e2
+tag not in [even]: e3 e5 e7 e9 e1 parent
+tag <> parent: e4 e6 e8 e0 e2 e3 e5 e7 e9 e1
+tags = 2 (an element): e5 e6 e8 e2
+tags > 2 and n < 9: e3 e7
+n = 8 or tag = parent: e8 parent
+e.city = 1: e3 e5 e7 e9 e1
+`dotted.name` = true: e5
+dotted.name = true (a path): 
+ancestor parent: parent e0 e1 e2
+kindless, ancestor parent: parent e0 e1 e2
+__key__ > e7: e8 e9 parent e0 e1 e2
+n = "7" (another type): 
+offset 2, limit 3: e5 e6 e7
+offset 8 (skipped in batches of 3): e0 e1 e2
+projection n: e0{n: 0} e1{n: 1} e2{n: 2}
+keys only: e3{} e4{}
+distinct on tag: e3{tag: "odd"} e4{tag: "even"} parent{tag: "parent"}
+a batch: e3 e4 e5, not finished, skipped 0
+from its end cursor, limit 4: e6 e7 e8 e9
+the cursor through a string: true
+up to it: e3 e4 e5
+after the third result's cursor: e6 e7
+fold_query: 11; the stream: 11
+in the namespace: []
+after an upsert there: [in-ns]
+kinds: Auto C M Q V
+== GQL
+a named binding, in batches of 3: e2 e3 e4 e5 e7 e8 e9 parent
+positional, keys only: e3{} e5{}
+an unknown query: INVALID_ARGUMENT: GQL query not registered in the fake: SELECT nonsense
+== aggregations
+n=11, up=3, sum=139, avg=13.9, none=null
+count odd: 5; up to 2: 2
+== retries
+lookup after a 503 (retried): found
+runQuery after a 503 (retried): e3 e4
+count after a 503 (retried): 11
+a commit applied, answered 503 (not retried): HTTP 503 UNAVAILABLE: unavailable; n 103
+a commit after a 429 (retried): ok
+allocate_ids after a 503 (not retried): HTTP 503 UNAVAILABLE: unavailable
+reserve_ids after a 503 (retried): ok
+== transactions
+no conflict: read 100
+  begin tx1 (read-write)
+  commit tx1
+optimistic, a conflict: 2 attempts, read 500; then {balance: 490}
+  begin tx2 (read-write)
+  commit tx2: ABORTED
+  begin tx3 (read-write, previous tx2)
+  commit tx3
+optimistic, always a conflict, 3 attempts: ABORTED
+  begin tx4 (read-write)
+  commit tx4: ABORTED
+  begin tx5 (read-write, previous tx4)
+  commit tx5: ABORTED
+  begin tx6 (read-write, previous tx5)
+  commit tx6: ABORTED
+  an outside write to an entity it read: ABORTED
+pessimistic: ok
+  begin tx7 (read-write)
+  commit tx7
+f fails: Failure("the function fails")
+  begin tx8 (read-write)
+  rollback tx8
+a read after a write: 1 (the snapshot); then {balance: 9}
+  begin tx9 (read-write)
+  commit tx9
+the commit fails: NOT_FOUND
+  begin tx10 (read-write)
+  rollback tx10
+begin answered 503 (not retried): HTTP 503 UNAVAILABLE: unavailable
+max_attempts 0: Invalid_argument: Gcloud_datastore.run_transaction: max_attempts < 1
+an incomplete key: Invalid_argument: Gcloud_datastore: Tx: an incomplete key (its id would not be seen: allocate_ids first)
+a key of another database: Invalid_argument: Gcloud_datastore: Tx: a key of another database
+  begin tx11 (read-write)
+  rollback tx11
+  begin tx12 (read-write)
+  rollback tx12
+  in it: 1 accounts, 11 Q, 2 looked up
+read-only at an earlier time: 9
+read-only now: 7
+  begin tx13 (read-only)
+  begin tx14 (read-only)
+a mutation in a read-only transaction: Invalid_argument: Gcloud_datastore: Tx: a mutation in a read-only transaction
+  begin tx15 (read-only)
+  rollback tx15
+Tx.delete, Tx.insert: a:absent, b:found
+  begin tx16 (read-write)
+  commit tx16
+cancelled: the fiber cancelled (Fiber.first)
+  begin tx17 (read-write)
+  rollback tx17
+the routing header: project_id=p&database_id=dsdb
+requests: 310
+two concurrent transactions: {balance: 70}

@@ -288,7 +288,7 @@ under a cgroup limit and a timeout:
 
 ## openapi-gen 534cb70: read-only paths from the generator (2026-12-04)
 
-openapi-gen `236c149` (pinned on branch `oneof-unions`) includes
+openapi-gen `834216d` (pinned on branch `oneof-unions`) includes
 `534cb70`: `Normalise.read_only` computes each patch module's read-only
 paths, walking nested records until a definition repeats on the path;
 `patch_of` passes them as a literal `~omit`; the 227 public

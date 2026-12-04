@@ -250,8 +250,11 @@ let connect port =
   let fd = Unix.socket ~cloexec:true Unix.PF_INET Unix.SOCK_STREAM 0 in
   Unix.setsockopt_float fd Unix.SO_RCVTIMEO 5.;
   Unix.setsockopt_float fd Unix.SO_SNDTIMEO 5.;
-  Unix.connect fd (Unix.ADDR_INET (Unix.inet_addr_loopback, port));
-  fd
+  match Unix.connect fd (Unix.ADDR_INET (Unix.inet_addr_loopback, port)) with
+  | () -> fd
+  | exception e ->
+      Unix.close fd;
+      raise e
 
 let exchange port raw =
   let fd = connect port in

@@ -338,7 +338,8 @@ struct
         ("i", Param.int64 Int64.min_int);
         ("f", Param.float 0.1);
         ("f_nan", Param.float Float.nan);
-        ("f_inf", Param.float Float.neg_infinity);
+        ("f_inf", Param.float Float.infinity);
+        ("f_ninf", Param.float Float.neg_infinity);
         ("n", Param.numeric "-123.456");
         ("bn", Param.bignumeric "1.23456789012345678901234567890123456789");
         ("s", Param.string "h\xc3\xa9llo \"q\" \n");
@@ -655,6 +656,272 @@ struct
     let* () = Bq.delete_table bq ~dataset "t" in
     Io.return ()
 
+  (* Non-finite FLOAT64 values. What the REST API sends in rows (the raw
+     cells of jobs.query through the generated API, then the typed rows);
+     rows written by insertAll and read back; and a double member of a
+     generated type written from user input: a view's differential privacy
+     policy (V2.Differential_privacy_policy, through Gcloud_runtime.double,
+     which writes proto3 JSON's "NaN", "Infinity", "-Infinity"), a finite
+     baseline first. Runs in the dataset of [table_rows]. *)
+  let raw_cells (rows : V2.Table_row.t list option) =
+    List.map
+      (fun (r : V2.Table_row.t) ->
+        List.map
+          (fun (c : V2.Table_cell.t) ->
+            match c.v with
+            | None -> "(none)"
+            | Some j -> (
+                match Jsont_bytesrw.encode_string Jsont.json j with
+                | Ok s -> s
+                | Error e -> e))
+          (Option.value ~default:[] r.f))
+      (Option.value ~default:[] rows)
+
+  let non_finite =
+    [
+      ("f_nan", Float.nan);
+      ("f_inf", Float.infinity);
+      ("f_ninf", Float.neg_infinity);
+      ("f", 1.5);
+    ]
+
+  let doubles () =
+    let sql =
+      "SELECT CAST('nan' AS FLOAT64) AS f_nan, CAST('inf' AS FLOAT64) AS \
+       f_inf, CAST('-inf' AS FLOAT64) AS f_ninf, 1.5 AS f"
+    in
+    let* (q : V2.Query_response.t) =
+      X.run
+        (V2.Jobs.query ~project_id:project
+           ~body:(V2.Query_request.make ~query:sql ~use_legacy_sql:false ())
+           ())
+    in
+    Option.iter
+      (fun r -> Option.iter (fun j -> jobs := j :: !jobs) (B.job_ref_of_raw r))
+      q.job_reference;
+    let cells = raw_cells q.rows in
+    pr "  jobs.query, the raw cells (f_nan, f_inf, f_ninf, f): %s"
+      (String.concat " | " (List.map (String.concat ", ") cells));
+    check "the cells are the strings NaN, Infinity, -Infinity, 1.5"
+      (cells = [ [ {|"NaN"|}; {|"Infinity"|}; {|"-Infinity"|}; {|"1.5"|} ] ]);
+    let* r = query sql in
+    (match r.page.rows with
+    | [ row ] ->
+        show_row row;
+        check "typed: NaN, infinity, -infinity, 1.5"
+          (List.for_all
+             (fun (n, f) ->
+               B.Row.get row n = Some (B.Value.Float f)
+               || Float.is_nan f
+                  &&
+                  match B.Row.get row n with
+                  | Some (B.Value.Float g) -> Float.is_nan g
+                  | _ -> false)
+             non_finite);
+        let d =
+          B.Row.(
+            let+ a = col "f_nan" float
+            and+ b = col "f_inf" float
+            and+ c = col "f_ninf" float in
+            (a, b, c))
+        in
+        check "a typed decoder (Row.float)"
+          (match B.Row.decode d row with
+          | Ok (a, b, c) ->
+              Float.is_nan a && b = Float.infinity && c = Float.neg_infinity
+          | Error _ -> false)
+    | _ -> check "one row" false);
+    (* Written by insertAll (the layer writes the strings), read back. *)
+    let schema =
+      B.Type.[ field ~required:true "id" Int64; field "f" Float64 ]
+    in
+    let* _ = Bq.create_table bq ~dataset ~schema "fl" in
+    let rows =
+      List.mapi
+        (fun i (_, f) ->
+          B.insert_row ~insert_id:(Printf.sprintf "fl-%d" i)
+            B.Value.[ ("id", Int64 (Int64.of_int i)); ("f", Float f) ])
+        non_finite
+    in
+    let rec insert n =
+      let* r = attempt (fun () -> Bq.insert_all bq ~dataset "fl" rows) in
+      match r with
+      | Error e when B.is_not_found e && n > 0 ->
+          pr "  insertAll: 404, again in 5 s";
+          let* () = Io.sleep 5. in
+          insert (n - 1)
+      | Error e -> Io.fail e
+      | Ok errs -> Io.return errs
+    in
+    let* errs = insert 12 in
+    check "insertAll of NaN, Infinity, -Infinity, 1.5: no row refused"
+      (errs = []);
+    let sql_back =
+      "SELECT f FROM `" ^ project ^ "." ^ dataset ^ ".fl` ORDER BY id"
+    in
+    let* (q : V2.Query_response.t) =
+      X.run
+        (V2.Jobs.query ~project_id:project
+           ~body:
+             (V2.Query_request.make ~query:sql_back ~use_legacy_sql:false
+                ~maximum_bytes_billed:cap ())
+           ())
+    in
+    Option.iter
+      (fun r -> Option.iter (fun j -> jobs := j :: !jobs) (B.job_ref_of_raw r))
+      q.job_reference;
+    let cells = raw_cells q.rows in
+    pr "  read back, the raw cells: %s"
+      (String.concat " | " (List.map (String.concat ", ") cells));
+    check "read back: NaN, Infinity, -Infinity, 1.5"
+      (cells
+      = [
+          [ {|"NaN"|} ]; [ {|"Infinity"|} ]; [ {|"-Infinity"|} ]; [ {|"1.5"|} ];
+        ]);
+    (* A generated double member, written then read. *)
+    let view id dp =
+      V2.Table.make
+        ~table_reference:
+          (V2.Table_reference.make ~project_id:project ~dataset_id:dataset
+             ~table_id:id ())
+        ~view:
+          (V2.View_definition.make ~query:"SELECT 1 AS id, 2.5 AS x"
+             ~use_legacy_sql:false
+             ~privacy_policy:
+               (V2.Privacy_policy.make ~differential_privacy_policy:dp ())
+             ())
+        ()
+    in
+    let dp ?(epsilon_budget = 10.) ?(delta_budget = 1e-3) () =
+      V2.Differential_privacy_policy.make ~privacy_unit_column:"id"
+        ~max_epsilon_per_query:1. ~delta_per_query:1e-5
+        ~max_groups_contributed:1L ~epsilon_budget ~delta_budget ()
+    in
+    let member n : Jsont.json -> Jsont.json option = function
+      | Object (ms, _) ->
+          Option.map snd (List.find_opt (fun ((m, _), _) -> m = n) ms)
+      | _ -> None
+    in
+    let rec path l j =
+      match l with [] -> Some j | n :: l -> Option.bind (member n j) (path l)
+    in
+    let show j =
+      match j with
+      | None -> "(absent)"
+      | Some j -> (
+          match Jsont_bytesrw.encode_string Jsont.json j with
+          | Ok s -> s
+          | Error e -> e)
+    in
+    let policy = [ "view"; "privacyPolicy"; "differentialPrivacyPolicy" ] in
+    let* () =
+      iter
+        (fun (id, what, (p : V2.Differential_privacy_policy.t)) ->
+          let sent =
+            match Jsont.Json.encode V2.Differential_privacy_policy.jsont p with
+            | Ok j -> j
+            | Error e -> failwith e
+          in
+          let* r =
+            attempt (fun () ->
+                X.run
+                  (V2.Tables.insert ~project_id:project ~dataset_id:dataset
+                     ~body:(view id p) ()))
+          in
+          (match r with
+          | Error e ->
+              pr "  view %s, %s: sent epsilonBudget %s, deltaBudget %s: %s" id
+                what
+                (show (member "epsilonBudget" sent))
+                (show (member "deltaBudget" sent))
+                (Printexc.to_string e)
+          | Ok _ ->
+              pr
+                "  view %s, %s: created (sent epsilonBudget %s, deltaBudget %s)"
+                id what
+                (show (member "epsilonBudget" sent))
+                (show (member "deltaBudget" sent)));
+          match r with
+          | Error _ -> Io.return ()
+          | Ok _ ->
+              let get =
+                V2.Tables.get ~project_id:project ~dataset_id:dataset
+                  ~table_id:id ()
+              in
+              let* raw = X.run { get with response = G.Json Jsont.json } in
+              let back = path policy raw in
+              pr
+                "    read back: epsilonBudget %s, deltaBudget %s, \
+                 epsilonBudgetRemaining %s"
+                (show (Option.bind back (member "epsilonBudget")))
+                (show (Option.bind back (member "deltaBudget")))
+                (show (Option.bind back (member "epsilonBudgetRemaining")));
+              let* (t : V2.Table.t) = X.run get in
+              let dp =
+                Option.bind t.view (fun (v : V2.View_definition.t) ->
+                    Option.bind v.privacy_policy
+                      (fun (p : V2.Privacy_policy.t) ->
+                        p.differential_privacy_policy))
+              in
+              pr "    decoded: epsilon_budget %s, delta_budget %s"
+                (match dp with
+                | Some { epsilon_budget = Some f; _ } ->
+                    Printf.sprintf "%.17g" f
+                | _ -> "-")
+                (match dp with
+                | Some { delta_budget = Some f; _ } -> Printf.sprintf "%.17g" f
+                | _ -> "-");
+              Io.return ())
+        [
+          ("v_base", "finite", dp ());
+          ("v_nan", "epsilonBudget NaN", dp ~epsilon_budget:Float.nan ());
+          ("v_inf", "epsilonBudget +inf", dp ~epsilon_budget:Float.infinity ());
+          ("v_ninf", "deltaBudget -inf", dp ~delta_budget:Float.neg_infinity ());
+        ]
+    in
+    (* Is a non-finite double refused as a value, or as text? The finite
+       baseline's epsilonBudget replaced in the JSON body: by the text
+       "10" (proto3 JSON reads a number in a string too), and by -1 (out
+       of range, as a number). *)
+    let rec set path n v : Jsont.json -> Jsont.json = function
+      | Object (ms, m) ->
+          Object
+            ( List.map
+                (fun ((k, km), x) ->
+                  match path with
+                  | [] when k = n -> ((k, km), v)
+                  | p :: rest when k = p -> ((k, km), set rest n v x)
+                  | _ -> ((k, km), x))
+                ms,
+              m )
+      | j -> j
+    in
+    iter
+      (fun (id, what, v) ->
+        let body =
+          match Jsont.Json.encode V2.Table.jsont (view id (dp ())) with
+          | Ok j -> set policy "epsilonBudget" v j
+          | Error e -> failwith e
+        in
+        let op =
+          V2.Tables.insert ~project_id:project ~dataset_id:dataset
+            ~body:(view id (dp ()))
+            ()
+        in
+        let* r =
+          attempt (fun () ->
+              X.run { op with body = Some (G.Json_body (Jsont.json, body)) })
+        in
+        (match r with
+        | Ok _ -> pr "  view %s, epsilonBudget %s: created" id what
+        | Error e ->
+            pr "  view %s, epsilonBudget %s: %s" id what (Printexc.to_string e));
+        Io.return ())
+      [
+        ("v_text", {|"10" (text)|}, Jsont.Json.string "10");
+        ("v_neg", "-1", Jsont.Json.number (-1.));
+      ]
+
   let cleanup () =
     let* r =
       attempt (fun () -> Bq.delete_dataset ~delete_contents:true bq dataset)
@@ -703,6 +970,7 @@ struct
     let* () = section "public data" public in
     let* () = section "jobs" jobs_ in
     let* () = section "tables" table_rows in
+    let* () = section "doubles" doubles in
     let* () = cleanup () in
     pr "%d failures" !failures;
     Io.return (if !failures = 0 then 0 else 1)

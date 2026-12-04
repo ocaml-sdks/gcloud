@@ -9,7 +9,7 @@
     Each function describes a request; run it with a transport. *)
 
 val create :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_settings_forwarding_addresses.Forwarding_address.t ->
   unit ->
   Schemas_users_settings_forwarding_addresses.Forwarding_address.t
@@ -25,7 +25,7 @@ val create :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val delete :
-  user_id:string -> forwarding_email:string -> unit -> unit Gcloud_runtime.op
+  ?user_id:string -> forwarding_email:string -> unit -> unit Gcloud_runtime.op
 (** Deletes the specified forwarding address and revokes any verification that may have been required. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/forwarding_settings} Manage email forwarding}. This method is only available to service account clients that have been delegated domain-wide authority.
 
 {b Request:} [DELETE /gmail/v1/users/{userId}/settings/forwardingAddresses/{forwardingEmail}]
@@ -39,7 +39,7 @@ val delete :
 @param forwarding_email The forwarding address to be deleted. *)
 
 val get :
-  user_id:string ->
+  ?user_id:string ->
   forwarding_email:string ->
   unit ->
   Schemas_users_settings_forwarding_addresses.Forwarding_address.t
@@ -57,7 +57,7 @@ val get :
 @param forwarding_email The forwarding address to be retrieved. *)
 
 val list :
-  user_id:string ->
+  ?user_id:string ->
   unit ->
   Schemas_users_settings_forwarding_addresses.List_forwarding_addresses_response
   .t

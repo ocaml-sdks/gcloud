@@ -208,7 +208,7 @@ let client ~credentials_file =
 
 let unread client =
   Gcloud_lwt.all client
-    (Gcloud_gmail_v1.Users.Messages.list ~user_id:"me" ~q:"is:unread" ())
+    (Gcloud_gmail_v1.Users.Messages.list ~q:"is:unread" ())
 ]}
 
 [load] reads a regular file of 64 KiB at most (not a directory, a FIFO or a device). Keep it as you would keep a password (it is written with mode 0600): the refresh token works until the user revokes it ({{:https://myaccount.google.com/permissions} myaccount.google.com/permissions}), it is unused for six months, or, for an app in "Testing", after 7 days. Ask for the narrowest scopes. Google classifies them (its scope pages, 2026-12-04): [drive.file] (only the files the program creates, or the user opens with it) is non-sensitive; [gmail.send], [spreadsheets] and [spreadsheets.readonly] are sensitive (the app is verified before users outside the test list can grant them); [gmail.readonly], [gmail.modify], [gmail.metadata], [drive] and [drive.readonly] are restricted (verified, and a security assessment). The user may untick some scopes: the grant's [granted_scopes] says which were given.

@@ -54,7 +54,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val batch_delete :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_messages.Batch_delete_messages_request.t ->
   unit ->
   unit Gcloud_runtime.op
@@ -69,7 +69,7 @@ val batch_delete :
 @param user_id The user's email address. The special value [me] can be used to indicate the authenticated user. Default: [me]. *)
 
 val batch_modify :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_messages.Batch_modify_messages_request.t ->
   unit ->
   unit Gcloud_runtime.op
@@ -83,7 +83,7 @@ val batch_modify :
 
 @param user_id The user's email address. The special value [me] can be used to indicate the authenticated user. Default: [me]. *)
 
-val delete : user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
+val delete : ?user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
 (** Immediately and permanently deletes the specified message. This operation cannot be undone. Prefer [messages.trash] instead.
 
 {b Request:} [DELETE /gmail/v1/users/{userId}/messages/{id}]
@@ -97,7 +97,7 @@ val delete : user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
 @param id The ID of the message to delete. *)
 
 val get :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   ?format:Format.t ->
   ?metadata_headers:string list ->
@@ -120,7 +120,7 @@ val get :
 @param metadata_headers When given and format is [METADATA], only include headers specified. *)
 
 val import :
-  user_id:string ->
+  ?user_id:string ->
   ?deleted:bool ->
   ?internal_date_source:Internal_date_source.t ->
   ?never_mark_spam:bool ->
@@ -147,7 +147,7 @@ val import :
 @param process_for_calendar Process calendar invites in the email and add any extracted meetings to the Google Calendar for this user. Default: [false]. *)
 
 val insert :
-  user_id:string ->
+  ?user_id:string ->
   ?deleted:bool ->
   ?internal_date_source:Internal_date_source.t ->
   body:Schemas_2e315cf2.Message.t ->
@@ -168,7 +168,7 @@ val insert :
 @param internal_date_source Source for Gmail's internal date of the message. Default: [receivedTime]. *)
 
 val list :
-  user_id:string ->
+  ?user_id:string ->
   ?include_spam_trash:bool ->
   ?label_ids:string list ->
   ?max_results:int ->
@@ -202,7 +202,7 @@ val list :
 @param q Only return messages matching the specified query. Supports the same query format as the Gmail search box. For example, ["from:someuser@example.com rfc822msgid: is:unread"]. Parameter cannot be used when accessing the api using the gmail.metadata scope. *)
 
 val modify :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   body:Schemas_users_messages.Modify_message_request.t ->
   unit ->
@@ -220,7 +220,7 @@ val modify :
 @param id The ID of the message to modify. *)
 
 val send :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_2e315cf2.Message.t ->
   unit ->
   Schemas_2e315cf2.Message.t Gcloud_runtime.op
@@ -235,7 +235,7 @@ val send :
 @param user_id The user's email address. The special value [me] can be used to indicate the authenticated user. Default: [me]. *)
 
 val trash :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   unit ->
   Schemas_2e315cf2.Message.t Gcloud_runtime.op
@@ -252,7 +252,7 @@ val trash :
 @param id The ID of the message to Trash. *)
 
 val untrash :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   unit ->
   Schemas_2e315cf2.Message.t Gcloud_runtime.op
@@ -273,7 +273,7 @@ val untrash :
     Variants of the methods above sending or receiving data (media) rather than metadata. *)
 
 val import_media :
-  user_id:string ->
+  ?user_id:string ->
   ?deleted:bool ->
   ?internal_date_source:Internal_date_source.t ->
   ?never_mark_spam:bool ->
@@ -306,7 +306,7 @@ val import_media :
 @param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)
 
 val insert_media :
-  user_id:string ->
+  ?user_id:string ->
   ?deleted:bool ->
   ?internal_date_source:Internal_date_source.t ->
   ?body:Schemas_2e315cf2.Message.t ->
@@ -333,7 +333,7 @@ val insert_media :
 @param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)
 
 val send_media :
-  user_id:string ->
+  ?user_id:string ->
   ?body:Schemas_2e315cf2.Message.t ->
   unit ->
   Schemas_2e315cf2.Message.t Gcloud_media.upload

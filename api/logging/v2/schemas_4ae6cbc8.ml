@@ -71,7 +71,7 @@ module rec Virtual_field_rec : sig
     virtual_field_type : Virtual_field_virtual_field_type.t option;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     underlying_field_sources : Field_source_rec.t list option;
@@ -106,7 +106,7 @@ and Projected_field_rec : sig
     virtual_field : Virtual_field_rec.t option;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     alias : string option;
@@ -182,7 +182,7 @@ and Field_source_rec : sig
     projected_field : Projected_field_rec.t option;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     alias_ref : string option;
@@ -230,7 +230,7 @@ end
 module Virtual_field = struct
   include Virtual_field_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?underlying_field_sources ?virtual_field_type () =
     { underlying_field_sources; virtual_field_type }
@@ -239,7 +239,7 @@ end
 module Projected_field = struct
   include Projected_field_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?alias ?cast ?field ?operation ?regex_extraction
       ?sql_aggregation_function ?truncation_granularity ?virtual_field () =
@@ -258,7 +258,7 @@ end
 module Field_source = struct
   include Field_source_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?alias_ref ?column_type ?field ?is_json ?parent_path ?projected_field
       () =
@@ -400,7 +400,7 @@ module Filter_predicate = struct
            ~enc:(fun (r : t) -> r.operator_type)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?child_predicates ?leaf_predicate ?operator_type () =
     { child_predicates; leaf_predicate; operator_type }

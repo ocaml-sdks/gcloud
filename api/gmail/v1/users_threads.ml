@@ -23,7 +23,7 @@ module Format = struct
     Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-let delete ~user_id ~id () =
+let delete ?(user_id = "me") ~id () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -35,7 +35,7 @@ let delete ~user_id ~id () =
          ])
     ~response:Gcloud_runtime.Empty ()
 
-let get ~user_id ~id ?format ?metadata_headers () =
+let get ?(user_id = "me") ~id ?format ?metadata_headers () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -54,8 +54,8 @@ let get ~user_id ~id ?format ?metadata_headers () =
          ])
     ~response:(Gcloud_runtime.Json Schemas_users_threads.Thread.jsont) ()
 
-let list ~user_id ?include_spam_trash ?label_ids ?max_results ?page_token ?q ()
-    =
+let list ?(user_id = "me") ?include_spam_trash ?label_ids ?max_results
+    ?page_token ?q () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -88,7 +88,7 @@ let list ~user_id ?include_spam_trash ?label_ids ?max_results ?page_token ?q ()
             Schemas_users_threads.List_threads_response.jsont))
     ()
 
-let modify ~user_id ~id ~body () =
+let modify ?(user_id = "me") ~id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -104,7 +104,7 @@ let modify ~user_id ~id ~body () =
          (Schemas_users_threads.Modify_thread_request.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_users_threads.Thread.jsont) ()
 
-let trash ~user_id ~id () =
+let trash ?(user_id = "me") ~id () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -117,7 +117,7 @@ let trash ~user_id ~id () =
          ])
     ~response:(Gcloud_runtime.Json Schemas_users_threads.Thread.jsont) ()
 
-let untrash ~user_id ~id () =
+let untrash ?(user_id = "me") ~id () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""

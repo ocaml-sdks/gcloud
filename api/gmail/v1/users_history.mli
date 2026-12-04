@@ -30,7 +30,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  user_id:string ->
+  ?user_id:string ->
   ?history_types:History_types.t list ->
   ?label_id:string ->
   ?max_results:int ->

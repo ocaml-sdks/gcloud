@@ -9,7 +9,7 @@
     Each function describes a request; run it with a transport. *)
 
 val create :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_settings_send_as.Send_as.t ->
   unit ->
   Schemas_users_settings_send_as.Send_as.t Gcloud_runtime.op
@@ -24,7 +24,7 @@ val create :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val delete :
-  user_id:string -> send_as_email:string -> unit -> unit Gcloud_runtime.op
+  ?user_id:string -> send_as_email:string -> unit -> unit Gcloud_runtime.op
 (** Deletes the specified send-as alias. Revokes any verification that may have been required for using it. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/alias_and_signature_settings} Manage aliases and signatures with the Gmail API}. This method is only available to service account clients that have been delegated domain-wide authority.
 
 {b Request:} [DELETE /gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}]
@@ -38,7 +38,7 @@ val delete :
 @param send_as_email The send-as alias to be deleted. *)
 
 val get :
-  user_id:string ->
+  ?user_id:string ->
   send_as_email:string ->
   unit ->
   Schemas_users_settings_send_as.Send_as.t Gcloud_runtime.op
@@ -55,7 +55,7 @@ val get :
 @param send_as_email The send-as alias to be retrieved. *)
 
 val list :
-  user_id:string ->
+  ?user_id:string ->
   unit ->
   Schemas_users_settings_send_as.List_send_as_response.t Gcloud_runtime.op
 (** Lists the send-as aliases for the specified account. The result includes the primary send-as address associated with the account as well as any custom "from" aliases. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/alias_and_signature_settings} Manage aliases and signatures with the Gmail API}.
@@ -69,7 +69,7 @@ val list :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val patch :
-  user_id:string ->
+  ?user_id:string ->
   send_as_email:string ->
   body:Schemas_users_settings_send_as.Send_as.t ->
   unit ->
@@ -87,7 +87,7 @@ val patch :
 @param send_as_email The send-as alias to be updated. *)
 
 val update :
-  user_id:string ->
+  ?user_id:string ->
   send_as_email:string ->
   body:Schemas_users_settings_send_as.Send_as.t ->
   unit ->
@@ -105,7 +105,7 @@ val update :
 @param send_as_email The send-as alias to be updated. *)
 
 val verify :
-  user_id:string -> send_as_email:string -> unit -> unit Gcloud_runtime.op
+  ?user_id:string -> send_as_email:string -> unit -> unit Gcloud_runtime.op
 (** Sends a verification email to the specified send-as alias address. The verification status must be [pending]. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/alias_and_signature_settings} Manage aliases and signatures with the Gmail API}. This method is only available to service account clients that have been delegated domain-wide authority.
 
 {b Request:} [POST /gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}/verify]

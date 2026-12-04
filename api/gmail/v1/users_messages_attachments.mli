@@ -9,7 +9,7 @@
     Each function describes a request; run it with a transport. *)
 
 val get :
-  user_id:string ->
+  ?user_id:string ->
   message_id:string ->
   id:string ->
   unit ->

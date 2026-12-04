@@ -4,7 +4,7 @@ let _ = Api_endpoints.api (* registered first *)
 
 [@@@warning "-30"]
 
-let create ~user_id ~body () =
+let create ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -19,7 +19,7 @@ let create ~user_id ~body () =
     ~response:(Gcloud_runtime.Json Schemas_users_settings_send_as.Send_as.jsont)
     ()
 
-let delete ~user_id ~send_as_email () =
+let delete ?(user_id = "me") ~send_as_email () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -31,7 +31,7 @@ let delete ~user_id ~send_as_email () =
          ])
     ~response:Gcloud_runtime.Empty ()
 
-let get ~user_id ~send_as_email () =
+let get ?(user_id = "me") ~send_as_email () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -44,7 +44,7 @@ let get ~user_id ~send_as_email () =
     ~response:(Gcloud_runtime.Json Schemas_users_settings_send_as.Send_as.jsont)
     ()
 
-let list ~user_id () =
+let list ?(user_id = "me") () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -58,7 +58,7 @@ let list ~user_id () =
          Schemas_users_settings_send_as.List_send_as_response.jsont)
     ()
 
-let patch ~user_id ~send_as_email ~body () =
+let patch ?(user_id = "me") ~send_as_email ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -74,7 +74,7 @@ let patch ~user_id ~send_as_email ~body () =
     ~response:(Gcloud_runtime.Json Schemas_users_settings_send_as.Send_as.jsont)
     ()
 
-let update ~user_id ~send_as_email ~body () =
+let update ?(user_id = "me") ~send_as_email ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -90,7 +90,7 @@ let update ~user_id ~send_as_email ~body () =
     ~response:(Gcloud_runtime.Json Schemas_users_settings_send_as.Send_as.jsont)
     ()
 
-let verify ~user_id ~send_as_email () =
+let verify ?(user_id = "me") ~send_as_email () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""

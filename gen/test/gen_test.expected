@@ -9,7 +9,7 @@
   media variant not generated files.watch (media download): the method is not generated
   presence not applied Presence.mode: enum: value 0 is MODE_UNSPECIFIED, Discovery's first MODE_A
   presence not applied Presence.wrong: repeated, but not of that shape in Discovery
-example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 34 methods generated, 1 skipped, media variants: 4 uploads, 2 downloads, 2 not generated, 11 paginated (8 resolved), 13 of 91 members plain, 0 merge patches (0 patch types)
+example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 36 methods generated, 1 skipped, media variants: 5 uploads, 3 downloads, 2 not generated, 11 paginated (8 resolved), 13 of 91 members plain, 0 merge patches (0 patch types)
 == schemas_projects_locations.mli: Widget_kind
 module Widget_kind : sig
   type t =
@@ -495,6 +495,56 @@ val export_media :
   unit ->
   Gcloud_media.download
 
+(** Upload variant of {!val-shard}: the data, and the metadata if [body] is given. Run it with a runner's [Media.upload] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+{b Media upload:} simple and multipart ([POST /upload/u/{userId}/s/{shard}/{zone}/{flag}/{serial}/{small}]), not resumable: the data is held in memory.
+
+{b Media types:} [*/*].
+
+{b Method:} [example.files.shard].
+
+@param user_id The user, me for the caller. Default: [me].
+
+@param shard Default: [7].
+
+@param zone Default: [NORTH].
+
+@param flag Default: [true].
+
+@param serial Default: [5].
+
+@param small Default: [3].
+
+@param limit Default: [10].
+
+@param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)
+val shard_media :
+  ?user_id:string ->
+  ?shard:int ->
+  zone:Zone.t ->
+  flag:bool ->
+  serial:int64 ->
+  small:int ->
+  ?limit:int ->
+  ?body:Schemas_files.File.t ->
+  unit ->
+  Schemas_files.File.t Gcloud_media.upload
+
+(** Download variant of {!val-fetch}: the data instead of the metadata. Run it with a runner's [Media.download] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
+
+{b Media download:} [GET /u/{userId}/f/{shard}?alt=media]. A transfer broken off is resumed from the next byte, without a pin to a version of the data: if it changes meanwhile, the bytes may mix two versions.
+
+{b Method:} [example.files.fetch].
+
+@param user_id Default: [me].
+
+@param shard Default: [7]. *)
+val fetch_media :
+  ?user_id:string ->
+  ?shard:int ->
+  unit ->
+  Gcloud_media.download
+
 
 == media: files.ml
 let insert_media ~bucket ?name ?body () =
@@ -558,6 +608,24 @@ let export_media ~bucket ~file ~mime_type () =
   Gcloud_media.download
     (export ~bucket ~file ~mime_type ())
 
+let shard_media ?(user_id = "me") ?(shard = 7) ~zone ~flag ~serial ~small ?limit ?body () =
+  Gcloud_media.upload
+    ~simple_path:(Stdlib.String.concat "" [ "/upload/u/"; Gcloud_runtime.path_segment (Stdlib.Fun.id user_id); "/s/"; Gcloud_runtime.path_segment (Stdlib.string_of_int shard); "/"; Gcloud_runtime.path_segment (Zone.to_string zone); "/"; Gcloud_runtime.path_segment (Stdlib.string_of_bool flag); "/"; Gcloud_runtime.path_segment (Stdlib.Int64.to_string serial); "/"; Gcloud_runtime.path_segment (Gcloud_runtime.uint32_int_to_string small) ])
+    ~accept:[ "*/*" ]
+    (Gcloud_runtime.make ~meth:`POST
+    ?body:(Stdlib.Option.map (fun b -> Gcloud_runtime.Json_body (Schemas_files.File.jsont, b)) body)
+    ~base_url:"https://example.googleapis.com/"
+    ~path:(Stdlib.String.concat "" [ "/u/"; Gcloud_runtime.path_segment (Stdlib.Fun.id user_id); "/s/"; Gcloud_runtime.path_segment (Stdlib.string_of_int shard); "/"; Gcloud_runtime.path_segment (Zone.to_string zone); "/"; Gcloud_runtime.path_segment (Stdlib.string_of_bool flag); "/"; Gcloud_runtime.path_segment (Stdlib.Int64.to_string serial); "/"; Gcloud_runtime.path_segment (Gcloud_runtime.uint32_int_to_string small) ])
+    ~query:(Stdlib.List.concat [
+      Gcloud_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+    ])
+    ~response:(Gcloud_runtime.Json Schemas_files.File.jsont)
+    ())
+
+let fetch_media ?(user_id = "me") ?(shard = 7) () =
+  Gcloud_media.download
+    (fetch ~user_id ~shard ())
+
 
 == media: uploads
 insert: resumable false, accept [*/*], max_size none
@@ -607,6 +675,53 @@ GET https://example.googleapis.com/b/b/f/d%2Fe?alt=media
   data: bytes
   status 200
 GET https://example.googleapis.com/b/b/f/f:export?mimeType=text%2Fcsv&alt=media
+  data: bytes
+  status 200
+== path parameters with defaults: files.mli
+(** Shards a file: path parameters with defaults.
+
+{b Request:} [POST /u/{userId}/s/{shard}/{zone}/{flag}/{serial}/{small}]
+
+{b Method:} [example.files.shard].
+
+@param user_id The user, me for the caller. Default: [me].
+
+@param shard Default: [7].
+
+@param zone Default: [NORTH].
+
+@param flag Default: [true].
+
+@param serial Default: [5].
+
+@param small Default: [3].
+
+@param limit Default: [10]. *)
+val shard :
+  ?user_id:string ->
+  ?shard:int ->
+  zone:Zone.t ->
+  flag:bool ->
+  serial:int64 ->
+  small:int ->
+  ?limit:int ->
+  body:Schemas_files.File.t ->
+  unit ->
+  Schemas_files.File.t Gcloud_runtime.op
+== path parameters with defaults: requests
+POST https://example.googleapis.com/u/me/s/7/SOUTH/false/6/4
+  Content-Type: application/json
+  {"name":"x"}
+POST https://example.googleapis.com/u/u%40example.com/s/-2/NORTH/true/5/3?limit=10
+  Content-Type: application/json
+  {"name":"x"}
+POST https://example.googleapis.com/upload/u/me/s/7/SOUTH/false/6/4?uploadType=media
+  Content-Type: application/octet-stream
+  "data"
+GET https://example.googleapis.com/u/me/f/7?alt=media
+  data: bytes
+  status 200
+GET https://example.googleapis.com/u/me/f/2?alt=media
   data: bytes
   status 200
 == endpoints

@@ -9,7 +9,7 @@
     Each function describes a request; run it with a transport. *)
 
 val create :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_labels.Label.t ->
   unit ->
   Schemas_users_labels.Label.t Gcloud_runtime.op
@@ -23,7 +23,7 @@ val create :
 
 @param user_id The user's email address. The special value [me] can be used to indicate the authenticated user. Default: [me]. *)
 
-val delete : user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
+val delete : ?user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
 (** Immediately and permanently deletes the specified label and removes it from any messages and threads that it's applied to. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/labels} Manage labels}.
 
 {b Request:} [DELETE /gmail/v1/users/{userId}/labels/{id}]
@@ -37,7 +37,7 @@ val delete : user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
 @param id The ID of the label to delete. *)
 
 val get :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   unit ->
   Schemas_users_labels.Label.t Gcloud_runtime.op
@@ -54,7 +54,7 @@ val get :
 @param id The ID of the label to retrieve. *)
 
 val list :
-  user_id:string ->
+  ?user_id:string ->
   unit ->
   Schemas_users_labels.List_labels_response.t Gcloud_runtime.op
 (** Lists all labels in the user's mailbox. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/labels} Manage labels}.
@@ -68,7 +68,7 @@ val list :
 @param user_id The user's email address. The special value [me] can be used to indicate the authenticated user. Default: [me]. *)
 
 val patch :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   body:Schemas_users_labels.Label.t ->
   unit ->
@@ -86,7 +86,7 @@ val patch :
 @param id The ID of the label to update. *)
 
 val update :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   body:Schemas_users_labels.Label.t ->
   unit ->

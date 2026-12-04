@@ -98,7 +98,7 @@ let client credentials =
 let gmail c =
   let* () =
     step "gmail users.getProfile" (fun () ->
-        let* p = Gcloud_lwt.run c (Gmail.Users.get_profile ~user_id:"me" ()) in
+        let* p = Gcloud_lwt.run c (Gmail.Users.get_profile ()) in
         Lwt.return
           (Printf.sprintf "address present: %b, %d messages, %d threads"
              (p.email_address <> None)
@@ -107,16 +107,14 @@ let gmail c =
   in
   step "gmail users.messages.list and get (minimal)" (fun () ->
       let* page =
-        Gcloud_lwt.run c
-          (Gmail.Users.Messages.list ~user_id:"me" ~max_results:1 ())
+        Gcloud_lwt.run c (Gmail.Users.Messages.list ~max_results:1 ())
       in
       match page.items with
       | [] -> Lwt.return "no message"
       | m :: _ ->
           let id = Option.get m.id in
           let* m =
-            Gcloud_lwt.run c
-              (Gmail.Users.Messages.get ~user_id:"me" ~id ~format:Minimal ())
+            Gcloud_lwt.run c (Gmail.Users.Messages.get ~id ~format:Minimal ())
           in
           Lwt.return
             (Printf.sprintf "a message id of %d characters, same id back: %b"

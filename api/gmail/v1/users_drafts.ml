@@ -25,7 +25,7 @@ module Format = struct
     Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-let create ~user_id ~body () =
+let create ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -37,7 +37,7 @@ let create ~user_id ~body () =
     ~body:(Gcloud_runtime.Json_body (Schemas_users_drafts.Draft.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_users_drafts.Draft.jsont) ()
 
-let delete ~user_id ~id () =
+let delete ?(user_id = "me") ~id () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -49,7 +49,7 @@ let delete ~user_id ~id () =
          ])
     ~response:Gcloud_runtime.Empty ()
 
-let get ~user_id ~id ?format () =
+let get ?(user_id = "me") ~id ?format () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -64,7 +64,7 @@ let get ~user_id ~id ?format () =
          [ Gcloud_runtime.Query.opt "format" Format.to_string format ])
     ~response:(Gcloud_runtime.Json Schemas_users_drafts.Draft.jsont) ()
 
-let list ~user_id ?include_spam_trash ?max_results ?page_token ?q () =
+let list ?(user_id = "me") ?include_spam_trash ?max_results ?page_token ?q () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -96,7 +96,7 @@ let list ~user_id ?include_spam_trash ?max_results ?page_token ?q () =
             Schemas_users_drafts.List_drafts_response.jsont))
     ()
 
-let send ~user_id ~body () =
+let send ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -108,7 +108,7 @@ let send ~user_id ~body () =
     ~body:(Gcloud_runtime.Json_body (Schemas_users_drafts.Draft.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_2e315cf2.Message.jsont) ()
 
-let update ~user_id ~id ~body () =
+let update ?(user_id = "me") ~id ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -121,7 +121,7 @@ let update ~user_id ~id ~body () =
     ~body:(Gcloud_runtime.Json_body (Schemas_users_drafts.Draft.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_users_drafts.Draft.jsont) ()
 
-let create_media ~user_id ?body () =
+let create_media ?(user_id = "me") ?body () =
   Gcloud_media.upload
     ~simple_path:
       (Stdlib.String.concat ""
@@ -154,7 +154,7 @@ let create_media ~user_id ?body () =
             ])
        ~response:(Gcloud_runtime.Json Schemas_users_drafts.Draft.jsont) ())
 
-let send_media ~user_id ?body () =
+let send_media ?(user_id = "me") ?body () =
   Gcloud_media.upload
     ~simple_path:
       (Stdlib.String.concat ""
@@ -187,7 +187,7 @@ let send_media ~user_id ?body () =
             ])
        ~response:(Gcloud_runtime.Json Schemas_2e315cf2.Message.jsont) ())
 
-let update_media ~user_id ~id ?body () =
+let update_media ?(user_id = "me") ~id ?body () =
   Gcloud_media.upload
     ~simple_path:
       (Stdlib.String.concat ""

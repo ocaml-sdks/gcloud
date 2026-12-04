@@ -30,7 +30,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val create :
-  user_id:string ->
+  ?user_id:string ->
   ?chain_validation:Chain_validation.t ->
   body:Schemas_users_settings_cse_keypairs.Cse_key_pair.t ->
   unit ->
@@ -48,7 +48,7 @@ val create :
 @param chain_validation The type of certificate chain validation to perform at creation. The request will be rejected if the uploaded chain fails to satisfy the requested validation checks. When unspecified, this parameter defaults to [all]. Default: [all]. *)
 
 val disable :
-  user_id:string ->
+  ?user_id:string ->
   key_pair_id:string ->
   body:Schemas_users_settings_cse_keypairs.Disable_cse_key_pair_request.t ->
   unit ->
@@ -66,7 +66,7 @@ val disable :
 @param key_pair_id The identifier of the key pair to turn off. *)
 
 val enable :
-  user_id:string ->
+  ?user_id:string ->
   key_pair_id:string ->
   body:Schemas_users_settings_cse_keypairs.Enable_cse_key_pair_request.t ->
   unit ->
@@ -84,7 +84,7 @@ val enable :
 @param key_pair_id The identifier of the key pair to turn on. *)
 
 val get :
-  user_id:string ->
+  ?user_id:string ->
   key_pair_id:string ->
   unit ->
   Schemas_users_settings_cse_keypairs.Cse_key_pair.t Gcloud_runtime.op
@@ -101,7 +101,7 @@ val get :
 @param key_pair_id The identifier of the key pair to retrieve. *)
 
 val list :
-  user_id:string ->
+  ?user_id:string ->
   ?page_size:int ->
   ?page_token:string ->
   unit ->
@@ -126,7 +126,7 @@ val list :
 @param page_token Pagination token indicating which page of key pairs to return. If the token is not supplied, then the API will return the first page of results. *)
 
 val obliterate :
-  user_id:string ->
+  ?user_id:string ->
   key_pair_id:string ->
   body:Schemas_users_settings_cse_keypairs.Obliterate_cse_key_pair_request.t ->
   unit ->

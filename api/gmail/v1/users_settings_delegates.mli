@@ -9,7 +9,7 @@
     Each function describes a request; run it with a transport. *)
 
 val create :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_settings_delegates.Delegate.t ->
   unit ->
   Schemas_users_settings_delegates.Delegate.t Gcloud_runtime.op
@@ -24,7 +24,7 @@ val create :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val delete :
-  user_id:string -> delegate_email:string -> unit -> unit Gcloud_runtime.op
+  ?user_id:string -> delegate_email:string -> unit -> unit Gcloud_runtime.op
 (** Removes the specified delegate (which can be of any verification status), and revokes any verification that may have been required for using it. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/delegate_settings} Manage delegates}. A delegate user must be referred to by their primary email address, and not an email alias. This method is only available to service account clients that have been delegated domain-wide authority.
 
 {b Request:} [DELETE /gmail/v1/users/{userId}/settings/delegates/{delegateEmail}]
@@ -38,7 +38,7 @@ val delete :
 @param delegate_email The email address of the user to be removed as a delegate. *)
 
 val get :
-  user_id:string ->
+  ?user_id:string ->
   delegate_email:string ->
   unit ->
   Schemas_users_settings_delegates.Delegate.t Gcloud_runtime.op
@@ -55,7 +55,7 @@ val get :
 @param delegate_email The email address of the user whose delegate relationship is to be retrieved. *)
 
 val list :
-  user_id:string ->
+  ?user_id:string ->
   unit ->
   Schemas_users_settings_delegates.List_delegates_response.t Gcloud_runtime.op
 (** Lists the delegates for the specified account. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/delegate_settings} Manage delegates}. This method is only available to service account clients that have been delegated domain-wide authority.

@@ -579,21 +579,50 @@ let path ~service_path p =
   in
   (p, !reserved)
 
+(* A path parameter's default that openapi-gen makes an optional
+   argument's, a string's or an integer's (Gmail's userId, "me"): typed
+   (Discovery writes every default as a string). *)
+let path_default p =
+  match (member "default" p, str "type" p, str "format" p) with
+  | _ when member "enum" p <> None || member "repeated" p = Some (`Bool true) ->
+      None
+  | Some (`String d), Some "string", None -> Some (`String d)
+  | Some (`String d), Some "integer", (None | Some "int32")
+    when member "maximum" p = None ->
+      Option.map (fun n -> `Int n) (int_of_string_opt d)
+  | _ -> None
+
 let parameter ~rename ~reserved ~local (name, p) =
-  let base = match p with `Assoc kv -> kv | _ -> [] in
   let loc = Option.value ~default:"query" (str "location" p) in
+  (* Such a default is in the schema, typed, and documented by openapi-gen
+     rather than in a description (the parameter's or its schema's). *)
+  let default = if loc = "path" then path_default p else None in
+  let base = match p with `Assoc kv -> kv | _ -> [] in
+  let base, noted =
+    if default = None then (base, p)
+    else
+      let b = List.remove_assoc "default" base in
+      (b, `Assoc b)
+  in
   let s =
     match local with
     | Some l -> `Assoc [ ("$ref", `String (ref_prefix ^ l)) ]
-    | None ->
-        schema ~rename
-          (`Assoc
-             (List.filter
-                (fun (k, _) ->
-                  not
-                    (List.mem k
-                       [ "location"; "required"; "repeated"; "description" ]))
-                base))
+    | None -> (
+        match
+          schema ~rename
+            (`Assoc
+               (List.filter
+                  (fun (k, _) ->
+                    not
+                      (List.mem k
+                         [ "location"; "required"; "repeated"; "description" ]))
+                  base))
+        with
+        | `Assoc kv ->
+            `Assoc
+              (kv
+              @ Option.to_list (Option.map (fun d -> ("default", d)) default))
+        | j -> j)
   in
   let s =
     if member "repeated" p = Some (`Bool true) then
@@ -605,7 +634,7 @@ let parameter ~rename ~reserved ~local (name, p) =
     @ (if loc = "path" || member "required" p = Some (`Bool true) then
          [ ("required", `Bool true) ]
        else [])
-    @ (match with_notes ~deprecated:true p with
+    @ (match with_notes ~deprecated:true noted with
       | Some d -> [ ("description", d) ]
       | None -> (
           match member "description" p with

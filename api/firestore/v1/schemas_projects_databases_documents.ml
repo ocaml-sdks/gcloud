@@ -124,7 +124,7 @@ end
 module rec Array_value_rec : sig
   type t = { values : Value_rec.t list }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { values : Value_rec.t list }
 
@@ -146,7 +146,7 @@ and Function_rec : sig
     options : Value_rec.t Gcloud_runtime.String_map.t;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     args : Value_rec.t list;
@@ -180,7 +180,7 @@ end
 and Map_value_rec : sig
   type t = { fields : Value_rec.t Gcloud_runtime.String_map.t }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { fields : Value_rec.t Gcloud_runtime.String_map.t }
 
@@ -203,7 +203,7 @@ and Stage_rec : sig
     options : Value_rec.t Gcloud_runtime.String_map.t;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     args : Value_rec.t list;
@@ -237,7 +237,7 @@ end
 and Pipeline_rec : sig
   type t = { stages : Stage_rec.t list }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { stages : Stage_rec.t list }
 
@@ -272,7 +272,7 @@ and Value_rec : sig
     | Timestamp_value of Ptime.t
     | Variable_reference_value of string
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { value_type : value_type option }
 
@@ -454,14 +454,14 @@ end
 module Array_value = struct
   include Array_value_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ?(values = []) () = { values }
 end
 
 module Function = struct
   include Function_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?(args = []) ?(name = "")
       ?(options = Gcloud_runtime.String_map.empty) () =
@@ -471,14 +471,14 @@ end
 module Map_value = struct
   include Map_value_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ?(fields = Gcloud_runtime.String_map.empty) () = { fields }
 end
 
 module Stage = struct
   include Stage_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?(args = []) ?(name = "")
       ?(options = Gcloud_runtime.String_map.empty) () =
@@ -488,14 +488,14 @@ end
 module Pipeline = struct
   include Pipeline_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ?(stages = []) () = { stages }
 end
 
 module Value = struct
   include Value_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ?value_type () = { value_type }
 end
 
@@ -1413,7 +1413,7 @@ module rec Filter_rec : sig
     | Field_filter of Field_filter.t
     | Unary_filter of Unary_filter.t
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { filter_type : filter_type option }
 
@@ -1462,7 +1462,7 @@ end
 and Composite_filter_rec : sig
   type t = { filters : Filter_rec.t list; op : Composite_filter_op.t }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { filters : Filter_rec.t list; op : Composite_filter_op.t }
 
@@ -1487,14 +1487,14 @@ end
 module Filter = struct
   include Filter_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ?filter_type () = { filter_type }
 end
 
 module Composite_filter = struct
   include Composite_filter_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?(filters = []) ?(op = Composite_filter_op.OPERATOR_UNSPECIFIED) () =
     { filters; op }

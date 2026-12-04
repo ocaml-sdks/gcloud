@@ -4,7 +4,7 @@ let _ = Api_endpoints.api (* registered first *)
 
 [@@@warning "-30"]
 
-let get_auto_forwarding ~user_id () =
+let get_auto_forwarding ?(user_id = "me") () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -16,7 +16,7 @@ let get_auto_forwarding ~user_id () =
     ~response:(Gcloud_runtime.Json Schemas_users_settings.Auto_forwarding.jsont)
     ()
 
-let get_imap ~user_id () =
+let get_imap ?(user_id = "me") () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -28,7 +28,7 @@ let get_imap ~user_id () =
     ~response:(Gcloud_runtime.Json Schemas_users_settings.Imap_settings.jsont)
     ()
 
-let get_language ~user_id () =
+let get_language ?(user_id = "me") () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -40,7 +40,7 @@ let get_language ~user_id () =
     ~response:
       (Gcloud_runtime.Json Schemas_users_settings.Language_settings.jsont) ()
 
-let get_pop ~user_id () =
+let get_pop ?(user_id = "me") () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -51,7 +51,7 @@ let get_pop ~user_id () =
          ])
     ~response:(Gcloud_runtime.Json Schemas_users_settings.Pop_settings.jsont) ()
 
-let get_vacation ~user_id () =
+let get_vacation ?(user_id = "me") () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -63,7 +63,7 @@ let get_vacation ~user_id () =
     ~response:
       (Gcloud_runtime.Json Schemas_users_settings.Vacation_settings.jsont) ()
 
-let update_auto_forwarding ~user_id ~body () =
+let update_auto_forwarding ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -78,7 +78,7 @@ let update_auto_forwarding ~user_id ~body () =
     ~response:(Gcloud_runtime.Json Schemas_users_settings.Auto_forwarding.jsont)
     ()
 
-let update_imap ~user_id ~body () =
+let update_imap ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -93,7 +93,7 @@ let update_imap ~user_id ~body () =
     ~response:(Gcloud_runtime.Json Schemas_users_settings.Imap_settings.jsont)
     ()
 
-let update_language ~user_id ~body () =
+let update_language ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -108,7 +108,7 @@ let update_language ~user_id ~body () =
     ~response:
       (Gcloud_runtime.Json Schemas_users_settings.Language_settings.jsont) ()
 
-let update_pop ~user_id ~body () =
+let update_pop ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -121,7 +121,7 @@ let update_pop ~user_id ~body () =
       (Gcloud_runtime.Json_body (Schemas_users_settings.Pop_settings.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_users_settings.Pop_settings.jsont) ()
 
-let update_vacation ~user_id ~body () =
+let update_vacation ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""

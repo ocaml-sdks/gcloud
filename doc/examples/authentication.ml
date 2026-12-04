@@ -153,7 +153,7 @@ module Consent = struct
 
   let unread client =
     Gcloud_lwt.all client
-      (Gcloud_gmail_v1.Users.Messages.list ~user_id:"me" ~q:"is:unread" ())
+      (Gcloud_gmail_v1.Users.Messages.list ~q:"is:unread" ())
   (* END consent-load *)
 
   (* BEGIN consent-eio *)

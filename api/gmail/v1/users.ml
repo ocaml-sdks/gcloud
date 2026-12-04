@@ -4,7 +4,7 @@ let _ = Api_endpoints.api (* registered first *)
 
 [@@@warning "-30"]
 
-let get_profile ~user_id () =
+let get_profile ?(user_id = "me") () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -15,7 +15,7 @@ let get_profile ~user_id () =
          ])
     ~response:(Gcloud_runtime.Json Schemas_users.Profile.jsont) ()
 
-let stop ~user_id () =
+let stop ?(user_id = "me") () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -26,7 +26,7 @@ let stop ~user_id () =
          ])
     ~response:Gcloud_runtime.Empty ()
 
-let watch ~user_id ~body () =
+let watch ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""

@@ -9,7 +9,7 @@
     Each function describes a request; run it with a transport. *)
 
 val create :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_settings_filters.Filter.t ->
   unit ->
   Schemas_users_settings_filters.Filter.t Gcloud_runtime.op
@@ -23,7 +23,7 @@ val create :
 
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
-val delete : user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
+val delete : ?user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
 (** Immediately and permanently deletes the specified filter. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/filter_settings} Manage Gmail filters}.
 
 {b Request:} [DELETE /gmail/v1/users/{userId}/settings/filters/{id}]
@@ -37,7 +37,7 @@ val delete : user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
 @param id The ID of the filter to be deleted. *)
 
 val get :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   unit ->
   Schemas_users_settings_filters.Filter.t Gcloud_runtime.op
@@ -54,7 +54,7 @@ val get :
 @param id The ID of the filter to be fetched. *)
 
 val list :
-  user_id:string ->
+  ?user_id:string ->
   unit ->
   Schemas_users_settings_filters.List_filters_response.t Gcloud_runtime.op
 (** Lists the message filters of a Gmail user. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/filter_settings} Manage Gmail filters}.

@@ -508,6 +508,38 @@ let () =
   download
     (Ex.Files.export_media ~bucket:"b" ~file:"f" ~mime_type:"text/csv" ())
 
+(* Path parameters with a Discovery default (Gmail's userId, "me"): a
+   string or an int32 one is optional, the default when left out (in the
+   media variants too); an enum, a boolean, an int64 and a uint32 one stay
+   required. A query parameter's default is only documented. *)
+let () =
+  print_endline "== path parameters with defaults: files.mli";
+  section "files.mli" "(** Shards a file"
+    "  Schemas_files.File.t Gcloud_runtime.op";
+  print_endline "== path parameters with defaults: requests";
+  let body = Ex.File.make ~name:"x" () in
+  request
+    (Ex.Files.shard ~zone:Ex.Files.Zone.SOUTH ~flag:false ~serial:6L ~small:4
+       ~body ());
+  request
+    (Ex.Files.shard ~user_id:"u@example.com" ~shard:(-2)
+       ~zone:Ex.Files.Zone.NORTH ~flag:true ~serial:5L ~small:3 ~limit:10 ~body
+       ());
+  Sync.answer := {|{"name":"x"}|};
+  ignore
+    (M.upload ()
+       (Ex.Files.shard_media ~zone:Ex.Files.Zone.SOUTH ~flag:false ~serial:6L
+          ~small:4 ())
+       (String "data"));
+  Sync.answer := "bytes";
+  List.iter
+    (fun d ->
+      let media =
+        M.download_to () d (fun s -> print_endline ("  data: " ^ s))
+      in
+      Printf.printf "  status %d\n" media.status)
+    [ Ex.Files.fetch_media (); Ex.Files.fetch_media ~shard:2 () ]
+
 (* Endpoints: the document's, registered by the library; where an
    operation goes with a location, by name, in another universe. *)
 let () =

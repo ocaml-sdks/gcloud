@@ -15,7 +15,7 @@ module Chain_validation = struct
       Jsont.string
 end
 
-let create ~user_id ?chain_validation ~body () =
+let create ?(user_id = "me") ?chain_validation ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -37,7 +37,7 @@ let create ~user_id ?chain_validation ~body () =
       (Gcloud_runtime.Json
          Schemas_users_settings_cse_keypairs.Cse_key_pair.jsont) ()
 
-let disable ~user_id ~key_pair_id ~body () =
+let disable ?(user_id = "me") ~key_pair_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -56,7 +56,7 @@ let disable ~user_id ~key_pair_id ~body () =
       (Gcloud_runtime.Json
          Schemas_users_settings_cse_keypairs.Cse_key_pair.jsont) ()
 
-let enable ~user_id ~key_pair_id ~body () =
+let enable ?(user_id = "me") ~key_pair_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -75,7 +75,7 @@ let enable ~user_id ~key_pair_id ~body () =
       (Gcloud_runtime.Json
          Schemas_users_settings_cse_keypairs.Cse_key_pair.jsont) ()
 
-let get ~user_id ~key_pair_id () =
+let get ?(user_id = "me") ~key_pair_id () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -89,7 +89,7 @@ let get ~user_id ~key_pair_id () =
       (Gcloud_runtime.Json
          Schemas_users_settings_cse_keypairs.Cse_key_pair.jsont) ()
 
-let list ~user_id ?page_size ?page_token () =
+let list ?(user_id = "me") ?page_size ?page_token () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -125,7 +125,7 @@ let list ~user_id ?page_size ?page_token () =
             .jsont))
     ()
 
-let obliterate ~user_id ~key_pair_id ~body () =
+let obliterate ?(user_id = "me") ~key_pair_id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""

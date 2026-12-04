@@ -19,9 +19,9 @@ which methods stream.
 
 ## Not tested, or not supported
 
-- **Service-account keys** against Google: tested offline only (the test
-  project's organisation forbids keys). The metadata server, workload
-  identity federation and federated users: offline only.
+- **The metadata server, workload identity federation and federated
+  users**: tested offline only. (Service-account keys and impersonation
+  were checked live with Lwt and Eio, signed URLs with Lwt.)
 - **Async** live: the Storage layer only; the runner itself and the other
   layers against fakes.
 - **mTLS endpoints** (and certificate-bound tokens): not supported; the
@@ -29,9 +29,10 @@ which methods stream.
 - **Universe domains** other than `googleapis.com`: offline only.
 - **Batch requests** (`batchPath`): not supported (concurrency does the
   same job; a design: `dev/notes/workspace.md`).
-- **A user's consent** (`gcloud-auth-consent`) and **domain-wide
-  delegation** (`~subject`): offline only (a fake token endpoint, a
-  simulated browser); never run against Google.
+- **Domain-wide delegation** (`~subject`): offline only (a fake token
+  endpoint); never run against Google. (A user's consent,
+  `gcloud-auth-consent`, was checked live once with Lwt on Linux: Gmail,
+  Sheets and Drive.)
 - **Executable and AWS subject tokens** of `external_account` files:
   refused (`Unsupported`).
 - **Emulators**: the Pub/Sub and Datastore emulators were not tried.

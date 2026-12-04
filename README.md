@@ -21,8 +21,8 @@ pinned from this repository. What works was checked against fakes with
 the three runners and live in a test project with Lwt and Eio; the
 [limits](doc/limits.md) say what was not. In short: REST only (no gRPC:
 no BigQuery Storage API, no Pub/Sub StreamingPull, no streaming RPCs);
-service-account keys, the metadata server and workload identity
-federation are tested offline only; no mTLS endpoints. The generator,
+the metadata server, workload identity federation and domain-wide
+delegation are tested offline only; no mTLS endpoints. The generator,
 runtime and runners are [openapi-gen](https://github.com/ocaml-sdks/openapi-gen),
 not released yet either.
 

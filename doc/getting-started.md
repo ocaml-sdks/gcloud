@@ -23,8 +23,8 @@ Pick what you need:
   generated in your project by `gcloud-gen` ([Generating other
   APIs](generating.md));
 - the service layers, if they cover what you do: `gcloud-services-lwt`
-  (`-eio`, `-async`), for Cloud Storage, Pub/Sub, Secret Manager, BigQuery
-  and Cloud Logging ([Service layers](services.md));
+  (`-eio`, `-async`), for Cloud Storage, Pub/Sub, Secret Manager, BigQuery,
+  Cloud Logging, Firestore and Datastore ([Service layers](services.md));
 - `gcloud-auth-service-account` if you use service-account key files;
 - `gcloud-auth-consent` for a user's consent with your own OAuth client
   (Gmail, Drive, Sheets: [User credentials and Workspace
@@ -163,7 +163,7 @@ every request (secrets in URLs redacted).
   long-running operations, retries, endpoints.
 - [Uploads and downloads](media.md).
 - [Service layers](services.md): Storage, Pub/Sub, Secret Manager,
-  BigQuery, Logging.
+  BigQuery, Logging, Firestore, Datastore.
 - [Generating other APIs](generating.md), [JavaScript](javascript.md),
   [Limits](limits.md).
 - The [examples](../examples/): complete programs that build outside this

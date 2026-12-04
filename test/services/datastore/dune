@@ -1,0 +1,73 @@
+; Gcloud_datastore against an in-memory Datastore behind Fake_api
+; (test/io), with Lwt, Eio and Async: the same scenarios, the same output
+; (but for the cancellation, each runner's own); and the pure parts
+; (values, entities, keys, property paths, cursors, mutations and queries
+; as sent, paging), property-style with a fixed seed.
+
+(library
+ (name ds_scenarios)
+ (modules fake_datastore scenarios)
+ (libraries
+  fake_api
+  gcloud.runtime
+  gcloud-services.datastore
+  gcloud-api-datastore.v1
+  jsont
+  jsont.bytesrw
+  ptime))
+
+(test
+ (name test_ds_pure)
+ (modules test_ds_pure)
+ (package gcloud-services)
+ (libraries
+  gcloud.runtime
+  gcloud-services.datastore
+  gcloud-api-datastore.v1
+  jsont
+  jsont.bytesrw
+  ptime))
+
+(test
+ (name test_ds_lwt)
+ (modules test_ds_lwt)
+ (package gcloud-services-lwt)
+ (libraries
+  ds_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services.datastore
+  gcloud-services-lwt.datastore
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(test
+ (name test_ds_eio)
+ (modules test_ds_eio)
+ (package gcloud-services-eio)
+ (libraries
+  ds_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-eio
+  gcloud-services.datastore
+  gcloud-services-eio.datastore
+  eio
+  eio_main))
+
+(test
+ (name test_ds_async)
+ (modules test_ds_async)
+ (package gcloud-services-async)
+ (libraries
+  ds_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-async
+  gcloud-services.datastore
+  gcloud-services-async.datastore
+  async_kernel
+  async_unix
+  core))

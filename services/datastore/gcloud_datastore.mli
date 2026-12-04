@@ -643,7 +643,9 @@ module type S = sig
   (** [run_transaction client p f]: begins a read-write transaction in
       [p]'s database, runs [f] (its reads and its mutations, which are
       buffered: reads do not see them, they see the data as it was when the
-      transaction began), then commits [f]'s mutations. If [f] or the
+      transaction began), then commits [f]'s mutations (a commit is sent
+      even without any, as Google's clients do: it ends the transaction and
+      releases its locks). If [f] or the
       commit fails with [ABORTED] (a conflict), the transaction is rolled
       back and the whole runs again, at most [max_attempts] times in all
       (default 5), the next transaction naming the previous one
@@ -672,8 +674,9 @@ module type S = sig
   val run_read_only :
     ?read_time:Ptime.t -> client -> partition -> (transaction -> 'a io) -> 'a io
   (** A read-only transaction: consistent reads (at [read_time] if given),
-      no mutations ([Invalid_argument]), run once.The handle is usable while [f] runs
-      only, as {!run_transaction}'s. *)
+      no mutations ([Invalid_argument]), run once (its commit sent, as for
+      {!run_transaction}). The handle is usable while [f] runs only, as
+      {!run_transaction}'s. *)
 
   module Tx : sig
     val lookup :

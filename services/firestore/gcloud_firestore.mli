@@ -419,9 +419,12 @@ module Query : sig
 
   val start_after_document : document -> t -> t
   (** The cursor of a document: its values of the query's orders, and its
-      name. The orders are completed as Firestore completes them: by the
-      fields of inequality filters when there is no order, then by the
-      document's name in the direction of the last order. *)
+      name. The orders are completed as Firestore (Standard edition)
+      completes them (StructuredQuery's [orderBy]): after the orders given,
+      the fields of inequality filters not among them, in the order of
+      their paths, then the document's name, all in the direction of the
+      last order given (ascending without one). The completed orders are
+      sent with the cursor. *)
 
   val start_at_document : document -> t -> t
   val end_at_document : document -> t -> t
@@ -612,7 +615,10 @@ module type S = sig
   (** The results, [page_size] at a time (default 500): each page a query
       starting after the last document of the previous one
       ({!Gcloud_firestore.Query.start_after_document}), so that only a page is held at a
-      time. Without [read_time], each page reads the latest data (a
+      time; each page, the first included, sent with the orders
+      completed (as {!Gcloud_firestore.Query.start_after_document}
+      completes them), so that the pages follow one order. Without [read_time], each page reads the latest
+      data (a
       document changed in between may be skipped or seen twice: give a
       [read_time] for a snapshot, within the past hour). The query's own
       limit and offset are kept; [limit_to_last] is refused

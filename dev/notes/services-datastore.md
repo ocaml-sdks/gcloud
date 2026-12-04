@@ -50,8 +50,9 @@ module Gcloud_datastore : sig
   module Decode : (* as Gcloud_firestore.Decode, over properties *)
 
   type mutation = Insert of entity | Upsert of entity | Update of entity | Delete of key
-  (* ?base_version (conflict detection), ?transforms (property transforms),
-     ?update_mask (properties) *)
+  (* ?base_version or ?update_time (conflict detection, one of the two:
+     the generated Mutation's conflict_detection_strategy),
+     ?transforms (property transforms), ?mask (propertyMask) *)
 
   module Filter, Query (kind, ancestor, where, order_by, project, distinct_on,
                         start/end cursor (opaque strings), limit, offset)

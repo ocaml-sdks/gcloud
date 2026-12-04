@@ -10,7 +10,7 @@ let create ~parent ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            "/backupSchedules";
          ])
     ~body:
@@ -27,14 +27,14 @@ let delete ~name () =
     ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~response:Gcloud_runtime.Empty ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~response:
       (Gcloud_runtime.Json
          Schemas_projects_databases_backup_schedules.Backup_schedule.jsont)
@@ -46,7 +46,7 @@ let list ~parent () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            "/backupSchedules";
          ])
     ~response:
@@ -60,7 +60,7 @@ let patch ~name ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~query:
       (Stdlib.List.concat
          [

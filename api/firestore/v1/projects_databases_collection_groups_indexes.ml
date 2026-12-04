@@ -9,9 +9,7 @@ let create ~parent ~body () =
     ~path:
       (Stdlib.String.concat ""
          [
-           "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
-           "/indexes";
+           "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id parent); "/indexes";
          ])
     ~body:(Gcloud_runtime.Json_body (Schemas_2356b5f0.Index.jsont, body))
     ~response:
@@ -28,14 +26,14 @@ let delete ~name () =
     ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~response:Gcloud_runtime.Empty ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~response:(Gcloud_runtime.Json Schemas_2356b5f0.Index.jsont) ()
 
 let list ~parent ?filter ?page_size ?page_token () =
@@ -43,9 +41,7 @@ let list ~parent ?filter ?page_size ?page_token () =
     ~path:
       (Stdlib.String.concat ""
          [
-           "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
-           "/indexes";
+           "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id parent); "/indexes";
          ])
     ~query:
       (Stdlib.List.concat

@@ -8,7 +8,7 @@ let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~response:
       (Gcloud_runtime.Json
          Schemas_projects_databases_collection_groups_fields.Field.jsont)
@@ -19,9 +19,7 @@ let list ~parent ?filter ?page_size ?page_token () =
     ~path:
       (Stdlib.String.concat ""
          [
-           "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
-           "/fields";
+           "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id parent); "/fields";
          ])
     ~query:
       (Stdlib.List.concat
@@ -54,7 +52,7 @@ let patch ~name ?update_mask ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~query:
       (Stdlib.List.concat
          [

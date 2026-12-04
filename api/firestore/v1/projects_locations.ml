@@ -8,7 +8,7 @@ let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~response:(Gcloud_runtime.Json Schemas_projects_locations.Location.jsont) ()
 
 let list ~name ?extra_location_types ?filter ?page_size ?page_token () =
@@ -16,9 +16,7 @@ let list ~name ?extra_location_types ?filter ?page_size ?page_token () =
     ~path:
       (Stdlib.String.concat ""
          [
-           "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
-           "/locations";
+           "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name); "/locations";
          ])
     ~query:
       (Stdlib.List.concat

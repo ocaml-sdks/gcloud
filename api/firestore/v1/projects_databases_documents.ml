@@ -10,7 +10,7 @@ let batch_get ~database ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id database);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id database);
            "/documents:batchGet";
          ])
     ~body:
@@ -30,7 +30,7 @@ let batch_write ~database ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id database);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id database);
            "/documents:batchWrite";
          ])
     ~body:
@@ -47,7 +47,7 @@ let begin_transaction ~database ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id database);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id database);
            "/documents:beginTransaction";
          ])
     ~body:
@@ -65,7 +65,7 @@ let commit ~database ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id database);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id database);
            "/documents:commit";
          ])
     ~body:
@@ -83,7 +83,7 @@ let create_document ~parent ~collection_id ?document_id ?mask_field_paths
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            "/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id collection_id);
          ])
@@ -109,7 +109,7 @@ let delete ~name ?current_document_exists ?current_document_update_time
     ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~query:
       (Stdlib.List.concat
          [
@@ -128,7 +128,7 @@ let execute_pipeline ~database ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id database);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id database);
            "/documents:executePipeline";
          ])
     ~body:
@@ -146,7 +146,7 @@ let get ~name ?mask_field_paths ?read_time ?request_options_request_tags
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~query:
       (Stdlib.List.concat
          [
@@ -171,7 +171,7 @@ let list ~parent ~collection_id ?mask_field_paths ?order_by ?page_size
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            "/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id collection_id);
          ])
@@ -215,7 +215,7 @@ let list_collection_ids ~parent ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            ":listCollectionIds";
          ])
     ~body:
@@ -249,7 +249,7 @@ let list_documents ~parent ~collection_id ?mask_field_paths ?order_by ?page_size
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            "/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id collection_id);
          ])
@@ -293,7 +293,7 @@ let listen ~database ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id database);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id database);
            "/documents:listen";
          ])
     ~body:
@@ -310,7 +310,7 @@ let partition_query ~parent ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            ":partitionQuery";
          ])
     ~body:
@@ -339,7 +339,7 @@ let patch ~name ?current_document_exists ?current_document_update_time
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~query:
       (Stdlib.List.concat
          [
@@ -367,7 +367,7 @@ let rollback ~database ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id database);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id database);
            "/documents:rollback";
          ])
     ~body:
@@ -381,7 +381,7 @@ let run_aggregation_query ~parent ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            ":runAggregationQuery";
          ])
     ~body:
@@ -402,7 +402,7 @@ let run_query ~parent ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            ":runQuery";
          ])
     ~body:
@@ -420,7 +420,7 @@ let write ~database ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id database);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id database);
            "/documents:write";
          ])
     ~body:

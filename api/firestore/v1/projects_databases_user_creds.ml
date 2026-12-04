@@ -10,7 +10,7 @@ let create ~parent ?user_creds_id ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            "/userCreds";
          ])
     ~query:
@@ -28,16 +28,14 @@ let delete ~name () =
     ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~response:Gcloud_runtime.Empty ()
 
 let disable ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [
-           "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":disable";
-         ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name); ":disable" ])
     ~body:
       (Gcloud_runtime.Json_body
          ( Schemas_projects_databases_user_creds.Disable_user_creds_request.jsont,
@@ -50,9 +48,7 @@ let enable ~name ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [
-           "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":enable";
-         ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name); ":enable" ])
     ~body:
       (Gcloud_runtime.Json_body
          ( Schemas_projects_databases_user_creds.Enable_user_creds_request.jsont,
@@ -65,7 +61,7 @@ let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~response:
       (Gcloud_runtime.Json
          Schemas_projects_databases_user_creds.User_creds.jsont) ()
@@ -76,7 +72,7 @@ let list ~parent () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            "/userCreds";
          ])
     ~response:
@@ -90,7 +86,7 @@ let reset_password ~name ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id name);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id name);
            ":resetPassword";
          ])
     ~body:

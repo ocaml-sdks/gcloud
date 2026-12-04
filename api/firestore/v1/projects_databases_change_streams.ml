@@ -10,7 +10,7 @@ let create ~parent ?change_stream_id ~body () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            "/changeStreams";
          ])
     ~query:
@@ -32,7 +32,7 @@ let delete ~name ?etag () =
     ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "etag" Stdlib.Fun.id etag ])
@@ -42,7 +42,7 @@ let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~response:
       (Gcloud_runtime.Json
          Schemas_projects_databases_change_streams.Change_stream.jsont)
@@ -54,7 +54,7 @@ let list ~parent () =
       (Stdlib.String.concat ""
          [
            "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
+           Gcloud_runtime.path_strict (Stdlib.Fun.id parent);
            "/changeStreams";
          ])
     ~response:

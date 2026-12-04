@@ -9,14 +9,14 @@ let delete ~name () =
     ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~response:Gcloud_runtime.Empty ()
 
 let get ~name () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://firestore.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
-         [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+         [ "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id name) ])
     ~response:
       (Gcloud_runtime.Json Schemas_projects_locations_backups.Backup.jsont) ()
 
@@ -25,9 +25,7 @@ let list ~parent ?filter () =
     ~path:
       (Stdlib.String.concat ""
          [
-           "/v1/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id parent);
-           "/backups";
+           "/v1/"; Gcloud_runtime.path_strict (Stdlib.Fun.id parent); "/backups";
          ])
     ~query:
       (Stdlib.List.concat

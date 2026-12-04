@@ -140,6 +140,16 @@ let merge_patch =
    global endpoint. *)
 let regional_names = [ "secretmanager" ]
 
+(* APIs whose reserved-expansion path parameters ({+name}) keep only
+   letters, digits, -._~ and slashes (Openapi_runtime.path_strict), not the
+   sub-delimiters, ':' and '@' that path_reserved keeps, and why. Firestore
+   (live, dev/notes/services-firestore.md): it reads '+' in a path as a
+   space and a final ":verb" as a method, and decodes %2B, %3A, %28, %29
+   and the other escapes, in its documents' and its admin resources'
+   paths. Not Pub/Sub, which takes %2B literally (dev/notes/review.md). *)
+let strict_paths =
+  [ ("firestore", "'+' read as a space, a final :verb as a method (live)") ]
+
 (* Media variants (dev/notes/media.md), by method id: the uploads whose
    last chunk carries the CRC32C of the whole data ([X-Goog-Hash]), which
    the server checks; and the downloads resumed on the version first served
@@ -261,4 +271,8 @@ let for_api ?lib (d : Discovery.t) =
     docs = (fun o -> docs ?lib o);
     api = Printf.sprintf "%s (%s:%s)" d.title d.name d.version;
     spec = Printf.sprintf "its Discovery document (revision %s)" d.revision;
+    path_encoder =
+      (if List.mem_assoc d.name strict_paths then fun _ ~name:_ ~reserved ->
+         if reserved then Some "path_strict" else None
+       else google.path_encoder);
   }

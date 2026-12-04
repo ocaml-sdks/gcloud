@@ -4,6 +4,7 @@ The plan and the decisions are in [PLAN.md](../PLAN.md); notes on each
 phase and study in `dev/notes/` (`phase0.md`, `phase1.md`, `auth.md`,
 `phase3.md`, `media.md`, `port.md` (the move to openapi-gen),
 `presence-impl.md`, `generator-pass-2.md`, `patch-constructors.md`,
+`oneof.md` (proto oneof groups as unions),
 `ocaml-414.md`, `review.md` (the reviews' findings and their fixes),
 `services-*.md`; sizes: `size.md`); releasing in [RELEASE.md](RELEASE.md).
 
@@ -49,7 +50,9 @@ ln -s ../../openapi-gen vendor/openapi-gen
   - `pages.json` (the items member of the paginated methods the
     generator's rule does not resolve) and `annotations/` (the result types
     of long-running operations, `dev/tools/lro_annotations.py`, and the
-    proto3 presence of members, `dev/tools/presence_annotations.py`): for
+    proto3 presence of members and the alternatives of their `oneof`
+    groups, `dev/tools/presence_annotations.py`, its guard keeping back
+    changes of the generated types, `oneof_guard.py` for unions): for
     the 311 preferred versions, installed with `gcloud-gen`
     (`share/gcloud-gen`, `gen/dune`), with `fetch.sh` (`gcloud-gen-fetch`).
   - `test/`: the generator on a synthetic Discovery document.
@@ -129,7 +132,9 @@ gen/update-spec.sh [REV]  # gen/spec/ at discovery-artifact-manager REV, regener
 API version, add a line to `gen/apis`, then run `gen/update-spec.sh` with
 the pinned commit (`gen/spec/VERSION`); its annotations are in
 `gen/annotations` if it is a preferred version, else run the annotation
-tools (`dev/notes/presence-impl.md`). `dev/doccheck/doccheck.sh
+tools (`dev/notes/presence-impl.md`). `python3 -I
+dev/tools/oneof_guard_test.py` tests the annotation guard for unions
+(no protoc needed). `dev/doccheck/doccheck.sh
 DISCOVERY.json...` runs odoc on the descriptions of documents.
 
 ## CI

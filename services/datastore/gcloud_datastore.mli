@@ -638,7 +638,10 @@ module type S = sig
       (default 1 s, times 2 each attempt, at most 30 s). After the last
       attempt, the last [ABORTED] error. Any other failure, and a
       cancellation, rolls the transaction back and goes on: [f] may run
-      several times, so it should have no other effect. A commit whose
+      several times, so it should have no other effect. The rollback, which runs
+      protected from cancellation, is one attempt (not retried, not even
+      after a 429) of at most 10 s, plus a token refresh if one is due; its
+      failure is ignored (the transaction expires). A commit whose
       answer is lost is not retried (it may have been applied). Limits: 270
       s per transaction, 60 s idle, 10 MiB.
 

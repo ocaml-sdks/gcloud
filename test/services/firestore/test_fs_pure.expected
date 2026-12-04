@@ -107,3 +107,8 @@ field "name": absent
 field "n": expected an integer that fits in an int, got 9223372036854775807
 a=1., b=-, c=0.5
 expected an even integer, got 3
+== the protected rollback, on a virtual clock
+run_transaction: Failure("the body fails")
+  begin
+  rollback: 1 attempt(s), 10 s
+  the failure after 10 s

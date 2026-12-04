@@ -590,3 +590,71 @@ let () =
   paging ();
   decoders ();
   wire ()
+
+(* Review 4, 7: the rollback after a failure, which runs protected from
+   cancellation, is bounded: on a virtual clock, against a server that
+   answers each attempt as it times out, with a 429 and Retry-After: 60
+   (rate limits are retried even when not idempotent). *)
+module Virtual = struct
+  type 'a io = 'a
+  type client = { mutable now : float; mutable log : string list }
+
+  let return x = x
+  let bind x f = f x
+  let fail = raise
+  let catch f h = match f () with v -> v | exception e -> h e
+  let sleep c d = c.now <- c.now +. d
+  let now c = c.now
+  let default_project _ = Some "p"
+
+  let on_failure f cleanup =
+    match f () with
+    | v -> v
+    | exception e ->
+        (try cleanup e with _ -> ());
+        raise e
+
+  let run ?timeout ?(retry = Gcloud_runtime.Retry.default) ?idempotent:_ c
+      (op : _ Gcloud_runtime.op) =
+    let verb =
+      match String.rindex_opt op.path ':' with
+      | Some i -> String.sub op.path (i + 1) (String.length op.path - i - 1)
+      | None -> op.path
+    in
+    let timeout = Option.value ~default:60. timeout in
+    match (verb, op.response) with
+    | "beginTransaction", Gcloud_runtime.Json codec ->
+        c.log <- "begin" :: c.log;
+        Result.get_ok
+          (Gcloud_runtime.decode_json codec {|{"transaction":"dHgx"}|})
+    | _ ->
+        let attempts = 1 + retry.max_retries in
+        let t0 = c.now in
+        c.now <-
+          c.now
+          +. (float attempts *. timeout)
+          +. (float (attempts - 1) *. retry.max_retry_after);
+        c.log <-
+          Printf.sprintf "%s: %d attempt(s), %.0f s" verb attempts (c.now -. t0)
+          :: c.log;
+        raise
+          (Gcloud_runtime.Error
+             (Api
+                {
+                  code = 504;
+                  message = "no answer";
+                  status = Some "DEADLINE_EXCEEDED";
+                  details = [];
+                  errors = [];
+                }))
+end
+
+let () =
+  pr "== the protected rollback, on a virtual clock";
+  let module L = Ds.Make (Virtual) in
+  let c = { Virtual.now = 0.; log = [] } in
+  (match L.run_transaction c p (fun _ -> failwith "the body fails") with
+  | _ -> ()
+  | exception e -> pr "run_transaction: %s" (Printexc.to_string e));
+  List.iter (pr "  %s") (List.rev c.log);
+  pr "  the failure after %.0f s" c.now

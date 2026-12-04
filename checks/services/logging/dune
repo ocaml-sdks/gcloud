@@ -1,6 +1,6 @@
 ; Live checks of the Logging layer (opt-in, not run by dune test), with
-; the Lwt and Eio instances, in the project GCLOUD_CHECK_PROJECT: a log
-; gcloud-ocaml-check-*, written, read and deleted. See scenarios.ml.
+; the Lwt, Eio and Async instances, in the project GCLOUD_CHECK_PROJECT: a
+; log gcloud-ocaml-check-*, written, read and deleted. See scenarios.ml.
 
 (library
  (name logging_live_scenarios)
@@ -37,4 +37,19 @@
   gcloud-eio
   eio
   eio_main
+  unix))
+
+(executable
+ (name live_async)
+ (modules live_async)
+ (optional)
+ (libraries
+  logging_live_scenarios
+  gcloud-services.logging
+  gcloud-services-async.logging
+  gcloud.runtime
+  gcloud-async
+  async_kernel
+  async_unix
+  core
   unix))

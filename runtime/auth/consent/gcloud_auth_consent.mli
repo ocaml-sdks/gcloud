@@ -36,7 +36,11 @@ val listen : unit -> listener
 val port : listener -> int
 
 val close : listener -> unit
-(** Idempotent. *)
+(** Idempotent, and safe from any thread. While a {!wait} runs (in another
+    thread), it stops that wait instead: the wait notices within 50 ms,
+    returns [Error (No_credentials _)] (cancelled), and closes the socket
+    itself (never under a thread using it), so the port is free once the
+    wait has returned, not when [close] does. *)
 
 val wait :
   ?timeout:float ->
@@ -60,11 +64,20 @@ val wait :
     fails with [EPIPE], and the signal, generated for the writing thread,
     is discarded with it on Linux); the process's disposition of
     [SIGPIPE] is left as it is. The connections are closed when it
-    returns; the listener is not. *)
+    returns; the listener is not, unless {!close} was called meanwhile.
+
+    To stop it from another thread, {!close} the listener (the runner's
+    cancellation: see {!authorize}). A listener already closed gives the
+    same [Error] at once; another [wait] on the same listener while one
+    runs is [Invalid_argument]. Without [select] (which cannot watch a
+    descriptor numbered 1024 or more): the sockets are nonblocking, tried
+    in turn, with a pause of 1 ms after activity, doubled while idle up to
+    50 ms. *)
 
 val authorize :
   ?timeout:float ->
   ?random:(int -> string) ->
+  ?listener:listener ->
   ?login_hint:string ->
   ?prompt:string list ->
   ?params:(string * string) list ->
@@ -74,9 +87,16 @@ val authorize :
   ( Gcloud_auth.Consent.session * Gcloud_auth.Consent.code,
     Gcloud_auth.error )
   result
-(** {!listen}, {!Gcloud_auth.Consent.start} ([random] defaults to {!random}),
-    [show] the authorization URL (print it, or {!open_browser} it: the
-    caller's choice), {!wait}, {!close}. *)
+(** {!listen} (or [listener]), {!Gcloud_auth.Consent.start} ([random]
+    defaults to {!random}), [show] the authorization URL (print it, or
+    {!open_browser} it: the caller's choice), {!wait}, {!close}.
+
+    [listener]: one of the caller's, so that another thread can cancel the
+    flow by closing it (a runner's cancellation: the guide's examples for
+    Lwt, Eio and Async); it is closed when [authorize] returns, as its
+    own. Closed before [authorize] starts, or while [show] runs, it gives
+    the cancelled [Error] of {!wait} ([show] not called in the first
+    case). *)
 
 (** {1 The credentials} *)
 

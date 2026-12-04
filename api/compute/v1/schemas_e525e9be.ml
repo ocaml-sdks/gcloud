@@ -725,18 +725,18 @@ module Stateful_policy_preserved_state = struct
     disks :
       Stateful_policy_preserved_state_disk_device.t Gcloud_runtime.String_map.t
       option;
-    external_i_ps :
+    external_ips :
       Stateful_policy_preserved_state_network_ip.t Gcloud_runtime.String_map.t
       option;
-    internal_i_ps :
+    internal_ips :
       Stateful_policy_preserved_state_network_ip.t Gcloud_runtime.String_map.t
       option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Stateful_policy_preserved_state"
-      (fun disks external_i_ps internal_i_ps ->
-        { disks; external_i_ps; internal_i_ps })
+      (fun disks external_ips internal_ips ->
+        { disks; external_ips; internal_ips })
     |> Jsont.Object.mem "disks"
          (Jsont.option
             (Jsont.Object.as_string_map
@@ -748,31 +748,31 @@ module Stateful_policy_preserved_state = struct
             (Jsont.Object.as_string_map
                Stateful_policy_preserved_state_network_ip.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_i_ps)
+         ~enc:(fun (r : t) -> r.external_ips)
     |> Jsont.Object.mem "internalIPs"
          (Jsont.option
             (Jsont.Object.as_string_map
                Stateful_policy_preserved_state_network_ip.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_i_ps)
+         ~enc:(fun (r : t) -> r.internal_ips)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?disks ?external_i_ps ?internal_i_ps () =
-    { disks; external_i_ps; internal_i_ps }
+  let make ?disks ?external_ips ?internal_ips () =
+    { disks; external_ips; internal_ips }
 
   type patch = Jsont.json
 
   let patch_jsont = Jsont.json
 
-  let patch ?disks ?external_i_ps ?internal_i_ps () =
+  let patch ?disks ?external_ips ?internal_ips () =
     Gcloud_runtime.Patch.make
       [
         Gcloud_runtime.Patch.map "disks"
           Stateful_policy_preserved_state_disk_device.jsont disks;
         Gcloud_runtime.Patch.map "externalIPs"
-          Stateful_policy_preserved_state_network_ip.jsont external_i_ps;
+          Stateful_policy_preserved_state_network_ip.jsont external_ips;
         Gcloud_runtime.Patch.map "internalIPs"
-          Stateful_policy_preserved_state_network_ip.jsont internal_i_ps;
+          Stateful_policy_preserved_state_network_ip.jsont internal_ips;
       ]
 
   let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after

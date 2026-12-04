@@ -732,7 +732,7 @@ Networks connect resources to each other and to the internet. For more informati
 @canonical Gcloud_compute_v1.Network *)
 module Network : sig
   type t = {
-    i_pv4_range : string option;
+    ipv4_range : string option;
         (** Deprecated in favor of subnet mode networks. The range of internal addresses that are legal on this network. This range is aCIDR specification, for example:192.168.0.0/16. Provided by the client when the network is created. Pattern: [[0-9]{1,3}(?:\.[0-9]{1,3}){3}/[0-9]{1,2}].
 
 {b Deprecated.} *)
@@ -754,7 +754,7 @@ For custom mode VPC networks, you can add subnets using the subnetworksinsert me
         (** Enable ULA internal ipv6 on this network. Enabling this feature will assign a /48 from google defined ULA prefix fd20::/20. . *)
     firewall_policy : string option;
         (** Output only. \[Output Only\] URL of the firewall policy the network is associated with. *)
-    gateway_i_pv4 : string option;
+    gateway_ipv4 : string option;
         (** \[Output Only\] The gateway address for default routing out of the network, selected by Google Cloud. Pattern: [[0-9]{1,3}(?:\.[0-9]{1,3}){3}]. *)
     id : int64 option;
         (** Output only. \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. *)
@@ -793,14 +793,14 @@ For custom mode VPC networks, you can add subnets using the subnetworksinsert me
   (** JSON codec. *)
 
   val make :
-    ?i_pv4_range:string ->
+    ?ipv4_range:string ->
     ?additional_tags:string list ->
     ?auto_create_subnetworks:bool ->
     ?creation_timestamp:string ->
     ?description:string ->
     ?enable_ula_internal_ipv6:bool ->
     ?firewall_policy:string ->
-    ?gateway_i_pv4:string ->
+    ?gateway_ipv4:string ->
     ?id:int64 ->
     ?internal_ipv6_range:string ->
     ?kind:string ->
@@ -826,11 +826,11 @@ For custom mode VPC networks, you can add subnets using the subnetworksinsert me
   (** JSON codec of patches. *)
 
   val patch :
-    ?i_pv4_range:string option ->
+    ?ipv4_range:string option ->
     ?auto_create_subnetworks:bool option ->
     ?description:string option ->
     ?enable_ula_internal_ipv6:bool option ->
-    ?gateway_i_pv4:string option ->
+    ?gateway_ipv4:string option ->
     ?internal_ipv6_range:string option ->
     ?mtu:int option ->
     ?name:string option ->

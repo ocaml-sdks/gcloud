@@ -734,11 +734,11 @@ module Stateful_policy_preserved_state : sig
       Stateful_policy_preserved_state_disk_device.t Gcloud_runtime.String_map.t
       option;
         (** Disks created on the instances that will be preserved on instance delete, update, etc. This map is keyed with the device names of the disks. *)
-    external_i_ps :
+    external_ips :
       Stateful_policy_preserved_state_network_ip.t Gcloud_runtime.String_map.t
       option;
         (** External network IPs assigned to the instances that will be preserved on instance delete, update, etc. This map is keyed with the network interface name. *)
-    internal_i_ps :
+    internal_ips :
       Stateful_policy_preserved_state_network_ip.t Gcloud_runtime.String_map.t
       option;
         (** Internal network IPs assigned to the instances that will be preserved on instance delete, update, etc. This map is keyed with the network interface name. *)
@@ -750,9 +750,9 @@ module Stateful_policy_preserved_state : sig
   val make :
     ?disks:
       Stateful_policy_preserved_state_disk_device.t Gcloud_runtime.String_map.t ->
-    ?external_i_ps:
+    ?external_ips:
       Stateful_policy_preserved_state_network_ip.t Gcloud_runtime.String_map.t ->
-    ?internal_i_ps:
+    ?internal_ips:
       Stateful_policy_preserved_state_network_ip.t Gcloud_runtime.String_map.t ->
     unit ->
     t
@@ -769,11 +769,11 @@ module Stateful_policy_preserved_state : sig
       Stateful_policy_preserved_state_disk_device.t option
       Gcloud_runtime.String_map.t
       option ->
-    ?external_i_ps:
+    ?external_ips:
       Stateful_policy_preserved_state_network_ip.t option
       Gcloud_runtime.String_map.t
       option ->
-    ?internal_i_ps:
+    ?internal_ips:
       Stateful_policy_preserved_state_network_ip.t option
       Gcloud_runtime.String_map.t
       option ->

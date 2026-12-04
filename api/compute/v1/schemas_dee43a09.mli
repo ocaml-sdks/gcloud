@@ -133,10 +133,10 @@ module Preserved_state : sig
   type t = {
     disks : Preserved_state_preserved_disk.t Gcloud_runtime.String_map.t option;
         (** Preserved disks defined for this instance. This map is keyed with the device names of the disks. *)
-    external_i_ps :
+    external_ips :
       Preserved_state_preserved_network_ip.t Gcloud_runtime.String_map.t option;
         (** Preserved external IPs defined for this instance. This map is keyed with the name of the network interface. *)
-    internal_i_ps :
+    internal_ips :
       Preserved_state_preserved_network_ip.t Gcloud_runtime.String_map.t option;
         (** Preserved internal IPs defined for this instance. This map is keyed with the name of the network interface. *)
     metadata : string Gcloud_runtime.String_map.t option;
@@ -148,9 +148,9 @@ module Preserved_state : sig
 
   val make :
     ?disks:Preserved_state_preserved_disk.t Gcloud_runtime.String_map.t ->
-    ?external_i_ps:
+    ?external_ips:
       Preserved_state_preserved_network_ip.t Gcloud_runtime.String_map.t ->
-    ?internal_i_ps:
+    ?internal_ips:
       Preserved_state_preserved_network_ip.t Gcloud_runtime.String_map.t ->
     ?metadata:string Gcloud_runtime.String_map.t ->
     unit ->

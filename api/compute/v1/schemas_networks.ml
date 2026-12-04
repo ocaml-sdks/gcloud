@@ -911,14 +911,14 @@ end
 
 module Network = struct
   type t = {
-    i_pv4_range : string option;
+    ipv4_range : string option;
     additional_tags : string list option;
     auto_create_subnetworks : bool option;
     creation_timestamp : string option;
     description : string option;
     enable_ula_internal_ipv6 : bool option;
     firewall_policy : string option;
-    gateway_i_pv4 : string option;
+    gateway_ipv4 : string option;
     id : int64 option;
     internal_ipv6_range : string option;
     kind : string option;
@@ -938,14 +938,14 @@ module Network = struct
   let jsont =
     Jsont.Object.map ~kind:"Network"
       (fun
-        i_pv4_range
+        ipv4_range
         additional_tags
         auto_create_subnetworks
         creation_timestamp
         description
         enable_ula_internal_ipv6
         firewall_policy
-        gateway_i_pv4
+        gateway_ipv4
         id
         internal_ipv6_range
         kind
@@ -961,14 +961,14 @@ module Network = struct
         subnetworks
       ->
         {
-          i_pv4_range;
+          ipv4_range;
           additional_tags;
           auto_create_subnetworks;
           creation_timestamp;
           description;
           enable_ula_internal_ipv6;
           firewall_policy;
-          gateway_i_pv4;
+          gateway_ipv4;
           id;
           internal_ipv6_range;
           kind;
@@ -985,7 +985,7 @@ module Network = struct
         })
     |> Jsont.Object.mem "IPv4Range" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.i_pv4_range)
+         ~enc:(fun (r : t) -> r.ipv4_range)
     |> Jsont.Object.mem "additionalTags"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1007,7 +1007,7 @@ module Network = struct
          ~enc:(fun (r : t) -> r.firewall_policy)
     |> Jsont.Object.mem "gatewayIPv4" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gateway_i_pv4)
+         ~enc:(fun (r : t) -> r.gateway_ipv4)
     |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
@@ -1053,20 +1053,20 @@ module Network = struct
          ~enc:(fun (r : t) -> r.subnetworks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?i_pv4_range ?additional_tags ?auto_create_subnetworks
+  let make ?ipv4_range ?additional_tags ?auto_create_subnetworks
       ?creation_timestamp ?description ?enable_ula_internal_ipv6
-      ?firewall_policy ?gateway_i_pv4 ?id ?internal_ipv6_range ?kind ?mtu ?name
+      ?firewall_policy ?gateway_ipv4 ?id ?internal_ipv6_range ?kind ?mtu ?name
       ?network_firewall_policy_enforcement_order ?network_profile ?params
       ?peerings ?routing_config ?self_link ?self_link_with_id ?subnetworks () =
     {
-      i_pv4_range;
+      ipv4_range;
       additional_tags;
       auto_create_subnetworks;
       creation_timestamp;
       description;
       enable_ula_internal_ipv6;
       firewall_policy;
-      gateway_i_pv4;
+      gateway_ipv4;
       id;
       internal_ipv6_range;
       kind;
@@ -1086,19 +1086,19 @@ module Network = struct
 
   let patch_jsont = Jsont.json
 
-  let patch ?i_pv4_range ?auto_create_subnetworks ?description
-      ?enable_ula_internal_ipv6 ?gateway_i_pv4 ?internal_ipv6_range ?mtu ?name
+  let patch ?ipv4_range ?auto_create_subnetworks ?description
+      ?enable_ula_internal_ipv6 ?gateway_ipv4 ?internal_ipv6_range ?mtu ?name
       ?network_firewall_policy_enforcement_order ?network_profile ?params
       ?routing_config ?self_link ?subnetworks () =
     Gcloud_runtime.Patch.make
       [
-        Gcloud_runtime.Patch.value "IPv4Range" Jsont.string i_pv4_range;
+        Gcloud_runtime.Patch.value "IPv4Range" Jsont.string ipv4_range;
         Gcloud_runtime.Patch.value "autoCreateSubnetworks" Jsont.bool
           auto_create_subnetworks;
         Gcloud_runtime.Patch.value "description" Jsont.string description;
         Gcloud_runtime.Patch.value "enableUlaInternalIpv6" Jsont.bool
           enable_ula_internal_ipv6;
-        Gcloud_runtime.Patch.value "gatewayIPv4" Jsont.string gateway_i_pv4;
+        Gcloud_runtime.Patch.value "gatewayIPv4" Jsont.string gateway_ipv4;
         Gcloud_runtime.Patch.value "internalIpv6Range" Jsont.string
           internal_ipv6_range;
         Gcloud_runtime.Patch.value "mtu" Jsont.int mtu;

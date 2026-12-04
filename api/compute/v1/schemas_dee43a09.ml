@@ -124,17 +124,17 @@ end
 module Preserved_state = struct
   type t = {
     disks : Preserved_state_preserved_disk.t Gcloud_runtime.String_map.t option;
-    external_i_ps :
+    external_ips :
       Preserved_state_preserved_network_ip.t Gcloud_runtime.String_map.t option;
-    internal_i_ps :
+    internal_ips :
       Preserved_state_preserved_network_ip.t Gcloud_runtime.String_map.t option;
     metadata : string Gcloud_runtime.String_map.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Preserved_state"
-      (fun disks external_i_ps internal_i_ps metadata ->
-        { disks; external_i_ps; internal_i_ps; metadata })
+      (fun disks external_ips internal_ips metadata ->
+        { disks; external_ips; internal_ips; metadata })
     |> Jsont.Object.mem "disks"
          (Jsont.option
             (Jsont.Object.as_string_map Preserved_state_preserved_disk.jsont))
@@ -145,21 +145,21 @@ module Preserved_state = struct
             (Jsont.Object.as_string_map
                Preserved_state_preserved_network_ip.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_i_ps)
+         ~enc:(fun (r : t) -> r.external_ips)
     |> Jsont.Object.mem "internalIPs"
          (Jsont.option
             (Jsont.Object.as_string_map
                Preserved_state_preserved_network_ip.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_i_ps)
+         ~enc:(fun (r : t) -> r.internal_ips)
     |> Jsont.Object.mem "metadata"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?disks ?external_i_ps ?internal_i_ps ?metadata () =
-    { disks; external_i_ps; internal_i_ps; metadata }
+  let make ?disks ?external_ips ?internal_ips ?metadata () =
+    { disks; external_ips; internal_ips; metadata }
 end
 
 module Per_instance_config_status = struct

@@ -117,6 +117,9 @@ let () =
   in
   L.close l;
   Printf.printf "nothing: %s (within 2 s: %b)\n" r
-    (Unix.gettimeofday () -. t0 < 2.);
+    (let dt = Unix.gettimeofday () -. t0 in
+     if Sys.getenv_opt "GCLOUD_TEST_TIMING" <> None then
+       Printf.eprintf "timing nothing (fds): %.3f s (limit 2 s)\n%!" dt;
+     dt < 2.);
   List.iter Unix.close !held;
   Unix.close null

@@ -86,9 +86,12 @@ val save : string -> Gcloud_auth.File.authorized_user -> (unit, string) result
     contents. *)
 
 val load : string -> (Gcloud_auth.File.authorized_user, string) result
-(** Read an [authorized_user] file (e.g. one {!save}d). Other types are
-    errors; [Gcloud_auth.File.of_string] and the runners' [Auth.of_file]
-    take any. *)
+(** Read an [authorized_user] file (e.g. one {!save}d): a regular file of
+    64 KiB at most (a directory, a FIFO, a device are refused, without
+    waiting for a FIFO's writer). Other types are errors; every failure is
+    an [Error] naming the path, never an exception.
+    [Gcloud_auth.File.of_string] and the runners' [Auth.of_file] take any
+    type. *)
 
 (** {1 Browsers} *)
 

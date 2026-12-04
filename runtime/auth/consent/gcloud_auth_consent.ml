@@ -276,15 +276,49 @@ let save path (u : Gcloud_auth.File.authorized_user) =
           (try Unix.unlink tmp with Unix.Unix_error _ -> ());
           Error (Printf.sprintf "%s: %s" path (Unix.error_message e)))
 
+(* A credential file is a few hundred bytes. *)
+let max_file = 65536
+
+(* The file's bytes: a regular file of [max_file] bytes at most (not a
+   directory, a FIFO, whose opening does not wait for a writer, or a
+   device); every error an [Error]. *)
+let read_small path =
+  let err m = Error (path ^ ": " ^ m) in
+  match
+    Unix.openfile path [ Unix.O_RDONLY; Unix.O_NONBLOCK; Unix.O_CLOEXEC ] 0
+  with
+  | exception Unix.Unix_error (e, _, _) -> err (Unix.error_message e)
+  | fd ->
+      Fun.protect
+        ~finally:(fun () -> close_fd fd)
+        (fun () ->
+          match Unix.fstat fd with
+          | exception Unix.Unix_error (e, _, _) -> err (Unix.error_message e)
+          | { Unix.st_kind = Unix.S_REG; st_size; _ } when st_size > max_file ->
+              err (Printf.sprintf "larger than %d bytes" max_file)
+          | { Unix.st_kind = Unix.S_REG; _ } -> (
+              let b = Bytes.create (max_file + 1) in
+              let rec go off =
+                if off > max_file then Ok off
+                else
+                  match Unix.read fd b off (max_file + 1 - off) with
+                  | 0 -> Ok off
+                  | n -> go (off + n)
+                  | exception Unix.Unix_error (Unix.EINTR, _, _) -> go off
+                  | exception Unix.Unix_error (e, _, _) ->
+                      Error (Unix.error_message e)
+              in
+              match go 0 with
+              | Error m -> err m
+              | Ok n when n > max_file ->
+                  err (Printf.sprintf "larger than %d bytes" max_file)
+              | Ok n -> Ok (Bytes.sub_string b 0 n))
+          | _ -> err "not a regular file")
+
 let load path =
-  match open_in_bin path with
-  | exception Sys_error m -> Error m
-  | ic -> (
-      let s =
-        Fun.protect
-          ~finally:(fun () -> close_in ic)
-          (fun () -> really_input_string ic (in_channel_length ic))
-      in
+  match read_small path with
+  | Error _ as e -> e
+  | Ok s -> (
       match Gcloud_auth.File.of_string s with
       | Ok (Gcloud_auth.File.Authorized_user u) -> Ok u
       | Ok f ->

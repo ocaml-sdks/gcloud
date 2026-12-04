@@ -8,9 +8,33 @@ let invalid fmt = Printf.ksprintf invalid_arg ("Gcloud_firestore: " ^^ fmt)
 
 type database = { project : string; database : string }
 
+(* Project ids as Resource Manager documents them (lowercase letters, digits
+   and hyphens, not at either end), or a project number; possibly after a
+   domain and a colon (the legacy domain-scoped ids, example.com:name). The
+   length (6 to 30) and the first letter are not checked: older ids and
+   project numbers. *)
 let check_project p =
-  if p = "" || p = "." || p = ".." || String.contains p '/' then
-    invalid "%S is not a project id" p
+  let name s =
+    s <> ""
+    && s.[0] <> '-'
+    && s.[String.length s - 1] <> '-'
+    && String.for_all
+         (function 'a' .. 'z' | '0' .. '9' | '-' -> true | _ -> false)
+         s
+  in
+  let ok =
+    match String.split_on_char ':' p with
+    | [ id ] -> name id
+    | [ domain; id ] ->
+        name id && domain <> ""
+        && List.for_all name (String.split_on_char '.' domain)
+    | _ -> false
+  in
+  if not ok then
+    invalid
+      "%S is not a project id (a-z, 0-9 and -, not at either end, possibly \
+       after a domain and :)"
+      p
 
 let check_database_id d =
   let n = String.length d in
@@ -146,13 +170,21 @@ let encode_path s =
     s;
   Buffer.contents b
 
-(* The path of a request: the database's documents as the generated
-   operations write them, then the path of a document or collection,
+(* The path of a request: the database's documents, its project and
+   database ids checked already and encoded too, as the generated operations
+   encode them (':' and '(' kept), then the path of a document or collection,
    encoded, then the method ([:runQuery]), not encoded. *)
 let with_path ?verb db rel (op : _ G.op) =
   let verb = match verb with Some v -> ":" ^ v | None -> "" in
   let rel = if rel = "" then "" else "/" ^ encode_path rel in
-  { op with G.path = "/v1/" ^ documents_root db ^ rel ^ verb }
+  {
+    op with
+    G.path =
+      Printf.sprintf "/v1/projects/%s/databases/%s/documents%s%s"
+        (G.path_reserved db.project)
+        (G.path_reserved db.database)
+        rel verb;
+  }
 
 (* Values *)
 

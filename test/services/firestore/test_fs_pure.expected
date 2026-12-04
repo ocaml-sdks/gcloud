@@ -75,7 +75,7 @@ projects/p/databases/db1/documents/a//b: "projects/p/databases/db1/documents/a//
 nope: "nope" is not a document's name
 collection a/b: Gcloud_firestore: "a/b" is a document's path, not a collection's
 doc_of_path a: Gcloud_firestore: "a" is a collection's path, not a document's
-database "": Gcloud_firestore: "" is not a project id
+database "": Gcloud_firestore: "" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
 database ~database:"ab": Gcloud_firestore: "ab" is not a database id ((default), or 4 to 63 of a-z, 0-9 and -, from a letter, not ending with -)
 database ~database:"orders-1": ok
 database ~database:"orders-": Gcloud_firestore: "orders-" is not a database id ((default), or 4 to 63 of a-z, 0-9 and -, from a letter, not ending with -)

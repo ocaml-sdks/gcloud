@@ -137,7 +137,8 @@ and entity = {
       (** The properties excluded from indexes: an array's elements, an
           embedded entity and all its properties. Read back sorted, without
           the names of properties holding an empty array (which carries no
-          flag). *)
+          flag), nor of an array only some of whose elements are excluded
+          ({!value_of_raw}). *)
 }
 
 val int : int -> value
@@ -158,9 +159,18 @@ val value_to_raw : value -> V1.Value.t
 (** Raises [Invalid_argument] for an entity with a duplicate property. *)
 
 val value_of_raw : V1.Value.t -> (value, string) result
-(** [meaning] (kept by the API for old clients) is not kept: a value with
-    one reads as its plain value. An error for an array whose elements are
-    indexed for some and not others (python-datastore refuses it too). *)
+(** [meaning] (kept by the API for older clients) is not kept: a value with
+    one reads as its plain value, and an entity written back loses it. NDB
+    marks a compressed [BlobProperty]'s value with meaning 22 (zlib) and a
+    [UserProperty]'s with 20, and python-datastore writes back the meanings
+    of the values it read unchanged: rewriting such an entity whole with
+    this layer drops them (an NDB model whose property is not declared
+    compressed then reads the zlib bytes). Write only the properties
+    changed (the [mask] of [upsert] and [update]), or leave those
+    entities to their clients. An array whose elements are indexed for
+    some and not others (written by another client) reads as indexed
+    (python-datastore refuses it): written back, its unindexed elements
+    are indexed, and one too long to be fails. *)
 
 val entity_to_raw : entity -> V1.Entity.t
 val entity_of_raw : V1.Entity.t -> (entity, string) result

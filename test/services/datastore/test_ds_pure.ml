@@ -184,9 +184,24 @@ let values () =
   let mixed =
     {|{"properties":{"a":{"arrayValue":{"values":[{"integerValue":"1","excludeFromIndexes":true},{"integerValue":"2"}]}}}}|}
   in
+  (* Review 4, 10: such an array (written by another client) does not make
+     the entity unreadable: indexed, as most of its elements were. *)
   pr "an array of indexed and unindexed elements: %s"
     (match Result.bind (decode V1.Entity.jsont mixed) Ds.entity_of_raw with
-    | Ok _ -> "read"
+    | Ok e -> "read, unindexed [" ^ String.concat "; " e.unindexed ^ "]"
+    | Error m -> m);
+  let all_unindexed =
+    {|{"properties":{"a":{"arrayValue":{"values":[{"integerValue":"1","excludeFromIndexes":true},{"integerValue":"2","excludeFromIndexes":true}]}},"m":{"meaning":22,"blobValue":"eJw=","excludeFromIndexes":true}}}|}
+  in
+  pr "all unindexed, and a meaning: %s"
+    (match
+       Result.bind (decode V1.Entity.jsont all_unindexed) Ds.entity_of_raw
+     with
+    | Ok e ->
+        "read, unindexed ["
+        ^ String.concat "; " e.unindexed
+        ^ "]; written back: "
+        ^ encode V1.Entity.jsont (Ds.entity_to_raw e)
     | Error m -> m);
   pr "an array in an array: %s"
     (show (fun () ->

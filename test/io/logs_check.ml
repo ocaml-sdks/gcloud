@@ -44,8 +44,22 @@ let contains s sub =
 (* The runners' own log events (~log), formatted as Log.pp prints them. *)
 let events = ref 0
 
+(* The events in short (the last 20), for the provider's 401. *)
+let kinds = ref []
+
+let kind : Openapi_runner.Log.event -> string = function
+  | Request { meth; attempt; _ } -> Printf.sprintf "request %s #%d" meth attempt
+  | Response { attempt; status; _ } ->
+      Printf.sprintf "response #%d %d" attempt status
+  | Retry { attempt; delay; _ } ->
+      Printf.sprintf "retry after #%d in %gs" attempt delay
+  | Failure { attempt; _ } -> Printf.sprintf "failure #%d" attempt
+  | Redirect { attempt; status; _ } ->
+      Printf.sprintf "redirect #%d %d" attempt status
+
 let event e =
   incr events;
+  if List.length !kinds < 20 then kinds := kind e :: !kinds;
   let s = Format.asprintf "%a" Openapi_runner.Log.pp e in
   Array.iteri
     (fun i m -> if contains s m then !hits.(i) <- !hits.(i) + 1)
@@ -53,6 +67,7 @@ let event e =
 
 let record ?(markers = default_markers) () =
   events := 0;
+  kinds := [];
   total := 0;
   sources := [];
   hits := Array.make (Array.length markers) 0;
@@ -182,4 +197,48 @@ let print_requests server =
       Printf.printf "  request: %s %s%s\n" r.meth
         (List.hd (String.split_on_char '?' r.target))
         (match grant with Some g -> " " ^ g | None -> ""))
+    (Fake_api.requests server)
+
+(* A client with a credentials provider (Auth.credentials_provider): its first token
+   refused with 401, renewed, the request sent again. *)
+let provider_first = "ya29.LOGS-PROVIDER-FIRST"
+let provider_renewed = "ya29.LOGS-PROVIDER-RENEWED"
+
+let provider_markers =
+  [| provider_first; provider_renewed; request_marker; response_marker |]
+
+let provider_labels =
+  [ "first token"; "renewed token"; "request body"; "response body" ]
+
+let provider_handler (r : Fake_api.request) =
+  if List.assoc_opt "authorization" r.headers = Some ("Bearer " ^ provider_first)
+  then
+    Fake_api.json ~status:401
+      {|{"error":{"code":401,"message":"expired","status":"UNAUTHENTICATED"}}|}
+  else handler r
+
+(* Tokens for Auth.credentials: the first, then the renewed one. *)
+let provider_token () =
+  let n = ref 0 in
+  fun () ->
+    incr n;
+    Ok
+      {
+        Gcloud_auth.token =
+          (if !n = 1 then provider_first else provider_renewed);
+        expiry = None;
+      }
+
+(* The requests, by method, path and token, and the runner's events. *)
+let print_provider_requests server =
+  Printf.printf "  events: %s\n" (String.concat ", " (List.rev !kinds));
+  List.iter
+    (fun (r : Fake_api.request) ->
+      Printf.printf "  request: %s %s with the %s\n" r.meth
+        (List.hd (String.split_on_char '?' r.target))
+        (match List.assoc_opt "authorization" r.headers with
+        | Some a when a = "Bearer " ^ provider_first -> "first token"
+        | Some a when a = "Bearer " ^ provider_renewed -> "renewed token"
+        | Some _ -> "another token"
+        | None -> "no token"))
     (Fake_api.requests server)

@@ -57,3 +57,23 @@ let () =
   Logs_check.report ~labels:Logs_check.consent_labels "async, consent";
   Logs_check.print_requests server;
   Fake_api.stop server
+
+(* A client with a credentials provider, its first token refused with
+   401: neither token in any message or event. *)
+let () =
+  let server = Fake_api.start () in
+  Fake_api.set_handler server Logs_check.provider_handler;
+  let tokens = Logs_check.provider_token () in
+  let c =
+    Gcloud_async.Client.of_credentials ~base_url:(Fake_api.base_url server)
+      ~log:Logs_check.event
+      (Gcloud_async.Auth.credentials ~now:Unix.gettimeofday ~describe:"test"
+         (fun () -> Deferred.return (tokens ())))
+  in
+  Logs_check.record ~markers:Logs_check.provider_markers ();
+  Async_unix.Thread_safe.block_on_async_exn (fun () ->
+      Deferred.bind (Gcloud_async.run c Logs_check.get) ~f:(fun _ ->
+          Deferred.ignore_m (Gcloud_async.run c Logs_check.post)));
+  Logs_check.report ~labels:Logs_check.provider_labels "async, provider";
+  Logs_check.print_provider_requests server;
+  Fake_api.stop server

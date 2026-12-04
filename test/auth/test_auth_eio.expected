@@ -106,6 +106,90 @@ all refused with 401 once:
   20/20 ok; token requests: 1; API requests: 40
 no token, the refresh failing (review-auth 2):
   0/20 ok; token requests: 1; API requests: 0
+== the runners' credentials provider
+-- a token expiring between two attempts of a call
+call: hello Bearer user-2
+  > token request
+  > GET /api [Bearer user-1] [no quota project]
+  > token request
+  > GET /api [Bearer user-2] [no quota project]
+-- pages across a token expiry
+all: a b c
+  > token request
+  > GET /pages [Bearer user-1] [no quota project]
+  > token request
+  > GET /pages?pageToken=p2 [Bearer user-2] [no quota project]
+fold_pages: a b c
+  > token request
+  > GET /pages [Bearer user-1] [no quota project]
+  > token request
+  > GET /pages?pageToken=p2 [Bearer user-2] [no quota project]
+items: a b c
+  > token request
+  > GET /pages [Bearer user-1] [no quota project]
+  > token request
+  > GET /pages?pageToken=p2 [Bearer user-2] [no quota project]
+-- a 401 on a download, a simple upload, a resumable upload
+download: media for Bearer user-2
+  > token request
+  > GET /media?alt=media [Bearer user-1] [quota-p]
+  > token request
+  > GET /media?alt=media [Bearer user-2] [quota-p]
+simple upload: stored with Bearer user-2
+  > token request
+  > POST /upload?uploadType=media [Bearer user-1] [quota-p]
+  > token request
+  > POST /upload?uploadType=media [Bearer user-2] [quota-p]
+resumable upload: stored with Bearer user-2
+  > token request
+  > POST /upload?uploadType=resumable [Bearer user-1] [quota-p]
+  > PUT /session [Bearer user-1] [quota-p]
+  > token request
+  > PUT /session [Bearer user-2] [quota-p]
+-- a renewed token and the response cache
+first: fresh for Bearer user-1
+again (304): fresh for Bearer user-1
+after the renewal: fresh for Bearer user-2
+  > token request
+  > GET /api [Bearer user-1] [no quota project]
+  > GET /api [Bearer user-1] [no quota project] if-none-match: "e1"
+  > token request
+  > GET /api [Bearer user-2] [no quota project]
+-- plain http to another machine: refused before any token
+call: Invalid_argument: credentials would go to 192.0.2.1 over plain http (use an anonymous client, or ~allow_http:true)
+  token requests: 0; API requests: 0
+== the provider failing
+-- transient: a token endpoint down once
+first call (not retried: no attempt made): Auth error: https://oauth2.googleapis.com/token: HTTP 503 unavailable
+second call: hello Bearer user-1
+  > token request
+  > token request
+  > GET /api [Bearer user-1] [no quota project]
+-- permanent: the refresh token refused, each entry point
+run: Auth error: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Bad Request
+all: Auth error: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Bad Request
+fold_pages: Auth error: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Bad Request
+items: Auth error: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Bad Request
+download: Auth error: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Bad Request
+simple upload: Auth error: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Bad Request
+resumable upload: Auth error: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Bad Request
+  token requests: 7; API requests: 0
+== 401s, concurrent and late
+call 1: hello Bearer user-2
+call 2: slow, Bearer user-2
+  token after: user-2, expires at t0+3600
+  requests to the slow host: 2
+  token requests: 2; API requests: 2
+-- the provider asked with rejected headers, directly
+no rejection: Authorization: Bearer user-2
+rejected user-1 (renewed since): Authorization: Bearer user-2
+rejected user-2 (the current one): Authorization: Bearer user-3
+  token requests: 1; API requests: 0
+== a 401 during a refresh
+caller 1: Bearer user-2
+caller 2: Bearer user-2
+late, rejected user-1: Bearer user-2
+  token requests: 2; API requests: 0
 == token cache
 -- invalidated during a failing refresh (review-auth 6)
 first: t1, expires at t0+3600
@@ -510,3 +594,6 @@ URL source: sts-1, expires at t0+3600
 URL source with a key, empty answer: error: invalid credentials: http://FAKE/subject?key=REDACTED: empty subject token
 == Eio: a refresh cancelled midway
 first: cancelled; second: t2; then: t2; refreshes: 2
+== Eio: calls cancelled during a refresh
+the refreshing call cancelled: first cancelled; second ok with Bearer t2; refreshes: 2; API requests: 1
+the waiting call cancelled: first ok with Bearer t1; second cancelled; refreshes: 1; API requests: 1

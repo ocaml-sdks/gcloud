@@ -571,7 +571,8 @@ The third review (`gcloud-scratch/review3/findings.md`, of `8ef2257`:
 the consent flow, delegation, `with_fields`, base64url; ten items, none
 important) fixed on branch `review3-fixes`, from `main` at `8ef2257`.
 Each finding reproduced as a failing test first (the outputs before the
-fix in `gcloud-scratch/fix3/before-*.txt`), then fixed. Every test is
+fix in `gcloud-scratch/fix3/before-*.txt`), then fixed; except 3, whose
+fix is new functions (tested after), and 9, left to upstream. Every test is
 bounded (deadlines on every socket, bounded loops) and run under a
 cgroup memory limit.
 

@@ -18,10 +18,13 @@ update overlapping: Invalid_argument: Gcloud_firestore: update: the field paths 
 set, merge all: {address={city: "Nice"}, age=40, name="Bob", tags=["a"]}
 set, merge fields (age absent: removed): {address={city: "Nice"}, name="Robert", tags=["a"]}
 set: {name="Bob"}
+delete missing: ok
+delete missing, exists true: NOT_FOUND
+delete, exists true: ok; then absent
 == transforms
-set with transforms: updated 2023-11-14T22:13:32Z, transforms [2023-11-14T22:13:32.000000Z, 5, 0.5, 3, null]
-update with transforms: updated 2023-11-14T22:13:33Z, transforms [7, 3, -1, null]
-{at=2023-11-14T22:13:32.000000Z, hi=3, lo=-1, n=7, tags=["c", "a"], x=0.5}
+set with transforms: updated 2023-11-14T22:13:36Z, transforms [2023-11-14T22:13:36.000000Z, 5, 0.5, 3, null]
+update with transforms: updated 2023-11-14T22:13:37Z, transforms [7, 3, -1, null]
+{at=2023-11-14T22:13:36.000000Z, hi=3, lo=-1, n=7, tags=["c", "a"], x=0.5}
 == values
 a=[1, "x", {k: null}], b=b"\000\255\128", d=1.5, g=geo(48.85, -2.35), i=-9223372036854775808, inf=Infinity, m={a: {}, z: 1}, nan=NaN, ninf=-Infinity, null=null, r=ref(users/alice/posts/p1), s="h\195\169 \"q\"", t=true, ts=2023-11-14T22:13:20.123456Z, v=vector[0.25, -1, 3]
 equal after the round trip (ts truncated to µs): true
@@ -43,6 +46,8 @@ another database: NOT_FOUND
 fold_documents: alice bob carol dave erin frank
 collections: counters odd ids users values
 under alice: posts
+collections, by 1: counters odd ids users values
+show_missing: alice bob carol dave erin frank ghost(missing); without: alice bob carol dave erin frank
 == queries
 all: alice bob carol dave erin frank
 age >= 30: alice dave frank
@@ -122,7 +127,18 @@ read-only at an earlier time: 490
 a write in a read-only transaction: Invalid_argument: Gcloud_firestore.Tx: a write in a read-only transaction
   begin tx12 (read-only)
   rollback tx12
-cancelled: no cancellation in Async; a failure: Stdlib.Exit
+  get_all: b:absent, a:{balance=7, x=3, z=null}
+Tx.create: {balance=0}
+Tx.create of an existing document: ALREADY_EXISTS
+Tx.delete: absent
   begin tx13 (pessimistic)
-  rollback tx13
-requests: 156
+  commit tx13
+  begin tx14 (pessimistic)
+  commit tx14: ALREADY_EXISTS
+  rollback tx14
+  begin tx15 (pessimistic)
+  commit tx15
+cancelled: no cancellation in Async; a failure: Stdlib.Exit
+  begin tx16 (pessimistic)
+  rollback tx16
+requests: 179

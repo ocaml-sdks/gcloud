@@ -4,7 +4,8 @@
    URI; of unknown length, ending inside a chunk and on its boundary), a
    session cancelled; each object downloaded whole and by range and
    compared (bytes and CRC32C), a download interrupted and resumed on the
-   same generation, a precondition failing, a gzip object transcoded.
+   same generation, a precondition failing, a gzip object transcoded
+   (whole, a range, interrupted and resumed).
    Data is pseudo-random, generated here (about 4 MiB per run). Every
    object and the bucket are deleted at the end, also on failure; session
    URIs are never printed. With GCLOUD_CHECK_LOCATION=L, the bucket is in
@@ -439,6 +440,43 @@ module Make (R : RUNNER) = struct
               (Printf.sprintf "range 10-29: status %d (range ignored), cut here"
                  m.status)
               (Buffer.contents b = String.sub plain 10 20);
+            (* Interrupted and resumed: the resumption's Range is ignored
+               too (200, the whole body decompressed), the bytes already
+               written skipped here. libcurl asking for compressed
+               downloads (openapi-gen e122b93, undone by 13a0598) got the
+               stored gzip bytes instead, the range applied to them. *)
+            let big =
+              String.concat ""
+                (List.init 8000 (fun i ->
+                     Printf.sprintf "line %d of a larger gzip object\n" i))
+            in
+            let gz = gzip big in
+            let* o =
+              M.upload ~content_type:"text/plain" R.client
+                (insert ~name:"gzbig" ~content_encoding:"gzip" ())
+                (String gz)
+            in
+            uploaded "gzbig" gz o;
+            ignore (R.events ());
+            let b = Buffer.create (String.length big) and broke = ref false in
+            let* m =
+              M.download_to R.client (get "gzbig") (fun s ->
+                  Buffer.add_string b s;
+                  if (not !broke) && Buffer.length b >= 64 * kib then (
+                    broke := true;
+                    R.fail
+                      (G.Error
+                         (G.Other
+                            (Openapi_runner.Transport "interrupted on purpose"))))
+                  else return ())
+            in
+            show_requests ();
+            ok
+              (Printf.sprintf
+                 "interrupted after 64 KiB and resumed: transcoded %b, %d \
+                  bytes, the whole object decompressed"
+                 m.transcoded (Buffer.length b))
+              (!broke && Buffer.contents b = big && m.transcoded);
             let _ = R.events () in
             return ())
       in

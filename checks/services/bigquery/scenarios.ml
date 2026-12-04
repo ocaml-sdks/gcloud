@@ -881,8 +881,9 @@ struct
     in
     (* Is a non-finite double refused as a value, or as text? The finite
        baseline's epsilonBudget replaced in the JSON body: by the text
-       "10" (proto3 JSON reads a number in a string too), and by -1 (out
-       of range, as a number). *)
+       "10" (proto3 JSON reads a number in a string too), by -1 (out of
+       range, as a number), and by the text "abc" (what a parse error
+       gives). *)
     let rec set path n v : Jsont.json -> Jsont.json = function
       | Object (ms, m) ->
           Object
@@ -920,6 +921,7 @@ struct
       [
         ("v_text", {|"10" (text)|}, Jsont.Json.string "10");
         ("v_neg", "-1", Jsont.Json.number (-1.));
+        ("v_abc", {|"abc" (not a number)|}, Jsont.Json.string "abc");
       ]
 
   let cleanup () =

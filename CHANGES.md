@@ -4,7 +4,8 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `78bc31d` (pinned).
+`gcloud-services-async`. On openapi-gen `78bc31d` (pinned; the branch
+`credentials-provider` needs openapi-gen `1f712be`, not pinned yet).
 
 ### The generated APIs
 
@@ -110,6 +111,15 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   `impersonated_service_account` file's own scopes come after the
   caller's with `Auth.of_file`, before them with `Auth.default`, as in
   google-auth.
+- Credentials renewed per attempt (openapi-gen's credentials providers,
+  `Auth.credentials_provider`): each attempt of a request, retries included, takes
+  the token from the cache, so that a retry after a backoff or the next
+  page of a list carries a valid token; a request refused with 401 is
+  sent once more at once with a new token, whatever its method, without
+  counting as a retry, one renewal however many requests were refused
+  with the same token (a late 401 keeps the token renewed since).
+  Session URIs elsewhere than the API's host get neither token nor quota
+  project. `Gcloud_runtime.runner_auth ?quota_project`.
 - A user's consent for a program with its own OAuth client, for Gmail,
   Drive, Sheets and the other Workspace APIs: `Gcloud_auth.Consent` (the
   PKCE authorization URL, the client file read as untrusted, what the

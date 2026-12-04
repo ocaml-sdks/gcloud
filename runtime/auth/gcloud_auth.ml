@@ -1466,6 +1466,14 @@ module type S = sig
   val token : credentials -> (token, error) result io
   val invalidate : credentials -> token -> unit
   val headers : credentials -> token -> (string * string) list
+
+  val credentials_provider :
+    credentials ->
+    ?rejected:(string * string) list ->
+    unit ->
+    (string * string) list io
+
+  val fixed_headers : credentials -> (string * string) list option
   val with_quota_project : string option -> credentials -> credentials
   val quota_project : credentials -> string option
   val project_id : credentials -> string option io
@@ -1715,6 +1723,7 @@ module Make (Io : IO) = struct
     get : unit -> (token, error) result Io.t;
     drop : token -> unit;
     refreshable : bool;
+    fixed : string option;
     quota_project : string option;
     project_id : unit -> string option Io.t;
     universe_domain : string;
@@ -1823,6 +1832,7 @@ module Make (Io : IO) = struct
       get;
       drop;
       refreshable = true;
+      fixed = None;
       quota_project;
       project_id;
       universe_domain;
@@ -1834,6 +1844,7 @@ module Make (Io : IO) = struct
       get = (fun () -> return (Ok { token = t; expiry = None }));
       drop = ignore;
       refreshable = false;
+      fixed = Some t;
       quota_project;
       project_id = (fun () -> return None);
       universe_domain = default_universe_domain;
@@ -1848,6 +1859,35 @@ module Make (Io : IO) = struct
     (match c.quota_project with
     | Some p -> [ ("x-goog-user-project", p) ]
     | None -> [])
+
+  (* The token of a request's Authorization header. *)
+  let bearer headers =
+    List.find_map
+      (fun (k, v) ->
+        let p = "Bearer " in
+        if
+          String.lowercase_ascii k = "authorization"
+          && String.starts_with ~prefix:p v
+        then
+          Some
+            (String.sub v (String.length p) (String.length v - String.length p))
+        else None)
+      headers
+
+  let credentials_provider c ?rejected () =
+    (* Only if still the current token: requests refused with the same
+       token renew it once, and a late 401 does not drop a token renewed
+       since. *)
+    (match Option.bind rejected bearer with
+    | Some token -> c.drop { token; expiry = None }
+    | None -> ());
+    let* t = c.get () in
+    match t with
+    | Ok t -> return (headers c t)
+    | Error e -> Io.fail (Gcloud_runtime.Error (Gcloud_runtime.Auth e))
+
+  let fixed_headers c =
+    Option.map (fun token -> headers c { token; expiry = None }) c.fixed
 
   let with_quota_project q c = { c with quota_project = q }
   let quota_project c = c.quota_project

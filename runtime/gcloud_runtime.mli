@@ -27,9 +27,11 @@ type auth =
 val authorize : auth -> 'a op -> 'a op
 (** The operation with the credentials' query parameter ([key]), if any. *)
 
-val runner_auth : auth -> Openapi_runner.auth
+val runner_auth : ?quota_project:string -> auth -> Openapi_runner.auth
 (** The credentials as the runners take them: a bearer token, or no header
-    (an API key is a query parameter, {!authorize}). *)
+    (an API key is a query parameter, {!authorize}); with [quota_project],
+    also [x-goog-user-project] (credentials too: not sent with
+    [~credentials:false], nor after a redirect to another origin). *)
 
 val with_headers : (string * string) list -> 'a op -> 'a op
 (** The operation with these headers added, replacing any of the same name

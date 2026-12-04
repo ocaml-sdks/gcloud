@@ -26,8 +26,11 @@ let client () =
 
 Without credentials it fails with `Gcloud_runtime.Error (Auth
 (No_credentials _))`. Tokens are cached, renewed 225 s before they expire
-with one refresh in flight however many requests wait, and a request
-refused with 401 is sent once more with a new token. Scopes default to
+with one refresh in flight however many requests wait. The runners ask
+for the token before each attempt (a retry after a backoff gets a valid
+one), and a request refused with 401 is sent once more at once with a
+new token, whatever its method (one renewal for all the requests
+refused with the same token). Scopes default to
 `cloud-platform` (`~scopes`).
 
 | Source | File `type` | State |

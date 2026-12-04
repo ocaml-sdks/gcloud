@@ -210,7 +210,8 @@ module type RUNNER = sig
   (** One attempt, its response whatever its status, sent to the
       operation's own base URL (a session URI: no base URL override). With
       [credentials], the client's [Authorization] and quota project (not an
-      API key), and a 401 renews the token once. Fails with
+      API key), and a 401 renews the token once (the runner's client:
+      its credentials provider); without, neither. Fails with
       {!Gcloud_runtime.Error} without a response. *)
 
   val with_body :

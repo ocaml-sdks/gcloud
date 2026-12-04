@@ -1,0 +1,31 @@
+; Live check of the generated Compute Engine API (opt-in, not run by dune
+; test), with Lwt and Eio, in the project GCLOUD_CHECK_PROJECT: read-only
+; calls, then a custom-mode network, a 10 GB disk and an e2-micro instance
+; named gcloud-ocaml-check-*, created through Compute's operations and
+; deleted, also on failure. See scenario.ml.
+
+(library
+ (name compute_live_scenario)
+ (modules scenario)
+ (libraries
+  gcloud.runtime
+  gcloud-api-compute.v1
+  openapi-runtime.runner
+  jsont))
+
+(executable
+ (name live_lwt)
+ (modules live_lwt)
+ (libraries
+  compute_live_scenario
+  gcloud.runtime
+  gcloud-lwt
+  openapi-lwt-curl
+  lwt
+  lwt.unix
+  unix))
+
+(executable
+ (name live_eio)
+ (modules live_eio)
+ (libraries compute_live_scenario gcloud.runtime gcloud-eio eio eio_main))

@@ -81,9 +81,32 @@ only; Datastore mode: see the end. Run unless it says otherwise.
   0.1 s, ×1.3).
 - **Cancellation**: `RUNNER.on_failure f cleanup` (Lwt: `Lwt.catch`,
   the cleanup under `Lwt.no_cancel`; Eio: the cleanup under
-  `Eio.Cancel.protect`; Async: no cancellation). The rollback has a 10 s
-  timeout, so a protected cleanup is bounded. Alternative rejected:
-  `Fun.protect`-like finalisers (no I/O in them with Lwt).
+  `Eio.Cancel.protect`; Async: no cancellation). The rollback is one
+  attempt with a 10 s timeout, without retries (review 4, 7: with the
+  client's retries, 429s and their Retry-After could hold a cancelled
+  fibre for minutes), so a protected cleanup is bounded. Alternative
+  rejected: `Fun.protect`-like finalisers (no I/O in them with Lwt).
+- **Handles** (review 4, 6): a `transaction` is usable while its body
+  runs, from any fibre; once the body has returned or failed, before
+  the commit or rollback is sent, any use raises `Invalid_argument`
+  (before: a write made then was dropped silently). A transaction begun
+  in a body is another, independent one (not nested): documented, not
+  refused (detecting it would need fibre-local state in three runners).
+- **Order completion** (review 4, 2): as the StructuredQuery reference
+  says for Standard edition, also with explicit orders: the orders
+  given, the fields of inequality filters not among them by path, then
+  `__name__`, all in the last order's direction. `fold_query` sends the
+  completed orders from its first page on, so that its pages, the
+  document cursors and `limit_to_last` agree with Firestore's order.
+- **Streams** (review 4, 4): an element of a stream's array with an
+  `error` member ends it with that error, in `run_stream` (even one not
+  read strictly) and in the generated operations (`Gcloud_runtime.stream`,
+  the generator's codec for the annotations' streaming methods).
+- **Project ids** (review 4, 3) checked as Resource Manager documents
+  them (lowercase letters, digits, hyphens not at either end), possibly
+  after `domain:`, without the length and first-letter rules (older ids,
+  project numbers), and encoded in hand-built paths as the generated
+  operations encode them.
 - **Reads after writes in a transaction** raise `Invalid_argument`:
   writes are buffered until the commit, and a read after one would not
   see it (Firestore's rule for its clients too).

@@ -93,8 +93,9 @@ below from the last two runs unless said, the project as `PROJECT`.
 2. **`returnPartialSuccess` and API versions**: the descriptions of 52
    of the 53 `aggregatedList` methods recommend `returnPartialSuccess`,
    which the document does not declare. Not a gap of the generator: the
-   document is that of a dated API version, while gcloud's requests get
-   Compute's legacy `v1` ("API versions", below).
+   document is that of a dated API version (`2026-11-01`), while gcloud's
+   requests got Compute's legacy `v1`. Fixed: the generated operations
+   send the version (`x-goog-api-version`; "API versions", below).
 3. **Fingerprints** (`format: byte`: `Instance.fingerprint`,
    `labelFingerprint`, `NetworkInterface.fingerprint`, ...): Compute
    writes them in the URL-safe alphabet (`bsEY83_K7og=`); the codec
@@ -180,17 +181,23 @@ partial results by default when a scope is unreachable. The
   `interconnects.setName`, members (`ForwardingRule.IPAddresses`,
   `BackendService.dynamicForwarding`, `Disk.sourceMachineImage`, ...) and
   values of 9 enums (`Commitment.type`'s `MEMORY_OPTIMIZED_X5_*`, ...).
-- **gcloud sends no version.** `gen/src` ignores a method's `apiVersion`,
-  so the generated operations reach the legacy `v1` while their types,
-  methods and parameters are `2026-11-01`'s. Google's Go client,
-  generated from the same document, sends `x-goog-api-version:
-  2026-11-01` with every Compute method (`google-api-go-generator/gen.go`:
-  a method's `apiVersion` becomes that header). Of the 23 packaged APIs,
-  only Compute's document has `apiVersion`; of the Discovery service's
-  documents, only Compute's dated ones.
+- **gcloud sent no version** (until the change below): `gen/src`
+  ignored a method's `apiVersion`, so the generated operations reached
+  the legacy `v1` while their types, methods and parameters are
+  `2026-11-01`'s. Google's Go client, generated from the same document,
+  sends `x-goog-api-version: 2026-11-01` with every Compute method
+  (`google-api-go-generator/gen.go`: a method's `apiVersion` becomes that
+  header). Of the 23 packaged APIs, only Compute's document has
+  `apiVersion`; of the 523 documents of the Discovery directory
+  (2026-12-01), 6, all Compute's dated ones, each uniform: `compute
+  2026-09-01` (1,019 methods), `2026-10-01-preview` (1,092),
+  `2026-11-01` (1,025), `2026-12-01-preview` (1,047), and the aliases
+  `stable` (`2026-11-01`) and `preview` (`2026-10-01-preview`, not the
+  newer December preview). `compute v1` there has `serviceVersion: v1`
+  and no method `apiVersion`; no other document has either.
 
-Live (`checks/compute`, "api versions", Lwt and Eio, 0 failures each;
-the whole check, instance included, nothing left):
+Live before the change (`checks/compute`, "api versions", Lwt and Eio, 0
+failures each; the whole check, instance included, nothing left):
 `machineTypes.aggregatedList` (`name = e2-micro`, one page):
 
 | request | answer |
@@ -216,19 +223,85 @@ anything there cannot be seen while every scope answers); the generated
 the document that `v1` lacks fails without the header (one tried, of
 the 7).
 
-**Conclusion.** Nothing to add for `returnPartialSuccess`: the dated
-versions dropped it and make partial results the default. What the SDK
-lacks is the version its document describes. Recommended: the generator
-sends a method's `apiVersion` as `x-goog-api-version` with its
-operation, as Google's Go generator does (for Compute, every operation
-of `gcloud-api-compute.v1`, regenerated). That changes what Compute
-answers to every call (partial aggregated lists by default, the
-document's methods and members), so it needs the Compute check again;
-left for a decision, not done here. Until then, a caller chooses per
-call, `Gcloud_runtime.with_headers [ ("x-goog-api-version", "2026-11-01")
-] op`, or per client (the runners' `~headers`); and on the legacy `v1`,
-partial results with `{ op with query = ("returnPartialSuccess", "true")
-:: op.query }`.
+Nothing to add for `returnPartialSuccess`: the dated versions dropped
+it and make partial results the default. What the SDK lacked was the
+version its document describes.
+
+### Sending the version (2026-12-05, done)
+
+- **The generator** sends a method's `apiVersion` as the header
+  `x-goog-api-version`, as Google's Go generator does. Discovery's front
+  end keeps it in the method's `extra` (`Discovery.extra.api_version`,
+  and `x-google-apiVersion` on the operation, for its docs: "API
+  version: `2026-11-01`"); the driver writes it as a constant header of
+  the operation: `~headers:[ ("x-goog-api-version", "2026-11-01") ]` in
+  its `Gcloud_runtime.make` (`main.ml`, `custom_responses`: an
+  openapi-gen operation has no constant headers, its only header
+  arguments being header parameters, which Discovery has none of, and
+  the content type of `+json` bodies; so such a method's response becomes
+  a `Custom_response` whose arguments start with `~headers`, the driver
+  failing on a method that would have headers of its own). Not a runtime
+  table by root URL: Compute's `v1`, `beta` and `alpha` share one, and the
+  version is per method.
+- **Overrides.** The header is the operation's, so the existing rules
+  apply: `Gcloud_runtime.with_headers` and a runner's `run ~headers`
+  (`Openapi_runtime.add_headers`) replace a header of the same name in
+  any case, the runner's last; one header is sent (offline,
+  `test/io`, and the generator's test). As in Google's Go client, whose
+  call headers are set after the version (`gensupport.SetHeaders`). A
+  client has no default headers; the runners' client headers
+  (`Openapi_runner.with_headers`) come after the operation's and could
+  not override it anyway.
+- **Operations.** The poller written for a method gets its version
+  (`Operation.self_link ~headers`, `Operation.standard ~headers`, new):
+  `Operation.get` (Compute's `POST .../wait`, `GET` for organization
+  operations) and `cancel` send it, so an operation started under
+  `2026-11-01` is polled under it. A call's override does not reach the
+  polls (the poller is in the response's codec): they keep the method's
+  version; `Operation.get o` with `with_headers` polls under another.
+- **Media** (Compute has none; the generator's test): the metadata, simple,
+  multipart and resumable-start requests are built from the method's
+  operation and carry it, as do downloads; the requests to a resumable
+  session URI do not, as in Go (`gensupport.ResumableUpload` sets its own
+  headers only).
+- **Generated** (`gen/gen-api.sh`, twice the same): `api/compute/v1`
+  only, 262 files (the 131 resources' `.ml` and `.mli`), 4,629 lines
+  added, 518 removed: per method (1,025) the header and a docs paragraph,
+  per operation-returning method (518) the poller's header.
+
+Live after the change (`checks/compute`, Lwt and Eio, 0 failures each,
+the instance included; nothing left, `leftovers.sh` empty), against a
+run of the same check before it (both runs dumping every raw response,
+`GCLOUD_CHECK_DUMP`):
+
+| call | before | after |
+|---|---|---|
+| generated operations | no `x-goog-api-version` | `2026-11-01`, their polls too |
+| `sslPolicies.getIamPolicy` (missing), as generated | 404 `NOT_FOUND` "Method: compute.v1.SslPoliciesService.GetPolicy not found for api_version: v1" | 404 "The resource ... was not found" (`notFound`, no `status`): the method known |
+| the same with `with_headers` `v1`, or the header removed | the same 404 "not found for api_version: v1" | the same |
+| aggregated list, with `X-Goog-Api-Version: v1` (other case), `v1` with `returnPartialSuccess=true`, `2026-09-01`, none | 130 scopes, `kind id items selfLink` | the same |
+| version `1999-01-01` | 400, supported versions `[v1, 2026-12-01-preview, 2026-11-01, 2026-10-01-preview, 2026-09-01]` | the same |
+
+The other responses (zones, regions with their 113 quotas,
+machine types, networks, disks, instances, every operation as first
+answered) have the same members before and after (every member path
+compared) and, for the reads, the same values; no `unreachables` in
+the aggregated lists (every scope answered). Errors kept their shapes
+(404, 409, 400 with `ErrorInfo` and `LocalizedMessage`, the attached
+disk, the firewall on a deleted network, the failed quota operation
+with its `quotaInfo`): the logs differ only in the version lines, the
+`getIamPolicy` answer and which fingerprints Compute wrote with `-` or
+`_`. The operations' timings, before and after (Lwt; Eio):
+networks.insert 11.3 and 12.6 s; 12.8 and 10.4 s; networks.delete 24.6
+and 19.7 s; 21.6 and 23.2 s; instances.insert 9.6 and 10.0 s; 10.7 and
+25.3 s (one wait of 23.9 s, where the earlier runs took 9 to 14 s: a
+single sample, not attributed to the version); instances.delete 134.2 and 137.2
+s; 137.6 and 137.9 s (two waits each). So, for what this check calls, the dated
+interface answers as the legacy one did, and the document's own
+methods now resolve. A failure under the dated version would show only
+where the two differ: the 7 methods `v1` lacks, the members and enum
+values it lacks (not met here), partial aggregated lists (no scope was
+unreachable).
 
 ## Not run live
 

@@ -56,7 +56,7 @@ needed.
   names the property (live: "The value of property "long" is longer
   than 1500 bytes.").
 - **Lookup**: by 1,000 keys (limits page; live, 1,002 keys in two
-  requests, 1.1 to 1.2 s), a key asked twice read once, answers matched
+  requests, 1.1 to 1.6 s), a key asked twice read once, answers matched
   by database, namespace and path (their order is undefined), `deferred`
   keys asked again at most 128 rounds (python-datastore `client.py:54`
   `_MAX_LOOPS`), then an error.
@@ -147,7 +147,7 @@ Admin API, europe-west1, no delete protection) and deletes, kinds
 Results (runs of 2026-12-04, Europe to europe-west1):
 
 - Contention: two concurrent transfers both committed, 3 attempts in
-  all, 1.4 to 1.6 s; a write right after a failed or cancelled
+  all, 1.4 to 1.6 s (three runs, Lwt and Eio); a write right after a failed or cancelled
   transaction 0.1 s.
 - Composite indexes needed (`FAILED_PRECONDITION`, "no matching index
   found. recommended index is: ..."): a projection of two properties, an
@@ -156,11 +156,11 @@ Results (runs of 2026-12-04, Europe to europe-west1):
   ids before names.
 - Aggregations: a `Sum` of strings is 0.
 - 1,000 entities of 1 KiB: written in 2 non-transactional commits of 500
-  (1.8 s); a query of all in batches of 300, 300, 300 and 100 (1.6 to
-  1.8 s, peak RSS up by 2 MiB); limit 700: 300, 300, 100; offset 600 and
-  limit 100: one batch; `fold_query` 1.6 to 1.9 s; count 1,000.
-- Operations counted by the check (Lwt): 83 to 87 requests, about 3,900
-  entity reads, 1,040 writes, 1,022 deletes.
+  (1.3 to 1.8 s); a query of all in batches of 300, 300, 300 and 100
+  (1.6 to 2.1 s, peak RSS up by 2 MiB); limit 700: 300, 300, 100; offset 600 and
+  limit 100: one batch; `fold_query` 1.6 to 2.0 s; count 1,000.
+- Operations counted by each run of the check: 83 to 87 requests, 3,880
+  to 3,885 entity reads, 1,040 writes, 1,022 deletes.
 
 ## Sources
 

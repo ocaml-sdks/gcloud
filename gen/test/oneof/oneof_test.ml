@@ -50,7 +50,7 @@ let opt f = function None -> "-" | Some v -> f v
 let groups (t : T.t) =
   Printf.sprintf
     "expiration=%s source=%s retries=%s kind=%s result=%s type=%s origin=%s \
-     status=%s only_one=%s spare=%s unannotated=%s"
+     status=%s only_one=%s spare=%s region=%s zone=%s unannotated=%s"
     (opt
        (function
          | T.Expire_time t -> "Expire_time " ^ Ptime.to_rfc3339 t
@@ -95,7 +95,8 @@ let groups (t : T.t) =
          | T.Code c -> "Code " ^ P.Thing_code.to_string c
          | Detail s -> Printf.sprintf "Detail %S" s)
        t.status)
-    (opt Fun.id t.only_one) (opt Fun.id t.spare) (opt Fun.id t.unannotated)
+    (opt Fun.id t.only_one) (opt Fun.id t.spare) (opt Fun.id t.region)
+    (opt Fun.id t.zone) (opt Fun.id t.unannotated)
 
 let decode what s =
   match Jsont_bytesrw.decode_string T.jsont s with
@@ -150,6 +151,8 @@ let () =
     {|{"code":"CODE_UNSPECIFIED"}|};
   decode "an enum alternative, unknown value" {|{"code":"NEW_CODE"}|};
   decode "outside groups" {|{"onlyOne":"o","spare":"s","unannotated":"u"}|};
+  decode "a partial group (placement, cluster missing): options"
+    {|{"region":"r","zone":"z"}|};
   decode "wrong type in an alternative" {|{"ttl":true}|};
   List.iter
     (fun s ->

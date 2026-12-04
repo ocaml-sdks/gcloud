@@ -125,6 +125,14 @@
      "type": "string",
      "description": "A oneof member whose sibling Discovery lacks."
     },
+    "region": {
+     "type": "string",
+     "description": "In oneof placement, whose third alternative (cluster) Discovery lacks: the annotations list it."
+    },
+    "zone": {
+     "type": "string",
+     "description": "In oneof placement."
+    },
     "unannotated": {
      "type": "string",
      "description": "No annotation."

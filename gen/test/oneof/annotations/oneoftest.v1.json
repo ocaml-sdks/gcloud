@@ -1,7 +1,7 @@
 {
   "_comment": "Presence of the members of discovery.json (gen/annotations format): oneof groups.",
   "presence": {
-    "_comment": "Thing: groups of two to four members (timestamps and durations; a string, a message and an int64; zeros; NullValue, string, ListValue and Struct; named result, with error; a read-only alternative; all read-only; an enum and a string), of one member (only_one), and one whose other alternative Discovery lacks (spare); Node: a recursive group.",
+    "_comment": "Thing: groups of two to four members (timestamps and durations; a string, a message and an int64; zeros; NullValue, string, ListValue and Struct; named result, with error; a read-only alternative; all read-only; an enum and a string), of one member (only_one), one whose other alternative Discovery lacks (spare), and one of two members whose third alternative Discovery lacks (placement; oneofs lists the alternatives of expiration and placement); Node: a recursive group.",
     "googleapis": null,
     "packages": [
       "oneoftest.v1"
@@ -95,6 +95,14 @@
             "class": "oneof",
             "oneof": "partial"
           },
+          "region": {
+            "class": "oneof",
+            "oneof": "placement"
+          },
+          "zone": {
+            "class": "oneof",
+            "oneof": "placement"
+          },
           "tree": {
             "class": "message"
           },
@@ -113,7 +121,18 @@
         },
         "unmatched": [
           "unannotated"
-        ]
+        ],
+        "oneofs": {
+          "expiration": [
+            "expireTime",
+            "ttl"
+          ],
+          "placement": [
+            "region",
+            "zone",
+            "cluster"
+          ]
+        }
       },
       "Node": {
         "message": "oneoftest.v1.Node",

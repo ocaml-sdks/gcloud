@@ -74,12 +74,24 @@ let annotations = function
             l
       | _ -> [])
 
-(* Schema (Discovery name) -> member -> its proto3 presence. *)
+(* Schema (Discovery name) -> member -> its proto3 presence; a oneof
+   member's group has its proto alternatives when the annotations list
+   them ("oneofs": group -> JSON names). *)
 let presence = function
   | None -> []
   | Some j ->
       List.filter_map
         (fun (sname, s) ->
+          let oneofs = Discovery.assoc "oneofs" s in
+          let alternatives g =
+            match List.assoc_opt g oneofs with
+            | Some (`List l) ->
+                Some
+                  (List.filter_map
+                     (function `String a -> Some a | _ -> None)
+                     l)
+            | _ -> None
+          in
           match Discovery.member "members" s with
           | Some (`Assoc ms) ->
               Some
@@ -88,11 +100,13 @@ let presence = function
                     (fun (m, e) ->
                       Option.map
                         (fun cls ->
+                          let oneof = Discovery.str "oneof" e in
                           ( m,
                             {
                               Discovery.cls;
                               zero = Discovery.str "zero" e;
-                              oneof = Discovery.str "oneof" e;
+                              oneof;
+                              alternatives = Option.bind oneof alternatives;
                             } ))
                         (Discovery.str "class" e))
                     ms )

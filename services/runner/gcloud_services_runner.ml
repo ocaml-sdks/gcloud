@@ -10,13 +10,14 @@ end
 let default_backoff =
   { G.Operation.initial = 1.; multiplier = 2.; max_delay = 30. }
 
-let rng = lazy (Random.State.make_self_init ())
-
+(* The jitter's random state: the domain's own (Gcloud_runtime.rng, seeded
+   in each domain on first use), not a shared one, which a lazy value
+   would force from several domains at once. *)
 let delay (b : G.Operation.backoff) attempt =
   let d =
     Float.min b.max_delay (b.initial *. (b.multiplier ** float (attempt - 1)))
   in
-  Random.State.float (Lazy.force rng) (Float.max 0. d)
+  Random.State.float (G.rng ()) (Float.max 0. d)
 
 module Transaction (R : RUNNER) = struct
   let ( let* ) = R.bind

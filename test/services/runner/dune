@@ -1,0 +1,10 @@
+; Gcloud_services_runner.delay, the transactions' jitter, from several
+; domains at once (OCaml 5): within its bounds, no failure (its random
+; state is the domain's own).
+
+(test
+ (name test_runner_domains)
+ (package gcloud-services)
+ (enabled_if
+  (>= %{ocaml_version} 5.0))
+ (libraries gcloud-services.runner gcloud.runtime))

@@ -124,9 +124,9 @@ let copy client fs ~bucket ~name =
   ignores ranges then, and no CRC32C is checked).
 - Downloads get the bytes as the server sent them, with every backend:
   libcurl's (`openapi-lwt-curl`, and Async's) ask for compressed
-  responses only in `run` (so `fold_pages`, `all` and one-request
-  uploads too), whose JSON is decoded, not in downloads nor a session's
-  requests, so that a download's ranges and checksums are those of the
+  responses only in `run` (so `fold_pages`, `all`, one-request uploads
+  and a session's start too), whose JSON is decoded, not in downloads nor
+  a session's chunks, so that a download's ranges and checksums are those of the
   bytes stored.
 - Checked live on Cloud Storage (`checks/media`): simple, multipart and
   resumable uploads (interrupted and resumed, unknown length), whole,

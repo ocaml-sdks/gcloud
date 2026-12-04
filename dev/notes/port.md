@@ -414,10 +414,10 @@ retries, redirects, pacing, dates, and ptime), `Firewalls.list` 5.15 MB
 
 ## openapi-gen 78bc31d (2026-12-04, branch `pin-move`)
 
-From `53389ad` (`git log 53389ad..78bc31d`, 27 commits). What gcloud
+From `53389ad` (`git log 53389ad..78bc31d`, 29 commits). What gcloud
 sees:
 
-- Generator: recursive codecs say `Stdlib.Lazy` (102 lines of `api/`,
+- Generator: recursive codecs say `Stdlib.Lazy` (51 lines of `api/`,
   in `.ml` files only); responses by status are a union per operation
   and an undeclared path parameter skips its operation (no Google API
   has either: nothing in `api/`); a group's name in docs as a code span
@@ -486,11 +486,13 @@ rebase onto `f9df174`, the Datastore layer, where marked "after"):
   (and after).
 - OCaml 4.14 (`4.14.2` switch): the 30 packages, `--only-packages`,
   `@install @runtest`: all pass but once `test_logging_lwt` (an extra
-  `POST /v2/entries:write` in the reading section). Not the move: the
-  test is timing-dependent at the old pin too (concurrent runs under
-  load: one of 100 at `53389ad`, a stray `write [late]`; none of 100 at
-  `78bc31d` then; 4 of 60 at `78bc31d` while other builds ran, 0 of 120
-  of each on a quiet machine). The likely source: `after_switch`'s writer,
+  `POST /v2/entries:write` in the reading section). The test is
+  timing-dependent at the old pin too, so the race predates the move;
+  whether its rate changed is not shown. Runs of the 4.14 executable, 4
+  at once: at `78bc31d`, 4 of 60 (the machine's load then not measured),
+  0 of 120, 0 of 100 (run alongside the old one); at `53389ad`, 0 of 60,
+  0 of 120, 1 of 100 (a stray `write [late]` in the overflow section);
+  OCaml 5.4 at `78bc31d`: 0 of 100. The likely source: `after_switch`'s writer,
   never closed with Lwt (its switch is `unit`), whose "late" entry is
   flushed after the batch delay (1 s) into a later section's requests.
   Left as found (a test to fix: close that writer, or wait for it).

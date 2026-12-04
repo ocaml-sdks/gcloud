@@ -159,3 +159,14 @@ PATCH https://run.googleapis.com/v2/projects/p/locations/l/services/s?updateMask
   "a..b": Invalid_argument: a universe domain is a host name (labels of letters, digits and -): "a..b"
   "-a.b": Invalid_argument: a universe domain is a host name (labels of letters, digits and -): "-a.b"
   "": Invalid_argument: a universe domain is a host name (labels of letters, digits and -): ""
+== with_fields
+  a get: fields=name,labels
+  twice: fields=name
+  a list, as given: pageSize=2&fields=topics(name)
+  a list's pages, topics(name): pageSize=2&fields=nextPageToken,topics(name)
+  a list's pages, nextPageToken,topics(name): pageSize=2&fields=nextPageToken,topics(name)
+  a list's pages, topics(name),nextPageToken: pageSize=2&fields=topics(name),nextPageToken
+  a list's pages, topics(name,nextPageToken): pageSize=2&fields=nextPageToken,topics(name,nextPageToken)
+  a list's pages,  nextPageToken : pageSize=2&fields= nextPageToken 
+  a list's pages, *: pageSize=2&fields=*
+  a list's pages, : pageSize=2&fields=nextPageToken

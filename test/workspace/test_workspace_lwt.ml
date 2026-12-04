@@ -338,14 +338,10 @@ let drive () =
     Drive.Files.list ~q:"name contains 'gcloud' and trashed = false"
       ~page_size:2 ~order_by:"name" ()
   in
-  (* Drive answers few fields unless asked: [fields] is a standard
-     parameter, not an argument; the next page token must be among them. *)
+  (* Drive answers few members unless asked: the standard parameter
+     fields, with nextPageToken added for the pages. *)
   let list =
-    {
-      list with
-      query =
-        ("fields", "nextPageToken,files(id,name,mimeType,size)") :: list.query;
-    }
+    Gcloud_runtime.Page.with_fields "files(id,name,mimeType,size)" list
   in
   let* files = Gcloud_lwt.all client list in
   List.iter

@@ -26,15 +26,9 @@ let client file =
 
 let ls c q =
   let op = Drive.Files.list ?q ~page_size:100 ~order_by:"name" () in
-  (* Drive answers few members unless [fields] (a standard parameter, set
-     on the operation) asks for more; with [nextPageToken], or the list
-     stops after the first page. *)
-  let op =
-    {
-      op with
-      query = ("fields", "nextPageToken,files(id,name,mimeType)") :: op.query;
-    }
-  in
+  (* Drive answers few members unless the standard parameter fields asks
+     for more (Page.with_fields keeps nextPageToken in it, for the pages). *)
+  let op = Gcloud_runtime.Page.with_fields "files(id,name,mimeType)" op in
   let* files = Gcloud_lwt.all c op in
   Lwt_list.iter_s
     (fun (f : Drive.File.t) ->

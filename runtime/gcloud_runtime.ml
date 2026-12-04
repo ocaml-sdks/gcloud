@@ -34,6 +34,31 @@ let with_headers headers (op : _ op) =
       @ headers;
   }
 
+let with_fields mask (op : _ op) =
+  { op with query = List.remove_assoc "fields" op.query @ [ ("fields", mask) ] }
+
+(* The members a field mask names at its top level (outside parentheses). *)
+let mask_top_level mask =
+  let items = ref [] and b = Buffer.create 16 and depth = ref 0 in
+  let flush () =
+    items := String.trim (Buffer.contents b) :: !items;
+    Buffer.clear b
+  in
+  String.iter
+    (fun c ->
+      match c with
+      | ',' when !depth = 0 -> flush ()
+      | '(' ->
+          incr depth;
+          Buffer.add_char b c
+      | ')' ->
+          decr depth;
+          Buffer.add_char b c
+      | c -> Buffer.add_char b c)
+    mask;
+  flush ();
+  List.rev !items
+
 (* Members sent as null: merge-patch APIs (Storage, Compute, BigQuery)
    remove a member, or a map's entry, sent null, which the generated
    records cannot say. *)
@@ -1024,6 +1049,15 @@ module Page = struct
       codec
 
   let token = "pageToken"
+
+  let with_fields mask op =
+    let top = mask_top_level mask in
+    let mask =
+      if List.mem "nextPageToken" top || List.mem "*" top then mask
+      else if String.trim mask = "" then "nextPageToken"
+      else "nextPageToken," ^ mask
+    in
+    with_fields mask op
 
   let query =
     {

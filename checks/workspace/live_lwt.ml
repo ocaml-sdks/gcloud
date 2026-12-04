@@ -297,12 +297,7 @@ let write c =
                 ~page_size:1 ()
             in
             let op =
-              {
-                op with
-                query =
-                  ("fields", "nextPageToken,files(id,name,mimeType)")
-                  :: op.query;
-              }
+              Gcloud_runtime.Page.with_fields "files(id,name,mimeType)" op
             in
             let* files = Gcloud_lwt.all c op in
             Lwt.return

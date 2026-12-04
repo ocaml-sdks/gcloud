@@ -35,6 +35,15 @@ val with_headers : (string * string) list -> 'a op -> 'a op
 (** The operation with these headers added, replacing any of the same name
     (case-insensitively): per-request credentials. *)
 
+val with_fields : string -> 'a op -> 'a op
+(** [with_fields mask op]: [op] asking for a partial response, the
+    standard parameter [fields] (Google's field mask syntax, e.g.
+    ["id,name,labels"], ["files(id,name)"]; replacing any). Members left
+    out decode as absent ([None]). For a paginated list, use
+    {!Page.with_fields}: without [nextPageToken] in the mask, a list stops
+    after its first page. Some APIs answer few members unless asked (Drive:
+    [files(id,name,mimeType)] and [kind] by default). *)
+
 (** {1 Merge patches}
 
     The [PATCH] methods of APIs with merge-patch semantics (Storage,
@@ -564,6 +573,12 @@ module Page : sig
     ('r, 'i) t Jsont.t
   (** A page, from the codec of the response and how to read its items and
       next page token. *)
+
+  val with_fields : string -> ('r, 'i) t op -> ('r, 'i) t op
+  (** {!Gcloud_runtime.with_fields} for a paginated list: the mask also
+      names [nextPageToken] (added at its top level unless there, or
+      [*]), so that the runners' [all], [items] and [fold_pages] follow
+      the pages. *)
 
   val query : paging
   (** The page token is the [pageToken] query parameter. *)

@@ -63,6 +63,27 @@ let () =
     {|[{"error":{"code":409,"message":"Transaction is aborted.","status":"ABORTED"}}
 ]|};
   error ~status:400 {|[]|};
+  (* Review 4, 4: an error ending a stream answered 200 (Gcloud_runtime.stream,
+     the generated streaming operations' codec). *)
+  let stream body =
+    let op = S.Buckets.get ~bucket:"b" () in
+    let op =
+      {
+        op with
+        Gcloud_runtime.response =
+          Gcloud_runtime.Json (Gcloud_runtime.stream Jsont.json);
+      }
+    in
+    match Openapi_runner.of_http op ~status:200 body with
+    | Ok l -> Printf.printf "stream: %d elements\n" (List.length l)
+    | Error e ->
+        Format.printf "stream: %a@." Gcloud_runtime.pp_error
+          (Gcloud_runtime.of_runner_error e)
+  in
+  stream {|[{"a":1},{"b":2}]|};
+  stream
+    {|[{"a":1},{"error":{"code":409,"message":"Aborted mid-stream.","status":"ABORTED"}}]|};
+  stream {|[{"a":1},{"error":{"code":409,"message":"m","errors":[1]}}]|};
   print_endline "== requests";
   request
     (S.Objects.get ~bucket:"gcp-public-data-landsat"

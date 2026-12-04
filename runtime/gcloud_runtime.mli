@@ -303,6 +303,14 @@ type api_error = {
 val api_error_jsont : api_error Jsont.t
 (** The body of an error response. *)
 
+val stream : 'a Jsont.t -> 'a list Jsont.t
+(** The response of a server-streaming method over REST: a JSON array of
+    the stream's messages, read whole. Fails on an element with an [error]
+    member (the status ending the stream, answered 200), which the runners
+    report as [Error (Api _)] when the body they keep for errors (64 KiB)
+    holds it, else as an unexpected response giving its message. The
+    generated operations of streaming methods use it. *)
+
 val error_reason : api_error -> string option
 (** The [reason] of the first [google.rpc.ErrorInfo] detail, else of the
     first item of [errors]. *)

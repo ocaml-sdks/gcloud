@@ -468,10 +468,12 @@ Where the new runner features could simplify gcloud (not done):
   gcloud's providers add the token to each operation
   (`Auth.authorize`), which `with_auth` would not simplify.
 
-Checks (2026-12-04, at `0e5d55a` and the notes after it):
+Checks (2026-12-04; first on `main` at `e0d5e65`, then again after the
+rebase onto `f9df174`, the Datastore layer, where marked "after"):
 
 - OCaml 5.4, a fresh build directory, cache disabled: `@default
-  @runtest` (54 test outputs, 1:33, 2.3 GB peak for the build's cgroup),
+  @runtest` (54 test outputs, 1:33, 2.3 GB peak for the build's cgroup;
+  after: 58, 1:31, 2.6 GB, the Datastore layer's tests included),
   `@doc` (0 warnings), `@fmt`, `opam lint` (34 of 34);
   `dev/openapi-gen-pin.sh 78bc31d9c8f0` once the commit was on GitHub:
   no change; `gen/gen-api.sh` twice: `api/`, `dune-project` and the opam
@@ -480,7 +482,8 @@ Checks (2026-12-04, at `0e5d55a` and the notes after it):
   openapi-gen `78bc31d` installed in a prefix from `git archive`): `gcloud`,
   `gcloud-auth-service-account`, `gcloud-gen`, the 14 APIs that changed or
   that the runners' and layers' tests use, `gcloud-lwt`, `gcloud-eio`,
-  `gcloud-async`, `gcloud-services` and its three instances: all pass.
+  `gcloud-async`, `gcloud-services` and its three instances: all pass
+  (and after).
 - OCaml 4.14 (`4.14.2` switch): the 30 packages, `--only-packages`,
   `@install @runtest`: all pass but once `test_logging_lwt` (an extra
   `POST /v2/entries:write` in the reading section). Not the move: the
@@ -491,6 +494,7 @@ Checks (2026-12-04, at `0e5d55a` and the notes after it):
   never closed with Lwt (its switch is `unit`), whose "late" entry is
   flushed after the batch delay (1 s) into a later section's requests.
   Left as found (a test to fix: close that writer, or wait for it).
+  After: all pass (32 test outputs).
 - All documents (`dev/genall.sh`): 523 of 523 generated and compiled
   (the directory's five other files are empty or not JSON, skipped);
   21 min, 4.7 GB peak; no operation skipped for an undeclared path
@@ -501,7 +505,11 @@ Checks (2026-12-04, at `0e5d55a` and the notes after it):
   new interrupted gzip download included), `checks/services/storage`
   (Lwt, Eio, Async), `checks/live_api` (0 failures each), and
   `checks/services/{bigquery,logging,pubsub,secretmanager,firestore}`
-  with Lwt and Eio: 0 failures each (Firestore: a database created and
-  deleted per run; its 256 bytes value read back equal under the
-  stricter base64). No resource left. `checks/workspace` built, not run
+  with Lwt and Eio, and after, `checks/services/datastore` and
+  `checks/services/firestore` again with Lwt and Eio: 0 failures each
+  (Datastore: its named database needs the `x-goog-request-params`
+  header, an operation header, which client headers would now replace;
+  gcloud sets none; Firestore and Datastore: a database created and
+  deleted per run; Firestore's 256 bytes value read back equal under
+  the stricter base64). No resource left. `checks/workspace` built, not run
   (it needs the owner's consent).

@@ -564,3 +564,95 @@ after 7c677ea).
 
 Not run: the workflows on GitHub (`opam-alone` and the fence written, not
 run); OCaml 5.1; the cohttp backend live; `live.yml`.
+
+# Review 3, fixed (2026-12-04)
+
+The third review (`gcloud-scratch/review3/findings.md`, of `8ef2257`:
+the consent flow, delegation, `with_fields`, base64url; ten items, none
+important) fixed on branch `review3-fixes`, from `main` at `8ef2257`.
+Each finding reproduced as a failing test first (the outputs before the
+fix in `gcloud-scratch/fix3/before-*.txt`), then fixed. Every test is
+bounded (deadlines on every socket, bounded loops) and run under a
+cgroup memory limit.
+
+| # | Finding | Status | Commit | Test |
+|---|---|---|---|---|
+| 1 | Listener: a peer's reset raised (ECONNRESET from the page's write, outside the loop's handler), leaked the accepted sockets, lost a valid code | fixed: any error writing but EAGAIN and EINTR means the peer is gone; the outcome computed is kept; every accepted socket closed on every path (`Fun.protect`) | `d974b13` | `test/consent` "peers resetting their connection" (RST by `SO_LINGER 0`, descriptors counted; before: raised, 2 and 1 descriptors left, the code lost) |
+| 2 | `select` and descriptors >= 1024: EINVAL | fixed: no `select`; nonblocking sockets polled with a pause of 1 to 50 ms; the same limits and deadlines | `59f6584` | `test/consent/test_consent_fds` (1100 descriptors, a soft limit of 2048 raised by the rule if the hard limit allows, else skipped with a message on stderr; before: EINVAL) |
+| 3 | Account substitution on shared machines | documented (notes, guide: what another user and a web page can do) and checkable: `Consent.grant.identity` (the ID token's claims, signature not checked: OpenID Connect Core 3.1.3.7, item 6), `Consent.check_login_hint` (fails closed) | `43dbb5e`, `2789b5b` | `test/auth` "the account that consented" (seven ID tokens, checks by e-mail and by `sub`) |
+| 4 | A bare `GET /` (a web page's image) ended the flow | fixed: ignored; a `code` or `error` without `state` still ends it | `7aced51` | `test/consent` "requests to the listener" (before: failed, 400) |
+| 5 | `load`: a directory raised, a FIFO blocked, any size read | fixed: a regular file of 64 KiB at most, opened without waiting, every failure an `Error` | `1b90022` | `test/consent` "the credential file" (before: `Sys_error` raised for a directory and a FIFO, 100 kB loaded) |
+| 6 | An `impersonated_service_account` file's scopes overrode the caller's | fixed as google-auth 2.62.0: `of_file`, the caller's first (`load_credentials_from_file`); `default`, the file's first (`default()`); with `~subject`, the caller's | `a2b02ec` | `test/auth` "scopes of an impersonated file" (before: the file's everywhere) |
+| 7 | `~subject` without `~scopes` delegated `cloud-platform`; `~subject:""` sent | fixed: refused before any request (`Invalid_argument` from the providers, `Invalid_credentials` from `of_file` and `default`) | `a2b02ec` | the same section (before: `cloud-platform` and `sub ""` sent) |
+| 8 | `open_browser`: a non-executable `xdg-open` chosen; zombies | fixed: the first executable regular file of `PATH`; a thread reaps a command still running | `6948d72` | `test/consent` "open_browser" (before: EACCES twice, one zombie) |
+| 9 | `Openapi_runtime.base64_decode` lenient | upstream: request below; not patched here | — | — |
+| 10 | Nits | the `refresh_token` error's hint, reserved `~params`, `of_grant` with an expired first token (`d23e526`); cancellation of `wait` by closing the listener, `authorize ?listener`, the guide's runner examples (`6745713`, `2789b5b`); SIGPIPE blocked in the wait's own thread instead of ignored for the process (`88e91c7`) | see commits | `test/consent` (params; "SIGPIPE": the disposition read from `/proc` by another thread, a counting handler; "cancelling a wait"), `test/auth` (`of_grant` used late) |
+
+Decisions, and the alternatives rejected (details in
+`dev/notes/workspace.md`):
+
+- 2: polling with a bounded pause, in one thread that owns every
+  descriptor. Rejected: a thread per connection with `SO_RCVTIMEO`
+  (`accept` ignores it on macOS and FreeBSD; stopping a blocked reader
+  races with its `close`), `select` below 1024 only (two paths), a `poll`
+  binding (a C dependency; no new opam dependency here). Cost: at most 20
+  wake-ups a second while idle, up to 50 ms of latency.
+- 10, SIGPIPE: the wait in a thread of its own that blocks the signal
+  (POSIX: generated for the writing thread; discarded with it on Linux).
+  Rejected: `MSG_NOSIGNAL` (not in `Unix`), `sigwait` in the caller's
+  thread (can wait forever when the signal is pending for the process or
+  recorded by the runtime). Checked by mutation: with the signal left
+  unblocked in that thread, the test's handler runs once
+  (`gcloud-scratch/fix3/mutation-sigpipe-unblocked.txt`).
+- 10, cancellation: `close` from any thread; the waiting thread closes
+  the socket itself. Rejected: a separate `cancel` (one more function for
+  the same effect), a self-pipe (a descriptor to watch, and no `select`).
+  Lwt's `detach` and Eio's `run_in_systhread` cannot be cancelled: the
+  guide's examples wrap them (`Lwt.task` with `on_cancel`; a promise
+  awaited by the fiber), Async with a `stop` deferred.
+- 3: the check is explicit (`check_login_hint`), not automatic when a
+  hint is given (a hint used only as a hint, without `openid email`,
+  would fail); an ID token failing its checks gives no identity rather
+  than failing the exchange (the refresh token is valid). Rejected:
+  verifying the signature (JWKS: a fetch, RS256, for no gain over TLS).
+- 7: the review's first option (require), as preferred; `of_file` and
+  `default` without `~subject` are unchanged.
+- 6: Python's two behaviours kept, `of_file` as `load_credentials_from_file`
+  and `default` as `default()`; with `~subject` the caller's, since
+  Python cannot delegate from this file type.
+
+Changed public signatures: `Gcloud_auth.Consent` (`login_hint`,
+`grant.identity`, `identity`, `check_login_hint`);
+`Gcloud_auth_consent.authorize ?listener`. Behaviours: `wait` on a
+closed listener returns the cancelled `Error` (was `Invalid_argument`),
+a second concurrent `wait` is `Invalid_argument`; `close` during a wait
+stops it; `Consent.start` refuses more `~params`;
+`service_account`/`impersonated` raise `Invalid_argument`, `of_file` and
+`default` return `Invalid_credentials`, for `~subject` without
+`~scopes` or empty; `of_file`'s `~scopes` before an impersonated file's;
+`gcloud-auth-consent` links `threads.posix`.
+
+## For upstream (openapi-gen): base64 decoding (finding 9)
+
+`Openapi_runtime.base64_decode` (`runtime/openapi_runtime.ml`, 436-456 at
+`53389ad`), used for every `format: byte` member and, through
+`Gcloud_runtime.base64url`, for Gmail's `raw` and `data` and Drive's
+thumbnail image, accepts malformed input silently: `=` anywhere is
+skipped (`"YQ==YQ=="` gives `aa`), a final group of one character is
+dropped (`"Y"` gives the empty string), the bits left over are not
+checked, CR and LF are skipped, and the two alphabets may be mixed in one
+value. The request: keep accepting either alphabet and padding or none
+(proto3's JSON mapping requires parsers to accept both alphabets, with
+or without padding), but reject (an error naming the member) a final
+group of one character, `=` anywhere but at the end, more than two `=`,
+padding that does not complete the last group, and CR or LF (JSON
+strings from Google have none); optionally, non-zero bits left over in
+the last group (Go's `encoding/base64` Strict mode; Google's encoders
+write them as zero). Test vectors: the review's (`-_8`, `-_8=`, `+/8=`,
+`+/8`, `YQ`, `YQ==` accepted; `Y`, `YQ=`, `YQ==YQ==`, `Y Q`, `YR==`
+refused, the last only in the strict option). gcloud's members are not
+affected in practice: the values come from Google's servers, which encode
+canonically; the leniency only turns a corrupted value into wrong bytes
+instead of an error. Not a security issue (no value of an attacker's is
+decoded, and none is sent: gcloud encodes).
+

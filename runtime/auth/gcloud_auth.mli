@@ -640,7 +640,7 @@ module type S = sig
       authorization_code], with the client id and secret, the redirect URI
       and the PKCE verifier). A response without [refresh_token] is an
       error ([Unreachable], naming what is missing, not the body). Its
-      [id_token], if any, gives the grant's {!Consent.identity}. *)
+      [id_token], if any, gives the grant's {!Gcloud_auth.Consent.type-identity}. *)
 
   val of_grant :
     http ->

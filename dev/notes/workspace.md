@@ -27,8 +27,9 @@ the Cloud ones (PLAN 6.3, `dev/RELEASE.md`).
   credentials that use the first access token, then the `authorized_user`
   refresh, through the same cache and renewal as every provider.
 - `gcloud-auth-consent` (new package, native, OCaml 4.14): the loopback
-  listener (Unix sockets, blocking, `select`), the system's randomness,
-  the 0600 file writer, `open_browser`. A runner calls it in a thread
+  listener (Unix sockets, blocking, in a thread of its own: "The
+  listener's loop" below), the system's randomness, the 0600 file
+  writer, `open_browser`. A runner calls it in a thread
   (`Lwt_preemptive.detach`, `Eio_unix.run_in_systhread`,
   `Async.In_thread.run`: all three compiled in `doc/examples`).
 - Rejected: a listener per runner (three copies of the code that faces
@@ -67,12 +68,45 @@ not loopback).
 
 **The redirect.** Exactly `GET /` with `Host: 127.0.0.1:PORT` (a page
 reaching the port through DNS rebinding sends another Host). Other paths
-(`/favicon.ico`), hosts and methods get a fixed page and are ignored. A
-request to `/` with `Host` right but a missing, repeated or wrong `state`
-ends the flow with `Invalid_credentials`: a local program can thus abort
-a flow it could not complete (it could not do more: it lacks the state).
-Rejected: ignoring such requests, which would let a local page keep the
-listener busy until the timeout; ending is simpler to explain. `error=`
+(`/favicon.ico`), hosts and methods get a fixed page and are ignored, and
+so is a `GET /` with none of `state`, `code` and `error` (review 3, 4:
+what a web page's `<img src="http://127.0.0.1:PORT/">` sends, the right
+`Host` included). A request to `/` with `Host` right, a `code` or an
+`error`, and a missing, repeated or wrong `state` ends the flow with
+`Invalid_credentials`: a local program, or a web page that guesses the
+port, can thus abort a flow. Rejected: ignoring such requests, which
+would let them keep the listener busy until the timeout (or until
+`max_requests`); ending is simpler to explain.
+
+**Who consented (review 3, 3).** Aborting is not all another local user
+can do. The authorization URL (with the `state` and the PKCE challenge)
+is in `xdg-open`'s and the browser's command lines (`/proc/PID/cmdline`,
+readable by every user by default) and wherever `~show` prints it. A
+user who reads it can open it, consent with an account of their own, and
+Google redirects their browser to `127.0.0.1:PORT`, this machine's
+loopback, with the right `state`: the exchange succeeds and the program
+saves their refresh token as its user's. Inherent to loopback flows;
+PKCE does not help (the code belongs to the session). What such an
+observer cannot do: obtain the user's own code or tokens. Mitigation,
+without new dependencies: the grant's `identity`, the claims of the
+token response's `id_token` (Google returns one when the scopes include
+`openid`, `email` or `profile`: native-app page, step 5's table; `email`
+and `email_verified` with the `email` scope: OpenID Connect page), and
+`Consent.check_login_hint` (the `sub`, or the verified `email` without
+case, against `~login_hint`; failing closed: no hint, no ID token, no
+e-mail, an e-mail not verified). The signature is not checked: the ID
+token is received directly from Google's token endpoint over TLS
+(OpenID Connect Core 1.0, 3.1.3.7, item 6: "the TLS server validation
+MAY be used to validate the issuer in place of checking the token
+signature"; Google's OpenID Connect page says the same for this case),
+which is sound as long as the runner verifies the server's certificate
+(all three do); issuer, audience (the client id) and expiry are checked
+(items 2, 3, 9). An ID token failing them, or not decodable, gives no
+identity rather than failing the exchange (which would lose a valid
+refresh token). Rejected: verifying the signature (Google's JWKS, a
+fetch and RS256 verification: a dependency for no gain here); checking
+automatically whenever a hint is given (callers who use the hint only as
+a hint, without `openid email`, would fail). `error=`
 gives `Refused` with the authorization endpoint, status 302, the error
 (cut at 64 characters) and its description (at 200) reduced to printable
 ASCII. `access_type=offline` is always sent (Google's pages
@@ -80,17 +114,60 @@ disagree on whether installed applications get a refresh token without
 it; google-auth-oauthlib sends it); a response without `refresh_token`
 is an error.
 
-**`open_browser`** runs `xdg-open` (or `open`) with the URL as its only
-argument (no shell; only URLs starting with the authorization endpoint
-and without control characters or spaces), and waits 2 s at most: when
-`xdg-open` runs the browser in the foreground, `authorize` must go on to
-listen. It is never called by the library: `~show` decides.
+**`open_browser`** runs `xdg-open` (or `open`), the first of `PATH` that
+is a regular file this process may execute (review 3, 8), with the URL
+as its only argument (no shell; only URLs starting with the
+authorization endpoint and without control characters or spaces), and
+waits 2 s at most: when `xdg-open` runs the browser in the foreground,
+`authorize` must go on to listen; a thread then waits for the command,
+so that it is reaped when it exits (no zombie). Rejected: a double fork
+(the exit status, which reports a failing `xdg-open`, would be lost);
+reaping at the next call (zombies until then). It is never called by
+the library: `~show` decides.
+
+**The listener's loop (review 3, 2 and 10).** No `select`: it cannot
+watch a descriptor numbered 1024 or more (FD_SETSIZE; EINVAL, every
+`authorize` failed in a process with many open files). OCaml's `Unix`
+has no `poll`. The sockets are nonblocking and tried in turn; when none
+had anything, a pause of 1 ms, doubled while idle up to 50 ms, never past
+the nearest deadline (at most 20 wake-ups a second while waiting for the
+user, each a few system calls answering EAGAIN; up to 50 ms of latency,
+invisible to a person). The limits are as before (8 KiB heads, the read
+deadline per connection, 8 connections, 64 requests, the overall
+timeout). Rejected: a thread per connection with blocking reads and
+`SO_RCVTIMEO` (`accept` ignores `SO_RCVTIMEO` on macOS and FreeBSD, so
+the acceptor needs a wake-up trick; stopping a reader blocked in another
+thread means `shutdown` from outside, racing with its `close`); `select`
+when every descriptor is below 1024 and something else otherwise (two
+paths, the second the one never tested); a `poll` binding (C stubs, a
+dependency for one call). The wait runs in a thread of its own, whose
+mask blocks `SIGPIPE`: a write to a browser gone fails with `EPIPE`, and
+the signal, generated for the writing thread (POSIX `send()`), stays
+pending there and is discarded when the thread ends (Linux). Before, the
+process's disposition was set to ignore while waiting, from whatever
+thread ran the wait, and restored after (another thread's change undone).
+Rejected: `MSG_NOSIGNAL` (not in OCaml's `Unix`); blocking the signal in
+the caller's thread and consuming it with `sigwait` (`Thread.wait_signal`)
+before restoring the mask (a SIGPIPE pending for the process, or one the
+runtime has recorded, can make `sigwait` wait forever). Cancellation:
+the listener's state is atomic (idle, waiting, closing, closed); `close`
+from another thread during a wait marks it, the wait sees it at its next
+pause, returns a cancelled `No_credentials` and closes the socket itself
+(never under a thread using it); `authorize ?listener` lets a runner's
+cancellation close it (the guide's Lwt, Eio and Async examples). Every
+accepted connection is closed on every path (review 3, 1), and a peer
+that resets its connection is gone, not an error: the outcome already
+computed is kept (a redirect whose page could not be sent still gives
+its code).
 
 **The file.** `save` writes a new file in the same directory
 (`O_CREAT|O_EXCL|O_CLOEXEC`, mode 0600, `fchmod` 0600 against the umask,
 `fsync`), then renames it over the path: an existing file of another
 mode is replaced, a symbolic link is replaced rather than followed.
-Errors name the path, never the contents.
+`load` reads a regular file of 64 KiB at most (opened with `O_NONBLOCK`,
+so that a FIFO's opening does not wait for a writer, then `fstat`), every
+failure an `Error` (review 3, 5). Errors name the path, never the
+contents.
 
 **Domain-wide delegation (`?subject`).** As google-auth (Python):
 with a key, the JWT's `sub` (`service_account`, `of_file`, `default`);
@@ -112,6 +189,24 @@ Not implemented, and why:
   `external_account`, `external_account_authorized_user`) with
   `~subject`: `Unsupported` (no service account to delegate);
 - delegation outside `googleapis.com`: `Unsupported`.
+
+With `~subject`, `~scopes` is required and `~subject` must not be empty
+(review 3, 7): `Invalid_argument` from `service_account` and
+`impersonated`, `Invalid_credentials` from `of_file` and `default`,
+before any request. Delegating `cloud-platform` (the default otherwise)
+is almost never what a domain allows, and Google answers
+`unauthorized_client` without saying why. Rejected: documenting only.
+
+An `impersonated_service_account` file's own `scopes` (review 3, 6), as
+google-auth 2.62.0 (the gcloud CLI's bundled copy; `main` has the same
+`from_impersonated_service_account_info`): `of_file` takes the caller's
+`~scopes` when given and not empty, else the file's (its
+`load_credentials_from_file`: `scopes or info.get("scopes")`); `default`
+takes the file's when it has some, else the caller's (its `default()`
+loads the file without scopes, then `with_scopes_if_required` scopes
+only credentials that have none). With `~subject`, the caller's (Python
+cannot delegate from this file; the file's scopes are meant for the
+service account's own token).
 
 **`Gcloud_runtime.with_fields` and `Page.with_fields`.** Drive's
 `files.list` answers few members unless `fields` asks, and a mask
@@ -137,8 +232,10 @@ either alphabet). 10 of the 523 documents have such members.
 | Code, tokens, client secret, verifier never in logs, errors or printers | `test/consent` (every error message and page checked for the secret, the code and the refresh token); `test/auth` (exchange failures: no refresh token, `invalid_grant`, checked for the code and secret; `describe`); `test/io/test_logs_{lwt,cohttp,eio,async}` (Logs at Debug and the runner's log events during an exchange, a call and a refresh: the code, verifier, client secret, refresh token and both access tokens in no message; 6 log events each). No printer exists for `code`, `session` or `grant`. Over plain HTTP to the fake: with Eio over TLS, the `tls` library's `tls.tracing` hex-dumps the token request at `Debug` (doc/authentication.md, "Tokens in logs"), the code and secret included. |
 | Token endpoint fixed; client file untrusted (`?trust_urls`) | `test/consent` ("client files": foreign `token_uri` and `auth_uri` refused, the query redacted; an `http` URL; `~trust_urls`; web clients; universes) |
 | File mode 0600, links not followed | `test/consent` ("the credential file": over a 0644 file, over a symbolic link, a missing directory; round trip) |
-| No silent browser | `test/consent` ("open_browser" with a fake `xdg-open` on `PATH`: the URL its only argument; non-Google URLs, `file:` and URLs with spaces refused); the library never calls it |
-| Delegation: `sub` where expected, refusals | `test/auth` ("domain-wide delegation": with a key, keyless with `signJwt`, denied, another universe, `of_file`; "~subject through the chain": key file, impersonated file, user and metadata refused without a request) |
+| No silent browser | `test/consent` ("open_browser" with a fake `xdg-open` on `PATH`: the URL its only argument; non-Google URLs, `file:` and URLs with spaces refused; a directory or a file without the permission named `xdg-open` earlier in `PATH` skipped; a command running on reaped when it exits); the library never calls it |
+| Delegation: `sub` where expected, refusals | `test/auth` ("domain-wide delegation": with a key, keyless with `signJwt`, denied, another universe, `of_file`; "~subject through the chain": key file, impersonated file, user and metadata refused without a request; "scopes of an impersonated file": `~subject` without `~scopes` or empty refused, the scopes asked for) |
+| Peers resetting, the listener above descriptor 1024, SIGPIPE, cancellation (review 3) | `test/consent` ("peers resetting their connection": RSTs, descriptors counted; "SIGPIPE": the disposition read from `/proc` by another thread, a counting handler; "cancelling a wait"); `test/consent/test_consent_fds` (1100 descriptors open) |
+| Who consented (review 3, 3) | `test/auth` ("the account that consented": ID tokens of the account, another, unverified or missing e-mail, expired, another audience or issuer, not decodable; `check_login_hint` by e-mail and by `sub`; the ID token in no error) |
 
 ## The bindings (item 4): findings
 
@@ -285,7 +382,13 @@ Nothing in this branch ran against Google. In particular, unverified:
   (the live check deletes it through Drive; documented: files created by
   the app);
 - domain-wide delegation (needs a Workspace domain and an
-  administrator): neither with a key nor with `signJwt`.
+  administrator): neither with a key nor with `signJwt`;
+- the ID token's claims as Google sends them for `openid email` (from
+  its pages; the tests use tokens made the same way);
+- the listener on macOS: there `accept` is said to inherit
+  `O_NONBLOCK` (set explicitly anyway), and whether a SIGPIPE blocked in
+  the writing thread stays with it, as POSIX `send()` says and Linux
+  does, was not checked.
 
 The guide's console steps and limits (the menu "Google Auth platform"
 with Branding, Audience, Clients; 100 test users; test users'

@@ -6,6 +6,9 @@ HTTP 400 INVALID_ARGUMENT: API key not valid. Please pass a valid API key. (API_
 HTTP 503: Service unavailable
   status -, 0 details, 0 errors
 HTTP 404, unexpected response: Expected JSON value but found <
+HTTP 409 ABORTED: Transaction is aborted.
+  status ABORTED, 0 details, 0 errors
+HTTP 400, unexpected response: Expected failure object but found array
 == requests
 GET https://storage.googleapis.com/storage/v1/b/gcp-public-data-landsat/o/LC08%2F01%2Findex.csv
   User-Agent: GCLOUD

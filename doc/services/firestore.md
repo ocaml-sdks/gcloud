@@ -209,9 +209,10 @@ REST API streams the results of `runQuery` as an array), read whole and
 held in memory. Give the query a `limit`, or use `fold_query`, which
 pages by cursor: each page a query starting after the last document of
 the previous one, `page_size` documents at a time (default 500). Without
-`read_time`, each page reads the latest data. Measured live: 1,000
-documents of 1 KiB came back in 2.0 s with `run_query` (peak memory up
-by 4 MiB), in 1.2 s with `fold_query` by 500 and 1.5 s by 100.
+`read_time`, each page reads the latest data. Measured live (three
+runs, Europe to europe-west1): 1,000 documents of 1 KiB came back in 0.5
+to 2.0 s with `run_query` (peak memory up by 4 to 5 MiB), in 0.4 to
+1.8 s with `fold_query` by 500 and 0.8 to 2.9 s by 100.
 
 Indexes: Firestore indexes every field on its own, which serves
 comparisons on one field and orders by it. A query mixing fields (an

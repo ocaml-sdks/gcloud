@@ -225,10 +225,13 @@ What they showed (both runners):
   20 s of a held lock); a cancelled transaction (Lwt: `Lwt.Canceled`;
   Eio: the fiber cancelled by `Fiber.first`): the write right after,
   0.1 to 0.2 s.
-- 1,000 documents of 1 KiB written with two `batch_write` of 500 (1.4 to
-  2.0 s); `run_query` of all: 1.6 to 2.0 s, peak RSS up by 4 to 5 MiB;
-  `fold_query` by 100: 1.5 to 2.9 s; by 500: 1.2 to 1.8 s; `count`
-  1,000.
+- 1,000 documents of 1 KiB written with two `batch_write` of 500 (1.3 to
+  2.0 s); `run_query` of all: 0.5 to 2.0 s, peak RSS up by 4 to 5 MiB;
+  `fold_query` by 100: 0.8 to 2.9 s; by 500: 0.4 to 1.8 s; `count`
+  1,000. Three runs (Lwt on the probe database, Lwt and Eio on their
+  own), from one machine in Europe to europe-west1: the spread is the
+  network's and the server's more than the runners'. The memory is a
+  ratio (about 4 to 5 KiB per KiB of document held), not a ceiling.
 
 Earlier probe (raw requests, the same day): pessimistic contention, an
 outside write waited 19.6 s, then `409 ABORTED` "Too much contention on

@@ -644,7 +644,9 @@ let apply t ~get ~put ~now (m : V1.Mutation.t) =
     match (m.conflict_detection_strategy, current) with
     | None, _ -> false
     | Some (Base_version v), Some (_, _, u) -> Int64.of_int u <> v
-    | Some (Base_version v), None -> v <> 0L && v < Int64.of_int now && false
+    (* A version against a missing entity: not a conflict here (not
+       checked live). *)
+    | Some (Base_version _), None -> false
     | Some (Update_time p), Some (_, _, u) -> time_of p <> u
     | Some (Update_time _), None -> true
   in

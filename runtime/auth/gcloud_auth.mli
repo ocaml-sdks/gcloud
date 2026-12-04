@@ -398,12 +398,14 @@ module Consent : sig
     client ->
     session
   (** A session whose redirect URI is [http://127.0.0.1:PORT/] ([port]: the
-      loopback listener's). [login_hint]: the account to propose;
-      [prompt]: e.g. [["consent"]], [["select_account"]]; [params]: other
-      parameters of the authorization URL, e.g. [include_granted_scopes]
-      (not those {!start} sets, [login_hint] and [prompt] included, nor
-      [response_mode], which would make the redirect a [POST], nor
-      [client_secret]: [Invalid_argument]). [Invalid_argument] without scopes, for a port
+      loopback listener's). [login_hint]: the account to propose (an
+      e-mail address or a [sub]; the user may still choose another:
+      {!check_login_hint}); [prompt]: e.g. [["consent"]],
+      [["select_account"]]; [params]: other parameters of the authorization
+      URL, e.g. [include_granted_scopes] (not those {!start} sets,
+      [login_hint] and [prompt] included, nor [response_mode],
+      which would make the redirect a [POST], nor [client_secret]:
+      [Invalid_argument]). [Invalid_argument] without scopes, for a port
       outside \[1, 65535\], or when [random] gives the same bytes twice. *)
 
   val url : session -> string
@@ -419,6 +421,7 @@ module Consent : sig
   val port : session -> int
   val client : session -> client
   val scopes : session -> string list
+  val login_hint : session -> string option
 
   type code
   (** An authorization code from the redirect: no printer (it is a secret
@@ -461,7 +464,46 @@ module Consent : sig
     granted_scopes : string list;
         (** The scopes granted ([scope] of the token response): the user may
             have unticked some (granular consent). *)
+    identity : identity option;
+        (** Who consented: the claims of the token response's [id_token],
+            which Google returns when the scopes include an identity scope
+            ([openid], [email], [profile]; [email] for the address). *)
   }
+
+  and identity = {
+    sub : string;  (** The account's identifier, never reused. *)
+    email : string option;  (** With the [email] scope. *)
+    email_verified : bool;
+    hosted_domain : string option;  (** [hd]: the Workspace domain. *)
+  }
+  (** The claims of the ID token received with a grant. Read, not
+      verified by signature: the token comes from Google's token endpoint
+      over TLS, in exchange for the code, the client secret and the PKCE
+      verifier, the case where OpenID Connect Core 1.0 (3.1.3.7, item 6)
+      allows TLS server validation in place of checking the signature, as
+      Google's OpenID Connect page says too ("since you are communicating
+      directly with Google over an intermediary-free HTTPS channel ... you
+      can be confident that the token you receive really comes from
+      Google"). Its issuer ([https://accounts.google.com]), audience (the
+      client id) and expiry are checked; an ID token failing them, or not
+      decodable, gives no identity (the grant is kept). Do not pass the ID
+      token on as a proof of identity to others: they must verify it. *)
+
+  val check_login_hint : session -> grant -> (unit, error) result
+  (** Whether the account that consented is the session's [login_hint]:
+      the ID token's [sub] if the hint has no [@], else its [email]
+      (verified, compared without case: an alias or another address of the
+      same account is refused). Ask for the scopes [openid] and [email]
+      to make it possible. [Invalid_credentials] when it is not, and when
+      it cannot be told (no hint, no identity, no e-mail, an e-mail not
+      verified): it fails closed.
+
+      Why: the authorization URL is visible to other users of the machine
+      while the browser runs (its command line); one of them can open it,
+      consent with an account of their own, and the redirect reaches this
+      listener with the right [state]: the refresh token obtained would be
+      theirs (PKCE does not prevent it). With a [login_hint], this check
+      refuses such a grant. *)
 end
 
 (** {1 Providers, over an I/O library} *)
@@ -597,7 +639,8 @@ module type S = sig
       tokens at {!Gcloud_auth.oauth_token_url} ([grant_type=
       authorization_code], with the client id and secret, the redirect URI
       and the PKCE verifier). A response without [refresh_token] is an
-      error ([Unreachable], naming what is missing, not the body). *)
+      error ([Unreachable], naming what is missing, not the body). Its
+      [id_token], if any, gives the grant's {!Consent.identity}. *)
 
   val of_grant :
     http ->

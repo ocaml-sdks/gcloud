@@ -238,6 +238,37 @@ of_grant, used after its first token expired: refreshed-2, expires at t0+7600
     client_id = cid
     client_secret = GOCSPX-secret
     refresh_token = 1//consent
+-- the account that consented
+x.y.z (not decodable): no identity
+user: sub 1001, email user@example.com (verified)
+  login_hint User@Example.com: the same account
+  login_hint 1001 (a sub): the same account
+  no login_hint: invalid credentials: consent: no login_hint to check the account against
+other: sub 1002, email other@example.com (verified)
+  login_hint User@Example.com: invalid credentials: consent: the account that consented (other@example.com) is not login_hint's
+  login_hint 1001 (a sub): invalid credentials: consent: the account that consented is not login_hint's (its sub)
+  no login_hint: invalid credentials: consent: no login_hint to check the account against
+unverified: sub 1001, email user@example.com
+  login_hint User@Example.com: invalid credentials: consent: the email of the grant's ID token is not verified
+  login_hint 1001 (a sub): the same account
+  no login_hint: invalid credentials: consent: no login_hint to check the account against
+no-email: sub 1001, email none
+  login_hint User@Example.com: invalid credentials: consent: no email in the grant's ID token to check the account (ask for the email scope)
+  login_hint 1001 (a sub): the same account
+  no login_hint: invalid credentials: consent: no login_hint to check the account against
+expired: no identity
+  login_hint User@Example.com: invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
+  login_hint 1001 (a sub): invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
+  no login_hint: invalid credentials: consent: no login_hint to check the account against
+another-audience: no identity
+  login_hint User@Example.com: invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
+  login_hint 1001 (a sub): invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
+  no login_hint: invalid credentials: consent: no login_hint to check the account against
+another-issuer: no identity
+  login_hint User@Example.com: invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
+  login_hint 1001 (a sub): invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
+  no login_hint: invalid credentials: consent: no login_hint to check the account against
+  x.y.z, login_hint user@example.com: invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
 == domain-wide delegation
 with a key: dwd-1, expires at t0+3600
   > POST /oauth2/token

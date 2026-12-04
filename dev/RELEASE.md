@@ -35,7 +35,11 @@ GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    upstream's `main`; `dev/openapi-gen-pin.sh`): credentials providers,
    which the runners use (`dev/notes/port.md`, "Credentials providers"),
    `Profile.path_encoder` and `path_strict` (not used yet), operations'
-   `mutation` for pacing.
+   `mutation` for pacing. Then openapi-gen `a8b2fe4` (upstream `main`;
+   `dev/openapi-gen-pin.sh`): error messages in plain text
+   (`json_error`, which gcloud's own renderings now use too) and
+   `Client.with_base_url`, which media exchanges use (`dev/notes/port.md`,
+   "openapi-gen a8b2fe4").
 2. Decide the open questions below; apply the answers (`gen/apis`,
    `dune-project`, names).
 3. With the patch work merged: `dune build`, `dune test`, `dune build @doc`

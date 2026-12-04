@@ -7,7 +7,9 @@ phase and study in `dev/notes/` (`phase0.md`, `phase1.md`, `auth.md`,
 `oneof.md` (proto oneof groups as unions), `workspace.md` (Gmail,
 Sheets, Drive: the consent flow, delegation, batch requests' design),
 `ocaml-414.md`, `review.md` (the reviews' findings and their fixes),
-`services-*.md` (`services-datastore.md`: a design, not implemented); sizes: `size.md`); releasing in [RELEASE.md](RELEASE.md).
+`services-*.md` (`services-datastore.md`: a design, not implemented), `vertex.md`
+(Vertex AI's feasibility: the binding, Gemini calls, streaming, a layer's
+sketch); sizes: `size.md`); releasing in [RELEASE.md](RELEASE.md).
 
 ## openapi-gen
 

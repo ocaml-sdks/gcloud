@@ -27,6 +27,7 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "serviceProjectNumber"
              Stdlib.Int64.to_string service_project_number;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -73,12 +74,15 @@ let attach_network_endpoints ~project ~zone ~network_endpoint_group ?request_id
            .Network_endpoint_groups_attach_endpoints_request
            .jsont,
            body ))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -97,12 +101,15 @@ let delete ~project ~zone ~network_endpoint_group ?request_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -129,12 +136,15 @@ let detach_network_endpoints ~project ~zone ~network_endpoint_group ?request_id
            .Network_endpoint_groups_detach_endpoints_request
            .jsont,
            body ))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -150,6 +160,7 @@ let get ~project ~zone ~network_endpoint_group () =
            "/networkEndpointGroups/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id network_endpoint_group);
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json Schemas_6415302b.Network_endpoint_group.jsont) ()
 
@@ -170,12 +181,15 @@ let insert ~project ~zone ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_6415302b.Network_endpoint_group.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -199,6 +213,7 @@ let list ~project ~zone ?filter ?max_results ?order_by ?page_token () =
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -241,6 +256,7 @@ let list_network_endpoints ~project ~zone ~network_endpoint_group ?filter
            .Network_endpoint_groups_list_endpoints_request
            .jsont,
            body ))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -278,5 +294,6 @@ let test_iam_permissions ~project ~zone ~resource ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

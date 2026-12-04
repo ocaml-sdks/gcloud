@@ -23,6 +23,8 @@ val add_association :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param firewall_policy Name of the firewall policy to update. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
@@ -49,6 +51,8 @@ val add_rule :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param firewall_policy Name of the firewall policy to update. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
@@ -72,6 +76,8 @@ val clone_rules :
 {b Method:} [compute.firewallPolicies.cloneRules].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
@@ -98,6 +104,8 @@ val delete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param firewall_policy Name of the firewall policy to delete. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
@@ -120,6 +128,8 @@ val get :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param firewall_policy Name of the firewall policy to get. Pattern: [(firewallPolicies/)?[0-9]{0,20}]. *)
 
 val get_association :
@@ -134,6 +144,8 @@ val get_association :
 {b Method:} [compute.firewallPolicies.getAssociation].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 @param firewall_policy Name of the firewall policy to which the queried rule belongs. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
 
@@ -152,6 +164,8 @@ val get_iam_policy :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param resource Name or id of the resource for this request. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
 
 @param options_requested_policy_version Requested IAM Policy version. *)
@@ -168,6 +182,8 @@ val get_rule :
 {b Method:} [compute.firewallPolicies.getRule].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 @param firewall_policy Name of the firewall policy to which the queried rule belongs. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
 
@@ -186,6 +202,8 @@ val insert :
 {b Method:} [compute.firewallPolicies.insert].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
@@ -215,6 +233,8 @@ val list :
 {b Method:} [compute.firewallPolicies.list].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
@@ -283,6 +303,8 @@ val list_associations :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param include_inherited_policies If set to "true", the response will contain a list of all associations for the containing folders and the containing organization of the target. The parameter has no effect if the target is an organization.
 
 @param target_resource The target resource to list associations. It is an organization, or a folder. *)
@@ -300,6 +322,8 @@ val move :
 {b Method:} [compute.firewallPolicies.move].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
@@ -326,6 +350,8 @@ val patch :
 {b Method:} [compute.firewallPolicies.patch].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
@@ -354,6 +380,8 @@ val patch_rule :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param firewall_policy Name of the firewall policy to update. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
@@ -379,6 +407,8 @@ val remove_association :
 {b Method:} [compute.firewallPolicies.removeAssociation].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
@@ -406,6 +436,8 @@ val remove_rule :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param firewall_policy Name of the firewall policy to update. Pattern: [(firewallPolicies/)?[0-9]{0,20}].
@@ -431,6 +463,8 @@ val set_iam_policy :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param resource Name or id of the resource for this request. Pattern: [(firewallPolicies/)?[0-9]{0,20}]. *)
 
 val test_iam_permissions :
@@ -445,5 +479,7 @@ val test_iam_permissions :
 {b Method:} [compute.firewallPolicies.testIamPermissions].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 @param resource Name or id of the resource for this request. Pattern: [(firewallPolicies/)?[0-9]{0,20}]. *)

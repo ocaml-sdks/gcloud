@@ -62,6 +62,8 @@ val list :
 
 {b Method:} [example.projects.items.archive].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} its result is a {!Gcloud_example_v1.Item.t} (from [gen/annotations]): wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val archive :
   name:string ->
@@ -112,6 +114,8 @@ val aggregated_list :
 (** {b Request:} [GET /v1/{name}/rows]
 
 {b Method:} [example.projects.items.rows].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Pages:} the items are in [rows]; the next page is the [pageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]). *)
 val rows :
@@ -244,13 +248,16 @@ val list_odd :
 
 == requests
 GET https://example.googleapis.com/v1/projects/p%201/items/a/b?view=RAW&projection=ACL
+  x-goog-api-version: 2026-11-01
 GET http://localhost:8085/v1/projects/p/items/i
+  x-goog-api-version: 2026-11-01
 GET https://example.googleapis.com/v1/projects/p/items?pageSize=2&minSize=9007199254740993&tags=a&tags=b&view=FULL&key=k%26y
 POST https://example.googleapis.com/v1/projects/p/items?itemId=i
   Authorization: Bearer tok
   Content-Type: application/json
   {"name":"n","labels":{"k":"v"}}
 DELETE https://example.googleapis.com/v1/projects/p/items/i
+  x-goog-api-version: 2026-11-01
 POST https://example.googleapis.com/v1/projects/p/items/i:getIamPolicy
   Content-Type: application/json
   {}
@@ -265,9 +272,46 @@ POST https://example.googleapis.com/v1/projects/p/locations/l/widgets:search
   {"pageToken":"t"}
 POST https://example.googleapis.com/b/b%2Fc/f?name=x
   Content-Type: application/json
+  x-goog-api-version: 2026-11-01
   {"name":"x"}
 POST https://example.googleapis.com/b/b/f
 GET https://example.googleapis.com/b/b/f/d%2Fe
+  x-goog-api-version: 2026-11-01
+== api versions
+let get ~name ?view ?projection () =
+  Gcloud_runtime.make ~meth:`GET
+    ~base_url:"https://example.googleapis.com/"
+    ~path:(Stdlib.String.concat "" [ "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
+    ~query:(Stdlib.List.concat [
+      Gcloud_runtime.Query.opt "view" Get_view.to_string view;
+      Gcloud_runtime.Query.opt "projection" Projection.to_string projection;
+    ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~response:(Gcloud_runtime.Json Schemas_88e97f02_2.Item.jsont)
+    ()
+(** Gets an item.
+
+{b Request:} [GET /v1/{name}]
+
+{b Method:} [example.projects.items.get].
+
+{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
+@param name The item's name. Pattern: [^projects/[^/]+/items/[^/]+$]. *)
+val get :
+  name:string ->
+  ?view:Get_view.t ->
+  ?projection:Projection.t ->
+  unit ->
+  Schemas_88e97f02_2.Item.t Gcloud_runtime.op
+GET https://example.googleapis.com/v1/projects/p/items/i
+  x-goog-api-version: 2026-11-01
+GET https://example.googleapis.com/v1/projects/p/items/i
+  X-Goog-Api-Version: 2026-09-01
+GET https://example.googleapis.com/v1/projects/p/items/i
+  X-GOOG-API-VERSION: v1
 == decode, encode
 size: 9007199254740993, state: ARCHIVED, parent's size (a number): 42
 {"name":"projects/p/items/i","size":"9007199254740993","count":3,"ratio":0.5,"createTime":"2026-12-01T00:00:00Z","labels":{"env":"prod"},"payload":{"any":[1,"x",null]},"tags":["a"],"parent":{"name":"projects/p/items/h","size":"42","state":"ACTIVE"},"children":[{"name":"c"}],"state":"ARCHIVED","owner":{"email":"e@example.com"},"tree":{"branches":[{"tree":{},"size":"1"}]}}
@@ -282,6 +326,7 @@ uint32 negative: decode error: -1 is not uint32 (0 to 4294967295) (at .asns[0])
 uint32 not an integer: decode error: "1e3" is not uint32 (0 to 4294967295) (at .asn)
 uint32 in a query:
 GET https://example.googleapis.com/v1/projects/p/items/i/rows?maxResults=4294967295
+  x-goog-api-version: 2026-11-01
 max_results -1: -1 is not a uint32 parameter (0 to 4294967295)
 max_results 4294967296: 4294967296 is not a uint32 parameter (0 to 4294967295)
 == a server stream
@@ -306,8 +351,10 @@ an error after an item: an error in the stream: HTTP 409 ABORTED: Aborted. (at [
 == operations
 archive: projects/p/operations/o1, done false: running
 GET https://example.googleapis.com/v1/projects/p/operations/o1
+  x-goog-api-version: 2026-11-01
 POST https://example.googleapis.com/v1/projects/p/operations/o1:cancel
   Content-Type: application/json
+  x-goog-api-version: 2026-11-01
   {}
 archive: projects/p/operations/o1, done true: projects/p/items/i
 purge: o2, done true: ()
@@ -315,6 +362,7 @@ export: o3, done true: {"uri":"gs://b/x"}
 restore: o4, done true: operation o4 failed: HTTP 404 NOT_FOUND: gone
 == pages
 GET https://example.googleapis.com/v1/projects/p/items/i/rows?pageToken=P2
+  x-goog-api-version: 2026-11-01
 no next page
 GET https://example.googleapis.com/v1/projects/p/items/i/table?pageToken=T
 POST https://example.googleapis.com/v1/projects/p/locations/l/widgets:search
@@ -415,6 +463,8 @@ make, zero values given or not:
 
 {b Method:} [example.files.insert].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)
 val insert_media :
   bucket:string ->
@@ -432,6 +482,8 @@ val insert_media :
 {b At most:} 1 KiB (1024 bytes).
 
 {b Method:} [example.files.update].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 @param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)
 val update_media :
@@ -477,7 +529,9 @@ val stamp_media :
 
 {b Media download:} [GET /b/{bucket}/f/{file}?alt=media]. A transfer broken off is resumed from the next byte, without a pin to a version of the data: if it changes meanwhile, the bytes may mix two versions.
 
-{b Method:} [example.files.get]. *)
+{b Method:} [example.files.get].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it). *)
 val get_media :
   bucket:string ->
   file:string ->
@@ -559,6 +613,7 @@ let insert_media ~bucket ?name ?body () =
     ~query:(Stdlib.List.concat [
       Gcloud_runtime.Query.opt "name" Stdlib.Fun.id name;
     ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_files.File.jsont)
     ())
 
@@ -572,6 +627,7 @@ let update_media ~bucket ~file ?body () =
     ?body:(Stdlib.Option.map (fun b -> Gcloud_runtime.Json_body (Schemas_files.File.jsont, b)) body)
     ~base_url:"https://example.googleapis.com/"
     ~path:(Stdlib.String.concat "" [ "/b/"; Gcloud_runtime.path_segment (Stdlib.Fun.id bucket); "/f/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id file) ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_files.File.jsont)
     ())
 
@@ -632,15 +688,18 @@ let fetch_media ?(user_id = "me") ?(shard = 7) () =
 insert: resumable false, accept [*/*], max_size none
 POST https://example.googleapis.com/upload/b/b/f?name=x&uploadType=media
   Content-Type: application/octet-stream
+  x-goog-api-version: 2026-11-01
   "data"
 x
 POST https://example.googleapis.com/upload/b/b/f?name=x&uploadType=multipart
   Content-Type: multipart/related; boundary=BOUNDARY
+  x-goog-api-version: 2026-11-01
   "--BOUNDARY\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"x\"}\r\n--BOUNDARY\r\nContent-Type: text/plain\r\n\r\ndata\r\n--BOUNDARY--\r\n"
 x
 update: resumable true, accept [text/*; image/png], max_size 1024
 PUT https://example.googleapis.com/resumable/upload/b/b/f/d/e?uploadType=resumable
   Content-Type: application/json; charset=UTF-8
+  x-goog-api-version: 2026-11-01
   X-Upload-Content-Type: text/plain
   X-Upload-Content-Length: 4
   "{\"name\":\"d/e\"}"
@@ -673,6 +732,7 @@ POST https://example.googleapis.com/upload/b/b/f/f:stamp?uploadType=media
   "data"
 == media: downloads
 GET https://example.googleapis.com/b/b/f/d%2Fe?alt=media
+  x-goog-api-version: 2026-11-01
   data: bytes
   status 200
 GET https://example.googleapis.com/b/b/f/f:export?mimeType=text%2Fcsv&alt=media

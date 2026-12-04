@@ -35,7 +35,9 @@ val runner_auth : ?quota_project:string -> auth -> Openapi_runner.auth
 
 val with_headers : (string * string) list -> 'a op -> 'a op
 (** The operation with these headers added, replacing any of the same name
-    (case-insensitively): per-request credentials. *)
+    (case-insensitively): per-request credentials, or another API version
+    than the one a generated operation sends ([x-goog-api-version]:
+    [doc/generated-api.md], "API versions"). *)
 
 val with_fields : string -> 'a op -> 'a op
 (** [with_fields mask op]: [op] asking for a partial response, the
@@ -656,6 +658,7 @@ module Operation : sig
     get:string ->
     ?cancel:string ->
     ?cancel_body:bool ->
+    ?headers:(string * string) list ->
     unit ->
     poller
   (** The standard [google.longrunning.Operation], polled with the API's
@@ -664,12 +667,16 @@ module Operation : sig
       ([/v2/{+name}], [/v2/{+name}:cancel]) whose variables are bound by
       matching the operation's name with [name] (default [{+name}]: the
       whole name). [{x}] is one path segment, [{+x}] the rest. The cancel
-      request has an empty JSON body, unless [cancel_body] is [false]. *)
+      request has an empty JSON body, unless [cancel_body] is [false].
+      [headers] (default none) are sent with the poll and cancel requests:
+      generated code gives the [x-goog-api-version] of the method that
+      started the operation, if it has one. *)
 
   val self_link :
     base_url:string ->
     ?status:string ->
     ?done_value:string ->
+    ?headers:(string * string) list ->
     wait:bool ->
     unit ->
     poller
@@ -677,7 +684,9 @@ module Operation : sig
       [done_value] (default [DONE]), polled at its [selfLink], with its
       [wait] method if [wait] (Compute's: [POST .../operations/NAME/wait],
       which answers when the operation is done or after about 2 minutes);
-      its result is the operation itself. *)
+      its result is the operation itself. [headers] as for {!standard}:
+      Compute's polls are sent with the [x-goog-api-version] of the method
+      that started the operation. *)
 
   val no_poll : string -> poller
   (** For APIs without a way to poll (why): {!get} raises. *)
@@ -716,9 +725,9 @@ module Operation : sig
   (** The same operation, its result as JSON. *)
 
   val get : 'a t -> 'a t op
-  (** The request polling the operation. Raises [Invalid_argument] if its
-      API has no way to poll it, or its name does not match the poller's
-      pattern. *)
+  (** The request polling the operation, with the poller's [headers]
+      ({!standard}). Raises [Invalid_argument] if its API has no way to poll
+      it, or its name does not match the poller's pattern. *)
 
   val cancel : _ t -> unit op option
   (** The request cancelling the operation, if its API can. *)

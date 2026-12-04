@@ -17,12 +17,15 @@ let delete ~project ~cross_site_network ?request_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -36,6 +39,7 @@ let get ~project ~cross_site_network () =
            "/global/crossSiteNetworks/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id cross_site_network);
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json Schemas_cross_site_networks.Cross_site_network.jsont)
     ()
@@ -59,12 +63,15 @@ let insert ~project ?request_id ?validate_only ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_cross_site_networks.Cross_site_network.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -86,6 +93,7 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -126,11 +134,14 @@ let patch ~project ~cross_site_network ?request_id ?update_mask ?validate_only
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_cross_site_networks.Cross_site_network.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()

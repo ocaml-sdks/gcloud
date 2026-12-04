@@ -19,12 +19,15 @@ let delete ~project ~region ~target_https_proxy ?request_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -40,6 +43,7 @@ let get ~project ~region ~target_https_proxy () =
            "/targetHttpsProxies/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id target_https_proxy);
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_1a0cbf85.Target_https_proxy.jsont) ()
 
 let insert ~project ~region ?request_id ~body () =
@@ -58,12 +62,15 @@ let insert ~project ~region ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_1a0cbf85.Target_https_proxy.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -87,6 +94,7 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -118,12 +126,15 @@ let patch ~project ~region ~target_https_proxy ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_1a0cbf85.Target_https_proxy.patch_jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -150,12 +161,15 @@ let set_ssl_certificates ~project ~region ~target_https_proxy ?request_id ~body
            .Region_target_https_proxies_set_ssl_certificates_request
            .jsont,
            body ))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -177,11 +191,14 @@ let set_url_map ~project ~region ~target_https_proxy ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_cbb1b508.Url_map_reference.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()

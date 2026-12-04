@@ -96,6 +96,17 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   an error after results (the status that ends a stream, answered 200)
   fails the call too (`Gcloud_runtime.stream`), instead of a truncated
   list.
+- API versions: a method's `apiVersion` (every method of Compute's `v1`,
+  whose document is its dated interface `2026-11-01`; no other packaged
+  API has one) is sent as the header `x-goog-api-version`, as Google's Go
+  generator does, with its request, its media requests (not those to a
+  resumable upload's session URI) and the polls of the operation it starts
+  (`Gcloud_runtime.Operation.standard` and `self_link` take `?headers`).
+  Compute answered every call as its legacy `v1` before: 7 methods of the
+  generated API failed (404 "Method ... not found for api_version: v1"),
+  and the answers were not the document's interface. A call's header of
+  that name (`Gcloud_runtime.with_headers`, a runner's `run ~headers`)
+  replaces it, in any case; the method's docs give the version.
 
 ### Running them
 

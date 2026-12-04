@@ -16,12 +16,15 @@ let disable_xpn_host ~project ?request_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -40,12 +43,15 @@ let disable_xpn_resource ~project ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_projects.Projects_disable_xpn_resource_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -61,12 +67,15 @@ let enable_xpn_host ~project ?request_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -85,12 +94,15 @@ let enable_xpn_resource ~project ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_projects.Projects_enable_xpn_resource_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -102,6 +114,7 @@ let get ~project () =
            "/compute/v1/projects/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id project);
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_ab5af1eb.Project.jsont) ()
 
 let get_xpn_host ~project () =
@@ -113,6 +126,7 @@ let get_xpn_host ~project () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id project);
            "/getXpnHost";
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_ab5af1eb.Project.jsont) ()
 
 let get_xpn_resources ~project ?filter ?max_results ?order_by ?page_token () =
@@ -133,6 +147,7 @@ let get_xpn_resources ~project ?filter ?max_results ?order_by ?page_token () =
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -168,6 +183,7 @@ let list_xpn_hosts ~project ?filter ?max_results ?order_by ?page_token ~body ()
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_projects.Projects_list_xpn_hosts_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -194,12 +210,15 @@ let move_disk ~project ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_projects.Disk_move_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -218,12 +237,15 @@ let move_instance ~project ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_projects.Instance_move_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -242,12 +264,15 @@ let set_cloud_armor_tier ~project ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_projects.Projects_set_cloud_armor_tier_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -264,12 +289,15 @@ let set_common_instance_metadata ~project ?request_id ~body () =
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:(Gcloud_runtime.Json_body (Schemas_32f3223e.Metadata.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -288,12 +316,15 @@ let set_default_network_tier ~project ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_projects.Projects_set_default_network_tier_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -312,11 +343,14 @@ let set_usage_export_bucket ~project ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_ab5af1eb.Usage_export_location.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()

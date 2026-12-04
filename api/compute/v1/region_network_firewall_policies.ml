@@ -31,12 +31,15 @@ let add_association ~project ~region ~firewall_policy
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_082eca30.Firewall_policy_association.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -66,12 +69,15 @@ let add_rule ~project ~region ~firewall_policy ?max_priority ?min_priority
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_30ca9752.Firewall_policy_rule.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -96,12 +102,15 @@ let clone_rules ~project ~region ~firewall_policy ?request_id
            Gcloud_runtime.Query.opt "sourceFirewallPolicy" Stdlib.Fun.id
              source_firewall_policy;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -120,12 +129,15 @@ let delete ~project ~region ~firewall_policy ?request_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -141,6 +153,7 @@ let get ~project ~region ~firewall_policy () =
            "/firewallPolicies/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id firewall_policy);
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_082eca30.Firewall_policy.jsont) ()
 
 let get_association ~project ~region ~firewall_policy ?name () =
@@ -159,6 +172,7 @@ let get_association ~project ~region ~firewall_policy ?name () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "name" Stdlib.Fun.id name ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json Schemas_082eca30.Firewall_policy_association.jsont)
     ()
@@ -175,6 +189,7 @@ let get_effective_firewalls ~project ~region ~network () =
            "/firewallPolicies/getEffectiveFirewalls";
          ])
     ~query:(Stdlib.List.concat [ [ ("network", Stdlib.Fun.id network) ] ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          Schemas_region_network_firewall_policies
@@ -202,6 +217,7 @@ let get_iam_policy ~project ~region ~resource ?options_requested_policy_version
            Gcloud_runtime.Query.opt "optionsRequestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let get_rule ~project ~region ~firewall_policy ?priority () =
@@ -220,6 +236,7 @@ let get_rule ~project ~region ~firewall_policy ?priority () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "priority" Stdlib.string_of_int priority ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_30ca9752.Firewall_policy_rule.jsont)
     ()
 
@@ -239,12 +256,15 @@ let insert ~project ~region ?request_id ~body () =
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_082eca30.Firewall_policy.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -268,6 +288,7 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -299,12 +320,15 @@ let patch ~project ~region ~firewall_policy ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_082eca30.Firewall_policy.patch_jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -327,12 +351,15 @@ let patch_association ~project ~region ~firewall_policy ?request_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_082eca30.Firewall_policy_association.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -359,12 +386,15 @@ let patch_rule ~project ~region ~firewall_policy ?priority ?request_id ~body ()
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_30ca9752.Firewall_policy_rule.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -387,12 +417,15 @@ let remove_association ~project ~region ~firewall_policy ?name ?request_id () =
            Gcloud_runtime.Query.opt "name" Stdlib.Fun.id name;
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -415,12 +448,15 @@ let remove_rule ~project ~region ~firewall_policy ?priority ?request_id () =
            Gcloud_runtime.Query.opt "priority" Stdlib.string_of_int priority;
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -440,6 +476,7 @@ let set_iam_policy ~project ~region ~resource ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_99686d05.Region_set_policy_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let test_iam_permissions ~project ~region ~resource ~body () =
@@ -458,5 +495,6 @@ let test_iam_permissions ~project ~region ~resource ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

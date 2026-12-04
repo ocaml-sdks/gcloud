@@ -28,6 +28,10 @@ which methods stream.
 - **mTLS endpoints** (and certificate-bound tokens): not supported; the
   endpoints are listed (`mtls_root_url`), not used.
 - **Universe domains** other than `googleapis.com`: offline only.
+- **API versions** (Compute's dated interfaces, `x-goog-api-version`):
+  chosen per call only, not per client; an operation's polls keep the
+  version of the method that started it
+  ([API versions](generated-api.md#api-versions)).
 - **Batch requests** (`batchPath`): not supported (concurrency does the
   same job; a design: `dev/notes/workspace.md`).
 - **Domain-wide delegation** (`~subject`): offline only (a fake token

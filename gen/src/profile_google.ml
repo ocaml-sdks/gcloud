@@ -176,6 +176,15 @@ let docs ?lib o =
           ^ String.concat ", " (List.map code l)
           ^ ".";
         ])
+  @ (match str "x-google-apiVersion" o with
+    | Some v ->
+        [
+          Printf.sprintf
+            "{b API version:} %s, sent as [x-goog-api-version] (a call's \
+             header of that name replaces it)."
+            (code v);
+        ]
+    | None -> [])
   @ (match Profile.member "x-google-pages" o with
     | Some p -> (
         match (str "items" p, str "next" p, str "token" p) with

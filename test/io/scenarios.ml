@@ -897,6 +897,78 @@ module Make (R : RUNNER) = struct
     shown ();
     R.return ()
 
+  (* A method's apiVersion (Compute's 2026-11-01): x-goog-api-version on
+     its request, its next pages and its operation's polls, once; a call's
+     header of that name (with_headers, the runner's ?headers), in any case,
+     replaces it, without reaching the polls. *)
+  let api_versions server client =
+    pr "== api versions (Compute: x-goog-api-version)";
+    let shown () =
+      List.iter
+        (fun (r : F.request) ->
+          pr "  > %s %s: x-goog-api-version [%s]" r.meth
+            (pct_decode (path_of r.target))
+            (String.concat "; "
+               (List.filter_map
+                  (fun (k, v) ->
+                    if k = "x-goog-api-version" then Some v else None)
+                  r.headers)))
+        (F.requests server);
+      F.clear server
+    in
+    F.set_handler server (fun (r : F.request) ->
+        match List.assoc_opt "pageToken" (query_of r.target) with
+        | Some _ -> F.json {|{"items":[{"name":"b"}]}|}
+        | None when String.ends_with ~suffix:"/zones" (path_of r.target) ->
+            F.json {|{"items":[{"name":"a"}],"nextPageToken":"t"}|}
+        | None -> F.json {|{"name":"z"}|});
+    let get = C.Zones.get ~project:"p" ~zone:"z" () in
+    let* _ = R.run client get in
+    let* _ =
+      R.run client (G.with_headers [ ("X-Goog-Api-Version", "2026-09-01") ] get)
+    in
+    let* _ = R.run_with ~headers:[ ("X-GOOG-API-VERSION", "v1") ] client get in
+    let* _ =
+      R.run_with
+        ~headers:[ ("x-goog-api-version", "v1") ]
+        client
+        (G.with_headers [ ("X-Goog-Api-Version", "2026-09-01") ] get)
+    in
+    pr "zones.get: as generated, with_headers, ?headers, both";
+    shown ();
+    let* l = R.all client (C.Zones.list ~project:"p" ()) in
+    pr "zones.list, two pages: %s"
+      (String.concat " "
+         (List.map (fun (z : C.Zone.t) -> Option.value ~default:"?" z.name) l));
+    shown ();
+    let self =
+      "https://www.googleapis.com/compute/v1/projects/p/zones/z/operations/op-4"
+    in
+    let n = counter () in
+    F.set_handler server (fun _ ->
+        F.json
+          (Printf.sprintf
+             {|{"kind":"compute#operation","name":"op-4","status":"%s","selfLink":"%s"}|}
+             (match next n with 0 -> "PENDING" | 1 -> "RUNNING" | _ -> "DONE")
+             self));
+    let insert =
+      C.Instances.insert ~project:"p" ~zone:"z"
+        ~body:(C.Instance.make ~name:"i" ())
+        ()
+    in
+    let wait op =
+      let* o = R.run client op in
+      let* (o : C.Operation.t) = R.wait ~backoff:fast client o in
+      pr "instances.insert, wait: %s"
+        (Option.fold ~none:"?" ~some:C.Operation_status.to_string o.status);
+      shown ();
+      R.return ()
+    in
+    let* () = wait insert in
+    Atomic.set n 0;
+    pr "the insert with version v1 (its polls keep the method's):";
+    wait (G.with_headers [ ("x-goog-api-version", "v1") ] insert)
+
   (* Client.project, without credentials: the explicit one, the
      environment's, the quota project. *)
   let projects () =
@@ -921,6 +993,7 @@ module Make (R : RUNNER) = struct
     let client = R.client ~base_url:(F.base_url server) in
     let* () = projects () in
     let* () = per_call server in
+    let* () = api_versions server client in
     let* () = secrets server in
     let* () = plain_http server in
     let* () = pages server client in

@@ -15,6 +15,7 @@ let get ~project ~region () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id region);
            "/snapshotSettings";
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json Schemas_3ab3fd8a.Snapshot_settings_schema.jsont) ()
 
@@ -39,11 +40,14 @@ let patch ~project ~region ?request_id ?update_mask ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_3ab3fd8a.Snapshot_settings_schema.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()

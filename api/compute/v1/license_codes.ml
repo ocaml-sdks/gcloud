@@ -14,6 +14,7 @@ let get ~project ~license_code () =
            "/global/licenseCodes/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id license_code);
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_license_codes.License_code.jsont) ()
 
 let get_iam_policy ~project ~resource ?options_requested_policy_version () =
@@ -33,6 +34,7 @@ let get_iam_policy ~project ~resource ?options_requested_policy_version () =
            Gcloud_runtime.Query.opt "optionsRequestedPolicyVersion"
              Stdlib.string_of_int options_requested_policy_version;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let set_iam_policy ~project ~resource ~body () =
@@ -49,6 +51,7 @@ let set_iam_policy ~project ~resource ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_b58fae60.Global_set_policy_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_ee5a516b.Policy.jsont) ()
 
 let test_iam_permissions ~project ~resource ~body () =
@@ -65,5 +68,6 @@ let test_iam_permissions ~project ~resource ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

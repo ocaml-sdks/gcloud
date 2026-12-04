@@ -311,6 +311,10 @@ whole, after `ABORTED`.
 - GQL: the batches after the first run the query as Datastore parsed it
   (from its answer).
 - Answers' keys carry the project, the database and the namespace.
+- **Billing**: Firestore's free tier (a daily quota of reads, writes and
+  deletes, 1 GiB stored) applies to one database per project, in either
+  mode ([firestore.md](firestore.md)); other databases, named ones
+  included, are billed from their first operation.
 
 ## The generated layer
 

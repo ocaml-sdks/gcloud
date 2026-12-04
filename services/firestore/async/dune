@@ -3,6 +3,7 @@
  (public_name gcloud-services-async.firestore)
  (libraries
   gcloud-services.firestore
+  gcloud-services-async.runner
   gcloud-api-firestore.v1
   gcloud.runtime
   gcloud-async

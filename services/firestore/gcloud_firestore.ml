@@ -1011,12 +1011,7 @@ let is_already_exists = api_status "ALREADY_EXISTS"
 let is_aborted = api_status "ABORTED"
 let is_failed_precondition = api_status "FAILED_PRECONDITION"
 
-module type RUNNER = sig
-  include G.RUNNER
-
-  val default_project : client -> string option io
-  val on_failure : (unit -> 'a io) -> (exn -> unit io) -> 'a io
-end
+module type RUNNER = Gcloud_services_runner.RUNNER
 
 type transaction_mode = Optimistic | Pessimistic
 
@@ -1185,14 +1180,13 @@ module type S = sig
   end
 end
 
-let rng = lazy (Random.State.make_self_init ())
-
 module Make (R : RUNNER) = struct
   type 'a io = 'a R.io
   type client = R.client
 
   module D = V1.Projects.Databases.Documents
   module H = G.Helpers (R)
+  module T = Gcloud_services_runner.Transaction (R)
 
   let ( let* ) = R.bind
   let guard f = match f () with v -> R.return v | exception e -> R.fail e
@@ -1616,41 +1610,31 @@ module Make (R : RUNNER) = struct
     in
     R.return r.transaction
 
-  (* Best effort (a transaction not rolled back expires); bounded, as it
-     runs protected from cancellation. *)
-  let rollback t =
-    R.catch
-      (fun () ->
-        R.run ~timeout:10. ~idempotent:true t.client
-          (D.rollback ~database:(database_name t.db)
-             ~body:(V1.Rollback_request.make ~transaction:t.id ())
-             ()))
-      (fun _ -> R.return ())
-
-  let default_backoff =
-    { G.Operation.initial = 1.; multiplier = 2.; max_delay = 30. }
-
-  let delay (b : G.Operation.backoff) attempt =
-    let d =
-      Float.min b.max_delay (b.initial *. (b.multiplier ** float (attempt - 1)))
+  (* Best effort (a transaction not rolled back expires; its failure is
+     ignored); bounded, as it runs protected from cancellation. *)
+  let rollback client db id =
+    let* _ =
+      R.run ~timeout:10. ~idempotent:true client
+        (D.rollback ~database:(database_name db)
+           ~body:(V1.Rollback_request.make ~transaction:id ())
+           ())
     in
-    Random.State.float (Lazy.force rng) (Float.max 0. d)
+    R.return ()
 
   (* One attempt: begin, [f], commit; rolled back after any failure.
      [began] is told the transaction's id. *)
   let attempt ~began ~read_only client db options f =
-    let* id = begin_ client db options in
-    began id;
-    let t = { client; db; id; read_only; writes = [] } in
-    R.on_failure
-      (fun () ->
+    T.attempt
+      ~begin_:(fun () -> begin_ client db options)
+      ~began ~rollback:(rollback client db)
+      (fun id ->
+        let t = { client; db; id; read_only; writes = [] } in
         let* v = f t in
         let* _ = commit_raw ~transaction:id client db (List.rev t.writes) in
         R.return v)
-      (fun _ -> rollback t)
 
-  let run_transaction ?(max_attempts = 5) ?(backoff = default_backoff) ?mode
-      client db f =
+  let run_transaction ?(max_attempts = 5)
+      ?(backoff = Gcloud_services_runner.default_backoff) ?mode client db f =
     let concurrency_mode : V1.Read_write_concurrency_mode.t option =
       match mode with
       | None -> None
@@ -1666,23 +1650,9 @@ module Make (R : RUNNER) = struct
     in
     (* [previous]: the id of the last transaction begun, which the next one
        names (Go's client does the same). *)
-    let rec go n previous =
-      let last = ref previous in
-      R.catch
-        (fun () ->
-          attempt
-            ~began:(fun id -> last := Some id)
-            ~read_only:false client db (options previous) f)
-        (fun e ->
-          if is_aborted e && n < max_attempts then
-            let* () = R.sleep client (delay backoff n) in
-            go (n + 1) !last
-          else R.fail e)
-    in
-    if max_attempts < 1 then
-      R.fail
-        (Invalid_argument "Gcloud_firestore.run_transaction: max_attempts < 1")
-    else go 1 None
+    T.run ~name:"Gcloud_firestore.run_transaction" ~max_attempts ~backoff
+      ~retry:is_aborted client (fun ~previous ~began ->
+        attempt ~began ~read_only:false client db (options previous) f)
 
   let run_read_only ?read_time client db f =
     let options =

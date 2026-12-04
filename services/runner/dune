@@ -1,0 +1,8 @@
+; What the service layers with transactions (Firestore, Datastore) need
+; from a runner, and the transaction retry loop they share; the runners
+; in lwt/, eio/, async/.
+
+(library
+ (name gcloud_services_runner)
+ (public_name gcloud-services.runner)
+ (libraries gcloud.runtime))

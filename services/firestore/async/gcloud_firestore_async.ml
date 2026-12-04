@@ -1,17 +1,5 @@
 open Async_kernel
-
-module Runner = struct
-  include Gcloud_async.Runner
-
-  let on_failure f cleanup =
-    catch f (fun e ->
-        bind
-          (catch (fun () -> cleanup e) (fun _ -> return ()))
-          (fun () -> fail e))
-
-  let default_project = Gcloud_async.Client.project
-end
-
+module Runner = Gcloud_services_runner_async
 include Gcloud_firestore.Make (Runner)
 
 let documents ?page_size ?mask ?read_time ?show_missing client c =

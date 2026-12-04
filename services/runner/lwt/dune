@@ -1,0 +1,4 @@
+(library
+ (name gcloud_services_runner_lwt)
+ (public_name gcloud-services-lwt.runner)
+ (libraries gcloud-services.runner gcloud.runtime gcloud-lwt lwt))

@@ -589,7 +589,7 @@ module type S = sig
 
   val exchange_code :
     http -> Consent.session -> Consent.code -> (Consent.grant, error) result io
-  (** The authorization code of a consent ({!Consent.handle}) exchanged for
+  (** The authorization code of a consent ({!Gcloud_auth.Consent.handle}) exchanged for
       tokens at {!Gcloud_auth.oauth_token_url} ([grant_type=
       authorization_code], with the client id and secret, the redirect URI
       and the PKCE verifier). A response without [refresh_token] is an

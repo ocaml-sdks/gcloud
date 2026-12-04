@@ -1,0 +1,4 @@
+(library
+ (name gcloud_services_runner_async)
+ (public_name gcloud-services-async.runner)
+ (libraries gcloud-services.runner gcloud.runtime gcloud-async async_kernel))

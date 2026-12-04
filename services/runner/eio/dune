@@ -1,0 +1,4 @@
+(library
+ (name gcloud_services_runner_eio)
+ (public_name gcloud-services-eio.runner)
+ (libraries gcloud-services.runner gcloud.runtime gcloud-eio eio))

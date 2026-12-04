@@ -3,6 +3,7 @@
  (public_name gcloud-services-lwt.firestore)
  (libraries
   gcloud-services.firestore
+  gcloud-services-lwt.runner
   gcloud-api-firestore.v1
   gcloud.runtime
   gcloud-lwt

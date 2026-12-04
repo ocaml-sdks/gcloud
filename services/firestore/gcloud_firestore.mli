@@ -459,20 +459,11 @@ val is_failed_precondition : exn -> bool
 
 (** {1 Runners} *)
 
+module type RUNNER = Gcloud_services_runner.RUNNER
 (** What the layer needs from a runner: [Gcloud_lwt.Runner] and the like,
     the client's default project, and a way to clean up after a failure
-    whatever it is, cancellation included. *)
-module type RUNNER = sig
-  include Gcloud_runtime.RUNNER
-
-  val default_project : client -> string option io
-
-  val on_failure : (unit -> 'a io) -> (exn -> unit io) -> 'a io
-  (** [on_failure f cleanup]: [f ()]; if it fails (or, with Eio, is
-      cancelled; with Lwt, its promise is cancelled), [cleanup e] runs
-      (protected from the cancellation, its own failure ignored) before the
-      failure goes on. *)
-end
+    whatever it is, cancellation included
+    ({!Gcloud_services_runner.RUNNER}). *)
 
 type transaction_mode =
   | Optimistic

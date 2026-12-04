@@ -3,6 +3,7 @@
  (public_name gcloud-services-eio.firestore)
  (libraries
   gcloud-services.firestore
+  gcloud-services-eio.runner
   gcloud-api-firestore.v1
   gcloud.runtime
   gcloud-eio

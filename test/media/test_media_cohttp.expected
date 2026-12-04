@@ -191,3 +191,8 @@ hello\r\n
   missing: HTTP 404 (No such object)
   GET /storage/v1/b/b/o/empty?alt=media (0 bytes)
   GET /storage/v1/b/b/o/missing?alt=media (0 bytes)
+== token and quota project on session requests
+  base URL overridden: POST:[Bearer provided-token][quota-p] PUT:[-][-]
+  session on the API's host: POST:[Bearer provided-token][quota-p] PUT:[Bearer provided-token][quota-p]
+  a static token, base URL overridden: POST:[Bearer static-token][quota-s] PUT:[-][-]
+  a static token, session on the API's host: POST:[Bearer static-token][quota-s] PUT:[Bearer static-token][quota-s]

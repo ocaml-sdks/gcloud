@@ -20,7 +20,9 @@
   fake_server
   gcloud.runtime
   gcloud.auth
+  gcloud.media
   gcloud-auth-service-account
+  jsont
   unix))
 
 (test
@@ -61,4 +63,5 @@
   gcloud.runtime
   gcloud-async
   async_kernel
-  async_unix))
+  async_unix
+  core))

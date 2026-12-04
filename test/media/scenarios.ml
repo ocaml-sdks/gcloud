@@ -7,10 +7,15 @@ module type RUNNER = sig
 
   val client :
     ?auth:Gcloud_runtime.auth ->
+    ?quota_project:string ->
     ?base_url:string ->
     ?log:(Openapi_runner.Log.event -> unit) ->
     unit ->
     client
+
+  val provided : ?base_url:string -> unit -> client
+  (** A client of credentials (a provider: [Auth.credentials_provider]) with the token
+      [provided-token] and the quota project [quota-p]. *)
 
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
@@ -548,12 +553,62 @@ module Make (R : RUNNER) = struct
     Fake_gcs.clear server;
     return ()
 
+  (* A provider's token and quota project go to a session URI on the API's
+     own host only (session requests elsewhere are sent with
+     ~credentials:false: neither). After the other tests: the fake's
+     generations stay as they were. *)
+  let provider_credential_tests server =
+    section "token and quota project on session requests";
+    let base = Fake_gcs.base_url server in
+    let u = insert ~name:"cred4" () in
+    let op = Gcloud_media.upload_op u in
+    let own =
+      Gcloud_media.upload ~simple_path:"/upload/storage/v1/b/b/o"
+        ~resumable_path:"/upload/storage/v1/b/b/o"
+        { op with base_url = Some (base ^ "/") }
+    in
+    (* Token and quota project, or neither (~credentials:false). *)
+    let credentials () =
+      let rs = Fake_gcs.requests server in
+      Fake_gcs.clear server;
+      List.map
+        (fun (r : Fake_gcs.request) ->
+          let h k = Option.value ~default:"-" (List.assoc_opt k r.headers) in
+          Printf.sprintf "%s:[%s][%s]" r.meth (h "authorization")
+            (h "x-goog-user-project"))
+        rs
+      |> String.concat " "
+    in
+    let* _ =
+      M.upload ~protocol:`Resumable
+        (R.provided ~base_url:base ())
+        (insert ~name:"cred3" ()) (String "abc")
+    in
+    pr "  base URL overridden: %s" (credentials ());
+    let* _ = M.upload ~protocol:`Resumable (R.provided ()) own (String "abc") in
+    pr "  session on the API's host: %s" (credentials ());
+    let auth = Gcloud_runtime.Bearer "static-token" in
+    let* _ =
+      M.upload ~protocol:`Resumable
+        (R.client ~auth ~quota_project:"quota-s" ~base_url:base ())
+        (insert ~name:"cred5" ()) (String "abc")
+    in
+    pr "  a static token, base URL overridden: %s" (credentials ());
+    let* _ =
+      M.upload ~protocol:`Resumable
+        (R.client ~auth ~quota_project:"quota-s" ())
+        own (String "abc")
+    in
+    pr "  a static token, session on the API's host: %s" (credentials ());
+    return ()
+
   let main server =
     let c = R.client ~base_url:(Fake_gcs.base_url server) () in
     let* () = session_logs server in
     let* () = upload_tests server c in
     let* () = credential_tests server in
-    download_tests server c
+    let* () = download_tests server c in
+    provider_credential_tests server
 end
 
 (* Gcloud_media over a runner in memory: a download's response as a

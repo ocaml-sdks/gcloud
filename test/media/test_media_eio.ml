@@ -18,8 +18,16 @@ let () =
             type 'a io = 'a
             type client = Gcloud_eio.Client.t
 
-            let client ?(auth = Gcloud_runtime.Anonymous) ?base_url ?log () =
-              Gcloud_eio.Client.make ?base_url ?log ~timeout:10. ~retry auth
+            let client ?(auth = Gcloud_runtime.Anonymous) ?quota_project
+                ?base_url ?log () =
+              Gcloud_eio.Client.make ?base_url ?quota_project ?log ~timeout:10.
+                ~retry auth conn
+
+            let provided ?base_url () =
+              Gcloud_eio.Client.of_credentials ?base_url ~timeout:10. ~retry
+                (Gcloud_eio.Auth.credentials ~quota_project:"quota-p"
+                   ~now:Unix.gettimeofday ~describe:"test" (fun () ->
+                     Ok { Gcloud_auth.token = "provided-token"; expiry = None }))
                 conn
 
             let return x = x

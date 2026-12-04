@@ -12,3 +12,12 @@ cohttp, consent: messages from no source; 6 events of the runner's log
   request: POST /token grant_type=authorization_code
   request: GET /v1/projects/p/topics/t
   request: POST /token grant_type=refresh_token
+cohttp, provider: messages from no source; 7 events of the runner's log
+  first token: in no message
+  renewed token: in no message
+  request body: in no message
+  response body: in no message
+  events: request GET #1, response #1 401, retry after #1 in 0s, request GET #2, response #2 200, request PATCH #1, response #1 200
+  request: GET /v1/projects/p/topics/t with the first token
+  request: GET /v1/projects/p/topics/t with the renewed token
+  request: PATCH /v1/projects/p/topics/t with the renewed token

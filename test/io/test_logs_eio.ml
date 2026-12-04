@@ -61,3 +61,28 @@ let () =
   Logs_check.report ~labels:Logs_check.consent_labels "eio, consent";
   Logs_check.print_requests server;
   Fake_api.stop server
+
+(* A client with a credentials provider, its first token refused with
+   401: neither token in any message or event. *)
+let () =
+  let server = Fake_api.start () in
+  Fake_api.set_handler server Logs_check.provider_handler;
+  let tokens = Logs_check.provider_token () in
+  Eio_main.run (fun env ->
+      let conn =
+        Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+          ()
+      in
+      let c =
+        Gcloud_eio.Client.of_credentials ~base_url:(Fake_api.base_url server)
+          ~log:Logs_check.event
+          (Gcloud_eio.Auth.credentials ~now:Unix.gettimeofday ~describe:"test"
+             tokens)
+          conn
+      in
+      Logs_check.record ~markers:Logs_check.provider_markers ();
+      ignore (Gcloud_eio.run c Logs_check.get);
+      ignore (Gcloud_eio.run c Logs_check.post));
+  Logs_check.report ~labels:Logs_check.provider_labels "eio, provider";
+  Logs_check.print_provider_requests server;
+  Fake_api.stop server

@@ -35,6 +35,33 @@ module S = Auth_scenarios.Make (struct
     with Gcloud_runtime.Error e -> Error e
 
   let all l = Eio.Fiber.List.map (fun f -> f ()) l
+
+  type client = Gcloud_eio.Client.t
+
+  let client ?(retry = Openapi_runner.Retry.none) ?cache c =
+    Gcloud_eio.Client.of_credentials ~retry ?cache c (Option.get !conn)
+
+  let catch f = try Ok (f ()) with Gcloud_runtime.Error e -> Error e
+  let run c op = catch (fun () -> Gcloud_eio.run c op)
+  let pages_all c op = catch (fun () -> Gcloud_eio.all c op)
+
+  let pages_fold c op =
+    catch (fun () ->
+        List.rev
+          (Gcloud_eio.fold_pages c
+             (fun acc (p : _ Gcloud_runtime.Page.t) ->
+               List.rev_append p.items acc)
+             [] op))
+
+  let pages_items c op = catch (fun () -> List.of_seq (Gcloud_eio.items c op))
+
+  let download c d =
+    catch (fun () -> snd (Gcloud_eio.Media.download_string c d))
+
+  let upload ?protocol c u s =
+    catch (fun () -> Gcloud_eio.Media.upload ?protocol c u (String s))
+
+  let sleep d = Eio_unix.sleep d
 end)
 
 (* A refresh cancelled midway: the caller waiting behind it refreshes in
@@ -78,6 +105,59 @@ let cancellation () =
         (show (Gcloud_eio.Auth.token c))
         !calls)
 
+(* Calls cancelled while the provider refreshes the token: the one that
+   started the refresh (its refresh is cancelled with it: the next call
+   refreshes again), then one waiting for it (the refresh goes on). A
+   cancelled call sends nothing. *)
+let cancelled_calls server =
+  print_endline "== Eio: calls cancelled during a refresh";
+  let base = "http://" ^ Fake_server.address server in
+  Fake_server.set_handler server (fun r ->
+      {
+        status = 200;
+        headers = [];
+        body =
+          "ok with "
+          ^ Option.value ~default:"-" (Fake_server.header r "authorization");
+      });
+  let case what ~cancel_first =
+    Fake_server.clear server;
+    let n = ref 0 in
+    let c =
+      Gcloud_eio.Auth.credentials ~now:Unix.gettimeofday ~describe:"test"
+        (fun () ->
+          incr n;
+          let t = Printf.sprintf "t%d" !n in
+          Eio_unix.sleep 0.3;
+          Ok { Gcloud_auth.token = t; expiry = None })
+    in
+    let client = Gcloud_eio.Client.of_credentials c (Option.get !conn) in
+    let call () =
+      Gcloud_eio.run client
+        (Gcloud_runtime.make ~meth:`GET ~base_url:base ~path:"/api"
+           ~response:Gcloud_runtime.Text ())
+    in
+    let cancelled f =
+      Eio.Fiber.first f (fun () ->
+          Eio_unix.sleep 0.1;
+          "cancelled")
+    in
+    let a, b =
+      if cancel_first then
+        let a = cancelled call in
+        (a, call ())
+      else
+        Eio.Fiber.pair call (fun () ->
+            Eio_unix.sleep 0.05;
+            cancelled call)
+    in
+    Printf.printf "%s: first %s; second %s; refreshes: %d; API requests: %d\n"
+      what a b !n
+      (List.length (Fake_server.requests server))
+  in
+  case "the refreshing call cancelled" ~cancel_first:true;
+  case "the waiting call cancelled" ~cancel_first:false
+
 let () =
   let server = Fake_server.start () in
   Eio_main.run (fun env ->
@@ -86,5 +166,6 @@ let () =
           (Gcloud_eio.conn ~net:(Eio.Stdenv.net env)
              ~clock:(Eio.Stdenv.clock env) ());
       S.main server;
-      cancellation ());
+      cancellation ();
+      cancelled_calls server);
   Fake_server.stop server

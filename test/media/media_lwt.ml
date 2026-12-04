@@ -7,8 +7,17 @@ module S = Scenarios.Make (struct
   type 'a io = 'a Lwt.t
   type client = Gcloud_lwt.Client.t
 
-  let client ?(auth = Gcloud_runtime.Anonymous) ?base_url ?log () =
-    Gcloud_lwt.Client.make ?base_url ?log ~timeout:10. ~retry auth
+  let client ?(auth = Gcloud_runtime.Anonymous) ?quota_project ?base_url ?log ()
+      =
+    Gcloud_lwt.Client.make ?base_url ?quota_project ?log ~timeout:10. ~retry
+      auth
+
+  let provided ?base_url () =
+    Gcloud_lwt.Client.of_credentials ?base_url ~timeout:10. ~retry
+      (Gcloud_lwt.Auth.credentials ~quota_project:"quota-p"
+         ~now:Unix.gettimeofday ~describe:"test" (fun () ->
+           Lwt.return
+             (Ok { Gcloud_auth.token = "provided-token"; expiry = None })))
 
   let return = Lwt.return
   let bind = Lwt.bind

@@ -23,6 +23,53 @@ module type RUNNER = sig
   (** [POST base/api] with this body. *)
 
   val all : (unit -> 'a Io.t) list -> 'a list Io.t
+
+  (** {2 The runner's client with credentials (a provider)}
+
+      Each function gives [Error e] for [Gcloud_runtime.Error e]; any other
+      exception propagates. *)
+
+  type client
+
+  val client :
+    ?retry:Openapi_runner.Retry.t ->
+    ?cache:Openapi_runner.Cache.t ->
+    Auth.credentials ->
+    client
+  (** [of_credentials] (default: no retry). *)
+
+  val run :
+    client -> 'a Gcloud_runtime.op -> ('a, Gcloud_runtime.error) result Io.t
+
+  val pages_all :
+    client ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    ('i list, Gcloud_runtime.error) result Io.t
+
+  val pages_fold :
+    client ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    ('i list, Gcloud_runtime.error) result Io.t
+
+  val pages_items :
+    client ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    ('i list, Gcloud_runtime.error) result Io.t
+
+  val download :
+    client ->
+    Gcloud_media.download ->
+    (string, Gcloud_runtime.error) result Io.t
+  (** [Media.download_string]. *)
+
+  val upload :
+    ?protocol:Gcloud_media.protocol ->
+    client ->
+    'a Gcloud_media.upload ->
+    string ->
+    ('a, Gcloud_runtime.error) result Io.t
+
+  val sleep : float -> unit Io.t
 end
 
 module F = Fake_server
@@ -1837,6 +1884,406 @@ module Make (R : RUNNER) = struct
     F.clear (srv ());
     return ()
 
+  (* The runners' credentials provider (Auth.credentials_provider): asked before each
+     attempt, and again after a 401 with the rejected headers. *)
+
+  type page = { page_items : string list; next : string option }
+
+  let page_codec =
+    Jsont.Object.map ~kind:"page" (fun page_items next -> { page_items; next })
+    |> Jsont.Object.mem "items" (Jsont.list Jsont.string) ~dec_absent:[]
+         ~enc:(fun p -> p.page_items)
+    |> Jsont.Object.opt_mem "nextPageToken" Jsont.string ~enc:(fun p -> p.next)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let pages_op base =
+    Gcloud_runtime.make ~meth:`GET ~base_url:base ~path:"/pages"
+      ~paging:Gcloud_runtime.Page.query
+      ~response:
+        (Json
+           (Gcloud_runtime.Page.jsont
+              ~items:(fun p -> p.page_items)
+              ~next:(fun p -> p.next)
+              page_codec))
+      ()
+
+  let get_op ?(path = "/api") base =
+    Gcloud_runtime.make ~meth:`GET ~base_url:base ~path
+      ~response:Gcloud_runtime.Text ()
+
+  let media_op base =
+    Gcloud_media.download
+      (Gcloud_runtime.make ~meth:`GET ~base_url:base ~path:"/media"
+         ~response:Gcloud_runtime.Raw ())
+
+  let upload_op base =
+    Gcloud_media.upload ~simple_path:"/upload" ~resumable_path:"/upload"
+      (Gcloud_runtime.make ~meth:`POST ~base_url:base ~path:"/object"
+         ~response:Gcloud_runtime.Text ())
+
+  let show_result what show = function
+    | Ok v -> Printf.printf "%s: %s\n" what (show v)
+    | Error (Gcloud_runtime.Auth e) ->
+        Printf.printf "%s: Auth error: %s\n" what (pp_auth_error e)
+    | Error e ->
+        Printf.printf "%s: error: %s\n" what
+          (scrub (Format.asprintf "%a" Gcloud_runtime.pp_error e))
+
+  (* Counts of token and API requests since the last clear. *)
+  let counts () =
+    let l = F.requests (srv ()) in
+    F.clear (srv ());
+    let tokens =
+      List.length
+        (List.filter (fun (r : F.request) -> r.target = "/oauth2/token") l)
+    in
+    Printf.printf "  token requests: %d; API requests: %d\n" tokens
+      (List.length l - tokens)
+
+  (* The API requests, by method, path and the credentials they carry. *)
+  let api_requests () =
+    let l = F.requests (srv ()) in
+    F.clear (srv ());
+    List.iter
+      (fun (r : F.request) ->
+        if r.target = "/oauth2/token" then print_endline "  > token request"
+        else
+          Printf.printf "  > %s %s [%s] [%s]%s\n" r.meth (scrub r.target)
+            (Option.value ~default:"no authorization"
+               (F.header r "authorization"))
+            (Option.value ~default:"no quota project"
+               (F.header r "x-goog-user-project"))
+            (match F.header r "if-none-match" with
+            | Some e -> " if-none-match: " ^ e
+            | None -> ""))
+      l
+
+  (* The fake's API: pages (the first one moving the clock past the
+     token's expiry when [expire]), media, uploads, and [/api]. *)
+  let api ?(expire = false) ?(bad = []) ?(bad_on = fun _ -> true) next
+      (r : F.request) =
+    let auth = Option.value ~default:"-" (F.header r "authorization") in
+    let path = List.hd (String.split_on_char '?' r.target) in
+    if r.target = "/oauth2/token" then
+      token_json (Printf.sprintf "user-%d" (next ()))
+    else if List.mem auth bad && bad_on r.target then
+      F.json ~status:401
+        {|{"error":{"code":401,"message":"Request had invalid authentication credentials.","status":"UNAUTHENTICATED"}}|}
+    else
+      match path with
+      | "/pages" ->
+          if String.ends_with ~suffix:"pageToken=p2" r.target then
+            F.json {|{"items":["c"]}|}
+          else (
+            if expire then clock := t0 +. 4000.;
+            F.json {|{"items":["a","b"],"nextPageToken":"p2"}|})
+      | "/media" -> { F.status = 200; headers = []; body = "media for " ^ auth }
+      | "/upload" when String.ends_with ~suffix:"uploadType=resumable" r.target
+        ->
+          {
+            F.status = 200;
+            headers = [ ("Location", "http://" ^ fake () ^ "/session") ];
+            body = "";
+          }
+      | "/session" | "/upload" ->
+          { F.status = 200; headers = []; body = "stored with " ^ auth }
+      | _ -> { F.status = 200; headers = []; body = "hello " ^ auth }
+
+  let fast_retry =
+    { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
+
+  let provider_calls () =
+    print_endline "== the runners' credentials provider";
+    let base = "http://" ^ fake () in
+    let strings = String.concat " " in
+    print_endline "-- a token expiring between two attempts of a call";
+    clock := t0;
+    let next = counter () and first = ref true in
+    handle (fun r ->
+        if r.target = "/api" && !first then (
+          first := false;
+          (* The backoff outlasts the token. *)
+          clock := t0 +. 4000.;
+          F.json ~status:503 {|{"error":{"code":503,"message":"later"}}|})
+        else api next r);
+    let c =
+      client ~retry:fast_retry (creds (Auth.authorized_user (http ()) user))
+    in
+    let* r = run c (get_op base) in
+    show_result "call" Fun.id r;
+    api_requests ();
+    print_endline "-- pages across a token expiry";
+    let pages what f =
+      clock := t0;
+      handle (api ~expire:true (counter ()));
+      let c = client (creds (Auth.authorized_user (http ()) user)) in
+      let* r = f c (pages_op base) in
+      show_result what strings r;
+      api_requests ();
+      return ()
+    in
+    let* () = pages "all" pages_all in
+    let* () = pages "fold_pages" pages_fold in
+    let* () = pages "items" pages_items in
+    print_endline "-- a 401 on a download, a simple upload, a resumable upload";
+    clock := t0;
+    let with_bad ?bad_on what f =
+      handle (api ?bad_on ~bad:[ "Bearer user-1" ] (counter ()));
+      let c =
+        client
+          (creds ~quota_project:"quota-p" (Auth.authorized_user (http ()) user))
+      in
+      let* r = f c in
+      show_result what Fun.id r;
+      api_requests ();
+      return ()
+    in
+    let* () = with_bad "download" (fun c -> download c (media_op base)) in
+    let* () =
+      with_bad "simple upload" (fun c ->
+          upload ~protocol:`Simple c (upload_op base) "data")
+    in
+    let* () =
+      (* The session's start accepted with user-1, its chunk not: the
+         exchange renews the token. *)
+      with_bad
+        ~bad_on:(fun t -> t = "/session")
+        "resumable upload"
+        (fun c -> upload ~protocol:`Resumable c (upload_op base) "data")
+    in
+    print_endline "-- a renewed token and the response cache";
+    clock := t0;
+    let next = counter () in
+    handle (fun r ->
+        if r.target = "/oauth2/token" then
+          token_json (Printf.sprintf "user-%d" (next ()))
+        else
+          match F.header r "if-none-match" with
+          | Some "\"e1\"" ->
+              { F.status = 304; headers = [ ("ETag", "\"e1\"") ]; body = "" }
+          | _ ->
+              {
+                F.status = 200;
+                headers = [ ("ETag", "\"e1\"") ];
+                body =
+                  "fresh for "
+                  ^ Option.value ~default:"-" (F.header r "authorization");
+              });
+    let c =
+      client
+        ~cache:(Openapi_runner.Cache.lru ())
+        (creds (Auth.authorized_user (http ()) user))
+    in
+    let* a = run c (get_op base) in
+    let* b = run c (get_op base) in
+    clock := t0 +. 4000.;
+    let* d = run c (get_op base) in
+    show_result "first" Fun.id a;
+    show_result "again (304)" Fun.id b;
+    show_result "after the renewal" Fun.id d;
+    api_requests ();
+    print_endline "-- plain http to another machine: refused before any token";
+    handle (api (counter ()));
+    let c = client (creds (Auth.authorized_user (http ()) user)) in
+    let* r =
+      Io.catch
+        (fun () ->
+          let* r = run c (get_op "http://192.0.2.1") in
+          return (match r with Ok _ -> "sent" | Error _ -> "error"))
+        (function
+          | Invalid_argument m ->
+              (* Without the runner's name. *)
+              let m =
+                match String.index_opt m ':' with
+                | Some i -> String.sub m (i + 2) (String.length m - i - 2)
+                | None -> m
+              in
+              return ("Invalid_argument: " ^ m)
+          | e -> return (Printexc.to_string e))
+    in
+    Printf.printf "call: %s\n" r;
+    counts ();
+    return ()
+
+  let provider_failures () =
+    print_endline "== the provider failing";
+    let base = "http://" ^ fake () in
+    clock := t0;
+    print_endline "-- transient: a token endpoint down once";
+    let h = http () in
+    let h =
+      {
+        h with
+        Auth.send =
+          (fun ?timeout ?attempts:_ r -> h.send ?timeout ~attempts:1 r);
+      }
+    in
+    let next = counter () and down = ref true in
+    handle (fun r ->
+        if r.target = "/oauth2/token" && !down then (
+          down := false;
+          F.json ~status:503 {|{"error":"unavailable"}|})
+        else api next r);
+    let c = client ~retry:fast_retry (creds (Auth.authorized_user h user)) in
+    let* r = run c (get_op base) in
+    show_result "first call (not retried: no attempt made)" Fun.id r;
+    let* r = run c (get_op base) in
+    show_result "second call" Fun.id r;
+    api_requests ();
+    print_endline "-- permanent: the refresh token refused, each entry point";
+    handle (fun r ->
+        if r.target = "/oauth2/token" then
+          oauth_error "invalid_grant" "Bad Request"
+        else api (counter ()) r);
+    let c =
+      client ~retry:fast_retry (creds (Auth.authorized_user (http ()) user))
+    in
+    let strings = String.concat " " in
+    let* r = run c (get_op base) in
+    show_result "run" Fun.id r;
+    let* r = pages_all c (pages_op base) in
+    show_result "all" strings r;
+    let* r = pages_fold c (pages_op base) in
+    show_result "fold_pages" strings r;
+    let* r = pages_items c (pages_op base) in
+    show_result "items" strings r;
+    let* r = download c (media_op base) in
+    show_result "download" Fun.id r;
+    let* r = upload ~protocol:`Simple c (upload_op base) "data" in
+    show_result "simple upload" Fun.id r;
+    let* r = upload ~protocol:`Resumable c (upload_op base) "data" in
+    show_result "resumable upload" Fun.id r;
+    counts ();
+    return ()
+
+  (* Concurrent 401s: one renewal, and a late 401 (with the token renewed
+     since) does not drop the new token. *)
+  let late_401 () =
+    print_endline "== 401s, concurrent and late";
+    clock := t0;
+    let base = "http://" ^ fake () in
+    let slow = F.start () in
+    let next = counter () in
+    handle (api ~bad:[ "Bearer user-1" ] next);
+    F.set_handler slow (fun r ->
+        match F.header r "authorization" with
+        | Some "Bearer user-1" ->
+            (* Answered once the other call has renewed the token. *)
+            Unix.sleepf 0.5;
+            F.json ~status:401 {|{"error":{"code":401,"message":"late"}}|}
+        | a ->
+            {
+              F.status = 200;
+              headers = [];
+              body = "slow, " ^ Option.value ~default:"-" a;
+            });
+    let cr = creds (Auth.authorized_user (http ()) user) in
+    let* _ = Auth.token cr in
+    let c = client cr in
+    let* rs =
+      all
+        [
+          (fun () -> run c (get_op base));
+          (fun () -> run c (get_op ("http://" ^ F.address slow)));
+        ]
+    in
+    List.iteri
+      (fun i r -> show_result (Printf.sprintf "call %d" (i + 1)) Fun.id r)
+      rs;
+    let* t = Auth.token cr in
+    show "  token after" t;
+    let slow_requests = List.length (F.requests slow) in
+    Printf.printf "  requests to the slow host: %d\n" slow_requests;
+    F.stop slow;
+    counts ();
+    print_endline "-- the provider asked with rejected headers, directly";
+    let ask what rejected =
+      let* r =
+        Io.catch
+          (fun () ->
+            let* h = Auth.credentials_provider cr ?rejected () in
+            return
+              (String.concat ", " (List.map (fun (k, v) -> k ^ ": " ^ v) h)))
+          (function
+            | Gcloud_runtime.Error e ->
+                return (Format.asprintf "error %a" Gcloud_runtime.pp_error e)
+            | e -> return (Printexc.to_string e))
+      in
+      Printf.printf "%s: %s\n" what r;
+      return ()
+    in
+    let* () = ask "no rejection" None in
+    let* () =
+      ask "rejected user-1 (renewed since)"
+        (Some [ ("Authorization", "Bearer user-1") ])
+    in
+    let* () =
+      ask "rejected user-2 (the current one)"
+        (Some [ ("authorization", "Bearer user-2") ])
+    in
+    counts ();
+    return ()
+
+  (* A 401 invalidating the token while a refresh is in flight: it waits
+     for that refresh, and none other starts. *)
+  let during_refresh () =
+    print_endline "== a 401 during a refresh";
+    clock := t0;
+    let next = counter () in
+    handle (fun r ->
+        if r.target = "/oauth2/token" then (
+          let n = next () in
+          if n > 1 then Unix.sleepf 0.3;
+          token_json (Printf.sprintf "user-%d" n))
+        else api next r);
+    let c = creds (Auth.authorized_user (http ()) user) in
+    let* _ = Auth.token c in
+    (* Within the margin: the next caller refreshes. *)
+    clock := t0 +. 3500.;
+    let headers = function
+      | Ok h -> String.concat ", " (List.map snd h)
+      | Error e -> "error " ^ e
+    in
+    let catch f =
+      Io.catch
+        (fun () ->
+          let* h = f () in
+          return (Ok h))
+        (fun e -> return (Error (Printexc.to_string e)))
+    in
+    let* rs =
+      all
+        [
+          (fun () ->
+            catch (fun () ->
+                let* t = Auth.token c in
+                match t with
+                | Ok t -> return [ ("Authorization", "Bearer " ^ t.token) ]
+                | Error _ -> return []));
+          (fun () ->
+            let* () = sleep 0.05 in
+            catch (fun () ->
+                Auth.credentials_provider c
+                  ~rejected:[ ("Authorization", "Bearer user-1") ]
+                  ()));
+        ]
+    in
+    List.iteri
+      (fun i r -> Printf.printf "caller %d: %s\n" (i + 1) (headers r))
+      rs;
+    let* () =
+      let* r =
+        catch (fun () ->
+            Auth.credentials_provider c
+              ~rejected:[ ("Authorization", "Bearer user-1") ]
+              ())
+      in
+      Printf.printf "late, rejected user-1: %s\n" (headers r);
+      return ()
+    in
+    counts ();
+    return ()
+
   let main s =
     server := Some s;
     tmp := temp_dir "gcloud-auth-test";
@@ -1850,6 +2297,10 @@ module Make (R : RUNNER) = struct
         user_credentials;
         retry_on_401;
         concurrency;
+        provider_calls;
+        provider_failures;
+        late_401;
+        during_refresh;
         cache;
         metadata;
         user_id_token_and_workforce;

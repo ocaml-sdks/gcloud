@@ -35,6 +35,39 @@ module S = Auth_scenarios.Make (struct
         | Gcloud_runtime.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
 
   let all l = Lwt.all (List.map (fun f -> f ()) l)
+
+  type client = Gcloud_lwt.Client.t
+
+  let client ?(retry = Openapi_runner.Retry.none) ?cache c =
+    Gcloud_lwt.Client.of_credentials ~retry ?cache c
+
+  let catch f =
+    Lwt.catch
+      (fun () -> Lwt.map Result.ok (f ()))
+      (function
+        | Gcloud_runtime.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
+
+  let run c op = catch (fun () -> Gcloud_lwt.run c op)
+  let pages_all c op = catch (fun () -> Gcloud_lwt.all c op)
+
+  let pages_fold c op =
+    catch (fun () ->
+        Lwt.map List.rev
+          (Gcloud_lwt.fold_pages c
+             (fun acc (p : _ Gcloud_runtime.Page.t) ->
+               Lwt.return (List.rev_append p.items acc))
+             [] op))
+
+  let pages_items c op =
+    catch (fun () -> Lwt_seq.to_list (Gcloud_lwt.items c op))
+
+  let download c d =
+    catch (fun () -> Lwt.map snd (Gcloud_lwt.Media.download_string c d))
+
+  let upload ?protocol c u s =
+    catch (fun () -> Gcloud_lwt.Media.upload ?protocol c u (String s))
+
+  let sleep = Lwt_unix.sleep
 end)
 
 (* A caller giving up (cancelling its wait) does not cancel the refresh
@@ -61,7 +94,63 @@ let cancellation () =
         !calls;
       Lwt.return ())
 
+(* Calls cancelled while the provider refreshes the token: the one that
+   started the refresh, then one waiting for it. The refresh goes on for
+   the others; a cancelled call sends nothing. *)
+let cancelled_calls server =
+  print_endline "== Lwt: calls cancelled during a refresh";
+  let base = "http://" ^ Fake_server.address server in
+  Fake_server.set_handler server (fun r ->
+      {
+        status = 200;
+        headers = [];
+        body =
+          "ok with "
+          ^ Option.value ~default:"-" (Fake_server.header r "authorization");
+      });
+  let case what ~cancel_first =
+    Fake_server.clear server;
+    let n = ref 0 in
+    let c =
+      Gcloud_lwt.Auth.credentials ~now:Unix.gettimeofday ~describe:"test"
+        (fun () ->
+          incr n;
+          let t = Printf.sprintf "t%d" !n in
+          Lwt.map
+            (fun () -> Ok { Gcloud_auth.token = t; expiry = None })
+            (Lwt_unix.sleep 0.3))
+    in
+    let client = Gcloud_lwt.Client.of_credentials c in
+    let call () =
+      Gcloud_lwt.run client
+        (Gcloud_runtime.make ~meth:`GET ~base_url:base ~path:"/api"
+           ~response:Gcloud_runtime.Text ())
+    in
+    let first = call () in
+    Lwt.bind (Lwt_unix.sleep 0.05) (fun () ->
+        let second = call () in
+        Lwt.cancel (if cancel_first then first else second);
+        let show p =
+          Lwt.catch
+            (fun () -> p)
+            (function
+              | Lwt.Canceled -> Lwt.return "cancelled" | e -> Lwt.fail e)
+        in
+        Lwt.bind (show first) (fun a ->
+            Lwt.map
+              (fun b ->
+                Printf.printf
+                  "%s: first %s; second %s; refreshes: %d; API requests: %d\n"
+                  what a b !n
+                  (List.length (Fake_server.requests server)))
+              (show second)))
+  in
+  Lwt.bind (case "the refreshing call cancelled" ~cancel_first:true) (fun () ->
+      case "the waiting call cancelled" ~cancel_first:false)
+
 let () =
   let server = Fake_server.start () in
-  Lwt_main.run (Lwt.bind (S.main server) cancellation);
+  Lwt_main.run
+    (Lwt.bind (S.main server) (fun () ->
+         Lwt.bind (cancellation ()) (fun () -> cancelled_calls server)));
   Fake_server.stop server

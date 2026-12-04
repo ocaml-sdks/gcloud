@@ -82,18 +82,20 @@ jobs:
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: opam install --with-test ./*.opam
       - run: opam install openapi-lwt-curl logs
+      # Outside the checkout, opam does not find setup-ocaml's local
+      # switch: it is named.
       - run: |
           cp -r examples "$RUNNER_TEMP/examples"
           cd "$RUNNER_TEMP/examples"
-          opam exec -- dune build
+          opam exec --switch="$GITHUB_WORKSPACE" -- dune build
       # A binding generated in a user's project by the installed gcloud-gen,
       # from a fetched document: dune.inc as committed.
       - run: |
           cp -r examples/generate_api "$RUNNER_TEMP/generate_api"
           cd "$RUNNER_TEMP/generate_api/serviceusage"
-          opam exec -- gcloud-gen-fetch serviceusage v1
+          opam exec --switch="$GITHUB_WORKSPACE" -- gcloud-gen-fetch serviceusage v1
           cd ..
-          opam exec -- dune build @serviceusage/regen ./main.exe
+          opam exec --switch="$GITHUB_WORKSPACE" -- dune build @serviceusage/regen ./main.exe
 
   opam-alone:
     # Each package installed alone in a switch of its own, with only what

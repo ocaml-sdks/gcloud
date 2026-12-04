@@ -120,7 +120,7 @@ API is a new constructor.
 | `google-fieldmask` | `string list` (`updateMask`) |
 | `int64`, `uint64` | `int64` (strings on the wire) |
 | `uint32` | `Gcloud_runtime.Uint32.t` in records, `int` for parameters |
-| `byte` | decoded bytes, a `string` |
+| `byte` | decoded bytes, a `string` (sent in base64; base64url where the API's documentation says so, as Gmail's `raw`; read in either alphabet) |
 | `any`, `google.protobuf.Struct` | `Jsont.json` |
 
 A malformed value fails decoding; a value read back is the same instant or
@@ -155,6 +155,23 @@ let topics client ~project =
          (Gcloud_pubsub_v1.Projects.Topics.list ~project ()))
   in
   Lwt.return all
+```
+
+The standard parameter `fields` asks for a partial response
+(`Gcloud_runtime.with_fields`; members left out read as absent, or zero
+for plain members). On a list, `Page.with_fields` keeps `nextPageToken`
+in the mask: without it, a list stops after its first page. Some APIs
+answer few members unless asked (Drive's `files.list`: `id`, `name`,
+`mimeType` and `kind`).
+
+<!-- example: generated_api.ml fields -->
+```ocaml
+(* A partial response: the names only (labels and the rest read as
+   absent), nextPageToken kept in the mask for the pages. *)
+let topic_names client ~project =
+  Gcloud_lwt.all client
+    (Gcloud_runtime.Page.with_fields "topics(name)"
+       (Gcloud_pubsub_v1.Projects.Topics.list ~project ()))
 ```
 
 Where Discovery does not say which member holds the items, `gen/pages.json`

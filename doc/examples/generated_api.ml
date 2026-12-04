@@ -67,6 +67,15 @@ module Pages = struct
     in
     Lwt.return all
   (* END pages *)
+
+  (* BEGIN fields *)
+  (* A partial response: the names only (labels and the rest read as
+     absent), nextPageToken kept in the mask for the pages. *)
+  let topic_names client ~project =
+    Gcloud_lwt.all client
+      (Gcloud_runtime.Page.with_fields "topics(name)"
+         (Gcloud_pubsub_v1.Projects.Topics.list ~project ()))
+  (* END fields *)
 end
 
 module Operations = struct

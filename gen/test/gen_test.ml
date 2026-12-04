@@ -307,6 +307,20 @@ let () =
     {|{"name":"n","count":2,"port":3000000000,"size":"3","ratio":0.5,"enabled":true,"blob":"AAE=","state":"ON","severity":"ERROR","tags":["t"],"kinds":["BIG"],"labels":{"k":"v"},"items":[{"name":"i"}]}|};
   print_endline "unknown enum values:";
   decode {|{"state":"DIMMED","severity":"FATAL","kinds":["HUGE"]}|};
+  (* Doubles as proto3 JSON has them: NaN and the infinities as the
+     strings "NaN", "Infinity", "-Infinity" (not null), numbers also
+     read from decimal strings. *)
+  print_endline "doubles:";
+  List.iter
+    (fun r -> decode (Printf.sprintf {|{"ratio":%s}|} r))
+    [ {|"NaN"|}; {|"Infinity"|}; {|"-Infinity"|}; {|"2.5"|}; "1e300"; "-0.25" ];
+  roundtrip "a double option" Ex.Item.jsont {|{"ratio":"-Infinity"}|};
+  roundtrip "a double option, NaN" Ex.Item.jsont {|{"ratio":"NaN"}|};
+  roundtrip "a double, not a number" Ex.Item.jsont {|{"ratio":"nan?"}|};
+  print_endline
+    (Result.get_ok
+       (Jsont_bytesrw.encode_string Ex.Presence.jsont
+          (Ex.Presence.make ~ratio:Float.infinity ())));
   print_endline "make, zero values given or not:";
   List.iter
     (fun p ->

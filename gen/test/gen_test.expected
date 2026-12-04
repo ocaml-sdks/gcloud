@@ -347,6 +347,23 @@ name "n", count 2, size 3, ratio 0.5, enabled true, blob "\000\001", state ON, s
 unknown enum values:
 name "", count 0, size 0, ratio 0, enabled false, blob "", state Other DIMMED, severity Other FATAL, mode None, tags 0, kinds 1, labels 0, items 0, note None, limit None, port 0
   encoded: {"state":"DIMMED","severity":"FATAL","kinds":["HUGE"]}
+doubles:
+name "", count 0, size 0, ratio nan, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None, port 0
+  encoded: {"ratio":"NaN"}
+name "", count 0, size 0, ratio inf, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None, port 0
+  encoded: {"ratio":"Infinity"}
+name "", count 0, size 0, ratio -inf, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None, port 0
+  encoded: {"ratio":"-Infinity"}
+name "", count 0, size 0, ratio 2.5, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None, port 0
+  encoded: {"ratio":2.5}
+name "", count 0, size 0, ratio 1e+300, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None, port 0
+  encoded: {"ratio":1.0000000000000001e+300}
+name "", count 0, size 0, ratio -0.25, enabled false, blob "", state STATE_UNSPECIFIED, severity DEFAULT, mode None, tags 0, kinds 0, labels 0, items 0, note None, limit None, port 0
+  encoded: {"ratio":-0.25}
+a double option: {"ratio":"-Infinity"}
+a double option, NaN: {"ratio":"NaN"}
+a double, not a number: decode error: "nan?" is not a double (a number, NaN, Infinity or -Infinity) (at .ratio)
+{"ratio":"Infinity"}
 make, zero values given or not:
 {}
 {}

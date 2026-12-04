@@ -40,7 +40,7 @@ absent as the zero value or empty. A field with presence (`optional` scalar or e
   - **Check on every pair:** `array`↔repeated, `additionalProperties`↔map, `$ref`/object↔message,
     `string` with enum↔enum, scalar JSON types (int64 as string, wrappers as their scalar,
     Timestamp/Duration/FieldMask as string). **0 mismatches on 13,519 pairs.**
-- **Scripts:** `/home/jerome/tmp/gcloud-scratch/presence/scripts/` (`run.sh` reruns everything;
+- **Scripts:** `~/tmp/gcloud-scratch/presence/scripts/` (`run.sh` reruns everything;
   outputs in `../out/`, the descriptor dumps and per-member records gzipped). The clones and
   `pylib` were deleted; `run.sh` says how to recreate them.
 

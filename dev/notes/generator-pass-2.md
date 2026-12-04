@@ -4,7 +4,7 @@ Branch `generator-pass-2`, from `main` at `4a6ff4e`, `main` merged again
 at `0c81512` (the BigQuery and Logging layers). The problems the three
 first service layers found (`services-{storage,pubsub,secretmanager}.md`,
 "Problems found") and the move to `openapi-gen` `f7cace6`. Run unless it
-says otherwise; live checks in project `project-b50a3004-66ba-4b4d-83b`,
+says otherwise; live checks in project `<test-project>`,
 user credentials.
 
 ## openapi-gen f7cace6

@@ -6,7 +6,7 @@ instances `Gcloud_storage_lwt`, `_eio`, `_async`), guide
 otherwise: offline tests (`test/services/storage`, Lwt with curl, Eio,
 Async: identical outputs), live checks (`checks/services/storage`, the
 three runners, and `js/` under node) in project
-`project-b50a3004-66ba-4b4d-83b` with user credentials.
+`<test-project>` with user credentials.
 
 ## Result
 
@@ -136,7 +136,7 @@ empty bucket deleted plainly, a session cancelled (status then 499):
 all checks passed with the three runners, 0 buckets left; js again:
 all passed. The first round's output (Eio):
 
-`GCLOUD_CHECK_PROJECT=project-b50a3004-66ba-4b4d-83b
+`GCLOUD_CHECK_PROJECT=<test-project>
 _build/default/checks/services/storage/live_{lwt,eio,async}.exe`: the three
 outputs are identical but for the runner's name and the random bucket
 suffix and generations. About 7 MiB stored per run (3 KiB objects, a
@@ -144,7 +144,7 @@ suffix and generations. About 7 MiB stored per run (3 KiB objects, a
 deleted. Eio, bucket suffix and generations masked:
 
 ```
-== eio, project project-b50a3004-66ba-4b4d-83b, bucket gcloud-ocaml-check-svc-st-eio-*
+== eio, project <test-project>, bucket gcloud-ocaml-check-svc-st-eio-*
 == buckets
   created (the name asked): US-EAST1 STANDARD, uniform true, versioning true, soft delete 0s, labels env=test,purpose=gcloud-ocaml-check
   soft delete off: ok

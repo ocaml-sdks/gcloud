@@ -4,7 +4,7 @@ PLAN Phase 4, `services/logging/` (guide: `doc/services/logging.md`). Run
 unless it says otherwise: offline tests (`test/services/logging`: the pure
 part, the `Logs` reporter, and the operations against a fake with Lwt, Eio
 and Async, identical output), live checks (`checks/services/logging`, Lwt
-and Eio, 0 failures each) in project `project-b50a3004-66ba-4b4d-83b`.
+and Eio, 0 failures each) in project `<test-project>`.
 
 ## Shape
 

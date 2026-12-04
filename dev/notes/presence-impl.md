@@ -79,7 +79,7 @@ googleapis checkout and protoc (`grpcio-tools`), adds or replaces the
 whose output is unchanged).
 
 ```sh
-cd /home/jerome/tmp/gcloud-scratch/presence
+cd ~/tmp/gcloud-scratch/presence
 pip install --target pylib grpcio-tools          # protoc and protobuf, 1.86.0 / 7.36.2
 git init clones/cur && git -C clones/cur fetch --depth 1 \
   https://github.com/googleapis/googleapis fc38bc195c0db21fbf363f2b6d824b191e7496d1 \

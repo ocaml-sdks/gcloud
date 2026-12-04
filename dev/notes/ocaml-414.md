@@ -6,7 +6,7 @@ Branch `ocaml-414`, from `main` at `da0c824`. PLAN 6.10's decision of
 `gcloud-services` and `gcloud-services-lwt`; 5.1 for `gcloud-eio`,
 `gcloud-async`, `gcloud-services-eio` and `gcloud-services-async`. Run
 unless it says otherwise; live checks in project
-`project-b50a3004-66ba-4b4d-83b`, user credentials.
+`<test-project>`, user credentials.
 
 ## openapi-gen 2f40a4f
 

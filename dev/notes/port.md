@@ -713,3 +713,34 @@ cross-origin rule and the 401 resend for `run`, `exchange` and
 `download` work as described.
 
 ### Checks
+
+On `bb8f151`, the branch rebased on `d8f019c` (the rebase on `dd2618d`
+brought documentation only: `@doc`, `@fmt` and the documentation's
+`runtest` rules run again, nothing else):
+
+- 5.4, a fresh build directory, cache disabled: `dune build @default
+  @runtest` (59 test outputs, 2:47, dune's peak RSS 422 MB), again with
+  `TERM=dumb` and `--force`; `@doc` (0 warnings); `@fmt`. No file with an
+  escape byte (`test checks doc examples services runtime`).
+- Each package alone (`dune build -p`, against a prefix of openapi-gen's
+  packages, from a `git archive` of the branch): the 24 packages.
+- 4.14.2: the 4.14 set (32 test outputs) and the js_of_ocaml checks
+  (`.bc.js` of `gcloud` and `gcloud-lwt`; `js_of_ocaml-lwt` installed in
+  that switch for it).
+- `gen/gen-api.sh` twice: no difference.
+- The new and timing-sensitive tests 20 times each, 2 at once
+  (`test_auth_{lwt,eio,async}`, `test_logs` with curl, cohttp, Eio and
+  Async, `test_media` with the four, and `test_auth_lwt`, `test_media_lwt`
+  on 4.14): no difference; peak RSS 22 MB (`test_auth_lwt`, `_eio`),
+  42 MB (`_async`), 17 to 36 MB (`test_logs`), 74 to 108 MB
+  (`test_media`).
+- Live, the check project, each check once: `checks/auth` (`auth_check`,
+  `live_lwt`, `live_eio`: a bogus cached token, two provider calls, the
+  second attempt 200), `checks/live` with Eio, `checks/live_api` (Lwt,
+  Eio), `checks/media` (Lwt, Eio), `checks/services/storage` (Lwt, Eio,
+  Async), and BigQuery, Datastore, Firestore, Logging, Pub/Sub, Secret
+  Manager with Lwt and Eio: no failure (Datastore with Lwt run twice: the
+  first run's last step, deleting its database, timed out across a
+  suspend of the machine; the database was deleted). Nothing left
+  (`leftovers.sh`, `gcloud firestore databases list`); no token nor
+  session URI in the logs.

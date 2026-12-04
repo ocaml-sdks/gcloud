@@ -3,6 +3,20 @@ projects/p/databases/(default)
 projects/p/databases/other-db
 database Bad_Id: Invalid_argument: Gcloud_firestore: "Bad_Id" is not a database id ((default), or 4 to 63 of a-z, 0-9 and -, from a letter, not ending with -)
 projects/p/databases/(default)/documents/users/alice | users/alice/posts | users/alice/posts/p1
+project "my-project-1": /v1/projects/my-project-1/databases/(default)/documents/c | /v1/projects/my-project-1/databases/db-1/documents/c
+project "example.com:my-project": /v1/projects/example.com:my-project/databases/(default)/documents/c | /v1/projects/example.com:my-project/databases/db-1/documents/c
+project "123456789012": /v1/projects/123456789012/databases/(default)/documents/c | /v1/projects/123456789012/databases/db-1/documents/c
+project "a?b": Gcloud_firestore: "a?b" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
+project "a#b": Gcloud_firestore: "a#b" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
+project "a%2Fb": Gcloud_firestore: "a%2Fb" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
+project "a b": Gcloud_firestore: "a b" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
+project "a\nb": Gcloud_firestore: "a\nb" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
+project "My-Project": Gcloud_firestore: "My-Project" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
+project "-ab": Gcloud_firestore: "-ab" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
+project "ab-": Gcloud_firestore: "ab-" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
+project ":ab": Gcloud_firestore: ":ab" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
+project "a:b:c": Gcloud_firestore: "a:b:c" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
+project "a.b": Gcloud_firestore: "a.b" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
 == writes
 create: updated 2023-11-14T22:13:22Z, transforms []
 create again: ALREADY_EXISTS

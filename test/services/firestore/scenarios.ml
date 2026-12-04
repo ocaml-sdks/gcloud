@@ -85,6 +85,34 @@ module Make (R : RUNNER) = struct
     let posts = Fs.subcollection alice "posts" in
     pr "%s | %s | %s" (Fs.doc_name alice) (Fs.collection_path posts)
       (Fs.doc_path (Fs.doc posts "p1"));
+    (* Review 4, 3: project ids checked, and encoded in the paths the layer
+       writes. *)
+    List.iter
+      (fun p ->
+        pr "project %S: %s" p
+          (match Fs.database p with
+          | db ->
+              (R.list_documents_op (Fs.collection db "c")).G.path ^ " | "
+              ^ (R.list_documents_op
+                   (Fs.collection (Fs.database ~database:"db-1" p) "c"))
+                  .G.path
+          | exception Invalid_argument m -> m))
+      [
+        "my-project-1";
+        "example.com:my-project";
+        "123456789012";
+        "a?b";
+        "a#b";
+        "a%2Fb";
+        "a b";
+        "a\nb";
+        "My-Project";
+        "-ab";
+        "ab-";
+        ":ab";
+        "a:b:c";
+        "a.b";
+      ];
     pr "== writes";
     let* r =
       R.create c alice

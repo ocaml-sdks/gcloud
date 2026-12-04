@@ -56,10 +56,14 @@ type database = private { project : string; database : string }
 
 val database : ?database:string -> string -> database
 (** [database ~database:"orders" project]; [database] defaults to
-    [(default)]. Raises [Invalid_argument] if the project id is empty, has a
-    [/] or is [.] or [..], or the database id is neither [(default)] nor 4 to
-    63 lowercase letters, digits and hyphens, starting with a letter and
-    not ending with a hyphen. *)
+    [(default)]. Raises [Invalid_argument] unless the project id is made of
+    lowercase letters, digits and hyphens, not starting or ending with a
+    hyphen (Resource Manager's syntax, but for its length and first letter:
+    older ids and project numbers pass), possibly after a domain and a colon
+    ([example.com:name], the legacy domain-scoped ids); or unless the
+    database id is [(default)] or 4 to 63 lowercase letters, digits and
+    hyphens, starting with a letter and not ending with a hyphen. Both are
+    also percent-encoded in the paths the layer writes. *)
 
 val database_name : database -> string
 (** [projects/P/databases/D]. *)

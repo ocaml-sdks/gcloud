@@ -41,3 +41,17 @@
   gcloud-async
   async_kernel
   async_unix))
+
+; Signed URLs written to files, for curl to use (signed_lwt.ml).
+
+(executable
+ (name signed_lwt)
+ (modules signed_lwt)
+ (libraries
+  gcloud-services-lwt.storage
+  gcloud-services.storage
+  gcloud-auth-service-account
+  gcloud-lwt
+  openapi-lwt-curl
+  lwt
+  lwt.unix))

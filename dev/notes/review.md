@@ -632,6 +632,31 @@ stops it; `Consent.start` refuses more `~params`;
 `~scopes` or empty; `of_file`'s `~scopes` before an impersonated file's;
 `gcloud-auth-consent` links `threads.posix`.
 
+Checks, at `6d8c227`:
+
+- OCaml 5.4, a fresh build directory, cache disabled: `@default
+  @runtest` (50 test outputs, 1:42, 409 MB peak), `@doc` (0 warnings),
+  `@fmt`, `opam lint` (34 of 34).
+- Each package alone (`dune build -p`, `@install @runtest`, against
+  openapi-gen `53389ad` installed in a prefix): `gcloud`,
+  `gcloud-auth-service-account`, `gcloud-auth-consent`, the eight APIs
+  of the runners' tests, `gcloud-lwt`, `gcloud-eio`, `gcloud-async`.
+- OCaml 4.14 (`4.14.2` switch): the 30 packages for 4.14,
+  `--only-packages`, `@install @runtest` (28 test outputs).
+- js_of_ocaml: `checks/js` (`smoke`, `gzip`) and
+  `checks/services/storage/js` built; `gcloud.auth` links neither `unix`
+  nor threads.
+- The new and changed tests 20 times each, two at once, under 2 GB:
+  `test_consent`, `test_consent_fds`, `test_auth` and its Lwt, Eio and
+  Async runs. No failure, no difference. Timing assertions, maximum of
+  20 against the limit: the deadline 0.300 s (2 s), a close from another
+  thread 0.216 s (1 s), `load` 0.000 s (0.5 s), `open_browser` 0.053 s
+  (3 s), with a command running on 2.024 s (3 s), the reaping 0.034 s
+  (1 s). Peak RSS: `test_consent` 12 MB, `test_consent_fds` 7 MB, the
+  runners' auth tests 22 to 40 MB.
+- Not checked: macOS (`open`, `accept` on a nonblocking socket, the
+  SIGPIPE mask); the guide's runner examples are compiled, not run.
+
 ## For upstream (openapi-gen): base64 decoding (finding 9)
 
 `Openapi_runtime.base64_decode` (`runtime/openapi_runtime.ml`, 436-456 at

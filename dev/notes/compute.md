@@ -90,11 +90,11 @@ below from the last two runs unless said, the project as `PROJECT`.
 1. **Aggregated lists by pages** repeat every scope on every page (above).
    Not a bug of the pages helper (it gives the bindings of each page, as
    documented); the guide now says to merge by key.
-2. **`returnPartialSuccess`**: the descriptions of the 53
-   `aggregatedList` methods recommend it, but Discovery does not declare
-   it, so there is no `?return_partial_success`. It can be added to the
-   request: `{ op with query = ("returnPartialSuccess", "true") :: op.query }`.
-   Not run live.
+2. **`returnPartialSuccess` and API versions**: the descriptions of 52
+   of the 53 `aggregatedList` methods recommend `returnPartialSuccess`,
+   which the document does not declare. Not a gap of the generator: the
+   document is that of a dated API version, while gcloud's requests get
+   Compute's legacy `v1` ("API versions", below).
 3. **Fingerprints** (`format: byte`: `Instance.fingerprint`,
    `labelFingerprint`, `NetworkInterface.fingerprint`, ...): Compute
    writes them in the URL-safe alphabet (`bsEY83_K7og=`); the codec
@@ -117,7 +117,7 @@ below from the last two runs unless said, the project as `PROJECT`.
    constructors keep the API's spelling). Over the 523 Discovery documents
    of 2026-12-01, 54 schema, member and parameter names change, among
    them `URIs` (`uris`), `CVSSv3` (`cvssv3`), `IaC` (`iac`), `A2ASkill`
-   (`a2a_skill`), and three that read no better: `LfA2aV1*`
+   (`a2a_skill`), and three that read worse (for upstream): `LfA2aV1*`
    (`lfa2a_v1_*`, was `lf_a2a_v1_*`), `XPSTf*Format` (`xpstf_*`, was
    `xps_tf_*`), `sKAdNetwork...` (`s_kad_network`, was `s_k_ad_network`);
    no two names of an object, a method or a schema list became one.
@@ -140,10 +140,99 @@ below from the last two runs unless said, the project as `PROJECT`.
    metrics, all known) or the oneofs met (none in these resources'
    responses).
 
+## API versions (2026-12-05)
+
+Compute has dated API versions since 2026-09-29 (release notes of that
+day: "Interface-based versioning (IBV) for the Compute Engine API is now
+generally available"; "Compute Engine API version `2026-09-01` is now
+generally available. In this version, `aggregatedList` methods return
+partial results by default when a scope is unreachable. The
+`returnPartialSuccess` query parameter is no longer available in
+`aggregatedList` and `list` methods").
+
+- **Selecting one** (Compute's versioning guide and its announcement on
+  Google's blog): per request, the header `X-Goog-Api-Version:
+  YYYY-MM-DD` or the query parameter `$apiVersion`; the base
+  path stays `/compute/v1/`; no project setting. A request with neither
+  gets the legacy `v1` (channel-based versioning), still the default and
+  "fully supported", with no end date announced; there
+  `returnPartialSuccess` exists and is false by default. Stable dated
+  versions come quarterly and have no end of support yet; previews
+  (`-preview`) last a year. Live, the versions accepted:
+  `v1, 2026-12-01-preview, 2026-11-01, 2026-10-01-preview, 2026-09-01`.
+- **Our document is a dated version.** `gen/spec/compute.v1.json`
+  (discovery-artifact-manager `57da9a3`, revision 20261106) is version
+  `2026-11-01` under the name `v1`: `serviceVersion` `2026-11-01`, each
+  of its 1,025 methods with `apiVersion: 2026-11-01`; but for `id` and
+  `version`, it is the document that
+  `compute.googleapis.com/$discovery/rest?version=2026-11-01` serves. It
+  declares no `returnPartialSuccess` (52 `aggregatedList` descriptions
+  still recommend it: stale text); its 71 list responses have
+  `unreachables` ("Output only"), generated as `unreachables : string
+  list option`.
+- **The Discovery service's `v1`** (`www.googleapis.com/discovery/v1/apis/
+  compute/v1/rest`, same revision; what `gcloud-gen-fetch compute v1
+  live` gets, the default being discovery-artifact-manager's) is the
+  legacy `v1`: no `apiVersion`; `returnPartialSuccess` declared on 203
+  methods (120 `list`, 53 `aggregatedList`, 30 other listings); without
+  what `2026-11-01` adds, such as `sslPolicies` and `regionSslPolicies`'
+  `getIamPolicy`, `setIamPolicy`, `testIamPermissions`,
+  `interconnects.setName`, members (`ForwardingRule.IPAddresses`,
+  `BackendService.dynamicForwarding`, `Disk.sourceMachineImage`, ...) and
+  values of 9 enums (`Commitment.type`'s `MEMORY_OPTIMIZED_X5_*`, ...).
+- **gcloud sends no version.** `gen/src` ignores a method's `apiVersion`,
+  so the generated operations reach the legacy `v1` while their types,
+  methods and parameters are `2026-11-01`'s. Google's Go client,
+  generated from the same document, sends `x-goog-api-version:
+  2026-11-01` with every Compute method (`google-api-go-generator/gen.go`:
+  a method's `apiVersion` becomes that header). Of the 23 packaged APIs,
+  only Compute's document has `apiVersion`; of the Discovery service's
+  documents, only Compute's dated ones.
+
+Live (`checks/compute`, "api versions", Lwt and Eio, 0 failures each;
+the whole check, instance included, nothing left):
+`machineTypes.aggregatedList` (`name = e2-micro`, one page):
+
+| request | answer |
+|---|---|
+| as generated (no version) | 130 scopes; members `kind id items selfLink`: no `unreachables` |
+| `returnPartialSuccess=true` | the same |
+| `returnPartialSucces=true` (misspelt) | the same: Compute ignores unknown query parameters |
+| `returnPartialSuccess=maybe` (Eio only) | 400 `INVALID_ARGUMENT`, "Invalid value at 'header.return_partial_success' (TYPE_BOOL), \"maybe\"": the parameter is read |
+| version `2026-09-01` | the same 130 scopes, no `unreachables` |
+| version `2026-09-01`, `returnPartialSuccess=true` | the same: not refused |
+| version `2026-09-01`, `returnPartialSuccess=maybe` (Eio only) | the same 400: still read in that version |
+| version `2026-11-01`, with or without `returnPartialSuccess=true` | the same |
+| version `1999-01-01` | 400 `INVALID_ARGUMENT`, "Invalid API version '1999-01-01' provided. Supported API versions are [...]" |
+
+and `sslPolicies.getIamPolicy` (a method of the dated versions only) on
+a missing policy: without a version, 404 "Method:
+compute.v1.SslPoliciesService.GetPolicy not found for api_version: v1";
+with `2026-11-01`, 404 "The resource ... was not found", the method
+known. So the header is honoured per request; Compute still reads
+`returnPartialSuccess` in version `2026-09-01` (whether it changes
+anything there cannot be seen while every scope answers); the generated
+`unreachables` decodes (absent: no scope unreachable); and a method of
+the document that `v1` lacks fails without the header (one tried, of
+the 7).
+
+**Conclusion.** Nothing to add for `returnPartialSuccess`: the dated
+versions dropped it and make partial results the default. What the SDK
+lacks is the version its document describes. Recommended: the generator
+sends a method's `apiVersion` as `x-goog-api-version` with its
+operation, as Google's Go generator does (for Compute, every operation
+of `gcloud-api-compute.v1`, regenerated). That changes what Compute
+answers to every call (partial aggregated lists by default, the
+document's methods and members), so it needs the Compute check again;
+left for a decision, not done here. Until then, a caller chooses per
+call, `Gcloud_runtime.with_headers [ ("x-goog-api-version", "2026-11-01")
+] op`, or per client (the runners' `~headers`); and on the legacy `v1`,
+partial results with `{ op with query = ("returnPartialSuccess", "true")
+:: op.query }`.
+
 ## Not run live
 
-`Operation.cancel` (Compute has none), `returnPartialSuccess` through
-`op.query`, `requestId` retries, the
+`Operation.cancel` (Compute has none), `requestId` retries, the
 organization operations (`locations/global/operations`, polled with GET),
 regional operations, `setLabels`/`setTags` on instances, Async (the
 generated APIs' checks run with Lwt and Eio).

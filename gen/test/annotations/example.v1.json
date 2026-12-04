@@ -38,8 +38,8 @@
           "items": {"class": "repeated"},
           "note": {"class": "optional"},
           "item": {"class": "message"},
-          "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"},
-          "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
+          "expireTime": {"class": "message", "wkt": "Timestamp"},
+          "ttl": {"class": "message", "wkt": "Duration"},
           "limit": {"class": "message", "wrapper": "Int32Value"},
           "wrong": {"class": "repeated"}
         },

@@ -1,0 +1,268 @@
+{
+ "kind": "discovery#restDescription",
+ "discoveryVersion": "v1",
+ "id": "oneoftest:v1",
+ "name": "oneoftest",
+ "version": "v1",
+ "revision": "20261203",
+ "title": "Oneof Test API",
+ "description": "A synthetic API with proto oneof groups, for the generator test.",
+ "rootUrl": "https://oneoftest.googleapis.com/",
+ "servicePath": "",
+ "schemas": {
+  "Thing": {
+   "id": "Thing",
+   "type": "object",
+   "description": "A thing.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Its name."
+    },
+    "expireTime": {
+     "type": "string",
+     "format": "google-datetime",
+     "description": "When it expires."
+    },
+    "ttl": {
+     "type": "string",
+     "format": "google-duration",
+     "description": "Input only. Its time to live."
+    },
+    "gcsUri": {
+     "type": "string",
+     "description": "A Cloud Storage URI."
+    },
+    "blob": {
+     "$ref": "Blob",
+     "description": "Inline data."
+    },
+    "size": {
+     "type": "string",
+     "format": "int64",
+     "description": "A size."
+    },
+    "maxRetries": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "noRetry": {
+     "type": "boolean"
+    },
+    "nullValue": {
+     "type": "string",
+     "enum": [
+      "NULL_VALUE"
+     ],
+     "enumDescriptions": [
+      "Null value."
+     ]
+    },
+    "stringValue": {
+     "type": "string"
+    },
+    "listValue": {
+     "type": "array",
+     "items": {
+      "type": "any"
+     }
+    },
+    "structValue": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "any"
+     }
+    },
+    "error": {
+     "$ref": "Status"
+    },
+    "response": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "any"
+     }
+    },
+    "byUser": {
+     "type": "string"
+    },
+    "byGroup": {
+     "type": "string",
+     "readOnly": true,
+     "description": "Output only. A group."
+    },
+    "createdBy": {
+     "type": "string",
+     "readOnly": true,
+     "description": "Output only."
+    },
+    "createdFrom": {
+     "type": "string",
+     "readOnly": true,
+     "description": "Output only."
+    },
+    "code": {
+     "type": "string",
+     "enum": [
+      "CODE_UNSPECIFIED",
+      "OK",
+      "FAILED"
+     ],
+     "enumDescriptions": [
+      "Unspecified.",
+      "Fine.",
+      "Failed."
+     ],
+     "description": "An enum alternative."
+    },
+    "detail": {
+     "type": "string"
+    },
+    "onlyOne": {
+     "type": "string",
+     "description": "The only member of its oneof."
+    },
+    "spare": {
+     "type": "string",
+     "description": "A oneof member whose sibling Discovery lacks."
+    },
+    "unannotated": {
+     "type": "string",
+     "description": "No annotation."
+    },
+    "tree": {
+     "$ref": "Node"
+    },
+    "labels": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "Blob": {
+   "id": "Blob",
+   "type": "object",
+   "properties": {
+    "data": {
+     "type": "string",
+     "format": "byte"
+    },
+    "contentType": {
+     "type": "string"
+    }
+   }
+  },
+  "Status": {
+   "id": "Status",
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "Node": {
+   "id": "Node",
+   "type": "object",
+   "description": "A tree: a leaf or a node.",
+   "properties": {
+    "label": {
+     "type": "string"
+    },
+    "leaf": {
+     "type": "string"
+    },
+    "node": {
+     "$ref": "Node"
+    }
+   }
+  },
+  "Empty": {
+   "id": "Empty",
+   "type": "object",
+   "properties": {}
+  }
+ },
+ "resources": {
+  "things": {
+   "methods": {
+    "get": {
+     "id": "oneoftest.things.get",
+     "path": "v1/{+name}",
+     "httpMethod": "GET",
+     "description": "Gets a thing.",
+     "parameters": {
+      "name": {
+       "type": "string",
+       "location": "path",
+       "required": true,
+       "pattern": "^things/[^/]+$"
+      }
+     },
+     "parameterOrder": [
+      "name"
+     ],
+     "response": {
+      "$ref": "Thing"
+     }
+    },
+    "patch": {
+     "id": "oneoftest.things.patch",
+     "path": "v1/{+name}",
+     "httpMethod": "PATCH",
+     "description": "Patches a thing: a merge patch.",
+     "parameters": {
+      "name": {
+       "type": "string",
+       "location": "path",
+       "required": true,
+       "pattern": "^things/[^/]+$"
+      }
+     },
+     "parameterOrder": [
+      "name"
+     ],
+     "response": {
+      "$ref": "Thing"
+     },
+     "request": {
+      "$ref": "Thing"
+     }
+    },
+    "update": {
+     "id": "oneoftest.things.update",
+     "path": "v1/{+name}",
+     "httpMethod": "PATCH",
+     "description": "Updates a thing: the members of updateMask.",
+     "parameters": {
+      "name": {
+       "type": "string",
+       "location": "path",
+       "required": true,
+       "pattern": "^things/[^/]+$"
+      },
+      "updateMask": {
+       "type": "string",
+       "location": "query",
+       "format": "google-fieldmask"
+      }
+     },
+     "parameterOrder": [
+      "name"
+     ],
+     "response": {
+      "$ref": "Thing"
+     },
+     "request": {
+      "$ref": "Thing"
+     }
+    }
+   }
+  }
+ }
+}

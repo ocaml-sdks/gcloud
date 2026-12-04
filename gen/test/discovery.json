@@ -649,12 +649,12 @@
         "expireTime": {
           "type": "string",
           "format": "google-datetime",
-          "description": "In oneof expiration (a Timestamp)."
+          "description": "A Timestamp (oneof groups: gen/test/oneof)."
         },
         "ttl": {
           "type": "string",
           "format": "google-duration",
-          "description": "In oneof expiration (a Duration)."
+          "description": "A Duration."
         },
         "limit": {
           "type": "integer",

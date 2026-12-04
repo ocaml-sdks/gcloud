@@ -124,8 +124,9 @@ and upload = {
 
 (* The proto3 presence of a member matched to a proto field
    (gen/annotations, "presence"): its class (scalar, enum, repeated, map:
-   plain; optional, message, oneof: option), and an enum's value 0. *)
-type presence = { cls : string; zero : string option }
+   plain; optional, message, oneof: option), an enum's value 0, and the
+   group of a oneof member. *)
+type presence = { cls : string; zero : string option; oneof : string option }
 
 (* An endpoint the document lists ([endpoints]): its location, URL, and
    whether it is locational ([L-S.googleapis.com], "Locational Endpoint")
@@ -155,6 +156,8 @@ type t = {
   plain : int;  (** of which plain, by their presence *)
   presence_ignored : (string * string) list;
       (** schema.member, why its annotated presence was not applied *)
+  unions : int * int;
+      (** oneof groups marked as unions ([x-oneof]), and their members *)
 }
 
 let number s =
@@ -501,7 +504,8 @@ let rec schema ~rename (s : json) : json =
              | "enumDescriptions", _ -> [ ("x-enum-descriptions", v) ]
              | "enumDeprecated", _ -> [ ("x-enum-deprecated", v) ]
              | ( ( "type" | "format" | "description" | "enum" | "default"
-                 | "readOnly" | "pattern" | "deprecated" | "x-zero-default" ),
+                 | "readOnly" | "pattern" | "deprecated" | "x-zero-default"
+                 | "x-oneof" | "x-oneof-null" ),
                  _ ) ->
                  [ (k, v) ]
              | k, v -> [ ("x-google-" ^ k, v) ])
@@ -721,7 +725,7 @@ let mark_plain ~presence ~ignored name (original : json) (lifted : json) =
   let plain m p =
     match List.assoc_opt m presence with
     | None -> false
-    | Some { cls; zero } -> (
+    | Some { cls; zero; _ } -> (
         let t = str "type" p in
         let enum =
           match member "enum" p with
@@ -824,6 +828,68 @@ let mark_plain ~presence ~ignored name (original : json) (lifted : json) =
              kv)
     | j -> j )
 
+(* Unions (dev/notes/oneof.md): the members of a schema ([original], as in
+   the document; [lifted], with its inline types out) annotated as
+   alternatives of a proto oneof get [x-oneof] (the group's name) when the
+   group has at least two such members in the document (their shape was
+   checked by the annotation tool: Any and Struct are objects, ListValue an
+   array); a google.protobuf.NullValue alternative (a one-value enum
+   NULL_VALUE in Discovery, sent as null) also [x-oneof-null]. openapi-gen
+   makes each group one field of a variant type. Smaller groups (a
+   single-field oneof, or one whose other alternatives Discovery lacks)
+   stay members of their own. Returns the groups and members marked. *)
+let mark_oneofs ~presence (original : json) (lifted : json) =
+  let props = assoc "properties" original in
+  let alternative m =
+    match List.assoc_opt m presence with
+    | Some { cls = "oneof"; oneof = Some g; _ } -> Some g
+    | _ -> None
+  in
+  let marked =
+    List.filter_map
+      (fun (m, _) -> Option.map (fun g -> (m, g)) (alternative m))
+      props
+  in
+  let groups =
+    List.sort_uniq compare
+      (List.filter
+         (fun g ->
+           List.length (List.filter (fun (_, g') -> g' = g) marked) >= 2)
+         (List.map snd marked))
+  in
+  let marked = List.filter (fun (_, g) -> List.mem g groups) marked in
+  let null p =
+    match member "enum" p with
+    | Some (`List [ `String "NULL_VALUE" ]) -> true
+    | _ -> false
+  in
+  ( (List.length groups, List.length marked),
+    match lifted with
+    | `Assoc kv when marked <> [] ->
+        `Assoc
+          (List.map
+             (function
+               | "properties", `Assoc ps ->
+                   ( "properties",
+                     `Assoc
+                       (List.map
+                          (fun (m, p) ->
+                            match (List.assoc_opt m marked, p) with
+                            | Some g, `Assoc pk ->
+                                ( m,
+                                  `Assoc
+                                    (pk
+                                    @ [ ("x-oneof", `String g) ]
+                                    @
+                                    if null p then
+                                      [ ("x-oneof-null", `Bool true) ]
+                                    else []) )
+                            | _ -> (m, p))
+                          ps) )
+               | kv -> kv)
+             kv)
+    | j -> j )
+
 let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     ?(status_operations = []) ?(operation_names = []) ?(merge_patch = false)
     (doc : json) : t =
@@ -855,6 +921,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     n
   in
   let ignored = ref [] and plain = ref 0 and members = ref 0 in
+  let unions = ref (0, 0) in
   let schemas =
     List.map
       (fun (n, s) ->
@@ -865,6 +932,8 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
         | Some presence ->
             let k, marked = mark_plain ~presence ~ignored n s lifted in
             plain := !plain + k;
+            let (g, m), marked = mark_oneofs ~presence s marked in
+            unions := (fst !unions + g, snd !unions + m);
             (r, marked)
         | None -> (r, lifted))
       originals
@@ -1342,6 +1411,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     members = !members;
     plain = !plain;
     presence_ignored = List.rev !ignored;
+    unions = !unions;
   }
 
 (* The OpenAPI document of a path table of a group (or, without [group],

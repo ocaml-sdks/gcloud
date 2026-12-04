@@ -320,8 +320,8 @@ module Presence : sig
     items : Schemas_88e97f02_2.Item.t list;
     note : string option; (** proto3 optional. *)
     item : Schemas_88e97f02_2.Item.t option; (** An item. *)
-    expire_time : Ptime.t option; (** In oneof expiration (a Timestamp). *)
-    ttl : Ptime.Span.t option; (** In oneof expiration (a Duration). *)
+    expire_time : Ptime.t option; (** A Timestamp (oneof groups: gen/test/oneof). *)
+    ttl : Ptime.Span.t option; (** A Duration. *)
     limit : int option; (** A google.protobuf.Int32Value. *)
     wrong : string option; (** Annotated as repeated: stays an option. *)
     unannotated : string option; (** Not in the annotations: stays an option. *)

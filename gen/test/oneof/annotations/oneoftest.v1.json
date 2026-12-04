@@ -1,0 +1,158 @@
+{
+  "_comment": "Presence of the members of discovery.json (gen/annotations format): oneof groups.",
+  "presence": {
+    "_comment": "Thing: groups of two to four members (timestamps and durations; a string, a message and an int64; zeros; NullValue, string, ListValue and Struct; named result, with error; a read-only alternative; all read-only; an enum and a string), of one member (only_one), and one whose other alternative Discovery lacks (spare); Node: a recursive group.",
+    "googleapis": null,
+    "packages": [
+      "oneoftest.v1"
+    ],
+    "schemas": {
+      "Thing": {
+        "message": "oneoftest.v1.Thing",
+        "members": {
+          "name": {
+            "class": "scalar"
+          },
+          "expireTime": {
+            "class": "oneof",
+            "wkt": "Timestamp",
+            "oneof": "expiration"
+          },
+          "ttl": {
+            "class": "oneof",
+            "wkt": "Duration",
+            "oneof": "expiration"
+          },
+          "gcsUri": {
+            "class": "oneof",
+            "oneof": "source"
+          },
+          "blob": {
+            "class": "oneof",
+            "oneof": "source"
+          },
+          "size": {
+            "class": "oneof",
+            "oneof": "source"
+          },
+          "maxRetries": {
+            "class": "oneof",
+            "oneof": "retries"
+          },
+          "noRetry": {
+            "class": "oneof",
+            "oneof": "retries"
+          },
+          "nullValue": {
+            "class": "oneof",
+            "zero": "NULL_VALUE",
+            "oneof": "kind"
+          },
+          "stringValue": {
+            "class": "oneof",
+            "oneof": "kind"
+          },
+          "listValue": {
+            "class": "oneof",
+            "wkt": "ListValue",
+            "oneof": "kind"
+          },
+          "structValue": {
+            "class": "oneof",
+            "wkt": "Struct",
+            "oneof": "kind"
+          },
+          "error": {
+            "class": "oneof",
+            "oneof": "result"
+          },
+          "response": {
+            "class": "oneof",
+            "wkt": "Any",
+            "oneof": "result"
+          },
+          "byUser": {
+            "class": "oneof",
+            "oneof": "type"
+          },
+          "byGroup": {
+            "class": "oneof",
+            "oneof": "type"
+          },
+          "createdBy": {
+            "class": "oneof",
+            "oneof": "origin"
+          },
+          "createdFrom": {
+            "class": "oneof",
+            "oneof": "origin"
+          },
+          "onlyOne": {
+            "class": "oneof",
+            "oneof": "single"
+          },
+          "spare": {
+            "class": "oneof",
+            "oneof": "partial"
+          },
+          "tree": {
+            "class": "message"
+          },
+          "labels": {
+            "class": "map"
+          },
+          "code": {
+            "class": "oneof",
+            "zero": "CODE_UNSPECIFIED",
+            "oneof": "status"
+          },
+          "detail": {
+            "class": "oneof",
+            "oneof": "status"
+          }
+        },
+        "unmatched": [
+          "unannotated"
+        ]
+      },
+      "Node": {
+        "message": "oneoftest.v1.Node",
+        "members": {
+          "label": {
+            "class": "scalar"
+          },
+          "leaf": {
+            "class": "oneof",
+            "oneof": "kind"
+          },
+          "node": {
+            "class": "oneof",
+            "oneof": "kind"
+          }
+        }
+      },
+      "Blob": {
+        "message": "oneoftest.v1.Blob",
+        "members": {
+          "data": {
+            "class": "scalar"
+          },
+          "contentType": {
+            "class": "scalar"
+          }
+        }
+      },
+      "Status": {
+        "message": "google.rpc.Status",
+        "members": {
+          "code": {
+            "class": "scalar"
+          },
+          "message": {
+            "class": "scalar"
+          }
+        }
+      }
+    }
+  }
+}

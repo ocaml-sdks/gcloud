@@ -17,7 +17,7 @@
    NOT_FOUND 404, a FAIL conflict FAILED_PRECONDITION 400, an entity twice
    in a non-transactional commit INVALID_ARGUMENT); a non-transactional
    commit applies the mutations before a failing one; masks in the field
-   path syntax; projected timestamps as integers; an indexed string over
+   path syntax, property names in queries flat (never quoted); projected timestamps as integers; an indexed string over
    1,500 bytes refused.
 
    Times are a logical clock: second N after 2023-11-14T22:13:20Z, one per
@@ -305,25 +305,30 @@ let same_type a b =
   | (String _ | Blob _), _ -> false
   | _ -> true
 
-(* The indexed values of a property path: none if absent or unindexed; an
-   array's elements; through embedded entities. *)
-let rec values_at key (e : Ds.entity) path : Ds.value list =
-  match path with
-  | [ "__key__" ] -> ( match key with Some k -> [ Ds.Key k ] | None -> [])
-  | [] -> []
-  | n :: rest -> (
-      if List.mem n e.unindexed then []
-      else
-        match (Ds.property e n, rest) with
-        | None, _ -> []
-        | Some (Array l), [] -> l
-        | Some v, [] -> [ v ]
-        | Some (Entity e'), _ -> values_at None e' rest
-        | Some (Array l), _ ->
-            List.concat_map
-              (function Ds.Entity e' -> values_at None e' rest | _ -> [])
-              l
-        | Some _, _ -> [])
+(* The indexed values of a property as queries name it: the names of
+   embedded entities' properties joined with ".", never quoted (seen live:
+   a top-level property named "a.b" and the property b of an embedded a
+   are both "a.b"); none if absent or unindexed; an array's elements. *)
+let rec values_at key (e : Ds.entity) name : Ds.value list =
+  if name = "__key__" then match key with Some k -> [ Ds.Key k ] | None -> []
+  else
+    List.concat_map
+      (fun (n, v) ->
+        if List.mem n e.unindexed then []
+        else if n = name then match v with Ds.Array l -> l | v -> [ v ]
+        else if String.starts_with ~prefix:(n ^ ".") name then
+          let rest =
+            String.sub name
+              (String.length n + 1)
+              (String.length name - String.length n - 1)
+          in
+          let sub = function
+            | Ds.Entity e' -> values_at None e' rest
+            | _ -> []
+          in
+          match v with Ds.Array l -> List.concat_map sub l | v -> sub v
+        else [])
+      e.properties
 
 type candidate = {
   ckey : Ds.key;
@@ -341,7 +346,7 @@ let rec matches c (f : V1.Filter.t) =
   | Some (Property_filter pf) -> (
       let path =
         match pf.property with
-        | Some r -> parse_path r.name
+        | Some r -> r.name
         | None -> bad "a filter without property"
       in
       let x =
@@ -965,7 +970,7 @@ let results ?at ?x t ns (q : V1.Query.t) =
   let orders =
     List.map
       (fun (o : V1.Property_order.t) ->
-        ( parse_path (Option.get o.property).name,
+        ( (Option.get o.property).name,
           if o.direction = DESCENDING then `Desc else `Asc ))
       q.order
   in
@@ -975,15 +980,14 @@ let results ?at ?x t ns (q : V1.Query.t) =
     orders
     @ List.filter_map
         (fun n ->
-          let path = parse_path n in
-          if path = [ "__key__" ] || List.mem_assoc path orders then None
-          else Some (path, `Asc))
+          if n = "__key__" || List.mem_assoc n orders then None
+          else Some (n, `Asc))
         (List.sort_uniq String.compare
            (Option.fold ~none:[] ~some:inequalities q.filter))
   in
   let projected =
     List.map
-      (fun (p : V1.Projection.t) -> parse_path (Option.get p.property).name)
+      (fun (p : V1.Projection.t) -> (Option.get p.property).name)
       q.projection
   in
   (* An entity without an ordered or projected property is not a result. *)
@@ -993,7 +997,7 @@ let results ?at ?x t ns (q : V1.Query.t) =
         List.for_all (fun (p, d) -> order_value c p d <> None) orders
         && List.for_all
              (fun p ->
-               p = [ "__key__" ] || values_at (Some c.ckey) c.entity p <> [])
+               p = "__key__" || values_at (Some c.ckey) c.entity p <> [])
              projected)
       cs
   in
@@ -1017,9 +1021,7 @@ let results ?at ?x t ns (q : V1.Query.t) =
     match q.distinct_on with
     | [] -> cs
     | ps ->
-        let ps =
-          List.map (fun (r : V1.Property_reference.t) -> parse_path r.name) ps
-        in
+        let ps = List.map (fun (r : V1.Property_reference.t) -> r.name) ps in
         let seen = ref [] in
         List.filter
           (fun c ->
@@ -1033,7 +1035,7 @@ let results ?at ?x t ns (q : V1.Query.t) =
   let result_type : V1.Query_result_batch_entity_result_type.t =
     match projected with
     | [] -> FULL
-    | [ [ "__key__" ] ] -> KEY_ONLY
+    | [ "__key__" ] -> KEY_ONLY
     | _ -> PROJECTION
   in
   let project c =
@@ -1045,13 +1047,11 @@ let results ?at ?x t ns (q : V1.Query.t) =
           properties =
             List.filter_map
               (fun p ->
-                match p with
-                | [ "__key__" ] -> None
-                | [ n ] -> (
-                    match values_at (Some c.ckey) c.entity [ n ] with
-                    | v :: _ -> Some (n, to_micros v)
-                    | [] -> None)
-                | _ -> None)
+                if p = "__key__" then None
+                else
+                  match values_at (Some c.ckey) c.entity p with
+                  | v :: _ -> Some (p, to_micros v)
+                  | [] -> None)
               ps;
           unindexed = [];
         }
@@ -1155,7 +1155,7 @@ let run_aggregation_query t body =
       (fun ((c : candidate), _) ->
         List.filter_map
           (fun v -> match v with Ds.Int _ | Double _ -> Some v | _ -> None)
-          (values_at (Some c.ckey) c.entity (parse_path p)))
+          (values_at (Some c.ckey) c.entity p))
       rs
   in
   let props =

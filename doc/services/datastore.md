@@ -49,8 +49,8 @@ Datastore mode (Cloud Datastore), over its REST API. A functor
   own from being allocated.
 - **Queries**: `Query.kind` or `Query.kindless`, `where` with `Filter`
   (comparisons, `in_`, `not_in`, `has_ancestor`, `and_`, `or_`; on a
-  property path such as `"address.city"`, or `Gcloud_datastore.key_property`
-  for keys), `order_by`, `project`, `keys_only`, `distinct_on`,
+  property's name, `"address.city"` for one of an embedded entity, or
+  `Gcloud_datastore.key_property` for keys), `order_by`, `project`, `keys_only`, `distinct_on`,
   `start_cursor`, `end_cursor`, `limit`, `offset`. `run_query` returns
   the results; `fold_query` and the instances' `results` stream go
   through any number of them a batch at a time; `run_query_batch` and
@@ -268,10 +268,14 @@ property matches a filter if one of its elements does. Results come by
 key unless ordered: by ancestor path first (a child after its parent,
 whatever its kind's name), ids before names.
 
-Property paths in filters, orders, projections and masks are those of
-Firestore: `"a.b"` is the property `b` of the embedded entity `a`; a
-name with other characters than letters, digits and `_` is quoted with
-backticks, as `property_path ["a.b"]` writes it (`` `a.b` ``).
+Property names: queries (filters, orders, projections, distinct on)
+name a property of an embedded entity by the names joined with dots,
+never quoted: `"address.city"`. A top-level property named
+`address.city` is the same name to a query, and a backtick is part of
+the name (checked live: a filter on `` `dotted.name` `` finds nothing).
+Masks and transforms take Firestore's field paths instead, where `a.b`
+is the property `b` of the embedded entity `a` and `` `a.b` `` the
+property named `a.b`: `property_path ["a.b"]` writes them.
 
 ## Retries
 

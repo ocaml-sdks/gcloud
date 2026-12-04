@@ -167,15 +167,16 @@ val entity_of_raw : V1.Entity.t -> (entity, string) result
 val property : entity -> string -> value option
 
 val property_path : string list -> string
-(** A path to a property, through embedded entities, as masks, transforms,
-    filters, orders and projections take it: the names joined with [.], a
-    name that is not [[A-Za-z_][A-Za-z0-9_]*] quoted with backticks (a
-    backtick or a backslash in it escaped with a backslash).
-    [property_path ["address"; "city"]] is [address.city], the property
-    [city] of the embedded entity [address]; [property_path ["a.b"]] is
-    [`a.b`], the property named [a.b] (checked live: a mask [a.b] is the
-    embedded one, [`a.b`] the other). Raises [Invalid_argument] for an
-    empty list or name. *)
+(** A path to a property, through embedded entities, as masks and
+    transforms take it: the names joined with [.], a name that is not
+    [[A-Za-z_][A-Za-z0-9_]*] quoted with backticks (a backtick or a
+    backslash in it escaped with a backslash). [property_path ["address";
+    "city"]] is [address.city], the property [city] of the embedded entity
+    [address]; [property_path ["a.b"]] is [`a.b`], the property named [a.b]
+    (checked live: a mask [a.b] is the embedded one, [`a.b`] the other).
+    Not for queries, which name properties without quotes
+    ({!module-Filter}). Raises [Invalid_argument] for an empty list or
+    name. *)
 
 (** Reading entities into OCaml values. *)
 module Decode : sig
@@ -349,8 +350,12 @@ type mutation_result = {
 module Filter : sig
   type t
 
-  (** Properties are named as the API names them: [address.city] for a
-      property of an embedded entity; [__key__] ({!key_property}) for the
+  (** Properties are named as the indexes name them, in filters, orders,
+      projections and distinct on: [address.city] for the property [city]
+      of an embedded entity [address], the names joined with [.] and never
+      quoted (checked live: a filter on [dotted.name] finds a top-level
+      property named [dotted.name], on [`dotted.name`] nothing; so the two
+      are the same name to a query). [__key__] ({!key_property}) is the
       entity's key, compared with {!Key} values. *)
 
   val eq : string -> value -> t

@@ -15,9 +15,11 @@
    queries (no index to create), document cursors, limit_to_last, a query
    needing a composite index (FAILED_PRECONDITION), aggregations,
    transactions (an optimistic conflict retried, read-only at a time, a
-   failure, a cancellation releasing the locks), batch_write; and the
-   time and memory of a query of 1,000 documents of 1 KiB, whole and by
-   pages. *)
+   failure, a cancellation releasing the locks), batch_write; orders
+   completed with inequality fields (opt-in,
+   GCLOUD_CHECK_FIRESTORE_INDEXES=yes: four composite indexes created at
+   the start, in the check's database, deleted with it); and the time and memory
+   of a query of 1,000 documents of 1 KiB, whole and by pages. *)
 
 module G = Gcloud_runtime
 module Fs = Gcloud_firestore
@@ -140,8 +142,151 @@ module Make (R : RUNNER) = struct
     note d;
     R.set ?merge ?transforms c d f
 
+  (* Review 4, 2: the composite indexes the queries of [orders] need,
+     created at the start, in the check's database (deleted with it):
+     opt-in, GCLOUD_CHECK_FIRESTORE_INDEXES=yes, as the four indexes take
+     about 7 minutes to build (403 s, live on 2026-12-04). *)
+  let with_indexes =
+    Sys.getenv_opt "GCLOUD_CHECK_FIRESTORE_INDEXES" = Some "yes"
+
+  let create_indexes db group =
+    let parent =
+      Printf.sprintf "%s/collectionGroups/%s" (Fs.database_name db) group
+    in
+    let index fields =
+      R.run_op
+        (V1.Projects.Databases.Collection_groups.Indexes.create ~parent
+           ~body:
+             (V1.Index.make ~query_scope:COLLECTION
+                ~fields:
+                  (List.map
+                     (fun (f, o) ->
+                       V1.Index_field.make ~field_path:f ~value_mode:(Order o)
+                         ())
+                     fields)
+                ())
+           ())
+    in
+    if not with_indexes then R.return []
+    else
+      let* i1 = index [ ("x", ASCENDING); ("a", ASCENDING) ] in
+      let* i2 = index [ ("x", DESCENDING); ("a", DESCENDING) ] in
+      let* i3 =
+        index [ ("x", ASCENDING); ("a", ASCENDING); ("b", ASCENDING) ]
+      in
+      (* limit_to_last runs the orders reversed. *)
+      let* i4 =
+        index [ ("x", DESCENDING); ("a", DESCENDING); ("b", DESCENDING) ]
+      in
+      R.return [ i1; i2; i3; i4 ]
+
+  (* Review 4, 2: inequality fields completing explicit orders: the
+     results of run_query, and the same through fold_query's pages, the
+     document cursors and limit_to_last. *)
+  let orders coll indexes =
+    pr "== orders completed with inequality fields (review 4, 2)";
+    let t0 = R.now () in
+    let* () =
+      List.fold_left
+        (fun acc op ->
+          let* () = acc in
+          let* _ = R.wait op in
+          R.return ())
+        (R.return ()) indexes
+    in
+    pr "  4 composite indexes ready %.0f s after the check's start"
+      (R.now () -. t0);
+    let docs =
+      [ ("d1", 3, 9); ("d2", 1, 8); ("d3", 2, 7); ("d4", 5, 6); ("d5", 4, 5) ]
+    in
+    let* () =
+      List.fold_left
+        (fun acc (id, a, b) ->
+          let* () = acc in
+          let d = Fs.doc coll id in
+          note d;
+          let* _ =
+            R.set c d [ ("x", Fs.int 1); ("a", Fs.int a); ("b", Fs.int b) ]
+          in
+          R.return ())
+        (R.return ()) docs
+    in
+    let ids l =
+      String.concat " " (List.map (fun (d : Fs.document) -> Fs.doc_id d.doc) l)
+    in
+    let rec case name q expected =
+      let* r = attempt (fun () -> run_case name q expected) in
+      match r with
+      | Ok () -> R.return ()
+      | Error _ ->
+          check (name ^ ": " ^ describe r) false;
+          R.return ()
+    and run_case name q expected =
+      let* all = R.run_query c q in
+      let n = List.length all in
+      if n < 3 then failwith (Printf.sprintf "%d results" n);
+      let fold n =
+        let* l =
+          R.fold_query ~page_size:n c q (fun l d -> R.return (d :: l)) []
+        in
+        R.return (List.rev l)
+      in
+      let* by1 = fold 1 in
+      let* by2 = fold 2 in
+      let nth = List.nth all in
+      let* after = R.run_query c Fs.Query.(q |> start_after_document (nth 1)) in
+      let* before =
+        R.run_query c Fs.Query.(q |> end_before_document (nth (n - 1)))
+      in
+      let* last = R.run_query c Fs.Query.(q |> limit_to_last 2) in
+      pr
+        "  %s: %s | by 1: %s | by 2: %s | after the 2nd: %s | before the last: \
+         %s | last 2: %s"
+        name (ids all) (ids by1) (ids by2) (ids after) (ids before) (ids last);
+      let drop n l = List.filteri (fun i _ -> i >= n) l in
+      let take n l = List.filteri (fun i _ -> i < n) l in
+      check
+        (name ^ ": as documented, and the same by pages and cursors")
+        (ids all = expected
+        && ids by1 = expected
+        && ids by2 = expected
+        && ids after = ids (drop 2 all)
+        && ids before = ids (take (n - 1) all)
+        && ids last = ids (drop (n - 2) all));
+      R.return ()
+    in
+    let open Fs.Query in
+    let q = collection coll in
+    let a = fp "a" and b = fp "b" and x = fp "x" in
+    let* () =
+      case "a > 0, order by x"
+        (q |> where (Fs.Filter.gt a (Fs.int 0)) |> order_by x)
+        "d2 d3 d1 d5 d4"
+    in
+    let* () =
+      case "a > 0, order by x desc"
+        (q
+        |> where (Fs.Filter.gt a (Fs.int 0))
+        |> order_by ~direction:Descending x)
+        "d4 d5 d1 d3 d2"
+    in
+    let* () =
+      case "b < 9 and a > 1, order by x"
+        (q
+        |> where (Fs.Filter.lt b (Fs.int 9))
+        |> where (Fs.Filter.gt a (Fs.int 1))
+        |> order_by x)
+        "d3 d5 d4"
+    in
+    case "a > 0, order by a desc"
+      (q
+      |> where (Fs.Filter.gt a (Fs.int 0))
+      |> order_by ~direction:Descending a)
+      "d4 d5 d1 d3 d2"
+
   let checks db root =
     let coll id = Fs.collection db (root ^ "-" ^ id) in
+    let* indexes = create_indexes db (root ^ "-ordered") in
     pr "== values";
     let vals = Fs.doc (coll "values") "all" in
     let ts =
@@ -671,6 +816,9 @@ module Make (R : RUNNER) = struct
     check
       (Printf.sprintf "cancelled (%s), then a write: %.1f s" how dt)
       (dt < 10.);
+    let* () =
+      if with_indexes then orders (coll "ordered") indexes else R.return ()
+    in
     pr "== 1,000 documents of 1 KiB";
     let big = coll "big" in
     let docs =

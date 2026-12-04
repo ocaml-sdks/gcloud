@@ -95,23 +95,37 @@ module User_managed_status = struct
 end
 
 module Replication_status = struct
-  type t = {
-    automatic : Automatic_status.t option;
-    user_managed : User_managed_status.t option;
-  }
+  type t = { replication_status : replication_status option }
+
+  and replication_status =
+    | Automatic of Automatic_status.t
+    | User_managed of User_managed_status.t
 
   let jsont =
     Jsont.Object.map ~kind:"Replication_status" (fun automatic user_managed ->
-        { automatic; user_managed })
+        {
+          replication_status =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Automatic v) automatic;
+                Stdlib.Option.map (fun v -> User_managed v) user_managed;
+              ];
+        })
     |> Jsont.Object.mem "automatic" (Jsont.option Automatic_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.automatic)
+         ~enc:(fun (r : t) ->
+           match r.replication_status with
+           | Stdlib.Option.Some (Automatic v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "userManaged" (Jsont.option User_managed_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_managed)
+         ~enc:(fun (r : t) ->
+           match r.replication_status with
+           | Stdlib.Option.Some (User_managed v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?automatic ?user_managed () = { automatic; user_managed }
+  let make ?replication_status () = { replication_status }
 end
 
 module Secret_version_state = struct

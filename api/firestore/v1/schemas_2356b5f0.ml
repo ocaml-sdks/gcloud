@@ -241,22 +241,35 @@ module Vector_config = struct
 end
 
 module Index_field = struct
-  type t = {
-    array_config : Index_field_array_config.t option;
-    field_path : string;
-    order : Index_field_order.t option;
-    search_config : Search_config.t option;
-    vector_config : Vector_config.t option;
-  }
+  type t = { value_mode : value_mode option; field_path : string }
+
+  and value_mode =
+    | Array_config of Index_field_array_config.t
+    | Order of Index_field_order.t
+    | Search_config of Search_config.t
+    | Vector_config of Vector_config.t
 
   let jsont =
     Jsont.Object.map ~kind:"Index_field"
       (fun array_config field_path order search_config vector_config ->
-        { array_config; field_path; order; search_config; vector_config })
+        {
+          value_mode =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Array_config v) array_config;
+                Stdlib.Option.map (fun v -> Order v) order;
+                Stdlib.Option.map (fun v -> Search_config v) search_config;
+                Stdlib.Option.map (fun v -> Vector_config v) vector_config;
+              ];
+          field_path;
+        })
     |> Jsont.Object.mem "arrayConfig"
          (Jsont.option Index_field_array_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.array_config)
+         ~enc:(fun (r : t) ->
+           match r.value_mode with
+           | Stdlib.Option.Some (Array_config v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "fieldPath"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -264,18 +277,25 @@ module Index_field = struct
          ~enc:(fun (r : t) -> r.field_path)
     |> Jsont.Object.mem "order" (Jsont.option Index_field_order.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.order)
+         ~enc:(fun (r : t) ->
+           match r.value_mode with
+           | Stdlib.Option.Some (Order v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "searchConfig" (Jsont.option Search_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search_config)
+         ~enc:(fun (r : t) ->
+           match r.value_mode with
+           | Stdlib.Option.Some (Search_config v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "vectorConfig" (Jsont.option Vector_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vector_config)
+         ~enc:(fun (r : t) ->
+           match r.value_mode with
+           | Stdlib.Option.Some (Vector_config v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?array_config ?(field_path = "") ?order ?search_config ?vector_config
-      () =
-    { array_config; field_path; order; search_config; vector_config }
+  let make ?value_mode ?(field_path = "") () = { value_mode; field_path }
 end
 
 module Index_query_scope = struct

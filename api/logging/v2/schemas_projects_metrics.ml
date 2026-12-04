@@ -73,29 +73,48 @@ module Linear = struct
 end
 
 module Bucket_options = struct
-  type t = {
-    explicit_buckets : Explicit.t option;
-    exponential_buckets : Exponential.t option;
-    linear_buckets : Linear.t option;
-  }
+  type t = { options : options option }
+
+  and options =
+    | Explicit_buckets of Explicit.t
+    | Exponential_buckets of Exponential.t
+    | Linear_buckets of Linear.t
 
   let jsont =
     Jsont.Object.map ~kind:"Bucket_options"
       (fun explicit_buckets exponential_buckets linear_buckets ->
-        { explicit_buckets; exponential_buckets; linear_buckets })
+        {
+          options =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Explicit_buckets v) explicit_buckets;
+                Stdlib.Option.map
+                  (fun v -> Exponential_buckets v)
+                  exponential_buckets;
+                Stdlib.Option.map (fun v -> Linear_buckets v) linear_buckets;
+              ];
+        })
     |> Jsont.Object.mem "explicitBuckets" (Jsont.option Explicit.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.explicit_buckets)
+         ~enc:(fun (r : t) ->
+           match r.options with
+           | Stdlib.Option.Some (Explicit_buckets v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "exponentialBuckets" (Jsont.option Exponential.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exponential_buckets)
+         ~enc:(fun (r : t) ->
+           match r.options with
+           | Stdlib.Option.Some (Exponential_buckets v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "linearBuckets" (Jsont.option Linear.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.linear_buckets)
+         ~enc:(fun (r : t) ->
+           match r.options with
+           | Stdlib.Option.Some (Linear_buckets v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?explicit_buckets ?exponential_buckets ?linear_buckets () =
-    { explicit_buckets; exponential_buckets; linear_buckets }
+  let make ?options () = { options }
 end
 
 module Metric_descriptor_launch_stage = struct

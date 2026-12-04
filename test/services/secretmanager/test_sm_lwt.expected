@@ -14,6 +14,8 @@ created projects/p/secrets/s2, replicas 2
 created projects/p/locations/europe-west1/secrets/s3, replication false
 again: ALREADY_EXISTS
 regional with replication: Invalid_argument: Gcloud_secretmanager.create: a regional secret has no replication
+ttl and expire_time: Invalid_argument: Gcloud_secretmanager.create: ttl and expire_time are exclusive
+created projects/p/secrets/s5, expire_time 2033-05-18T03:33:20Z
 exists s1 true, nope false
 get_secret projects/p/secrets/s1
 labels: a=1,b=2
@@ -40,4 +42,4 @@ stream: projects/p/secrets/s1/versions/3 projects/p/secrets/s1/versions/2 projec
 == delete
 again: NOT_FOUND
 left: 0
-requests: 43
+requests: 45

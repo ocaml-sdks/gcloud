@@ -112,8 +112,10 @@ module type S = sig
     V1.Secret.t io
   (** [create client id]: a new secret, without versions. [replication]
       defaults to [Automatic] for a global secret and must be left out for
-      a regional one. [ttl] and [expire_time] (at most one): when the
-      secret and its versions are deleted. Fails with [ALREADY_EXISTS]
+      a regional one. [ttl] and [expire_time]: when the secret and its
+      versions are deleted; at most one (the alternatives of
+      {!Gcloud_secretmanager_v1.Secret.type-expiration}), both fail with
+      [Invalid_argument]. Fails with [ALREADY_EXISTS]
       ({!Gcloud_secretmanager.is_already_exists}) if it exists. Not retried. *)
 
   val get_secret :

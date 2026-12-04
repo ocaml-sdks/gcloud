@@ -105,23 +105,22 @@ end
 @canonical Gcloud_firestore_v1.Encryption_config *)
 module Encryption_config : sig
   type t = {
-    customer_managed_encryption : Customer_managed_encryption_options.t option;
-        (** Use Customer Managed Encryption Keys (CMEK) for encryption. *)
-    google_default_encryption : Google_default_encryption_options.t option;
-        (** Use Google default encryption. *)
-    use_source_encryption : Source_encryption_options.t option;
-        (** The database will use the same encryption configuration as the source. *)
+    encryption_type : encryption_type option;
+        (** At most one of [customerManagedEncryption], [googleDefaultEncryption], [useSourceEncryption] (group [encryption_type]): see {!type-encryption_type}. *)
   }
+
+  and encryption_type =
+    | Customer_managed_encryption of Customer_managed_encryption_options.t
+        (** [customerManagedEncryption]: Use Customer Managed Encryption Keys (CMEK) for encryption. *)
+    | Google_default_encryption of Google_default_encryption_options.t
+        (** [googleDefaultEncryption]: Use Google default encryption. *)
+    | Use_source_encryption of Source_encryption_options.t
+        (** [useSourceEncryption]: The database will use the same encryption configuration as the source. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?customer_managed_encryption:Customer_managed_encryption_options.t ->
-    ?google_default_encryption:Google_default_encryption_options.t ->
-    ?use_source_encryption:Source_encryption_options.t ->
-    unit ->
-    t
+  val make : ?encryption_type:encryption_type -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

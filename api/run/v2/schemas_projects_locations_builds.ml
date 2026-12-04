@@ -160,9 +160,8 @@ end
 
 module Submit_build_request = struct
   type t = {
-    buildpack_build : Buildpacks_build.t option;
+    build_type : build_type option;
     client : string;
-    docker_build : Docker_build.t option;
     image_uri : string;
     machine_type : string;
     release_track : Submit_build_request_release_track.t;
@@ -171,6 +170,10 @@ module Submit_build_request = struct
     tags : string list;
     worker_pool : string;
   }
+
+  and build_type =
+    | Buildpack_build of Buildpacks_build.t
+    | Docker_build of Docker_build.t
 
   let jsont =
     Jsont.Object.map ~kind:"Submit_build_request"
@@ -187,9 +190,13 @@ module Submit_build_request = struct
         worker_pool
       ->
         {
-          buildpack_build;
+          build_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Buildpack_build v) buildpack_build;
+                Stdlib.Option.map (fun v -> Docker_build v) docker_build;
+              ];
           client;
-          docker_build;
           image_uri;
           machine_type;
           release_track;
@@ -200,7 +207,10 @@ module Submit_build_request = struct
         })
     |> Jsont.Object.mem "buildpackBuild" (Jsont.option Buildpacks_build.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.buildpack_build)
+         ~enc:(fun (r : t) ->
+           match r.build_type with
+           | Stdlib.Option.Some (Buildpack_build v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "client"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -208,7 +218,10 @@ module Submit_build_request = struct
          ~enc:(fun (r : t) -> r.client)
     |> Jsont.Object.mem "dockerBuild" (Jsont.option Docker_build.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.docker_build)
+         ~enc:(fun (r : t) ->
+           match r.build_type with
+           | Stdlib.Option.Some (Docker_build v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "imageUri"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -247,16 +260,14 @@ module Submit_build_request = struct
          ~enc:(fun (r : t) -> r.worker_pool)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?buildpack_build ?(client = "") ?docker_build ?(image_uri = "")
-      ?(machine_type = "")
+  let make ?build_type ?(client = "") ?(image_uri = "") ?(machine_type = "")
       ?(release_track =
         Submit_build_request_release_track.LAUNCH_STAGE_UNSPECIFIED)
       ?(service_account = "") ?storage_source ?(tags = []) ?(worker_pool = "")
       () =
     {
-      buildpack_build;
+      build_type;
       client;
-      docker_build;
       image_uri;
       machine_type;
       release_track;

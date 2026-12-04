@@ -128,31 +128,29 @@ end
 @canonical Gcloud_pubsub_v1.Message_transform *)
 module Message_transform : sig
   type t = {
-    ai_inference : Ai_inference.t option;
-        (** Optional. AI Inference. Specifies the Vertex AI endpoint that inference requests built from the Pub/Sub message data and provided parameters will be sent to. *)
-    compression : Compression.t option;
-        (** Optional. Compression/Decompression. *)
+    transform : transform option;
+        (** At most one of [aiInference], [compression], [javascriptUdf] (group [transform]): see {!type-transform}. *)
     disabled : bool;
         (** Optional. If true, the transform is disabled and will not be applied to messages. Defaults to [false]. *)
     enabled : bool;
         (** Optional. This field is deprecated, use the [disabled] field to disable transforms.
 
 {b Deprecated.} *)
-    javascript_udf : Java_script_udf.t option;
-        (** Optional. JavaScript User Defined Function. If multiple JavaScriptUDF's are specified on a resource, each must have a unique [function_name]. *)
   }
+
+  and transform =
+    | Ai_inference of Ai_inference.t
+        (** [aiInference]: Optional. AI Inference. Specifies the Vertex AI endpoint that inference requests built from the Pub/Sub message data and provided parameters will be sent to. *)
+    | Compression of Compression.t
+        (** [compression]: Optional. Compression/Decompression. *)
+    | Javascript_udf of Java_script_udf.t
+        (** [javascriptUdf]: Optional. JavaScript User Defined Function. If multiple JavaScriptUDF's are specified on a resource, each must have a unique [function_name]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?ai_inference:Ai_inference.t ->
-    ?compression:Compression.t ->
-    ?disabled:bool ->
-    ?enabled:bool ->
-    ?javascript_udf:Java_script_udf.t ->
-    unit ->
-    t
+    ?transform:transform -> ?disabled:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

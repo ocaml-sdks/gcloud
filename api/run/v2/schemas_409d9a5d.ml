@@ -5,14 +5,23 @@
 module Binary_authorization = struct
   type t = {
     breakglass_justification : string;
-    policy : string option;
-    use_default : bool option;
+    binauthz_method : binauthz_method option;
   }
+
+  and binauthz_method = Policy of string | Use_default of bool
 
   let jsont =
     Jsont.Object.map ~kind:"Binary_authorization"
       (fun breakglass_justification policy use_default ->
-        { breakglass_justification; policy; use_default })
+        {
+          breakglass_justification;
+          binauthz_method =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Policy v) policy;
+                Stdlib.Option.map (fun v -> Use_default v) use_default;
+              ];
+        })
     |> Jsont.Object.mem "breakglassJustification"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -20,14 +29,20 @@ module Binary_authorization = struct
          ~enc:(fun (r : t) -> r.breakglass_justification)
     |> Jsont.Object.mem "policy" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy)
+         ~enc:(fun (r : t) ->
+           match r.binauthz_method with
+           | Stdlib.Option.Some (Policy v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "useDefault" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_default)
+         ~enc:(fun (r : t) ->
+           match r.binauthz_method with
+           | Stdlib.Option.Some (Use_default v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(breakglass_justification = "") ?policy ?use_default () =
-    { breakglass_justification; policy; use_default }
+  let make ?(breakglass_justification = "") ?binauthz_method () =
+    { breakglass_justification; binauthz_method }
 end
 
 module Audit_log_config_log_type = struct

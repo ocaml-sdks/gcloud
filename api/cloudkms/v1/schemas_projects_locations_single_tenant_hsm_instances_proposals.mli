@@ -79,20 +79,20 @@ end
 @canonical Gcloud_cloudkms_v1.Approve_single_tenant_hsm_instance_proposal_request *)
 module Approve_single_tenant_hsm_instance_proposal_request : sig
   type t = {
-    quorum_reply : Quorum_reply.t option;
-        (** Required. The reply to QuorumParameters for approving the proposal. *)
-    required_action_quorum_reply : Required_action_quorum_reply.t option;
-        (** Required. The reply to RequiredActionQuorumParameters for approving the proposal. *)
+    approval_payload : approval_payload option;
+        (** At most one of [quorumReply], [requiredActionQuorumReply] (group [approval_payload]): see {!type-approval_payload}. *)
   }
+
+  and approval_payload =
+    | Quorum_reply of Quorum_reply.t
+        (** [quorumReply]: Required. The reply to QuorumParameters for approving the proposal. *)
+    | Required_action_quorum_reply of Required_action_quorum_reply.t
+        (** [requiredActionQuorumReply]: Required. The reply to RequiredActionQuorumParameters for approving the proposal. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?quorum_reply:Quorum_reply.t ->
-    ?required_action_quorum_reply:Required_action_quorum_reply.t ->
-    unit ->
-    t
+  val make : ?approval_payload:approval_payload -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -332,71 +332,69 @@ end
 @canonical Gcloud_cloudkms_v1.Single_tenant_hsm_instance_proposal *)
 module Single_tenant_hsm_instance_proposal : sig
   type t = {
-    add_quorum_member : Add_quorum_member.t option;
-        (** Add a quorum member to the SingleTenantHsmInstance. This will increase the total_approver_count by 1. The SingleTenantHsmInstance must be in the ACTIVE state to perform this operation. *)
+    operation : operation option;
+        (** At most one of [addQuorumMember], [deleteSingleTenantHsmInstance], [disableSingleTenantHsmInstance], [enableSingleTenantHsmInstance], [refreshSingleTenantHsmInstance], [registerTwoFactorAuthKeys], [removeQuorumMember], [upgradeKeyTrust] (group [operation]): see {!type-operation}. *)
     create_time : Ptime.t option;
         (** Output only. The time at which the SingleTenantHsmInstanceProposal was created. *)
-    delete_single_tenant_hsm_instance :
-      Delete_single_tenant_hsm_instance.t option;
-        (** Delete the SingleTenantHsmInstance. Deleting a SingleTenantHsmInstance will make all CryptoKeys attached to the SingleTenantHsmInstance unusable. The SingleTenantHsmInstance must be in the DISABLED or PENDING_TWO_FACTOR_AUTH_REGISTRATION state to perform this operation. *)
     delete_time : Ptime.t option;
         (** Output only. The time at which the SingleTenantHsmInstanceProposal was deleted. *)
-    disable_single_tenant_hsm_instance :
-      Disable_single_tenant_hsm_instance.t option;
-        (** Disable the SingleTenantHsmInstance. The SingleTenantHsmInstance must be in the ACTIVE state to perform this operation. *)
-    enable_single_tenant_hsm_instance :
-      Enable_single_tenant_hsm_instance.t option;
-        (** Enable the SingleTenantHsmInstance. The SingleTenantHsmInstance must be in the DISABLED state to perform this operation. *)
-    expire_time : Ptime.t option;
-        (** The time at which the SingleTenantHsmInstanceProposal will expire if not approved and executed. *)
+    expiration : expiration option;
+        (** At most one of [expireTime], [ttl] (group [expiration]): see {!type-expiration}. *)
     failure_reason : string;
         (** Output only. The root cause of the most recent failure. Only present if state is FAILED. Absent or null in a response: [""], as an empty value. *)
     name : string;
         (** Identifier. The resource name for this SingleTenantHsmInstance in the format [projects/*/locations/*/singleTenantHsmInstances/*/proposals/*]. Absent or null in a response: [""], as an empty value. *)
     purge_time : Ptime.t option;
         (** Output only. The time at which the soft-deleted SingleTenantHsmInstanceProposal will be permanently purged. This field is only populated when the state is DELETED and will be set a time after expiration of the proposal, i.e. >= expire_time or (create_time + ttl). *)
-    quorum_parameters : Quorum_parameters.t option;
-        (** Output only. The quorum approval parameters for the SingleTenantHsmInstanceProposal. *)
-    refresh_single_tenant_hsm_instance :
-      Refresh_single_tenant_hsm_instance.t option;
-        (** Refreshes the SingleTenantHsmInstance. This operation must be performed periodically to keep the SingleTenantHsmInstance active. This operation must be performed before unrefreshed_duration_until_disable has passed. The SingleTenantHsmInstance must be in the ACTIVE state to perform this operation. *)
-    register_two_factor_auth_keys : Register_two_factor_auth_keys.t option;
-        (** Register 2FA keys for the SingleTenantHsmInstance. This operation requires all N Challenges to be signed by 2FA keys. The SingleTenantHsmInstance must be in the PENDING_TWO_FACTOR_AUTH_REGISTRATION state to perform this operation. *)
-    remove_quorum_member : Remove_quorum_member.t option;
-        (** Remove a quorum member from the SingleTenantHsmInstance. This will reduce total_approver_count by 1. The SingleTenantHsmInstance must be in the ACTIVE state to perform this operation. *)
-    required_action_quorum_parameters :
-      Required_action_quorum_parameters.t option;
-        (** Output only. Parameters for an approval of a SingleTenantHsmInstanceProposal that has both required challenges and a quorum. *)
+    approval_parameters : approval_parameters option;
+        (** At most one of [quorumParameters], [requiredActionQuorumParameters] (group [approval_parameters]): see {!type-approval_parameters}. *)
     state : Single_tenant_hsm_instance_proposal_state.t;
         (** Output only. The state of the SingleTenantHsmInstanceProposal. *)
-    ttl : Ptime.Span.t option;
-        (** Input only. The TTL for the SingleTenantHsmInstanceProposal. Proposals will expire after this duration. *)
-    upgrade_key_trust : Upgrade_key_trust.t option;
-        (** Promotes a key with the AES_WRAPPING purpose to a trusted wrapping key. The key must be in the ACTIVE state to perform this operation. *)
   }
+
+  and operation =
+    | Add_quorum_member of Add_quorum_member.t
+        (** [addQuorumMember]: Add a quorum member to the SingleTenantHsmInstance. This will increase the total_approver_count by 1. The SingleTenantHsmInstance must be in the ACTIVE state to perform this operation. *)
+    | Delete_single_tenant_hsm_instance of Delete_single_tenant_hsm_instance.t
+        (** [deleteSingleTenantHsmInstance]: Delete the SingleTenantHsmInstance. Deleting a SingleTenantHsmInstance will make all CryptoKeys attached to the SingleTenantHsmInstance unusable. The SingleTenantHsmInstance must be in the DISABLED or PENDING_TWO_FACTOR_AUTH_REGISTRATION state to perform this operation. *)
+    | Disable_single_tenant_hsm_instance of Disable_single_tenant_hsm_instance.t
+        (** [disableSingleTenantHsmInstance]: Disable the SingleTenantHsmInstance. The SingleTenantHsmInstance must be in the ACTIVE state to perform this operation. *)
+    | Enable_single_tenant_hsm_instance of Enable_single_tenant_hsm_instance.t
+        (** [enableSingleTenantHsmInstance]: Enable the SingleTenantHsmInstance. The SingleTenantHsmInstance must be in the DISABLED state to perform this operation. *)
+    | Refresh_single_tenant_hsm_instance of Refresh_single_tenant_hsm_instance.t
+        (** [refreshSingleTenantHsmInstance]: Refreshes the SingleTenantHsmInstance. This operation must be performed periodically to keep the SingleTenantHsmInstance active. This operation must be performed before unrefreshed_duration_until_disable has passed. The SingleTenantHsmInstance must be in the ACTIVE state to perform this operation. *)
+    | Register_two_factor_auth_keys of Register_two_factor_auth_keys.t
+        (** [registerTwoFactorAuthKeys]: Register 2FA keys for the SingleTenantHsmInstance. This operation requires all N Challenges to be signed by 2FA keys. The SingleTenantHsmInstance must be in the PENDING_TWO_FACTOR_AUTH_REGISTRATION state to perform this operation. *)
+    | Remove_quorum_member of Remove_quorum_member.t
+        (** [removeQuorumMember]: Remove a quorum member from the SingleTenantHsmInstance. This will reduce total_approver_count by 1. The SingleTenantHsmInstance must be in the ACTIVE state to perform this operation. *)
+    | Upgrade_key_trust of Upgrade_key_trust.t
+        (** [upgradeKeyTrust]: Promotes a key with the AES_WRAPPING purpose to a trusted wrapping key. The key must be in the ACTIVE state to perform this operation. *)
+
+  and expiration =
+    | Expire_time of Ptime.t
+        (** [expireTime]: The time at which the SingleTenantHsmInstanceProposal will expire if not approved and executed. *)
+    | Ttl of Ptime.Span.t
+        (** [ttl]: Input only. The TTL for the SingleTenantHsmInstanceProposal. Proposals will expire after this duration. *)
+
+  and approval_parameters =
+    | Quorum_parameters of Quorum_parameters.t
+        (** [quorumParameters]: Output only. The quorum approval parameters for the SingleTenantHsmInstanceProposal. *)
+    | Required_action_quorum_parameters of Required_action_quorum_parameters.t
+        (** [requiredActionQuorumParameters]: Output only. Parameters for an approval of a SingleTenantHsmInstanceProposal that has both required challenges and a quorum. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?add_quorum_member:Add_quorum_member.t ->
+    ?operation:operation ->
     ?create_time:Ptime.t ->
-    ?delete_single_tenant_hsm_instance:Delete_single_tenant_hsm_instance.t ->
     ?delete_time:Ptime.t ->
-    ?disable_single_tenant_hsm_instance:Disable_single_tenant_hsm_instance.t ->
-    ?enable_single_tenant_hsm_instance:Enable_single_tenant_hsm_instance.t ->
-    ?expire_time:Ptime.t ->
+    ?expiration:expiration ->
     ?failure_reason:string ->
     ?name:string ->
     ?purge_time:Ptime.t ->
-    ?quorum_parameters:Quorum_parameters.t ->
-    ?refresh_single_tenant_hsm_instance:Refresh_single_tenant_hsm_instance.t ->
-    ?register_two_factor_auth_keys:Register_two_factor_auth_keys.t ->
-    ?remove_quorum_member:Remove_quorum_member.t ->
-    ?required_action_quorum_parameters:Required_action_quorum_parameters.t ->
+    ?approval_parameters:approval_parameters ->
     ?state:Single_tenant_hsm_instance_proposal_state.t ->
-    ?ttl:Ptime.Span.t ->
-    ?upgrade_key_trust:Upgrade_key_trust.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

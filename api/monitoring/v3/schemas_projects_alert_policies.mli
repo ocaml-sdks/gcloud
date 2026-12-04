@@ -246,16 +246,20 @@ end
 @canonical Gcloud_monitoring_v3.Trigger *)
 module Trigger : sig
   type t = {
-    count : int option;
-        (** The absolute number of time series that must fail the predicate for the condition to be triggered. *)
-    percent : float option;
-        (** The percentage of time series that must fail the predicate for the condition to be triggered. *)
+    type_ : type_ option;
+        (** At most one of [count], [percent] (group [type]): see {!type-type_}. *)
   }
+
+  and type_ =
+    | Count of int
+        (** [count]: The absolute number of time series that must fail the predicate for the condition to be triggered. *)
+    | Percent of float
+        (** [percent]: The percentage of time series that must fail the predicate for the condition to be triggered. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?count:int -> ?percent:float -> unit -> t
+  val make : ?type_:type_ -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -546,32 +550,33 @@ end
 @canonical Gcloud_monitoring_v3.Sql_condition *)
 module Sql_condition : sig
   type t = {
-    boolean_test : Boolean_test.t option;
-        (** Test the boolean value in the indicated column. *)
-    daily : Daily.t option;
-        (** Schedule the query to execute every so many days. *)
-    hourly : Hourly.t option;
-        (** Schedule the query to execute every so many hours. *)
-    minutes : Minutes.t option;
-        (** Schedule the query to execute every so many minutes. *)
+    evaluate : evaluate option;
+        (** At most one of [booleanTest], [rowCountTest] (group [evaluate]): see {!type-evaluate}. *)
+    schedule : schedule option;
+        (** At most one of [daily], [hourly], [minutes] (group [schedule]): see {!type-schedule}. *)
     query : string;
         (** Required. The Log Analytics SQL query to run, as a string. The query must conform to the required shape. Specifically, the query must not try to filter the input by time. A filter will automatically be applied to filter the input so that the query receives all rows received since the last time the query was run.For example, the following query extracts all log entries containing an HTTP request: SELECT timestamp, log_name, severity, http_request, resource, labels FROM my-project.global._Default._AllLogs WHERE http_request IS NOT NULL Absent or null in a response: [""], as an empty value. *)
-    row_count_test : Row_count_test.t option;
-        (** Test the row count against a threshold. *)
   }
+
+  and evaluate =
+    | Boolean_test of Boolean_test.t
+        (** [booleanTest]: Test the boolean value in the indicated column. *)
+    | Row_count_test of Row_count_test.t
+        (** [rowCountTest]: Test the row count against a threshold. *)
+
+  and schedule =
+    | Daily of Daily.t
+        (** [daily]: Schedule the query to execute every so many days. *)
+    | Hourly of Hourly.t
+        (** [hourly]: Schedule the query to execute every so many hours. *)
+    | Minutes of Minutes.t
+        (** [minutes]: Schedule the query to execute every so many minutes. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?boolean_test:Boolean_test.t ->
-    ?daily:Daily.t ->
-    ?hourly:Hourly.t ->
-    ?minutes:Minutes.t ->
-    ?query:string ->
-    ?row_count_test:Row_count_test.t ->
-    unit ->
-    t
+    ?evaluate:evaluate -> ?schedule:schedule -> ?query:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -697,40 +702,35 @@ end
 @canonical Gcloud_monitoring_v3.Condition *)
 module Condition : sig
   type t = {
-    condition_absent : Metric_absence.t option;
-        (** A condition that checks that a time series continues to receive new data points. *)
-    condition_matched_log : Log_match.t option;
-        (** A condition that checks for log messages matching given constraints. If set, no other conditions can be present. *)
-    condition_monitoring_query_language :
-      Monitoring_query_language_condition.t option;
-        (** A condition that uses the Monitoring Query Language to define alerts. *)
-    condition_prometheus_query_language :
-      Prometheus_query_language_condition.t option;
-        (** A condition that uses the Prometheus query language to define alerts. *)
-    condition_sql : Sql_condition.t option;
-        (** A condition that periodically evaluates a SQL query result. *)
-    condition_threshold : Metric_threshold.t option;
-        (** A condition that compares a time series against a threshold. *)
+    condition : condition option;
+        (** At most one of [conditionAbsent], [conditionMatchedLog], [conditionMonitoringQueryLanguage], [conditionPrometheusQueryLanguage], [conditionSql], [conditionThreshold] (group [condition]): see {!type-condition}. *)
     display_name : string;
         (** A short name or phrase used to identify the condition in dashboards, notifications, and incidents. To avoid confusion, don't use the same display name for multiple conditions in the same policy. Absent or null in a response: [""], as an empty value. *)
     name : string;
         (** Required if the condition exists. The unique resource name for this condition. Its format is: projects/\[PROJECT_ID_OR_NUMBER\]/alertPolicies/\[POLICY_ID\]/conditions/\[CONDITION_ID\] \[CONDITION_ID\] is assigned by Cloud Monitoring when the condition is created as part of a new or updated alerting policy.When calling the alertPolicies.create method, do not include the name field in the conditions of the requested alerting policy. Cloud Monitoring creates the condition identifiers and includes them in the new policy.When calling the alertPolicies.update method to update a policy, including a condition name causes the existing condition to be updated. Conditions without names are added to the updated policy. Existing conditions are deleted if they are not updated.Best practice is to preserve \[CONDITION_ID\] if you make only small changes, such as those to condition thresholds, durations, or trigger values. Otherwise, treat the change as a new condition and let the existing condition be deleted. Absent or null in a response: [""], as an empty value. *)
   }
 
+  and condition =
+    | Condition_absent of Metric_absence.t
+        (** [conditionAbsent]: A condition that checks that a time series continues to receive new data points. *)
+    | Condition_matched_log of Log_match.t
+        (** [conditionMatchedLog]: A condition that checks for log messages matching given constraints. If set, no other conditions can be present. *)
+    | Condition_monitoring_query_language of
+        Monitoring_query_language_condition.t
+        (** [conditionMonitoringQueryLanguage]: A condition that uses the Monitoring Query Language to define alerts. *)
+    | Condition_prometheus_query_language of
+        Prometheus_query_language_condition.t
+        (** [conditionPrometheusQueryLanguage]: A condition that uses the Prometheus query language to define alerts. *)
+    | Condition_sql of Sql_condition.t
+        (** [conditionSql]: A condition that periodically evaluates a SQL query result. *)
+    | Condition_threshold of Metric_threshold.t
+        (** [conditionThreshold]: A condition that compares a time series against a threshold. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?condition_absent:Metric_absence.t ->
-    ?condition_matched_log:Log_match.t ->
-    ?condition_monitoring_query_language:Monitoring_query_language_condition.t ->
-    ?condition_prometheus_query_language:Prometheus_query_language_condition.t ->
-    ?condition_sql:Sql_condition.t ->
-    ?condition_threshold:Metric_threshold.t ->
-    ?display_name:string ->
-    ?name:string ->
-    unit ->
-    t
+    ?condition:condition -> ?display_name:string -> ?name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

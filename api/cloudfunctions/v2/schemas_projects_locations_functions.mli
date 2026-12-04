@@ -178,29 +178,31 @@ end
 @canonical Gcloud_cloudfunctions_v2.Repo_source *)
 module Repo_source : sig
   type t = {
-    branch_name : string option;
-        (** Regex matching branches to build. The syntax of the regular expressions accepted is the syntax accepted by RE2 and described at https://github.com/google/re2/wiki/Syntax *)
-    commit_sha : string option;  (** Explicit commit SHA to build. *)
+    revision : revision option;
+        (** At most one of [branchName], [commitSha], [tagName] (group [revision]): see {!type-revision}. *)
     dir : string;
         (** Directory, relative to the source root, in which to run the build. This must be a relative path. If a step's [dir] is specified and is an absolute path, this value is ignored for that step's execution. eg. helloworld (no leading slash allowed) Absent or null in a response: [""], as an empty value. *)
     project_id : string;
         (** ID of the project that owns the Cloud Source Repository. If omitted, the project ID requesting the build is assumed. Absent or null in a response: [""], as an empty value. *)
     repo_name : string;
         (** Name of the Cloud Source Repository. Absent or null in a response: [""], as an empty value. *)
-    tag_name : string option;
-        (** Regex matching tags to build. The syntax of the regular expressions accepted is the syntax accepted by RE2 and described at https://github.com/google/re2/wiki/Syntax *)
   }
+
+  and revision =
+    | Branch_name of string
+        (** [branchName]: Regex matching branches to build. The syntax of the regular expressions accepted is the syntax accepted by RE2 and described at https://github.com/google/re2/wiki/Syntax *)
+    | Commit_sha of string  (** [commitSha]: Explicit commit SHA to build. *)
+    | Tag_name of string
+        (** [tagName]: Regex matching tags to build. The syntax of the regular expressions accepted is the syntax accepted by RE2 and described at https://github.com/google/re2/wiki/Syntax *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?branch_name:string ->
-    ?commit_sha:string ->
+    ?revision:revision ->
     ?dir:string ->
     ?project_id:string ->
     ?repo_name:string ->
-    ?tag_name:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -239,23 +241,22 @@ end
 @canonical Gcloud_cloudfunctions_v2.Source *)
 module Source : sig
   type t = {
-    git_uri : string option;
-        (** If provided, get the source from GitHub repository. This option is valid only for GCF 1st Gen function. Example: https://github.com///blob// *)
-    repo_source : Repo_source.t option;
-        (** If provided, get the source from this location in a Cloud Source Repository. *)
-    storage_source : Storage_source.t option;
-        (** If provided, get the source from this location in Google Cloud Storage. *)
+    source : source option;
+        (** At most one of [gitUri], [repoSource], [storageSource] (group [source]): see {!type-source}. *)
   }
+
+  and source =
+    | Git_uri of string
+        (** [gitUri]: If provided, get the source from GitHub repository. This option is valid only for GCF 1st Gen function. Example: https://github.com///blob// *)
+    | Repo_source of Repo_source.t
+        (** [repoSource]: If provided, get the source from this location in a Cloud Source Repository. *)
+    | Storage_source of Storage_source.t
+        (** [storageSource]: If provided, get the source from this location in Google Cloud Storage. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?git_uri:string ->
-    ?repo_source:Repo_source.t ->
-    ?storage_source:Storage_source.t ->
-    unit ->
-    t
+  val make : ?source:source -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -289,8 +290,8 @@ end
 @canonical Gcloud_cloudfunctions_v2.Build_config *)
 module Build_config : sig
   type t = {
-    automatic_update_policy : Automatic_update_policy.t option;
-        (** Security patches are applied automatically to the runtime without requiring the function to be redeployed. *)
+    runtime_update_policy : runtime_update_policy option;
+        (** At most one of [automaticUpdatePolicy], [onDeployUpdatePolicy] (group [runtime_update_policy]): see {!type-runtime_update_policy}. *)
     build : string;
         (** Output only. The Cloud Build name of the latest successful deployment of the function. Absent or null in a response: [""], as an empty value. *)
     docker_registry : Build_config_docker_registry.t;
@@ -303,8 +304,6 @@ module Build_config : sig
         (** The name of the function (as defined in source code) that will be executed. Defaults to the resource name suffix, if not specified. For backward compatibility, if function with given name is not found, then the system will try to use function named "function". For Node.js this is name of a function exported by the module specified in [source_location]. Absent or null in a response: [""], as an empty value. *)
     environment_variables : string Gcloud_runtime.String_map.t;
         (** User-provided build-time environment variables for the function *)
-    on_deploy_update_policy : On_deploy_update_policy.t option;
-        (** Security patches are only applied when a function is redeployed. *)
     runtime : string;
         (** The runtime in which to run the function. Required when deploying a new function, optional when updating an existing function. For a complete list of possible choices, see the {{:https://cloud.google.com/sdk/gcloud/reference/functions/deploy#--runtime} [gcloud] command reference}. Absent or null in a response: [""], as an empty value. *)
     service_account : string;
@@ -318,17 +317,22 @@ module Build_config : sig
         (** Name of the Cloud Build private pool that should be used to build the function. The format of this field is [projects/{project}/locations/{region}/workerPools/{workerPool}] where \{project\} and \{region\} are the project id and region respectively where the worker pool is defined and \{workerPool\} is the short name of the worker pool. If the project id is not the same as the function, then the Cloud Functions Service Agent (service-\@gcf-admin-robot.iam.gserviceaccount.com) must be granted the role Cloud Build Custom Workers Builder (roles/cloudbuild.customworkers.builder) in the project. Absent or null in a response: [""], as an empty value. *)
   }
 
+  and runtime_update_policy =
+    | Automatic_update_policy of Automatic_update_policy.t
+        (** [automaticUpdatePolicy]: Security patches are applied automatically to the runtime without requiring the function to be redeployed. *)
+    | On_deploy_update_policy of On_deploy_update_policy.t
+        (** [onDeployUpdatePolicy]: Security patches are only applied when a function is redeployed. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?automatic_update_policy:Automatic_update_policy.t ->
+    ?runtime_update_policy:runtime_update_policy ->
     ?build:string ->
     ?docker_registry:Build_config_docker_registry.t ->
     ?docker_repository:string ->
     ?entry_point:string ->
     ?environment_variables:string Gcloud_runtime.String_map.t ->
-    ?on_deploy_update_policy:On_deploy_update_policy.t ->
     ?runtime:string ->
     ?service_account:string ->
     ?source:Source.t ->

@@ -512,7 +512,9 @@ module Make (R : RUNNER) = struct
            ~body:
              (Sm.Secret.make
                 ~replication:
-                  (Sm.Replication.make ~automatic:(Sm.Automatic.make ()) ())
+                  (Sm.Replication.make
+                     ~replication:(Automatic (Sm.Automatic.make ()))
+                     ())
                 ~labels:(G.String_map.singleton "check" "phase3")
                 ())
            ())
@@ -617,9 +619,10 @@ module Make (R : RUNNER) = struct
                  ~body:
                    (Sm.Secret.make
                       ~replication:
-                        (Sm.Replication.make ~automatic:(Sm.Automatic.make ())
+                        (Sm.Replication.make
+                           ~replication:(Automatic (Sm.Automatic.make ()))
                            ())
-                      ~ttl:(Ptime.Span.of_int_s (-60))
+                      ~expiration:(Ttl (Ptime.Span.of_int_s (-60)))
                       ())
                  ())
           in
@@ -632,7 +635,9 @@ module Make (R : RUNNER) = struct
              ~body:
                (Sm.Secret.make
                   ~replication:
-                    (Sm.Replication.make ~automatic:(Sm.Automatic.make ()) ())
+                    (Sm.Replication.make
+                       ~replication:(Automatic (Sm.Automatic.make ()))
+                       ())
                   ())
              ()))
 
@@ -1306,7 +1311,10 @@ module Make (R : RUNNER) = struct
              (Lg.Write_log_entries_request.make ~log_name:name
                 ~resource:(Lg.Monitored_resource.make ~type_:"global" ())
                 ~entries:
-                  [ Lg.Log_entry.make ~text_payload:"gcloud-ocaml check" () ]
+                  [
+                    Lg.Log_entry.make
+                      ~payload:(Text_payload "gcloud-ocaml check") ();
+                  ]
                 ())
            ())
     in
@@ -1387,7 +1395,7 @@ module Make (R : RUNNER) = struct
       { op with base_url = Some "https://secretmanager.googleapis.com" }
     in
     let replication =
-      Sm.Replication.make ~automatic:(Sm.Automatic.make ()) ()
+      Sm.Replication.make ~replication:(Automatic (Sm.Automatic.make ())) ()
     in
     (* Secret Manager: a regional secret, made and read with a plain
        client (sent to its endpoint by name). *)

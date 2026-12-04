@@ -575,20 +575,36 @@ module Generic_artifact_dependency = struct
 end
 
 module Git_source_repository = struct
-  type t = { developer_connect : string option; url : string option }
+  type t = { repotype : repotype option }
+  and repotype = Developer_connect of string | Url of string
 
   let jsont =
     Jsont.Object.map ~kind:"Git_source_repository" (fun developer_connect url ->
-        { developer_connect; url })
+        {
+          repotype =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Developer_connect v)
+                  developer_connect;
+                Stdlib.Option.map (fun v -> Url v) url;
+              ];
+        })
     |> Jsont.Object.mem "developerConnect" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.developer_connect)
+         ~enc:(fun (r : t) ->
+           match r.repotype with
+           | Stdlib.Option.Some (Developer_connect v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
+         ~enc:(fun (r : t) ->
+           match r.repotype with
+           | Stdlib.Option.Some (Url v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?developer_connect ?url () = { developer_connect; url }
+  let make ?repotype () = { repotype }
 end
 
 module Git_source_dependency = struct
@@ -649,29 +665,43 @@ end
 
 module Dependency = struct
   type t = {
-    empty : bool option;
+    dep : dep option;
     generic_artifact : Generic_artifact_dependency.t option;
-    git_source : Git_source_dependency.t option;
   }
+
+  and dep = Empty of bool | Git_source of Git_source_dependency.t
 
   let jsont =
     Jsont.Object.map ~kind:"Dependency"
       (fun empty generic_artifact git_source ->
-        { empty; generic_artifact; git_source })
+        {
+          dep =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Empty v) empty;
+                Stdlib.Option.map (fun v -> Git_source v) git_source;
+              ];
+          generic_artifact;
+        })
     |> Jsont.Object.mem "empty" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.empty)
+         ~enc:(fun (r : t) ->
+           match r.dep with
+           | Stdlib.Option.Some (Empty v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "genericArtifact"
          (Jsont.option Generic_artifact_dependency.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.generic_artifact)
     |> Jsont.Object.mem "gitSource" (Jsont.option Git_source_dependency.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.git_source)
+         ~enc:(fun (r : t) ->
+           match r.dep with
+           | Stdlib.Option.Some (Git_source v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?empty ?generic_artifact ?git_source () =
-    { empty; generic_artifact; git_source }
+  let make ?dep ?generic_artifact () = { dep; generic_artifact }
 end
 
 module Failure_info_type = struct
@@ -1896,15 +1926,18 @@ end
 
 module Repo_source = struct
   type t = {
-    branch_name : string option;
-    commit_sha : string option;
+    revision : revision option;
     dir : string;
     invert_regex : bool;
     project_id : string;
     repo_name : string;
     substitutions : string Gcloud_runtime.String_map.t;
-    tag_name : string option;
   }
+
+  and revision =
+    | Branch_name of string
+    | Commit_sha of string
+    | Tag_name of string
 
   let jsont =
     Jsont.Object.map ~kind:"Repo_source"
@@ -1919,21 +1952,31 @@ module Repo_source = struct
         tag_name
       ->
         {
-          branch_name;
-          commit_sha;
+          revision =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Branch_name v) branch_name;
+                Stdlib.Option.map (fun v -> Commit_sha v) commit_sha;
+                Stdlib.Option.map (fun v -> Tag_name v) tag_name;
+              ];
           dir;
           invert_regex;
           project_id;
           repo_name;
           substitutions;
-          tag_name;
         })
     |> Jsont.Object.mem "branchName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch_name)
+         ~enc:(fun (r : t) ->
+           match r.revision with
+           | Stdlib.Option.Some (Branch_name v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "commitSha" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commit_sha)
+         ~enc:(fun (r : t) ->
+           match r.revision with
+           | Stdlib.Option.Some (Commit_sha v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "dir"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -1962,22 +2005,15 @@ module Repo_source = struct
          ~enc:(fun (r : t) -> r.substitutions)
     |> Jsont.Object.mem "tagName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag_name)
+         ~enc:(fun (r : t) ->
+           match r.revision with
+           | Stdlib.Option.Some (Tag_name v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?branch_name ?commit_sha ?(dir = "") ?(invert_regex = false)
-      ?(project_id = "") ?(repo_name = "")
-      ?(substitutions = Gcloud_runtime.String_map.empty) ?tag_name () =
-    {
-      branch_name;
-      commit_sha;
-      dir;
-      invert_regex;
-      project_id;
-      repo_name;
-      substitutions;
-      tag_name;
-    }
+  let make ?revision ?(dir = "") ?(invert_regex = false) ?(project_id = "")
+      ?(repo_name = "") ?(substitutions = Gcloud_runtime.String_map.empty) () =
+    { revision; dir; invert_regex; project_id; repo_name; substitutions }
 end
 
 module Storage_source_devtools_cloudbuild_v1_source_fetcher = struct
@@ -2078,13 +2114,16 @@ end
 
 module Source = struct
   type t = {
-    connected_repository : Connected_repository.t option;
+    source : source option;
     developer_connect_config : Developer_connect_config.t option;
-    git_source : Git_source.t option;
-    repo_source : Repo_source.t option;
-    storage_source : Storage_source_devtools_cloudbuild_v1.t option;
-    storage_source_manifest : Storage_source_manifest.t option;
   }
+
+  and source =
+    | Connected_repository of Connected_repository.t
+    | Git_source of Git_source.t
+    | Repo_source of Repo_source.t
+    | Storage_source of Storage_source_devtools_cloudbuild_v1.t
+    | Storage_source_manifest of Storage_source_manifest.t
 
   let jsont =
     Jsont.Object.map ~kind:"Source"
@@ -2097,47 +2136,63 @@ module Source = struct
         storage_source_manifest
       ->
         {
-          connected_repository;
+          source =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Connected_repository v)
+                  connected_repository;
+                Stdlib.Option.map (fun v -> Git_source v) git_source;
+                Stdlib.Option.map (fun v -> Repo_source v) repo_source;
+                Stdlib.Option.map (fun v -> Storage_source v) storage_source;
+                Stdlib.Option.map
+                  (fun v -> Storage_source_manifest v)
+                  storage_source_manifest;
+              ];
           developer_connect_config;
-          git_source;
-          repo_source;
-          storage_source;
-          storage_source_manifest;
         })
     |> Jsont.Object.mem "connectedRepository"
          (Jsont.option Connected_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connected_repository)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Connected_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "developerConnectConfig"
          (Jsont.option Developer_connect_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.developer_connect_config)
     |> Jsont.Object.mem "gitSource" (Jsont.option Git_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.git_source)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Git_source v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "repoSource" (Jsont.option Repo_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repo_source)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Repo_source v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "storageSource"
          (Jsont.option Storage_source_devtools_cloudbuild_v1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage_source)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Storage_source v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "storageSourceManifest"
          (Jsont.option Storage_source_manifest.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage_source_manifest)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Storage_source_manifest v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?connected_repository ?developer_connect_config ?git_source
-      ?repo_source ?storage_source ?storage_source_manifest () =
-    {
-      connected_repository;
-      developer_connect_config;
-      git_source;
-      repo_source;
-      storage_source;
-      storage_source_manifest;
-    }
+  let make ?source ?developer_connect_config () =
+    { source; developer_connect_config }
 end
 
 module Source_provenance = struct

@@ -158,13 +158,17 @@ module Http_target : sig
         (** HTTP request headers. This map contains the header field names and values. The user can specify HTTP request headers to send with the job's HTTP request. Repeated headers are not supported, but a header value can contain commas. The following headers represent a subset of the headers that accompany the job's HTTP request. Some HTTP request headers are ignored or replaced. A partial list of headers that are ignored or replaced is below: * Host: This will be computed by Cloud Scheduler and derived from uri. * [Content-Length]: This will be computed by Cloud Scheduler. * [User-Agent]: This will be set to ["Google-Cloud-Scheduler"]. * [X-Google-*]: Used internally by Google. If present in an external user request, it is replaced by the internal header. * [X-AppEngine-*]: Used internally by Google. If present in an external user request, it is replaced by the internal header. * [X-CloudScheduler]: This header will be set to true. * [X-CloudScheduler-JobName]: This header will contain the job name. * [X-CloudScheduler-ScheduleTime]: For Cloud Scheduler jobs specified in the unix-cron format, this header will contain the job schedule as an offset of UTC parsed according to RFC3339. Remains constant across retries and can be used for {{:https://docs.cloud.google.com/scheduler/docs/overview#job-deduplication} job request deduplication}. If the job has a body and the following headers are not set by the user, Cloud Scheduler sets default values: * [Content-Type]: This will be set to ["application/octet-stream"]. You can override this default by explicitly setting [Content-Type] to a particular media type when creating the job. For example, you can set [Content-Type] to ["application/json"]. The total size of headers must be less than 80KB. *)
     http_method : Http_target_http_method.t;
         (** Which HTTP method to use for the request. *)
-    oauth_token : O_auth_token.t option;
-        (** If specified, an {{:https://developers.google.com/identity/protocols/OAuth2} OAuth token} will be generated and attached as an [Authorization] header in the HTTP request. This type of authorization should generally only be used when calling Google APIs hosted on *.googleapis.com. *)
-    oidc_token : Oidc_token.t option;
-        (** If specified, an {{:https://developers.google.com/identity/protocols/OpenIDConnect} OIDC} token will be generated and attached as an [Authorization] header in the HTTP request. This type of authorization can be used for many scenarios, including calling Cloud Run, or endpoints where you intend to validate the token yourself. *)
+    authorization_header : authorization_header option;
+        (** At most one of [oauthToken], [oidcToken] (group [authorization_header]): see {!type-authorization_header}. *)
     uri : string;
         (** Required. The full URI path that the request will be sent to. This string must begin with either "http://" or "https://". Some examples of valid values for uri are: [http://acme.com] and [https://acme.com/sales:8080]. Cloud Scheduler will encode some characters for safety and compatibility. The maximum allowed URL length is 2083 characters after encoding. Absent or null in a response: [""], as an empty value. *)
   }
+
+  and authorization_header =
+    | Oauth_token of O_auth_token.t
+        (** [oauthToken]: If specified, an {{:https://developers.google.com/identity/protocols/OAuth2} OAuth token} will be generated and attached as an [Authorization] header in the HTTP request. This type of authorization should generally only be used when calling Google APIs hosted on *.googleapis.com. *)
+    | Oidc_token of Oidc_token.t
+        (** [oidcToken]: If specified, an {{:https://developers.google.com/identity/protocols/OpenIDConnect} OIDC} token will be generated and attached as an [Authorization] header in the HTTP request. This type of authorization can be used for many scenarios, including calling Cloud Run, or endpoints where you intend to validate the token yourself. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -173,8 +177,7 @@ module Http_target : sig
     ?body:string ->
     ?headers:string Gcloud_runtime.String_map.t ->
     ?http_method:Http_target_http_method.t ->
-    ?oauth_token:O_auth_token.t ->
-    ?oidc_token:Oidc_token.t ->
+    ?authorization_header:authorization_header ->
     ?uri:string ->
     unit ->
     t
@@ -267,18 +270,16 @@ end
 @canonical Gcloud_cloudscheduler_v1.Job *)
 module Job : sig
   type t = {
-    app_engine_http_target : App_engine_http_target.t option;
-        (** App Engine HTTP target. *)
+    target : target option;
+        (** At most one of [appEngineHttpTarget], [httpTarget], [pubsubTarget] (group [target]): see {!type-target}. *)
     attempt_deadline : Ptime.Span.t option;
         (** The deadline for job attempts. If the request handler does not respond by this deadline then the request is cancelled and the attempt is marked as a [DEADLINE_EXCEEDED] failure. The failed attempt can be viewed in execution logs. Cloud Scheduler will retry the job according to the RetryConfig. The default and the allowed values depend on the type of target: * For HTTP targets, the default is 3 minutes. The deadline must be in the interval \[15 seconds, 30 minutes\]. * For App Engine HTTP targets, 0 indicates that the request has the default deadline. The default deadline depends on the scaling type of the service: 10 minutes for standard apps with automatic scaling, 24 hours for standard apps with manual and basic scaling, and 60 minutes for flex apps. If the request deadline is set, it must be in the interval \[15 seconds, 24 hours 15 seconds\]. * For Pub/Sub targets, this field is ignored. *)
     description : string;
         (** Optionally caller-specified in CreateJob or UpdateJob. A human-readable description for the job. This string must not contain more than 500 characters. Absent or null in a response: [""], as an empty value. *)
-    http_target : Http_target.t option;  (** HTTP target. *)
     last_attempt_time : Ptime.t option;
         (** Output only. The time the last job attempt started. *)
     name : string;
         (** Optionally caller-specified in CreateJob, after which it becomes output only. The job name. For example: [projects/PROJECT_ID/locations/LOCATION_ID/jobs/JOB_ID]. * [PROJECT_ID] can contain letters (\[A-Za-z\]), numbers (\[0-9\]), hyphens (-), colons (:), or periods (.). For more information, see {{:/resource-manager/docs/creating-managing-projects#identifying_projects} Identifying projects} * [LOCATION_ID] is the canonical ID for the job's location. The list of available locations can be obtained by calling {{:/scheduler/docs/reference/rest/v1/projects.locations/list} locations.list}. For more information, see {{:/scheduler/docs/locations} Cloud Scheduler locations}. * [JOB_ID] can contain only letters (\[A-Za-z\]), numbers (\[0-9\]), hyphens (-), or underscores (_). The maximum length is 500 characters. Absent or null in a response: [""], as an empty value. *)
-    pubsub_target : Pubsub_target.t option;  (** Pub/Sub target. *)
     retry_config : Retry_config.t option;
         (** Settings that determine the retry behavior. *)
     satisfies_pzs : bool option;
@@ -296,17 +297,21 @@ module Job : sig
         (** Output only. The creation time of the job. *)
   }
 
+  and target =
+    | App_engine_http_target of App_engine_http_target.t
+        (** [appEngineHttpTarget]: App Engine HTTP target. *)
+    | Http_target of Http_target.t  (** [httpTarget]: HTTP target. *)
+    | Pubsub_target of Pubsub_target.t  (** [pubsubTarget]: Pub/Sub target. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?app_engine_http_target:App_engine_http_target.t ->
+    ?target:target ->
     ?attempt_deadline:Ptime.Span.t ->
     ?description:string ->
-    ?http_target:Http_target.t ->
     ?last_attempt_time:Ptime.t ->
     ?name:string ->
-    ?pubsub_target:Pubsub_target.t ->
     ?retry_config:Retry_config.t ->
     ?satisfies_pzs:bool ->
     ?schedule:string ->

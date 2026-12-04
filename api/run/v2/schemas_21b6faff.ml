@@ -71,15 +71,20 @@ module Env_var_source = struct
 end
 
 module Env_var = struct
-  type t = {
-    name : string;
-    value : string option;
-    value_source : Env_var_source.t option;
-  }
+  type t = { name : string; values : values option }
+  and values = Value of string | Value_source of Env_var_source.t
 
   let jsont =
     Jsont.Object.map ~kind:"Env_var" (fun name value value_source ->
-        { name; value; value_source })
+        {
+          name;
+          values =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Value v) value;
+                Stdlib.Option.map (fun v -> Value_source v) value_source;
+              ];
+        })
     |> Jsont.Object.mem "name"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -87,13 +92,19 @@ module Env_var = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
+         ~enc:(fun (r : t) ->
+           match r.values with
+           | Stdlib.Option.Some (Value v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "valueSource" (Jsont.option Env_var_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value_source)
+         ~enc:(fun (r : t) ->
+           match r.values with
+           | Stdlib.Option.Some (Value_source v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(name = "") ?value ?value_source () = { name; value; value_source }
+  let make ?(name = "") ?values () = { name; values }
 end
 
 module Cloud_build_worker_configuration = struct
@@ -484,16 +495,19 @@ end
 
 module Condition = struct
   type t = {
-    execution_reason : Condition_execution_reason.t option;
-    instance_reason : Condition_instance_reason.t option;
+    reasons : reasons option;
     last_transition_time : Ptime.t option;
     message : string;
-    reason : Condition_reason.t option;
-    revision_reason : Condition_revision_reason.t option;
     severity : Condition_severity.t;
     state : Condition_state.t;
     type_ : string;
   }
+
+  and reasons =
+    | Execution_reason of Condition_execution_reason.t
+    | Instance_reason of Condition_instance_reason.t
+    | Reason of Condition_reason.t
+    | Revision_reason of Condition_revision_reason.t
 
   let jsont =
     Jsont.Object.map ~kind:"Condition"
@@ -509,12 +523,16 @@ module Condition = struct
         type_
       ->
         {
-          execution_reason;
-          instance_reason;
+          reasons =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Execution_reason v) execution_reason;
+                Stdlib.Option.map (fun v -> Instance_reason v) instance_reason;
+                Stdlib.Option.map (fun v -> Reason v) reason;
+                Stdlib.Option.map (fun v -> Revision_reason v) revision_reason;
+              ];
           last_transition_time;
           message;
-          reason;
-          revision_reason;
           severity;
           state;
           type_;
@@ -522,11 +540,17 @@ module Condition = struct
     |> Jsont.Object.mem "executionReason"
          (Jsont.option Condition_execution_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.execution_reason)
+         ~enc:(fun (r : t) ->
+           match r.reasons with
+           | Stdlib.Option.Some (Execution_reason v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "instanceReason"
          (Jsont.option Condition_instance_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instance_reason)
+         ~enc:(fun (r : t) ->
+           match r.reasons with
+           | Stdlib.Option.Some (Instance_reason v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "lastTransitionTime"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -538,11 +562,17 @@ module Condition = struct
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "reason" (Jsont.option Condition_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
+         ~enc:(fun (r : t) ->
+           match r.reasons with
+           | Stdlib.Option.Some (Reason v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "revisionReason"
          (Jsont.option Condition_revision_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revision_reason)
+         ~enc:(fun (r : t) ->
+           match r.reasons with
+           | Stdlib.Option.Some (Revision_reason v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "severity"
          (Gcloud_runtime.lenient Condition_severity.SEVERITY_UNSPECIFIED
             Condition_severity.jsont)
@@ -562,21 +592,10 @@ module Condition = struct
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?execution_reason ?instance_reason ?last_transition_time
-      ?(message = "") ?reason ?revision_reason
+  let make ?reasons ?last_transition_time ?(message = "")
       ?(severity = Condition_severity.SEVERITY_UNSPECIFIED)
       ?(state = Condition_state.STATE_UNSPECIFIED) ?(type_ = "") () =
-    {
-      execution_reason;
-      instance_reason;
-      last_transition_time;
-      message;
-      reason;
-      revision_reason;
-      severity;
-      state;
-      type_;
-    }
+    { reasons; last_transition_time; message; severity; state; type_ }
 end
 
 module Grpc_action = struct
@@ -664,13 +683,16 @@ end
 module Probe = struct
   type t = {
     failure_threshold : int;
-    grpc : Grpc_action.t option;
-    http_get : Http_get_action.t option;
+    probe_type : probe_type option;
     initial_delay_seconds : int;
     period_seconds : int;
-    tcp_socket : Tcp_socket_action.t option;
     timeout_seconds : int;
   }
+
+  and probe_type =
+    | Grpc of Grpc_action.t
+    | Http_get of Http_get_action.t
+    | Tcp_socket of Tcp_socket_action.t
 
   let jsont =
     Jsont.Object.map ~kind:"Probe"
@@ -685,11 +707,15 @@ module Probe = struct
       ->
         {
           failure_threshold;
-          grpc;
-          http_get;
+          probe_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Grpc v) grpc;
+                Stdlib.Option.map (fun v -> Http_get v) http_get;
+                Stdlib.Option.map (fun v -> Tcp_socket v) tcp_socket;
+              ];
           initial_delay_seconds;
           period_seconds;
-          tcp_socket;
           timeout_seconds;
         })
     |> Jsont.Object.mem "failureThreshold"
@@ -699,10 +725,16 @@ module Probe = struct
          ~enc:(fun (r : t) -> r.failure_threshold)
     |> Jsont.Object.mem "grpc" (Jsont.option Grpc_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.grpc)
+         ~enc:(fun (r : t) ->
+           match r.probe_type with
+           | Stdlib.Option.Some (Grpc v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "httpGet" (Jsont.option Http_get_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_get)
+         ~enc:(fun (r : t) ->
+           match r.probe_type with
+           | Stdlib.Option.Some (Http_get v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "initialDelaySeconds"
          (Gcloud_runtime.lenient 0 Jsont.int)
          ~dec_absent:0
@@ -715,7 +747,10 @@ module Probe = struct
          ~enc:(fun (r : t) -> r.period_seconds)
     |> Jsont.Object.mem "tcpSocket" (Jsont.option Tcp_socket_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tcp_socket)
+         ~enc:(fun (r : t) ->
+           match r.probe_type with
+           | Stdlib.Option.Some (Tcp_socket v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "timeoutSeconds"
          (Gcloud_runtime.lenient 0 Jsont.int)
          ~dec_absent:0
@@ -723,15 +758,13 @@ module Probe = struct
          ~enc:(fun (r : t) -> r.timeout_seconds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(failure_threshold = 0) ?grpc ?http_get ?(initial_delay_seconds = 0)
-      ?(period_seconds = 0) ?tcp_socket ?(timeout_seconds = 0) () =
+  let make ?(failure_threshold = 0) ?probe_type ?(initial_delay_seconds = 0)
+      ?(period_seconds = 0) ?(timeout_seconds = 0) () =
     {
       failure_threshold;
-      grpc;
-      http_get;
+      probe_type;
       initial_delay_seconds;
       period_seconds;
-      tcp_socket;
       timeout_seconds;
     }
 end
@@ -828,26 +861,41 @@ module Inlined_source = struct
 end
 
 module Source_code = struct
-  type t = {
-    cloud_storage_source : Schemas_0b3a91ce.Cloud_storage_source.t option;
-    inlined_source : Inlined_source.t option;
-  }
+  type t = { source_type : source_type option }
+
+  and source_type =
+    | Cloud_storage_source of Schemas_0b3a91ce.Cloud_storage_source.t
+    | Inlined_source of Inlined_source.t
 
   let jsont =
     Jsont.Object.map ~kind:"Source_code"
       (fun cloud_storage_source inlined_source ->
-        { cloud_storage_source; inlined_source })
+        {
+          source_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Cloud_storage_source v)
+                  cloud_storage_source;
+                Stdlib.Option.map (fun v -> Inlined_source v) inlined_source;
+              ];
+        })
     |> Jsont.Object.mem "cloudStorageSource"
          (Jsont.option Schemas_0b3a91ce.Cloud_storage_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloud_storage_source)
+         ~enc:(fun (r : t) ->
+           match r.source_type with
+           | Stdlib.Option.Some (Cloud_storage_source v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "inlinedSource" (Jsont.option Inlined_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inlined_source)
+         ~enc:(fun (r : t) ->
+           match r.source_type with
+           | Stdlib.Option.Some (Inlined_source v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cloud_storage_source ?inlined_source () =
-    { cloud_storage_source; inlined_source }
+  let make ?source_type () = { source_type }
 end
 
 module Volume_mount = struct
@@ -1291,29 +1339,51 @@ module Secret_volume_source = struct
 end
 
 module Volume = struct
-  type t = {
-    cloud_sql_instance : Cloud_sql_instance.t option;
-    empty_dir : Empty_dir_volume_source.t option;
-    gcs : Gcs_volume_source.t option;
-    name : string;
-    nfs : Nfs_volume_source.t option;
-    secret : Secret_volume_source.t option;
-  }
+  type t = { volume_type : volume_type option; name : string }
+
+  and volume_type =
+    | Cloud_sql_instance of Cloud_sql_instance.t
+    | Empty_dir of Empty_dir_volume_source.t
+    | Gcs of Gcs_volume_source.t
+    | Nfs of Nfs_volume_source.t
+    | Secret of Secret_volume_source.t
 
   let jsont =
     Jsont.Object.map ~kind:"Volume"
       (fun cloud_sql_instance empty_dir gcs name nfs secret ->
-        { cloud_sql_instance; empty_dir; gcs; name; nfs; secret })
+        {
+          volume_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Cloud_sql_instance v)
+                  cloud_sql_instance;
+                Stdlib.Option.map (fun v -> Empty_dir v) empty_dir;
+                Stdlib.Option.map (fun v -> Gcs v) gcs;
+                Stdlib.Option.map (fun v -> Nfs v) nfs;
+                Stdlib.Option.map (fun v -> Secret v) secret;
+              ];
+          name;
+        })
     |> Jsont.Object.mem "cloudSqlInstance"
          (Jsont.option Cloud_sql_instance.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloud_sql_instance)
+         ~enc:(fun (r : t) ->
+           match r.volume_type with
+           | Stdlib.Option.Some (Cloud_sql_instance v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "emptyDir" (Jsont.option Empty_dir_volume_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.empty_dir)
+         ~enc:(fun (r : t) ->
+           match r.volume_type with
+           | Stdlib.Option.Some (Empty_dir v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "gcs" (Jsont.option Gcs_volume_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gcs)
+         ~enc:(fun (r : t) ->
+           match r.volume_type with
+           | Stdlib.Option.Some (Gcs v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "name"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -1321,14 +1391,19 @@ module Volume = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "nfs" (Jsont.option Nfs_volume_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nfs)
+         ~enc:(fun (r : t) ->
+           match r.volume_type with
+           | Stdlib.Option.Some (Nfs v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "secret" (Jsont.option Secret_volume_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret)
+         ~enc:(fun (r : t) ->
+           match r.volume_type with
+           | Stdlib.Option.Some (Secret v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cloud_sql_instance ?empty_dir ?gcs ?(name = "") ?nfs ?secret () =
-    { cloud_sql_instance; empty_dir; gcs; name; nfs; secret }
+  let make ?volume_type ?(name = "") () = { volume_type; name }
 end
 
 module Vpc_access_egress = struct

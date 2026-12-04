@@ -79,26 +79,24 @@ end
 @canonical Gcloud_cloudkms_v1.Digest *)
 module Digest : sig
   type t = {
-    external_mu : string option;
-        (** A message digest produced with SHAKE-256, to be used with ML-DSA external-μ algorithms only. See "message representative" note in section 6.2, algorithm 7 of the FIPS-204 standard: https://doi.org/10.6028/nist.fips.204 *)
-    sha256 : string option;
-        (** A message digest produced with the SHA-256 algorithm. *)
-    sha384 : string option;
-        (** A message digest produced with the SHA-384 algorithm. *)
-    sha512 : string option;
-        (** A message digest produced with the SHA-512 algorithm. *)
+    digest : digest option;
+        (** At most one of [externalMu], [sha256], [sha384], [sha512] (group [digest]): see {!type-digest}. *)
   }
+
+  and digest =
+    | External_mu of string
+        (** [externalMu]: A message digest produced with SHAKE-256, to be used with ML-DSA external-μ algorithms only. See "message representative" note in section 6.2, algorithm 7 of the FIPS-204 standard: https://doi.org/10.6028/nist.fips.204 *)
+    | Sha256 of string
+        (** [sha256]: A message digest produced with the SHA-256 algorithm. *)
+    | Sha384 of string
+        (** [sha384]: A message digest produced with the SHA-384 algorithm. *)
+    | Sha512 of string
+        (** [sha512]: A message digest produced with the SHA-512 algorithm. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?external_mu:string ->
-    ?sha256:string ->
-    ?sha384:string ->
-    ?sha512:string ->
-    unit ->
-    t
+  val make : ?digest:digest -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

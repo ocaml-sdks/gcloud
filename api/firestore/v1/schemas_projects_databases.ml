@@ -99,11 +99,12 @@ module Source_encryption_options = struct
 end
 
 module Encryption_config = struct
-  type t = {
-    customer_managed_encryption : Customer_managed_encryption_options.t option;
-    google_default_encryption : Google_default_encryption_options.t option;
-    use_source_encryption : Source_encryption_options.t option;
-  }
+  type t = { encryption_type : encryption_type option }
+
+  and encryption_type =
+    | Customer_managed_encryption of Customer_managed_encryption_options.t
+    | Google_default_encryption of Google_default_encryption_options.t
+    | Use_source_encryption of Source_encryption_options.t
 
   let jsont =
     Jsont.Object.map ~kind:"Encryption_config"
@@ -113,31 +114,47 @@ module Encryption_config = struct
         use_source_encryption
       ->
         {
-          customer_managed_encryption;
-          google_default_encryption;
-          use_source_encryption;
+          encryption_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Customer_managed_encryption v)
+                  customer_managed_encryption;
+                Stdlib.Option.map
+                  (fun v -> Google_default_encryption v)
+                  google_default_encryption;
+                Stdlib.Option.map
+                  (fun v -> Use_source_encryption v)
+                  use_source_encryption;
+              ];
         })
     |> Jsont.Object.mem "customerManagedEncryption"
          (Jsont.option Customer_managed_encryption_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_managed_encryption)
+         ~enc:(fun (r : t) ->
+           match r.encryption_type with
+           | Stdlib.Option.Some (Customer_managed_encryption v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "googleDefaultEncryption"
          (Jsont.option Google_default_encryption_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.google_default_encryption)
+         ~enc:(fun (r : t) ->
+           match r.encryption_type with
+           | Stdlib.Option.Some (Google_default_encryption v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "useSourceEncryption"
          (Jsont.option Source_encryption_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_source_encryption)
+         ~enc:(fun (r : t) ->
+           match r.encryption_type with
+           | Stdlib.Option.Some (Use_source_encryption v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?customer_managed_encryption ?google_default_encryption
-      ?use_source_encryption () =
-    {
-      customer_managed_encryption;
-      google_default_encryption;
-      use_source_encryption;
-    }
+  let make ?encryption_type () = { encryption_type }
 end
 
 module Clone_database_request = struct

@@ -211,13 +211,24 @@ module Validate_message_request = struct
   type t = {
     encoding : Validate_message_request_encoding.t;
     message : string;
-    name : string option;
-    schema : Schema.t option;
+    schema_spec : schema_spec option;
   }
+
+  and schema_spec = Name of string | Schema of Schema.t
 
   let jsont =
     Jsont.Object.map ~kind:"Validate_message_request"
-      (fun encoding message name schema -> { encoding; message; name; schema })
+      (fun encoding message name schema ->
+        {
+          encoding;
+          message;
+          schema_spec =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Name v) name;
+                Stdlib.Option.map (fun v -> Schema v) schema;
+              ];
+        })
     |> Jsont.Object.mem "encoding"
          (Gcloud_runtime.lenient
             Validate_message_request_encoding.ENCODING_UNSPECIFIED
@@ -233,15 +244,21 @@ module Validate_message_request = struct
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
+         ~enc:(fun (r : t) ->
+           match r.schema_spec with
+           | Stdlib.Option.Some (Name v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "schema" (Jsont.option Schema.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
+         ~enc:(fun (r : t) ->
+           match r.schema_spec with
+           | Stdlib.Option.Some (Schema v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?(encoding = Validate_message_request_encoding.ENCODING_UNSPECIFIED)
-      ?(message = "") ?name ?schema () =
-    { encoding; message; name; schema }
+      ?(message = "") ?schema_spec () =
+    { encoding; message; schema_spec }
 end
 
 module Validate_message_response = struct

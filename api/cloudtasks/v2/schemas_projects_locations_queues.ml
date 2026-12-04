@@ -319,15 +319,28 @@ module Http_target = struct
   type t = {
     header_overrides : Header_override.t list;
     http_method : Http_target_http_method.t;
-    oauth_token : Schemas_00c63cef.O_auth_token.t option;
-    oidc_token : Schemas_00c63cef.Oidc_token.t option;
+    authorization_header : authorization_header option;
     uri_override : Uri_override.t option;
   }
+
+  and authorization_header =
+    | Oauth_token of Schemas_00c63cef.O_auth_token.t
+    | Oidc_token of Schemas_00c63cef.Oidc_token.t
 
   let jsont =
     Jsont.Object.map ~kind:"Http_target"
       (fun header_overrides http_method oauth_token oidc_token uri_override ->
-        { header_overrides; http_method; oauth_token; oidc_token; uri_override })
+        {
+          header_overrides;
+          http_method;
+          authorization_header =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Oauth_token v) oauth_token;
+                Stdlib.Option.map (fun v -> Oidc_token v) oidc_token;
+              ];
+          uri_override;
+        })
     |> Jsont.Object.mem "headerOverrides"
          (Gcloud_runtime.lenient [] (Jsont.list Header_override.jsont))
          ~dec_absent:[]
@@ -343,11 +356,17 @@ module Http_target = struct
     |> Jsont.Object.mem "oauthToken"
          (Jsont.option Schemas_00c63cef.O_auth_token.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.oauth_token)
+         ~enc:(fun (r : t) ->
+           match r.authorization_header with
+           | Stdlib.Option.Some (Oauth_token v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "oidcToken"
          (Jsont.option Schemas_00c63cef.Oidc_token.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.oidc_token)
+         ~enc:(fun (r : t) ->
+           match r.authorization_header with
+           | Stdlib.Option.Some (Oidc_token v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "uriOverride" (Jsont.option Uri_override.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uri_override)
@@ -355,8 +374,8 @@ module Http_target = struct
 
   let make ?(header_overrides = [])
       ?(http_method = Http_target_http_method.HTTP_METHOD_UNSPECIFIED)
-      ?oauth_token ?oidc_token ?uri_override () =
-    { header_overrides; http_method; oauth_token; oidc_token; uri_override }
+      ?authorization_header ?uri_override () =
+    { header_overrides; http_method; authorization_header; uri_override }
 end
 
 module Rate_limits = struct

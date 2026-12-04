@@ -23,16 +23,19 @@ end
 @canonical Gcloud_monitoring_v3.Label_value *)
 module Label_value : sig
   type t = {
-    bool_value : bool option;  (** A bool label value. *)
-    int64_value : int64 option;  (** An int64 label value. *)
-    string_value : string option;  (** A string label value. *)
+    value : value option;
+        (** At most one of [boolValue], [int64Value], [stringValue] (group [value]): see {!type-value}. *)
   }
+
+  and value =
+    | Bool_value of bool  (** [boolValue]: A bool label value. *)
+    | Int64_value of int64  (** [int64Value]: An int64 label value. *)
+    | String_value of string  (** [stringValue]: A string label value. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?bool_value:bool -> ?int64_value:int64 -> ?string_value:string -> unit -> t
+  val make : ?value:value -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

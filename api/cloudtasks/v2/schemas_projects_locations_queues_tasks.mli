@@ -144,13 +144,17 @@ module Http_request : sig
         (** HTTP request headers. This map contains the header field names and values. Headers can be set when the task is created. These headers represent a subset of the headers that will accompany the task's HTTP request. Some HTTP request headers will be ignored or replaced. A partial list of headers that will be ignored or replaced is: * Host: This will be computed by Cloud Tasks and derived from HttpRequest.url. * Content-Length: This will be computed by Cloud Tasks. * User-Agent: This will be set to ["Google-Cloud-Tasks"]. * [X-Google-*]: Google use only. * [X-AppEngine-*]: Google use only. [Content-Type] won't be set by Cloud Tasks. You can explicitly set [Content-Type] to a media type when the task is created. For example, [Content-Type] can be set to ["application/octet-stream"] or ["application/json"]. Headers which can have multiple values (according to RFC2616) can be specified using comma-separated values. The size of the headers must be less than 80KB. *)
     http_method : Http_request_http_method.t;
         (** The HTTP method to use for the request. The default is POST. *)
-    oauth_token : Schemas_00c63cef.O_auth_token.t option;
-        (** If specified, an {{:https://developers.google.com/identity/protocols/OAuth2} OAuth token} will be generated and attached as an [Authorization] header in the HTTP request. This type of authorization should generally only be used when calling Google APIs hosted on *.googleapis.com. *)
-    oidc_token : Schemas_00c63cef.Oidc_token.t option;
-        (** If specified, an {{:https://developers.google.com/identity/protocols/OpenIDConnect} OIDC} token will be generated and attached as an [Authorization] header in the HTTP request. This type of authorization can be used for many scenarios, including calling Cloud Run, or endpoints where you intend to validate the token yourself. *)
+    authorization_header : authorization_header option;
+        (** At most one of [oauthToken], [oidcToken] (group [authorization_header]): see {!type-authorization_header}. *)
     url : string;
         (** Required. The full url path that the request will be sent to. This string must begin with either "http://" or "https://". Some examples are: [http://acme.com] and [https://acme.com/sales:8080]. Cloud Tasks will encode some characters for safety and compatibility. The maximum allowed URL length is 2083 characters after encoding. The [Location] header response from a redirect response \[[300] - [399]\] may be followed. The redirect is not counted as a separate attempt. Absent or null in a response: [""], as an empty value. *)
   }
+
+  and authorization_header =
+    | Oauth_token of Schemas_00c63cef.O_auth_token.t
+        (** [oauthToken]: If specified, an {{:https://developers.google.com/identity/protocols/OAuth2} OAuth token} will be generated and attached as an [Authorization] header in the HTTP request. This type of authorization should generally only be used when calling Google APIs hosted on *.googleapis.com. *)
+    | Oidc_token of Schemas_00c63cef.Oidc_token.t
+        (** [oidcToken]: If specified, an {{:https://developers.google.com/identity/protocols/OpenIDConnect} OIDC} token will be generated and attached as an [Authorization] header in the HTTP request. This type of authorization can be used for many scenarios, including calling Cloud Run, or endpoints where you intend to validate the token yourself. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -159,8 +163,7 @@ module Http_request : sig
     ?body:string ->
     ?headers:string Gcloud_runtime.String_map.t ->
     ?http_method:Http_request_http_method.t ->
-    ?oauth_token:Schemas_00c63cef.O_auth_token.t ->
-    ?oidc_token:Schemas_00c63cef.Oidc_token.t ->
+    ?authorization_header:authorization_header ->
     ?url:string ->
     unit ->
     t
@@ -194,8 +197,8 @@ end
 @canonical Gcloud_cloudtasks_v2.Task *)
 module Task : sig
   type t = {
-    app_engine_http_request : App_engine_http_request.t option;
-        (** HTTP request that is sent to the App Engine app handler. An App Engine task is a task that has AppEngineHttpRequest set. *)
+    message_type : message_type option;
+        (** At most one of [appEngineHttpRequest], [httpRequest] (group [message_type]): see {!type-message_type}. *)
     create_time : Ptime.t option;
         (** Output only. The time that the task was created. [create_time] will be truncated to the nearest second. *)
     dispatch_count : int;
@@ -204,8 +207,6 @@ module Task : sig
         (** The deadline for requests sent to the worker. If the worker does not respond by this deadline then the request is cancelled and the attempt is marked as a [DEADLINE_EXCEEDED] failure. Cloud Tasks will retry the task according to the RetryConfig. Note that when the request is cancelled, Cloud Tasks will stop listening for the response, but whether the worker stops processing depends on the worker. For example, if the worker is stuck, it may not react to cancelled requests. The default and maximum values depend on the type of request: * For HTTP tasks, the default is 10 minutes. The deadline must be in the interval \[15 seconds, 30 minutes\]. * For App Engine tasks, 0 indicates that the request has the default deadline. The default deadline depends on the {{:https://cloud.google.com/appengine/docs/standard/go/how-instances-are-managed#instance_scaling} scaling type} of the service: 10 minutes for standard apps with automatic scaling, 24 hours for standard apps with manual and basic scaling, and 60 minutes for flex apps. If the request deadline is set, it must be in the interval \[15 seconds, 24 hours 15 seconds\]. Regardless of the task's [dispatch_deadline], the app handler will not run for longer than than the service's timeout. We recommend setting the [dispatch_deadline] to at most a few seconds more than the app handler's timeout. For more information see {{:https://cloud.google.com/tasks/docs/creating-appengine-handlers#timeouts} Timeouts}. The value must be given as a string that indicates the length of time (in seconds) followed by [s] (for "seconds"). For more information on the format, see the documentation for {{:https://protobuf.dev/reference/protobuf/google.protobuf/#duration} Duration}. [dispatch_deadline] will be truncated to the nearest millisecond. The deadline is an approximate deadline. *)
     first_attempt : Attempt.t option;
         (** Output only. The status of the task's first attempt. Only dispatch_time will be set. The other Attempt information is not retained by Cloud Tasks. *)
-    http_request : Http_request.t option;
-        (** HTTP request that is sent to the worker. An HTTP task is a task that has HttpRequest set. *)
     last_attempt : Attempt.t option;
         (** Output only. The status of the task's last attempt. *)
     name : string;
@@ -220,16 +221,21 @@ module Task : sig
         (** Output only. The view specifies which subset of the Task has been returned. *)
   }
 
+  and message_type =
+    | App_engine_http_request of App_engine_http_request.t
+        (** [appEngineHttpRequest]: HTTP request that is sent to the App Engine app handler. An App Engine task is a task that has AppEngineHttpRequest set. *)
+    | Http_request of Http_request.t
+        (** [httpRequest]: HTTP request that is sent to the worker. An HTTP task is a task that has HttpRequest set. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?app_engine_http_request:App_engine_http_request.t ->
+    ?message_type:message_type ->
     ?create_time:Ptime.t ->
     ?dispatch_count:int ->
     ?dispatch_deadline:Ptime.Span.t ->
     ?first_attempt:Attempt.t ->
-    ?http_request:Http_request.t ->
     ?last_attempt:Attempt.t ->
     ?name:string ->
     ?response_count:int ->

@@ -154,20 +154,20 @@ end
 @canonical Gcloud_pubsub_v1.Column_family_mapping *)
 module Column_family_mapping : sig
   type t = {
-    delimited_key : Delimited_key.t option;
-        (** Optional. If set, the row key is constructed from the given key fields and delimiter. All key fields must be present in the message; otherwise, the message remains in the subscription backlog. *)
-    row_key_schema : Row_key_schema.t option;
-        (** Optional. If set, the row key is constructed from the field names of the table's structured row key (\{$universe.dns_names.final_documentation_domain\}/bigtable/docs/manage-row-key-schemas). Note that if the field is nullable in the structured row key, then it need not be present in the message; null will be used instead. *)
+    key_definition : key_definition option;
+        (** At most one of [delimitedKey], [rowKeySchema] (group [key_definition]): see {!type-key_definition}. *)
   }
+
+  and key_definition =
+    | Delimited_key of Delimited_key.t
+        (** [delimitedKey]: Optional. If set, the row key is constructed from the given key fields and delimiter. All key fields must be present in the message; otherwise, the message remains in the subscription backlog. *)
+    | Row_key_schema of Row_key_schema.t
+        (** [rowKeySchema]: Optional. If set, the row key is constructed from the field names of the table's structured row key (\{$universe.dns_names.final_documentation_domain\}/bigtable/docs/manage-row-key-schemas). Note that if the field is nullable in the structured row key, then it need not be present in the message; null will be used instead. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?delimited_key:Delimited_key.t ->
-    ?row_key_schema:Row_key_schema.t ->
-    unit ->
-    t
+  val make : ?key_definition:key_definition -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -282,8 +282,8 @@ end
 @canonical Gcloud_pubsub_v1.Cloud_storage_config *)
 module Cloud_storage_config : sig
   type t = {
-    avro_config : Avro_config.t option;
-        (** Optional. If set, message data will be written to Cloud Storage in Avro format. *)
+    output_format : output_format option;
+        (** At most one of [avroConfig], [textConfig] (group [output_format]): see {!type-output_format}. *)
     bucket : string;
         (** Required. User-provided name for the Cloud Storage bucket. The bucket must be created by the user. The bucket name must be without any prefix like "gs://". See the \[bucket naming requirements\] (https://cloud.google.com/storage/docs/buckets#naming). Absent or null in a response: [""], as an empty value. *)
     filename_datetime_format : string;
@@ -302,15 +302,19 @@ module Cloud_storage_config : sig
         (** Optional. The service account to use to write to Cloud Storage. The subscription creator or updater that specifies this field must have [iam.serviceAccounts.actAs] permission on the service account. If not specified, the Pub/Sub {{:https://cloud.google.com/iam/docs/service-agents} service agent}, service-\{project_number\}\@gcp-sa-pubsub.iam.gserviceaccount.com, is used. Absent or null in a response: [""], as an empty value. *)
     state : Cloud_storage_config_state.t;
         (** Output only. An output-only field that indicates whether or not the subscription can receive messages. *)
-    text_config : Text_config.t option;
-        (** Optional. If set, message data will be written to Cloud Storage in text format. *)
   }
+
+  and output_format =
+    | Avro_config of Avro_config.t
+        (** [avroConfig]: Optional. If set, message data will be written to Cloud Storage in Avro format. *)
+    | Text_config of Text_config.t
+        (** [textConfig]: Optional. If set, message data will be written to Cloud Storage in text format. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?avro_config:Avro_config.t ->
+    ?output_format:output_format ->
     ?bucket:string ->
     ?filename_datetime_format:string ->
     ?filename_prefix:string ->
@@ -320,7 +324,6 @@ module Cloud_storage_config : sig
     ?max_messages:int64 ->
     ?service_account_email:string ->
     ?state:Cloud_storage_config_state.t ->
-    ?text_config:Text_config.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -424,24 +427,27 @@ module Push_config : sig
   type t = {
     attributes : string Gcloud_runtime.String_map.t;
         (** Optional. Endpoint configuration attributes that can be used to control different aspects of the message delivery. The only currently supported attribute is [x-goog-version], which you can use to change the format of the pushed message. This attribute indicates the version of the data expected by the endpoint. This controls the shape of the pushed message (i.e., its fields and metadata). If not present during the [CreateSubscription] call, it will default to the version of the Pub/Sub API used to make such call. If not present in a [ModifyPushConfig] call, its value will not be changed. [GetSubscription] calls will always return a valid version, even if the subscription was created without this attribute. The only supported values for the [x-goog-version] attribute are: * [v1beta1]: uses the push format defined in the v1beta1 Pub/Sub API. * [v1] or [v1beta2]: uses the push format defined in the v1 Pub/Sub API. For example: [attributes { "x-goog-version": "v1" }] *)
-    no_wrapper : No_wrapper.t option;
-        (** Optional. When set, the payload to the push endpoint is not wrapped. *)
+    wrapper : wrapper option;
+        (** At most one of [noWrapper], [pubsubWrapper] (group [wrapper]): see {!type-wrapper}. *)
     oidc_token : Oidc_token.t option;
         (** Optional. If specified, Pub/Sub will generate and attach an OIDC JWT token as an [Authorization] header in the HTTP request for every pushed message. *)
-    pubsub_wrapper : Pubsub_wrapper.t option;
-        (** Optional. When set, the payload to the push endpoint is in the form of the JSON representation of a {{:https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage} PubsubMessage}. *)
     push_endpoint : string;
         (** Optional. A URL locating the endpoint to which messages should be pushed. For example, a Webhook endpoint might use [https://example.com/push]. Absent or null in a response: [""], as an empty value. *)
   }
+
+  and wrapper =
+    | No_wrapper of No_wrapper.t
+        (** [noWrapper]: Optional. When set, the payload to the push endpoint is not wrapped. *)
+    | Pubsub_wrapper of Pubsub_wrapper.t
+        (** [pubsubWrapper]: Optional. When set, the payload to the push endpoint is in the form of the JSON representation of a {{:https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage} PubsubMessage}. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
     ?attributes:string Gcloud_runtime.String_map.t ->
-    ?no_wrapper:No_wrapper.t ->
+    ?wrapper:wrapper ->
     ?oidc_token:Oidc_token.t ->
-    ?pubsub_wrapper:Pubsub_wrapper.t ->
     ?push_endpoint:string ->
     unit ->
     t
@@ -688,16 +694,20 @@ end
 @canonical Gcloud_pubsub_v1.Seek_request *)
 module Seek_request : sig
   type t = {
-    snapshot : string option;
-        (** Optional. The snapshot to seek to. The snapshot's topic must be the same as that of the provided subscription. Format is [projects/{project}/snapshots/{snap}]. *)
-    time : Ptime.t option;
-        (** Optional. The time to seek to. Messages retained in the subscription that were published before this time are marked as acknowledged, and messages retained in the subscription that were published after this time are marked as unacknowledged. Note that this operation affects only those messages retained in the subscription (configured by the combination of [message_retention_duration] and [retain_acked_messages]). For example, if [time] corresponds to a point before the message retention window (or to a point before the system's notion of the subscription creation time), only retained messages will be marked as unacknowledged, and already-expunged messages will not be restored. *)
+    target : target option;
+        (** At most one of [snapshot], [time] (group [target]): see {!type-target}. *)
   }
+
+  and target =
+    | Snapshot of string
+        (** [snapshot]: Optional. The snapshot to seek to. The snapshot's topic must be the same as that of the provided subscription. Format is [projects/{project}/snapshots/{snap}]. *)
+    | Time of Ptime.t
+        (** [time]: Optional. The time to seek to. Messages retained in the subscription that were published before this time are marked as acknowledged, and messages retained in the subscription that were published after this time are marked as unacknowledged. Note that this operation affects only those messages retained in the subscription (configured by the combination of [message_retention_duration] and [retain_acked_messages]). For example, if [time] corresponds to a point before the message retention window (or to a point before the system's notion of the subscription creation time), only retained messages will be marked as unacknowledged, and already-expunged messages will not be restored. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?snapshot:string -> ?time:Ptime.t -> unit -> t
+  val make : ?target:target -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

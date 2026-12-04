@@ -73,29 +73,48 @@ module Linear = struct
 end
 
 module Bucket_options = struct
-  type t = {
-    explicit_buckets : Explicit.t option;
-    exponential_buckets : Exponential.t option;
-    linear_buckets : Linear.t option;
-  }
+  type t = { options : options option }
+
+  and options =
+    | Explicit_buckets of Explicit.t
+    | Exponential_buckets of Exponential.t
+    | Linear_buckets of Linear.t
 
   let jsont =
     Jsont.Object.map ~kind:"Bucket_options"
       (fun explicit_buckets exponential_buckets linear_buckets ->
-        { explicit_buckets; exponential_buckets; linear_buckets })
+        {
+          options =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Explicit_buckets v) explicit_buckets;
+                Stdlib.Option.map
+                  (fun v -> Exponential_buckets v)
+                  exponential_buckets;
+                Stdlib.Option.map (fun v -> Linear_buckets v) linear_buckets;
+              ];
+        })
     |> Jsont.Object.mem "explicitBuckets" (Jsont.option Explicit.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.explicit_buckets)
+         ~enc:(fun (r : t) ->
+           match r.options with
+           | Stdlib.Option.Some (Explicit_buckets v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "exponentialBuckets" (Jsont.option Exponential.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exponential_buckets)
+         ~enc:(fun (r : t) ->
+           match r.options with
+           | Stdlib.Option.Some (Exponential_buckets v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "linearBuckets" (Jsont.option Linear.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.linear_buckets)
+         ~enc:(fun (r : t) ->
+           match r.options with
+           | Stdlib.Option.Some (Linear_buckets v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?explicit_buckets ?exponential_buckets ?linear_buckets () =
-    { explicit_buckets; exponential_buckets; linear_buckets }
+  let make ?options () = { options }
 end
 
 module Exemplar = struct
@@ -227,43 +246,63 @@ module Distribution = struct
 end
 
 module Typed_value = struct
-  type t = {
-    bool_value : bool option;
-    distribution_value : Distribution.t option;
-    double_value : float option;
-    int64_value : int64 option;
-    string_value : string option;
-  }
+  type t = { value : value option }
+
+  and value =
+    | Bool_value of bool
+    | Distribution_value of Distribution.t
+    | Double_value of float
+    | Int64_value of int64
+    | String_value of string
 
   let jsont =
     Jsont.Object.map ~kind:"Typed_value"
       (fun
         bool_value distribution_value double_value int64_value string_value ->
         {
-          bool_value;
-          distribution_value;
-          double_value;
-          int64_value;
-          string_value;
+          value =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Bool_value v) bool_value;
+                Stdlib.Option.map
+                  (fun v -> Distribution_value v)
+                  distribution_value;
+                Stdlib.Option.map (fun v -> Double_value v) double_value;
+                Stdlib.Option.map (fun v -> Int64_value v) int64_value;
+                Stdlib.Option.map (fun v -> String_value v) string_value;
+              ];
         })
     |> Jsont.Object.mem "boolValue" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bool_value)
+         ~enc:(fun (r : t) ->
+           match r.value with
+           | Stdlib.Option.Some (Bool_value v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "distributionValue" (Jsont.option Distribution.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.distribution_value)
+         ~enc:(fun (r : t) ->
+           match r.value with
+           | Stdlib.Option.Some (Distribution_value v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "doubleValue" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.double_value)
+         ~enc:(fun (r : t) ->
+           match r.value with
+           | Stdlib.Option.Some (Double_value v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "int64Value" (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.int64_value)
+         ~enc:(fun (r : t) ->
+           match r.value with
+           | Stdlib.Option.Some (Int64_value v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "stringValue" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.string_value)
+         ~enc:(fun (r : t) ->
+           match r.value with
+           | Stdlib.Option.Some (String_value v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?bool_value ?distribution_value ?double_value ?int64_value
-      ?string_value () =
-    { bool_value; distribution_value; double_value; int64_value; string_value }
+  let make ?value () = { value }
 end

@@ -98,20 +98,20 @@ end
 @canonical Gcloud_secretmanager_v1.Replication_status *)
 module Replication_status : sig
   type t = {
-    automatic : Automatic_status.t option;
-        (** Describes the replication status of a SecretVersion with automatic replication. Only populated if the parent Secret has an automatic replication policy. *)
-    user_managed : User_managed_status.t option;
-        (** Describes the replication status of a SecretVersion with user-managed replication. Only populated if the parent Secret has a user-managed replication policy. *)
+    replication_status : replication_status option;
+        (** At most one of [automatic], [userManaged] (group [replication_status]): see {!type-replication_status}. *)
   }
+
+  and replication_status =
+    | Automatic of Automatic_status.t
+        (** [automatic]: Describes the replication status of a SecretVersion with automatic replication. Only populated if the parent Secret has an automatic replication policy. *)
+    | User_managed of User_managed_status.t
+        (** [userManaged]: Describes the replication status of a SecretVersion with user-managed replication. Only populated if the parent Secret has a user-managed replication policy. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?automatic:Automatic_status.t ->
-    ?user_managed:User_managed_status.t ->
-    unit ->
-    t
+  val make : ?replication_status:replication_status -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

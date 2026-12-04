@@ -168,10 +168,15 @@ module Validate_message_request : sig
         (** The encoding expected for messages *)
     message : string;
         (** Message to validate against the provided [schema_spec]. Absent or null in a response: [""], as an empty value. *)
-    name : string option;
-        (** Name of the schema against which to validate. Format is [projects/{project}/schemas/{schema}]. *)
-    schema : Schema.t option;  (** Ad-hoc schema against which to validate *)
+    schema_spec : schema_spec option;
+        (** At most one of [name], [schema] (group [schema_spec]): see {!type-schema_spec}. *)
   }
+
+  and schema_spec =
+    | Name of string
+        (** [name]: Name of the schema against which to validate. Format is [projects/{project}/schemas/{schema}]. *)
+    | Schema of Schema.t
+        (** [schema]: Ad-hoc schema against which to validate *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -179,8 +184,7 @@ module Validate_message_request : sig
   val make :
     ?encoding:Validate_message_request_encoding.t ->
     ?message:string ->
-    ?name:string ->
-    ?schema:Schema.t ->
+    ?schema_spec:schema_spec ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

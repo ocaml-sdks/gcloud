@@ -61,28 +61,31 @@ module Backup_schedule : sig
   type t = {
     create_time : Ptime.t option;
         (** Output only. The timestamp at which this backup schedule was created and effective since. No backups will be created for this schedule before this time. *)
-    daily_recurrence : Daily_recurrence.t option;
-        (** For a schedule that runs daily. *)
+    recurrence : recurrence option;
+        (** At most one of [dailyRecurrence], [weeklyRecurrence] (group [recurrence]): see {!type-recurrence}. *)
     name : string;
         (** Output only. The unique backup schedule identifier across all locations and databases for the given project. This will be auto-assigned. Format is [projects/{project}/databases/{database}/backupSchedules/{backup_schedule}] Absent or null in a response: [""], as an empty value. *)
     retention : Ptime.Span.t option;
         (** At what relative time in the future, compared to its creation time, the backup should be deleted, e.g. keep backups for 7 days. The maximum supported retention period is 14 weeks. *)
     update_time : Ptime.t option;
         (** Output only. The timestamp at which this backup schedule was most recently updated. When a backup schedule is first created, this is the same as create_time. *)
-    weekly_recurrence : Weekly_recurrence.t option;
-        (** For a schedule that runs weekly on a specific day. *)
   }
+
+  and recurrence =
+    | Daily_recurrence of Daily_recurrence.t
+        (** [dailyRecurrence]: For a schedule that runs daily. *)
+    | Weekly_recurrence of Weekly_recurrence.t
+        (** [weeklyRecurrence]: For a schedule that runs weekly on a specific day. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
     ?create_time:Ptime.t ->
-    ?daily_recurrence:Daily_recurrence.t ->
+    ?recurrence:recurrence ->
     ?name:string ->
     ?retention:Ptime.Span.t ->
     ?update_time:Ptime.t ->
-    ?weekly_recurrence:Weekly_recurrence.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

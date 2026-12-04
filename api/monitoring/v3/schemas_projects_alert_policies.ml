@@ -329,19 +329,34 @@ module Alert_policy_combiner = struct
 end
 
 module Trigger = struct
-  type t = { count : int option; percent : float option }
+  type t = { type_ : type_ option }
+  and type_ = Count of int | Percent of float
 
   let jsont =
-    Jsont.Object.map ~kind:"Trigger" (fun count percent -> { count; percent })
+    Jsont.Object.map ~kind:"Trigger" (fun count percent ->
+        {
+          type_ =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Count v) count;
+                Stdlib.Option.map (fun v -> Percent v) percent;
+              ];
+        })
     |> Jsont.Object.mem "count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.count)
+         ~enc:(fun (r : t) ->
+           match r.type_ with
+           | Stdlib.Option.Some (Count v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "percent" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.percent)
+         ~enc:(fun (r : t) ->
+           match r.type_ with
+           | Stdlib.Option.Some (Percent v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?count ?percent () = { count; percent }
+  let make ?type_ () = { type_ }
 end
 
 module Metric_absence = struct
@@ -729,30 +744,60 @@ end
 
 module Sql_condition = struct
   type t = {
-    boolean_test : Boolean_test.t option;
-    daily : Daily.t option;
-    hourly : Hourly.t option;
-    minutes : Minutes.t option;
+    evaluate : evaluate option;
+    schedule : schedule option;
     query : string;
-    row_count_test : Row_count_test.t option;
   }
+
+  and evaluate =
+    | Boolean_test of Boolean_test.t
+    | Row_count_test of Row_count_test.t
+
+  and schedule = Daily of Daily.t | Hourly of Hourly.t | Minutes of Minutes.t
 
   let jsont =
     Jsont.Object.map ~kind:"Sql_condition"
       (fun boolean_test daily hourly minutes query row_count_test ->
-        { boolean_test; daily; hourly; minutes; query; row_count_test })
+        {
+          evaluate =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Boolean_test v) boolean_test;
+                Stdlib.Option.map (fun v -> Row_count_test v) row_count_test;
+              ];
+          schedule =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Daily v) daily;
+                Stdlib.Option.map (fun v -> Hourly v) hourly;
+                Stdlib.Option.map (fun v -> Minutes v) minutes;
+              ];
+          query;
+        })
     |> Jsont.Object.mem "booleanTest" (Jsont.option Boolean_test.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.boolean_test)
+         ~enc:(fun (r : t) ->
+           match r.evaluate with
+           | Stdlib.Option.Some (Boolean_test v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "daily" (Jsont.option Daily.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.daily)
+         ~enc:(fun (r : t) ->
+           match r.schedule with
+           | Stdlib.Option.Some (Daily v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "hourly" (Jsont.option Hourly.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hourly)
+         ~enc:(fun (r : t) ->
+           match r.schedule with
+           | Stdlib.Option.Some (Hourly v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "minutes" (Jsont.option Minutes.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minutes)
+         ~enc:(fun (r : t) ->
+           match r.schedule with
+           | Stdlib.Option.Some (Minutes v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "query"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -760,12 +805,13 @@ module Sql_condition = struct
          ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.mem "rowCountTest" (Jsont.option Row_count_test.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.row_count_test)
+         ~enc:(fun (r : t) ->
+           match r.evaluate with
+           | Stdlib.Option.Some (Row_count_test v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?boolean_test ?daily ?hourly ?minutes ?(query = "") ?row_count_test
-      () =
-    { boolean_test; daily; hourly; minutes; query; row_count_test }
+  let make ?evaluate ?schedule ?(query = "") () = { evaluate; schedule; query }
 end
 
 module Metric_threshold_comparison = struct
@@ -969,17 +1015,20 @@ end
 
 module Condition = struct
   type t = {
-    condition_absent : Metric_absence.t option;
-    condition_matched_log : Log_match.t option;
-    condition_monitoring_query_language :
-      Monitoring_query_language_condition.t option;
-    condition_prometheus_query_language :
-      Prometheus_query_language_condition.t option;
-    condition_sql : Sql_condition.t option;
-    condition_threshold : Metric_threshold.t option;
+    condition : condition option;
     display_name : string;
     name : string;
   }
+
+  and condition =
+    | Condition_absent of Metric_absence.t
+    | Condition_matched_log of Log_match.t
+    | Condition_monitoring_query_language of
+        Monitoring_query_language_condition.t
+    | Condition_prometheus_query_language of
+        Prometheus_query_language_condition.t
+    | Condition_sql of Sql_condition.t
+    | Condition_threshold of Metric_threshold.t
 
   let jsont =
     Jsont.Object.map ~kind:"Condition"
@@ -994,36 +1043,69 @@ module Condition = struct
         name
       ->
         {
-          condition_absent;
-          condition_matched_log;
-          condition_monitoring_query_language;
-          condition_prometheus_query_language;
-          condition_sql;
-          condition_threshold;
+          condition =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Condition_absent v) condition_absent;
+                Stdlib.Option.map
+                  (fun v -> Condition_matched_log v)
+                  condition_matched_log;
+                Stdlib.Option.map
+                  (fun v -> Condition_monitoring_query_language v)
+                  condition_monitoring_query_language;
+                Stdlib.Option.map
+                  (fun v -> Condition_prometheus_query_language v)
+                  condition_prometheus_query_language;
+                Stdlib.Option.map (fun v -> Condition_sql v) condition_sql;
+                Stdlib.Option.map
+                  (fun v -> Condition_threshold v)
+                  condition_threshold;
+              ];
           display_name;
           name;
         })
     |> Jsont.Object.mem "conditionAbsent" (Jsont.option Metric_absence.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition_absent)
+         ~enc:(fun (r : t) ->
+           match r.condition with
+           | Stdlib.Option.Some (Condition_absent v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "conditionMatchedLog" (Jsont.option Log_match.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition_matched_log)
+         ~enc:(fun (r : t) ->
+           match r.condition with
+           | Stdlib.Option.Some (Condition_matched_log v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "conditionMonitoringQueryLanguage"
          (Jsont.option Monitoring_query_language_condition.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition_monitoring_query_language)
+         ~enc:(fun (r : t) ->
+           match r.condition with
+           | Stdlib.Option.Some (Condition_monitoring_query_language v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "conditionPrometheusQueryLanguage"
          (Jsont.option Prometheus_query_language_condition.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition_prometheus_query_language)
+         ~enc:(fun (r : t) ->
+           match r.condition with
+           | Stdlib.Option.Some (Condition_prometheus_query_language v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "conditionSql" (Jsont.option Sql_condition.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition_sql)
+         ~enc:(fun (r : t) ->
+           match r.condition with
+           | Stdlib.Option.Some (Condition_sql v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "conditionThreshold"
          (Jsont.option Metric_threshold.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition_threshold)
+         ~enc:(fun (r : t) ->
+           match r.condition with
+           | Stdlib.Option.Some (Condition_threshold v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "displayName"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -1036,19 +1118,8 @@ module Condition = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?condition_absent ?condition_matched_log
-      ?condition_monitoring_query_language ?condition_prometheus_query_language
-      ?condition_sql ?condition_threshold ?(display_name = "") ?(name = "") () =
-    {
-      condition_absent;
-      condition_matched_log;
-      condition_monitoring_query_language;
-      condition_prometheus_query_language;
-      condition_sql;
-      condition_threshold;
-      display_name;
-      name;
-    }
+  let make ?condition ?(display_name = "") ?(name = "") () =
+    { condition; display_name; name }
 end
 
 module Link = struct

@@ -58,20 +58,21 @@ end
 @canonical Gcloud_logging_v2.Bucket_options *)
 module Bucket_options : sig
   type t = {
-    explicit_buckets : Explicit.t option;  (** The explicit buckets. *)
-    exponential_buckets : Exponential.t option;  (** The exponential buckets. *)
-    linear_buckets : Linear.t option;  (** The linear bucket. *)
+    options : options option;
+        (** At most one of [explicitBuckets], [exponentialBuckets], [linearBuckets] (group [options]): see {!type-options}. *)
   }
+
+  and options =
+    | Explicit_buckets of Explicit.t
+        (** [explicitBuckets]: The explicit buckets. *)
+    | Exponential_buckets of Exponential.t
+        (** [exponentialBuckets]: The exponential buckets. *)
+    | Linear_buckets of Linear.t  (** [linearBuckets]: The linear bucket. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?explicit_buckets:Explicit.t ->
-    ?exponential_buckets:Exponential.t ->
-    ?linear_buckets:Linear.t ->
-    unit ->
-    t
+  val make : ?options:options -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

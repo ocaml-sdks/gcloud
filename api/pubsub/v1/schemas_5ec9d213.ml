@@ -153,24 +153,39 @@ module Java_script_udf = struct
 end
 
 module Message_transform = struct
-  type t = {
-    ai_inference : Ai_inference.t option;
-    compression : Compression.t option;
-    disabled : bool;
-    enabled : bool;
-    javascript_udf : Java_script_udf.t option;
-  }
+  type t = { transform : transform option; disabled : bool; enabled : bool }
+
+  and transform =
+    | Ai_inference of Ai_inference.t
+    | Compression of Compression.t
+    | Javascript_udf of Java_script_udf.t
 
   let jsont =
     Jsont.Object.map ~kind:"Message_transform"
       (fun ai_inference compression disabled enabled javascript_udf ->
-        { ai_inference; compression; disabled; enabled; javascript_udf })
+        {
+          transform =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Ai_inference v) ai_inference;
+                Stdlib.Option.map (fun v -> Compression v) compression;
+                Stdlib.Option.map (fun v -> Javascript_udf v) javascript_udf;
+              ];
+          disabled;
+          enabled;
+        })
     |> Jsont.Object.mem "aiInference" (Jsont.option Ai_inference.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_inference)
+         ~enc:(fun (r : t) ->
+           match r.transform with
+           | Stdlib.Option.Some (Ai_inference v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "compression" (Jsont.option Compression.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compression)
+         ~enc:(fun (r : t) ->
+           match r.transform with
+           | Stdlib.Option.Some (Compression v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "disabled"
          (Gcloud_runtime.lenient false Jsont.bool)
          ~dec_absent:false
@@ -183,12 +198,14 @@ module Message_transform = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "javascriptUdf" (Jsont.option Java_script_udf.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.javascript_udf)
+         ~enc:(fun (r : t) ->
+           match r.transform with
+           | Stdlib.Option.Some (Javascript_udf v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ai_inference ?compression ?(disabled = false) ?(enabled = false)
-      ?javascript_udf () =
-    { ai_inference; compression; disabled; enabled; javascript_udf }
+  let make ?transform ?(disabled = false) ?(enabled = false) () =
+    { transform; disabled; enabled }
 end
 
 module Pubsub_message = struct

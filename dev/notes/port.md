@@ -496,6 +496,7 @@ rebase onto `f9df174`, the Datastore layer, where marked "after"):
   never closed with Lwt (its switch is `unit`), whose "late" entry is
   flushed after the batch delay (1 s) into a later section's requests.
   Left as found (a test to fix: close that writer, or wait for it).
+  Fixed so (2026-12-04, `services-logging.md`).
   After: all pass (32 test outputs).
 - All documents (`dev/genall.sh`): 523 of 523 generated and compiled
   (the directory's five other files are empty or not JSON, skipped);

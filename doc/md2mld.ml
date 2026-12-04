@@ -29,6 +29,8 @@ let pages =
     ("secretmanager", "secretmanager");
     ("bigquery", "bigquery");
     ("logging", "logging");
+    ("firestore", "firestore");
+    ("datastore", "datastore");
     ("generating", "generating");
     ("javascript", "javascript");
     ("limits", "limits");

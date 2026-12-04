@@ -76,9 +76,9 @@ let with_nulls paths (op : _ op) =
   let json =
     match op.body with
     | Some (Json_body (c, v)) -> (
-        match Tagged.protect (fun () -> Jsont.Json.encode c v) with
+        match Tagged.protect (fun () -> Jsont.Json.encode' c v) with
         | Ok j -> j
-        | Error e -> fail "%s" e)
+        | Error e -> fail "%s" (json_error e))
     | None -> fail "the request has no body"
     | Some _ -> fail "the request body is not JSON"
   in
@@ -555,7 +555,8 @@ let base64url_encode s =
 
 let base64url =
   of_string ~kind:"base64url" ~enc:base64url_encode (fun s ->
-      Jsont.Json.decode Openapi_runtime.base64 (Jsont.Json.string s))
+      Result.map_error json_error
+        (Jsont.Json.decode' Openapi_runtime.base64 (Jsont.Json.string s)))
 
 (* proto3 JSON's float and double (protobuf.dev, "ProtoJSON Format"): a
    number, or the strings "NaN", "Infinity", "-Infinity"; a number in a
@@ -763,9 +764,9 @@ module J = struct
     | j -> j
 
   let to_string j =
-    match Jsont_bytesrw.encode_string Jsont.json j with
+    match Jsont_bytesrw.encode_string' Jsont.json j with
     | Ok s -> s
-    | Error e -> e
+    | Error e -> json_error e
 end
 
 (* A google.protobuf.Duration in JSON ("1.5s"), in seconds. *)
@@ -979,19 +980,27 @@ let has_error_member = function
 let stream item =
   let dec j =
     if has_error_member j then
-      Jsont.Error.msg Jsont.Meta.none
-        (match Jsont.Json.decode api_error_jsont j with
-        | Ok e -> Format.asprintf "an error in the stream: %a" pp_api_error e
-        | Error m -> "an error in the stream, not read: " ^ m)
+      match Jsont.Json.decode' api_error_jsont j with
+      | Ok e ->
+          Jsont.Error.msg Jsont.Meta.none
+            (Format.asprintf "an error in the stream: %a" pp_api_error e)
+      | Error (context, meta, kind) ->
+          (* At its path within the element, which the stream's prefixes. *)
+          raise
+            (Jsont.Error
+               (Jsont.Error.make_msg context meta
+                  ("an error in the stream, not read: "
+                  ^ plain (Jsont.Error.kind_to_string kind))))
     else
-      match Jsont.Json.decode item j with
+      (* The element's own error, at its path within the element. *)
+      match Jsont.Json.decode' item j with
       | Ok v -> v
-      | Error m -> Jsont.Error.msg Jsont.Meta.none m
+      | Error e -> raise (Jsont.Error e)
   in
   let enc v =
-    match Jsont.Json.encode item v with
+    match Jsont.Json.encode' item v with
     | Ok j -> j
-    | Error m -> Jsont.Error.msg Jsont.Meta.none m
+    | Error e -> raise (Jsont.Error e)
   in
   Jsont.list (Jsont.map ~kind:"stream element" ~dec ~enc Jsont.json)
 
@@ -1194,9 +1203,10 @@ module Page = struct
         match op.body with
         | Some (Json_body (c, v)) ->
             let j =
-              match Tagged.protect (fun () -> Jsont.Json.encode c v) with
+              match Tagged.protect (fun () -> Jsont.Json.encode' c v) with
               | Ok j -> j
-              | Error e -> invalid_arg ("Gcloud_runtime.Page.next: " ^ e)
+              | Error e ->
+                  invalid_arg ("Gcloud_runtime.Page.next: " ^ json_error e)
             in
             ( J.str token j,
               {
@@ -1288,7 +1298,10 @@ module Operation = struct
     | Self_link _ -> None
     | Standard _ | No_poll _ -> J.mem "metadata" t.json
 
-  let metadata_as codec t = Option.map (Jsont.Json.decode codec) (metadata t)
+  let metadata_as codec t =
+    Option.map
+      (fun j -> Result.map_error json_error (Jsont.Json.decode' codec j))
+      (metadata t)
 
   (* Compute's error: {errors: [{code, location, message, errorDetails}]},
      with the operation's httpErrorStatusCode. *)
@@ -1340,9 +1353,9 @@ module Operation = struct
                 | Some r -> r
                 | None -> Jsont.Json.object' [])
           in
-          match Jsont.Json.decode t.result j with
+          match Jsont.Json.decode' t.result j with
           | Ok v -> Some (Ok v)
-          | Error m ->
+          | Error e ->
               Some
                 (Stdlib.Error
                    (Other
@@ -1350,7 +1363,8 @@ module Operation = struct
                          {
                            status = 200;
                            reason =
-                             "the result of operation " ^ name t ^ ": " ^ m;
+                             "the result of operation " ^ name t ^ ": "
+                             ^ json_error e;
                            body = J.to_string j;
                          }))))
 

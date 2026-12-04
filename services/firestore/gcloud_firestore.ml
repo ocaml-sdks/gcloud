@@ -1267,14 +1267,16 @@ module Make (R : RUNNER) = struct
     let rec go acc = function
       | [] -> R.return (List.rev acc)
       | j :: _ when has_error j -> (
-          match Jsont.Json.decode G.api_error_jsont j with
+          match Jsont.Json.decode' G.api_error_jsont j with
           | Ok e -> R.fail (G.Error (Api e))
-          | Error m ->
-              R.fail (unexpected ("an error in the stream, not read: " ^ m)))
+          | Error e ->
+              R.fail
+                (unexpected
+                   ("an error in the stream, not read: " ^ G.json_error e)))
       | j :: rest -> (
-          match Jsont.Json.decode codec j with
+          match Jsont.Json.decode' codec j with
           | Ok v -> go (v :: acc) rest
-          | Error m -> R.fail (unexpected m))
+          | Error e -> R.fail (unexpected (G.json_error e)))
     in
     go [] l
 

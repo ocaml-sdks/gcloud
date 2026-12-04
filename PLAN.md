@@ -406,6 +406,10 @@ known before the shared packages are cut.
 Done (2026-12-03): everything generates; 20 APIs are packaged (6.4), the
 others are generated in users' projects; names `gcloud-api-<api>` for
 generated packages, `gcloud-*` for the rest.
+Decided (2026-12-04): the Workspace APIs stay in this project under the
+same names (`gcloud-api-gmail`, `-sheets`, `-drive`, packaged; no rename,
+no `google-api-*`); users' consent for them is `gcloud-auth-consent`
+(`dev/notes/workspace.md`).
 
 - **Versions:** preferred only, or every version (2.4 times the methods)? Recommendation: the
   preferred version of each API, plus named exceptions where a beta is what people use
@@ -567,9 +571,11 @@ checked with user credentials on a personal project, emulators and fakes.
 ### 6.10 Smaller questions
 
 - **Batch requests** (`batchPath`, in all 311 documents): not planned; HTTP/2 or concurrency does
-  the same job. Confirm.
+  the same job. Confirm. A design and an estimate (about 4 days), for Gmail's sake:
+  `dev/notes/workspace.md` (2026-12-04).
 - **`fields` (partial responses):** conflicts with typed decoding of required members; with
-  lenient decoding it works. Expose it as a client or per-call setting?
+  lenient decoding it works. Expose it as a client or per-call setting? Done per operation
+  (2026-12-04): `Gcloud_runtime.with_fields`, and `Page.with_fields` keeping `nextPageToken`.
 - **OCaml version:** decided 2026-12-03, as upstream (openapi-gen `2f40a4f`): OCaml 4.14 for
   `gcloud`, `gcloud-lwt`, `gcloud-auth-service-account`, the `gcloud-api-*` packages,
   `gcloud-gen`, `gcloud-services` and `gcloud-services-lwt`; 5.1 for `gcloud-eio`,

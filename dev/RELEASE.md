@@ -65,7 +65,7 @@ GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
 5. Publish to opam-repository: `dune-release distrib`, `dune-release
    publish`, `dune-release opam pkg`, `dune-release opam submit` (or
    `opam publish` with the tag's archive), all packages at once, one
-   version. Expect review comments on the number of packages (30).
+   version. Expect review comments on the number of packages (34).
 
 While openapi-gen is not released, the release is pin-only: steps 1 and
 4, and the README's `opam pin add -n git+https://github.com/ocaml-sdks/gcloud.git`
@@ -77,7 +77,7 @@ None before openapi-gen: every package depends on `openapi-runtime`
 (through `gcloud`). After it:
 
 - now: `gcloud`, `gcloud-lwt`, `gcloud-eio`, `gcloud-async`,
-  `gcloud-auth-service-account`, `gcloud-gen`, and the API packages the
+  `gcloud-auth-service-account`, `gcloud-auth-consent`, `gcloud-gen`, and the API packages the
   layers use or that are small and stable (`gcloud-api-storage`,
   `-pubsub`, `-secretmanager`, `-bigquery`, `-logging`, `-iamcredentials`,
   `-sts`, `-iam`, `-cloudresourcemanager`, `-run`, `-discovery`);
@@ -109,11 +109,17 @@ None before openapi-gen: every package depends on `openapi-runtime`
    `gcloud-<runner>`, `gcloud-services*`, `gcloud-gen`, and
    `gcloud-api-<api>` with a library per version (`gcloud-api-storage.v1`).
    PLAN 6.3 asked whether generated packages should be named
-   `google-api-*`, since Workspace APIs are not "Cloud": recommendation:
-   keep `gcloud-api-*` (one prefix; the Workspace APIs are not packaged)
-   and check that no opam package uses the `gcloud` prefix (none on
-   2026-12-01, PLAN §1).
-3. **Which APIs are packaged.** Now 20 (the table below): the 12 the
+   `google-api-*`, since Workspace APIs are not "Cloud". Decided
+   (2026-12-04): same project, same names; the Workspace APIs are
+   `gcloud-api-gmail`, `gcloud-api-sheets`, `gcloud-api-drive` (packaged
+   on branch `workspace`, `dev/notes/workspace.md`), with
+   `gcloud-auth-consent` for users' consent. No opam package used the
+   `gcloud` prefix on 2026-12-01 (PLAN §1).
+3. **Which APIs are packaged.** Now 23 (the table below; Gmail, Sheets
+   and Drive added on branch `workspace`, 2026-12-04: generated code
+   444,926 to 488,555 lines, the clone's pack 10.30 to 10.79 MB, over
+   the 10 MB below, which `main` already passed: raise it to 12 MB, or
+   stop committing the specs of committed APIs; to decide). Before them, 20: the 12 the
    runtime, checks and layers use, and 8 widely used, small to mid-size
    ones. "Reasonable" here: the generated code at most about 500,000
    lines and a clone under about 10 MB (CI builds everything on each
@@ -159,7 +165,9 @@ Packaged (installed with `dune install`, release profile, `lib` and
 | `gcloud-api-compute` | 248,601 | 87.9 MB |
 | `gcloud-api-datastore` | 7,606 | 3.3 MB |
 | `gcloud-api-discovery` | 1,772 | 1.0 MB |
+| `gcloud-api-drive` | 12,586 | 6.0 MB (estimate) |
 | `gcloud-api-firestore` | 14,107 | 6.2 MB |
+| `gcloud-api-gmail` | 7,479 | 3.7 MB (estimate) |
 | `gcloud-api-iam` | 15,090 | 6.9 MB |
 | `gcloud-api-iamcredentials` | 856 | 0.7 MB |
 | `gcloud-api-logging` | 21,274 | 9.5 MB |
@@ -167,6 +175,7 @@ Packaged (installed with `dune install`, release profile, `lib` and
 | `gcloud-api-pubsub` | 7,519 | 3.3 MB |
 | `gcloud-api-run` | 20,658 | 9.2 MB |
 | `gcloud-api-secretmanager` | 4,265 | 2.0 MB |
+| `gcloud-api-sheets` | 23,564 | 10.9 MB (estimate) |
 | `gcloud-api-storage` | 11,233 | 5.0 MB |
 | `gcloud-api-sts` | 1,463 | 0.9 MB |
 | `gcloud`, runners, auth, services, gen | | 12 MB (`gcloud-gen`: 6.6 MB binary, 5.7 MB data) |

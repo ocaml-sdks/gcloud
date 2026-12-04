@@ -12,6 +12,10 @@
       "why": "a type not in the document: untyped"
     }
   },
+  "streaming": {
+    "_comment": "Server-streaming methods: over REST, a JSON array of responses.",
+    "example.projects.items.query": {"rpc": "example.v1.Items/QueryItems"}
+  },
   "presence": {
     "_comment": "Presence of the members of Presence (gen/annotations format).",
     "googleapis": null,

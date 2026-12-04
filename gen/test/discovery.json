@@ -796,6 +796,28 @@
                 "$ref": "ListItemsResponse"
               }
             },
+            "query": {
+              "id": "example.projects.items.query",
+              "path": "v1/{+parent}/items:query",
+              "httpMethod": "POST",
+              "description": "Queries items (a server stream).",
+              "parameters": {
+                "parent": {
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "parent"
+              ],
+              "request": {
+                "$ref": "Item"
+              },
+              "response": {
+                "$ref": "Item"
+              }
+            },
             "create": {
               "id": "example.projects.items.create",
               "path": "v1/{+parent}/items",

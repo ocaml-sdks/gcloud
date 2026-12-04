@@ -1239,5 +1239,20 @@
       "rpc": "google.firestore.admin.v1.FirestoreAdmin/RestoreDatabase",
       "match": "path"
     }
+  },
+  "streaming": {
+    "_comment": "Server-streaming RPCs (google/firestore/v1/firestore.proto: returns (stream ...)), from the study of googleapis at fc38bc19 (dev/notes/proto-annotations.md, section 4), written by hand: over REST, their responses come as one JSON array (the reference: 'the response body contains a stream of ... instances'), a list in the generated code. Not the bidirectional Listen and Write (gRPC only).",
+    "firestore.projects.databases.documents.batchGet": {
+      "rpc": "google.firestore.v1.Firestore/BatchGetDocuments"
+    },
+    "firestore.projects.databases.documents.executePipeline": {
+      "rpc": "google.firestore.v1.Firestore/ExecutePipeline"
+    },
+    "firestore.projects.databases.documents.runAggregationQuery": {
+      "rpc": "google.firestore.v1.Firestore/RunAggregationQuery"
+    },
+    "firestore.projects.databases.documents.runQuery": {
+      "rpc": "google.firestore.v1.Firestore/RunQuery"
+    }
   }
 }

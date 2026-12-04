@@ -194,6 +194,19 @@ let decode (op : 'a Gcloud_runtime.op) s =
       | Error e -> failwith e)
   | _ -> failwith "not JSON"
 
+(* A server-streaming method (the annotations' "streaming"): over REST,
+   its responses come as one JSON array, decoded as a list. *)
+let () =
+  print_endline "== a server stream";
+  section "projects_items.mli" "(** Queries items" "  (Schemas_88e97f02_2.Item.t list)";
+  let op = Items.query ~parent:"projects/p" ~body:(Ex.Item.make ()) () in
+  request op;
+  let items : Ex.Item.t list = decode op {|[{"name":"a"},{"name":"b"}]|} in
+  Printf.printf "%d items: %s\n" (List.length items)
+    (String.concat " "
+       (List.map (fun (i : Ex.Item.t) -> Option.get i.name) items));
+  Printf.printf "empty: %d\n" (List.length (decode op "[]"))
+
 let () =
   print_endline "== operations";
   let module O = Gcloud_runtime.Operation in

@@ -88,7 +88,12 @@ let presence = function
                     (fun (m, e) ->
                       Option.map
                         (fun cls ->
-                          (m, { Discovery.cls; zero = Discovery.str "zero" e }))
+                          ( m,
+                            {
+                              Discovery.cls;
+                              zero = Discovery.str "zero" e;
+                              oneof = Discovery.str "oneof" e;
+                            } ))
                         (Discovery.str "class" e))
                     ms )
           | _ -> None)
@@ -1072,7 +1077,7 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
     "%s:%s: %d schemas (%d renamed), %d types, %d resources, %d methods \
      generated, %d skipped, media variants: %d uploads, %d downloads, %d not \
      generated, %d paginated (%d resolved), %d of %d members plain, %d merge \
-     patches (%d patch types)\n"
+     patches (%d patch types)%s\n"
     d.name d.version (List.length d.schemas) (List.length d.renamed)
     (List.length shared.entries)
     (List.length modules) !ops
@@ -1081,6 +1086,31 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
     (List.length !variants - uploads)
     (List.length !variants_not)
     (List.length d.pages) resolved d.plain d.members !patches !patch_types
+    (* The unions openapi-gen makes (its IR), and the groups marked if it
+       did not take them all. *)
+    (let alternatives =
+       List.concat_map
+         (fun (e : N.entry) ->
+           match e.def with
+           | Record fs ->
+               List.filter_map
+                 (fun (f : N.field) ->
+                   Option.map
+                     (fun (a : N.alternative) -> (e.mname, a.label))
+                     f.alternative)
+                 fs
+           | _ -> [])
+         shared.entries
+     in
+     let groups = List.length (List.sort_uniq compare alternatives)
+     and members = List.length alternatives in
+     (if (groups, members) = (0, 0) then ""
+      else Printf.sprintf ", %d oneof unions (%d members)" groups members)
+     ^
+     if (groups, members) = d.unions then ""
+     else
+       Printf.sprintf " (%d groups of %d members marked)" (fst d.unions)
+         (snd d.unions))
 
 (* The data installed with gcloud-gen (share/gcloud-gen: pages.json and
    annotations/ for the preferred versions of the Discovery directory),

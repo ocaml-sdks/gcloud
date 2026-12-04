@@ -11,7 +11,8 @@
    that none of them is left.
 
    Checked: values (NaN, infinities, nanoseconds, keys of other
-   namespaces, embedded entities, unindexed properties, long strings),
+   namespaces, embedded entities, unindexed properties, long strings, a
+   meaning kept by a masked upsert and dropped by a whole one),
    what the answers' keys carry; inserts, updates and deletes and their
    statuses; conditions (version, update time; skip or fail); transforms;
    masks; allocated and reserved ids; atomic and non-atomic commits with a
@@ -19,9 +20,12 @@
    (filters, orders, ancestors, projections, distinct on, keys only,
    cursors, offsets, limits, a composite index needed), batches and
    moreResults on 1,000 entities of 1 KiB (time and memory); GQL with
-   bindings; aggregations; transactions (concurrent conflicting ones
-   retried, read-only at a time, a failure and a cancellation releasing
-   the locks, an incomplete key refused). The operations are counted, for
+   bindings (a literal refused by default); aggregations; transactions
+   (concurrent conflicting ones retried, read-only at a time, a failure
+   and a cancellation releasing the locks, a body without mutation
+   committed and so releasing them where a transaction left open does
+   not, a handle used after its end refused, an incomplete key
+   refused). The operations are counted, for
    the cost. *)
 
 module G = Gcloud_runtime
@@ -304,6 +308,67 @@ module Make (R : RUNNER) = struct
           upsert (Ds.entity (key "long-indexed") [ ("long", String long) ]))
     in
     pr "an indexed string of 2,000 bytes: %s" (describe r);
+    (* Review 4, 10: a value with a meaning (as NDB writes a compressed
+       blob: 22), written raw; a masked upsert of another property keeps
+       it, a whole upsert drops it. *)
+    let mk = key "meaning" in
+    let raw_meaning () =
+      let* (raw : V1.Lookup_response.t) =
+        R.run_op
+        @@ G.with_headers (Ds.routing_header p)
+        @@ V1.Projects.lookup ~project_id:project
+             ~body:
+               (V1.Lookup_request.make ~database_id:p.database
+                  ~keys:[ Ds.key_to_raw mk ]
+                  ())
+             ()
+      in
+      count_reads 1;
+      R.return
+        (match raw.found with
+        | [ { entity = Some e; _ } ] -> (
+            match G.String_map.find_opt "z" e.properties with
+            | Some v -> string_of_int v.meaning
+            | None -> "no property")
+        | _ -> "not found")
+    in
+    let* (_ : V1.Commit_response.t) =
+      R.run_op
+      @@ G.with_headers (Ds.routing_header p)
+      @@ V1.Projects.commit ~project_id:project
+           ~body:
+             (V1.Commit_request.make ~database_id:p.database
+                ~mode:NON_TRANSACTIONAL
+                ~mutations:
+                  [
+                    V1.Mutation.make
+                      ~operation:
+                        (Upsert
+                           (V1.Entity.make ~key:(Ds.key_to_raw mk)
+                              ~properties:
+                                (G.String_map.singleton "z"
+                                   (V1.Value.make ~meaning:22
+                                      ~exclude_from_indexes:true
+                                      ~value_type:(Blob_value "x\156\003\000")
+                                      ()))
+                              ()))
+                      ();
+                  ]
+                ())
+           ()
+    in
+    let* m0 = raw_meaning () in
+    let* _ = upsert ~mask:[ "n" ] (Ds.entity mk [ ("n", Ds.int 1) ]) in
+    let* m1 = raw_meaning () in
+    let* g = get mk in
+    let* _ = upsert (Option.get g).entity in
+    let* m2 = raw_meaning () in
+    pr
+      "a meaning: written %s; after a masked upsert %s; after a whole upsert \
+       of what was read %s"
+      m0 m1 m2;
+    check "a masked upsert keeps a meaning, a whole one drops it"
+      (m0 = "22" && m1 = "22" && m2 = "0");
     pr "== mutations";
     let ins = key "ins" in
     let* r =
@@ -839,6 +904,81 @@ module Make (R : RUNNER) = struct
     in
     pr "a write right after: %s in %.1f s" (status r) (R.now () -. t0);
     check "the lock released at once" (Result.is_ok r && R.now () -. t0 < 5.);
+    (* Review 4, 1, the bug as it was: a read-write transaction that reads
+       an entity and is never ended (begun and read through the generated
+       layer), then a plain write of that entity. *)
+    let orphan = key "orphan" in
+    let* _ = upsert (Ds.entity orphan [ ("n", Ds.int 0) ]) in
+    let* (b : V1.Begin_transaction_response.t) =
+      R.run_op
+      @@ G.with_headers (Ds.routing_header p)
+      @@ V1.Projects.begin_transaction ~project_id:project
+           ~body:(V1.Begin_transaction_request.make ~database_id:p.database ())
+           ()
+    in
+    let* (_ : V1.Lookup_response.t) =
+      R.run_op
+      @@ G.with_headers (Ds.routing_header p)
+      @@ V1.Projects.lookup ~project_id:project
+           ~body:
+             (V1.Lookup_request.make ~database_id:p.database
+                ~keys:[ Ds.key_to_raw orphan ]
+                ~read_options:
+                  (V1.Read_options.make
+                     ~consistency_type:(Transaction b.transaction) ())
+                ())
+           ()
+    in
+    count_reads 1;
+    let t0 = R.now () in
+    let* r =
+      attempt (fun () -> upsert (Ds.entity orphan [ ("n", Ds.int 1) ]))
+    in
+    pr "a transaction left open after a read, then a write: %s in %.1f s"
+      (describe r)
+      (R.now () -. t0);
+    (* Ended now (its lock would stop the cleanup's commits until it
+       expires). *)
+    let* (_ : V1.Rollback_response.t) =
+      R.run_op
+      @@ G.with_headers (Ds.routing_header p)
+      @@ V1.Projects.rollback ~project_id:project
+           ~body:
+             (V1.Rollback_request.make ~database_id:p.database
+                ~transaction:b.transaction ())
+           ()
+    in
+    (* Review 4, 1: a body that only reads; its transaction committed all
+       the same (the database is PESSIMISTIC: an open one would hold its
+       read lock, and the write below would wait, then fail). *)
+    let* b = R.run_transaction c p balance in
+    let t0 = R.now () in
+    let* r =
+      attempt (fun () -> upsert (Ds.entity acct [ ("balance", Ds.int 8) ]))
+    in
+    pr "a body without mutation (read %Ld), then a write: %s in %.1f s" b
+      (status r)
+      (R.now () -. t0);
+    check "a body without mutation ends its transaction"
+      (Result.is_ok r && R.now () -. t0 < 5.);
+    let* b = R.run_read_only c p balance in
+    let t0 = R.now () in
+    let* r =
+      attempt (fun () -> upsert (Ds.entity acct [ ("balance", Ds.int 8) ]))
+    in
+    pr
+      "a read-only transaction (read %Ld, committed), then a write: %s in %.1f \
+       s"
+      b (status r)
+      (R.now () -. t0);
+    check "a read-only transaction's commit accepted"
+      (Result.is_ok r && R.now () -. t0 < 5.);
+    (* Review 4, 6: the handle once its transaction has ended. *)
+    let* tx = R.run_transaction c p (fun tx -> R.return tx) in
+    let* r = attempt (fun () -> R.Tx.get tx acct) in
+    check
+      ("a handle after its transaction: " ^ describe r)
+      (match r with Error (Invalid_argument _) -> true | _ -> false);
     let* how =
       R.cancel_in_transaction p (fun tx ->
           let* _ = balance tx in

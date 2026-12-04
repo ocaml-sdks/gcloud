@@ -820,7 +820,6 @@ module Filter = struct
   let or_ = composite OR
 
   (* The fields of inequality filters (which complete the orders). *)
-
   let rec inequalities (f : t) =
     match f.filter_type with
     | Some (Field_filter { field = Some r; op; _ }) -> (

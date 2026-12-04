@@ -156,7 +156,7 @@ module External_runtime_options = struct
           runtime_version;
           volume_mounts;
         })
-    |> Jsont.Object.mem "containerCpu" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "containerCpu" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.container_cpu)
     |> Jsont.Object.mem "containerMemory" (Jsont.option Jsont.string)

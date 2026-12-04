@@ -1301,7 +1301,8 @@ module Iterative_calculation_settings = struct
     Jsont.Object.map ~kind:"Iterative_calculation_settings"
       (fun convergence_threshold max_iterations ->
         { convergence_threshold; max_iterations })
-    |> Jsont.Object.mem "convergenceThreshold" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "convergenceThreshold"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.convergence_threshold)
     |> Jsont.Object.mem "maxIterations" (Jsont.option Jsont.int)

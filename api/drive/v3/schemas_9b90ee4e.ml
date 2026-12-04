@@ -797,13 +797,13 @@ module File_image_media_metadata_location = struct
   let jsont =
     Jsont.Object.map ~kind:"File_image_media_metadata_location"
       (fun altitude latitude longitude -> { altitude; latitude; longitude })
-    |> Jsont.Object.mem "altitude" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "altitude" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.altitude)
-    |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "latitude" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "longitude" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.longitude)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -817,9 +817,9 @@ module File_image_media_metadata_location = struct
   let patch ?altitude ?latitude ?longitude () =
     Gcloud_runtime.Patch.make
       [
-        Gcloud_runtime.Patch.value "altitude" Jsont.number altitude;
-        Gcloud_runtime.Patch.value "latitude" Jsont.number latitude;
-        Gcloud_runtime.Patch.value "longitude" Jsont.number longitude;
+        Gcloud_runtime.Patch.value "altitude" Gcloud_runtime.double altitude;
+        Gcloud_runtime.Patch.value "latitude" Gcloud_runtime.double latitude;
+        Gcloud_runtime.Patch.value "longitude" Gcloud_runtime.double longitude;
       ]
 
   let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
@@ -898,7 +898,7 @@ module File_image_media_metadata = struct
           white_balance;
           width;
         })
-    |> Jsont.Object.mem "aperture" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "aperture" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aperture)
     |> Jsont.Object.mem "cameraMake" (Jsont.option Jsont.string)
@@ -910,19 +910,19 @@ module File_image_media_metadata = struct
     |> Jsont.Object.mem "colorSpace" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.color_space)
-    |> Jsont.Object.mem "exposureBias" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "exposureBias" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exposure_bias)
     |> Jsont.Object.mem "exposureMode" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exposure_mode)
-    |> Jsont.Object.mem "exposureTime" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "exposureTime" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exposure_time)
     |> Jsont.Object.mem "flashUsed" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.flash_used)
-    |> Jsont.Object.mem "focalLength" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "focalLength" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.focal_length)
     |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
@@ -938,7 +938,7 @@ module File_image_media_metadata = struct
          (Jsont.option File_image_media_metadata_location.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "maxApertureValue" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "maxApertureValue" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_aperture_value)
     |> Jsont.Object.mem "meteringMode" (Jsont.option Jsont.string)
@@ -1002,21 +1002,24 @@ module File_image_media_metadata = struct
       ?subject_distance ?time ?white_balance ?width () =
     Gcloud_runtime.Patch.make
       [
-        Gcloud_runtime.Patch.value "aperture" Jsont.number aperture;
+        Gcloud_runtime.Patch.value "aperture" Gcloud_runtime.double aperture;
         Gcloud_runtime.Patch.value "cameraMake" Jsont.string camera_make;
         Gcloud_runtime.Patch.value "cameraModel" Jsont.string camera_model;
         Gcloud_runtime.Patch.value "colorSpace" Jsont.string color_space;
-        Gcloud_runtime.Patch.value "exposureBias" Jsont.number exposure_bias;
+        Gcloud_runtime.Patch.value "exposureBias" Gcloud_runtime.double
+          exposure_bias;
         Gcloud_runtime.Patch.value "exposureMode" Jsont.string exposure_mode;
-        Gcloud_runtime.Patch.value "exposureTime" Jsont.number exposure_time;
+        Gcloud_runtime.Patch.value "exposureTime" Gcloud_runtime.double
+          exposure_time;
         Gcloud_runtime.Patch.value "flashUsed" Jsont.bool flash_used;
-        Gcloud_runtime.Patch.value "focalLength" Jsont.number focal_length;
+        Gcloud_runtime.Patch.value "focalLength" Gcloud_runtime.double
+          focal_length;
         Gcloud_runtime.Patch.value "height" Jsont.int height;
         Gcloud_runtime.Patch.value "isoSpeed" Jsont.int iso_speed;
         Gcloud_runtime.Patch.value "lens" Jsont.string lens;
         Gcloud_runtime.Patch.value "location"
           File_image_media_metadata_location.patch_jsont location;
-        Gcloud_runtime.Patch.value "maxApertureValue" Jsont.number
+        Gcloud_runtime.Patch.value "maxApertureValue" Gcloud_runtime.double
           max_aperture_value;
         Gcloud_runtime.Patch.value "meteringMode" Jsont.string metering_mode;
         Gcloud_runtime.Patch.value "rotation" Jsont.int rotation;

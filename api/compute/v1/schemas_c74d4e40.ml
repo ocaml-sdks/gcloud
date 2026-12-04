@@ -535,7 +535,7 @@ module Http_fault_abort = struct
     |> Jsont.Object.mem "httpStatus" (Jsont.option Gcloud_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.http_status)
-    |> Jsont.Object.mem "percentage" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "percentage" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.percentage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -551,7 +551,7 @@ module Http_fault_abort = struct
       [
         Gcloud_runtime.Patch.value "httpStatus" Gcloud_runtime.Uint32.jsont
           http_status;
-        Gcloud_runtime.Patch.value "percentage" Jsont.number percentage;
+        Gcloud_runtime.Patch.value "percentage" Gcloud_runtime.double percentage;
       ]
 
   let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
@@ -570,7 +570,7 @@ module Http_fault_delay = struct
          (Jsont.option Schemas_8d29f933.Duration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fixed_delay)
-    |> Jsont.Object.mem "percentage" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "percentage" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.percentage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -586,7 +586,7 @@ module Http_fault_delay = struct
       [
         Gcloud_runtime.Patch.value "fixedDelay"
           Schemas_8d29f933.Duration.patch_jsont fixed_delay;
-        Gcloud_runtime.Patch.value "percentage" Jsont.number percentage;
+        Gcloud_runtime.Patch.value "percentage" Gcloud_runtime.double percentage;
       ]
 
   let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
@@ -1071,7 +1071,7 @@ module Request_mirror_policy = struct
     |> Jsont.Object.mem "backendService" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.backend_service)
-    |> Jsont.Object.mem "mirrorPercent" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "mirrorPercent" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mirror_percent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1087,7 +1087,8 @@ module Request_mirror_policy = struct
     Gcloud_runtime.Patch.make
       [
         Gcloud_runtime.Patch.value "backendService" Jsont.string backend_service;
-        Gcloud_runtime.Patch.value "mirrorPercent" Jsont.number mirror_percent;
+        Gcloud_runtime.Patch.value "mirrorPercent" Gcloud_runtime.double
+          mirror_percent;
       ]
 
   let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after

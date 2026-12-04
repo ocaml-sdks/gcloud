@@ -423,7 +423,7 @@ module Forwarding_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.external_managed_backend_bucket_migration_state)
     |> Jsont.Object.mem "externalManagedBackendBucketMigrationTestingPercentage"
-         (Jsont.option Jsont.number)
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) ->
            r.external_managed_backend_bucket_migration_testing_percentage)
@@ -613,7 +613,8 @@ module Forwarding_rule = struct
           Forwarding_rule_external_managed_backend_bucket_migration_state.jsont
           external_managed_backend_bucket_migration_state;
         Gcloud_runtime.Patch.value
-          "externalManagedBackendBucketMigrationTestingPercentage" Jsont.number
+          "externalManagedBackendBucketMigrationTestingPercentage"
+          Gcloud_runtime.double
           external_managed_backend_bucket_migration_testing_percentage;
         Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64
           fingerprint;

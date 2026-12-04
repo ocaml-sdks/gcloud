@@ -8,7 +8,7 @@ module Explicit = struct
   let jsont =
     Jsont.Object.map ~kind:"Explicit" (fun bounds -> { bounds })
     |> Jsont.Object.mem "bounds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.number))
+         (Gcloud_runtime.lenient [] (Jsont.list Gcloud_runtime.double))
          ~dec_absent:[]
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.bounds)
@@ -25,7 +25,7 @@ module Exponential = struct
       (fun growth_factor num_finite_buckets scale ->
         { growth_factor; num_finite_buckets; scale })
     |> Jsont.Object.mem "growthFactor"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.growth_factor)
@@ -35,7 +35,7 @@ module Exponential = struct
          ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.num_finite_buckets)
     |> Jsont.Object.mem "scale"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.scale)
@@ -57,12 +57,12 @@ module Linear = struct
          ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.num_finite_buckets)
     |> Jsont.Object.mem "offset"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.offset)
     |> Jsont.Object.mem "width"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.width)
@@ -138,7 +138,7 @@ module Exemplar = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.mem "value"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.value)
@@ -154,12 +154,12 @@ module Range = struct
   let jsont =
     Jsont.Object.map ~kind:"Range" (fun max min -> { max; min })
     |> Jsont.Object.mem "max"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.max)
     |> Jsont.Object.mem "min"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.min)
@@ -218,7 +218,7 @@ module Distribution = struct
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.exemplars)
     |> Jsont.Object.mem "mean"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.mean)
@@ -226,7 +226,7 @@ module Distribution = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.range)
     |> Jsont.Object.mem "sumOfSquaredDeviation"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.sum_of_squared_deviation)
@@ -284,7 +284,7 @@ module Typed_value = struct
            match r.value with
            | Stdlib.Option.Some (Distribution_value v) -> Stdlib.Option.Some v
            | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "doubleValue" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "doubleValue" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) ->
            match r.value with

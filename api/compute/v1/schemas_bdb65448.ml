@@ -36,7 +36,7 @@ module Autoscaling_policy_cpu_utilization = struct
             Autoscaling_policy_cpu_utilization_predictive_method.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.predictive_method)
-    |> Jsont.Object.mem "utilizationTarget" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "utilizationTarget" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.utilization_target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -54,7 +54,7 @@ module Autoscaling_policy_cpu_utilization = struct
         Gcloud_runtime.Patch.value "predictiveMethod"
           Autoscaling_policy_cpu_utilization_predictive_method.jsont
           predictive_method;
-        Gcloud_runtime.Patch.value "utilizationTarget" Jsont.number
+        Gcloud_runtime.Patch.value "utilizationTarget" Gcloud_runtime.double
           utilization_target;
       ]
 
@@ -117,10 +117,11 @@ module Autoscaling_policy_custom_metric_utilization = struct
     |> Jsont.Object.mem "metric" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metric)
-    |> Jsont.Object.mem "singleInstanceAssignment" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "singleInstanceAssignment"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.single_instance_assignment)
-    |> Jsont.Object.mem "utilizationTarget" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "utilizationTarget" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.utilization_target)
     |> Jsont.Object.mem "utilizationTargetType"
@@ -148,7 +149,7 @@ module Autoscaling_policy_load_balancing_utilization = struct
   let jsont =
     Jsont.Object.map ~kind:"Autoscaling_policy_load_balancing_utilization"
       (fun utilization_target -> { utilization_target })
-    |> Jsont.Object.mem "utilizationTarget" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "utilizationTarget" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.utilization_target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -162,7 +163,7 @@ module Autoscaling_policy_load_balancing_utilization = struct
   let patch ?utilization_target () =
     Gcloud_runtime.Patch.make
       [
-        Gcloud_runtime.Patch.value "utilizationTarget" Jsont.number
+        Gcloud_runtime.Patch.value "utilizationTarget" Gcloud_runtime.double
           utilization_target;
       ]
 

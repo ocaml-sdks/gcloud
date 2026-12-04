@@ -89,12 +89,12 @@ module Range_google_monitoring_v3 = struct
     Jsont.Object.map ~kind:"Range_google_monitoring_v3" (fun max min ->
         { max; min })
     |> Jsont.Object.mem "max"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.max)
     |> Jsont.Object.mem "min"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.min)
@@ -268,7 +268,7 @@ module Performance_threshold = struct
            | Stdlib.Option.Some (Performance v) -> Stdlib.Option.Some v
            | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "threshold"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.threshold)
@@ -467,7 +467,7 @@ module Service_level_objective = struct
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.display_name)
     |> Jsont.Object.mem "goal"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.goal)

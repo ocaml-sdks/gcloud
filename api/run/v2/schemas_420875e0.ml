@@ -77,10 +77,11 @@ module Revision_scaling = struct
           max_instance_count;
           min_instance_count;
         })
-    |> Jsont.Object.mem "concurrencyUtilization" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "concurrencyUtilization"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.concurrency_utilization)
-    |> Jsont.Object.mem "cpuUtilization" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "cpuUtilization" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cpu_utilization)
     |> Jsont.Object.mem "maxInstanceCount"

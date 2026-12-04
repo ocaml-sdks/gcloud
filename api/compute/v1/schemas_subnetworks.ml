@@ -133,7 +133,7 @@ module Subnetwork_log_config = struct
     |> Jsont.Object.mem "filterExpr" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter_expr)
-    |> Jsont.Object.mem "flowSampling" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "flowSampling" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.flow_sampling)
     |> Jsont.Object.mem "metadata"
@@ -169,7 +169,8 @@ module Subnetwork_log_config = struct
           Subnetwork_log_config_aggregation_interval.jsont aggregation_interval;
         Gcloud_runtime.Patch.value "enable" Jsont.bool enable;
         Gcloud_runtime.Patch.value "filterExpr" Jsont.string filter_expr;
-        Gcloud_runtime.Patch.value "flowSampling" Jsont.number flow_sampling;
+        Gcloud_runtime.Patch.value "flowSampling" Gcloud_runtime.double
+          flow_sampling;
         Gcloud_runtime.Patch.value "metadata"
           Subnetwork_log_config_metadata.jsont metadata;
         Gcloud_runtime.Patch.value "metadataFields" (Jsont.list Jsont.string)

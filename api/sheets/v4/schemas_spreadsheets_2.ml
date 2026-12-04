@@ -1473,7 +1473,7 @@ module Extended_value = struct
     |> Jsont.Object.mem "formulaValue" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.formula_value)
-    |> Jsont.Object.mem "numberValue" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "numberValue" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.number_value)
     |> Jsont.Object.mem "stringValue" (Jsont.option Jsont.string)
@@ -1589,13 +1589,13 @@ module Histogram_rule = struct
   let jsont =
     Jsont.Object.map ~kind:"Histogram_rule" (fun end_ interval start ->
         { end_; interval; start })
-    |> Jsont.Object.mem "end" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "end" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_)
-    |> Jsont.Object.mem "interval" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "interval" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "start" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "start" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

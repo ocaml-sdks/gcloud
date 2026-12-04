@@ -287,8 +287,8 @@ let set_backup ~project ~region ~target_pool ?failover_ratio ?request_id ~body
     ~query:
       (Stdlib.List.concat
          [
-           Gcloud_runtime.Query.opt "failoverRatio" Gcloud_runtime.Query.float
-             failover_ratio;
+           Gcloud_runtime.Query.opt "failoverRatio"
+             Gcloud_runtime.double_to_string failover_ratio;
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
     ~body:

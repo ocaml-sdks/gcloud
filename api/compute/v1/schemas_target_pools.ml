@@ -102,7 +102,7 @@ module Target_pool = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "failoverRatio" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "failoverRatio" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.failover_ratio)
     |> Jsont.Object.mem "healthChecks"

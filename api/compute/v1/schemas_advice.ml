@@ -862,7 +862,7 @@ module Capacity_advice_response_recommendation_scores = struct
          (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.estimated_uptime)
-    |> Jsont.Object.mem "obtainability" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "obtainability" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.obtainability)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1187,7 +1187,7 @@ module Capacity_history_response_preemption_record = struct
     |> Jsont.Object.mem "interval" (Jsont.option Interval.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "preemptionRate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "preemptionRate" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.preemption_rate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

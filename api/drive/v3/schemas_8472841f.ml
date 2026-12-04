@@ -17,13 +17,13 @@ module Team_drive_background_image_file = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "width" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.mem "xCoordinate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "xCoordinate" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.x_coordinate)
-    |> Jsont.Object.mem "yCoordinate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "yCoordinate" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.y_coordinate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -39,9 +39,11 @@ module Team_drive_background_image_file = struct
     Gcloud_runtime.Patch.make
       [
         Gcloud_runtime.Patch.value "id" Jsont.string id;
-        Gcloud_runtime.Patch.value "width" Jsont.number width;
-        Gcloud_runtime.Patch.value "xCoordinate" Jsont.number x_coordinate;
-        Gcloud_runtime.Patch.value "yCoordinate" Jsont.number y_coordinate;
+        Gcloud_runtime.Patch.value "width" Gcloud_runtime.double width;
+        Gcloud_runtime.Patch.value "xCoordinate" Gcloud_runtime.double
+          x_coordinate;
+        Gcloud_runtime.Patch.value "yCoordinate" Gcloud_runtime.double
+          y_coordinate;
       ]
 
   let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after

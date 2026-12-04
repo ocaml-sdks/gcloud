@@ -256,12 +256,12 @@ module Lat_lng = struct
     Jsont.Object.map ~kind:"Lat_lng" (fun latitude longitude ->
         { latitude; longitude })
     |> Jsont.Object.mem "latitude"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.latitude)
     |> Jsont.Object.mem "longitude"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.longitude)
@@ -418,7 +418,7 @@ end = struct
              match r.value_type with
              | Stdlib.Option.Some (Boolean_value v) -> Stdlib.Option.Some v
              | _ -> Stdlib.Option.None)
-      |> Jsont.Object.mem "doubleValue" (Jsont.option Jsont.number)
+      |> Jsont.Object.mem "doubleValue" (Jsont.option Gcloud_runtime.double)
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
            ~enc:(fun (r : t) ->
              match r.value_type with
@@ -696,7 +696,7 @@ module Find_nearest = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.distance_result_property)
-    |> Jsont.Object.mem "distanceThreshold" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "distanceThreshold" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.distance_threshold)
     |> Jsont.Object.mem "limit" (Jsont.option Jsont.int)

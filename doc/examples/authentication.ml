@@ -83,9 +83,25 @@ end
 
 module Consent = struct
   (* BEGIN consent *)
+  (* The listener blocks: in a thread of its own. Cancelling the promise
+     closes the listener, which ends the wait and frees the port. *)
+  let authorize ?login_hint ~scopes client =
+    let listener = Gcloud_auth_consent.listen () in
+    let p, r = Lwt.task () in
+    Lwt.on_cancel p (fun () -> Gcloud_auth_consent.close listener);
+    Lwt.on_any
+      (Lwt_preemptive.detach
+         (fun () ->
+           Gcloud_auth_consent.authorize ~listener ?login_hint
+             ~show:print_endline ~scopes client)
+         ())
+      (Lwt.wakeup_later r) (Lwt.wakeup_later_exn r);
+    p
+
   (* A user's consent, once: the URL printed (not opened), the redirect
-     to a listener on 127.0.0.1, the credentials saved with mode 0600. *)
-  let login ~client_file ~credentials_file =
+     to a listener on 127.0.0.1, the account checked, the credentials
+     saved with mode 0600. *)
+  let login ~client_file ~credentials_file ~user =
     let client =
       match
         Gcloud_auth.Consent.client_of_string
@@ -94,19 +110,22 @@ module Consent = struct
       | Ok c -> c
       | Error e -> raise (Gcloud_runtime.Error (Auth e))
     in
-    let scopes = [ "https://www.googleapis.com/auth/gmail.readonly" ] in
-    (* The listener blocks: in a thread of its own. *)
-    let* r =
-      Lwt_preemptive.detach
-        (fun () ->
-          Gcloud_auth_consent.authorize ~show:print_endline ~scopes client)
-        ()
+    (* openid and email: who consented, to compare with ~login_hint. *)
+    let scopes =
+      [ "openid"; "email"; "https://www.googleapis.com/auth/gmail.readonly" ]
     in
+    let* r = authorize ~login_hint:user ~scopes client in
     let http = Gcloud_lwt.http () in
     let* grant =
       match r with
       | Error e -> Lwt.return (Error e)
-      | Ok (session, code) -> Gcloud_lwt.Auth.exchange_code http session code
+      | Ok (session, code) ->
+          let* g = Gcloud_lwt.Auth.exchange_code http session code in
+          Lwt.return
+            (Result.bind g (fun g ->
+                 Result.map
+                   (fun () -> g)
+                   (Gcloud_auth.Consent.check_login_hint session g)))
     in
     match grant with
     | Error e -> Lwt.fail (Gcloud_runtime.Error (Auth e))
@@ -138,15 +157,30 @@ module Consent = struct
   (* END consent-load *)
 
   (* BEGIN consent-eio *)
-  let authorize_eio ~scopes client =
-    Eio_unix.run_in_systhread (fun () ->
-        Gcloud_auth_consent.authorize ~show:print_endline ~scopes client)
+  (* Cancelled, the fiber closes the listener: the thread's wait ends. *)
+  let authorize_eio ~sw ~scopes client =
+    let listener = Gcloud_auth_consent.listen () in
+    let p =
+      Eio.Fiber.fork_promise ~sw (fun () ->
+          Eio_unix.run_in_systhread (fun () ->
+              Gcloud_auth_consent.authorize ~listener ~show:print_endline
+                ~scopes client))
+    in
+    match Eio.Promise.await_exn p with
+    | r -> r
+    | exception e ->
+        Gcloud_auth_consent.close listener;
+        raise e
   (* END consent-eio *)
 
   (* BEGIN consent-async *)
-  let authorize_async ~scopes client =
+  (* Async cannot cancel a deferred: [stop] closes the listener. *)
+  let authorize_async ?(stop = Async.Deferred.never ()) ~scopes client =
+    let listener = Gcloud_auth_consent.listen () in
+    Async.upon stop (fun () -> Gcloud_auth_consent.close listener);
     Async.In_thread.run (fun () ->
-        Gcloud_auth_consent.authorize ~show:print_endline ~scopes client)
+        Gcloud_auth_consent.authorize ~listener ~show:print_endline ~scopes
+          client)
   (* END consent-async *)
 end
 

@@ -28,6 +28,14 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   meaning zero); everything else is an `option`. Times are `Ptime`
   values, durations `Ptime.Span.t`, field masks `string list`, 64-bit
   integers `int64`, `uint32` a checked type, bytes decoded.
+- Proto `oneof` groups are unions: one field named after the group, of a
+  variant with a constructor per member (Secret Manager's
+  `Secret.expiration`: `Expire_time of Ptime.t | Ttl of Ptime.Span.t`;
+  Firestore's `Value.value_type` with `Null_value` for `null`; the
+  `result` of operations), in 14 of the packaged APIs (113 groups) and
+  any API generated with annotations; groups of two members or more,
+  complete in the document. Decoding never fails because of a group (of
+  several members, the first is kept). openapi-gen's `x-oneof`.
 - Pagination (`all`, `items`, `fold_pages`; tokens in the query or the
   body; overrides where Discovery does not say which member holds the
   items), typed long-running operations (result types from the protos'

@@ -11,7 +11,7 @@ runner: `Gcloud_secretmanager_lwt`, `Gcloud_secretmanager_eio`,
   `~version`), `get_opt` (`None` if the secret or version does not exist),
   `access` (the data, the version's full name and its CRC32C).
 - **Secrets**: `create` (automatic or user-managed replication, labels,
-  `ttl` or `expire_time`), `get_secret`, `exists`, `update_labels` (with
+  `ttl` or `expire_time`: not both, `Invalid_argument`), `get_secret`, `exists`, `update_labels` (with
   an optional etag), `delete`, `fold_secrets` and the instances' `secrets`
   stream (`filter` as the API's).
 - **Versions**: `add_version` (sent with its CRC32C, which the server

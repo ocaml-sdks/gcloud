@@ -22,6 +22,30 @@ module Records = struct
   (* END records *)
 end
 
+module Unions = struct
+  (* BEGIN unions *)
+  module Sm = Gcloud_secretmanager_v1
+
+  (* A secret expires at a time or after a duration: one field. *)
+  let secret =
+    Sm.Secret.make
+      ~replication:
+        (Sm.Replication.make ~replication:(Automatic (Sm.Automatic.make ())) ())
+      ~expiration:(Ttl (Ptime.Span.of_int_s 3600))
+      ()
+
+  (* The server answers with the time (expireTime), whichever was sent. *)
+  let expires (s : Sm.Secret.t) =
+    match s.expiration with
+    | Some (Expire_time t) -> Some t
+    | Some (Ttl _) | None -> None
+
+  (* A log entry's payload: text, a JSON object or a protocol buffer. *)
+  let entry =
+    Gcloud_logging_v2.Log_entry.make ~payload:(Text_payload "started") ()
+  (* END unions *)
+end
+
 module Pages = struct
   (* BEGIN pages *)
   let topics client ~project =

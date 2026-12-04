@@ -100,7 +100,8 @@ For scale: Cloudflare's specification has 3,686 operations, the AWS models 18,75
 
   Parameters do declare `required`.
 - **Unions:** Discovery has no notation for them (`variant` is never used): a proto `oneof` appears
-  as sibling optional members.
+  as sibling optional members. Since 2026-12-04 the generator makes them unions from the
+  annotations (6.6, "Unions").
 - **Formats:** `int32` (4,363), `google-datetime` (4,182), `int64` as a string (3,939), `double`
   (1,299), `float` (1,120), `google-duration` (707), `byte` (660), `google-fieldmask` (247),
   `uint64` as a string (232), `uint32` (137), `date-time` (109), `date` (19),
@@ -509,6 +510,19 @@ live). Servers ignoring `null` for some scalars (Storage's `defaultEventBasedHol
 Known costs: with partial responses (`fields`, views) a plain member not returned reads as zero;
 about 80 plain scalars document a non-zero server default; records of proto-backed and REST-first
 APIs look different.
+
+**Unions.** Decided (2026-12-04, the owner, relayed by openapi-gen's maintainer; the points not
+answered as recommended, `dev/notes/oneof.md`), done the same day on branch `oneof-unions`: a
+proto `oneof` group (the annotations' `oneof` class, synthetic proto3-optional oneofs excluded)
+with two members or more in the document, all of the proto's alternatives (the annotations'
+`oneofs` lists), is one record field named after the group, an option of an ordinary variant
+declared with the record's type, a constructor per member (`x-oneof`, `x-oneof-null` for
+`NullValue`: openapi-gen 0.1.0). Several members received: the first in the document's order is
+kept (decided). Assumed (recommended, not answered): single-member and partial groups stay
+options; the Secret Manager layer keeps `?ttl ?expire_time`, exclusive; `x-oneof-null`; the
+annotation tool keeps back a union formed, dissolved, or losing or moving an alternative, and
+writes an alternative added. Every annotated document gets them (no switch): 113 groups in 14 of
+the packaged APIs, 1,129 over the 143 annotated documents.
 
 ### 6.7 Time, 64-bit integers, bytes
 

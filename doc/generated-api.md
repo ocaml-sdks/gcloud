@@ -62,6 +62,54 @@ Consequences: a zero value is not sent, so setting a plain member to zero
 in an update needs its name in the `updateMask`; and a response trimmed by
 `fields`, a view or a read mask reads as zero where a member was left out.
 
+## Unions: oneof groups
+
+A proto `oneof` (at most one of its members set) is one record field named
+after the group, an option of a variant declared with the record's type,
+one constructor per member: Secret Manager's `Secret.expiration`
+(`Expire_time of Ptime.t | Ttl of Ptime.Span.t`), Logging's
+`LogEntry.payload`, Pub/Sub's `SeekRequest.target`, the `result` of
+long-running operations (`Error of Status.t | Response of ...`), Firestore's
+`Value.value_type` (`Null_value`, a constant constructor, for JSON
+`null`). That is 113 groups in 14 of the packaged APIs, and every API
+generated with annotations (`gen/annotations`) has them. A group needs two
+members or more in the document, all of the proto's alternatives: a
+single-member `oneof`, or one Discovery has only part of, stays members of
+their own.
+
+<!-- example: generated_api.ml unions -->
+```ocaml
+module Sm = Gcloud_secretmanager_v1
+
+(* A secret expires at a time or after a duration: one field. *)
+let secret =
+  Sm.Secret.make
+    ~replication:
+      (Sm.Replication.make ~replication:(Automatic (Sm.Automatic.make ())) ())
+    ~expiration:(Ttl (Ptime.Span.of_int_s 3600))
+    ()
+
+(* The server answers with the time (expireTime), whichever was sent. *)
+let expires (s : Sm.Secret.t) =
+  match s.expiration with
+  | Some (Expire_time t) -> Some t
+  | Some (Ttl _) | None -> None
+
+(* A log entry's payload: text, a JSON object or a protocol buffer. *)
+let entry =
+  Gcloud_logging_v2.Log_entry.make ~payload:(Text_payload "started") ()
+```
+
+The JSON is unchanged: the chosen member is sent, under its own name.
+Decoding never fails because of a group: no member (or `null`) is `None`;
+of several members (which a server should not send), the first in the
+document's order is kept; a member the document does not list is skipped,
+as any unknown member. Where such a schema is a merge-patch body (none in
+the packaged APIs), `patch ~g:(Some (Some c))` sets the member and sends
+the others as `null`, `~g:(Some None)` removes them all, and read-only
+members are left out. A new member of a group in a later version of the
+API is a new constructor.
+
 ## Types
 
 | Discovery | OCaml |

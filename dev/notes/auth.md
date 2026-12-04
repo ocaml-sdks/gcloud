@@ -392,6 +392,11 @@ above), Lwt and Eio, same results:
 - The Token Creator binding took a few minutes to apply: the first runs got 403
   `PERMISSION_DENIED` from `iamcredentials`, decoded as such.
 
-Service-account keys remain tested against fakes only: the project's organisation forbids key
-creation (`constraints/iam.disableServiceAccountKeyCreation`), so `GCLOUD_CHECK_SA_KEY` was not
-run. The account, its bindings and the IAM Credentials API were removed afterwards.
+Service-account keys were first tested against fakes only: the project's organisation forbids
+key creation (`constraints/iam.disableServiceAccountKeyCreation`). The account, its bindings and
+the IAM Credentials API were removed afterwards.
+
+On 2026-12-04, with the constraint lifted on the test project for the time of the check
+(`GCLOUD_CHECK_SA_KEY`, Lwt and Eio): the JWT grant gives a token (3599 s), Pub/Sub answers 200
+with it and with self-signed JWTs (audience, scope); one token request. Impersonation was run
+again the same day (both runners, as above). The key, the account and its bindings were deleted.

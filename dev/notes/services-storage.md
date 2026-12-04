@@ -236,13 +236,20 @@ through fetch, the session resumed by a second client, 0 buckets left;
 `signing_js.bc.js test/services/storage/v4_signatures.json`: 28 vectors
 ok, SHA-256 of a million `a` right.
 
+## Signed URLs live (2026-12-04)
+
+`checks/services/storage/signed_lwt.exe` writes the URLs to files, curl
+uses them without credentials, on a bucket of the test project where the
+signing account has `roles/storage.objectAdmin`. With a key file's signer
+(key creation allowed for the time of the check) and with `iam_signer`
+(`signBlob`, user credentials with Token Creator on the account): PUT
+(`content-type` signed) 200, GET 200, the body equal; the same signature
+for another object name 403 `SignatureDoesNotMatch`; with a key, the PUT
+URL with another content type 403 `SignatureDoesNotMatch`, the URL
+without its query 403. Bucket, key and account deleted afterwards.
+
 ## Not verified live
 
-- Signed URLs, both signers: no key (key creation is forbidden here) and
-  no `signBlob` (IAM Credentials is not enabled). The construction is
-  checked against the vectors, the key signer against their signatures
-  (the dummy key of `conformance-tests`), `iam_signer` against the fake
-  (request path and body, signature in hex).
 - Retries (503, rate limits): offline only. Session expiry: offline only
   (`Gcloud_media`'s tests).
 - `match_glob`, `kms_key_name`, `user_project` against a requester-pays

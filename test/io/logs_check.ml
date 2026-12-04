@@ -30,8 +30,9 @@ let post =
    whatever the runner logs. *)
 let total = ref 0
 let sources = ref []
-let hits = [| 0; 0; 0 |]
-let markers = [| token; request_marker; response_marker |]
+let default_markers = [| token; request_marker; response_marker |]
+let markers_ref = ref default_markers
+let hits = ref [| 0; 0; 0 |]
 
 let contains s sub =
   let n = String.length sub in
@@ -40,10 +41,11 @@ let contains s sub =
   in
   go 0
 
-let record () =
+let record ?(markers = default_markers) () =
   total := 0;
   sources := [];
-  Array.fill hits 0 3 0;
+  hits := Array.make (Array.length markers) 0;
+  markers_ref := markers;
   Logs.set_level (Some Logs.Debug);
   Logs.set_reporter
     {
@@ -57,14 +59,15 @@ let record () =
                   if (not (List.mem name !sources)) && List.length !sources < 20
                   then sources := name :: !sources;
                   Array.iteri
-                    (fun i m -> if contains s m then hits.(i) <- hits.(i) + 1)
-                    markers;
+                    (fun i m -> if contains s m then !hits.(i) <- !hits.(i) + 1)
+                    !markers_ref;
                   over ();
                   k ())
                 fmt));
     }
 
-let report name =
+let report ?(labels = [ "bearer token"; "request body"; "response body" ]) name
+    =
   Logs.set_reporter Logs.nop_reporter;
   Logs.set_level None;
   let sources = List.sort compare !sources in
@@ -72,7 +75,75 @@ let report name =
     (if sources = [] then "no source" else String.concat ", " sources);
   List.iteri
     (fun i what ->
-      match hits.(i) with
+      match !hits.(i) with
       | 0 -> Printf.printf "  %s: in no message\n" what
       | n -> Printf.printf "  %s: in %d messages\n" what n)
-    [ "bearer token"; "request body"; "response body" ]
+    labels
+
+(* The consent flow's secrets: the authorization code, the PKCE verifier,
+   the client secret, the refresh token, the access tokens. *)
+let consent_code = "4/0ALOGS-CHECK-CODE"
+let consent_secret = "GOCSPX-LOGS-CHECK-SECRET"
+let consent_refresh = "1//LOGS-CHECK-REFRESH"
+let consent_first = "ya29.LOGS-CHECK-FIRST"
+let consent_refreshed = "ya29.LOGS-CHECK-REFRESHED"
+
+let consent_handler (r : Fake_api.request) =
+  let has sub = contains r.body sub in
+  if has "grant_type=authorization_code" then
+    Fake_api.json
+      (Printf.sprintf
+         {|{"access_token":"%s","expires_in":3600,"refresh_token":"%s","scope":"openid","token_type":"Bearer"}|}
+         consent_first consent_refresh)
+  else if has "grant_type=refresh_token" then
+    Fake_api.json
+      (Printf.sprintf
+         {|{"access_token":"%s","expires_in":3600,"token_type":"Bearer"}|}
+         consent_refreshed)
+  else handler r
+
+(* State bytes, then verifier bytes: fixed, so that the verifier is known. *)
+let consent_random () =
+  let n = ref 0 in
+  fun k ->
+    incr n;
+    String.make k (if !n = 1 then 'A' else 'B')
+
+let consent_verifier =
+  Gcloud_auth.Consent.verifier ~random:(fun k -> String.make k 'B')
+
+let consent_session () =
+  Gcloud_auth.Consent.start ~random:(consent_random ()) ~port:5555
+    ~scopes:[ "openid" ]
+    { client_id = "cid"; client_secret = consent_secret; project_id = None }
+
+let consent_code_of s =
+  let state = Gcloud_auth.Jwt.base64url (String.make 32 'A') in
+  match
+    Gcloud_auth.Consent.handle s
+      (Printf.sprintf
+         "GET /?state=%s&code=%s HTTP/1.1\r\nHost: 127.0.0.1:5555\r\n" state
+         consent_code)
+  with
+  | Code c, _ -> c
+  | _ -> failwith "not a redirect"
+
+let consent_markers =
+  [|
+    consent_code;
+    consent_verifier;
+    consent_secret;
+    consent_refresh;
+    consent_first;
+    consent_refreshed;
+  |]
+
+let consent_labels =
+  [
+    "authorization code";
+    "PKCE verifier";
+    "client secret";
+    "refresh token";
+    "first access token";
+    "refreshed access token";
+  ]

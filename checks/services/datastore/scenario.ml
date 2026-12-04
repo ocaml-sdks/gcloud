@@ -1017,35 +1017,51 @@ module Make (R : RUNNER) = struct
     let dbid = match given with Some d -> d | None -> prefix ^ hex () in
     let kind = Printf.sprintf "%sds-%s-%s" prefix R.name (hex ()) in
     pr "== %s: database %s, kinds %s*" R.name dbid kind;
-    let* () = if given = None then create_database dbid else R.return () in
-    let p = Ds.partition ~database:dbid project in
-    let ns = Ds.partition ~database:dbid ~namespace:(prefix ^ "ns") project in
-    let* r = attempt (fun () -> checks p ns kind) in
+    (* Everything after the creation is caught, so that the database is
+       deleted whatever fails (a failed creation included: it may have
+       made the database). *)
+    let* r =
+      attempt (fun () ->
+          let* () =
+            if given = None then create_database dbid else R.return ()
+          in
+          let p = Ds.partition ~database:dbid project in
+          let ns =
+            Ds.partition ~database:dbid ~namespace:(prefix ^ "ns") project
+          in
+          let* r = attempt (fun () -> checks p ns kind) in
+          (match r with
+          | Ok () -> ()
+          | Error _ -> check ("the checks: " ^ describe r) false);
+          let* r = attempt (fun () -> cleanup p ns kind) in
+          (match r with
+          | Ok n -> pr "deleted %d entities" n
+          | Error _ -> check ("cleanup: " ^ describe r) false);
+          let* left =
+            attempt (fun () ->
+                R.fold_query c
+                  (Ds.Query.keys_only (Ds.Query.kind p "__kind__"))
+                  (fun acc (r : Ds.entity_result) ->
+                    match Option.map Ds.id r.entity.key with
+                    | Some (Some (Name k))
+                      when String.starts_with ~prefix:kind k ->
+                        R.return (k :: acc)
+                    | _ -> R.return acc)
+                  [])
+          in
+          (match left with
+          | Ok left ->
+              check ("kinds left: " ^ String.concat " " left) (left = [])
+          | Error _ -> check ("kinds left: " ^ describe left) false);
+          pr
+            "operations (as counted here): %d requests, %d entity reads, %d \
+             writes, %d deletes, %d small"
+            !requests !reads !writes !deletes !small_ops;
+          R.return ())
+    in
     (match r with
     | Ok () -> ()
-    | Error _ -> check ("the checks: " ^ describe r) false);
-    let* r = attempt (fun () -> cleanup p ns kind) in
-    (match r with
-    | Ok n -> pr "deleted %d entities" n
-    | Error _ -> check ("cleanup: " ^ describe r) false);
-    let* left =
-      attempt (fun () ->
-          R.fold_query c
-            (Ds.Query.keys_only (Ds.Query.kind p "__kind__"))
-            (fun acc (r : Ds.entity_result) ->
-              match Option.map Ds.id r.entity.key with
-              | Some (Some (Name k)) when String.starts_with ~prefix:kind k ->
-                  R.return (k :: acc)
-              | _ -> R.return acc)
-            [])
-    in
-    (match left with
-    | Ok left -> check ("kinds left: " ^ String.concat " " left) (left = [])
-    | Error _ -> check ("kinds left: " ^ describe left) false);
-    pr
-      "operations (as counted here): %d requests, %d entity reads, %d writes, \
-       %d deletes, %d small"
-      !requests !reads !writes !deletes !small_ops;
+    | Error _ -> check ("the check: " ^ describe r) false);
     let* () =
       if given = None then (
         let* r = attempt (fun () -> delete_database dbid) in

@@ -99,6 +99,28 @@ Cost: 14 entries, within the free allotment.
   maps `""` to `None`.
 - `Log_entry.json_payload` is a `String_map`: members are sent in name
   order, and a JSON payload read back loses its order.
+- **`test_logging_lwt`'s flake** (fixed 2026-12-04, a test bug): an extra
+  `POST /v2/entries:write` in the reading section, or `write [late]` in
+  the overflow section. `after_switch` (`scenarios.ml`) added "late" to a
+  writer it never closed. Eio's finished switch drops the entry. With Lwt
+  and Async (switch `unit`) the writer still runs: its timer sent the
+  entry after the 1 s delay, inside a later section when the run was
+  slow (overflow and reading take about 0.85 s). Async had the same
+  latent race. The scenario now closes the writer and shows its write
+  (Lwt and Async: `write [late]`; Eio: none). Shown with a 1.2 s sleep
+  added (not committed) before the reading section prints its requests:
+  the extra line every time with Lwt and Async before, never after.
+  Loops of the Lwt executable, 3 at a time under `nice`, every failure
+  this entry: before, OCaml 5.4 50 of 1200 and 4.14 18 of 600 (mostly in
+  bursts while another heavy job ran), and 5.4 31 of 300 alongside the
+  gates; after, 5.4 0 of 1700 and 4.14 0 of 1100 (300 of each alongside
+  that last before loop). Six CPU-bound busy loops did not raise the
+  rate (0 of 200 before). Not a library bug: the writer's documentation
+  asks for `flush` or `close` before exiting, and a timer left after
+  `close` finds nothing to send. Seen once, unrelated and not fixed: in
+  a load burst, two 5.4 loops at once printed `after the delay: 1
+  writes` (the timer's write not answered within the scenario's 1.2 s
+  margin).
 
 ## Not done or not run
 

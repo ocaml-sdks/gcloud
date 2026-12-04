@@ -127,7 +127,14 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   decoders, writes with preconditions, masks and transforms, queries with
   cursors and `limit_to_last`, paging by cursor, aggregations, batched
   writes, transactions retried after `ABORTED` and rolled back after any
-  failure or a cancellation; no real-time listeners).
+  failure or a cancellation; no real-time listeners), Datastore
+  (Firestore in Datastore mode: checked keys in partitions, typed values
+  and unindexed properties, decoders, lookups by 1,000 with deferred keys
+  asked again, mutations with conditions, masks and transforms, atomic
+  or not, allocated and reserved ids, queries a batch at a time with
+  cursors, offsets and limits, GQL with bindings, aggregations,
+  transactions as Firestore's; the routing header a named database
+  requires, which the generated operations do not send).
 - Ids and names checked before any request: no `/` in an id, no `.` or
   `..` segment in a name (Pub/Sub, Secret Manager, Logging), object names
   by Storage's rules.

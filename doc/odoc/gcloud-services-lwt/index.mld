@@ -2,4 +2,4 @@
 
 The service layers over [gcloud-lwt], with Lwt streams.
 
-{!modules: Gcloud_storage_lwt Gcloud_pubsub_lwt Gcloud_secretmanager_lwt Gcloud_bigquery_lwt Gcloud_logging_lwt Gcloud_firestore_lwt Gcloud_services_runner_lwt}
+{!modules: Gcloud_storage_lwt Gcloud_pubsub_lwt Gcloud_secretmanager_lwt Gcloud_bigquery_lwt Gcloud_logging_lwt Gcloud_firestore_lwt Gcloud_datastore_lwt Gcloud_services_runner_lwt}

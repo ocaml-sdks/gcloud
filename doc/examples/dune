@@ -25,6 +25,7 @@
   gcloud-api-bigquery.v2
   gcloud-api-logging.v2
   gcloud-api-firestore.v1
+  gcloud-api-datastore.v1
   gcloud-services.storage
   gcloud-services.pubsub
   gcloud-services.secretmanager
@@ -32,24 +33,28 @@
   gcloud-services.logging
   gcloud-services.logging-logs
   gcloud-services.firestore
+  gcloud-services.datastore
   gcloud-services-lwt.storage
   gcloud-services-lwt.pubsub
   gcloud-services-lwt.secretmanager
   gcloud-services-lwt.bigquery
   gcloud-services-lwt.logging
   gcloud-services-lwt.firestore
+  gcloud-services-lwt.datastore
   gcloud-services-eio.storage
   gcloud-services-eio.pubsub
   gcloud-services-eio.secretmanager
   gcloud-services-eio.bigquery
   gcloud-services-eio.logging
   gcloud-services-eio.firestore
+  gcloud-services-eio.datastore
   gcloud-services-async.storage
   gcloud-services-async.pubsub
   gcloud-services-async.secretmanager
   gcloud-services-async.bigquery
   gcloud-services-async.logging
   gcloud-services-async.firestore
+  gcloud-services-async.datastore
   logs
   jsont
   ptime

@@ -635,6 +635,20 @@ let api_error_jsont =
   |> Jsont.Object.mem "error" status_jsont ~enc:Fun.id
   |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
+(* An error body: the object, or, from a server-streaming method (whose
+   answer is a JSON array: Firestore's runQuery), an array whose first
+   element is it. *)
+let decode_error_body body =
+  match decode_json api_error_jsont body with
+  | Ok _ as ok -> ok
+  | Error _ as e -> (
+      match decode_json (Jsont.list Jsont.json) body with
+      | Ok (j :: _) -> (
+          match Jsont.Json.decode api_error_jsont j with
+          | Ok a -> Ok a
+          | Error _ -> e)
+      | _ -> e)
+
 let error_reason e =
   let mem k = function
     | Jsont.Object (m, _) ->
@@ -936,7 +950,7 @@ let of_runner_error (e : Openapi_runner.error) =
   let rec api : Openapi_runner.error -> api_error option = function
     | (Status { status; body; _ } | Unexpected { status; body; _ })
       when status >= 400 -> (
-        match decode_json api_error_jsont body with
+        match decode_error_body body with
         | Ok a -> Some (if a.code = 0 then { a with code = status } else a)
         | Error _ -> None)
     | Rate_limited { error; _ } -> api error
@@ -1007,7 +1021,7 @@ let of_status j =
    PERMISSION_DENIED, but for the rate limits of the older form. *)
 
 let retry_info_delay body =
-  match decode_json api_error_jsont body with
+  match decode_error_body body with
   | Ok e -> Details.retry_delay e
   | Error _ -> None
 
@@ -1034,7 +1048,7 @@ let classify ~now ~status ~headers body : Openapi_runner.Retry.verdict =
   let status =
     if status <> 403 then status
     else
-      match decode_json api_error_jsont body with
+      match decode_error_body body with
       | Ok e when rate_limited_403 { e with code = 403 } -> 429
       | _ -> status
   in

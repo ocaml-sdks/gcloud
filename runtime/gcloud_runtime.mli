@@ -444,7 +444,9 @@ exception Error of error
 
 val of_runner_error : Openapi_runner.error -> error
 (** Google's error, from the body kept by the runner's error (inside a
-    [Rate_limited] too). *)
+    [Rate_limited] too): the error object, or an array whose first element
+    is one, as a server-streaming method answers (Firestore's [runQuery]:
+    [[{"error": ...}]]). *)
 
 val pp_api_error : Format.formatter -> api_error -> unit
 val pp_error : Format.formatter -> error -> unit

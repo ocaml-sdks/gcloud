@@ -12,8 +12,9 @@
 #   impersonate (roles/iam.workloadIdentityUser), with the roles the checks
 #   need on the project (Pub/Sub, Secret Manager, Storage, Cloud Run,
 #   Logging, BigQuery: create and delete gcloud-ocaml-check-* resources;
-#   Firestore: create and delete gcloud-ocaml-check-* databases,
-#   datastore.databases.create and .delete, and their documents),
+#   Firestore and Datastore: create and delete gcloud-ocaml-check-*
+#   databases, datastore.databases.create and .delete, and their
+#   documents and entities),
 #   and the APIs enabled (IAM Credentials, STS, and those);
 # - in the repository's Actions variables: GCLOUD_LIVE_ENABLED=true,
 #   GCLOUD_CHECK_PROJECT, GCLOUD_WIF_PROVIDER
@@ -60,7 +61,7 @@ jobs:
       - run: ./_build/default/checks/media/live_lwt.exe
       - run: ./_build/default/checks/media/live_eio.exe
       - run: |
-          for s in storage pubsub secretmanager bigquery logging firestore; do
+          for s in storage pubsub secretmanager bigquery logging firestore datastore; do
             ./_build/default/checks/services/$s/live_lwt.exe
             ./_build/default/checks/services/$s/live_eio.exe
           done

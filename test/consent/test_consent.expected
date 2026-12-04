@@ -39,6 +39,12 @@ no scope: Gcloud_auth.Consent.start: no scope
 port 0: Gcloud_auth.Consent.start: a port in [1, 65535]
 constant random: Gcloud_auth.Consent.start: ~random gave the same bytes twice (not a random source)
 params setting state: Gcloud_auth.Consent.start: ~params sets state
+params setting prompt: Gcloud_auth.Consent.start: ~params sets prompt
+params setting login_hint: Gcloud_auth.Consent.start: ~params sets login_hint
+params setting response_mode: Gcloud_auth.Consent.start: ~params sets response_mode
+params setting client_secret: Gcloud_auth.Consent.start: ~params sets client_secret
+params setting code_challenge_method: Gcloud_auth.Consent.start: ~params sets code_challenge_method
+params setting include_granted_scopes: accepted
 == requests to the listener
 the redirect: code, HTTP/1.1 200 OK
 percent-encoded code: code, HTTP/1.1 200 OK

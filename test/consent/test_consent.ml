@@ -165,27 +165,43 @@ let url () =
       match f () with
       | _ -> Printf.printf "%s: accepted\n" what
       | exception Invalid_argument m -> Printf.printf "%s: %s\n" what m)
-    [
-      ( "no scope",
-        fun () ->
-          ignore (C.start ~random:L.random ~port:1 ~scopes:[] (client ())) );
-      ( "port 0",
-        fun () ->
-          ignore (C.start ~random:L.random ~port:0 ~scopes:[ "s" ] (client ()))
-      );
-      ( "constant random",
-        fun () ->
-          ignore
-            (C.start
-               ~random:(fun n -> String.make n 'x')
-               ~port:1 ~scopes:[ "s" ] (client ())) );
-      ( "params setting state",
-        fun () ->
-          ignore
-            (C.start ~random:L.random
-               ~params:[ ("state", "x") ]
-               ~port:1 ~scopes:[ "s" ] (client ())) );
-    ]
+    ([
+       ( "no scope",
+         fun () ->
+           ignore (C.start ~random:L.random ~port:1 ~scopes:[] (client ())) );
+       ( "port 0",
+         fun () ->
+           ignore (C.start ~random:L.random ~port:0 ~scopes:[ "s" ] (client ()))
+       );
+       ( "constant random",
+         fun () ->
+           ignore
+             (C.start
+                ~random:(fun n -> String.make n 'x')
+                ~port:1 ~scopes:[ "s" ] (client ())) );
+       ( "params setting state",
+         fun () ->
+           ignore
+             (C.start ~random:L.random
+                ~params:[ ("state", "x") ]
+                ~port:1 ~scopes:[ "s" ] (client ())) );
+     ]
+    @ List.map
+        (fun k ->
+          ( "params setting " ^ k,
+            fun () ->
+              ignore
+                (C.start ~random:L.random
+                   ~params:[ (k, "x") ]
+                   ~port:1 ~scopes:[ "s" ] (client ())) ))
+        [
+          "prompt";
+          "login_hint";
+          "response_mode";
+          "client_secret";
+          "code_challenge_method";
+          "include_granted_scopes";
+        ])
 
 let session () =
   C.start ~random:(counter 0) ~port:43210 ~scopes:[ "openid" ] (client ())

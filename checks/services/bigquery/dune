@@ -1,6 +1,7 @@
 ; Live checks of the BigQuery layer (opt-in, not run by dune test), with
-; the Lwt and Eio instances, in the project GCLOUD_CHECK_PROJECT: they
-; create a dataset gcloud_ocaml_check_* and delete it. See scenarios.ml.
+; the Lwt, Eio and Async instances, in the project GCLOUD_CHECK_PROJECT:
+; they create a dataset gcloud_ocaml_check_* and delete it. See
+; scenarios.ml.
 
 (library
  (name bigquery_live_scenarios)
@@ -36,3 +37,17 @@
   gcloud-eio
   eio
   eio_main))
+
+(executable
+ (name live_async)
+ (modules live_async)
+ (optional)
+ (libraries
+  bigquery_live_scenarios
+  gcloud-services.bigquery
+  gcloud-services-async.bigquery
+  gcloud.runtime
+  gcloud-async
+  async_kernel
+  async_unix
+  core))

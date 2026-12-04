@@ -445,10 +445,10 @@ module Quota_exceeded_info = struct
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dimensions)
-    |> Jsont.Object.mem "futureLimit" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "futureLimit" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.future_limit)
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "limit" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "limitName" (Jsont.option Jsont.string)

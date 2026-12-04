@@ -733,7 +733,7 @@ module Request_log = struct
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.app_id)
     |> Jsont.Object.mem "cost"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.cost)

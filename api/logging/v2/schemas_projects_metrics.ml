@@ -8,7 +8,7 @@ module Explicit = struct
   let jsont =
     Jsont.Object.map ~kind:"Explicit" (fun bounds -> { bounds })
     |> Jsont.Object.mem "bounds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.number))
+         (Gcloud_runtime.lenient [] (Jsont.list Gcloud_runtime.double))
          ~dec_absent:[]
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.bounds)
@@ -25,7 +25,7 @@ module Exponential = struct
       (fun growth_factor num_finite_buckets scale ->
         { growth_factor; num_finite_buckets; scale })
     |> Jsont.Object.mem "growthFactor"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.growth_factor)
@@ -35,7 +35,7 @@ module Exponential = struct
          ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.num_finite_buckets)
     |> Jsont.Object.mem "scale"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.scale)
@@ -57,12 +57,12 @@ module Linear = struct
          ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.num_finite_buckets)
     |> Jsont.Object.mem "offset"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.offset)
     |> Jsont.Object.mem "width"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.width)

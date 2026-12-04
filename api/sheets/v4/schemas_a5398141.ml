@@ -13,16 +13,16 @@ module Color = struct
   let jsont =
     Jsont.Object.map ~kind:"Color" (fun alpha blue green red ->
         { alpha; blue; green; red })
-    |> Jsont.Object.mem "alpha" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "alpha" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.alpha)
-    |> Jsont.Object.mem "blue" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "blue" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.blue)
-    |> Jsont.Object.mem "green" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "green" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.green)
-    |> Jsont.Object.mem "red" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "red" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.red)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

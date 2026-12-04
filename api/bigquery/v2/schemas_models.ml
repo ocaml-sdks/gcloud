@@ -38,7 +38,7 @@ module Double_candidates = struct
     Jsont.Object.map ~kind:"Double_candidates" (fun candidates ->
         { candidates })
     |> Jsont.Object.mem "candidates"
-         (Jsont.option (Jsont.list Jsont.number))
+         (Jsont.option (Jsont.list Gcloud_runtime.double))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.candidates)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -51,10 +51,10 @@ module Double_range = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Double_range" (fun max min -> { max; min })
-    |> Jsont.Object.mem "max" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "max" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max)
-    |> Jsont.Object.mem "min" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "min" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -88,7 +88,7 @@ module Explanation = struct
   let jsont =
     Jsont.Object.map ~kind:"Explanation" (fun attribution feature_name ->
         { attribution; feature_name })
-    |> Jsont.Object.mem "attribution" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "attribution" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attribution)
     |> Jsont.Object.mem "featureName" (Jsont.option Jsont.string)

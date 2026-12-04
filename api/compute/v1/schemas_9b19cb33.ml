@@ -199,27 +199,30 @@ struct
           traffic_granularity_configs;
         })
     |> Jsont.Object.mem "autoDeployConfidenceThreshold"
-         (Jsont.option Jsont.number)
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_deploy_confidence_threshold)
     |> Jsont.Object.mem "autoDeployExpirationSec" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_deploy_expiration_sec)
     |> Jsont.Object.mem "autoDeployImpactedBaselineThreshold"
-         (Jsont.option Jsont.number)
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_deploy_impacted_baseline_threshold)
-    |> Jsont.Object.mem "autoDeployLoadThreshold" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "autoDeployLoadThreshold"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_deploy_load_threshold)
-    |> Jsont.Object.mem "detectionAbsoluteQps" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "detectionAbsoluteQps"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.detection_absolute_qps)
-    |> Jsont.Object.mem "detectionLoadThreshold" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "detectionLoadThreshold"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.detection_load_threshold)
     |> Jsont.Object.mem "detectionRelativeToBaselineQps"
-         (Jsont.option Jsont.number)
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.detection_relative_to_baseline_qps)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -583,7 +586,7 @@ module Security_policy_ddos_protection_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ddos_adaptive_protection)
     |> Jsont.Object.mem "ddosImpactedBaselineThreshold"
-         (Jsont.option Jsont.number)
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ddos_impacted_baseline_threshold)
     |> Jsont.Object.mem "ddosProtection"
@@ -612,8 +615,8 @@ module Security_policy_ddos_protection_config = struct
         Gcloud_runtime.Patch.value "ddosAdaptiveProtection"
           Security_policy_ddos_protection_config_ddos_adaptive_protection.jsont
           ddos_adaptive_protection;
-        Gcloud_runtime.Patch.value "ddosImpactedBaselineThreshold" Jsont.number
-          ddos_impacted_baseline_threshold;
+        Gcloud_runtime.Patch.value "ddosImpactedBaselineThreshold"
+          Gcloud_runtime.double ddos_impacted_baseline_threshold;
         Gcloud_runtime.Patch.value "ddosProtection"
           Security_policy_ddos_protection_config_ddos_protection.jsont
           ddos_protection;

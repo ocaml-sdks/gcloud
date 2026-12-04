@@ -655,10 +655,10 @@ module Explain_query_stage = struct
          (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.compute_ms_max)
-    |> Jsont.Object.mem "computeRatioAvg" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "computeRatioAvg" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.compute_ratio_avg)
-    |> Jsont.Object.mem "computeRatioMax" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "computeRatioMax" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.compute_ratio_max)
     |> Jsont.Object.mem "endMs" (Jsont.option Gcloud_runtime.int64_string)
@@ -684,10 +684,10 @@ module Explain_query_stage = struct
     |> Jsont.Object.mem "readMsMax" (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.read_ms_max)
-    |> Jsont.Object.mem "readRatioAvg" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "readRatioAvg" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.read_ratio_avg)
-    |> Jsont.Object.mem "readRatioMax" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "readRatioMax" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.read_ratio_max)
     |> Jsont.Object.mem "recordsRead" (Jsont.option Gcloud_runtime.int64_string)
@@ -724,10 +724,10 @@ module Explain_query_stage = struct
     |> Jsont.Object.mem "waitMsMax" (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_ms_max)
-    |> Jsont.Object.mem "waitRatioAvg" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "waitRatioAvg" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_ratio_avg)
-    |> Jsont.Object.mem "waitRatioMax" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "waitRatioMax" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_ratio_max)
     |> Jsont.Object.mem "writeMsAvg" (Jsont.option Gcloud_runtime.int64_string)
@@ -736,10 +736,10 @@ module Explain_query_stage = struct
     |> Jsont.Object.mem "writeMsMax" (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_ms_max)
-    |> Jsont.Object.mem "writeRatioAvg" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "writeRatioAvg" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_ratio_avg)
-    |> Jsont.Object.mem "writeRatioMax" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "writeRatioMax" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_ratio_max)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1447,7 +1447,8 @@ module Input_data_change = struct
   let jsont =
     Jsont.Object.map ~kind:"Input_data_change"
       (fun records_read_diff_percentage -> { records_read_diff_percentage })
-    |> Jsont.Object.mem "recordsReadDiffPercentage" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "recordsReadDiffPercentage"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.records_read_diff_percentage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2981,7 +2982,8 @@ module Query_timeline_sample = struct
          (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pending_units)
-    |> Jsont.Object.mem "shuffleRamUsageRatio" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "shuffleRamUsageRatio"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.shuffle_ram_usage_ratio)
     |> Jsont.Object.mem "totalSlotMs" (Jsont.option Gcloud_runtime.int64_string)
@@ -3782,7 +3784,7 @@ module Metadata_cache_staleness_insight = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.avg_previous_staleness_ms)
     |> Jsont.Object.mem "stalenessPercentageIncrease"
-         (Jsont.option Jsont.number)
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.staleness_percentage_increase)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

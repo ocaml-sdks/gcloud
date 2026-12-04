@@ -91,7 +91,7 @@ module Backend_custom_metric = struct
     |> Jsont.Object.mem "dryRun" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dry_run)
-    |> Jsont.Object.mem "maxUtilization" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "maxUtilization" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_utilization)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -228,7 +228,7 @@ module Backend = struct
          (Jsont.option Backend_balancing_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.balancing_mode)
-    |> Jsont.Object.mem "capacityScaler" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "capacityScaler" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.capacity_scaler)
     |> Jsont.Object.mem "customMetrics"
@@ -267,13 +267,15 @@ module Backend = struct
     |> Jsont.Object.mem "maxRate" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_rate)
-    |> Jsont.Object.mem "maxRatePerEndpoint" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "maxRatePerEndpoint"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_rate_per_endpoint)
-    |> Jsont.Object.mem "maxRatePerInstance" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "maxRatePerInstance"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_rate_per_instance)
-    |> Jsont.Object.mem "maxUtilization" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "maxUtilization" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_utilization)
     |> Jsont.Object.mem "orchestrationInfo"
@@ -1142,7 +1144,7 @@ module Backend_service_failover_policy = struct
     |> Jsont.Object.mem "dropTrafficIfUnhealthy" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.drop_traffic_if_unhealthy)
-    |> Jsont.Object.mem "failoverRatio" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "failoverRatio" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.failover_ratio)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1167,7 +1169,8 @@ module Backend_service_failover_policy = struct
           disable_connection_drain_on_failover;
         Gcloud_runtime.Patch.value "dropTrafficIfUnhealthy" Jsont.bool
           drop_traffic_if_unhealthy;
-        Gcloud_runtime.Patch.value "failoverRatio" Jsont.number failover_ratio;
+        Gcloud_runtime.Patch.value "failoverRatio" Gcloud_runtime.double
+          failover_ratio;
       ]
 
   let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
@@ -1672,7 +1675,7 @@ module Backend_service_log_config = struct
          (Jsont.option Backend_service_log_config_optional_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.optional_mode)
-    |> Jsont.Object.mem "sampleRate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "sampleRate" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sample_rate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1707,7 +1710,8 @@ module Backend_service_log_config = struct
           optional_fields;
         Gcloud_runtime.Patch.value "optionalMode"
           Backend_service_log_config_optional_mode.jsont optional_mode;
-        Gcloud_runtime.Patch.value "sampleRate" Jsont.number sample_rate;
+        Gcloud_runtime.Patch.value "sampleRate" Gcloud_runtime.double
+          sample_rate;
       ]
 
   let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
@@ -1762,7 +1766,7 @@ struct
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spillover)
-    |> Jsont.Object.mem "spilloverRatio" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "spilloverRatio" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spillover_ratio)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1779,7 +1783,8 @@ struct
         Gcloud_runtime.Patch.value "spillover"
           Backend_service_network_pass_through_lb_traffic_policy_zonal_affinity_spillover
           .jsont spillover;
-        Gcloud_runtime.Patch.value "spilloverRatio" Jsont.number spillover_ratio;
+        Gcloud_runtime.Patch.value "spilloverRatio" Gcloud_runtime.double
+          spillover_ratio;
       ]
 
   let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
@@ -2544,7 +2549,7 @@ module Backend_service = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.external_managed_migration_state)
     |> Jsont.Object.mem "externalManagedMigrationTestingPercentage"
-         (Jsont.option Jsont.number)
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.external_managed_migration_testing_percentage)
     |> Jsont.Object.mem "failoverPolicy"
@@ -2801,7 +2806,7 @@ module Backend_service = struct
           Backend_service_external_managed_migration_state.jsont
           external_managed_migration_state;
         Gcloud_runtime.Patch.value "externalManagedMigrationTestingPercentage"
-          Jsont.number external_managed_migration_testing_percentage;
+          Gcloud_runtime.double external_managed_migration_testing_percentage;
         Gcloud_runtime.Patch.value "failoverPolicy"
           Backend_service_failover_policy.patch_jsont failover_policy;
         Gcloud_runtime.Patch.value "fingerprint" Gcloud_runtime.base64

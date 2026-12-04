@@ -187,7 +187,7 @@ module Interconnect_diagnostics_link_optical_power = struct
          (Jsont.option Interconnect_diagnostics_link_optical_power_state.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "value" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

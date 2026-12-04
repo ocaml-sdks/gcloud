@@ -188,16 +188,16 @@ module Bqml_iteration_result = struct
     |> Jsont.Object.mem "durationMs" (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.duration_ms)
-    |> Jsont.Object.mem "evalLoss" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "evalLoss" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.eval_loss)
     |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.mem "learnRate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "learnRate" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.learn_rate)
-    |> Jsont.Object.mem "trainingLoss" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "trainingLoss" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.training_loss)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -246,26 +246,27 @@ module Bqml_training_run_training_options = struct
     |> Jsont.Object.mem "earlyStop" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.early_stop)
-    |> Jsont.Object.mem "l1Reg" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "l1Reg" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.l1_reg)
-    |> Jsont.Object.mem "l2Reg" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "l2Reg" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.l2_reg)
-    |> Jsont.Object.mem "learnRate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "learnRate" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.learn_rate)
     |> Jsont.Object.mem "learnRateStrategy" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.learn_rate_strategy)
-    |> Jsont.Object.mem "lineSearchInitLearnRate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "lineSearchInitLearnRate"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.line_search_init_learn_rate)
     |> Jsont.Object.mem "maxIteration"
          (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_iteration)
-    |> Jsont.Object.mem "minRelProgress" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "minRelProgress" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_rel_progress)
     |> Jsont.Object.mem "warmStart" (Jsont.option Jsont.bool)
@@ -380,22 +381,25 @@ module Differential_privacy_policy = struct
           max_groups_contributed;
           privacy_unit_column;
         })
-    |> Jsont.Object.mem "deltaBudget" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "deltaBudget" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delta_budget)
-    |> Jsont.Object.mem "deltaBudgetRemaining" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "deltaBudgetRemaining"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delta_budget_remaining)
-    |> Jsont.Object.mem "deltaPerQuery" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "deltaPerQuery" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delta_per_query)
-    |> Jsont.Object.mem "epsilonBudget" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "epsilonBudget" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.epsilon_budget)
-    |> Jsont.Object.mem "epsilonBudgetRemaining" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "epsilonBudgetRemaining"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.epsilon_budget_remaining)
-    |> Jsont.Object.mem "maxEpsilonPerQuery" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "maxEpsilonPerQuery"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_epsilon_per_query)
     |> Jsont.Object.mem "maxGroupsContributed"
@@ -429,10 +433,13 @@ module Differential_privacy_policy = struct
       ?max_epsilon_per_query ?max_groups_contributed ?privacy_unit_column () =
     Gcloud_runtime.Patch.make
       [
-        Gcloud_runtime.Patch.value "deltaBudget" Jsont.number delta_budget;
-        Gcloud_runtime.Patch.value "deltaPerQuery" Jsont.number delta_per_query;
-        Gcloud_runtime.Patch.value "epsilonBudget" Jsont.number epsilon_budget;
-        Gcloud_runtime.Patch.value "maxEpsilonPerQuery" Jsont.number
+        Gcloud_runtime.Patch.value "deltaBudget" Gcloud_runtime.double
+          delta_budget;
+        Gcloud_runtime.Patch.value "deltaPerQuery" Gcloud_runtime.double
+          delta_per_query;
+        Gcloud_runtime.Patch.value "epsilonBudget" Gcloud_runtime.double
+          epsilon_budget;
+        Gcloud_runtime.Patch.value "maxEpsilonPerQuery" Gcloud_runtime.double
           max_epsilon_per_query;
         Gcloud_runtime.Patch.value "maxGroupsContributed"
           Gcloud_runtime.int64_string max_groups_contributed;

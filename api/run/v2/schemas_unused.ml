@@ -1655,16 +1655,20 @@ module Build_resource_usage = struct
           peak_memory_utilization;
           total_cpu_duration;
         })
-    |> Jsont.Object.mem "averageCpuUtilization" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "averageCpuUtilization"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.average_cpu_utilization)
-    |> Jsont.Object.mem "averageMemoryUtilization" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "averageMemoryUtilization"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.average_memory_utilization)
-    |> Jsont.Object.mem "peakCpuUtilization" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "peakCpuUtilization"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.peak_cpu_utilization)
-    |> Jsont.Object.mem "peakMemoryUtilization" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "peakMemoryUtilization"
+         (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.peak_memory_utilization)
     |> Jsont.Object.mem "totalCpuDuration"

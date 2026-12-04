@@ -400,7 +400,7 @@ module Rate_limits = struct
          ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.max_concurrent_dispatches)
     |> Jsont.Object.mem "maxDispatchesPerSecond"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.max_dispatches_per_second)
@@ -418,7 +418,7 @@ module Stackdriver_logging_config = struct
     Jsont.Object.map ~kind:"Stackdriver_logging_config" (fun sampling_ratio ->
         { sampling_ratio })
     |> Jsont.Object.mem "samplingRatio"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.sampling_ratio)

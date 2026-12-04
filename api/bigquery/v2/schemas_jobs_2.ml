@@ -711,7 +711,7 @@ module Job_statistics = struct
           total_slot_ms;
           transaction_info;
         })
-    |> Jsont.Object.mem "completionRatio" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "completionRatio" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completion_ratio)
     |> Jsont.Object.mem "copy" (Jsont.option Schemas_jobs.Job_statistics5.jsont)

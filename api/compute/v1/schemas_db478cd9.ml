@@ -561,7 +561,7 @@ module Quota = struct
   let jsont =
     Jsont.Object.map ~kind:"Quota" (fun limit metric owner usage ->
         { limit; metric; owner; usage })
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "limit" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "metric" (Jsont.option Quota_metric.jsont)
@@ -570,7 +570,7 @@ module Quota = struct
     |> Jsont.Object.mem "owner" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "usage" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "usage" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

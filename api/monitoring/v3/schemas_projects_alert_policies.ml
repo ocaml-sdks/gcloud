@@ -348,7 +348,7 @@ module Trigger = struct
            match r.type_ with
            | Stdlib.Option.Some (Count v) -> Stdlib.Option.Some v
            | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "percent" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "percent" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) ->
            match r.type_ with
@@ -983,7 +983,7 @@ module Metric_threshold = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.forecast_options)
     |> Jsont.Object.mem "thresholdValue"
-         (Gcloud_runtime.lenient 0. Jsont.number)
+         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
          ~dec_absent:0.
          ~enc_omit:(fun v -> v = 0.)
          ~enc:(fun (r : t) -> r.threshold_value)

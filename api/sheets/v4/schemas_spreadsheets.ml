@@ -500,10 +500,10 @@ module Chart_axis_view_window_options = struct
     Jsont.Object.map ~kind:"Chart_axis_view_window_options"
       (fun view_window_max view_window_min view_window_mode ->
         { view_window_max; view_window_min; view_window_mode })
-    |> Jsont.Object.mem "viewWindowMax" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "viewWindowMax" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.view_window_max)
-    |> Jsont.Object.mem "viewWindowMin" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "viewWindowMin" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.view_window_min)
     |> Jsont.Object.mem "viewWindowMode"
@@ -743,13 +743,13 @@ module Chart_histogram_rule = struct
     Jsont.Object.map ~kind:"Chart_histogram_rule"
       (fun interval_size max_value min_value ->
         { interval_size; max_value; min_value })
-    |> Jsont.Object.mem "intervalSize" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "intervalSize" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.interval_size)
-    |> Jsont.Object.mem "maxValue" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "maxValue" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_value)
-    |> Jsont.Object.mem "minValue" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "minValue" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1083,7 +1083,7 @@ module Point_style = struct
     |> Jsont.Object.mem "shape" (Jsont.option Point_style_shape.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.shape)
-    |> Jsont.Object.mem "size" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "size" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1515,7 +1515,7 @@ module Bubble_chart_spec = struct
     |> Jsont.Object.mem "bubbleMinRadiusSize" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bubble_min_radius_size)
-    |> Jsont.Object.mem "bubbleOpacity" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "bubbleOpacity" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bubble_opacity)
     |> Jsont.Object.mem "bubbleSizes" (Jsont.option Chart_data.jsont)
@@ -2073,14 +2073,14 @@ module Histogram_chart_spec = struct
           series;
           show_item_dividers;
         })
-    |> Jsont.Object.mem "bucketSize" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "bucketSize" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bucket_size)
     |> Jsont.Object.mem "legendPosition"
          (Jsont.option Histogram_chart_spec_legend_position.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.legend_position)
-    |> Jsont.Object.mem "outlierPercentile" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "outlierPercentile" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.outlier_percentile)
     |> Jsont.Object.mem "series"
@@ -2265,7 +2265,7 @@ module Pie_chart_spec = struct
          (Jsont.option Pie_chart_spec_legend_position.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.legend_position)
-    |> Jsont.Object.mem "pieHole" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "pieHole" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pie_hole)
     |> Jsont.Object.mem "series" (Jsont.option Chart_data.jsont)
@@ -2541,7 +2541,7 @@ module Scorecard_chart_spec = struct
          (Jsont.option Scorecard_chart_spec_number_format_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.number_format_source)
-    |> Jsont.Object.mem "scaleFactor" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "scaleFactor" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scale_factor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2814,10 +2814,10 @@ module Treemap_chart_spec = struct
     |> Jsont.Object.mem "levels" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.levels)
-    |> Jsont.Object.mem "maxValue" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "maxValue" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_value)
-    |> Jsont.Object.mem "minValue" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "minValue" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_value)
     |> Jsont.Object.mem "parentLabels" (Jsont.option Chart_data.jsont)

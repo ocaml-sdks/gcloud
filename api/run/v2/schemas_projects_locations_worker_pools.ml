@@ -8,7 +8,7 @@ module Cpu_scaling = struct
   let jsont =
     Jsont.Object.map ~kind:"Cpu_scaling" (fun cpu_utilization ->
         { cpu_utilization })
-    |> Jsont.Object.mem "cpuUtilization" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "cpuUtilization" (Jsont.option Gcloud_runtime.double)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cpu_utilization)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -61,8 +61,8 @@ let pause d =
 
 (* The whole page, or as much as the peer takes within [timeout]: a
    browser that went away is not an error. Any error but EAGAIN and EINTR
-   means the peer is gone (ECONNRESET, EPIPE: SIGPIPE is ignored while
-   waiting). *)
+   means the peer is gone (ECONNRESET, EPIPE: SIGPIPE is blocked in the
+   thread that writes, [without_sigpipe]). *)
 let send fd page ~timeout =
   let until = Unix.gettimeofday () +. timeout in
   let rec go off p =
@@ -95,10 +95,32 @@ let head b =
   in
   go 0
 
-let with_sigpipe_ignored f =
-  match Sys.signal Sys.sigpipe Sys.Signal_ignore with
-  | old -> Fun.protect ~finally:(fun () -> Sys.set_signal Sys.sigpipe old) f
-  | exception (Invalid_argument _ | Sys_error _) -> f ()
+(* [f ()] in a thread of its own where SIGPIPE is blocked, the caller
+   waiting for it. A write to a peer that went away fails with EPIPE and
+   raises SIGPIPE for the writing thread (POSIX send(): "generated to the
+   calling thread"): blocked there, it stays pending on that thread, and
+   is discarded when the thread ends (Linux). The process's disposition
+   is not touched: ignoring SIGPIPE while waiting changed it for every
+   thread, and restoring it could undo another thread's change (review
+   3, 10). Not a sigwait in the caller's thread instead: a SIGPIPE pending
+   for the process, or one the runtime has recorded but not handled, can
+   make it wait forever. *)
+let without_sigpipe f =
+  let result = ref None in
+  let run () =
+    (try ignore (Thread.sigmask Unix.SIG_BLOCK [ Sys.sigpipe ])
+     with Invalid_argument _ | Unix.Unix_error _ -> ());
+    result :=
+      Some
+        (match f () with
+        | v -> Ok v
+        | exception e -> Error (e, Printexc.get_raw_backtrace ()))
+  in
+  Thread.join (Thread.create run ());
+  match !result with
+  | Some (Ok v) -> v
+  | Some (Error (e, bt)) -> Printexc.raise_with_backtrace e bt
+  | None -> failwith "Gcloud_auth_consent.wait: its thread ended early"
 
 let timed_out timeout =
   Error
@@ -211,7 +233,7 @@ let wait ?(timeout = 300.) ?(read_timeout = 10.) ?(max_connections = 8)
           pause (Float.min p (wake -. now));
           loop (Float.min max_pause (2. *. p)))
   in
-  with_sigpipe_ignored (fun () ->
+  without_sigpipe (fun () ->
       Fun.protect ~finally:close_all (fun () -> loop min_pause))
 
 let authorize ?timeout ?(random = random) ?login_hint ?prompt ?params ~show

@@ -66,6 +66,7 @@ let state s =
 let result = function Ok _ -> "a code" | Error e -> pp_error e
 
 let () =
+  Sys.set_signal Sys.sigpipe Sys.Signal_ignore;
   let null = Unix.openfile "/dev/null" [ Unix.O_RDONLY; Unix.O_CLOEXEC ] 0 in
   let held = ref [] in
   (try

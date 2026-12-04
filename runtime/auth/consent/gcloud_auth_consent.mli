@@ -55,8 +55,11 @@ val wait :
     gives and close it. Other requests (another path, host or method) are
     answered and ignored; the redirect ends the wait, with its code or its
     error. [No_credentials] after [timeout] seconds (default 300) or
-    [max_requests] (default 64) requests. [SIGPIPE] is ignored while
-    waiting (a browser closing early). The connections are closed when it
+    [max_requests] (default 64) requests. The wait runs in a thread of
+    its own, which blocks [SIGPIPE] (a browser closing early: the write
+    fails with [EPIPE], and the signal, generated for the writing thread,
+    is discarded with it on Linux); the process's disposition of
+    [SIGPIPE] is left as it is. The connections are closed when it
     returns; the listener is not. *)
 
 val authorize :

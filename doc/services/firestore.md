@@ -246,10 +246,11 @@ union); a transaction is retried as a whole, after `ABORTED`.
   its number of writes since 2023, but a document takes at most 500
   field transforms per commit; at most 30 disjunctions in a query's
   filter (`in_` counts one per value), one `not_in` or `ne` per query.
-- Ids with `+` or a `:` in them: the layer encodes paths so that
-  Firestore reads them right (live, Firestore reads a `+` in a path as a
-  space and a final `:verb` as a method); the generated operations do
-  not, for such ids.
+- Ids with `+` or a `:` in them: the generated operations (and so the
+  layer) keep only letters, digits, `-._~` and slashes of a name in a
+  URL (`Gcloud_runtime.path_strict`), so that Firestore reads them right
+  (live, Firestore reads a `+` in a path as a space and a final `:verb`
+  as a method, and decodes `%2B`, `%3A` and `%28default%29`).
 - Names in answers carry the project id; references to another project
   or database are read as such (`doc_database`).
 - **Billing**: the free tier (a daily quota of 50,000 reads, 20,000

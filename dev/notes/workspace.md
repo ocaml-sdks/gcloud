@@ -262,14 +262,26 @@ Fixed here:
 
 For upstream (openapi-gen) or the front end, not done:
 
-- Gmail's `userId` is a required `~user_id` although Discovery gives it
-  `default: me` (every Gmail method). Proposal: path parameters with a
-  Discovery default become optional arguments (`?user_id`, default
-  `"me"`). Needs openapi-gen's operation emitter to accept an optional
-  path parameter with a default (today path parameters are required):
-  spec for upstream — `parameters[].x-default` (or `schema.default`) on
-  a path parameter makes it `?name` with that default, substituted when
-  absent; the front end would then pass Discovery's `default`.
+- Gmail's `userId` was a required `~user_id` although Discovery gives it
+  `default: me` (every Gmail method). Done (2026-12-04, openapi-gen
+  `78bc31d`, which takes a path parameter's `schema.default` of a string
+  or an integer as an optional argument's, `?(user_id = "me")`): the
+  front end already passed the string default in the schema (a
+  parameter's schema keeps Discovery's `default`), so the move to
+  `78bc31d` alone made Gmail's methods take `?user_id`; `Discovery.parameter`
+  now types an int32 path parameter's default (Discovery writes defaults
+  as strings) and leaves its "Default:" note to openapi-gen's `@param`
+  (it was written twice), and `main.ml`'s media variants bind and pass
+  it as the methods do (`gen/test`: `files.shard`, `files.fetch`). Over
+  the 523 documents of 2026-12-01 (five more files of the directory are
+  empty or not JSON, skipped): 79 path parameters have a default, all
+  Gmail's `userId` (`"me"`, also `required`); none of an integer, enum,
+  boolean or 64-bit type (the generator test covers them: an enum, a
+  boolean, an int64 and a uint32 one stay required). 2,538 query
+  parameters in 28 APIs have one (1,975 uint32, 328 boolean, 131 enum,
+  75 int32, 26 string, 2 int64, 1 repeated enum): optional arguments as
+  before, the default written in their documentation, nothing sent when
+  left out (the server applies it).
 - Drive's `files.export` exists twice: `export` (JSON, returning `unit`:
   Discovery gives no response, and the body is the exported file) and
   `export_media` (the download). The first is useless. Proposal (front

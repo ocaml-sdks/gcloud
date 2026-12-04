@@ -586,7 +586,7 @@ cgroup memory limit.
 | 6 | An `impersonated_service_account` file's scopes overrode the caller's | fixed as google-auth 2.62.0: `of_file`, the caller's first (`load_credentials_from_file`); `default`, the file's first (`default()`); with `~subject`, the caller's | `a2b02ec` | `test/auth` "scopes of an impersonated file" (before: the file's everywhere) |
 | 7 | `~subject` without `~scopes` delegated `cloud-platform`; `~subject:""` sent | fixed: refused before any request (`Invalid_argument` from the providers, `Invalid_credentials` from `of_file` and `default`) | `a2b02ec` | the same section (before: `cloud-platform` and `sub ""` sent) |
 | 8 | `open_browser`: a non-executable `xdg-open` chosen; zombies | fixed: the first executable regular file of `PATH`; a thread reaps a command still running | `6948d72` | `test/consent` "open_browser" (before: EACCES twice, one zombie) |
-| 9 | `Openapi_runtime.base64_decode` lenient | upstream: request below; not patched here | — | — |
+| 9 | `Openapi_runtime.base64_decode` lenient | fixed upstream (openapi-gen `a5a8022`, pinned with `78bc31d`): a last group of one character, `=` before the end or more than two, padding not completing the group refused; CR and LF still skipped, bits left over not checked (the request's optional parts not taken) | — | openapi-gen's `test/test_runtime` (the request's vectors) |
 | 10 | Nits | the `refresh_token` error's hint, reserved `~params`, `of_grant` with an expired first token (`d23e526`); cancellation of `wait` by closing the listener, `authorize ?listener`, the guide's runner examples (`6745713`, `2789b5b`); SIGPIPE blocked in the wait's own thread instead of ignored for the process (`88e91c7`) | see commits | `test/consent` (params; "SIGPIPE": the disposition read from `/proc` by another thread, a counting handler; "cancelling a wait"), `test/auth` (`of_grant` used late) |
 
 Decisions, and the alternatives rejected (details in
@@ -659,6 +659,8 @@ Checks, at `6d8c227`:
   SIGPIPE mask); the guide's runner examples are compiled, not run.
 
 ## For upstream (openapi-gen): base64 decoding (finding 9)
+
+Done upstream (`a5a8022`), as the table says; the request as it was:
 
 `Openapi_runtime.base64_decode` (`runtime/openapi_runtime.ml`, 436-456 at
 `53389ad`), used for every `format: byte` member and, through

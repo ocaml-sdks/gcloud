@@ -122,6 +122,12 @@ let copy client fs ~bucket ~name =
   session's last chunk).
 - An object stored gzip-compressed is served decompressed (the server
   ignores ranges then, and no CRC32C is checked).
+- Downloads get the bytes as the server sent them, with every backend:
+  libcurl's (`openapi-lwt-curl`, and Async's) ask for compressed
+  responses only in `run` (so `fold_pages`, `all` and one-request
+  uploads too), whose JSON is decoded, not in downloads nor a session's
+  requests, so that a download's ranges and checksums are those of the
+  bytes stored.
 - Checked live on Cloud Storage (`checks/media`): simple, multipart and
   resumable uploads (interrupted and resumed, unknown length), whole,
   ranged, interrupted and transcoded downloads, with Lwt and Eio, and a

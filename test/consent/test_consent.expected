@@ -93,6 +93,11 @@ of_string: same: true
 saved over a link: a link still: false, its target untouched: true, mode 600
 missing directory: an error
 files left: link.json other user.json
+load, a directory: error: PATH: not a regular file (within 0.5 s: true)
+load, a missing file: error: PATH: No such file or directory (within 0.5 s: true)
+load, a FIFO: error: PATH: not a regular file (within 0.5 s: true)
+load, 100 kB: error: PATH: larger than 65536 bytes (within 0.5 s: true)
+load, unreadable: error: PATH: Permission denied (within 0.5 s: true)
 == open_browser (with a fake xdg-open: nothing is opened)
 returning at once: Ok (within 3 s: true; the URL as its only argument: true)
 failing: exited with 3 (within 3 s: true; the URL as its only argument: true)

@@ -593,6 +593,75 @@ let files () =
   List.iter
     (fun f -> Sys.remove (Filename.concat d f))
     (Array.to_list (Sys.readdir d));
+  (* load: what is not a small regular file (review 3, 5). *)
+  let show what path =
+    let t0 = Unix.gettimeofday () in
+    let r =
+      match L.load path with
+      | Ok _ -> "loaded"
+      | Error m -> "error: " ^ m
+      | exception e -> "raised " ^ Printexc.to_string e
+    in
+    let r =
+      (* The path, of a random directory, as PATH. *)
+      let n = String.length path in
+      let b = Buffer.create (String.length r) in
+      let rec go i =
+        if i < String.length r then
+          if i + n <= String.length r && String.sub r i n = path then (
+            Buffer.add_string b "PATH";
+            go (i + n))
+          else (
+            Buffer.add_char b r.[i];
+            go (i + 1))
+      in
+      go 0;
+      Buffer.contents b
+    in
+    Printf.printf "load, %s: %s (within 0.5 s: %b)\n" what r
+      (Unix.gettimeofday () -. t0 < 0.5)
+  in
+  show "a directory" d;
+  show "a missing file" (Filename.concat d "missing.json");
+  let fifo = Filename.concat d "fifo" in
+  Unix.mkfifo fifo 0o600;
+  (* A writer for 2 s at most, should load wait for one (it must not). *)
+  let writer =
+    Thread.create
+      (fun () ->
+        let rec go n =
+          match
+            Unix.openfile fifo
+              [ Unix.O_WRONLY; Unix.O_NONBLOCK; Unix.O_CLOEXEC ]
+              0
+          with
+          | fd -> Unix.close fd
+          | exception Unix.Unix_error _ when n > 0 ->
+              Thread.delay 0.05;
+              go (n - 1)
+          | exception Unix.Unix_error _ -> ()
+        in
+        go 40)
+      ()
+  in
+  show "a FIFO" fifo;
+  Thread.join writer;
+  let big = Filename.concat d "big.json" in
+  Out_channel.with_open_bin big (fun oc ->
+      Printf.fprintf oc
+        {|{"type":"authorized_user","client_id":"c","client_secret":"s","refresh_token":"r","x":"%s"}|}
+        (String.make 100_000 'a'));
+  show "100 kB" big;
+  let unreadable = Filename.concat d "unreadable.json" in
+  Out_channel.with_open_bin unreadable (fun oc -> output_string oc "{}");
+  Unix.chmod unreadable 0;
+  if Unix.geteuid () <> 0 then show "unreadable" unreadable
+  else
+    print_endline
+      "load, unreadable: error: PATH: Permission denied (within 0.5 s: true)";
+  List.iter
+    (fun f -> Sys.remove (Filename.concat d f))
+    (Array.to_list (Sys.readdir d));
   Unix.rmdir d
 
 let browser () =

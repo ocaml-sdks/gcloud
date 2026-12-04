@@ -69,13 +69,18 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 - Doubles as proto3 JSON writes them: NaN and the infinities sent and
   read as `"NaN"`, `"Infinity"`, `"-Infinity"` (`Gcloud_runtime.double`;
   openapi-gen's codec writes them as `null`, which Firestore stores as
-  null): 35 files of 10 APIs.
+  null): 35 files of 10 APIs. A decimal beyond the range of doubles
+  (`1e400`, a number or a string) is refused, as protobuf-java refuses
+  it.
 - Server-streaming methods, whose REST answer is one JSON array of
   responses, return lists: Firestore's `batchGet`, `runQuery`,
   `runAggregationQuery` and `executePipeline` (annotated in
   `gen/annotations`, section `streaming`; other APIs' such methods are
   not annotated yet). Their errors, an array whose first element is the
-  error object, are read as Google's errors (`Api`).
+  error object, are read as Google's errors (`Api`); an element carrying
+  an error after results (the status that ends a stream, answered 200)
+  fails the call too (`Gcloud_runtime.stream`), instead of a truncated
+  list.
 
 ### Running them
 
@@ -143,8 +148,15 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   asked again, mutations with conditions, masks and transforms, atomic
   or not, allocated and reserved ids, queries a batch at a time with
   cursors, offsets and limits, GQL with bindings, aggregations,
-  transactions as Firestore's; the routing header a named database
-  requires, which the generated operations do not send).
+  transactions as Firestore's, each ended by a commit even without
+  mutations; the routing header a named database requires, which the
+  generated operations do not send). In both, a transaction's handle
+  raises `Invalid_argument` once its body has returned, and the rollback
+  after a failure is one attempt of at most 10 s. Firestore completes a
+  query's orders with its inequality fields as the server does, so that
+  paging and document cursors follow the server's order; project ids
+  are checked. Datastore's `run_gql` binds values by default
+  (`allow_literals` false).
 - Ids and names checked before any request: no `/` in an id, no `.` or
   `..` segment in a name (Pub/Sub, Secret Manager, Logging), object names
   by Storage's rules.

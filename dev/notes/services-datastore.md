@@ -101,7 +101,18 @@ needed.
   page; live: a read after an upsert of 1 gave the value before, 9): allowed and
   documented, unlike Firestore's layer, which refuses a read after a
   write. Incomplete keys refused in `Tx` (their ids would be lost).
-  Read-only transactions are not committed (no locks).
+  Every transaction ends with a commit, even without mutations,
+  read-only ones included (review 4, 1): Google's clients do the same
+  (google-cloud-go `datastore/transaction.go:432-456`, `Commit` always
+  sent by `RunInTransaction`; python-datastore `transaction.py:308-345`,
+  committed once begun), and a read-write transaction left open holds
+  its read locks in a PESSIMISTIC database until it expires (live: a
+  plain write of the entity it read waits, then fails; see "Live").
+  Rolled back instead: rejected, a rollback is not idempotent and would
+  differ from the clients. A handle used after its body has returned or
+  failed raises `Invalid_argument`; the protected rollback is one attempt
+  of at most 10 s (no retries). `run_gql` binds values by default
+  (`allow_literals` false, the API's default).
 - **Retries** per `datastore_grpc_service_config.json`: `lookup`,
   `runQuery`, `runAggregationQuery`, `reserveIds` idempotent
   (`UNAVAILABLE`, `DEADLINE_EXCEEDED`); `beginTransaction`, `commit`,

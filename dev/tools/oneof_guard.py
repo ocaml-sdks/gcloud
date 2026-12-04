@@ -58,6 +58,10 @@ def _restore(old_s, new_s, sname, members, group):
     for k in ('members', 'unmatched', 'oneofs'):
         if k in s and not s[k]:
             del s[k]
+    # The order presence_annotations.py writes.
+    for k in ('message', 'members', 'unmatched', 'oneofs'):
+        if k in s:
+            s[k] = s.pop(k)
 
 
 def _what(api, sname, g, a, b):

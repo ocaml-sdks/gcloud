@@ -617,13 +617,10 @@ module type S = sig
       refused with 401: their token is {!invalidate}d first, if it is
       still the current one, so that requests refused with the same token
       renew it once, and a request refused with a token renewed since gets
-      the new one. Fails with [Gcloud_runtime.Error (Auth e)] without a
-      token. *)
-
-  val fixed_headers : credentials -> (string * string) list option
-  (** The {!headers} of {!static} credentials, never renewed (a client
-      sends them without a provider, so that a 401 is final); [None] for
-      others. *)
+      the new one; {!static} credentials, never renewed, give the rejected
+      headers back, which the runners take as final (the 401 stands, the
+      request is not sent again). Fails with [Gcloud_runtime.Error (Auth e)]
+      without a token. *)
 
   val with_quota_project : string option -> credentials -> credentials
   val quota_project : credentials -> string option

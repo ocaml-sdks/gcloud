@@ -1473,7 +1473,6 @@ module type S = sig
     unit ->
     (string * string) list io
 
-  val fixed_headers : credentials -> (string * string) list option
   val with_quota_project : string option -> credentials -> credentials
   val quota_project : credentials -> string option
   val project_id : credentials -> string option io
@@ -1723,7 +1722,6 @@ module Make (Io : IO) = struct
     get : unit -> (token, error) result Io.t;
     drop : token -> unit;
     refreshable : bool;
-    fixed : string option;
     quota_project : string option;
     project_id : unit -> string option Io.t;
     universe_domain : string;
@@ -1832,7 +1830,6 @@ module Make (Io : IO) = struct
       get;
       drop;
       refreshable = true;
-      fixed = None;
       quota_project;
       project_id;
       universe_domain;
@@ -1844,7 +1841,6 @@ module Make (Io : IO) = struct
       get = (fun () -> return (Ok { token = t; expiry = None }));
       drop = ignore;
       refreshable = false;
-      fixed = Some t;
       quota_project;
       project_id = (fun () -> return None);
       universe_domain = default_universe_domain;
@@ -1885,9 +1881,6 @@ module Make (Io : IO) = struct
     match t with
     | Ok t -> return (headers c t)
     | Error e -> Io.fail (Gcloud_runtime.Error (Gcloud_runtime.Auth e))
-
-  let fixed_headers c =
-    Option.map (fun token -> headers c { token; expiry = None }) c.fixed
 
   let with_quota_project q c = { c with quota_project = q }
   let quota_project c = c.quota_project

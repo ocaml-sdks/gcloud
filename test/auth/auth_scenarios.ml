@@ -405,6 +405,21 @@ module Make (R : RUNNER) = struct
     let* r = call (Auth.static "fixed") ~base:("http://" ^ fake ()) in
     show_call "static token" r;
     Printf.printf "  requests: %d\n" (count ());
+    (* A renewal giving the same token back (a metadata server may): the
+       provider gives the rejected headers again, which the runner takes as
+       final, without sending the request again. *)
+    handle (fun r ->
+        if String.starts_with ~prefix:"/api" r.target then
+          F.json ~status:401
+            {|{"error":{"code":401,"message":"Request had invalid authentication credentials.","status":"UNAUTHENTICATED"}}|}
+        else token_json "same");
+    let* r =
+      call
+        (creds (Auth.authorized_user (http ()) user))
+        ~base:("http://" ^ fake ())
+    in
+    show_call "renewed to the same token" r;
+    requests ();
     handle (fun _ -> oauth_error "invalid_grant" "Bad Request");
     let* r =
       call

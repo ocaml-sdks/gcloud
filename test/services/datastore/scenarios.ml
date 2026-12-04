@@ -441,7 +441,8 @@ module Make (R : RUNNER) = struct
         (where (eq (Ds.property_path [ "dotted.name" ]) (Bool true)))
     in
     let* () =
-      run "dotted.name = true (a path)" (where (eq "dotted.name" (Bool true)))
+      run "dotted.name = true (names are not quoted in queries)"
+        (where (eq "dotted.name" (Bool true)))
     in
     let* () = run "ancestor parent" (where (has_ancestor parent)) in
     let* () =

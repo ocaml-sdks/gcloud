@@ -47,27 +47,37 @@ type conn = {
 
 let close_fd fd = try Unix.close fd with Unix.Unix_error _ -> ()
 
+(* No select(2), which cannot watch a descriptor numbered 1024 or more
+   (FD_SETSIZE), nor poll(2), which OCaml's Unix lacks: nonblocking
+   sockets tried in turn, and a pause when none had anything, from 1 ms
+   after activity, doubled while idle, up to 50 ms (dev/notes/workspace.md,
+   "The listener's loop"). *)
+let min_pause = 0.001
+let max_pause = 0.05
+
+let pause d =
+  if d > 0. then
+    try Unix.sleepf d with Unix.Unix_error (Unix.EINTR, _, _) -> ()
+
 (* The whole page, or as much as the peer takes within [timeout]: a
    browser that went away is not an error. Any error but EAGAIN and EINTR
    means the peer is gone (ECONNRESET, EPIPE: SIGPIPE is ignored while
    waiting). *)
 let send fd page ~timeout =
   let until = Unix.gettimeofday () +. timeout in
-  let rec go off =
+  let rec go off p =
     if off < String.length page then
       match Unix.write_substring fd page off (String.length page - off) with
-      | n -> go (off + n)
-      | exception Unix.Unix_error (Unix.EINTR, _, _) -> go off
-      | exception Unix.Unix_error ((Unix.EAGAIN | Unix.EWOULDBLOCK), _, _) -> (
+      | n -> go (off + n) min_pause
+      | exception Unix.Unix_error (Unix.EINTR, _, _) -> go off p
+      | exception Unix.Unix_error ((Unix.EAGAIN | Unix.EWOULDBLOCK), _, _) ->
           let left = until -. Unix.gettimeofday () in
-          if left > 0. then
-            match Unix.select [] [ fd ] [] left with
-            | _ -> go off
-            | exception Unix.Unix_error (Unix.EINTR, _, _) -> go off
-            | exception Unix.Unix_error _ -> ())
+          if left > 0. then (
+            pause (Float.min p left);
+            go off (Float.min max_pause (2. *. p)))
       | exception Unix.Unix_error _ -> ()
   in
-  go 0
+  go 0 min_pause
 
 (* The head of a request, once its blank line has come: [`Too_large] if
    it is longer than Consent.max_request, even when complete. *)
@@ -127,7 +137,51 @@ let wait ?(timeout = 300.) ?(read_timeout = 10.) ?(max_connections = 8)
     incr served;
     outcome
   in
-  let rec loop () =
+  let accept now =
+    match Unix.accept ~cloexec:true l.fd with
+    | cfd, peer when is_loopback peer -> (
+        match Unix.set_nonblock cfd with
+        | () ->
+            conns :=
+              { cfd; buf = Buffer.create 1024; until = now +. read_timeout }
+              :: !conns;
+            true
+        | exception Unix.Unix_error _ ->
+            close_fd cfd;
+            true)
+    | cfd, _ ->
+        close_fd cfd;
+        true
+    | exception Unix.Unix_error _ -> false
+  in
+  let chunk = Bytes.create 2048 in
+  (* One read on a connection: [`Idle] (nothing yet), [`Busy] (bytes, a
+     close, an error, a request answered), or the redirect's outcome. *)
+  let read c =
+    match Unix.read c.cfd chunk 0 2048 with
+    | 0 ->
+        drop c;
+        `Busy
+    | n -> (
+        Buffer.add_subbytes c.buf chunk 0 n;
+        match head c.buf with
+        | `Head h -> (
+            match answer c (Some h) with
+            | C.Ignored -> `Busy
+            | C.Code code -> `Done (Ok code)
+            | C.Failed e -> `Done (Error e))
+        | `Too_large ->
+            ignore (answer c None);
+            `Busy
+        | `Partial -> `Busy)
+    | exception
+        Unix.Unix_error ((Unix.EAGAIN | Unix.EWOULDBLOCK | Unix.EINTR), _, _) ->
+        `Idle
+    | exception Unix.Unix_error _ ->
+        drop c;
+        `Busy
+  in
+  let rec loop p =
     let now = Unix.gettimeofday () in
     if now >= deadline then timed_out timeout
     else if !served >= max_requests then
@@ -138,59 +192,27 @@ let wait ?(timeout = 300.) ?(read_timeout = 10.) ?(max_connections = 8)
               !served))
     else (
       List.iter (fun c -> if now >= c.until then drop c) !conns;
-      let accepting = List.length !conns < max_connections in
-      let rfds =
-        (if accepting then [ l.fd ] else []) @ List.map (fun c -> c.cfd) !conns
+      let accepted = List.length !conns < max_connections && accept now in
+      let rec read_all busy = function
+        | [] -> `Next busy
+        | c :: rest -> (
+            match read c with
+            | `Done r -> `Done r
+            | `Busy -> read_all true rest
+            | `Idle -> read_all busy rest)
       in
-      let wake =
-        List.fold_left (fun m c -> Float.min m c.until) deadline !conns
-      in
-      let ready =
-        match Unix.select rfds [] [] (Float.max 0.001 (wake -. now)) with
-        | r, _, _ -> r
-        | exception Unix.Unix_error (Unix.EINTR, _, _) -> []
-      in
-      (if accepting && List.memq l.fd ready then
-         match Unix.accept ~cloexec:true l.fd with
-         | cfd, peer when is_loopback peer ->
-             Unix.set_nonblock cfd;
-             conns :=
-               { cfd; buf = Buffer.create 1024; until = now +. read_timeout }
-               :: !conns
-         | cfd, _ -> close_fd cfd
-         | exception Unix.Unix_error _ -> ());
-      let rec read_ready = function
-        | [] -> loop ()
-        | c :: rest when List.memq c.cfd ready -> (
-            let chunk = Bytes.create 2048 in
-            match Unix.read c.cfd chunk 0 2048 with
-            | 0 ->
-                drop c;
-                read_ready rest
-            | n -> (
-                Buffer.add_subbytes c.buf chunk 0 n;
-                match head c.buf with
-                | `Head h -> (
-                    match answer c (Some h) with
-                    | C.Ignored -> read_ready rest
-                    | C.Code code -> Ok code
-                    | C.Failed e -> Error e)
-                | `Too_large ->
-                    ignore (answer c None);
-                    read_ready rest
-                | `Partial -> read_ready rest)
-            | exception
-                Unix.Unix_error
-                  ((Unix.EAGAIN | Unix.EWOULDBLOCK | Unix.EINTR), _, _) ->
-                read_ready rest
-            | exception Unix.Unix_error _ ->
-                drop c;
-                read_ready rest)
-        | _ :: rest -> read_ready rest
-      in
-      read_ready !conns)
+      match read_all accepted (List.rev !conns) with
+      | `Done r -> r
+      | `Next true -> loop min_pause
+      | `Next false ->
+          let wake =
+            List.fold_left (fun m c -> Float.min m c.until) deadline !conns
+          in
+          pause (Float.min p (wake -. now));
+          loop (Float.min max_pause (2. *. p)))
   in
-  with_sigpipe_ignored (fun () -> Fun.protect ~finally:close_all loop)
+  with_sigpipe_ignored (fun () ->
+      Fun.protect ~finally:close_all (fun () -> loop min_pause))
 
 let authorize ?timeout ?(random = random) ?login_hint ?prompt ?params ~show
     ~scopes client =

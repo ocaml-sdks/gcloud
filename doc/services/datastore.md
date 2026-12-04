@@ -239,7 +239,7 @@ commits the mutations.
 - **Concurrency.** A new Datastore-mode database is pessimistic (seen
   live): a transaction locks what it reads; two transactions writing
   the same entity conflict, and one of them is retried (live: both
-  committed, 3 attempts in all, 1.6 s).
+  committed, 3 attempts in all, 1.4 to 1.6 s).
 - **Read-only.** `run_read_only ?read_time` reads consistently, at a
   past time if given, once.
 - Limits: 270 s per transaction, 60 s idle, 10 MiB.
@@ -251,7 +251,8 @@ from the batch's end cursor while Datastore says `NOT_FINISHED`, the
 offset less the results skipped and the limit less the results given
 (python-datastore's rule). Measured live on 1,000 entities of 1 KiB
 (Europe to europe-west1): batches of 300, 300, 300 and 100 for a query of
-all of them, 1.6 s, peak memory up by 2 MiB; `fold_query` 1.9 s; with a
+all of them, 1.6 to 2.1 s, peak memory up by 2 MiB; `fold_query` 1.6 to
+2.0 s (three runs, Lwt and Eio); with a
 limit of 700, 300, 300 and 100; with an offset of 600 and a limit of
 100, one batch. `run_query` holds the results in memory; `fold_query`
 and `results` hold a batch.

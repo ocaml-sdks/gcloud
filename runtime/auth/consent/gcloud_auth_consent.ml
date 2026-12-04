@@ -9,7 +9,12 @@ let random n = Mirage_crypto_rng_unix.getrandom n
 
 (* The listener *)
 
-type listener = { fd : Unix.file_descr; port : int; mutable closed : bool }
+(* Who owns the socket: [Waiting], the thread in [wait], which closes it
+   itself when [close] (from any thread) has made it [Closing]; otherwise
+   [close]. Never closed under a thread using it (no EBADF, no number
+   reused for another file meanwhile). *)
+type state = Idle | Waiting | Closing | Closed
+type listener = { fd : Unix.file_descr; port : int; state : state Atomic.t }
 
 let listen () =
   let fd = Unix.socket ~cloexec:true Unix.PF_INET Unix.SOCK_STREAM 0 in
@@ -19,7 +24,7 @@ let listen () =
     Unix.set_nonblock fd;
     Unix.getsockname fd
   with
-  | Unix.ADDR_INET (_, port) -> { fd; port; closed = false }
+  | Unix.ADDR_INET (_, port) -> { fd; port; state = Atomic.make Idle }
   | Unix.ADDR_UNIX _ ->
       Unix.close fd;
       failwith "Gcloud_auth_consent.listen: not an inet socket"
@@ -28,11 +33,26 @@ let listen () =
       raise e
 
 let port l = l.port
+let close_fd fd = try Unix.close fd with Unix.Unix_error _ -> ()
 
-let close l =
-  if not l.closed then (
-    l.closed <- true;
-    try Unix.close l.fd with Unix.Unix_error _ -> ())
+let rec close l =
+  match Atomic.get l.state with
+  | Idle ->
+      if Atomic.compare_and_set l.state Idle Closed then close_fd l.fd
+      else close l
+  | Waiting ->
+      if not (Atomic.compare_and_set l.state Waiting Closing) then close l
+  | Closing | Closed -> ()
+
+let closed l =
+  match Atomic.get l.state with
+  | Closing | Closed -> true
+  | Idle | Waiting -> false
+
+let cancelled =
+  Error
+    (Gcloud_auth.No_credentials
+       "consent: the listener was closed (the wait was cancelled)")
 
 let is_loopback = function
   | Unix.ADDR_INET (a, _) ->
@@ -44,8 +64,6 @@ type conn = {
   buf : Buffer.t;
   until : float;  (** Its read deadline. *)
 }
-
-let close_fd fd = try Unix.close fd with Unix.Unix_error _ -> ()
 
 (* No select(2), which cannot watch a descriptor numbered 1024 or more
    (FD_SETSIZE), nor poll(2), which OCaml's Unix lacks: nonblocking
@@ -130,123 +148,139 @@ let timed_out timeout =
 
 let wait ?(timeout = 300.) ?(read_timeout = 10.) ?(max_connections = 8)
     ?(max_requests = 64) l session =
-  if l.closed then invalid_arg "Gcloud_auth_consent.wait: closed listener";
   if C.port session <> l.port then
     invalid_arg "Gcloud_auth_consent.wait: the session is for another port";
-  let deadline = Unix.gettimeofday () +. timeout in
-  let conns = ref [] and served = ref 0 in
-  let drop c =
-    close_fd c.cfd;
-    conns := List.filter (fun x -> x != c) !conns
-  in
-  (* Every accepted connection is closed on every path (exceptions too:
+  if closed l then cancelled
+  else if not (Atomic.compare_and_set l.state Idle Waiting) then
+    if closed l then cancelled
+    else invalid_arg "Gcloud_auth_consent.wait: already waiting"
+  else
+    let deadline = Unix.gettimeofday () +. timeout in
+    let conns = ref [] and served = ref 0 in
+    let drop c =
+      close_fd c.cfd;
+      conns := List.filter (fun x -> x != c) !conns
+    in
+    (* Every accepted connection is closed on every path (exceptions too:
      the [finally] below). *)
-  let close_all () =
-    List.iter (fun c -> close_fd c.cfd) !conns;
-    conns := []
-  in
-  (* A complete head (or one too large): answered, then closed. The
+    let close_all () =
+      List.iter (fun c -> close_fd c.cfd) !conns;
+      conns := []
+    in
+    (* A complete head (or one too large): answered, then closed. The
      outcome stands whether or not the page could be sent (a redirect
      whose browser went away still gives its code). *)
-  let answer c head =
-    let outcome, page =
-      match head with
-      | Some h -> C.handle session h
-      | None -> (C.Ignored, C.page_too_large)
-    in
-    send c.cfd page ~timeout:read_timeout;
-    drop c;
-    incr served;
-    outcome
-  in
-  let accept now =
-    match Unix.accept ~cloexec:true l.fd with
-    | cfd, peer when is_loopback peer -> (
-        match Unix.set_nonblock cfd with
-        | () ->
-            conns :=
-              { cfd; buf = Buffer.create 1024; until = now +. read_timeout }
-              :: !conns;
-            true
-        | exception Unix.Unix_error _ ->
-            close_fd cfd;
-            true)
-    | cfd, _ ->
-        close_fd cfd;
-        true
-    | exception Unix.Unix_error _ -> false
-  in
-  let chunk = Bytes.create 2048 in
-  (* One read on a connection: [`Idle] (nothing yet), [`Busy] (bytes, a
-     close, an error, a request answered), or the redirect's outcome. *)
-  let read c =
-    match Unix.read c.cfd chunk 0 2048 with
-    | 0 ->
-        drop c;
-        `Busy
-    | n -> (
-        Buffer.add_subbytes c.buf chunk 0 n;
-        match head c.buf with
-        | `Head h -> (
-            match answer c (Some h) with
-            | C.Ignored -> `Busy
-            | C.Code code -> `Done (Ok code)
-            | C.Failed e -> `Done (Error e))
-        | `Too_large ->
-            ignore (answer c None);
-            `Busy
-        | `Partial -> `Busy)
-    | exception
-        Unix.Unix_error ((Unix.EAGAIN | Unix.EWOULDBLOCK | Unix.EINTR), _, _) ->
-        `Idle
-    | exception Unix.Unix_error _ ->
-        drop c;
-        `Busy
-  in
-  let rec loop p =
-    let now = Unix.gettimeofday () in
-    if now >= deadline then timed_out timeout
-    else if !served >= max_requests then
-      Error
-        (Gcloud_auth.No_credentials
-           (Printf.sprintf
-              "consent: %d requests reached the listener, none the redirect"
-              !served))
-    else (
-      List.iter (fun c -> if now >= c.until then drop c) !conns;
-      let accepted = List.length !conns < max_connections && accept now in
-      let rec read_all busy = function
-        | [] -> `Next busy
-        | c :: rest -> (
-            match read c with
-            | `Done r -> `Done r
-            | `Busy -> read_all true rest
-            | `Idle -> read_all busy rest)
+    let answer c head =
+      let outcome, page =
+        match head with
+        | Some h -> C.handle session h
+        | None -> (C.Ignored, C.page_too_large)
       in
-      match read_all accepted (List.rev !conns) with
-      | `Done r -> r
-      | `Next true -> loop min_pause
-      | `Next false ->
-          let wake =
-            List.fold_left (fun m c -> Float.min m c.until) deadline !conns
-          in
-          pause (Float.min p (wake -. now));
-          loop (Float.min max_pause (2. *. p)))
-  in
-  without_sigpipe (fun () ->
-      Fun.protect ~finally:close_all (fun () -> loop min_pause))
+      send c.cfd page ~timeout:read_timeout;
+      drop c;
+      incr served;
+      outcome
+    in
+    let accept now =
+      match Unix.accept ~cloexec:true l.fd with
+      | cfd, peer when is_loopback peer -> (
+          match Unix.set_nonblock cfd with
+          | () ->
+              conns :=
+                { cfd; buf = Buffer.create 1024; until = now +. read_timeout }
+                :: !conns;
+              true
+          | exception Unix.Unix_error _ ->
+              close_fd cfd;
+              true)
+      | cfd, _ ->
+          close_fd cfd;
+          true
+      | exception Unix.Unix_error _ -> false
+    in
+    let chunk = Bytes.create 2048 in
+    (* One read on a connection: [`Idle] (nothing yet), [`Busy] (bytes, a
+     close, an error, a request answered), or the redirect's outcome. *)
+    let read c =
+      match Unix.read c.cfd chunk 0 2048 with
+      | 0 ->
+          drop c;
+          `Busy
+      | n -> (
+          Buffer.add_subbytes c.buf chunk 0 n;
+          match head c.buf with
+          | `Head h -> (
+              match answer c (Some h) with
+              | C.Ignored -> `Busy
+              | C.Code code -> `Done (Ok code)
+              | C.Failed e -> `Done (Error e))
+          | `Too_large ->
+              ignore (answer c None);
+              `Busy
+          | `Partial -> `Busy)
+      | exception
+          Unix.Unix_error ((Unix.EAGAIN | Unix.EWOULDBLOCK | Unix.EINTR), _, _)
+        ->
+          `Idle
+      | exception Unix.Unix_error _ ->
+          drop c;
+          `Busy
+    in
+    let rec loop p =
+      let now = Unix.gettimeofday () in
+      if Atomic.get l.state <> Waiting then cancelled
+      else if now >= deadline then timed_out timeout
+      else if !served >= max_requests then
+        Error
+          (Gcloud_auth.No_credentials
+             (Printf.sprintf
+                "consent: %d requests reached the listener, none the redirect"
+                !served))
+      else (
+        List.iter (fun c -> if now >= c.until then drop c) !conns;
+        let accepted = List.length !conns < max_connections && accept now in
+        let rec read_all busy = function
+          | [] -> `Next busy
+          | c :: rest -> (
+              match read c with
+              | `Done r -> `Done r
+              | `Busy -> read_all true rest
+              | `Idle -> read_all busy rest)
+        in
+        match read_all accepted (List.rev !conns) with
+        | `Done r -> r
+        | `Next true -> loop min_pause
+        | `Next false ->
+            let wake =
+              List.fold_left (fun m c -> Float.min m c.until) deadline !conns
+            in
+            pause (Float.min p (wake -. now));
+            loop (Float.min max_pause (2. *. p)))
+    in
+    (* Back to [Idle], or, if [close] came meanwhile, closed here. *)
+    let release () =
+      if not (Atomic.compare_and_set l.state Waiting Idle) then (
+        Atomic.set l.state Closed;
+        close_fd l.fd)
+    in
+    Fun.protect ~finally:release (fun () ->
+        without_sigpipe (fun () ->
+            Fun.protect ~finally:close_all (fun () -> loop min_pause)))
 
-let authorize ?timeout ?(random = random) ?login_hint ?prompt ?params ~show
-    ~scopes client =
-  let l = listen () in
+let authorize ?timeout ?(random = random) ?listener ?login_hint ?prompt ?params
+    ~show ~scopes client =
+  let l = match listener with Some l -> l | None -> listen () in
   Fun.protect
     ~finally:(fun () -> close l)
     (fun () ->
-      let session =
-        C.start ~random ?login_hint ?prompt ?params ~port:l.port ~scopes client
-      in
-      show (C.url session);
-      Result.map (fun code -> (session, code)) (wait ?timeout l session))
+      if closed l then cancelled
+      else
+        let session =
+          C.start ~random ?login_hint ?prompt ?params ~port:l.port ~scopes
+            client
+        in
+        show (C.url session);
+        Result.map (fun code -> (session, code)) (wait ?timeout l session))
 
 (* Files *)
 

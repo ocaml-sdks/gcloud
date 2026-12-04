@@ -547,6 +547,106 @@ let sigpipe () =
     !seen_ignored !handled installed
     (List.mem Sys.sigpipe (Unix.sigpending ()))
 
+let port_state port =
+  match connect port with
+  | fd ->
+      Unix.close fd;
+      "still listening"
+  | exception Unix.Unix_error (e, _, _) -> Unix.error_message e
+
+(* Stopping a wait from another thread (review 3, 10): close the
+   listener. *)
+let cancel () =
+  print_endline "== cancelling a wait";
+  let result f =
+    match f () with
+    | Ok _ -> "a code"
+    | Error e -> pp_error e
+    | exception e -> "raised " ^ Printexc.to_string e
+  in
+  let before = fd_count () in
+  let l = L.listen () in
+  let port = L.port l in
+  let s = C.start ~random:L.random ~port ~scopes:[ "openid" ] (client ()) in
+  let idle = connect port in
+  let t =
+    Thread.create
+      (fun () ->
+        Thread.delay 0.2;
+        L.close l)
+      ()
+  in
+  let t0 = Unix.gettimeofday () in
+  let r = result (fun () -> L.wait ~timeout:5. l s) in
+  let dt = Unix.gettimeofday () -. t0 in
+  Thread.join t;
+  (* Closed by the wait itself before it returned. *)
+  Printf.printf
+    "closed from another thread after 0.2 s: %s (within 1 s: %b); the port: %s\n"
+    r (dt < 1.) (port_state port);
+  Unix.close idle;
+  Printf.printf "  descriptors left open: %d\n" (fd_count () - before);
+  Printf.printf "wait on a closed listener: %s\n"
+    (result (fun () -> L.wait l s));
+  (* Two waits on one listener. *)
+  let l = L.listen () in
+  let s =
+    C.start ~random:L.random ~port:(L.port l) ~scopes:[ "openid" ] (client ())
+  in
+  let first = ref "" in
+  let t =
+    Thread.create
+      (fun () -> first := result (fun () -> L.wait ~timeout:5. l s))
+      ()
+  in
+  Thread.delay 0.1;
+  Printf.printf "a second wait: %s\n"
+    (result (fun () -> L.wait ~timeout:1. l s));
+  L.close l;
+  Thread.join t;
+  Printf.printf "  the first, once closed: %s\n" !first;
+  (* authorize with the caller's listener, closed while show runs, or
+     before. *)
+  let l = L.listen () in
+  let shown = ref false in
+  let r () =
+    L.authorize ~listener:l ~timeout:5.
+      ~show:(fun _ ->
+        shown := true;
+        L.close l)
+      ~scopes:[ "openid" ] (client ())
+  in
+  let r = result r in
+  Printf.printf "authorize, closed during show: %s (show called: %b)\n" r !shown;
+  let shown = ref false in
+  let r () =
+    L.authorize ~listener:l ~timeout:5.
+      ~show:(fun _ -> shown := true)
+      ~scopes:[ "openid" ] (client ())
+  in
+  let r = result r in
+  Printf.printf "authorize, closed before: %s (show called: %b)\n" r !shown;
+  (* Closed from another thread during authorize's wait. *)
+  let l = L.listen () in
+  let port = L.port l in
+  let t0 = Unix.gettimeofday () in
+  let r () =
+    L.authorize ~listener:l ~timeout:5.
+      ~show:(fun _ ->
+        ignore
+          (Thread.create
+             (fun () ->
+               Thread.delay 0.2;
+               L.close l)
+             ()))
+      ~scopes:[ "openid" ] (client ())
+  in
+  let r = result r in
+  let dt = Unix.gettimeofday () -. t0 in
+  Printf.printf
+    "authorize, closed from another thread: %s (within 1 s: %b); the port: %s\n"
+    r (dt < 1.) (port_state port)
+
 (* authorize: listen, start, show, wait, close. The browser is a thread
    started by [show], with the port and state read from the URL. *)
 let authorize () =
@@ -870,6 +970,7 @@ let () =
   listener ();
   resets ();
   sigpipe ();
+  cancel ();
   authorize ();
   files ();
   browser ()

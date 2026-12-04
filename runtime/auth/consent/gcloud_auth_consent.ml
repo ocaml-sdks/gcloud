@@ -304,9 +304,23 @@ let open_browser url =
         with
         | exception Unix.Unix_error (e, _, _) ->
             Error (prog ^ ": " ^ Unix.error_message e)
-        | pid -> (
-            match snd (Unix.waitpid [] pid) with
-            | Unix.WEXITED 0 -> Ok ()
-            | Unix.WEXITED n ->
-                Error (Printf.sprintf "%s exited with %d" prog n)
-            | _ -> Error (prog ^ " was killed")))
+        | pid ->
+            (* xdg-open returns at once when a browser is running, but may
+               run one in the foreground: 2 s at most, then the listener
+               must be served (the command is left running, and reaped by
+               the system when this program ends). *)
+            let rec poll n =
+              match Unix.waitpid [ Unix.WNOHANG ] pid with
+              | 0, _ when n = 0 -> Ok ()
+              | 0, _ ->
+                  Unix.sleepf 0.05;
+                  poll (n - 1)
+              | _, Unix.WEXITED 0 -> Ok ()
+              | _, Unix.WEXITED n ->
+                  Error (Printf.sprintf "%s exited with %d" prog n)
+              | _, _ -> Error (prog ^ " was killed")
+              | exception Unix.Unix_error (Unix.EINTR, _, _) -> poll n
+              | exception Unix.Unix_error (e, _, _) ->
+                  Error (prog ^ ": " ^ Unix.error_message e)
+            in
+            poll 40)

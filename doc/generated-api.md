@@ -124,7 +124,7 @@ API is a new constructor.
 | `google-fieldmask` | `string list` (`updateMask`) |
 | `int64`, `uint64` | `int64` (strings on the wire) |
 | `uint32` | `Gcloud_runtime.Uint32.t` in records, `int` for parameters |
-| `byte` | decoded bytes, a `string` (sent in base64; base64url where the API's documentation says so, as Gmail's `raw`; read in either alphabet, padded or not, line breaks skipped; a malformed value, such as one with spaces, is a decoding error) |
+| `byte` | decoded bytes, a `string` (sent in base64; base64url where the API's documentation says so, as Gmail's `raw`; read in either alphabet, padded or not, line breaks skipped; a malformed value, with a character of neither alphabet or a misplaced `=`, is a decoding error) |
 | `any`, `google.protobuf.Struct` | `Jsont.json` |
 
 A malformed value fails decoding; a value read back is the same instant or

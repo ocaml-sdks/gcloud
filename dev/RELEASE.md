@@ -25,7 +25,13 @@ GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    computed by the generator (no public `patch_read_only`), and oneof
    groups as unions (`x-oneof`, `dev/notes/oneof.md`); merged. Then
    openapi-gen `53389ad` (its 0.1.0 candidate: the graphql packages moved
-   out, nothing gcloud uses changed).
+   out, nothing gcloud uses changed). Then openapi-gen `78bc31d` (upstream
+   `main`; branch `pin-move`, `dev/openapi-gen-pin.sh` run once the commit
+   was on GitHub: no change from the hand-made pin): path parameters with
+   a default optional (Gmail's `?user_id`), base64 decoded strictly,
+   libcurl's compressed responses in `run` only, URLs' userinfo redacted
+   in logs and errors, `Client.with_auth` and client headers (not used
+   here yet).
 2. Decide the open questions below; apply the answers (`gen/apis`,
    `dune-project`, names).
 3. With the patch work merged: `dune build`, `dune test`, `dune build @doc`

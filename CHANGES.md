@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `53389ad` (pinned).
+`gcloud-services-async`. On openapi-gen `78bc31d` (pinned).
 
 ### The generated APIs
 
@@ -27,7 +27,14 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   protos (plain scalars, enums, lists and maps are plain values, absent
   meaning zero); everything else is an `option`. Times are `Ptime`
   values, durations `Ptime.Span.t`, field masks `string list`, 64-bit
-  integers `int64`, `uint32` a checked type, bytes decoded.
+  integers `int64`, `uint32` a checked type, bytes decoded (either
+  base64 alphabet, padded or not; a malformed value, such as a last
+  group of one character or a misplaced `=`, is a decoding error).
+- A path parameter that Discovery gives a default is an optional
+  argument, that default when left out: Gmail's `?user_id` (`"me"`), in
+  its 79 methods and 6 media variants, the only such parameters of the
+  523 documents (a call with `~user_id:"me"` still compiles). A query
+  parameter's default is the server's: documented, nothing sent.
 - Proto `oneof` groups are unions: one field named after the group, of a
   variant with a constructor per member (Secret Manager's
   `Secret.expiration`: `Expire_time of Ptime.t | Ttl of Ptime.Span.t`;
@@ -78,7 +85,10 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   do (rate limits whatever the method, transport errors and 5xx for
   idempotent requests, `Retry-After` and `RetryInfo`), per-call headers,
   timeouts and response hooks, conditional requests, logs with secrets
-  redacted. `Gcloud_runtime.Retry`, `Log`, `Cache`, `Config` and the
+  redacted (a URL's user and password too). With libcurl (Lwt's curl
+  backend, Async), `run` asks for compressed responses and decodes them;
+  downloads get the bytes as sent, so that ranges and checksums hold, as
+  with the other backends. `Gcloud_runtime.Retry`, `Log`, `Cache`, `Config` and the
   other runner settings are openapi-gen's `Openapi_runner`'s, aliased.
   With `Logs` at `Debug`, the runners' own messages carry no tokens or
   bodies (since openapi-gen a3214d6 for Lwt's cohttp backend, measured

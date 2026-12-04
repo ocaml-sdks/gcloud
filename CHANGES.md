@@ -80,16 +80,22 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   federation (file and URL sources), federated users; ID tokens; quota
   project, project id and universe domain as Google's libraries find
   them; credential files checked before use (universe, URLs, plain
-  `http`). Domain-wide delegation (`~subject`): with a key, or keyless
-  through IAM Credentials' `signJwt`.
+  `http`). Domain-wide delegation (`~subject`, with explicit `~scopes`):
+  with a key, or keyless through IAM Credentials' `signJwt`. An
+  `impersonated_service_account` file's own scopes come after the
+  caller's with `Auth.of_file`, before them with `Auth.default`, as in
+  google-auth.
 - A user's consent for a program with its own OAuth client, for Gmail,
   Drive, Sheets and the other Workspace APIs: `Gcloud_auth.Consent` (the
   PKCE authorization URL, the client file read as untrusted, what the
   loopback redirect is answered), `Auth.exchange_code` and
   `Auth.of_grant`, and `gcloud-auth-consent` (native: the listener on
-  127.0.0.1, the system's randomness, the credentials saved with mode
-  0600, `open_browser`); the secrets in no error, printer or log event
-  (but `tls.tracing` at `Debug` with Eio, as for every token).
+  127.0.0.1, in a thread of its own, without `select`, stopped by closing
+  it from another thread; the system's randomness, the credentials saved
+  with mode 0600, `open_browser`); who consented (the ID token's claims
+  with `openid email`) checked against `~login_hint`
+  (`Consent.check_login_hint`); the secrets in no error, printer or log
+  event (but `tls.tracing` at `Debug` with Eio, as for every token).
 - `Gcloud_runtime.with_fields` and `Page.with_fields`: partial responses
   (`fields`), the next page token kept for lists. Bytes the API documents
   as base64url (Gmail's `raw`) are sent in that alphabet.

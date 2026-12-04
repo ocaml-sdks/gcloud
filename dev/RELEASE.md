@@ -124,11 +124,11 @@ None before openapi-gen: every package depends on `openapi-runtime`
 3. **Which APIs are packaged.** Now 23 (the table below; Gmail, Sheets
    and Drive added on branch `workspace`, 2026-12-04: generated code
    444,926 to 488,555 lines, the clone's pack 10.30 to 10.79 MB, over
-   the 10 MB below, which `main` already passed: raise it to 12 MB, or
-   stop committing the specs of committed APIs; to decide). Before them, 20: the 12 the
+   the 10 MB below, which `main` already passed; decided 2026-12-04:
+   the budget is raised to 12 MB). Before them, 20: the 12 the
    runtime, checks and layers use, and 8 widely used, small to mid-size
    ones. "Reasonable" here: the generated code at most about 500,000
-   lines and a clone under about 10 MB (CI builds everything on each
+   lines and a clone under about 10 MB (12 MB since 2026-12-04; CI builds everything on each
    push). Before: 371,017 lines, a 6.6 MB clone; after: 448,916 lines,
    8.2 MB. Recommendation: add AI Platform (Vertex AI; 190,000 lines,
    about 67 MB installed) as soon as server-sent events work (its

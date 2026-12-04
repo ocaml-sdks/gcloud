@@ -3,12 +3,13 @@
   pages unresolved example.projects.items.keywords: nextPageToken in bytes
   pages unresolved example.projects.items.notes.list: no pageToken parameter or request member
   pages unresolved example.projects.locations.listOdd: arrays: a, b
+  server stream example.projects.items.query: a list
   operation result example.projects.items.restore: NoSuchSchema not in the document
   media variant not generated files.archive (media upload): maxSize "lots" not understood
   media variant not generated files.watch (media download): the method is not generated
   presence not applied Presence.mode: enum: value 0 is MODE_UNSPECIFIED, Discovery's first MODE_A
   presence not applied Presence.wrong: repeated, but not of that shape in Discovery
-example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 33 methods generated, 1 skipped, media variants: 4 uploads, 2 downloads, 2 not generated, 11 paginated (8 resolved), 13 of 91 members plain, 0 merge patches (0 patch types)
+example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 34 methods generated, 1 skipped, media variants: 4 uploads, 2 downloads, 2 not generated, 11 paginated (8 resolved), 13 of 91 members plain, 0 merge patches (0 patch types)
 == schemas_projects_locations.mli: Widget_kind
 module Widget_kind : sig
   type t =
@@ -283,6 +284,24 @@ uint32 in a query:
 GET https://example.googleapis.com/v1/projects/p/items/i/rows?maxResults=4294967295
 max_results -1: -1 is not a uint32 parameter (0 to 4294967295)
 max_results 4294967296: 4294967296 is not a uint32 parameter (0 to 4294967295)
+== a server stream
+(** Queries items (a server stream).
+
+Over REST, the responses of this server stream come as one JSON array, read whole: a list.
+
+{b Request:} [POST /v1/{parent}/items:query]
+
+{b Method:} [example.projects.items.query]. *)
+val query :
+  parent:string ->
+  body:Schemas_88e97f02_2.Item.t ->
+  unit ->
+  (Schemas_88e97f02_2.Item.t list) Gcloud_runtime.op
+POST https://example.googleapis.com/v1/projects/p/items:query
+  Content-Type: application/json
+  {}
+2 items: a b
+empty: 0
 == operations
 archive: projects/p/operations/o1, done false: running
 GET https://example.googleapis.com/v1/projects/p/operations/o1

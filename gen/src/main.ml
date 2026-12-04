@@ -74,6 +74,15 @@ let annotations = function
             l
       | _ -> [])
 
+(* The server-streaming methods (method ids), whose REST response is a
+   JSON array of the method's response: the annotations' "streaming". *)
+let streaming = function
+  | None -> []
+  | Some j -> (
+      match Discovery.member "streaming" j with
+      | Some (`Assoc l) -> List.map fst (List.filter (fun (k, _) -> k <> "_comment") l)
+      | _ -> [])
+
 (* Schema (Discovery name) -> member -> its proto3 presence; a oneof
    member's group has its proto alternatives when the annotations list
    them ("oneofs": group -> JSON names). *)
@@ -649,7 +658,7 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
       ~pages_overrides:(pages_overrides pages api)
       ~annotations:(annotations file)
       ~presence:(if excluded = None then presence file else [])
-      ~status_operations:Profile_google.status_operations
+      ~streaming:(streaming file) ~status_operations:Profile_google.status_operations
       ~operation_names:Profile_google.operation_names
       ~merge_patch:
         (merge_patch || List.mem_assoc name Profile_google.merge_patch)
@@ -963,6 +972,9 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
           Printf.fprintf !report "  pages unresolved %s: %s\n" id why
       | _, Discovery.Pages _ -> ())
     d.pages;
+  List.iter
+    (fun id -> Printf.fprintf !report "  server stream %s: a list\n" id)
+    d.streams;
   List.iter
     (fun (id, t) ->
       Printf.fprintf !report "  operation result %s: %s not in the document\n"

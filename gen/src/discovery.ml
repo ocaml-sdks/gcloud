@@ -164,6 +164,8 @@ type t = {
       (** schema.member, why its annotated presence was not applied *)
   unions : int * int;
       (** oneof groups marked as unions ([x-oneof]), and their members *)
+  streams : string list;
+      (** server-streaming methods (annotated) whose response is a list *)
 }
 
 let number s =
@@ -944,8 +946,8 @@ let mark_oneofs ~presence (original : json) (lifted : json) =
     | j -> j )
 
 let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
-    ?(status_operations = []) ?(operation_names = []) ?(merge_patch = false)
-    (doc : json) : t =
+    ?(streaming = []) ?(status_operations = []) ?(operation_names = [])
+    ?(merge_patch = false) (doc : json) : t =
   let doc = fix_docs doc in
   let get k = Option.value ~default:"" (str k doc) in
   let name = get "name" and version = get "version" in
@@ -999,6 +1001,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     | None -> false
   in
   let skipped = ref [] and all_pages = ref [] and unresolved = ref [] in
+  let streams = ref [] in
   let status_operation =
     List.find_opt
       (fun (so : status_operation) -> so.api = name)
@@ -1223,6 +1226,27 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
             | Some r when empty r -> None
             | _ -> member "response" m
           in
+          (* A server stream (the annotations' "streaming"): over REST its
+             responses are the items of one JSON array. *)
+          let stream = response <> None && List.mem id streaming in
+          if stream then streams := id :: !streams;
+          let response =
+            if stream then
+              Option.map
+                (fun r -> `Assoc [ ("type", `String "array"); ("items", r) ])
+                response
+            else response
+          in
+          let description =
+            let note =
+              "Over REST, the responses of this server stream come as one \
+               JSON array, read whole: a list."
+            in
+            match member "description" m with
+            | Some (`String d) when stream -> Some (`String (d ^ "\n\n" ^ note))
+            | None when stream -> Some (`String note)
+            | d -> d
+          in
           let op =
             `Assoc
               ([
@@ -1230,7 +1254,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
                  ("x-google-resource", `String group);
                  ("x-google-method", `String mname);
                ]
-              @ (match member "description" m with
+              @ (match description with
                 | Some d -> [ ("description", d) ]
                 | None -> [])
               @ (match member "deprecated" m with
@@ -1465,6 +1489,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     plain = !plain;
     presence_ignored = List.rev !ignored;
     unions = !unions;
+    streams = List.rev !streams;
   }
 
 (* The OpenAPI document of a path table of a group (or, without [group],

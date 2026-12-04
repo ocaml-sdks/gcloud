@@ -1,6 +1,7 @@
 """Reading and writing gen/annotations/<api>.<version>.json, whose sections
-(operations: lro_annotations.py; presence: presence_annotations.py) are made
-by different tools: each replaces its own and keeps the others.
+(operations: lro_annotations.py; presence: presence_annotations.py;
+streaming: written by hand, the server-streaming methods) are made by
+different tools: each replaces its own and keeps the others.
 
 The presence section is written one member per line (and the names of
 unmatched members on one, each group of "oneofs" on one), the rest as

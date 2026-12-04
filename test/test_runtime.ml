@@ -548,4 +548,7 @@ let () =
       " nextPageToken ";
       "*";
       "";
-    ]
+    ];
+  (* BigQuery's tabledata.list and jobs.getQueryResults: pageToken. *)
+  show "a list whose next token is pageToken"
+    (Gcloud_runtime.Page.with_fields ~next:"pageToken" "rows,totalRows" list)

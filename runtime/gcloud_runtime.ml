@@ -1050,12 +1050,12 @@ module Page = struct
 
   let token = "pageToken"
 
-  let with_fields mask op =
+  let with_fields ?(next = "nextPageToken") mask op =
     let top = mask_top_level mask in
     let mask =
-      if List.mem "nextPageToken" top || List.mem "*" top then mask
-      else if String.trim mask = "" then "nextPageToken"
-      else "nextPageToken," ^ mask
+      if List.mem next top || List.mem "*" top then mask
+      else if String.trim mask = "" then next
+      else next ^ "," ^ mask
     in
     with_fields mask op
 

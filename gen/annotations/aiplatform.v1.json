@@ -12290,5 +12290,20 @@
       "response": null,
       "why": "no RPC with operation_info found"
     }
+  },
+  "streaming": {
+    "_comment": "Server-streaming RPCs (google/cloud/aiplatform/v1/prediction_service.proto: returns (stream GenerateContentResponse)), from the study of googleapis at fc38bc19 (dev/notes/proto-annotations.md, section 4), written by hand: over REST without alt=sse, the responses come as one JSON array (seen live only on errors, whose body is [{\"error\": ...}]; dev/notes/vertex.md), a list in the generated code, read whole. Not serverStreamingPredict (not checked), streamRawPredict (HttpBody) nor streamQuery.",
+    "aiplatform.endpoints.streamGenerateContent": {
+      "rpc": "google.cloud.aiplatform.v1.PredictionService/StreamGenerateContent"
+    },
+    "aiplatform.projects.locations.endpoints.streamGenerateContent": {
+      "rpc": "google.cloud.aiplatform.v1.PredictionService/StreamGenerateContent"
+    },
+    "aiplatform.projects.locations.publishers.models.streamGenerateContent": {
+      "rpc": "google.cloud.aiplatform.v1.PredictionService/StreamGenerateContent"
+    },
+    "aiplatform.publishers.models.streamGenerateContent": {
+      "rpc": "google.cloud.aiplatform.v1.PredictionService/StreamGenerateContent"
+    }
   }
 }

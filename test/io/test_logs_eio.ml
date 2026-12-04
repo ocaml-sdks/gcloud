@@ -17,3 +17,47 @@ let () =
       ignore (Gcloud_eio.run c Logs_check.post));
   Logs_check.report "eio";
   Fake_api.stop server
+
+(* The consent flow's code exchange, a call with of_grant's credentials and
+   a refresh, Logs at Debug and the runner's log events recorded: none of
+   its secrets in any message or event. *)
+let () =
+  let server = Fake_api.start () in
+  Fake_api.set_handler server Logs_check.consent_handler;
+  let base = Fake_api.base_url server in
+  Eio_main.run (fun env ->
+      let conn =
+        Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+          ()
+      in
+      let h = Gcloud_eio.http ~timeout:10. ~log:Logs_check.event conn in
+      let h =
+        {
+          h with
+          Gcloud_eio.Auth.send =
+            (fun ?timeout ?attempts (r : Openapi_runner.http_request) ->
+              h.send ?timeout ?attempts
+                { r with url = Logs_check.rewrite ~base r.url });
+        }
+      in
+      Logs_check.record ~markers:Logs_check.consent_markers ();
+      let s = Logs_check.consent_session () in
+      match
+        Gcloud_eio.Auth.exchange_code h s (Logs_check.consent_code_of s)
+      with
+      | Error e -> Format.printf "exchange: %a@." Gcloud_auth.pp_error e
+      | Ok g ->
+          let c =
+            Gcloud_eio.Client.of_credentials ~base_url:base
+              ~log:Logs_check.event
+              (Gcloud_eio.Auth.of_grant h g)
+              conn
+          in
+          ignore (Gcloud_eio.run c Logs_check.get);
+          ignore
+            (Gcloud_eio.Auth.token
+               (Gcloud_eio.Auth.credentials ~now:h.now ~describe:"refresh"
+                  (Gcloud_eio.Auth.authorized_user h g.user))));
+  Logs_check.report ~labels:Logs_check.consent_labels "eio, consent";
+  Logs_check.print_requests server;
+  Fake_api.stop server

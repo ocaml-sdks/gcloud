@@ -1,0 +1,16 @@
+; The error messages of gcloud's runtime and credential files that render
+; a jsont error, without ANSI escapes even where jsont styles its own: run
+; as in a terminal (TERM set, NO_COLOR empty), where it does.
+
+(test
+ (name test_plain)
+ (package gcloud)
+ (libraries gcloud.runtime gcloud.auth jsont)
+ (action
+  (setenv
+   TERM
+   xterm
+   (setenv
+    NO_COLOR
+    ""
+    (run %{test})))))

@@ -1327,7 +1327,7 @@ module Make (R : RUNNER) = struct
 
     let to_string s =
       match
-        Jsont_bytesrw.encode_string jsont
+        Jsont_bytesrw.encode_string' jsont
           ( v,
             Gm.session_uri s.media,
             s.bucket,
@@ -1338,7 +1338,7 @@ module Make (R : RUNNER) = struct
             s.user_project )
       with
       | Ok s -> s
-      | Error e -> failwith e
+      | Error e -> failwith (G.json_error e)
 
     let of_string str =
       match Jsont_bytesrw.decode_string jsont str with

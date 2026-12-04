@@ -369,9 +369,9 @@ module Structured = struct
           e.http_request)
 
   let to_string ?project e =
-    match Jsont_bytesrw.encode_string Jsont.json (to_json ?project e) with
+    match Jsont_bytesrw.encode_string' Jsont.json (to_json ?project e) with
     | Ok s -> s
-    | Error e -> invalid_arg e
+    | Error e -> invalid_arg (G.json_error e)
 
   let print ?project ?(out = stdout) e =
     output_string out (to_string ?project e);

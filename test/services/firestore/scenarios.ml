@@ -2,10 +2,6 @@
    for every runner; the output is the same for each, but for the
    cancellation, which each runner does its own way. *)
 
-(* Jsont styles its error messages when TERM allows it: plain here, so that
-   the output is the same in a terminal, under dune and under opam. *)
-let () = Jsont.Error.disable_ansi_styler ()
-
 module G = Gcloud_runtime
 module Fs = Gcloud_firestore
 module Fake = Fake_firestore

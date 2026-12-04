@@ -96,14 +96,7 @@ a > 0, order by a desc: d4 d5 d1 d3 d2 | by 1: d4 d5 d1 d3 d2 | by 2: d4 d5 d1 d
 == stream errors, retries
 an error after the first result: ABORTED
 the generated run_query, an error after the first result: ABORTED
-an error not read strictly after the first result: HTTP 200, unexpected response: an error in the stream, not read: Expected error item object but found number
-File "-":
-File "-": at index 0 of
-File "-": array<error item object>
-File "-": in member errors of
-File "-": error object
-File "-": in member error of
-File "-": error response object
+an error not read strictly after the first result: HTTP 200, unexpected response: an error in the stream, not read: Expected error item object but found number (at .error.errors[0])
 after a 503 (retried): alice
 get after a 503 (retried): found
 commit applied, answered 503 (not retried): HTTP 503 UNAVAILABLE: unavailable; n = 1

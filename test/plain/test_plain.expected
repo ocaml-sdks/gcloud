@@ -1,0 +1,9 @@
+jsont styles its messages: true
+with_nulls                 plain: Gcloud_runtime.with_nulls: cannot encode (at .inside)
+Page.next, a body token    plain: Gcloud_runtime.Page.next: cannot encode (at .inside)
+base64url                  plain: Invalid base64 character '!' (at .raw)
+stream, an element         plain: Expected string but found number (at [1].name)
+stream, an error not read  plain: an error in the stream, not read: String "x" does not parse to OCaml int value (at [1].error.code)
+Operation.metadata_as      plain: Expected string but found number (at .name)
+Operation.result           plain: HTTP 200, unexpected response: the result of operation operations/1: Expected string but found number (at .name)
+a credential file          plain: not JSON: Expected object member but found end of text

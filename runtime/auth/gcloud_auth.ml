@@ -78,18 +78,14 @@ let strings j name =
   | _ -> []
 
 let parse_json s =
-  match Jsont_bytesrw.decode_string Jsont.json s with
+  match Jsont_bytesrw.decode_string' Jsont.json s with
   | Ok j -> Ok j
-  | Error e -> (
-      (* The first line: the next ones locate the error in "-". *)
-      match String.split_on_char '\n' (Openapi_runtime.plain e) with
-      | l :: _ -> Error l
-      | [] -> Error e)
+  | Error e -> Error (Openapi_runtime.json_error e)
 
 let json_to_string j =
-  match Jsont_bytesrw.encode_string Jsont.json j with
+  match Jsont_bytesrw.encode_string' Jsont.json j with
   | Ok s -> s
-  | Error e -> invalid_arg ("Gcloud_auth: " ^ e)
+  | Error e -> invalid_arg ("Gcloud_auth: " ^ Openapi_runtime.json_error e)
 
 let jstr s = Jsont.Json.string s
 

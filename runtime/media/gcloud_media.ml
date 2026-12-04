@@ -487,9 +487,10 @@ module Make (R : RUNNER) = struct
     match u.op.body with
     | None -> None
     | Some (G.Json_body (c, v)) -> (
-        match G.Tagged.protect (fun () -> Jsont_bytesrw.encode_string c v) with
+        match G.Tagged.protect (fun () -> Jsont_bytesrw.encode_string' c v) with
         | Ok s -> Some s
-        | Error e -> invalid_arg ("Gcloud_media: the metadata: " ^ e))
+        | Error e ->
+            invalid_arg ("Gcloud_media: the metadata: " ^ G.json_error e))
     | Some _ -> invalid_arg "Gcloud_media: the metadata is not JSON"
 
   let media_op (u : 'a upload) ~path ~upload_type ~headers body response =

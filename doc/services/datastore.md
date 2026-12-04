@@ -295,9 +295,19 @@ whole, after `ABORTED`.
   entity; an indexed string or blob at most 1,500 bytes
   (`INVALID_ARGUMENT` naming the property). Commits of 500 mutations
   were measured; Datastore documents no limit.
-- An array is read as all indexed or all unindexed: an entity written
-  by another client with an array of both is an error here. The
-  `meaning` of values (a legacy annotation) is dropped.
+- An array is read as all indexed or all unindexed: an array written by
+  another client with elements of both reads as indexed (written back,
+  its unindexed elements are indexed; one longer than 1,500 bytes then
+  fails).
+- **Entities of App Engine and NDB clients.** The `meaning` of values (a
+  legacy annotation) is not kept: an entity read and written back whole
+  loses it. NDB marks a compressed `BlobProperty` with meaning 22 (zlib)
+  and a `UserProperty` with 20, and python-datastore writes back the
+  meanings of values it read unchanged; an NDB model reading such a
+  property as not compressed would then get the zlib bytes. With such
+  entities, write only the properties you change (`~mask` of `upsert`
+  and `update`, which keeps the others as stored, meanings included), or
+  leave them to the clients that wrote them.
 - GQL: the batches after the first run the query as Datastore parsed it
   (from its answer).
 - Answers' keys carry the project, the database and the namespace.

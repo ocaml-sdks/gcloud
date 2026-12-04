@@ -368,7 +368,10 @@ and entity_to_raw e =
 let value_to_raw v = value_to_raw_x ~excluded:false v
 
 (* A value and whether it is excluded from indexes (for an array: its
-   elements, all or none). *)
+   elements; when some are and others not, written so by another client,
+   the array reads as indexed: written back, an element too long to be
+   indexed fails loudly, where reading it as unindexed would silently drop
+   the index entries of the others). *)
 let rec value_of_raw_x ?ctx (v : V1.Value.t) =
   let x = v.exclude_from_indexes in
   match v.value_type with
@@ -393,16 +396,7 @@ let rec value_of_raw_x ?ctx (v : V1.Value.t) =
             Ok (v :: acc))
           a.values (Ok [])
       in
-      let flags = List.sort_uniq compare (List.map snd l) in
-      let* excluded =
-        match flags with
-        | [] -> Ok false
-        | [ f ] -> Ok f
-        | _ ->
-            Error
-              "an array with indexed and unindexed elements (all or none, for \
-               this layer)"
-      in
+      let excluded = l <> [] && List.for_all snd l in
       Ok (Array (List.map fst l), excluded)
   | Some (Entity_value e) ->
       let* e = entity_of_raw_in ?ctx e in

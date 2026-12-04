@@ -2,7 +2,8 @@
 500 random entities: 0 failures
 as sent: {"key":{"partitionId":{"databaseId":"db-1","projectId":"p"},"path":[{"kind":"K","name":"k"}]},"properties":{"arr":{"arrayValue":{"values":[{"excludeFromIndexes":true,"integerValue":"1"},{"excludeFromIndexes":true,"stringValue":"x"}]}},"emb":{"entityValue":{"properties":{"a":{"integerValue":"1"}}},"excludeFromIndexes":true},"empty":{"arrayValue":{}},"nan":{"doubleValue":"NaN"},"t":{"timestampValue":"1970-01-01T00:00:01.123456Z"}}}
 read back: p/db-1:K:"k" {arr*: [1, "x"], emb*: {a: 1}, empty: [], nan: NaN, t: 1970-01-01T00:00:01.123456Z}
-an array of indexed and unindexed elements: property "a": an array with indexed and unindexed elements (all or none, for this layer)
+an array of indexed and unindexed elements: read, unindexed []
+all unindexed, and a meaning: read, unindexed [a; m]; written back: {"properties":{"a":{"arrayValue":{"values":[{"excludeFromIndexes":true,"integerValue":"1"},{"excludeFromIndexes":true,"integerValue":"2"}]}},"m":{"blobValue":"eJw=","excludeFromIndexes":true}}}
 an array in an array: Invalid_argument: Gcloud_datastore: an array in an array
 a property twice: Invalid_argument: Gcloud_datastore: the property "a" is given twice
 a key without project: a key without project

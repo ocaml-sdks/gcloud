@@ -1115,6 +1115,39 @@ let batch t (q : V1.Query.t)
 let namespace (p : V1.Partition_id.t option) =
   match p with Some p -> p.namespace_id | None -> ""
 
+(* A literal in a GQL string (a quote, or a digit not in a binding site
+   [@1] nor in a backquoted name), refused unless allowLiterals. *)
+let has_literal s =
+  let n = String.length s in
+  let rec go i ~quoted ~binding =
+    if i >= n then false
+    else
+      match s.[i] with
+      | '`' -> go (i + 1) ~quoted:(not quoted) ~binding:false
+      | _ when quoted -> go (i + 1) ~quoted ~binding:false
+      | '\'' | '"' -> true
+      | '@' -> go (i + 1) ~quoted ~binding:true
+      | '0' .. '9' when binding -> go (i + 1) ~quoted ~binding
+      | '0' .. '9' -> true
+      | ('a' .. 'z' | 'A' .. 'Z' | '_') when binding ->
+          go (i + 1) ~quoted ~binding
+      | 'a' .. 'z' | 'A' .. 'Z' | '_' ->
+          (* A word: its digits are part of a name. *)
+          let j = ref i in
+          while
+            !j < n
+            &&
+            match s.[!j] with
+            | 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' -> true
+            | _ -> false
+          do
+            incr j
+          done;
+          go !j ~quoted ~binding:false
+      | _ -> go (i + 1) ~quoted ~binding:false
+  in
+  go 0 ~quoted:false ~binding:false
+
 let run_query t body =
   let r = decode V1.Run_query_request.jsont body in
   check_db t r.database_id;
@@ -1124,6 +1157,8 @@ let run_query t body =
     match r.query_type with
     | Some (Query q) -> (q, None)
     | Some (Gql_query g) -> (
+        if (not g.allow_literals) && has_literal g.query_string then
+          bad "Disallowed literal in the GQL query (allowLiterals is false).";
         match List.assoc_opt g.query_string t.gql with
         | Some f ->
             let q = f g in

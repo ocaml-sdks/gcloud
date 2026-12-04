@@ -345,11 +345,13 @@ def annotate(doc):
             stats['plain'] += sum(1 for e in members.values() if e['class'] in PLAIN)
             entry['members'] = members
             groups = {e['oneof'] for e in members.values() if e['class'] == 'oneof'}
+        if unmatched:
+            entry['unmatched'] = sorted(unmatched)
+        if members:
+            # After members and unmatched, as oneof_lists.py wrote them.
             oneofs = {g: alts for g, alts in msgs[full]['oneofs'].items() if g in groups}
             if oneofs:
                 entry['oneofs'] = oneofs
-        if unmatched:
-            entry['unmatched'] = sorted(unmatched)
         schemas[sname] = entry
     if not stats['members matched']:
         return None, 'no schema matched'

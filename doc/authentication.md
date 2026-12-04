@@ -36,13 +36,13 @@ refused with the same token). Scopes default to
 | Source | File `type` | State |
 |---|---|---|
 | User credentials (refresh token) | `authorized_user` | checked live: tokens, renewal, a single refresh for 10 concurrent calls, a real 401, scopes, the quota project, ID tokens |
-| Impersonation (IAM Credentials `generateAccessToken`, `generateIdToken`) | `impersonated_service_account`, or `Auth.impersonated` | checked live once, with a temporary service account (since removed) |
+| Impersonation (IAM Credentials `generateAccessToken`, `generateIdToken`) | `impersonated_service_account`, or `Auth.impersonated` | checked live twice, with temporary service accounts (since removed) |
 | Metadata server (token, project id, ID tokens, universe) | none | offline only (a fake server); not run on Google Cloud |
-| Service-account key (JWT grant, self-signed JWT) | `service_account` | offline only (the check project's organisation forbids keys); needs `gcloud-auth-service-account` (mirage-crypto, x509) |
+| Service-account key (JWT grant, self-signed JWT) | `service_account` | checked live with Lwt and Eio (2026-12-04, a temporary key, since deleted): the JWT grant and self-signed JWTs; needs `gcloud-auth-service-account` (mirage-crypto, x509) |
 | Workload identity federation: file and URL subject tokens, STS, then impersonation | `external_account` | offline only |
 | Federated user (refresh through STS) | `external_account_authorized_user` | offline only |
 | Executable and AWS subject tokens | `external_account` | read, refused with `Unsupported` |
-| A user's consent with the program's own OAuth client (Gmail, Drive, Sheets) | saved as `authorized_user` | offline only (a fake token endpoint, a browser simulated over the loopback listener); never run against Google |
+| A user's consent with the program's own OAuth client (Gmail, Drive, Sheets) | saved as `authorized_user` | checked live once (2026-12-04, Lwt, Linux, a real browser): the flow, then Gmail, Sheets and Drive calls; otherwise offline (a fake token endpoint, a simulated browser) |
 | Domain-wide delegation (`~subject`), with a key or keyless (`signJwt`) | `service_account`, `impersonated_service_account` | offline only |
 
 The quota project (billed, and whose quotas apply) is sent as

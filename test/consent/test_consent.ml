@@ -237,7 +237,12 @@ let handle () =
        ("/?error=invalid_scope&error_description=Some%20scope%0D%0A%1B[31m<script>&state="
       ^ st));
   h "an error, another state" (get "/?error=access_denied&state=AAAA");
-  h "an error without state" (get "/?error=access_denied")
+  h "an error without state" (get "/?error=access_denied");
+  (* What a web page's <img src="http://127.0.0.1:PORT/"> sends. *)
+  h "a bare GET /"
+    (get "/" ^ "Origin: https://web.example\r\nSec-Fetch-Mode: no-cors\r\n");
+  h "GET / with other parameters" (get "/?utm=x&q=y");
+  h "a code without state" (get "/?code=4/0Atest-code&x=y")
 
 (* A browser in a thread: raw requests on fresh connections, the
    responses read until the server closes (5 s at most each). *)

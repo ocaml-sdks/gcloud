@@ -438,8 +438,10 @@ module Consent : sig
       to send: a fixed page, nothing of the request in it. The redirect is
       a [GET] of the path [/] with [Host: 127.0.0.1:PORT]; another path, a
       [Host] of another name (a page reaching the port through DNS
-      rebinding) or another method is {!Ignored}. The [state] is checked
-      before anything else, in constant time. *)
+      rebinding) or another method is {!Ignored}, and so is a request
+      for [/] with none of [state], [code] and [error] (what a web page's
+      [<img src="http://127.0.0.1:PORT/">] sends, with the right [Host]).
+      The [state] is checked before anything else, in constant time. *)
 
   val max_request : int
   (** 8192: the most a listener reads of a request's head; beyond, it

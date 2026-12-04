@@ -60,6 +60,9 @@ access denied: failed: https://accounts.google.com/o/oauth2/v2/auth: HTTP 302 ac
 an error with a description: failed: https://accounts.google.com/o/oauth2/v2/auth: HTTP 302 invalid_scope: Some scope???[31m<script>, HTTP/1.1 400 Bad Request
 an error, another state: failed: invalid credentials: consent: the redirect's state is not this session's (a redirect of another authorization), HTTP/1.1 400 Bad Request
 an error without state: failed: invalid credentials: consent: the redirect has no state, HTTP/1.1 400 Bad Request
+a bare GET /: ignored, HTTP/1.1 404 Not Found
+GET / with other parameters: ignored, HTTP/1.1 404 Not Found
+a code without state: failed: invalid credentials: consent: the redirect has no state, HTTP/1.1 400 Bad Request
 == the listener
   favicon: HTTP/1.1 404 Not Found
   another host: HTTP/1.1 400 Bad Request

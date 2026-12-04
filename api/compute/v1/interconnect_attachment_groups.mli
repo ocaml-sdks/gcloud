@@ -22,6 +22,8 @@ val delete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
@@ -48,6 +50,8 @@ val get :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
 @param interconnect_attachment_group Name of the InterconnectAttachmentGroup resource to return. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}]. *)
@@ -65,6 +69,8 @@ val get_iam_policy :
 {b Method:} [compute.interconnectAttachmentGroups.getIamPolicy].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -88,6 +94,8 @@ val get_operational_status :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
 @param interconnect_attachment_group Name of the interconnectAttachmentGroup resource to query. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}]. *)
@@ -105,6 +113,8 @@ val insert :
 {b Method:} [compute.interconnectAttachmentGroups.insert].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
@@ -136,6 +146,8 @@ val list :
 {b Method:} [compute.interconnectAttachmentGroups.list].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
@@ -206,6 +218,8 @@ val patch :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
@@ -234,6 +248,8 @@ val set_iam_policy :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
 @param resource Name or id of the resource for this request. Pattern: [[a-z](?:[-a-z0-9_]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}]. *)
@@ -251,6 +267,8 @@ val test_iam_permissions :
 {b Method:} [compute.interconnectAttachmentGroups.testIamPermissions].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 

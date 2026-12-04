@@ -125,6 +125,18 @@ let () =
        ());
   request (Ex.Files.copy ~bucket:"b" ());
   request (Ex.Files.get ~bucket:"b" ~file:"d/e" ());
+  (* A method's apiVersion: x-goog-api-version, once, which a call's header
+     of that name replaces in any case (with_headers, or a runner's
+     ?headers: add_headers); none for a method without (getIamPolicy,
+     above). *)
+  print_endline "== api versions";
+  section "projects_items.ml" "let get " "    ()";
+  section "projects_items.mli" "(** Gets an item." "  Schemas_";
+  let get = Items.get ~name:"projects/p/items/i" () in
+  request get;
+  request
+    (Gcloud_runtime.with_headers [ ("X-Goog-Api-Version", "2026-09-01") ] get);
+  request (Gcloud_runtime.add_headers [ ("X-GOOG-API-VERSION", "v1") ] get);
   print_endline "== decode, encode";
   let s =
     {|{"name":"projects/p/items/i","size":"9007199254740993","count":3,"ratio":0.5,"createTime":"2026-12-01T00:00:00Z",

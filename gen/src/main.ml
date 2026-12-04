@@ -133,8 +133,19 @@ let presence = function
    the schemas they use: they refer to them in their units. *)
 let chunk = ref 100
 
+(* The header carrying a method's apiVersion (Discovery.extra), as
+   Google's Go generator sends it (google-api-go-generator/gen.go). *)
+let api_version_header = "x-goog-api-version"
+let api_version_headers v = Printf.sprintf "[ (%S, %S) ]" api_version_header v
+
 (* The responses of paginated methods and long-running operations, which
-   the generator's profiles do not describe: [Custom_response]s. *)
+   the generator's profiles do not describe: [Custom_response]s. A method
+   with an apiVersion is one too, its arguments of [make] starting with
+   [~headers] (an operation of openapi-gen has no constant headers, and
+   these are the only arguments of [make] the driver writes): the
+   operation carries the header, which a caller's [with_headers] or a
+   runner's [?headers] replaces; the poller of an operation it starts
+   sends it too. *)
 let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
     (g : Discovery.group) (ops : N.op list) =
   let entry = Hashtbl.create 1024 in
@@ -218,11 +229,16 @@ let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
         | _ -> None)
     | _ -> None
   in
-  let poller =
+  let headers version =
+    match version with
+    | Some v -> " ~headers:" ^ api_version_headers v
+    | None -> ""
+  in
+  let poller version =
     match d.poller with
     | Some (Poll { get; name; cancel }) ->
         Printf.sprintf
-          "(Gcloud_runtime.Operation.standard ~base_url:%S%s ~get:%S%s ())"
+          "(Gcloud_runtime.Operation.standard ~base_url:%S%s ~get:%S%s%s ())"
           d.root_url
           (match name with
           | Some n -> Printf.sprintf " ~name:%S" n
@@ -232,11 +248,13 @@ let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
           | Some (c, true) -> Printf.sprintf " ~cancel:%S" c
           | Some (c, false) -> Printf.sprintf " ~cancel:%S ~cancel_body:false" c
           | None -> "")
+          (headers version)
     | Some (No_poll why) ->
         Printf.sprintf "(Gcloud_runtime.Operation.no_poll %S)" why
     | None -> "(Gcloud_runtime.Operation.no_poll \"no operations.get\")"
   in
-  let operation (op : N.op) (o : Discovery.operation) =
+  let operation ~version (op : N.op) (o : Discovery.operation) =
+    let poller = poller version in
     match op.response with
     | Json_response _ ->
         let ty, codec, poller =
@@ -252,8 +270,9 @@ let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
                 | Self_link _, Some so ->
                     Printf.sprintf
                       "(Gcloud_runtime.Operation.self_link ~base_url:%S \
-                       ~status:%S ~done_value:%S ~wait:%b ())"
-                      d.root_url so.status so.done_value so.wait
+                       ~status:%S ~done_value:%S%s ~wait:%b ())"
+                      d.root_url so.status so.done_value (headers version)
+                      so.wait
                 | _ -> poller ))
         in
         Some
@@ -286,22 +305,72 @@ let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
              })
     | _ -> None
   in
+  (* The response written by the driver, after [~headers]. *)
+  let versioned (op : N.op) v =
+    let custom (c : N.custom) =
+      N.Custom_response
+        {
+          c with
+          custom_args =
+            "~headers:" ^ api_version_headers v ^ "\n    " ^ c.custom_args;
+        }
+    in
+    let fail why =
+      failwith
+        (Printf.sprintf "%s.%s: apiVersion %s, but %s" g.group op.fn v why)
+    in
+    (* Arguments openapi-gen would write [~headers] for. *)
+    if
+      List.exists (fun (p : N.param) -> p.loc = Header) op.params
+      || op.json_content_type <> None
+    then fail "headers of its own";
+    match op.response with
+    | Custom_response c -> custom c
+    | Json_response t ->
+        custom
+          {
+            custom_ty = E.response_ty env op.response;
+            custom_args =
+              Printf.sprintf "~response:(Gcloud_runtime.Json %s)"
+                (E.codec env t);
+            custom_named = (match t with Named m -> Some m | _ -> None);
+          }
+    | Empty_response ->
+        custom
+          {
+            custom_ty = "unit";
+            custom_args = "~response:Gcloud_runtime.Empty";
+            custom_named = None;
+          }
+    | _ -> fail "a response the driver does not write"
+  in
   List.map
     (fun (op : N.op) ->
       match List.find_opt (fun (m, _) -> N.value_name m = op.fn) g.extras with
-      | Some (_, { id; _ }) when List.mem id d.streams -> (
-          match stream op with Some r -> { op with response = r } | None -> op)
-      | Some (_, { page = Some (Pages { items; next; token }); _ }) -> (
-          match page op ~items ~next ~token with
-          | Some r -> { op with response = r }
-          | None ->
-              Printf.fprintf !report "  pages not typed %s.%s\n" g.group op.fn;
-              op)
-      | Some (_, { operation = Some o; _ }) -> (
-          match operation op o with
-          | Some r -> { op with response = r }
-          | None -> op)
-      | _ -> op)
+      | None -> op
+      | Some (_, x) -> (
+          let op =
+            match x with
+            | { id; _ } when List.mem id d.streams -> (
+                match stream op with
+                | Some r -> { op with response = r }
+                | None -> op)
+            | { page = Some (Pages { items; next; token }); _ } -> (
+                match page op ~items ~next ~token with
+                | Some r -> { op with response = r }
+                | None ->
+                    Printf.fprintf !report "  pages not typed %s.%s\n" g.group
+                      op.fn;
+                    op)
+            | { operation = Some o; _ } -> (
+                match operation ~version:x.api_version op o with
+                | Some r -> { op with response = r }
+                | None -> op)
+            | _ -> op
+          in
+          match x.api_version with
+          | Some v -> { op with response = versioned op v }
+          | None -> op))
     ops
 
 (* Media variants (dev/notes/media.md, "Emission"): NAME_media for each

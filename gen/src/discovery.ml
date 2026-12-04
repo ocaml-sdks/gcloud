@@ -28,7 +28,10 @@
    - The global parameters (alt, fields, key, quotaUser...) are left out:
      they are client settings.
    - Media uploads and downloads ([mediaUpload], [supportsMediaDownload])
-     travel in each method's [extra]; the driver writes their variants. *)
+     travel in each method's [extra]; the driver writes their variants.
+   - A method's [apiVersion] (Compute's dated interfaces) travels in its
+     [extra] too: the driver sends it as the header [x-goog-api-version]
+     (an OpenAPI operation has no constant headers). *)
 
 type json = Yojson.Safe.t
 
@@ -110,6 +113,10 @@ and extra = {
       (** its body is a merge patch, of this schema (new name): a [PATCH]
           of an API with merge-patch semantics ([convert ~merge_patch]),
           whose request is an object schema, without field mask *)
+  api_version : string option;
+      (** its [apiVersion] (Compute's dated interfaces: 2026-11-01), sent
+          as [x-goog-api-version] with its requests, as Google's Go
+          generator does *)
 }
 
 (* A method's [mediaUpload]: its paths (templates from the root URL, as
@@ -1169,6 +1176,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
                 })
         in
         let download = member "supportsMediaDownload" m = Some (`Bool true) in
+        let api_version = str "apiVersion" m in
         if not (List.mem http methods) then (
           skip ("HTTP method " ^ http);
           (* Its media variants are reported as not generated. *)
@@ -1181,6 +1189,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
                 upload;
                 download;
                 merge_patch = None;
+                api_version;
               } )
             :: !extras)
         else
@@ -1247,7 +1256,16 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
             | _ -> None
           in
           extras :=
-            (mname, { id; page; operation; upload; download; merge_patch })
+            ( mname,
+              {
+                id;
+                page;
+                operation;
+                upload;
+                download;
+                merge_patch;
+                api_version;
+              } )
             :: !extras;
           Option.iter (fun pg -> all_pages := (id, pg) :: !all_pages) page;
           let response =
@@ -1346,6 +1364,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
                 ]
               @ ext "scopes" @ ext "flatPath" @ ext "mediaUpload"
               @ ext "supportsMediaDownload"
+              @ ext "apiVersion"
               @ (if merge_patch <> None then
                    [ ("x-google-merge-patch", `Bool true) ]
                  else [])

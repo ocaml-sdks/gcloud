@@ -1244,27 +1244,31 @@ module Operation = struct
         name : string;
         get : string;
         cancel : (string * bool) option;
+        headers : (string * string) list;
       }
     | Self_link of {
         base_url : string;
         status : string;
         done_value : string;
         wait : bool;
+        headers : (string * string) list;
       }
     | No_poll of string
 
   let standard ~base_url ?(name = "{+name}") ~get ?cancel ?(cancel_body = true)
-      () =
+      ?(headers = []) () =
     Standard
       {
         base_url;
         name;
         get;
         cancel = Option.map (fun c -> (c, cancel_body)) cancel;
+        headers;
       }
 
-  let self_link ~base_url ?(status = "status") ?(done_value = "DONE") ~wait () =
-    Self_link { base_url; status; done_value; wait }
+  let self_link ~base_url ?(status = "status") ?(done_value = "DONE")
+      ?(headers = []) ~wait () =
+    Self_link { base_url; status; done_value; wait; headers }
 
   let no_poll why = No_poll why
 
@@ -1456,11 +1460,11 @@ module Operation = struct
   let get t =
     let response = Json (jsont t.poller t.result) in
     match t.poller with
-    | Standard { base_url; name = pattern; get; _ } ->
+    | Standard { base_url; name = pattern; get; headers; _ } ->
         make ~meth:`GET ~base_url
           ~path:(expand get (vars t ~pattern))
-          ~response ()
-    | Self_link { base_url; wait; _ } -> (
+          ~headers ~response ()
+    | Self_link { base_url; wait; headers; _ } -> (
         match J.str "selfLink" t.json with
         | None ->
             invalid_arg
@@ -1474,16 +1478,19 @@ module Operation = struct
               List.mem "projects" (String.split_on_char '/' path)
             in
             if wait && projects then
-              make ~meth:`POST ~base_url ~path:(path ^ "/wait") ~response ()
-            else make ~meth:`GET ~base_url ~path ~response ())
+              make ~meth:`POST ~base_url ~path:(path ^ "/wait") ~headers
+                ~response ()
+            else make ~meth:`GET ~base_url ~path ~headers ~response ())
     | No_poll why -> invalid_arg ("Gcloud_runtime.Operation.get: " ^ why)
 
   let cancel t =
     match t.poller with
-    | Standard { base_url; name = pattern; cancel = Some (c, body); _ } ->
+    | Standard { base_url; name = pattern; cancel = Some (c, body); headers; _ }
+      ->
         Some
           (make ~meth:`POST ~base_url
              ~path:(expand c (vars t ~pattern))
+             ~headers
              ?body:
                (if body then
                   Some (Json_body (Jsont.json, Jsont.Json.object' []))

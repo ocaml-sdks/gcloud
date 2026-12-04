@@ -26,6 +26,8 @@ val add_association :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
@@ -62,6 +64,8 @@ val add_rule :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
@@ -96,6 +100,8 @@ val clone_rules :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
@@ -127,6 +133,8 @@ val delete :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
@@ -155,6 +163,8 @@ val get :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
 @param region Name of the region scoping this request. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?].
@@ -175,6 +185,8 @@ val get_association :
 {b Method:} [compute.regionNetworkFirewallPolicies.getAssociation].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -201,6 +213,8 @@ val get_effective_firewalls :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
 @param region Name of the region scoping this request. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?].
@@ -221,6 +235,8 @@ val get_iam_policy :
 {b Method:} [compute.regionNetworkFirewallPolicies.getIamPolicy].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
@@ -245,6 +261,8 @@ val get_rule :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
 @param region Name of the region scoping this request. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?].
@@ -267,6 +285,8 @@ val insert :
 {b Method:} [compute.regionNetworkFirewallPolicies.insert].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
@@ -299,6 +319,8 @@ val list :
 {b Method:} [compute.regionNetworkFirewallPolicies.list].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
@@ -371,6 +393,8 @@ val patch :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 {b Merge patch:} [body] says what changes ([Schemas_082eca30.Firewall_policy.patch], or [Schemas_082eca30.Firewall_policy.patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]: some servers ignore it, or clear a member only with its zero value), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
@@ -403,6 +427,8 @@ val patch_association :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
@@ -433,6 +459,8 @@ val patch_rule :
 {b Method:} [compute.regionNetworkFirewallPolicies.patchRule].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
@@ -466,6 +494,8 @@ val remove_association :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
@@ -498,6 +528,8 @@ val remove_rule :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
@@ -529,6 +561,8 @@ val set_iam_policy :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
 @param region The name of the region for this request. Pattern: [[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?].
@@ -549,6 +583,8 @@ val test_iam_permissions :
 {b Method:} [compute.regionNetworkFirewallPolicies.testIamPermissions].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 

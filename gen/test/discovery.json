@@ -684,6 +684,7 @@
           "methods": {
             "get": {
               "id": "example.projects.items.get",
+              "apiVersion": "2026-11-01",
               "path": "v1/{+name}",
               "flatPath": "v1/projects/{projectsId}/items/{itemsId}",
               "httpMethod": "GET",
@@ -848,6 +849,7 @@
             },
             "delete": {
               "id": "example.projects.items.delete",
+              "apiVersion": "2026-11-01",
               "path": "v1/{+name}",
               "httpMethod": "DELETE",
               "description": "Deletes an item.",
@@ -888,6 +890,7 @@
             },
             "archive": {
               "id": "example.projects.items.archive",
+              "apiVersion": "2026-11-01",
               "path": "v1/{+name}:archive",
               "httpMethod": "POST",
               "parameters": {
@@ -982,6 +985,7 @@
             },
             "rows": {
               "id": "example.projects.items.rows",
+              "apiVersion": "2026-11-01",
               "path": "v1/{+name}/rows",
               "httpMethod": "GET",
               "parameters": {
@@ -1314,6 +1318,7 @@
       "methods": {
         "insert": {
           "id": "example.files.insert",
+          "apiVersion": "2026-11-01",
           "path": "b/{bucket}/f",
           "httpMethod": "POST",
           "parameters": {
@@ -1351,6 +1356,7 @@
         },
         "update": {
           "id": "example.files.update",
+          "apiVersion": "2026-11-01",
           "path": "b/{bucket}/f/{+file}",
           "httpMethod": "PUT",
           "description": "Replaces a file's data and metadata.",
@@ -1532,6 +1538,7 @@
         },
         "get": {
           "id": "example.files.get",
+          "apiVersion": "2026-11-01",
           "path": "b/{bucket}/f/{file}",
           "httpMethod": "GET",
           "parameters": {

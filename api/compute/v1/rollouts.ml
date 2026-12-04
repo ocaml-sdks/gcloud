@@ -22,12 +22,15 @@ let advance ~project ~rollout ?current_wave_number ?request_id () =
              current_wave_number;
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -47,12 +50,15 @@ let cancel ~project ~rollout ?request_id ?rollback () =
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
            Gcloud_runtime.Query.opt "rollback" Stdlib.string_of_bool rollback;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -69,12 +75,15 @@ let delete ~project ~rollout ?request_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -88,6 +97,7 @@ let get ~project ~rollout () =
            "/global/rollouts/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id rollout);
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_rollouts.Rollout.jsont) ()
 
 let list ~project ?filter ?max_results ?order_by ?page_token () =
@@ -108,6 +118,7 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -138,12 +149,15 @@ let pause ~project ~rollout ?etag ?request_id () =
            Gcloud_runtime.Query.opt "etag" Stdlib.Fun.id etag;
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -164,11 +178,14 @@ let resume ~project ~rollout ?etag ?request_id () =
            Gcloud_runtime.Query.opt "etag" Stdlib.Fun.id etag;
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()

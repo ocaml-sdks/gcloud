@@ -18,6 +18,7 @@ let calendar_mode ~project ~region ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_advice.Calendar_mode_advice_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json Schemas_advice.Calendar_mode_advice_response.jsont)
     ()
@@ -36,6 +37,7 @@ let capacity ~project ~region ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_advice.Capacity_advice_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json Schemas_advice.Capacity_advice_response.jsont) ()
 
@@ -53,5 +55,6 @@ let capacity_history ~project ~region ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_advice.Capacity_history_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json Schemas_advice.Capacity_history_response.jsont) ()

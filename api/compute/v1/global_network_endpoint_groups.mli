@@ -26,6 +26,8 @@ val attach_network_endpoints :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
@@ -51,6 +53,8 @@ val delete :
 {b Method:} [compute.globalNetworkEndpointGroups.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
@@ -82,6 +86,8 @@ val detach_network_endpoints :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
@@ -107,6 +113,8 @@ val get :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
 
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
+
 @param project Project ID for this request. Pattern: [(?:(?:[-a-z0-9]{1,63}\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))].
 
 @param network_endpoint_group The name of the network endpoint group. It should comply with RFC1035. *)
@@ -131,6 +139,8 @@ Note: Use the following APIs to manage network endpoint groups:
 {b Method:} [compute.globalNetworkEndpointGroups.insert].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Long-running operation:} done when its [status] is [DONE]; wait for it with a runner's [Operation.wait] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]), which returns it.
 
@@ -160,6 +170,8 @@ val list :
 {b Method:} [compute.globalNetworkEndpointGroups.list].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 
@@ -233,6 +245,8 @@ val list_network_endpoints :
 {b Method:} [compute.globalNetworkEndpointGroups.listNetworkEndpoints].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
+
+{b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
 
 {b Pages:} the items are in [items]; the next page is the [nextPageToken] as [pageToken] (a query parameter): see the runners' [all] and [items] ([Gcloud_lwt], [Gcloud_eio], [Gcloud_async]).
 

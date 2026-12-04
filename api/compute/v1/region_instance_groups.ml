@@ -16,6 +16,7 @@ let get ~project ~region ~instance_group () =
            "/instanceGroups/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id instance_group);
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_7c81b0ed.Instance_group.jsont) ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
@@ -38,6 +39,7 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -86,6 +88,7 @@ let list_instances ~project ~region ~instance_group ?filter ?max_results
            .Region_instance_groups_list_instances_request
            .jsont,
            body ))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -130,12 +133,15 @@ let set_named_ports ~project ~region ~instance_group ?request_id ~body () =
            .Region_instance_groups_set_named_ports_request
            .jsont,
            body ))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -155,5 +161,6 @@ let test_iam_permissions ~project ~region ~resource ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_0cea0858.Test_permissions_request.jsont, body))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json Schemas_0cea0858.Test_permissions_response.jsont) ()

@@ -13,6 +13,7 @@ let get ~project () =
            Gcloud_runtime.path_segment (Stdlib.Fun.id project);
            "/global/globalFrontendSettings";
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          Schemas_global_frontend_settings.Global_frontend_settings_schema.jsont)
@@ -38,6 +39,7 @@ let patch ~project ?request_id ?update_mask ~body () =
       (Gcloud_runtime.Json_body
          ( Schemas_global_frontend_settings.Global_frontend_settings_schema.jsont,
            body ))
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          Schemas_global_frontend_settings

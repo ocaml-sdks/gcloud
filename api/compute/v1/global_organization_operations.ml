@@ -15,6 +15,7 @@ let delete ~operation ?parent_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "parentId" Stdlib.Fun.id parent_id ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:Gcloud_runtime.Empty ()
 
 let get ~operation ?parent_id () =
@@ -28,12 +29,15 @@ let get ~operation ?parent_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "parentId" Stdlib.Fun.id parent_id ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
             (Gcloud_runtime.Operation.self_link
                ~base_url:"https://compute.googleapis.com/" ~status:"status"
-               ~done_value:"DONE" ~wait:true ())
+               ~done_value:"DONE"
+               ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+               ~wait:true ())
             Schemas_746e7134.Operation.jsont))
     ()
 
@@ -51,6 +55,7 @@ let list ?filter ?max_results ?order_by ?page_token ?parent_id () =
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "parentId" Stdlib.Fun.id parent_id;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json

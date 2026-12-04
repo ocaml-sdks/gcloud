@@ -16,6 +16,7 @@ let get ~project ~region ~resource_id () =
            "/imageViews/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id resource_id);
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:(Gcloud_runtime.Json Schemas_image_views.Image_view.jsont) ()
 
 let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
@@ -38,6 +39,7 @@ let list ~project ~region ?filter ?max_results ?order_by ?page_token () =
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
+    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json

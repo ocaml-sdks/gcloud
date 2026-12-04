@@ -16,6 +16,8 @@
   gcloud-eio
   gcloud-async
   gcloud-auth-service-account
+  gcloud-auth-consent
+  gcloud-api-gmail.v1
   gcloud-api-storage.v1
   gcloud-api-pubsub.v1
   gcloud-api-run.v2
@@ -49,6 +51,7 @@
   lwt
   lwt.unix
   eio
+  eio.unix
   eio_main
   async
   async_kernel

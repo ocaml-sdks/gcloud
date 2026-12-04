@@ -80,3 +80,94 @@ module Emulator = struct
       Gcloud_runtime.Anonymous
   (* END emulator *)
 end
+
+module Consent = struct
+  (* BEGIN consent *)
+  (* A user's consent, once: the URL printed (not opened), the redirect
+     to a listener on 127.0.0.1, the credentials saved with mode 0600. *)
+  let login ~client_file ~credentials_file =
+    let client =
+      match
+        Gcloud_auth.Consent.client_of_string
+          (In_channel.with_open_bin client_file In_channel.input_all)
+      with
+      | Ok c -> c
+      | Error e -> raise (Gcloud_runtime.Error (Auth e))
+    in
+    let scopes = [ "https://www.googleapis.com/auth/gmail.readonly" ] in
+    (* The listener blocks: in a thread of its own. *)
+    let* r =
+      Lwt_preemptive.detach
+        (fun () ->
+          Gcloud_auth_consent.authorize ~show:print_endline ~scopes client)
+        ()
+    in
+    let http = Gcloud_lwt.http () in
+    let* grant =
+      match r with
+      | Error e -> Lwt.return (Error e)
+      | Ok (session, code) -> Gcloud_lwt.Auth.exchange_code http session code
+    in
+    match grant with
+    | Error e -> Lwt.fail (Gcloud_runtime.Error (Auth e))
+    | Ok g -> (
+        match Gcloud_auth_consent.save credentials_file g.user with
+        | Error msg -> Lwt.fail_with msg
+        | Ok () ->
+            Lwt.return
+              (Gcloud_lwt.Client.of_credentials
+                 (Gcloud_lwt.Auth.of_grant http g)))
+  (* END consent *)
+
+  (* BEGIN consent-load *)
+  (* Later: the saved file, an authorized_user file like gcloud's. *)
+  let client ~credentials_file =
+    match Gcloud_auth_consent.load credentials_file with
+    | Error msg -> failwith msg
+    | Ok user -> (
+        match
+          Gcloud_lwt.Auth.of_file (Gcloud_lwt.http ())
+            (Gcloud_auth.File.Authorized_user user)
+        with
+        | Ok creds -> Gcloud_lwt.Client.of_credentials creds
+        | Error e -> raise (Gcloud_runtime.Error (Auth e)))
+
+  let unread client =
+    Gcloud_lwt.all client
+      (Gcloud_gmail_v1.Users.Messages.list ~user_id:"me" ~q:"is:unread" ())
+  (* END consent-load *)
+
+  (* BEGIN consent-eio *)
+  let authorize_eio ~scopes client =
+    Eio_unix.run_in_systhread (fun () ->
+        Gcloud_auth_consent.authorize ~show:print_endline ~scopes client)
+  (* END consent-eio *)
+
+  (* BEGIN consent-async *)
+  let authorize_async ~scopes client =
+    Async.In_thread.run (fun () ->
+        Gcloud_auth_consent.authorize ~show:print_endline ~scopes client)
+  (* END consent-async *)
+end
+
+module Delegation = struct
+  (* BEGIN delegation *)
+  (* Domain-wide delegation: a service account acting as a Workspace user,
+     keyless (signJwt, with the default credentials as the source). *)
+  let as_user ~service_account ~user =
+    let http = Gcloud_lwt.http () in
+    let* source = Gcloud_lwt.Auth.default http () in
+    match source with
+    | Error e -> Lwt.fail (Gcloud_runtime.Error (Auth e))
+    | Ok source ->
+        let provider =
+          Gcloud_lwt.Auth.impersonated http ~source ~subject:user
+            ~scopes:[ "https://www.googleapis.com/auth/gmail.readonly" ]
+            service_account
+        in
+        Lwt.return
+          (Gcloud_lwt.Client.of_credentials
+             (Gcloud_lwt.Auth.credentials ~now:Unix.gettimeofday
+                ~describe:("delegated " ^ user) provider))
+  (* END delegation *)
+end

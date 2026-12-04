@@ -518,12 +518,18 @@ module Make (R : RUNNER) = struct
      and without the parameter, with other versions (by with_headers, which
      replaces the generated one, in any case) and with none; a misspelt
      parameter, a value not a boolean and an unknown version as controls;
-     a method of the dated version only. Observations, read only. With
-     GCLOUD_CHECK_DUMP, the raw responses are kept. *)
+     a method of the dated version only; a filter (zones), with the
+     version and with v1. Read only. Checked: the version the generated
+     operations send, the dated method known with it, an unknown version
+     refused, the filter's zones (the leftovers' filters rely on filters);
+     the rest printed. With GCLOUD_CHECK_DUMP, the raw responses are
+     kept. *)
   let api_versions () =
     let filter = "name = e2-micro" in
     let agg = C.Machine_types.aggregated_list ~project ~filter () in
     pr "aggregatedList as generated: x-goog-api-version %s" (version_of agg);
+    check "the generated operations send x-goog-api-version 2026-11-01"
+      (version_of agg = "2026-11-01");
     (* [version]: the header, by [with_headers] ([name]: its spelling);
        [""]: none (the generated one removed). *)
     let variant ?version ?(name = "x-goog-api-version") ?(query = [])
@@ -546,12 +552,13 @@ module Make (R : RUNNER) = struct
       | _ -> []
     in
     let codec = match agg.response with G.Json c -> c in
-    let scopes = ref [] in
+    let scopes = ref [] and last_error = ref None in
     let probe what ?version ?name ?query () =
       let op = variant ?version ?name ?query agg in
       let* r =
         attempt (fun () -> R.run { op with response = G.Json Jsont.json })
       in
+      (last_error := match r with Error e -> Some e | Ok _ -> None);
       (match r with
       | Error e -> pr "%s: %s" what (show_error e)
       | Ok raw -> (
@@ -603,6 +610,10 @@ module Make (R : RUNNER) = struct
     let* () =
       probe "  version 1999-01-01 (none such)" ~version:"1999-01-01" ()
     in
+    check "an unknown version: 400"
+      (match !last_error with
+      | Some (G.Api { code = 400; _ }) -> true
+      | _ -> false);
     let* () = probe "  version v1 (the legacy one)" ~version:"v1" () in
     let* () =
       probe "  version v1, as X-Goog-Api-Version" ~version:"v1"
@@ -628,22 +639,49 @@ module Make (R : RUNNER) = struct
       let* r =
         attempt (fun () -> R.run { op with response = G.Json Jsont.json })
       in
-      (match r with
+      match r with
       | Ok raw ->
-          pr "%s: answered, members %s" what (String.concat " " (keys raw))
-      | Error e -> pr "%s: %s" what (show_error e));
-      R.return ()
+          pr "%s: answered, members %s" what (String.concat " " (keys raw));
+          R.return "answered"
+      | Error e ->
+          pr "%s: %s" what (show_error e);
+          R.return (show_error e)
     in
-    let* () = iam "sslPolicies.getIamPolicy (a missing policy), as generated" in
-    let* () =
+    let contains s sub =
+      let n = String.length sub in
+      let rec at i =
+        i + n <= String.length s && (String.sub s i n = sub || at (i + 1))
+      in
+      at 0
+    in
+    let* r = iam "sslPolicies.getIamPolicy (a missing policy), as generated" in
+    check "getIamPolicy as generated: a method of the version sent"
+      (not (contains r "api_version"));
+    (* The filters of the listings at the end (leftovers) under the
+       version sent: the same zones as under v1, some. *)
+    let zones ?version () =
+      R.all
+        (variant ?version
+           (C.Zones.list ~project ~filter:("name eq " ^ region ^ "-.*") ()))
+    in
+    let* dated = zones () in
+    let* legacy = zones ~version:"v1" () in
+    pr "zones.list (name eq %s-.*): %d zones as generated, %d in v1" region
+      (List.length dated) (List.length legacy);
+    check "a filter: the same zones, some"
+      (dated <> [] && List.length dated = List.length legacy);
+    let* _ =
       iam ~version:"2026-11-01"
         "sslPolicies.getIamPolicy (a missing policy), version 2026-11-01"
     in
-    let* () =
+    let* _ =
       iam ~version:"v1"
         "sslPolicies.getIamPolicy (a missing policy), version v1"
     in
-    iam ~version:"" "sslPolicies.getIamPolicy (a missing policy), no version"
+    let* _ =
+      iam ~version:"" "sslPolicies.getIamPolicy (a missing policy), no version"
+    in
+    R.return ()
 
   let network () =
     let net = prefix ^ "-net" in

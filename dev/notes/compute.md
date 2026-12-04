@@ -241,8 +241,9 @@ version its document describes.
   the content type of `+json` bodies; so such a method's response becomes
   a `Custom_response` whose arguments start with `~headers`, the driver
   failing on a method that would have headers of its own). Not a runtime
-  table by root URL: Compute's `v1`, `beta` and `alpha` share one, and the
-  version is per method.
+  table by root URL: Compute's nine documents of the directory (`v1`,
+  `beta`, `alpha`, the dated ones and their aliases) share one, the dated
+  ones and `v1` their service path too, and the version is per method.
 - **Overrides.** The header is the operation's, so the existing rules
   apply: `Gcloud_runtime.with_headers` and a runner's `run ~headers`
   (`Openapi_runtime.add_headers`) replace a header of the same name in
@@ -270,7 +271,8 @@ version its document describes.
   per operation-returning method (518) the poller's header.
 
 Live after the change (`checks/compute`, Lwt and Eio, 0 failures each,
-the instance included; nothing left, `leftovers.sh` empty), against a
+the instance included; nothing left, nor in a listing of the project
+afterwards), against a
 run of the same check before it (both runs dumping every raw response,
 `GCLOUD_CHECK_DUMP`):
 
@@ -294,14 +296,23 @@ with its `quotaInfo`): the logs differ only in the version lines, the
 `_`. The operations' timings, before and after (Lwt; Eio):
 networks.insert 11.3 and 12.6 s; 12.8 and 10.4 s; networks.delete 24.6
 and 19.7 s; 21.6 and 23.2 s; instances.insert 9.6 and 10.0 s; 10.7 and
-25.3 s (one wait of 23.9 s, where the earlier runs took 9 to 14 s: a
-single sample, not attributed to the version); instances.delete 134.2 and 137.2
+25.3 s (one wait of 23.9 s, where the earlier runs took 9 to 14 s; 9.2
+s in the next Eio run, below); instances.delete 134.2 and 137.2
 s; 137.6 and 137.9 s (two waits each). So, for what this check calls, the dated
 interface answers as the legacy one did, and the document's own
 methods now resolve. A failure under the dated version would show only
 where the two differ: the 7 methods `v1` lacks, the members and enum
 values it lacks (not met here), partial aggregated lists (no scope was
 unreachable).
+
+The check then asserts what was only printed: the generated operations
+send `2026-11-01`, `getIamPolicy` as generated is a method of the
+version sent (no "api_version" in its error), an unknown version is
+refused with 400, and a filter (`zones.list`, `name eq
+europe-west1-.*`, the form of the listings at the end) gives the same
+zones, 3, under the version sent and under `v1`: a third run, Lwt and
+Eio together, 0 failures each, nothing left (instances.insert 8.5 and
+9.2 s, instances.delete 140.6 and 136.0 s).
 
 ## Not run live
 

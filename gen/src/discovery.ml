@@ -125,8 +125,14 @@ and upload = {
 (* The proto3 presence of a member matched to a proto field
    (gen/annotations, "presence"): its class (scalar, enum, repeated, map:
    plain; optional, message, oneof: option), an enum's value 0, and the
-   group of a oneof member. *)
-type presence = { cls : string; zero : string option; oneof : string option }
+   group of a oneof member with, if the annotations list them ("oneofs"),
+   the JSON names of all the group's proto alternatives. *)
+type presence = {
+  cls : string;
+  zero : string option;
+  oneof : string option;
+  alternatives : string list option;
+}
 
 (* An endpoint the document lists ([endpoints]): its location, URL, and
    whether it is locational ([L-S.googleapis.com], "Locational Endpoint")
@@ -836,27 +842,41 @@ let mark_plain ~presence ~ignored name (original : json) (lifted : json) =
    array); a google.protobuf.NullValue alternative (a one-value enum
    NULL_VALUE in Discovery, sent as null) also [x-oneof-null]. openapi-gen
    makes each group one field of a variant type. Smaller groups (a
-   single-field oneof, or one whose other alternatives Discovery lacks)
+   single-field oneof) and partial ones (an alternative of the proto's,
+   listed by the annotations, missing from the document or not annotated)
    stay members of their own. Returns the groups and members marked. *)
 let mark_oneofs ~presence (original : json) (lifted : json) =
   let props = assoc "properties" original in
   let alternative m =
     match List.assoc_opt m presence with
-    | Some { cls = "oneof"; oneof = Some g; _ } -> Some g
+    | Some { cls = "oneof"; oneof = Some g; alternatives; _ } ->
+        Some (g, alternatives)
     | _ -> None
   in
   let marked =
     List.filter_map
-      (fun (m, _) -> Option.map (fun g -> (m, g)) (alternative m))
+      (fun (m, _) -> Option.map (fun a -> (m, a)) (alternative m))
       props
   in
-  let groups =
-    List.sort_uniq compare
-      (List.filter
-         (fun g ->
-           List.length (List.filter (fun (_, g') -> g' = g) marked) >= 2)
-         (List.map snd marked))
+  let complete g alternatives =
+    let members =
+      List.filter_map
+        (fun (m, (g', _)) -> if g' = g then Some m else None)
+        marked
+    in
+    List.length members >= 2
+    &&
+    match alternatives with
+    | Some l -> List.for_all (fun a -> List.mem a members) l
+    | None -> true
   in
+  let marked =
+    List.filter_map
+      (fun (m, (g, alternatives)) ->
+        if complete g alternatives then Some (m, g) else None)
+      marked
+  in
+  let groups = List.sort_uniq compare (List.map snd marked) in
   let marked = List.filter (fun (_, g) -> List.mem g groups) marked in
   let null p =
     match member "enum" p with

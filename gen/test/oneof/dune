@@ -4,9 +4,10 @@
 ; members whose zero must be sent, of NullValue, string, ListValue and
 ; Struct, named result (with an alternative error) and type (keywords and
 ; predefined types escaped), with an enum, with a read-only alternative,
-; all read-only; a single-member oneof and one whose sibling Discovery
-; lacks (both stay options); a member without annotation; a recursive group
-; (Node); a merge-patch PATCH and a field-mask PATCH. oneof_test prints the
+; all read-only; a single-member oneof, one whose sibling Discovery lacks
+; and one of two members whose third alternative Discovery lacks (listed
+; by the annotations' oneofs; all stay options); a member without
+; annotation; a recursive group (Node); a merge-patch PATCH and a field-mask PATCH. oneof_test prints the
 ; interfaces, values decoded (none, one, several, null, zero, unknown
 ; alternatives) and encoded back, and the bodies sent.
 

@@ -72,10 +72,7 @@ If the average CPU is above the target utilization, the autoscaler scales out un
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** Defines how target utilization value is expressed for a Stackdriver Monitoring metric. Either GAUGE,DELTA_PER_SECOND, or DELTA_PER_MINUTE.
@@ -194,10 +191,7 @@ module Autoscaling_policy_load_balancing_utilization : sig
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** Defines the operating mode for this policy. The following modes are available:
@@ -266,10 +260,7 @@ module Autoscaling_policy_scale_in_control : sig
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** Scaling based on user-defined schedule. The message describes a single scaling schedule. A scaling schedule changes the minimum number of VM instances an autoscaler can recommend, which can trigger scaling out.
@@ -392,10 +383,7 @@ The default stabilization period is 600 seconds. *)
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** \[Output Only\] The current state of a scaling schedule.
@@ -689,8 +677,5 @@ New values might be added in the future. *)
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end

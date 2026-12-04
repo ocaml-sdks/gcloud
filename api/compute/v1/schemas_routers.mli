@@ -771,10 +771,7 @@ If set, this value must be between 20 and 60. The default is 20. *)
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** User-specified flag to indicate which mode to use for advertisement.
@@ -1624,10 +1621,7 @@ module Router_params : sig
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** Represents a Cloud Router resource.
@@ -1727,10 +1721,7 @@ You can create a router interface without any of these fields specified. However
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

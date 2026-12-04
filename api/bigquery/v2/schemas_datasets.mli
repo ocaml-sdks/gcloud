@@ -149,10 +149,7 @@ module External_catalog_dataset_options : sig
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** Configures the access a dataset defined in an external metadata storage.
@@ -183,10 +180,7 @@ module External_dataset_reference : sig
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** Output only. Specifies whether Linked Dataset is currently in a linked state or not.
@@ -256,10 +250,7 @@ module Linked_dataset_source : sig
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** Options set by the user when creating the replica. These include region-specific dataset values, for example default KMS key name. When a resource is replicated, the destination region's replica contains values that should be overwritten in the destination region.
@@ -537,10 +528,7 @@ module Dataset : sig
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** A dataset resource with only a subset of fields, to be returned in a list of datasets.

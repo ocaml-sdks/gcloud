@@ -105,10 +105,7 @@ module Preview_feature_rollout_operation_rollout_input = struct
           .jsont predefined_rollout_plan;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Preview_feature_rollout_operation = struct
@@ -139,15 +136,7 @@ module Preview_feature_rollout_operation = struct
           rollout_input;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map (List.cons "rolloutInput")
-          Preview_feature_rollout_operation_rollout_input.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Preview_feature_status_release_status_stage = struct
@@ -316,9 +305,9 @@ module Preview_feature = struct
           Preview_feature_rollout_operation.patch_jsont rollout_operation;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
         [
           [ "creationTimestamp" ];
           [ "description" ];
@@ -326,14 +315,8 @@ module Preview_feature = struct
           [ "kind" ];
           [ "selfLink" ];
           [ "status" ];
-        ];
-        List.map
-          (List.cons "rolloutOperation")
-          Preview_feature_rollout_operation.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+        ]
+      jsont ?before after
 end
 
 module Preview_feature_list_warning_code = struct

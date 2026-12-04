@@ -286,20 +286,20 @@ module Network_attachment = struct
           subnetworks;
       ]
 
-  let patch_read_only =
-    [
-      [ "connectionEndpoints" ];
-      [ "creationTimestamp" ];
-      [ "id" ];
-      [ "kind" ];
-      [ "network" ];
-      [ "region" ];
-      [ "selfLink" ];
-      [ "selfLinkWithId" ];
-    ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "connectionEndpoints" ];
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "network" ];
+          [ "region" ];
+          [ "selfLink" ];
+          [ "selfLinkWithId" ];
+        ]
+      jsont ?before after
 end
 
 module Network_attachments_scoped_list_warning_code = struct

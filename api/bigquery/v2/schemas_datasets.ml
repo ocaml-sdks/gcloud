@@ -193,10 +193,7 @@ module External_catalog_dataset_options = struct
         Gcloud_runtime.Patch.map "parameters" Jsont.string parameters;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module External_dataset_reference = struct
@@ -226,10 +223,7 @@ module External_dataset_reference = struct
         Gcloud_runtime.Patch.value "externalSource" Jsont.string external_source;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Linked_dataset_metadata_link_state = struct
@@ -292,16 +286,7 @@ module Linked_dataset_source = struct
           Schemas_772cd1af.Dataset_reference.patch_jsont source_dataset;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map
-          (List.cons "sourceDataset")
-          Schemas_772cd1af.Dataset_reference.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Replica_options = struct
@@ -809,9 +794,9 @@ module Dataset = struct
           Dataset_storage_billing_model.jsont storage_billing_model;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
         [
           [ "catalogSource" ];
           [ "creationTime" ];
@@ -826,26 +811,8 @@ module Dataset = struct
           [ "selfLink" ];
           [ "tags" ];
           [ "type" ];
-        ];
-        List.map
-          (List.cons "datasetReference")
-          Schemas_772cd1af.Dataset_reference.patch_read_only;
-        List.map
-          (List.cons "defaultEncryptionConfiguration")
-          Schemas_3602571c.Encryption_configuration.patch_read_only;
-        List.map
-          (List.cons "externalCatalogDatasetOptions")
-          External_catalog_dataset_options.patch_read_only;
-        List.map
-          (List.cons "externalDatasetReference")
-          External_dataset_reference.patch_read_only;
-        List.map
-          (List.cons "linkedDatasetSource")
-          Linked_dataset_source.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+        ]
+      jsont ?before after
 end
 
 module Dataset_list_datasets_item = struct

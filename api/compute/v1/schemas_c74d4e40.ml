@@ -96,10 +96,7 @@ module Cache_policy_cache_key_policy = struct
           (Jsont.list Jsont.string) included_query_parameters;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Cache_policy_cache_mode = struct
@@ -272,24 +269,7 @@ module Cache_policy = struct
           Schemas_8d29f933.Duration.patch_jsont serve_while_stale;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map
-          (List.cons "cacheKeyPolicy")
-          Cache_policy_cache_key_policy.patch_read_only;
-        List.map (List.cons "clientTtl")
-          Schemas_8d29f933.Duration.patch_read_only;
-        List.map (List.cons "defaultTtl")
-          Schemas_8d29f933.Duration.patch_read_only;
-        List.map (List.cons "maxTtl") Schemas_8d29f933.Duration.patch_read_only;
-        List.map
-          (List.cons "serveWhileStale")
-          Schemas_8d29f933.Duration.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Cors_policy = struct
@@ -396,10 +376,7 @@ module Cors_policy = struct
         Gcloud_runtime.Patch.value "maxAge" Jsont.int max_age;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Custom_error_response_policy_custom_error_response_rule = struct
@@ -469,10 +446,7 @@ module Custom_error_response_policy = struct
         Gcloud_runtime.Patch.value "errorService" Jsont.string error_service;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Dynamic_compression_policy_compression_mode = struct
@@ -520,10 +494,7 @@ module Dynamic_compression_policy = struct
           Dynamic_compression_policy_compression_mode.jsont compression_mode;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Host_rule = struct
@@ -583,10 +554,7 @@ module Http_fault_abort = struct
         Gcloud_runtime.Patch.value "percentage" Jsont.number percentage;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http_fault_delay = struct
@@ -621,15 +589,7 @@ module Http_fault_delay = struct
         Gcloud_runtime.Patch.value "percentage" Jsont.number percentage;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map (List.cons "fixedDelay")
-          Schemas_8d29f933.Duration.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http_fault_injection = struct
@@ -662,15 +622,7 @@ module Http_fault_injection = struct
         Gcloud_runtime.Patch.value "delay" Http_fault_delay.patch_jsont delay;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map (List.cons "abort") Http_fault_abort.patch_read_only;
-        List.map (List.cons "delay") Http_fault_delay.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http_header_option = struct
@@ -768,10 +720,7 @@ module Http_header_action = struct
           (Jsont.list Jsont.string) response_headers_to_remove;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Int64_range_match = struct
@@ -1004,10 +953,7 @@ module Http_redirect_action = struct
         Gcloud_runtime.Patch.value "stripQuery" Jsont.bool strip_query;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http_retry_policy = struct
@@ -1052,16 +998,7 @@ module Http_retry_policy = struct
           retry_conditions;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map
-          (List.cons "perTryTimeout")
-          Schemas_8d29f933.Duration.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Image_optimization_policy_query_parameter_interpretation = struct
@@ -1121,10 +1058,7 @@ module Image_optimization_policy = struct
           query_parameter_interpretation;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Request_mirror_policy = struct
@@ -1156,10 +1090,7 @@ module Request_mirror_policy = struct
         Gcloud_runtime.Patch.value "mirrorPercent" Jsont.number mirror_percent;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Regex_rewrite = struct
@@ -1192,10 +1123,7 @@ module Regex_rewrite = struct
           path_substitution;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Url_rewrite = struct
@@ -1251,12 +1179,7 @@ module Url_rewrite = struct
           regex_rewrite;
       ]
 
-  let patch_read_only =
-    List.concat
-      [ List.map (List.cons "regexRewrite") Regex_rewrite.patch_read_only ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Weighted_backend_service = struct
@@ -1422,33 +1345,7 @@ module Http_route_action = struct
           weighted_backend_services;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map (List.cons "cachePolicy") Cache_policy.patch_read_only;
-        List.map (List.cons "corsPolicy") Cors_policy.patch_read_only;
-        List.map
-          (List.cons "dynamicCompressionPolicy")
-          Dynamic_compression_policy.patch_read_only;
-        List.map
-          (List.cons "faultInjectionPolicy")
-          Http_fault_injection.patch_read_only;
-        List.map
-          (List.cons "imageOptimizationPolicy")
-          Image_optimization_policy.patch_read_only;
-        List.map
-          (List.cons "maxStreamDuration")
-          Schemas_8d29f933.Duration.patch_read_only;
-        List.map
-          (List.cons "requestMirrorPolicy")
-          Request_mirror_policy.patch_read_only;
-        List.map (List.cons "retryPolicy") Http_retry_policy.patch_read_only;
-        List.map (List.cons "timeout") Schemas_8d29f933.Duration.patch_read_only;
-        List.map (List.cons "urlRewrite") Url_rewrite.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Http_route_rule_match = struct
@@ -2031,24 +1928,10 @@ module Url_map = struct
         Gcloud_runtime.Patch.value "tests" (Jsont.list Url_map_test.jsont) tests;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        [ [ "creationTimestamp" ]; [ "kind" ]; [ "region" ]; [ "status" ] ];
-        List.map
-          (List.cons "defaultCustomErrorResponsePolicy")
-          Custom_error_response_policy.patch_read_only;
-        List.map
-          (List.cons "defaultRouteAction")
-          Http_route_action.patch_read_only;
-        List.map
-          (List.cons "defaultUrlRedirect")
-          Http_redirect_action.patch_read_only;
-        List.map (List.cons "headerAction") Http_header_action.patch_read_only;
-      ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "creationTimestamp" ]; [ "kind" ]; [ "region" ]; [ "status" ] ]
+      jsont ?before after
 end
 
 module Test_failure = struct

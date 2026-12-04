@@ -66,10 +66,7 @@ module Rapid_cache_config = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.map "policies" Rapid_cache_policy.jsont policies ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Managed_folder = struct
@@ -179,16 +176,7 @@ module Managed_folder = struct
           update_time;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map
-          (List.cons "rapidCacheConfig")
-          Rapid_cache_config.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Managed_folders_schema = struct

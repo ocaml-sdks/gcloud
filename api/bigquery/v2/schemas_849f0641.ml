@@ -26,10 +26,7 @@ module Avro_options = struct
           use_avro_logical_types;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bigtable_proto_config = struct
@@ -227,10 +224,7 @@ module Bigtable_options = struct
           read_rowkey_as_string;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Clustering = struct
@@ -254,10 +248,7 @@ module Clustering = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "fields" (Jsont.list Jsont.string) fields ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Csv_options = struct
@@ -378,10 +369,7 @@ module Csv_options = struct
           source_column_match;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Data_policy_option = struct
@@ -493,10 +481,7 @@ module Google_sheets_options = struct
           skip_leading_rows;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Hive_partitioning_options = struct
@@ -543,10 +528,8 @@ module Hive_partitioning_options = struct
           source_uri_prefix;
       ]
 
-  let patch_read_only = [ [ "fields" ] ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:[ [ "fields" ] ] jsont ?before after
 end
 
 module External_data_configuration_json_extension = struct
@@ -587,10 +570,7 @@ module Json_options = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "encoding" Jsont.string encoding ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module External_data_configuration_metadata_cache_mode = struct
@@ -695,10 +675,7 @@ module Parquet_options = struct
           Parquet_options_map_target_type.jsont map_target_type;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Table_field_schema_categories = struct
@@ -1075,10 +1052,7 @@ module Foreign_type_info = struct
           Foreign_type_info_type_system.jsont type_system;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Table_schema = struct
@@ -1115,14 +1089,7 @@ module Table_schema = struct
           Foreign_type_info.patch_jsont foreign_type_info;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map (List.cons "foreignTypeInfo") Foreign_type_info.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module External_data_configuration = struct
@@ -1415,25 +1382,10 @@ module External_data_configuration = struct
           (Jsont.list Jsont.int) timestamp_target_precision;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map (List.cons "avroOptions") Avro_options.patch_read_only;
-        List.map (List.cons "bigtableOptions") Bigtable_options.patch_read_only;
-        List.map (List.cons "csvOptions") Csv_options.patch_read_only;
-        List.map
-          (List.cons "googleSheetsOptions")
-          Google_sheets_options.patch_read_only;
-        List.map
-          (List.cons "hivePartitioningOptions")
-          Hive_partitioning_options.patch_read_only;
-        List.map (List.cons "jsonOptions") Json_options.patch_read_only;
-        List.map (List.cons "parquetOptions") Parquet_options.patch_read_only;
-        List.map (List.cons "schema") Table_schema.patch_read_only;
-      ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "hivePartitioningOptions"; "fields" ] ]
+      jsont ?before after
 end
 
 module Range_partitioning_range = struct
@@ -1472,10 +1424,7 @@ module Range_partitioning_range = struct
         Gcloud_runtime.Patch.value "start" Gcloud_runtime.int64_string start;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Range_partitioning = struct
@@ -1506,12 +1455,7 @@ module Range_partitioning = struct
           range;
       ]
 
-  let patch_read_only =
-    List.concat
-      [ List.map (List.cons "range") Range_partitioning_range.patch_read_only ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Time_partitioning = struct
@@ -1559,10 +1503,7 @@ module Time_partitioning = struct
         Gcloud_runtime.Patch.value "type" Jsont.string type_;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module User_defined_function_resource = struct

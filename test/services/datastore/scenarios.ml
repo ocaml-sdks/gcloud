@@ -608,6 +608,15 @@ module Make (R : RUNNER) = struct
     in
     pr "no conflict: read %Ld" r;
     print_log fake;
+    (* Review 4, 1: a body without mutation still ends its transaction,
+       which otherwise holds its locks until it expires. *)
+    let* r = R.run_transaction c p balance in
+    let* w =
+      attempt (fun () -> R.upsert c (Ds.entity account [ ("balance", Int r) ]))
+    in
+    pr "a body without mutation (read %Ld), then a write outside: %s" r
+      (describe w);
+    print_log fake;
     Fake.set_pessimistic fake false;
     let attempts = ref 0 in
     let* r =

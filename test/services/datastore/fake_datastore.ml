@@ -786,11 +786,13 @@ let commit t body =
        the same entity.";
   (match x with
   | Some (id, x) ->
-      if x.read_only then bad "a commit in a read-only transaction";
+      if x.read_only && r.mutations <> [] then
+        bad "a mutation in a read-only transaction";
       (* What it read was written since it began: optimistic validation; or
          another transaction holds what it writes. *)
       if
-        List.exists (fun s -> last_change t s > x.snapshot) x.reads
+        (not x.read_only)
+        && List.exists (fun s -> last_change t s > x.snapshot) x.reads
         || List.exists (fun s -> locked t ~except:id s) slots
       then (
         Hashtbl.remove t.txs id;

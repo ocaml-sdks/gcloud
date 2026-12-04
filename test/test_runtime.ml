@@ -579,3 +579,45 @@ let () =
   (* BigQuery's tabledata.list and jobs.getQueryResults: pageToken. *)
   show "a list whose next token is pageToken"
     (Gcloud_runtime.Page.with_fields ~next:"pageToken" "rows,totalRows" list)
+
+(* Review 4, 8: doubles, as proto3's JSON mapping has them; a decimal
+   beyond the range of doubles is refused (as protobuf-java's JsonFormat),
+   one below it reads as 0 or a subnormal (as protobuf-java and Python). *)
+let () =
+  print_endline "== doubles";
+  let first e = List.hd (String.split_on_char '\n' e) in
+  List.iter
+    (fun s ->
+      match Gcloud_runtime.decode_json Gcloud_runtime.double s with
+      | Ok f -> Printf.printf "%s -> %h\n" s f
+      | Error e -> Printf.printf "%s -> error %s\n" s (first e))
+    [
+      {|"1e400"|};
+      {|"-1e400"|};
+      {|"1e-400"|};
+      {|"5e-324"|};
+      {|"1.7976931348623157e308"|};
+      {|"NaN"|};
+      {|"-Infinity"|};
+      {|"nan"|};
+      {|"+Infinity"|};
+      {|""|};
+      "1e400";
+      "-1e400";
+      "1e-400";
+      "null";
+      "-0";
+    ];
+  List.iter
+    (fun f ->
+      match Jsont_bytesrw.encode_string Gcloud_runtime.double f with
+      | Ok s -> Printf.printf "%h -> %s\n" f s
+      | Error e -> Printf.printf "%h -> error %s\n" f (first e))
+    [ -0.0; Float.nan; Float.infinity; Float.neg_infinity; 0.5 ];
+  List.iter
+    (fun s ->
+      Printf.printf "double_of_string %S: %s\n" s
+        (match Gcloud_runtime.double_of_string s with
+        | Ok f -> Printf.sprintf "%h" f
+        | Error e -> e))
+    [ "1e400"; "1e-400"; "Infinity" ]

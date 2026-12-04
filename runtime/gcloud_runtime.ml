@@ -573,7 +573,9 @@ let double_of_string s =
              s
       in
       match if decimal then float_of_string_opt s else None with
-      | Some f -> Ok f
+      | Some f when Float.is_finite f -> Ok f
+      | Some _ ->
+          Stdlib.Error (Printf.sprintf "%S is out of the range of doubles" s)
       | None ->
           Stdlib.Error
             (Printf.sprintf
@@ -582,8 +584,19 @@ let double_of_string s =
 let double_string =
   of_string ~kind:"double" ~enc:double_to_string double_of_string
 
+(* A decimal beyond the range of doubles is refused, as protobuf-java's
+   JsonFormat (parseDouble) refuses it, as a number or a string; below it,
+   it reads as 0 or a subnormal, as there and in Python's json_format. *)
+let finite_number =
+  Jsont.map ~kind:"double"
+    ~dec:(fun f ->
+      if Float.is_finite f then f
+      else
+        Jsont.Error.msg Jsont.Meta.none "a number out of the range of doubles")
+    ~enc:Fun.id Jsont.number
+
 let double =
-  Jsont.any ~kind:"double" ~dec_null:Jsont.number ~dec_number:Jsont.number
+  Jsont.any ~kind:"double" ~dec_null:Jsont.number ~dec_number:finite_number
     ~dec_string:double_string
     ~enc:(fun f -> if Float.is_finite f then Jsont.number else double_string)
     ()

@@ -156,36 +156,6 @@ let equal_doc a b = a = b
 let compare_doc a b = compare (doc_name a) (doc_name b)
 let pp_doc ppf d = Format.pp_print_string ppf (doc_name d)
 
-(* A path in a URL: every byte but the unreserved ones and '/'
-   percent-encoded. Firestore reads '+' as a space and a final ":verb" as a
-   method (live, 2026-12-04); %2B and %3A are read as + and :. *)
-let encode_path s =
-  let b = Buffer.create (String.length s + 16) in
-  String.iter
-    (function
-      | ('A' .. 'Z' | 'a' .. 'z' | '0' .. '9' | '-' | '.' | '_' | '~' | '/') as
-        c ->
-          Buffer.add_char b c
-      | c -> Buffer.add_string b (Printf.sprintf "%%%02X" (Char.code c)))
-    s;
-  Buffer.contents b
-
-(* The path of a request: the database's documents, its project and
-   database ids checked already and encoded too, as the generated operations
-   encode them (':' and '(' kept), then the path of a document or collection,
-   encoded, then the method ([:runQuery]), not encoded. *)
-let with_path ?verb db rel (op : _ G.op) =
-  let verb = match verb with Some v -> ":" ^ v | None -> "" in
-  let rel = if rel = "" then "" else "/" ^ encode_path rel in
-  {
-    op with
-    G.path =
-      Printf.sprintf "/v1/projects/%s/databases/%s/documents%s%s"
-        (G.path_reserved db.project)
-        (G.path_reserved db.database)
-        rel verb;
-  }
-
 (* Values *)
 
 type value =
@@ -926,7 +896,6 @@ module Query = struct
   let parent q =
     match q.parent with None -> documents_root q.db | Some d -> doc_name d
 
-  let rel q = match q.parent with None -> "" | Some d -> doc_path d
   let database q = q.db
 
   (* The orders as Firestore (Standard edition) completes them, from the
@@ -1369,7 +1338,6 @@ module Make (R : RUNNER) = struct
       ?mask_field_paths:(Option.map (List.map Field_path.to_string) mask)
       ?read_time:(Option.map truncate_time read_time)
       ?show_missing ()
-    |> with_path c.c_db (collection_path c)
 
   let each f acc l =
     let rec go acc = function
@@ -1392,10 +1360,8 @@ module Make (R : RUNNER) = struct
       acc op
 
   let fold_collection_ids ?page_size ?read_time client parent f acc =
-    let db, rel, parent =
-      match parent with
-      | `Root db -> (db, "", documents_root db)
-      | `Doc d -> (d.d_db, doc_path d, doc_name d)
+    let parent =
+      match parent with `Root db -> documents_root db | `Doc d -> doc_name d
     in
     let op =
       D.list_collection_ids ~parent
@@ -1404,7 +1370,6 @@ module Make (R : RUNNER) = struct
              ?read_time:(Option.map truncate_time read_time)
              ())
         ()
-      |> with_path ~verb:"listCollectionIds" db rel
     in
     H.fold_pages client
       (fun acc (p : _ G.Page.t) -> each f acc p.items)
@@ -1512,7 +1477,6 @@ module Make (R : RUNNER) = struct
                   consistency)
              ())
         ()
-      |> with_path ~verb:"runQuery" q.Query.db (Query.rel q)
     in
     let* rs = run_stream client op V1.Run_query_response.jsont in
     let* docs =
@@ -1609,7 +1573,6 @@ module Make (R : RUNNER) = struct
                   consistency)
              ())
         ()
-      |> with_path ~verb:"runAggregationQuery" q.Query.db (Query.rel q)
     in
     let* rs = run_stream client op V1.Run_aggregation_query_response.jsont in
     match

@@ -15,11 +15,13 @@
     built without I/O ({!val-collection}, {!val-doc}, {!subcollection}); {!S.database}
     takes the client's project. Ids are checked as Firestore documents them:
     valid UTF-8, at most 1,500 bytes, no [/], not [.] nor [..], not
-    [__.*__]. In URLs, document paths are percent-encoded but for unreserved
-    characters: Firestore reads a [+] in a path as a space, and a final
-    [:verb] as a method (checked live: [GET .../pl+us] reads [pl us],
-    [GET .../x:commit] answers [{}]), which the generated
-    [Projects.Databases.Documents] operations do not avoid.
+    [__.*__]. In URLs, names are percent-encoded but for unreserved
+    characters and slashes, by the generated operations
+    ({!Gcloud_runtime.path_strict}, for every operation of the Firestore
+    API): Firestore reads a [+] in a path as a space, and a final [:verb] as
+    a method (checked live: [GET .../pl+us] reads [pl us],
+    [GET .../x:commit] answers [{}]), and decodes the escapes ([%2B],
+    [%3A], [%28default%29]).
 
     {b Values.} {!value} maps Firestore's values ({!Gcloud_firestore_v1.Value}):
     64-bit integers, doubles (NaN and the infinities included), timestamps

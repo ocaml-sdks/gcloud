@@ -1660,10 +1660,11 @@ module Make (R : RUNNER) = struct
     R.return r.transaction
 
   (* Best effort (a transaction not rolled back expires; its failure is
-     ignored); bounded, as it runs protected from cancellation. *)
+     ignored); bounded, as it runs protected from cancellation: one attempt
+     (no retry, not even after a 429), at most 10 s. *)
   let rollback client db id =
     let* _ =
-      R.run ~timeout:10. ~idempotent:true client
+      R.run ~timeout:10. ~retry:G.Retry.none ~idempotent:true client
         (D.rollback ~database:(database_name db)
            ~body:(V1.Rollback_request.make ~transaction:id ())
            ())

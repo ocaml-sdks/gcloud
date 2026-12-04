@@ -1104,8 +1104,9 @@ module Make (R : RUNNER) = struct
   (* Every request names its project and database in a header too: a named
      database's are refused without it ("Missing routing header", checked
      live: the REST API too). *)
-  let run ?timeout ?idempotent client p op =
-    R.run ?timeout ?idempotent client (G.with_headers (routing_header p) op)
+  let run ?timeout ?retry ?idempotent client p op =
+    R.run ?timeout ?retry ?idempotent client
+      (G.with_headers (routing_header p) op)
 
   let guard f = match f () with v -> R.return v | exception e -> R.fail e
 
@@ -1584,10 +1585,11 @@ module Make (R : RUNNER) = struct
     R.return r.transaction
 
   (* Best effort (a transaction not rolled back expires); bounded, as it
-     runs protected from cancellation. *)
+     runs protected from cancellation: one attempt (no retry, not even
+     after a 429), at most 10 s. *)
   let rollback client p id =
     let* _ =
-      run ~timeout:10. client p
+      run ~timeout:10. ~retry:G.Retry.none client p
         (P.rollback ~project_id:p.project
            ~body:
              (V1.Rollback_request.make ~database_id:p.database ~transaction:id

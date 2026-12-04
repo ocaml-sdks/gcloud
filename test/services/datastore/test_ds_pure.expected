@@ -91,3 +91,8 @@ key: {"partitionId":{"projectId":"p"},"path":[{"id":"5629499534213120","kind":"K
 commit: {"mutations":[{"baseVersion":"7","upsert":{"key":{"partitionId":{"projectId":"p"},"path":[{"id":"5629499534213120","kind":"K"},{"kind":"L"}]},"properties":{"d":{"doubleValue":"NaN"},"n":{"excludeFromIndexes":true,"nullValue":null}}}}],"transaction":"Af4="}
 begin: {"databaseId":"d","transactionOptions":{"readWrite":{"previousTransaction":"gA=="}}}
 a batch: p/d:K:"a" {b: b"\000\255", d: Infinity}, version 12, cursor "\001", more "NOT_FINISHED"
+== the protected rollback, on a virtual clock
+run_transaction: Failure("the body fails")
+  begin
+  rollback: 1 attempt(s), 10 s
+  the failure after 10 s

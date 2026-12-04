@@ -269,9 +269,28 @@ let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
              })
     | _ -> None
   in
+  (* Server streams: the items of a JSON array, an element carrying an
+     error failing the call (Gcloud_runtime.stream). *)
+  let stream (op : N.op) =
+    match op.response with
+    | Json_response (List (Named rm as it) as t) ->
+        Some
+          (N.Custom_response
+             {
+               custom_ty = E.ty_s env t;
+               custom_args =
+                 Printf.sprintf
+                   "~response:(Gcloud_runtime.Json (Gcloud_runtime.stream %s))"
+                   (E.codec env it);
+               custom_named = Some rm;
+             })
+    | _ -> None
+  in
   List.map
     (fun (op : N.op) ->
       match List.find_opt (fun (m, _) -> N.value_name m = op.fn) g.extras with
+      | Some (_, { id; _ }) when List.mem id d.streams -> (
+          match stream op with Some r -> { op with response = r } | None -> op)
       | Some (_, { page = Some (Pages { items; next; token }); _ }) -> (
           match page op ~items ~next ~token with
           | Some r -> { op with response = r }

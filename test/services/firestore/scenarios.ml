@@ -19,6 +19,9 @@ module type RUNNER = sig
   val doc_ids : client -> Fs.collection -> string list io
   (** Through the instance's stream. *)
 
+  val run_op : client -> 'a G.op -> 'a io
+  (** A generated operation, through the runner. *)
+
   val cancel_in_transaction :
     client -> Fs.database -> (transaction -> unit io) -> string io
   (** Runs a transaction doing [f], then waiting forever; cancels it once
@@ -642,6 +645,28 @@ module Make (R : RUNNER) = struct
     Fake.fault fake "runQuery"
       (Error_after_first (Fake.error_json 409 "Aborted mid-stream." "ABORTED"));
     let* () = run "an error after the first result" q in
+    (* Review 4, 4: the generated operation fails too; and an error the
+       layer cannot read strictly is still an error. *)
+    Fake.fault fake "runQuery"
+      (Error_after_first (Fake.error_json 409 "Aborted mid-stream." "ABORTED"));
+    let* r =
+      attempt (fun () ->
+          R.run_op c
+            (Gcloud_firestore_v1.Projects.Databases.Documents.run_query
+               ~parent:(Fs.database_name db ^ "/documents")
+               ~body:
+                 (Gcloud_firestore_v1.Run_query_request.make
+                    ~structured_query:(Fs.Query.to_raw q) ())
+               ()))
+    in
+    pr "the generated run_query, an error after the first result: %s"
+      (match r with
+      | Ok l -> Printf.sprintf "%d elements, no error" (List.length l)
+      | Error _ -> describe r);
+    Fake.fault fake "runQuery"
+      (Error_after_first
+         {|{"error":{"code":409,"message":"m","status":"ABORTED","errors":[1]}}|});
+    let* () = run "an error not read strictly after the first result" q in
     Fake.fault fake "runQuery"
       (Respond (Fake.error 503 "unavailable" "UNAVAILABLE"));
     let* () = run "after a 503 (retried)" Fs.Query.(q |> limit 1) in

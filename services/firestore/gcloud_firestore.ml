@@ -1259,15 +1259,23 @@ module Make (R : RUNNER) = struct
       R.run ~idempotent client
         { op with G.response = G.Json (Jsont.list Jsont.json) }
     in
+    (* An element with an [error] member ends the stream with that error,
+       even one not read strictly (not skipped as an empty message). *)
+    let has_error = function
+      | Jsont.Object (m, _) -> List.exists (fun ((n, _), _) -> n = "error") m
+      | _ -> false
+    in
     let rec go acc = function
       | [] -> R.return (List.rev acc)
-      | j :: rest -> (
+      | j :: _ when has_error j -> (
           match Jsont.Json.decode G.api_error_jsont j with
           | Ok e -> R.fail (G.Error (Api e))
-          | Error _ -> (
-              match Jsont.Json.decode codec j with
-              | Ok v -> go (v :: acc) rest
-              | Error m -> R.fail (unexpected m)))
+          | Error m ->
+              R.fail (unexpected ("an error in the stream, not read: " ^ m)))
+      | j :: rest -> (
+          match Jsont.Json.decode codec j with
+          | Ok v -> go (v :: acc) rest
+          | Error m -> R.fail (unexpected m))
     in
     go [] l
 

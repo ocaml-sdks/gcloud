@@ -19,9 +19,16 @@ let authorize auth (op : _ op) =
   | Api_key k -> { op with query = op.query @ [ ("key", k) ] }
   | Anonymous | Bearer _ -> op
 
-let runner_auth = function
-  | Bearer t -> Openapi_runner.Token t
-  | Anonymous | Api_key _ -> Openapi_runner.Headers []
+let runner_auth ?quota_project auth =
+  let quota =
+    match quota_project with
+    | Some p -> [ ("x-goog-user-project", p) ]
+    | None -> []
+  in
+  match (auth, quota) with
+  | Bearer t, [] -> Openapi_runner.Token t
+  | Bearer t, q -> Openapi_runner.Headers (("Authorization", "Bearer " ^ t) :: q)
+  | (Anonymous | Api_key _), q -> Openapi_runner.Headers q
 
 let with_headers headers (op : _ op) =
   let names = List.map (fun (k, _) -> String.lowercase_ascii k) headers in

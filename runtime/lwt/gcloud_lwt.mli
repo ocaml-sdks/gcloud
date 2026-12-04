@@ -96,8 +96,13 @@ module Client : sig
     Auth.credentials ->
     t
   (** A client whose requests carry the credentials' token (renewed as
-      needed) and quota project. A request refused with 401 is sent once
-      more with a new token. [allow_http] as in {!make}. *)
+      needed) and quota project: the runner asks {!Auth.credentials_provider} for them
+      before each attempt, so that a retry after a backoff has a token
+      still valid. A request refused with 401 is sent once more at once
+      with a new token (one renewal however many requests were refused
+      with the same token), whatever its method, and without counting as a
+      retry; not with {!Auth.static} credentials, which are not renewed.
+      [allow_http] as in {!make}: a request it refuses fetches no token. *)
 
   val default :
     ?base_url:string ->

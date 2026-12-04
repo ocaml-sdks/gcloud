@@ -34,6 +34,9 @@ module Client = struct
 
   type t = {
     runner : R.Client.t;
+    session : R.Client.t;
+        (** Media exchanges: the same credentials, no base URL (a session
+            URI is absolute). *)
     credentials : credentials;
     quota_project : string option;
     project : string option;
@@ -42,12 +45,32 @@ module Client = struct
     allow_http : bool;
   }
 
+  (* The runner's client, with static credentials or a provider, and the
+     session one. *)
+  let runners ?base_url ?timeout ?retry ?log ?user_agent ?cache ?credentials
+      auth =
+    let runner =
+      R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
+        ?credentials auth
+    in
+    let session =
+      match base_url with
+      | None -> runner
+      | Some _ ->
+          R.Client.of_config ?credentials
+            { (R.Client.config runner) with base_url = None }
+    in
+    (runner, session)
+
   let make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?quota_project
       ?project ?location ?universe_domain ?(allow_http = false) auth =
+    let runner, session =
+      runners ?base_url ?timeout ?retry ?log ?user_agent ?cache
+        (Gcloud_runtime.runner_auth ?quota_project auth)
+    in
     {
-      runner =
-        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
-          (Gcloud_runtime.runner_auth auth);
+      runner;
+      session;
       credentials = Static auth;
       quota_project;
       project;
@@ -65,10 +88,20 @@ module Client = struct
 
   let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache ?project
       ?location ?(allow_http = false) c =
+    let runner, session =
+      match Auth.fixed_headers c with
+      | Some h ->
+          (* Never renewed: no provider, so that a 401 is final. *)
+          runners ?base_url ?timeout ?retry ?log ?user_agent ?cache
+            (Openapi_runner.Headers h)
+      | None ->
+          runners ?base_url ?timeout ?retry ?log ?user_agent ?cache
+            ~credentials:(Auth.credentials_provider c)
+            (Openapi_runner.Headers [])
+    in
     {
-      runner =
-        R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
-          (Openapi_runner.Headers []);
+      runner;
+      session;
       credentials = Provider c;
       quota_project = None;
       project;
@@ -127,44 +160,33 @@ let check_http (client : Client.t) op =
         ~allow:client.allow_http
         ?base_url:(R.Client.config client.runner).base_url op
 
-(* What [run] and media requests send: located, then checked. *)
-let prepare client op =
+(* What [run] and media requests send: located, checked (before any token
+   is fetched), with the API key if any. The token and the quota project
+   are the runner client's: its static credentials, or its provider's
+   (Auth.credentials_provider), asked before each attempt and again after a 401. *)
+let prepare (client : Client.t) op =
   let op = locate client op in
   check_http client op;
-  op
+  match client.credentials with
+  | Static auth -> Gcloud_runtime.authorize auth op
+  | Provider _ -> op
+
+(* The runner's errors as Gcloud_runtime's; the provider's
+   (Gcloud_runtime.Error (Auth _)) pass as they are. *)
+let runner_errors f =
+  Lwt.catch f (function
+    | Openapi_runner.Error e ->
+        Lwt.fail (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
+    | e -> Lwt.fail e)
 
 let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
     =
-  let send op =
-    R.Client.run ?timeout ?retry ?idempotent ?headers ?on_response client.runner
-      op
-  in
   match prepare client op with
   | exception e -> Lwt.fail e
-  | op -> (
-      match client.credentials with
-      | Static auth ->
-          let op = Gcloud_runtime.authorize auth op in
-          let op =
-            match client.quota_project with
-            | Some p ->
-                Gcloud_runtime.with_headers [ ("x-goog-user-project", p) ] op
-            | None -> op
-          in
-          Lwt.catch
-            (fun () -> send op)
-            (function
-              | Openapi_runner.Error e ->
-                  Lwt.fail
-                    (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
-              | e -> Lwt.fail e)
-      | Provider c ->
-          Lwt.bind
-            (Auth.authorize c (fun headers ->
-                 result (send (Gcloud_runtime.with_headers headers op))))
-            (function
-              | Ok v -> Lwt.return v
-              | Error e -> Lwt.fail (Gcloud_runtime.Error e)))
+  | op ->
+      runner_errors (fun () ->
+          R.Client.run ?timeout ?retry ?idempotent ?headers ?on_response
+            client.runner op)
 
 module Runner = struct
   type 'a io = 'a Lwt.t
@@ -213,35 +235,6 @@ end
 
 (* Media *)
 
-let runner_errors f =
-  Lwt.catch f (function
-    | Openapi_runner.Error e ->
-        Lwt.fail (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
-    | e -> Lwt.fail e)
-
-(* [send op] with the client's credentials, as [run] sends requests. *)
-let authorised (client : Client.t) send op =
-  match prepare client op with
-  | exception e -> Lwt.fail e
-  | op -> (
-      match client.credentials with
-      | Static auth ->
-          let op = Gcloud_runtime.authorize auth op in
-          let op =
-            match client.quota_project with
-            | Some p ->
-                Gcloud_runtime.with_headers [ ("x-goog-user-project", p) ] op
-            | None -> op
-          in
-          runner_errors (fun () -> send op)
-      | Provider c ->
-          Lwt.bind
-            (Auth.authorize c (fun headers ->
-                 result (send (Gcloud_runtime.with_headers headers op))))
-            (function
-              | Ok v -> Lwt.return v
-              | Error e -> Lwt.fail (Gcloud_runtime.Error e)))
-
 let lowercase = List.map (fun (k, v) -> (String.lowercase_ascii k, v))
 
 module Media = struct
@@ -259,30 +252,11 @@ module Media = struct
     let retry_policy (c : Client.t) = (R.Client.config c.runner).retry
 
     (* To the session URI as given (no base URL override), without API key;
-       without credentials at all unless asked. One attempt: the protocol
-       retries (after asking the server what it has). *)
+       without credentials at all unless asked (neither token nor quota
+       project). One attempt: the protocol retries (after asking the server
+       what it has); with a provider, a 401 renews the token and the
+       request is sent once more (the runner's). *)
     let exchange ?timeout ~credentials (client : Client.t) op =
-      let config = R.Client.config client.runner in
-      let auth =
-        match config.auth with
-        | Openapi_runner.Token _ when not credentials ->
-            Openapi_runner.Headers []
-        | a -> a
-      in
-      let runner = R.Client.of_config { config with base_url = None; auth } in
-      let send op =
-        Lwt.bind (R.Client.exchange ?timeout ~retry:R.no_retry runner op)
-          (fun (r : Gcloud_runtime.raw) ->
-            (* So that a provider renews its token. *)
-            if r.status = 401 && credentials then
-              Lwt.fail
-                (Openapi_runner.Error
-                   (fst
-                      (Openapi_runner.Retry.failure
-                         ~rules:Gcloud_runtime.retry_rules ~now:(R.now ())
-                         ~headers:r.headers ~status:r.status r.body)))
-            else Lwt.return r)
-      in
       match
         let op = locate client op in
         if credentials then
@@ -291,33 +265,25 @@ module Media = struct
         op
       with
       | exception e -> Lwt.fail e
-      | op -> (
-          match client.credentials with
-          | _ when not credentials -> runner_errors (fun () -> send op)
-          | Static _ ->
-              let op =
-                match client.quota_project with
-                | Some p ->
-                    Gcloud_runtime.with_headers
-                      [ ("x-goog-user-project", p) ]
-                      op
-                | None -> op
-              in
-              runner_errors (fun () -> send op)
-          | Provider _ -> authorised client send op)
+      | op ->
+          runner_errors (fun () ->
+              R.Client.exchange ?timeout ~retry:R.no_retry ~credentials
+                client.session op)
 
     let with_body ?timeout (client : Client.t) op f =
-      Lwt.bind
-        (authorised client
-           (R.Client.download ?timeout ~retry:R.no_retry client.runner)
-           op)
-        (fun (d : R.download) ->
-          let read () = runner_errors (fun () -> Lwt_stream.get d.body) in
-          Lwt.finalize
-            (fun () -> f d.status (lowercase d.headers) read)
-            (fun () ->
-              d.close ();
-              Lwt.return ()))
+      match prepare client op with
+      | exception e -> Lwt.fail e
+      | op ->
+          Lwt.bind
+            (runner_errors (fun () ->
+                 R.Client.download ?timeout ~retry:R.no_retry client.runner op))
+            (fun (d : R.download) ->
+              let read () = runner_errors (fun () -> Lwt_stream.get d.body) in
+              Lwt.finalize
+                (fun () -> f d.status (lowercase d.headers) read)
+                (fun () ->
+                  d.close ();
+                  Lwt.return ()))
   end)
 
   include M

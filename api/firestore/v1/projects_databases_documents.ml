@@ -19,7 +19,7 @@ let batch_get ~database ~body () =
            body ))
     ~response:
       (Gcloud_runtime.Json
-         (Jsont.list
+         (Gcloud_runtime.stream
             Schemas_projects_databases_documents.Batch_get_documents_response
             .jsont))
     ()
@@ -137,7 +137,7 @@ let execute_pipeline ~database ~body () =
            body ))
     ~response:
       (Gcloud_runtime.Json
-         (Jsont.list
+         (Gcloud_runtime.stream
             Schemas_projects_databases_documents.Execute_pipeline_response.jsont))
     ()
 
@@ -391,7 +391,7 @@ let run_aggregation_query ~parent ~body () =
            body ))
     ~response:
       (Gcloud_runtime.Json
-         (Jsont.list
+         (Gcloud_runtime.stream
             Schemas_projects_databases_documents.Run_aggregation_query_response
             .jsont))
     ()
@@ -410,7 +410,7 @@ let run_query ~parent ~body () =
          (Schemas_projects_databases_documents.Run_query_request.jsont, body))
     ~response:
       (Gcloud_runtime.Json
-         (Jsont.list
+         (Gcloud_runtime.stream
             Schemas_projects_databases_documents.Run_query_response.jsont))
     ()
 

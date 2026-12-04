@@ -70,7 +70,13 @@
  (name logs_check)
  (modules logs_check)
  (optional)
- (libraries fake_api gcloud.runtime gcloud.auth gcloud-api-pubsub.v1 logs))
+ (libraries
+  fake_api
+  gcloud.runtime
+  gcloud.auth
+  gcloud-api-pubsub.v1
+  openapi-runtime.runner
+  logs))
 
 (test
  (name test_logs_lwt)

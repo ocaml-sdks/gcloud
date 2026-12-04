@@ -15,3 +15,45 @@ let () =
           Deferred.ignore_m (Gcloud_async.run c Logs_check.post)));
   Logs_check.report "async";
   Fake_api.stop server
+
+(* The consent flow's code exchange, a call with of_grant's credentials and
+   a refresh, Logs at Debug and the runner's log events recorded: none of
+   its secrets in any message or event. *)
+let () =
+  let server = Fake_api.start () in
+  Fake_api.set_handler server Logs_check.consent_handler;
+  let base = Fake_api.base_url server in
+  let h = Gcloud_async.http ~timeout:10. ~log:Logs_check.event () in
+  let h =
+    {
+      h with
+      Gcloud_async.Auth.send =
+        (fun ?timeout ?attempts (r : Openapi_runner.http_request) ->
+          h.send ?timeout ?attempts
+            { r with url = Logs_check.rewrite ~base r.url });
+    }
+  in
+  Logs_check.record ~markers:Logs_check.consent_markers ();
+  let s = Logs_check.consent_session () in
+  Async_unix.Thread_safe.block_on_async_exn (fun () ->
+      Deferred.bind
+        (Gcloud_async.Auth.exchange_code h s (Logs_check.consent_code_of s))
+        ~f:(function
+          | Error e ->
+              Format.printf "exchange: %a@." Gcloud_auth.pp_error e;
+              Deferred.unit
+          | Ok g ->
+              let c =
+                Gcloud_async.Client.of_credentials ~base_url:base
+                  ~log:Logs_check.event
+                  (Gcloud_async.Auth.of_grant h g)
+              in
+              Deferred.bind (Gcloud_async.run c Logs_check.get) ~f:(fun _ ->
+                  Deferred.ignore_m
+                    (Gcloud_async.Auth.token
+                       (Gcloud_async.Auth.credentials ~now:h.now
+                          ~describe:"refresh"
+                          (Gcloud_async.Auth.authorized_user h g.user))))));
+  Logs_check.report ~labels:Logs_check.consent_labels "async, consent";
+  Logs_check.print_requests server;
+  Fake_api.stop server

@@ -41,7 +41,18 @@ let contains s sub =
   in
   go 0
 
+(* The runners' own log events (~log), formatted as Log.pp prints them. *)
+let events = ref 0
+
+let event e =
+  incr events;
+  let s = Format.asprintf "%a" Openapi_runner.Log.pp e in
+  Array.iteri
+    (fun i m -> if contains s m then !hits.(i) <- !hits.(i) + 1)
+    !markers_ref
+
 let record ?(markers = default_markers) () =
+  events := 0;
   total := 0;
   sources := [];
   hits := Array.make (Array.length markers) 0;
@@ -71,8 +82,10 @@ let report ?(labels = [ "bearer token"; "request body"; "response body" ]) name
   Logs.set_reporter Logs.nop_reporter;
   Logs.set_level None;
   let sources = List.sort compare !sources in
-  Printf.printf "%s: messages from %s\n" name
-    (if sources = [] then "no source" else String.concat ", " sources);
+  Printf.printf "%s: messages from %s%s\n" name
+    (if sources = [] then "no source" else String.concat ", " sources)
+    (if !events = 0 then ""
+     else Printf.sprintf "; %d events of the runner's log" !events);
   List.iteri
     (fun i what ->
       match !hits.(i) with
@@ -147,3 +160,26 @@ let consent_labels =
     "first access token";
     "refreshed access token";
   ]
+
+(* Google's token endpoint, sent to the fake instead. *)
+let rewrite ~base url =
+  let google = "https://oauth2.googleapis.com" in
+  if String.starts_with ~prefix:google url then
+    base
+    ^ String.sub url (String.length google)
+        (String.length url - String.length google)
+  else url
+
+(* What the fake received: methods, paths, grant types. *)
+let print_requests server =
+  List.iter
+    (fun (r : Fake_api.request) ->
+      let grant =
+        List.find_opt
+          (fun f -> String.starts_with ~prefix:"grant_type=" f)
+          (String.split_on_char '&' r.body)
+      in
+      Printf.printf "  request: %s %s%s\n" r.meth
+        (List.hd (String.split_on_char '?' r.target))
+        (match grant with Some g -> " " ^ g | None -> ""))
+    (Fake_api.requests server)

@@ -515,3 +515,183 @@ rebase onto `f9df174`, the Datastore layer, where marked "after"):
   deleted per run; Firestore's 256 bytes value read back equal under
   the stricter base64). No resource left. `checks/workspace` built, not run
   (it needs the owner's consent).
+
+## Credentials providers (openapi-gen `1f712be`, branch `credentials-provider`)
+
+**Not pinned.** `1f712be` (openapi-gen branch `credentials`) is local to
+its maintainer and not on GitHub: this branch builds against a checkout of
+it at `vendor/openapi-gen`, not against the pinned `78bc31d`
+(`vendor/OPENAPI_GEN_VERSION`, the templates and opam files are
+unchanged). To pin once upstream pushes it: `dev/openapi-gen-pin.sh
+<commit>`, then the checks below again. Asked for by gcloud (the
+remarks above on `Client.with_auth` and client headers), as the
+validation of the API before upstream's 0.1.0.
+
+Upstream (`git log 78bc31d..1f712be`: 5 commits): `Client.make
+?credentials`, a function `?rejected:(string * string) list -> unit ->
+(string * string) list io` that the runner calls before each attempt
+(after the pacing slot), its headers replacing the operation's, the
+client's and the static auth's of the same names but not a call's; after
+a 401, called again with the headers it gave and the request sent again
+at once, whatever its method, once per call, outside the retry count
+(`exchange` too; `upload` asks once and fails on a 401); none after a
+redirect to another origin; `?credentials:false` on each call sends
+neither the static auth nor the provider's headers; `with_credentials`,
+`with_auth` dropping the provider. Generator: a schema named `Ptime` is
+`Ptime_`; `gen/gen-api.sh`: `api/`, `dune-project` and the opam files
+unchanged (checked).
+
+### The design
+
+- The provider lives in `Gcloud_auth` (I/O-agnostic, in `S`):
+  `Auth.credentials_provider c ?rejected ()` gives `Auth.headers` of the cached token
+  (`Authorization`, and `x-goog-user-project` if the credentials have a
+  quota project); with `rejected`, the token of its `Authorization` is
+  invalidated first through the cache's `drop`, which drops it only if it
+  is still the current one; a token error fails with
+  `Gcloud_runtime.Error (Auth e)` (`Io.fail`), which the runners let
+  through as it is. Its type is the runners' `Client.credentials` for
+  each I/O (no runner dependency). `Auth.authorize` stays (public; for a
+  request without a runner client), unused by the runners.
+- Clients of credentials (`of_credentials`, `default`) give it to
+  `R.Client.make ~credentials` with `Headers []`; `Auth.static`
+  credentials do not (`Auth.fixed_headers`: their headers as static
+  runner credentials), since a provider cannot decline the renewal and
+  the runner would resend the request with the same token
+  (`test/auth`'s "static token: requests: 1" would become 2).
+- `Client.make` (bearer token, API key, anonymous): the token and the
+  quota project are the runner's static credentials,
+  `Gcloud_runtime.runner_auth ?quota_project` (`Token t` without a quota
+  project, as before; else `Headers [Authorization; x-goog-user-project]`
+  or `Headers [x-goog-user-project]`), so that `~credentials:false` drops
+  both. Not the client's `?headers`: the runner sends them with
+  `~credentials:false` too. The API key stays a query parameter added by
+  `prepare` (`Gcloud_runtime.authorize`).
+- Media: each gcloud client holds a second runner client, `session`, the
+  same configuration and provider without base URL (the client itself
+  when it has none), built once; `exchange` is
+  `R.Client.exchange ~retry:no_retry ~credentials session op`. Before,
+  `of_config` per exchange (a new pacing state each time), a 401 turned
+  into an exception so that `Auth.authorize` renewed.
+- Deleted: the `Auth.authorize c (fun headers -> send (with_headers
+  headers op))` wrapper of `run` and media's `authorised`; the hand-made
+  401 in `exchange`; the three places per runner adding
+  `x-goog-user-project`; `Gcloud_async.static`. `prepare` (locate, the
+  plain-http check, the API key) runs before the runner, so a refused
+  request fetches no token (tested).
+
+### Observable differences
+
+What each request carries is unchanged (tests: every existing expected
+line unchanged; `test/media` now prints token and quota project per
+session request for provider and static clients). Differences:
+
+- Token per attempt: a retry after a backoff, a page after the first, a
+  resumed download take the cached token at that time (renewed if it
+  expired meanwhile); before, one token per `run` (`test/auth` "a token
+  expiring between two attempts": user-1 then user-2; before it would
+  have been user-1 twice). No extra token request otherwise (the cache
+  answers).
+- A 401 with a provider: one resend inside the runner, at once, not
+  counted as a retry; before, a second whole `run` with a fresh retry
+  budget. Same count when the 401 comes first (1 + the policy's
+  retries); fewer attempts when retries came before it (openapi-gen
+  `checks`, below: 503, 503, 401, then 503 fails, 4 attempts; before, the
+  second run had 3 more). Token requests unchanged: one renewal for N
+  concurrent 401s (`test/auth` "all refused with 401 once": 1), and now
+  a late 401 (refused with a token renewed since) keeps the new token
+  (`test/auth` "401s, concurrent and late"; before, `invalidate` already
+  compared tokens, so the same).
+- Log events (`~log`, `GCLOUD_LOG`): a 401 renewed is `Retry` after
+  attempt 1 in 0 s, then `Request` attempt 2; before, `Failure` then a
+  new `Request` attempt 1. For an `exchange`, the `Retry`'s error is the
+  runner's `Unexpected {status = 401; reason = "credentials rejected";
+  body = ""}`, not the server's error. `on_response` sees both responses,
+  as before.
+- `POST` with a string body: sent again after a 401, as before (the
+  runner holds the body). Streamed uploads: gcloud has none (simple and
+  multipart are string bodies through `run`; resumable chunks are string
+  bodies through `exchange`), so the runner's `upload` restriction does
+  not apply. Downloads: the renewal inside `R.Client.download` (one
+  attempt, `no_retry`, the protocol resumes).
+- Media `exchange` with credentials: the plain-http check once, on the
+  session URI (before, a provider client checked a second time against
+  its own base URL); a second 401 now comes back as the raw 401 response,
+  which the protocols turn into the same `Gcloud_runtime.Error`
+  (`http_error`) as the exception did. Session URIs elsewhere than the
+  API's host: neither token nor quota project, as before (`~credentials:
+  false`), now also for provider clients (tested).
+- `Client.make ~quota_project`: the quota header is part of the
+  credentials, so it is dropped after a redirect to another origin (it
+  was kept as an operation header). An operation's own header of that
+  name would now win (none in `api/` sends `Authorization` or
+  `x-goog-user-project`).
+- API-key and anonymous clients: unchanged (no provider; the key in the
+  query). Emulator base URLs with `allow_http`: the provider's headers go
+  there as the token did; the check is unchanged. Signed URLs: gcloud
+  makes them without I/O, nothing sent through a client. Operation
+  polling: a `selfLink`'s path goes to the poller's base URL, never to the
+  link's host (`Operation.url_path`), so no cross-origin request; a
+  cross-origin redirect drops the provider's headers.
+- Errors: a token error still surfaces as `Gcloud_runtime.Error (Auth _)`
+  from `run`, `all`, `fold_pages`, `items`, `Media.download_string`,
+  `Media.upload` (simple and resumable), with each runner, through
+  Async's `Monitor.try_with` (`test/auth` "the provider failing"); no
+  API request is made. A provider failure is not an attempt: a
+  transient one fails the call unretried, the next call refreshes.
+- Cancellation: Lwt, cancelling the call that started the refresh or one
+  waiting for it leaves the refresh to the others (one refresh), and the
+  cancelled call sends nothing; Eio, cancelling the refreshing call
+  cancels its refresh (the next call refreshes again: 2), a waiter's
+  cancellation does not; Async, a call given up (`with_timeout`) goes on
+  and sends its request, nothing reaches a monitor. As the cache was.
+
+### Upstream findings (to pass on)
+
+Reproductions: `gcloud-scratch/cred/exp/` (`exp_lwt.ml`, `exp_eio.ml`,
+`exp_async.ml`, against `1f712be` installed in a prefix):
+
+1. A provider cannot decline a renewal: with fixed credentials (a token
+   that will not change), a 401 sends the request twice with the same
+   headers (E2: `POST` with `Bearer fixed`, 401, sent again, 401).
+   gcloud works around it (no provider for `Auth.static`). Suggestion:
+   let the provider say "no new credentials" (an option, or an exception
+   the loop turns into the 401's error), or skip the resend when the
+   provider returns the rejected headers unchanged.
+2. `~credentials:false` still sends the client's `?headers` (E3: a
+   quota header given at `Client.make ~headers` reaches the URL). The
+   documentation says "no credentials at all" and mentions the API's
+   default headers only. Credentials-like client headers (a quota
+   project, an API version tied to the account) must go into `auth`
+   (`Headers`) instead, which gcloud does; worth a sentence, or a way to
+   mark client headers as credentials.
+3. A provider that raises synchronously (`raise`, not `Lwt.fail`) makes
+   Lwt's `Client.run` raise at the call instead of returning a failed
+   promise (E1: "escaped run synchronously"); Eio and Async give the
+   exception as the call's failure. gcloud's provider fails through
+   `Io.fail`, and its runner wraps the call in `Lwt.catch`; others may
+   not. `Lwt.wrap`/`Lwt.apply` around the provider call in the loop would
+   fix it.
+4. The provider runs inside the pacing slot: a provider that fetches its
+   token through the same paced client deadlocks (E6: `max_concurrent 1`,
+   cut at 2 s by a timeout, no request sent), and a slow refresh holds a
+   slot meanwhile. Not a problem for gcloud (no pacing; token requests go
+   through the module-level `R.run`); worth documenting.
+5. Dropping a client's base URL: no `with_base_url` nor per-call
+   `?base_url`, and no accessor for a client's `?headers`, so a client
+   for absolute URLs (session URIs) is rebuilt with `of_config` from
+   `config` (losing the headers, the cache, the pacing state); gcloud
+   builds it once per client. `with_auth` would keep the base URL (the
+   remark above stands).
+6. Documentation: the `Retry` event of a renewal (delay 0, attempt
+   numbers going on) is not described; for `exchange`, its error is a
+   synthesized `Unexpected "credentials rejected"` rather than the
+   server's; after a renewal, the retries already spent stay spent (E5).
+
+Not found: the cache key and logs behave as documented (a renewed token
+gets no `If-None-Match` with the old entry; neither token in Logs at
+`Debug` nor in the events, each runner); the per-attempt call, the
+cross-origin rule and the 401 resend for `run`, `exchange` and
+`download` work as described.
+
+### Checks

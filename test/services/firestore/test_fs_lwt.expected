@@ -65,7 +65,9 @@ fold_query by 2, select name, by age: users/carol {name="carol"}; users/erin {na
 fold_query by 2: 6
 fold_query limit_to_last: Invalid_argument: Gcloud_firestore.fold_query: limit_to_last
 == aggregations
-n=6, total=169, mean=33.8, none=null
+with a sum, the documents with the field only: n=5, total=169, mean=33.8
+count alone: n=6
+avg of an absent field: none=null
 count up to 3: 3
 == stream errors, retries
 an error after the first result: ABORTED
@@ -123,4 +125,4 @@ a write in a read-only transaction: Invalid_argument: Gcloud_firestore.Tx: a wri
 cancelled: Lwt.cancel, the promise failed with Canceled
   begin tx13 (pessimistic)
   rollback tx13
-requests: 154
+requests: 156

@@ -866,6 +866,20 @@ let aggregate t parent body =
   let sq = Option.get r.structured_aggregation_query in
   let q = Option.get sq.structured_query in
   let docs = run_query t ?at ?x ~parent q in
+  (* Only the documents with every field summed or averaged (as Firestore:
+     checked live). *)
+  let docs =
+    List.filter
+      (fun d ->
+        List.for_all
+          (fun (a : V1.Aggregation.t) ->
+            match a.operator with
+            | Some (Sum { field; _ }) | Some (Avg { field; _ }) ->
+                Fs.field d.fields (ref_path field) <> None
+            | _ -> true)
+          sq.aggregations)
+      docs
+  in
   let numbers p =
     List.filter_map
       (fun d ->

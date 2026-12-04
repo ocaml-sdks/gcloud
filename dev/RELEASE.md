@@ -143,8 +143,9 @@ None before openapi-gen: every package depends on `openapi-runtime`
    (`gcloud-gen-data`, updated with the specs), or a download at
    generation time. Recommendation: ship them, as now (5.7 MB is less
    than one API package).
-6. **Services packaging.** `gcloud-services` holds the five layers and
-   depends on six API packages (about 33 MB installed). Recommendation:
+6. **Services packaging.** `gcloud-services` holds the six layers and
+   depends on seven API packages (about 39 MB installed: Firestore's,
+   6.2 MB, added on 2026-12-04). Recommendation:
    keep it for 0.1.0; split per service (`gcloud-services-storage`, ...)
    only if users ask.
 

@@ -59,6 +59,16 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   names only).
 - Path parameters `.` or `..` are refused (openapi-runtime's
   `path_segment`, `path_reserved`): curl and fetch would resolve them.
+- Doubles as proto3 JSON writes them: NaN and the infinities sent and
+  read as `"NaN"`, `"Infinity"`, `"-Infinity"` (`Gcloud_runtime.double`;
+  openapi-gen's codec writes them as `null`, which Firestore stores as
+  null): 35 files of 10 APIs.
+- Server-streaming methods, whose REST answer is one JSON array of
+  responses, return lists: Firestore's `batchGet`, `runQuery`,
+  `runAggregationQuery` and `executePipeline` (annotated in
+  `gen/annotations`, section `streaming`; other APIs' such methods are
+  not annotated yet). Their errors, an array whose first element is the
+  error object, are read as Google's errors (`Api`).
 
 ### Running them
 
@@ -112,7 +122,12 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   flow control and lease extension), Secret Manager (regional secrets,
   checksums), BigQuery (queries with parameters into typed rows, datasets
   and tables, loads, jobs), Cloud Logging (a batching writer, structured
-  logs on stdout, a `Logs` reporter, the monitored resource detected).
+  logs on stdout, a `Logs` reporter, the monitored resource detected),
+  Firestore in Native mode (documents with checked ids and typed values,
+  decoders, writes with preconditions, masks and transforms, queries with
+  cursors and `limit_to_last`, paging by cursor, aggregations, batched
+  writes, transactions retried after `ABORTED` and rolled back after any
+  failure or a cancellation; no real-time listeners).
 - Ids and names checked before any request: no `/` in an id, no `.` or
   `..` segment in a name (Pub/Sub, Secret Manager, Logging), object names
   by Storage's rules.

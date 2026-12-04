@@ -17,6 +17,7 @@
   secretmanager
   bigquery
   logging
+  firestore
   generating
   javascript
   limits))
@@ -163,3 +164,14 @@
   (with-stdout-to
    %{target}
    (run %{exe:../../md2mld.exe} doc ../../limits.md))))
+
+(rule
+ (target firestore.mld)
+ (deps ../../services/firestore.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} doc/services ../../services/firestore.md))))

@@ -17,7 +17,7 @@ their operations with [gcloud-lwt] ([Gcloud_lwt]), [gcloud-eio]
 {- {!page-media}: uploads and downloads.}
 {- {!page-services}: the service layers: {!page-storage},
    {!page-pubsub}, {!page-secretmanager}, {!page-bigquery},
-   {!page-logging}.}
+   {!page-logging}, {!page-firestore}.}
 {- {!page-generating}: generating other APIs with [gcloud-gen].}
 {- {!page-javascript}: js_of_ocaml and wasm_of_ocaml.}
 {- {!page-limits}: what is not done or not tested.}}

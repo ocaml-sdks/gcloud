@@ -64,3 +64,16 @@
     logging.md.checked
     (run ../snippets.exe %{dep:logging.md} ../examples))
    (diff logging.md logging.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files ../examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    firestore.md.checked
+    (run ../snippets.exe %{dep:firestore.md} ../examples))
+   (diff firestore.md firestore.md.checked))))

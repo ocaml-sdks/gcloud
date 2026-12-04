@@ -1,7 +1,9 @@
 # Releasing 0.1.0
 
-Prepared on branch `release-prep` (2026-12-03); nothing is published. The
-GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
+Prepared on branch `release-prep` (2026-12-03), since merged: all the
+work below is on `main`, pushed, with CI passing on GitHub; no version
+is tagged or published. The release waits for openapi-gen's own 0.1.0.
+The GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
 2026-12-03; the old URL redirects): the opam files
 (`dune-project`'s `source`), the README and the guides' links name it.
 
@@ -11,10 +13,9 @@ GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    `patch-constructors` (`dev/notes/patch-constructors.md`): generated per
    schema used as a merge-patch body, taken by those PATCH methods; the
    guide's "Patches" section and `CHANGES.md` rewritten; the Storage
-   layer's interface unchanged. To merge.
+   layer's interface unchanged; merged.
    openapi-gen `2f40a4f` and OCaml 4.14 for the Lwt side: done on branch
-   `ocaml-414` (`dev/notes/ocaml-414.md`); to merge (then move the main
-   tree's `vendor/openapi-gen` checkout to `2f40a4f`).
+   `ocaml-414` (`dev/notes/ocaml-414.md`); merged.
    openapi-gen `07887a9` (the runtime split, review 2's upstream fixes,
    the `ocaml-sdks` URLs) and the fixes of the second review: done on
    branch `split-and-fixes` (`dev/notes/review.md`, "Review 2"); merged.
@@ -40,8 +41,11 @@ GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    (`json_error`, which gcloud's own renderings now use too) and
    `Client.with_base_url`, which media exchanges use (`dev/notes/port.md`,
    "openapi-gen a8b2fe4").
-2. Decide the open questions below; apply the answers (`gen/apis`,
-   `dune-project`, names).
+   When openapi-gen tags 0.1.0: move the pin to the tag
+   (`dev/openapi-gen-pin.sh`), regenerate (Compute's members may be
+   renamed by upstream's naming fix), and run 3 and 4.
+2. The open questions below are decided (license, names, OCaml bounds,
+   the clone budget); what remains open is which further APIs to package.
 3. With the patch work merged: `dune build`, `dune test`, `dune build @doc`
    (no warning), `dune build @fmt`, `gen/gen-api.sh` twice (no change), and
    each package with opam (CI's `opam-install` job, or locally as below).
@@ -50,15 +54,10 @@ GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
 
 ## Publishing
 
-1. The GitHub repository `ocaml-sdks/gcloud` exists (transferred); then:
-
-   ```sh
-   git remote add origin git@github.com:ocaml-sdks/gcloud.git
-   git push -u origin release-prep:main
-   ```
-
-   Enable Actions; for `spec-update.yml`, "Allow GitHub Actions to create
-   and approve pull requests" (Settings, Actions). Wait for CI to pass.
+1. Done: `main` is pushed to `ocaml-sdks/gcloud` and CI passes there.
+   Not checked: for `spec-update.yml`, "Allow GitHub Actions to create
+   and approve pull requests" (Settings, Actions); `live.yml` has never
+   run (it needs the Workload Identity Federation setup).
 2. Release **openapi-gen** first, to opam-repository (its own procedure:
    tag, `dune-release` or `opam publish`). Until it is there, gcloud can
    only be pinned (as now), and opam-repository refuses `pin-depends`.
@@ -241,10 +240,10 @@ the largest, as measured above; not built):
   to `Openapi_runtime` that do not resolve against an installed
   openapi-runtime (no odoc files); 0 with openapi-gen vendored (CI's
   setting), dune's cache off.
-- Not verified: opam itself (`pin-depends`, the README's two-line
-  install): no opam switch was created; OCaml 5.1 (only 5.4 was used);
-  the workflows on GitHub (parsed as YAML only: no actionlint, and
-  yamllint is broken here).
+- Not verified then, covered since by CI on GitHub (2026-12-04): opam
+  installs through the pins (`opam-install`, `opam-alone`), OCaml 5.1 and
+  4.14, the lower bounds, `ci.yml` itself. Still not run: `spec-update.yml`
+  and `live.yml`.
 - The examples built outside the repository against that prefix, and
   `examples/generate_api` generated its binding with the installed
   `gcloud-gen` (its data found in `share/gcloud-gen`).

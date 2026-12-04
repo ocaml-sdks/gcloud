@@ -145,9 +145,15 @@ a mutation in a read-only transaction: Invalid_argument: Gcloud_datastore: Tx: a
 Tx.delete, Tx.insert: a:absent, b:found
   begin tx17 (read-write)
   commit tx17
-cancelled: no cancellation in Async; a failure: Stdlib.Exit
+after the end: Tx.upsert Invalid_argument: Gcloud_datastore: Tx: the transaction has ended, Tx.get Invalid_argument: Gcloud_datastore: Tx: the transaction has ended; the entity absent
+after a read-only transaction: Tx.run_query Invalid_argument: Gcloud_datastore: Tx: the transaction has ended
   begin tx18 (read-write)
-  rollback tx18
+  commit tx18
+  begin tx19 (read-only)
+  commit tx19
+cancelled: no cancellation in Async; a failure: Stdlib.Exit
+  begin tx20 (read-write)
+  rollback tx20
 the routing header: project_id=p&database_id=dsdb
-requests: 316
+requests: 321
 two concurrent transactions: {balance: 70}

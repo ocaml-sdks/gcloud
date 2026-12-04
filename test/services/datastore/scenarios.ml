@@ -758,6 +758,22 @@ module Make (R : RUNNER) = struct
               name key ^ ":" ^ if r = None then "absent" else "found")
             l));
     print_log fake;
+    (* Review 4, 6: a handle used once its transaction has ended. *)
+    let late = Ds.key p [ ("Account", Name "late") ] in
+    let* tx = R.run_transaction c p (fun tx -> R.return tx) in
+    let* w =
+      attempt (fun () ->
+          R.Tx.upsert tx (Ds.entity late [ ("x", Ds.int 1) ]);
+          R.return ())
+    in
+    let* g = attempt (fun () -> R.Tx.get tx late) in
+    let* d = R.get c late in
+    pr "after the end: Tx.upsert %s, Tx.get %s; the entity %s" (describe w)
+      (describe g) (found d);
+    let* tx = R.run_read_only c p (fun tx -> R.return tx) in
+    let* q = attempt (fun () -> R.Tx.run_query tx (Ds.Query.kind p "Q")) in
+    pr "after a read-only transaction: Tx.run_query %s" (describe q);
+    print_log fake;
     let* how =
       R.cancel_in_transaction c p (fun tx ->
           let* _ = balance tx in

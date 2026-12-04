@@ -1567,6 +1567,9 @@ module Make (R : RUNNER) = struct
     id : string;
     read_only : bool;
     mutable mutations : Mutation.t list;  (** In reverse order. *)
+    mutable finished : bool;
+        (** Set once [f] has returned or failed, before the commit or the
+            rollback: the handle is no longer usable. *)
   }
 
   let begin_ client p options =
@@ -1598,8 +1601,17 @@ module Make (R : RUNNER) = struct
       ~begin_:(fun () -> begin_ client p options)
       ~began ~rollback:(rollback client p)
       (fun id ->
-        let t = { client; p; id; read_only; mutations = [] } in
-        let* v = f t in
+        let t =
+          { client; p; id; read_only; mutations = []; finished = false }
+        in
+        let* v =
+          R.on_failure
+            (fun () -> f t)
+            (fun _ ->
+              t.finished <- true;
+              R.return ())
+        in
+        t.finished <- true;
         let* _ =
           commit_raw ~transaction:(id, p) client (List.rev t.mutations)
         in
@@ -1629,19 +1641,26 @@ module Make (R : RUNNER) = struct
     attempt ~began:ignore ~read_only:true client p options f
 
   module Tx = struct
+    let live t = if t.finished then invalid "Tx: the transaction has ended"
+
     let lookup ?mask t keys =
+      let* () = guard (fun () -> live t) in
       lookup_raw ~consistency:(Transaction t.id) ?mask t.client keys
 
     let get ?mask t k =
       let* l = lookup ?mask t [ k ] in
       match l with [ (_, r) ] -> R.return r | _ -> R.return None
 
-    let run_query t q = collect ~consistency:(Transaction t.id) t.client q
+    let run_query t q =
+      let* () = guard (fun () -> live t) in
+      collect ~consistency:(Transaction t.id) t.client q
 
     let aggregate t q aggs =
+      let* () = guard (fun () -> live t) in
       aggregate_raw ~consistency:(Transaction t.id) t.client q aggs
 
     let mutate t m =
+      live t;
       if t.read_only then invalid "Tx: a mutation in a read-only transaction";
       let k = Mutation.key m in
       if not (is_complete k) then
@@ -1662,6 +1681,8 @@ module Make (R : RUNNER) = struct
     let delete ?condition ?on_conflict t k =
       mutate t (Mutation.delete ?condition ?on_conflict k)
 
-    let id t = t.id
+    let id t =
+      live t;
+      t.id
   end
 end

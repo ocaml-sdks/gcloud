@@ -169,7 +169,13 @@ Tx.delete: absent
   rollback tx14
   begin tx15 (pessimistic)
   commit tx15
-cancelled: Lwt.cancel, the promise failed with Canceled
+after the end: Tx.set Invalid_argument: Gcloud_firestore.Tx: the transaction has ended, Tx.get Invalid_argument: Gcloud_firestore.Tx: the transaction has ended; the document absent
+after a read-only transaction: Tx.run_query Invalid_argument: Gcloud_firestore.Tx: the transaction has ended
   begin tx16 (pessimistic)
-  rollback tx16
-requests: 238
+  commit tx16
+  begin tx17 (read-only)
+  commit tx17
+cancelled: Lwt.cancel, the promise failed with Canceled
+  begin tx18 (pessimistic)
+  rollback tx18
+requests: 243

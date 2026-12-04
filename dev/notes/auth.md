@@ -203,7 +203,7 @@ not.
 `checks/auth/live_lwt.exe` and `live_eio.exe` (`Live_scenarios`, one
 functor for both runners; identical outputs). User credentials from
 `gcloud auth application-default login` (well-known file, quota project
-set), project `project-b50a3004-66ba-4b4d-83b` (Storage, Pub/Sub, Secret
+set), project `<test-project>` (Storage, Pub/Sub, Secret
 Manager, Service Usage enabled). Requests are written by hand with
 `Gcloud_runtime.make`, not the generated bindings. They print statuses,
 counts, expiries and project ids, never a token. Read-only.
@@ -236,9 +236,9 @@ not run either):
 Setup (as the user, project owner):
 
 ```sh
-P=project-b50a3004-66ba-4b4d-83b
+P=<test-project>
 SA=gcloud-ocaml-check@$P.iam.gserviceaccount.com
-KEY=/home/jerome/tmp/gcloud-scratch/sa-key.json
+KEY=~/tmp/gcloud-scratch/sa-key.json
 gcloud services enable iamcredentials.googleapis.com --project=$P
 gcloud iam service-accounts create gcloud-ocaml-check --project=$P
 gcloud projects add-iam-policy-binding $P \

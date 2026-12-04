@@ -98,7 +98,7 @@ preferred versions **about 1.3 GB**, all versions about 3.0 GB. smaws:
 version. Of an install, `.cmxs` (dynlink) is a fifth and `.cmt` a fifth:
 a library declared `(no_dynlink)` would not build the first.
 
-The generated tree is kept in `/home/jerome/tmp/gcloud-scratch/allgen`
+The generated tree is kept in `~/tmp/gcloud-scratch/allgen`
 (sources only, its build deleted); `dev/genall.sh` regenerates and builds
 such a tree, reporting failures per document (written after these
 measurements, which used an equivalent scratch script).

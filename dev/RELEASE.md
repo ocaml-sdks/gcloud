@@ -124,7 +124,7 @@ None before openapi-gen: every package depends on `openapi-runtime`
    Admin, GKE, Spanner, DNS, Translation and Vision if the budget above
    is raised; adding one is a line in `gen/apis` and `gen/update-spec.sh
    REV`.
-4. **License.** ISC, as the sibling projects (`LICENSE.md`). The Discovery
+4. **License.** Decided (2026-12-04): ISC, as the sibling projects (`LICENSE.md`). The Discovery
    documents in `gen/spec` are Google's (discovery-artifact-manager is
    Apache-2.0, assumed from its repository, not re-read); the conformance
    vectors in `test/services/storage` are Apache-2.0 (their dune file says

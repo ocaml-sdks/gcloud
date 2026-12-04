@@ -4,7 +4,7 @@ PLAN Phase 4, `services/bigquery/` (guide: `doc/services/bigquery.md`).
 Run unless it says otherwise: offline tests (`test/services/bigquery`,
 Lwt, Eio, Async: identical output), live checks
 (`checks/services/bigquery`, Lwt and Eio, 0 failures each, last runs
-2026-12-03) in project `project-b50a3004-66ba-4b4d-83b` with user
+2026-12-03) in project `<test-project>` with user
 credentials.
 
 ## Shape

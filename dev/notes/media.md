@@ -5,7 +5,7 @@ otherwise:
 - offline tests (`test/media`, Lwt with the curl and cohttp backends, and
   Eio; identical output);
 - live checks (`checks/media`, both runners) in project
-  `project-b50a3004-66ba-4b4d-83b`, with user credentials;
+  `<test-project>`, with user credentials;
 - three curl spikes against Cloud Storage before the code was written.
 
 ## Result
@@ -502,7 +502,7 @@ generated interface and code are printed, and the requests made through
 `test/media/storage_media.ml` deleted: `test/media` and `checks/media` use
 `Gcloud_storage_v1.Objects.insert_media` and `get_media`. The offline
 expected outputs are unchanged. Live (`checks/media`, both runners,
-project `project-b50a3004-66ba-4b4d-83b`): all checks passed, 0 buckets
+project `<test-project>`): all checks passed, 0 buckets
 left (live and soft-deleted), output as before but for bucket names and
 generations.
 

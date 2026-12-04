@@ -3,7 +3,7 @@
 PLAN Phase 4, `services/pubsub/` (guide: `doc/services/pubsub.md`). Run
 unless it says otherwise: offline tests (`test/services/pubsub`, Lwt, Eio,
 Async), live checks (`checks/services/pubsub`, Lwt and Eio) in project
-`project-b50a3004-66ba-4b4d-83b` with user credentials.
+`<test-project>` with user credentials.
 
 ## Shape
 

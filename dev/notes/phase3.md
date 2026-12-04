@@ -4,7 +4,7 @@ PLAN §3 Phase 3, items 1, 2 and 4 (errors and retries); media, endpoints
 and streaming are the second half. Everything below was run unless it
 says otherwise: offline tests (`test/io`, `test/test_runtime`,
 `gen/test`) with Lwt (curl) and Eio, live checks (`checks/live_api`) with
-both runners in project `project-b50a3004-66ba-4b4d-83b` (user
+both runners in project `<test-project>` (user
 credentials), 2026-12-01/02.
 
 ## Result

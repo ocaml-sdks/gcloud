@@ -2,4 +2,4 @@
 
 The service layers over [gcloud-eio], with Eio flows and sequences.
 
-{!modules: Gcloud_storage_eio Gcloud_pubsub_eio Gcloud_secretmanager_eio Gcloud_bigquery_eio Gcloud_logging_eio Gcloud_firestore_eio Gcloud_services_runner_eio}
+{!modules: Gcloud_storage_eio Gcloud_pubsub_eio Gcloud_secretmanager_eio Gcloud_bigquery_eio Gcloud_logging_eio Gcloud_firestore_eio Gcloud_datastore_eio Gcloud_services_runner_eio}

@@ -1239,8 +1239,8 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
           in
           let description =
             let note =
-              "Over REST, the responses of this server stream come as one \
-               JSON array, read whole: a list."
+              "Over REST, the responses of this server stream come as one JSON \
+               array, read whole: a list."
             in
             match member "description" m with
             | Some (`String d) when stream -> Some (`String (d ^ "\n\n" ^ note))

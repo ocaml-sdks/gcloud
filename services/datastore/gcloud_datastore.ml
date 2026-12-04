@@ -1325,17 +1325,26 @@ module Make (R : RUNNER) = struct
         transform_results;
       }
 
+  (* [transaction]: its id and partition. Its commit is sent even without
+     mutations: it ends the transaction (and releases its locks), as
+     Google's clients do (google-cloud-go datastore/transaction.go:432-456,
+     Commit, always sent by RunInTransaction; python-datastore
+     transaction.py:308-345, commit once begun). *)
   let commit_raw ?(atomic = true) ?transaction client mutations =
-    match mutations with
-    | [] -> R.return []
+    match (mutations, transaction) with
+    | [], None -> R.return []
     | _ ->
         let* p =
-          guard (fun () ->
-              Option.get (same_db "commit" (List.map Mutation.key mutations)))
+          match transaction with
+          | Some (_, p) -> R.return p
+          | None ->
+              guard (fun () ->
+                  Option.get
+                    (same_db "commit" (List.map Mutation.key mutations)))
         in
         let mode, transaction_selector =
           match transaction with
-          | Some id ->
+          | Some (id, _) ->
               ( V1.Commit_request_mode.TRANSACTIONAL,
                 Some (V1.Commit_request.Transaction id) )
           | None when atomic ->
@@ -1591,7 +1600,9 @@ module Make (R : RUNNER) = struct
       (fun id ->
         let t = { client; p; id; read_only; mutations = [] } in
         let* v = f t in
-        let* _ = commit_raw ~transaction:id client (List.rev t.mutations) in
+        let* _ =
+          commit_raw ~transaction:(id, p) client (List.rev t.mutations)
+        in
         R.return v)
 
   let run_transaction ?(max_attempts = 5)

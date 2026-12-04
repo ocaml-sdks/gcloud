@@ -96,53 +96,58 @@ reserve_ids after a 503 (retried): ok
 no conflict: read 100
   begin tx1 (read-write)
   commit tx1
-optimistic, a conflict: 2 attempts, read 500; then {balance: 490}
+a body without mutation (read 90), then a write outside: ok
   begin tx2 (read-write)
-  commit tx2: ABORTED
-  begin tx3 (read-write, previous tx2)
-  commit tx3
+  commit tx2
+optimistic, a conflict: 2 attempts, read 500; then {balance: 490}
+  begin tx3 (read-write)
+  commit tx3: ABORTED
+  begin tx4 (read-write, previous tx3)
+  commit tx4
 optimistic, always a conflict, 3 attempts: ABORTED
-  begin tx4 (read-write)
-  commit tx4: ABORTED
-  begin tx5 (read-write, previous tx4)
+  begin tx5 (read-write)
   commit tx5: ABORTED
   begin tx6 (read-write, previous tx5)
   commit tx6: ABORTED
+  begin tx7 (read-write, previous tx6)
+  commit tx7: ABORTED
   an outside write to an entity it read: ABORTED
 pessimistic: ok
-  begin tx7 (read-write)
-  commit tx7
-f fails: Failure("the function fails")
   begin tx8 (read-write)
-  rollback tx8
-a read after a write: 1 (the snapshot); then {balance: 9}
+  commit tx8
+f fails: Failure("the function fails")
   begin tx9 (read-write)
-  commit tx9
-the commit fails: NOT_FOUND
+  rollback tx9
+a read after a write: 1 (the snapshot); then {balance: 9}
   begin tx10 (read-write)
-  rollback tx10
+  commit tx10
+the commit fails: NOT_FOUND
+  begin tx11 (read-write)
+  rollback tx11
 begin answered 503 (not retried): HTTP 503 UNAVAILABLE: unavailable
 max_attempts 0: Invalid_argument: Gcloud_datastore.run_transaction: max_attempts < 1
 an incomplete key: Invalid_argument: Gcloud_datastore: Tx: an incomplete key (its id would not be seen: allocate_ids first)
 a key of another database: Invalid_argument: Gcloud_datastore: Tx: a key of another database
-  begin tx11 (read-write)
-  rollback tx11
   begin tx12 (read-write)
   rollback tx12
+  begin tx13 (read-write)
+  rollback tx13
   in it: 1 accounts, 11 Q, 2 looked up
 read-only at an earlier time: 9
 read-only now: 7
-  begin tx13 (read-only)
   begin tx14 (read-only)
-a mutation in a read-only transaction: Invalid_argument: Gcloud_datastore: Tx: a mutation in a read-only transaction
+  commit tx14
   begin tx15 (read-only)
-  rollback tx15
+  commit tx15
+a mutation in a read-only transaction: Invalid_argument: Gcloud_datastore: Tx: a mutation in a read-only transaction
+  begin tx16 (read-only)
+  rollback tx16
 Tx.delete, Tx.insert: a:absent, b:found
-  begin tx16 (read-write)
-  commit tx16
-cancelled: the fiber cancelled (Fiber.first)
   begin tx17 (read-write)
-  rollback tx17
+  commit tx17
+cancelled: the fiber cancelled (Fiber.first)
+  begin tx18 (read-write)
+  rollback tx18
 the routing header: project_id=p&database_id=dsdb
-requests: 310
+requests: 316
 two concurrent transactions: {balance: 70}

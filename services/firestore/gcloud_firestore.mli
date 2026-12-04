@@ -689,8 +689,8 @@ module type S = sig
   val run_read_only :
     ?read_time:Ptime.t -> client -> database -> (transaction -> 'a io) -> 'a io
   (** A read-only transaction: consistent reads (at [read_time] if given),
-      no writes ([Invalid_argument]), no locks, run once.The handle is usable while [f] runs
-      only, as {!run_transaction}'s. *)
+      no writes ([Invalid_argument]), no locks, run once. The handle is
+      usable while [f] runs only, as {!run_transaction}'s. *)
 
   module Tx : sig
     val get :

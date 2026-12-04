@@ -83,7 +83,6 @@ module Bucket : sig
     ...
     unit -> patch
   val patch_of : ?before:t -> t -> patch
-  val patch_read_only : string list list
 end
 
 val Buckets.patch :
@@ -122,10 +121,12 @@ val Buckets.patch :
   everything it lacks); members the decoding dropped are untouched.
   Equality is `Jsont.Json.equal` (numbers as floats, `Meta` ignored).
   Read-only members are left out, as `patch` leaves them out (review 2,
-  finding 9), nested ones too: `Patch.diff ~omit:patch_read_only`, the
-  module's read-only paths and those of its nested patch modules
-  (`patch_read_only`, public), not through the schema itself or one of
-  its group of mutually recursive schemas (see below).
+  finding 9), nested ones too: `Patch.diff ~omit:[ ... ]`, the module's
+  read-only paths and those of its nested patch modules, a literal
+  computed by the generator (`Normalise.read_only`, since openapi-gen
+  `534cb70`; before, a public `patch_read_only` value per module, which
+  did not go through the schema itself or one of its group of mutually
+  recursive schemas: see the last section).
 - **Methods:** the body's type is replaced, no variant beside it: a record
   is still sent as `patch_of r`, and nothing is released. Media variants
   take the patch as metadata (Drive's `files.update`, and in `gen/test`).
@@ -284,3 +285,34 @@ under a cgroup limit and a timeout:
   `GCLOUD_CHECK_PARTS=storage,bigquery` and `checks/services/storage`,
   Lwt and Eio: 0 failures, all passed; no `gcloud-ocaml-check-*`
   resource left.
+
+## openapi-gen 534cb70: read-only paths from the generator (2026-12-04)
+
+openapi-gen `236c149` (pinned on branch `oneof-unions`) includes
+`534cb70`: `Normalise.read_only` computes each patch module's read-only
+paths, walking nested records until a definition repeats on the path;
+`patch_of` passes them as a literal `~omit`; the 227 public
+`patch_read_only` values are gone; `Patch.diff ~omit` also removes the
+objects that dropping leaves empty (unless empty already in `after`).
+`main.ml` passes `~read_only:shared.read_only` to `Emit.generate`, next
+to `~patches` (`Shared.emit_units` takes it from the plan).
+
+- `api/` (`gen/gen-api.sh`): 112 files, 227 modules (Storage 37,
+  BigQuery 40, Compute 150): each `.mli` loses `val patch_read_only` and
+  its doc, `patch_of`'s doc loses the link to it; each `.ml` loses
+  `let patch_read_only` and `patch_of` takes the literal. Nothing else
+  changed. The literal against the former value evaluated (the
+  references to other modules followed; script in the oneof scratch
+  directory, `omit_compare.py`): the same paths in all 227 modules (58
+  non-empty, 15 with nested paths).
+- `gen/test/patch`: the listing of `patch_read_only` goes (the values are
+  gone); `Ping`/`Pong`: `pong.etag`, read-only, reached from `Widget`
+  through the two mutually recursive schemas, is now left out, and so
+  is `ping`, left empty: `Widget.patch_of` of two records differing by
+  it gives `{}` (was `{"ping":{"pong":{"etag":"b"}}}`). `Widget.patch
+  ~ping:(Some (Ping.patch_of p))` gives `{"ping":{}}` (was
+  `{"ping":{"pong":{"etag":"b"}}}`): `Ping.patch_of` drops `pong.etag`
+  and the emptied `pong`, and `patch` sends the empty patch it is given
+  (a merge patch `{"ping":{}}` creates `ping` if absent; the same as
+  passing any empty nested patch). `Pong.patch_of` alone: `{"n":2}`, as
+  before. Every other body unchanged.

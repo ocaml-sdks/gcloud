@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `a3214d6` (pinned).
+`gcloud-services-async`. On openapi-gen `236c149` (pinned).
 
 ### The generated APIs
 
@@ -39,7 +39,8 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   left out is unchanged, `None` removes it, `Some v` sets it; map entries
   set or removed one by one; nested objects patched) or `patch_of ~before
   after` (the difference of two records; read-only members left out, as
-  `patch` leaves them out: `patch_read_only`); `Gcloud_runtime.with_nulls`
+  `patch` leaves them out, nested ones too, an object left empty by this
+  too); `Gcloud_runtime.with_nulls`
   adds `null`s to any body. The constructors are openapi-gen's
   (`Profile.merge_patch`; `Gcloud_runtime.Patch` is `Openapi_runtime.Patch`),
   gcloud's rule choosing the methods.

@@ -504,7 +504,8 @@ unit removed; 4.14 set and js links checked).
    read-only paths from the generator); the port should do the same, or
    the task replacing gcloud's patches by upstream's brings finding 9
    back. Done upstream (`75cae67`, `patch_read_only`), and gcloud uses
-   it (`dev/notes/patch-constructors.md`).
+   it (`dev/notes/patch-constructors.md`). Since `534cb70` the generator
+   computes the paths (a literal `~omit`; no public `patch_read_only`).
 
 ## Checks (2026-12-03, code of 7c677ea, then 28f22df; openapi-gen 07887a9)
 

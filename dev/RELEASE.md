@@ -20,8 +20,12 @@ GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    branch `split-and-fixes` (`dev/notes/review.md`, "Review 2"); merged.
    openapi-gen `a3214d6` (branch `release-0.1.0`): upstream's merge-patch
    constructors replace gcloud's own (`dev/notes/patch-constructors.md`);
-   merged. Upstream plans to compute the read-only paths in the generator
-   (no public `patch_read_only`): a pin move and a regeneration of `api/`.
+   merged. openapi-gen `236c149` (branch `release-0.1.0`): the read-only
+   paths computed by the generator (no public `patch_read_only`), and
+   oneof groups as unions (`x-oneof`, `dev/notes/oneof.md`): done on
+   branch `oneof-unions`; to merge (then move the main tree's
+   `vendor/openapi-gen` checkout to `236c149`, or to the commit of
+   upstream's merge if the pin moves again).
 2. Decide the open questions below; apply the answers (`gen/apis`,
    `dune-project`, names).
 3. With the patch work merged: `dune build`, `dune test`, `dune build @doc`

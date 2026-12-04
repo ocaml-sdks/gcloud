@@ -266,15 +266,20 @@ val double : float Jsont.t
     number, or for the values that have none the strings ["NaN"],
     ["Infinity"] and ["-Infinity"] (Jsont's [number] would write [null]);
     read from a number, those strings or a number in a string ([null] reads
-    as [nan], as Jsont's [number] reads it). Firestore and Datastore
-    store NaN and the infinities. *)
+    as [nan], as Jsont's [number] reads it). A number beyond the range of
+    doubles ([1e400], as a number or a string) is refused, as
+    protobuf-java's parser refuses it; one below it reads as [0.] or a
+    subnormal, as there and in protobuf-python. Firestore and Datastore
+    store NaN and the infinities; the other APIs' acceptance of the strings
+    is not verified (dev/notes/review.md, review 4). *)
 
 val double_to_string : float -> string
 (** A double's text as {!double} writes it in a string (for parameters):
     [NaN], [Infinity], [-Infinity], or the number. *)
 
 val double_of_string : string -> (float, string) result
-(** A double's value, from {!double_to_string}'s text or a decimal number. *)
+(** A double's value, from {!double_to_string}'s text or a decimal number
+    (an error beyond the range of doubles). *)
 
 (** {1 Errors} *)
 

@@ -177,3 +177,27 @@ PATCH https://run.googleapis.com/v2/projects/p/locations/l/services/s?updateMask
   a list's pages, *: pageSize=2&fields=*
   a list's pages, : pageSize=2&fields=nextPageToken
   a list whose next token is pageToken: pageSize=2&fields=pageToken,rows,totalRows
+== doubles
+"1e400" -> error "1e400" is out of the range of doubles
+"-1e400" -> error "-1e400" is out of the range of doubles
+"1e-400" -> 0x0p+0
+"5e-324" -> 0x0.0000000000001p-1022
+"1.7976931348623157e308" -> 0x1.fffffffffffffp+1023
+"NaN" -> nan
+"-Infinity" -> -infinity
+"nan" -> error "nan" is not a double (a number, NaN, Infinity or -Infinity)
+"+Infinity" -> error "+Infinity" is not a double (a number, NaN, Infinity or -Infinity)
+"" -> error "" is not a double (a number, NaN, Infinity or -Infinity)
+1e400 -> error a number out of the range of doubles
+-1e400 -> error a number out of the range of doubles
+1e-400 -> 0x0p+0
+null -> nan
+-0 -> -0x0p+0
+-0x0p+0 -> -0
+nan -> "NaN"
+infinity -> "Infinity"
+-infinity -> "-Infinity"
+0x1p-1 -> 0.5
+double_of_string "1e400": "1e400" is out of the range of doubles
+double_of_string "1e-400": 0x0p+0
+double_of_string "Infinity": infinity

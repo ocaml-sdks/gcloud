@@ -331,8 +331,9 @@ end
 
 type write_result = {
   update_time : Ptime.t option;
-      (** The document's update time once written (for a delete, the
-          commit's time). *)
+      (** The document's update time once written ([None] after a delete;
+          the previous one if the write changed nothing: the API's
+          [WriteResult]). *)
   transform_results : value list;
       (** The transforms' results, in order (a server timestamp, the
           incremented value...). *)

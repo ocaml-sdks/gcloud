@@ -1,4 +1,4 @@
-# Vertex AI (Gemini): feasibility (2026-12-04)
+# Vertex AI (Gemini): feasibility (2026-12-04, live part 2026-12-05)
 
 PLAN Phase 4 lists Vertex AI (generation, streaming) as the last service
 layer not started. This note is the experiment before one: the generated
@@ -11,7 +11,9 @@ Setup: a scratch dune workspace (the binding generated there, never
 committed), this repository at `main` (10953ed) with openapi-gen a8b2fe4,
 OCaml 5.4.0, dune 3.24.0. Live calls: the test project (`<test-project>`)
 with application default credentials (user credentials with a quota
-project), model calls only.
+project), model calls only. The live part was completed on 2026-12-05
+(section "Live, 2026-12-05"), once the project's billing account had been
+made a paid one; where it contradicts the 2026-12-04 text, it wins.
 
 ## Summary
 
@@ -20,33 +22,33 @@ project), model calls only.
   is a record whose `data` is a variant (`Text`, `Inline_data`,
   `Function_call`, ...), the enums have `Other of string`, `Struct` is
   `Jsont.json String_map.t`, bytes are decoded strings.
-- `generateContent` worked live with Lwt, on the global endpoint and on
-  the `eu` multi-region endpoint. `countTokens` and
-  `publishers.models.get` worked with Lwt and Eio, `countTokens` also on
-  `us`. Every response decoded, and re-encoding it gave back the same JSON
-  (no member dropped or changed).
-- **Blocker for live work:** generation is refused for this project.
-  After six successful generations, every `generateContent` and
-  `streamGenerateContent` is refused with 403 `PERMISSION_DENIED` "Access
+- Live (2026-12-05), with Lwt, Eio and Async, everything a first layer
+  needs works: generation, a system instruction, multi-turn, JSON mode,
+  a function-calling round trip, a 400, `countTokens`, embeddings, and
+  `streamGenerateContent` with and without `alt=sse`. Every response
+  decoded, and re-encoding it gave back the same JSON (no member dropped
+  or changed).
+- **Refusals:** on 2026-12-04, before the billing account was made a paid
+  one, generation was refused with 403 `PERMISSION_DENIED` "Access
   requires an eligible paid billing account in a supported region, subject
-  to our terms and policies", with no details. Some were refused at random
-  before that, between successes. `countTokens` and
-  `publishers.models.get` still work. Streaming, function calling and
-  multi-turn could therefore not be checked live. The cause was not
-  determined: the message points at the billing account (its kind or its
-  country), but the successes in between do not fit a plain "not
-  eligible". The maintainer should check the project's billing account.
-- Server streaming without `alt=sse` is one JSON array. Live, only the
-  error envelope `[{"error": ...}]` was seen; a local fake showed the
-  timing. A `"streaming"` annotation (added here, as Firestore's) makes
-  the generated operation return a list, read whole. It is correct, but
-  not incremental: on the fake, the first element arrived at 0.4 s and the
-  list at 2.0 s.
-- Incremental streaming needs a body hook in the runners, not SSE as such.
-  Each runner already has a hook (`with_body`, used by media), but it is
-  not exposed. With such a hook, a JSON-array splitter (about 40 lines)
-  and openapi-gen's `Openapi_runtime.Sse` both gave elements as they came,
-  with Lwt and Eio.
+  to our terms and policies" (no details), at first now and then, then
+  always. After the upgrade (Individual account, France) it was still
+  refused for a while (two calls, 5 minutes apart), then allowed, with
+  three random refusals of the same 403 in 25 calls. A layer should not
+  retry it (it is a permission error), but its documentation should say
+  that new or just-upgraded accounts get it for a while.
+- Streaming: without `alt=sse` the answer is one JSON array whose
+  elements arrive one per chunk as they are generated; with `alt=sse`,
+  one `data: {...}\r\n\r\n` event per chunk. The same timing either way
+  (first element at 0.4 to 0.7 s, the end at 1.7 to 2.0 s for 240
+  tokens). The generated operation, with the `"streaming"` annotation,
+  decodes the array live as a list, read whole.
+- Incremental streaming needs a body hook in gcloud's runners. openapi-gen
+  already has it (`Client.download` in each runner); what is missing is
+  exporting the `with_body` that each of gcloud's three runners builds on
+  it for media. With it, a JSON-array splitter (about 40 lines) and
+  openapi-gen's `Openapi_runtime.Sse` both gave elements as they came,
+  live with Lwt, Eio and Async. Recommendation: SSE (section 3).
 - The Gemini Developer API (`generativelanguage`) has the same JSON model.
   Its generated OCaml types differ: no annotations, so every member is an
   option and there are no unions.
@@ -54,6 +56,101 @@ project), model calls only.
   and 6.4 MB of build artifacts, against 170,000 lines and 75 MB for the
   whole API. `gcloud-gen` has no way to generate such a subset; pruning
   the Discovery document first works.
+
+## Live, 2026-12-05 (run)
+
+Model `gemini-3.1-flash-lite` on `eu` (`aiplatform.eu.rep.googleapis.com`)
+unless said; 28 requests in all, about 1,700 tokens (the two long
+answers 266 tokens each, per runner and framing: 4 of them).
+
+**What a project in the EEA with an individual paid account got:**
+
+| Model | `global` | `eu` / `us` (`rep`) | `europe-west1`, `us-central1` (`L-aiplatform`) |
+|---|---|---|---|
+| `gemini-3.1-flash-lite` (GA) | generates (12-04) | generates | 404 "not found or your project does not have access to it" |
+| `gemini-2.5-flash-lite`, `gemini-2.5-flash` | 404 (12-04) | not tried | 404 (`europe-west1`, also after the upgrade) |
+| `gemini-4-carbon` | `get`: GA (not called) | not tried | not tried |
+| `gemini-embedding-001` (`embedContent`) | 404 (12-04) | 404 | `europe-west1`: works (after one 403) |
+| `text-embedding-005` (`predict`) | 404 (12-04) | 404 (12-04) | `europe-west1`: works; through the global host too |
+
+So the newest Gemini models are served on `global` and the multi-regions
+only, the 2.5 models not at all to this project, and the embedding
+models on single regions only.
+
+**Generation** (each decoded, round trip identical):
+
+- Eio and Async: the text prompt ("Red, yellow, blue", 13 tokens).
+- Multi-turn (Lwt): turn 1 "7", then turn 2 sent with the model's
+  `Content` as decoded (its `thoughtSignature` re-encoded from bytes):
+  "14", 28 tokens.
+- Function calling (Lwt): the answer is a part `{"functionCall":
+  {"name": "get_temperature", "args": {"city": "Lyon"}, "id":
+  "call_..."}, "thoughtSignature": "..."}`, `finishReason: STOP`, no text.
+  Sent back: the user turn, the model's `Content` unchanged, and a user
+  turn with `Function_response (make ~name ~id ~response:{"celsius":17}
+  ())`; the final text was "The temperature in Lyon right now is 17°C."
+  (52 + 69 tokens). The function call carries an `id`, which the response
+  repeats.
+- A 400: `temperature` 9 gave `Api`, HTTP 400 `INVALID_ARGUMENT`, "Unable
+  to submit request because it has a temperature value of 9 but the
+  supported range is from 0 (inclusive) to 2.0001 (exclusive)...", no
+  details.
+- Embeddings:
+  - `embedContent` on `gemini-embedding-001` (`europe-west1`): request
+    `{"content": {"parts": [{"text": "a short sentence"}]}}`, response
+    `{"embedding": {"values": [3072 floats]}, ...}`, decoded as
+    `Embed_content_response` (`embedding.values : float list`);
+  - `predict` on `text-embedding-005` (`europe-west1`): request
+    `{"instances": [{"content": "a short sentence"}]}`, response
+    `{"predictions": [{"embeddings": {"statistics": {"truncated": false,
+    "token_count": 4}, "values": [768 floats]}}], ...}`: `Predict_response`
+    with `predictions : Jsont.json list`, untyped;
+  - `embedContent` on `text-embedding-005`: 400 "is not supported in the
+    embedContent API".
+
+**Single regions:** `L-aiplatform.googleapis.com` works
+(`europe-west1-aiplatform.googleapis.com`: `embedContent` and `predict`,
+0.22 s). The 404s for generation there are the model's availability, not
+the host. The global host also served `predict` with a
+`locations/europe-west1` path (0.86 s). Rule for the SDK: `global` on
+`aiplatform.googleapis.com`; `eu` and `us` on
+`aiplatform.{eu,us}.rep.googleapis.com` (what a client `~location`
+does); a single region `L` on `L-aiplatform.googleapis.com`
+(`Endpoint.at ~kind:Locational`; the documented host, and the fast one).
+
+**Streaming, without `alt=sse`** (prompt: a story of about 200 words,
+`maxOutputTokens` 400; 240 tokens in 12 elements):
+
+- Lwt (curl, HTTP/2): the first element at 0.60 s, the last at 1.86 s,
+  the end at 1.88 s; Eio (HTTP/1.1, chunked): 0.41 s, 1.66 s, 1.67 s;
+  Async (a shorter answer, 110 tokens, 7 elements): 0.46 s and 0.64 s.
+- Framing, one element per chunk: the first chunk is `[{\n  "candidates":
+  ...\n}\n` (the `[` comes with the first element), each next one
+  `,\r\n{\n ...\n}\n`, and the last chunk is `]` alone. Elements are
+  indented JSON (2 spaces). `content-type: application/json;
+  charset=UTF-8`. 5,972 bytes.
+- The annotated generated operation (`stream_generate_content`, a list)
+  decoded the array live: 7 responses, all at 0.78 s (Eio) and 0.81 s
+  (Lwt), the whole time of the stream.
+
+**Streaming, with `alt=sse`** (the same prompt):
+
+- Lwt: first element 0.66 s, end 1.97 s; Eio: 0.42 s and 1.71 s.
+- Framing: `content-type: text/event-stream`; each chunk is one event
+  `data: {...}\r\n\r\n`, the JSON on one line (with spaces after `:`
+  and `,`); no `event:`, `id:` or comment lines, no final marker (the
+  stream ends after the last event). 4,570 bytes, a quarter less than the
+  array. `Openapi_runtime.Sse.feed` cut every event, and the element's
+  codec decoded each.
+
+**The chunks** (both framings): `usageMetadata` is in every chunk, but
+only `{"trafficType": "ON_DEMAND"}` until the last, which alone has the
+token counts. The last chunk has `finishReason` and an empty text part
+carrying the `thoughtSignature`. With `maxOutputTokens` 20 (SSE), the
+last of 3 chunks has `finishReason: MAX_TOKENS` and the counts (16
+candidate tokens). No safety block and no mid-stream error were provoked:
+both are still unseen, and an error before the stream is a plain
+`{"error": ...}` with `alt=sse`, `[{"error": ...}]` without.
 
 ## 1. The binding (run)
 
@@ -156,15 +253,12 @@ re-encoded, and compared recursively to the raw JSON.
   | `eu`, `us` | `aiplatform.{eu,us}.rep.googleapis.com` (listed `Regional`) | a client with `~location:"eu"` goes there; works live. (`eu-aiplatform.googleapis.com`, listed `Locational` for `eu`, answers 404 in HTML) |
   | `europe-west1` and 47 others | `europe-west1-aiplatform.googleapis.com` (listed `Locational`) | only through `Endpoint.at ~kind:Locational`. A client with `~location:"europe-west1"` raises `Invalid_argument` (the API lists Regional endpoints only for `eu` and `us`). Without either, a `locations/europe-west1` path goes to the global host, which answered (`countTokens`: 200) |
 
-  The runtime handles `global` and `eu`/`us`. **Single regions are
-  unresolved:** every model gave 404 on the `L-aiplatform` hosts, so no
-  call was seen to succeed there, and the only 200 for a
-  `locations/europe-west1` path came from the global host. The documented
-  rule is the locational host. If that holds, a layer would call
-  `Endpoint.at ~kind:Locational` itself, or the runtime would pick the
-  host from the path for Vertex AI (Secret Manager's `by_name`, but
+  The runtime handles `global` and `eu`/`us`. Single regions, settled on
+  2026-12-05: the `L-aiplatform` host works (embeddings); a layer calls
+  `Endpoint.at ~kind:Locational` itself, or the runtime picks the host
+  from the path for Vertex AI (Secret Manager's `by_name`, but
   `Locational`, with `global` on the root and the multi-regions on `rep`).
-  That is an open decision, to settle live.
+  That choice is an open decision.
 - **Calls that succeeded live** (Lwt unless noted; on `global` and `eu`):
   - a text prompt: "Red, yellow, blue", 13 tokens;
   - a system instruction: the answer came in French as instructed;
@@ -180,7 +274,8 @@ re-encoded, and compared recursively to the raw JSON.
   
   In every response, decoding and re-encoding gave back the same JSON:
   the generated types dropped or changed nothing in these responses.
-- **Not checked live** (403, see the summary):
+- **Not checked live on 2026-12-04** (403), all checked on 2026-12-05
+  (section "Live, 2026-12-05"):
   - the second turn (the model's `Content` sent back unchanged, with its
     `thoughtSignature`);
   - the function-calling round trip (the request encodes as the API
@@ -226,7 +321,9 @@ HTTP requests in all, more than planned: model `get`s,
 
 ### (a) Without `alt=sse`: one JSON array
 
-- **Live:** only errors could be read. `streamGenerateContent`'s error
+- **Live** (2026-12-05: see "Live, 2026-12-05" for the bytes, the
+  timing and the annotated operation, which match what follows). On
+  2026-12-04 only errors could be read. `streamGenerateContent`'s error
   body is `[{"error": {...}}]`: the stream's JSON array, as with
   Firestore's `runQuery`. Both the 404 and the 403 came like this. The
   runtime's `of_runner_error` reads it as `Api`, with the status.
@@ -255,54 +352,78 @@ HTTP requests in all, more than planned: model `get`s,
   element was decoded as it completed: elements at 0.40, 0.80, 1.20, 1.60
   and 2.00 s, the first 0.4 s after the request, the same timing for both
   runners. The bytes: `[`, then `{...}`, then `,\r\n{...}`, each in its
-  own chunk, then `]`. That is the fake's format, an assumption about
-  Google's: Google's own bytes were not seen. In the error case, the
+  own chunk, then `]`. Google's (2026-12-05): the `[` comes with the first
+  element, the elements are indented, the rest as the fake. In the error case, the
   element's codec decodes `{"error": ...}` as an empty response
   (`candidates = []`), so a layer must check each element for `error`
   itself, as Firestore's `run_stream` does.
 - A safety block mid-stream (a final chunk with `finishReason: SAFETY`, or
   `promptFeedback` in the first chunk) needs no special decoding: it is an
   ordinary element. It was not seen live, and no prompt was written to
-  provoke one.
-- **Async:** not run. `Gcloud_async` builds the same media `with_body` on
-  openapi-gen's Async `download` (read in `runtime/async`). Skipped for
-  time, since Lwt and Eio behaved the same.
+  provoke one. A `MAX_TOKENS` stop is the same: the last element.
+- **Async** (2026-12-05): the same reader over openapi-gen's Async
+  `download`, live: incremental.
 
 ### (b) With `alt=sse`
 
 - **Live:** a 404 with `alt=sse` answers a plain JSON object
   `{"error": ...}`, not an array, and the runtime decodes it the same.
-  Successful SSE bytes were not seen (403).
+  Successful SSE bytes: section "Live, 2026-12-05".
 - **On the fake** (Lwt and Eio): `data: {json}\r\n\r\n` events, cut by
   `Openapi_runtime.Sse.feed` and each decoded with the element's codec
   (`Sse.decode`). The events and their timing were the same as the
   array's.
 - **What exists:** upstream, `Openapi_runtime.Sse` (parser, `decode`) and
-  each runner's `download`, which streams the body of any operation
+  each runner's public `Client.download` (openapi-gen f1b292b:
+  `lwt/openapi_lwt.mli:507`, `eio/openapi_eio.mli:537`,
+  `async/openapi_async.mli:497`), which streams the body of any operation
   (POST included) with retries until the headers arrive and an
-  inactivity timeout for the body. In this repository, each runner's
-  media module builds `with_body ?timeout client op f`: the operation
+  inactivity timeout for the body. **So openapi-gen needs no change.** In
+  this repository, each runner's media module builds `with_body ?timeout
+  client op f` on it (`runtime/lwt/gcloud_lwt.ml:249`,
+  `runtime/eio/gcloud_eio.ml:290`, `runtime/async/gcloud_async.ml:261`;
+  specified at `runtime/media/gcloud_media.mli:217`): the operation
   prepared as `run` does it (endpoint, universe, credentials, quota
   project, a 401 renewing the token once), one attempt, and `f status
   headers read`. It is the `Gcloud_media.IO` argument of
-  `Gcloud_media.Make` and is not exposed. What a layer needs:
-  - `with_body`, or a `stream` built on it, in the runners' public
-    interface. Through `Gcloud_runtime.RUNNER`, or a `STREAM` signature
-    beside it, it would reach the functor layers (`services/runner`);
-  - a JSON-array splitter in `Gcloud_runtime`, unless SSE is chosen.
-- **Conclusion.** For a first layer, a `generate_stream` that returns the
-  list at the end is enough to be correct. It is not what streaming is
-  for, though: time to first token. The incremental version needs the
-  body hook either way; the choice between the array and SSE is secondary.
-  - SSE is, from memory (not checked), what Google's SDKs use for Vertex,
-    and its parser exists already.
-  - The array is the default and errors are elements in it (seen on
-    Firestore); with SSE, a mid-stream error was not seen.
+  `Gcloud_media.Make` and is not exported. What a layer needs:
+  - `with_body` exported from `Gcloud_lwt`, `Gcloud_eio` and
+    `Gcloud_async`, with the type it has there:
+
+    ```ocaml
+    val with_body :
+      ?timeout:float -> Client.t -> 'a Gcloud_runtime.op ->
+      (int -> (string * string) list -> (unit -> string option io) -> 'b io) ->
+      'b io
+    (* io = Lwt.t; the identity for Eio; Deferred.t for Async *)
+    ```
+
+    and through `Gcloud_runtime.RUNNER`, or a `STREAM` signature beside
+    it, to the functor layers (`services/runner`). The probes went around
+    it (openapi-gen's `download` with `Auth.token` and `Auth.headers`),
+    which skips the endpoint, universe and 401 handling: a layer should
+    not;
+  - nothing else for SSE (`Openapi_runtime.Sse`); a JSON-array splitter in
+    `Gcloud_runtime` for the array.
+- **Conclusion** (with the live evidence of 2026-12-05). A
+  `generate_stream` that returns the list at the end (the annotated
+  operation) is correct but gives no time to first token: the list came
+  at the end of the stream, 0.8 s where the first element was there at
+  0.4 s, 2 s against 0.6 s for a 240-token answer. Both framings are
+  equally incremental live (one element per chunk, the same timing).
+  **Recommendation: SSE** for `generate_stream`:
+  - each event is one complete JSON document, cut by openapi-gen's
+    `Openapi_runtime.Sse`, already there and tested: nothing to write in
+    gcloud, where the array needs a splitter (strings, escapes, depth);
+  - a quarter fewer bytes (one-line JSON against indented);
+  - what Google's SDKs use for Vertex (from memory, not checked).
   
-  Recommendation: expose the body hook, use SSE with `Openapi_runtime.Sse`,
-  and keep the array (annotation plus splitter) as the documented
-  fallback. Before deciding, check both live with a paid billing account
-  (time to first element, mid-stream errors).
+  Against it: a mid-stream error's shape with SSE is unknown (not seen
+  with either framing), where the array's is known from Firestore
+  (`{"error": ...}` as an element). The layer should handle an event
+  whose JSON has an `error` member as `Api`, as `run_stream` does. The
+  array stays as the generated operations' list (the annotation), for
+  code without the layer.
 
 ## 4. The Gemini Developer API (run: generation and build; read: auth)
 
@@ -433,14 +554,16 @@ as Firestore's instances add `documents`.
 
 **What it needs below it:**
 
-1. The body hook in the runners (3b): expose `with_body` (or `stream`) in
-   `Gcloud_lwt`, `Gcloud_eio`, `Gcloud_async`, and in the runner
-   signature the layers take. Then an SSE or array decoder in
+1. The body hook in the runners (3b): export gcloud's `with_body` (or a
+   `stream` on it) from `Gcloud_lwt`, `Gcloud_eio`, `Gcloud_async`, and
+   in the runner signature the layers take; openapi-gen already has
+   what it needs (`Client.download`). Then an SSE or array decoder in
    `Gcloud_runtime`, tested against a fake in each runner, as the media
    tests do.
 2. Endpoints for Vertex (2): in the layer, or `by_name` with
    `Locational` in the runtime.
-3. A paid billing account on the test project, for the live checks.
+3. A paid billing account on the test project, for the live checks: done
+   (2026-12-05); its random 403s for a while after the upgrade.
 
 **Packaging** (the binding's size, section 1):
 
@@ -485,16 +608,17 @@ About 6 to 8 days.
 
 ## Open decisions for the maintainer
 
-1. **Billing:** whether the test project gets a paid billing account, or
-   Vertex AI's live checks run elsewhere. Without one, no generation can
-   be checked live.
-2. **Streaming:** SSE (recommended) or the JSON array for the incremental
-   path. Whether the body hook becomes part of `Gcloud_runtime.RUNNER`,
+1. **Billing:** settled (2026-12-05: the test project's account is a paid
+   one). Live checks of a layer should expect the occasional 403 seen
+   after the upgrade and report it, not retry it.
+2. **Streaming:** SSE (recommended, with the live evidence) or the JSON
+   array for the incremental path. Whether the body hook becomes part of `Gcloud_runtime.RUNNER`,
    which changes every layer's functor argument, or a separate signature.
 3. **Packaging:** a subset inside the layer, or a full
    `gcloud-api-aiplatform`.
-4. **Endpoints:** Vertex's location-to-host rule in the runtime (`by_name`
-   with `Locational`) or in the layer.
+4. **Endpoints:** Vertex's location-to-host rule (`global` on the root,
+   `eu`/`us` on `rep`, a single region on `L-aiplatform`, checked live) in
+   the runtime (`by_name` with `Locational`) or in the layer.
 5. **Unknown members:** keep raw JSON in the layer (chat history), or ask
    openapi-gen to keep unknown members in records.
 6. **The Developer API:** one layer with two backends at the JSON level,

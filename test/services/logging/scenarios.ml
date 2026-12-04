@@ -162,7 +162,10 @@ module Make (R : RUNNER) = struct
     R.return ()
 
   (* Review 2, nit: failures never reach the code logging, even once the
-     writer's switch has finished (Eio's fork raises then). *)
+     writer's switch has finished (Eio's fork raises then). With Lwt and
+     Async there is no switch to finish: the writer still runs, and is
+     closed here, so that its entry is sent now rather than by its timer a
+     second later, during another scenario. *)
   let after_switch server lg =
     pr "== %s: add once the writer's switch has finished" R.name;
     Fake_api.set_handler server (fun _ -> ok);
@@ -179,8 +182,9 @@ module Make (R : RUNNER) = struct
     (match R.Lg.add (Option.get !w) (L.Entry.text "late") with
     | () -> pr "  add: returned"
     | exception e -> pr "  add: raised %s" (Printexc.to_string e));
+    let* () = R.Lg.close (Option.get !w) in
+    show_writes server;
     List.iter (pr "  on_error: %s") (List.rev !failures);
-    Fake_api.clear server;
     R.return ()
 
   let failing server lg =

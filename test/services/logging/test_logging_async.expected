@@ -13,6 +13,7 @@
   flush returned while the other fibre still added: true
 == Async: add once the writer's switch has finished
   add: returned
+  > write [late]
 == Async: a failing API: reported, not raised; retried with insert ids
   > write [retried]
   > write [retried]

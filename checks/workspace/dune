@@ -1,0 +1,20 @@
+; Live checks of Gmail, Sheets and Drive with a user's credentials (opt-in,
+; not run by dune test), with Lwt: see live_lwt.ml. Gmail is read only;
+; Sheets and Drive, with GCLOUD_CHECK_WORKSPACE_WRITE=1, only on files
+; gcloud-ocaml-check-* the check creates and deletes.
+
+(executable
+ (name live_lwt)
+ (libraries
+  gcloud.runtime
+  gcloud.auth
+  gcloud-lwt
+  gcloud-auth-consent
+  gcloud-api-gmail.v1
+  gcloud-api-sheets.v4
+  gcloud-api-drive.v3
+  openapi-lwt-curl
+  jsont
+  lwt
+  lwt.unix
+  unix))

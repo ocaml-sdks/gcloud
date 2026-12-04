@@ -95,15 +95,11 @@ module Client = struct
   let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache ?project
       ?location ?(allow_http = false) c conn =
     let runner, session =
-      match Auth.fixed_headers c with
-      | Some h ->
-          (* Never renewed: no provider, so that a 401 is final. *)
-          runners ?base_url ?timeout ?retry ?log ?user_agent ?cache
-            (Openapi_runner.Headers h) conn
-      | None ->
-          runners ?base_url ?timeout ?retry ?log ?user_agent ?cache
-            ~credentials:(Auth.credentials_provider c)
-            (Openapi_runner.Headers []) conn
+      (* Auth.static credentials too: their provider gives the rejected
+         headers back after a 401, which the runner takes as final. *)
+      runners ?base_url ?timeout ?retry ?log ?user_agent ?cache
+        ~credentials:(Auth.credentials_provider c)
+        (Openapi_runner.Headers []) conn
     in
     {
       allow_http;

@@ -70,6 +70,21 @@ refused twice: error: HTTP 401 UNAUTHENTICATED: Request had invalid authenticati
   requests: 4
 static token: error: HTTP 401 UNAUTHENTICATED: Request had invalid authentication credentials.
   requests: 1
+renewed to the same token: error: HTTP 401 UNAUTHENTICATED: Request had invalid authentication credentials.
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = secret
+    refresh_token = 1//rt
+  > GET /api
+    authorization: Bearer same
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = secret
+    refresh_token = 1//rt
 no token: error: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Bad Request
   requests: 1
 -- a POST refused with 401: sent again, with its body

@@ -1,0 +1,40 @@
+; Live check of Gcloud_firestore (opt-in, not run by dune test): a named
+; database gcloud-ocaml-check-* created and deleted (or the one named by
+; GCLOUD_CHECK_FIRESTORE_DATABASE, kept), collections
+; gcloud-ocaml-check-fs-* in it, deleted at the end. See scenario.ml.
+
+(library
+ (name fs_live_scenario)
+ (modules scenario)
+ (libraries
+  gcloud.runtime
+  gcloud-services.firestore
+  gcloud-api-firestore.v1
+  ptime))
+
+(executable
+ (name live_lwt)
+ (modules live_lwt)
+ (libraries
+  fs_live_scenario
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services.firestore
+  gcloud-services-lwt.firestore
+  gcloud-api-firestore.v1
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(executable
+ (name live_eio)
+ (modules live_eio)
+ (libraries
+  fs_live_scenario
+  gcloud.runtime
+  gcloud-eio
+  gcloud-services.firestore
+  gcloud-services-eio.firestore
+  gcloud-api-firestore.v1
+  eio
+  eio_main))

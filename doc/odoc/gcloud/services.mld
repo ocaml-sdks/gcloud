@@ -16,4 +16,4 @@ For the common tasks of seven services, a small interface over the generated API
 
 Packages: [gcloud-services] (the functors; depends on the eight API packages above), [gcloud-services-lwt], [gcloud-services-eio], [gcloud-services-async] (the instances, with the runner's streams: Lwt streams, Eio flows and sequences, Async pipes). [gcloud-services.logging-logs] is built where [logs] is installed.
 
-Every layer was checked live with Lwt and Eio (Storage with Async too) in a test project, and offline against fakes with the three runners ([checks/services/], [test/services/]).
+Every layer was checked live with Lwt, Eio and Async in a test project, and offline against fakes with the three runners ([checks/services/], [test/services/]).

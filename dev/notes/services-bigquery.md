@@ -133,6 +133,45 @@ bytes in all, within the free 1 TiB a month: $0); literal queries and
 dry runs 0 bytes; 6 runs of 4 streamed rows (billed per KB:
 negligible); load jobs free. No reservation, BI Engine or scheduled query.
 
+## Non-finite FLOAT64 and doubles (2026-12-04)
+
+Section `doubles` of `checks/services/bigquery` (run with Async and Lwt,
+0 failures each; the rows' strings had been seen before, in the literals
+and the fixtures):
+
+- Rows: a FLOAT64 cell is a string, the non-finite ones proto3 JSON's.
+  `jobs.query` (the generated one, cells as JSON) of `CAST('nan' AS
+  FLOAT64)`, `CAST('inf' ...)`, `CAST('-inf' ...)`, `1.5`: `"NaN"`,
+  `"Infinity"`, `"-Infinity"`, `"1.5"`. The layer's rows and the typed
+  decoder (`Row.float`) give `nan`, `infinity`, `neg_infinity`, `1.5`.
+- Written: `insert_all` of the four (the layer writes the three strings
+  and a number) accepted; read back by a query as the same four strings.
+  Parameters: `Param.float` of NaN, +inf (added: the check sent -inf
+  only) and -inf round-trip.
+- Reading (`Value.float_of_string`, `services/bigquery/gcloud_bigquery.ml`):
+  the three strings, else `Stdlib.float_of_string_opt`, which also reads
+  `"inf"`, `"nan"`, `"infinity"` and OCaml's own `"0x1p3"`, `"1_000"`
+  (INT64 cells are checked to be digits; this from the code, not run).
+  BigQuery sends none of these (live: the three strings, decimals such as
+  `1.0E300`): left lenient.
+- A generated type's double from user input (`Gcloud_runtime.double`,
+  which writes the three strings): a view's
+  `privacyPolicy.differentialPrivacyPolicy` (`tables.insert`), BigQuery
+  v2's writable doubles being those, models' (written by SQL) and
+  `Routine.externalRuntimeOptions.containerCpu` (Python UDFs). A finite
+  policy (`epsilonBudget` 10, `deltaBudget` 0.001) is created and read
+  back (`epsilonBudgetRemaining` 0). `epsilonBudget` `"NaN"` or
+  `"Infinity"`, `deltaBudget` `"-Infinity"`: HTTP 500 `internalError`
+  ("An internal error occurred ... Error: 4319708"). Probes with the JSON
+  body edited: `epsilonBudget` as the text `"10"` is created (the parser
+  reads quoted numbers, as proto3 JSON's do); as `-1`, the same 500 and
+  error number; as the text `"abc"`, 400 `INVALID_ARGUMENT` "Invalid value
+  at 'table.view.privacy_policy.differential_privacy_policy.epsilon_budget'
+  (TYPE_DOUBLE), "abc"" (run with Lwt only). So the three strings are
+  parsed as doubles, and the values refused by the validation that
+  refuses `-1`, which answers 500 instead of 400 (not retried: a POST).
+  Before `Gcloud_runtime.double`, `null` left the member unset.
+
 ## Problems found
 
 - **All-`option` records** (REST-first, PLAN 6.6): every member read is an
@@ -162,7 +201,8 @@ negligible); load jobs free. No reservation, BI Engine or scheduled query.
   (it is `Gcloud_media`'s, tested there with Storage). Load from a string:
   multipart, offline and live. Load from `gs://`: offline only (no bucket
   created).
-- The Async instance: offline only (live checks: Lwt and Eio).
+- The Async instance: live once (2026-12-04, `live_async.exe`, 0
+  failures, the same lines as Lwt's).
 - js_of_ocaml: the pure tests (`test_values`, `test_logging_pure`)
   compiled with `js_of_ocaml` and run under node give the same output
   (checked, not committed). Not run in JavaScript: the functors, and the

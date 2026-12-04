@@ -119,6 +119,17 @@ saw the Eio run's topics, not yet deleted).
 
 Push subscriptions were created offline only (no real endpoint).
 
+## Async live (2026-12-04)
+
+`checks/services/pubsub/live_async.exe` (the scenario's functor with
+`Gcloud_pubsub_async`, scopes the identity, the topics through the pipe):
+0 failures, 191.8 s. The same steps as above: 300 / 300 distinct
+deliveries on each subscription (0 duplicates, 4 pulls each), ordering
+keys in order with one handler per key, attempts 1 then 2 after a
+failure, the 25 s handler extended twice and acked once, the stale ack id
+refused as `Invalid_ack_id`. Left `gcloud-ocaml-check-*` topics,
+subscriptions, snapshots: 0.
+
 ## Offline
 
 - `virtual_lwt` and `virtual_eio`: `Gcloud_pubsub.Make` over a fake runner

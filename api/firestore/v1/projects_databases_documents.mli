@@ -12,9 +12,11 @@ val batch_get :
   database:string ->
   body:Schemas_projects_databases_documents.Batch_get_documents_request.t ->
   unit ->
-  Schemas_projects_databases_documents.Batch_get_documents_response.t
+  Schemas_projects_databases_documents.Batch_get_documents_response.t list
   Gcloud_runtime.op
 (** Gets multiple documents. Documents returned by this method are not guaranteed to be returned in the same order that they were requested.
+
+Over REST, the responses of this server stream come as one JSON array, read whole: a list.
 
 {b Request:} [POST /v1/{database}/documents:batchGet]
 
@@ -124,9 +126,11 @@ val execute_pipeline :
   database:string ->
   body:Schemas_projects_databases_documents.Execute_pipeline_request.t ->
   unit ->
-  Schemas_projects_databases_documents.Execute_pipeline_response.t
+  Schemas_projects_databases_documents.Execute_pipeline_response.t list
   Gcloud_runtime.op
 (** Executes a pipeline query.
+
+Over REST, the responses of this server stream come as one JSON array, read whole: a list.
 
 {b Request:} [POST /v1/{database}/documents:executePipeline]
 
@@ -364,7 +368,7 @@ val run_aggregation_query :
   parent:string ->
   body:Schemas_projects_databases_documents.Run_aggregation_query_request.t ->
   unit ->
-  Schemas_projects_databases_documents.Run_aggregation_query_response.t
+  Schemas_projects_databases_documents.Run_aggregation_query_response.t list
   Gcloud_runtime.op
 [@@ocaml.doc
   "Runs an aggregation query. Rather than producing Document results like \
@@ -372,6 +376,8 @@ val run_aggregation_query :
    series of AggregationResult server-side. High-Level Example: [-- Return the \
    number of documents in table given a filter. SELECT COUNT(*) FROM ( SELECT \
    * FROM k where a = true );]\n\n\
+   Over REST, the responses of this server stream come as one JSON array, read \
+   whole: a list.\n\n\
    {b Request:} [POST /v1/{parent}:runAggregationQuery]\n\n\
    {b Method:} [firestore.projects.databases.documents.runAggregationQuery].\n\n\
    {b OAuth scopes} (any of){b :} \
@@ -388,8 +394,11 @@ val run_query :
   parent:string ->
   body:Schemas_projects_databases_documents.Run_query_request.t ->
   unit ->
-  Schemas_projects_databases_documents.Run_query_response.t Gcloud_runtime.op
+  Schemas_projects_databases_documents.Run_query_response.t list
+  Gcloud_runtime.op
 (** Runs a query.
+
+Over REST, the responses of this server stream come as one JSON array, read whole: a list.
 
 {b Request:} [POST /v1/{parent}:runQuery]
 

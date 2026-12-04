@@ -164,6 +164,16 @@ module Make (R : RUNNER) = struct
     let* _ = R.set c bob [ ("name", String "Bob") ] in
     let* d = R.get c bob in
     pr "set: %s" (show d);
+    let ghost = Fs.doc users "ghost" in
+    let* r = attempt (fun () -> R.delete c ghost) in
+    pr "delete missing: %s" (describe r);
+    let* r = attempt (fun () -> R.delete ~precondition:(Exists true) c ghost) in
+    pr "delete missing, exists true: %s" (describe r);
+    let temp = Fs.doc users "temp" in
+    let* _ = R.create c temp [ ("a", Null) ] in
+    let* r = attempt (fun () -> R.delete ~precondition:(Exists true) c temp) in
+    let* d = R.get c temp in
+    pr "delete, exists true: %s; then %s" (describe r) (show d);
     pr "== transforms";
     let counters = Fs.doc (Fs.collection db "counters") "c" in
     let* r =
@@ -361,6 +371,28 @@ module Make (R : RUNNER) = struct
       R.fold_collection_ids c (`Doc alice) (fun a s -> R.return (s :: a)) []
     in
     pr "under alice: %s" (String.concat " " (List.rev ids));
+    let* ids =
+      R.fold_collection_ids ~page_size:1 c (`Root db)
+        (fun a s -> R.return (s :: a))
+        []
+    in
+    pr "collections, by 1: %s" (String.concat " " (List.rev ids));
+    let below = Fs.doc (Fs.subcollection ghost "sub") "x" in
+    let* _ = R.set c below [ ("a", Null) ] in
+    let listed ?show_missing () =
+      R.fold_documents ?show_missing c users
+        (fun acc (d : Fs.document) ->
+          R.return
+            ((Fs.doc_id d.doc ^ if d.create_time = None then "(missing)" else "")
+            :: acc))
+        []
+    in
+    let* l = listed () in
+    let* l' = listed ~show_missing:true () in
+    pr "show_missing: %s; without: %s"
+      (String.concat " " (List.rev l'))
+      (String.concat " " (List.rev l));
+    let* () = R.delete c below in
     pr "== queries";
     let q = Fs.Query.collection users in
     let run name q =
@@ -707,6 +739,33 @@ module Make (R : RUNNER) = struct
               R.return ()))
     in
     pr "a write in a read-only transaction: %s" (describe r);
+    print_log fake;
+    let b = Fs.doc (Fs.collection db "accounts") "b" in
+    let* () =
+      R.run_transaction c db (fun tx ->
+          let* l = R.Tx.get_all tx [ b; account ] in
+          pr "  get_all: %s"
+            (String.concat ", "
+               (List.map (fun (d, x) -> Fs.doc_id d ^ ":" ^ show x) l));
+          R.Tx.create tx b [ ("balance", Fs.int 0) ];
+          R.return ())
+    in
+    let* d = R.get c b in
+    pr "Tx.create: %s" (show d);
+    let* r =
+      attempt (fun () ->
+          R.run_transaction c db (fun tx ->
+              R.Tx.create tx b [];
+              R.return ()))
+    in
+    pr "Tx.create of an existing document: %s" (describe r);
+    let* () =
+      R.run_transaction c db (fun tx ->
+          R.Tx.delete ~precondition:(Exists true) tx b;
+          R.return ())
+    in
+    let* d = R.get c b in
+    pr "Tx.delete: %s" (show d);
     print_log fake;
     let* how =
       R.cancel_in_transaction c db (fun tx ->

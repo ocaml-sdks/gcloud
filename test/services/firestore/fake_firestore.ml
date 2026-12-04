@@ -605,7 +605,7 @@ let apply_write t states (w : V1.Write.t) =
       fail 404 ("No document to update: " ^ name t path) "NOT_FOUND"
   | _ -> ());
   match op with
-  | `Delete -> (path, None, V1.Write_result.make ~update_time:(time t.now) ())
+  | `Delete -> (path, None, V1.Write_result.make ())
   | `Update (d : V1.Document.t) ->
       let given =
         List.map (fun (k, v) -> (k, value_raw v)) (SM.bindings d.fields)
@@ -954,19 +954,32 @@ let list_documents t parent cid query =
     | [] -> None
     | l -> Some (List.map (fun (_, v) -> field_path v) l)
   in
+  let show_missing = List.assoc_opt "showMissing" query = Some "true" in
+  let prefix = parent_rel ^ cid ^ "/" in
+  (* Documents of the collection; with [showMissing], also the absent
+     ones having an existing document below them (name only). *)
   let docs =
     Hashtbl.fold
       (fun path _ acc ->
-        let prefix = parent_rel ^ cid ^ "/" in
-        if
-          String.starts_with ~prefix path
-          && not
-               (String.contains
-                  (String.sub path (String.length prefix)
-                     (String.length path - String.length prefix))
-                  '/')
-        then
-          match state ?at t path with Some s -> (path, s) :: acc | None -> acc
+        if String.starts_with ~prefix path then
+          let rest =
+            String.sub path (String.length prefix)
+              (String.length path - String.length prefix)
+          in
+          match String.index_opt rest '/' with
+          | None -> (
+              match state ?at t path with
+              | Some s -> (path, Some s) :: acc
+              | None -> acc)
+          | Some i ->
+              let p = prefix ^ String.sub rest 0 i in
+              if
+                show_missing
+                && state ?at t path <> None
+                && state ?at t p = None
+                && not (List.mem_assoc p acc)
+              then (p, None) :: acc
+              else acc
         else acc)
       t.docs []
     |> List.sort compare
@@ -978,7 +991,10 @@ let list_documents t parent cid query =
        (String.concat ","
           (List.map
              (fun (path, s) ->
-               encode V1.Document.jsont (doc_raw ?mask t path s))
+               encode V1.Document.jsont
+                 (match s with
+                 | Some s -> doc_raw ?mask t path s
+                 | None -> V1.Document.make ~name:(name t path) ()))
              page))
        (next_token start size (List.length docs)))
 

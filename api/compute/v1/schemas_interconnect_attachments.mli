@@ -187,10 +187,7 @@ module Interconnect_attachment_l2_forwarding_geneve_header : sig
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** L2 Interconnect Attachment related configuration.
@@ -256,10 +253,7 @@ Unset field (null-value) indicates the unmatched packet should be dropped. *)
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** Output only. \[Output Only\] The current status of whether or not this interconnect attachment is functional, which can take one of the following values:
@@ -322,10 +316,7 @@ module Interconnect_attachment_params : sig
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** Informational metadata about Partner attachments from Partners to display to customers.  These fields are propagated from PARTNER_PROVIDER attachments to their corresponding PARTNER attachments.
@@ -367,10 +358,7 @@ module Interconnect_attachment_partner_metadata : sig
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** Information for an interconnect attachment when this belongs to an interconnect of type DEDICATED.
@@ -758,10 +746,7 @@ Where both 29 and 30 are allowed, 29 is preferred, because it gives Google Cloud
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
 
   val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too ({!patch_read_only}). *)
-
-  val patch_read_only : string list list
-  (** The read-only members, as paths of member names, nested ones included (not through a record defined in terms of this one): what {!patch_of} leaves out. *)
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Gcloud_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
 (** \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response.

@@ -152,17 +152,17 @@ module Health_check_service = struct
           (Jsont.list Jsont.string) notification_endpoints;
       ]
 
-  let patch_read_only =
-    [
-      [ "creationTimestamp" ];
-      [ "id" ];
-      [ "kind" ];
-      [ "region" ];
-      [ "selfLink" ];
-    ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "region" ];
+          [ "selfLink" ];
+        ]
+      jsont ?before after
 end
 
 module Health_check_services_scoped_list_warning_code = struct

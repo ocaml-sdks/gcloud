@@ -367,19 +367,19 @@ module Ssl_policy = struct
         Gcloud_runtime.Patch.value "profile" Ssl_policy_profile.jsont profile;
       ]
 
-  let patch_read_only =
-    [
-      [ "creationTimestamp" ];
-      [ "enabledFeatures" ];
-      [ "id" ];
-      [ "kind" ];
-      [ "region" ];
-      [ "selfLink" ];
-      [ "warnings" ];
-    ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "enabledFeatures" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "region" ];
+          [ "selfLink" ];
+          [ "warnings" ];
+        ]
+      jsont ?before after
 end
 
 module Ssl_policies_list_warning_code = struct

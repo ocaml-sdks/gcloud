@@ -312,10 +312,7 @@ struct
           threshold_configs;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_adaptive_protection_config = struct
@@ -350,17 +347,7 @@ module Security_policy_adaptive_protection_config = struct
           .patch_jsont layer7_ddos_defense_config;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map
-          (List.cons "layer7DdosDefenseConfig")
-          Security_policy_adaptive_protection_config_layer7_ddos_defense_config
-          .patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_advanced_options_config_json_custom_config = struct
@@ -389,10 +376,7 @@ module Security_policy_advanced_options_config_json_custom_config = struct
           content_types;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_advanced_options_config_json_parsing = struct
@@ -515,17 +499,7 @@ module Security_policy_advanced_options_config = struct
           (Jsont.list Jsont.string) user_ip_request_headers;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map
-          (List.cons "jsonCustomConfig")
-          Security_policy_advanced_options_config_json_custom_config
-          .patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_ddos_protection_config_ddos_adaptive_protection = struct
@@ -645,10 +619,7 @@ module Security_policy_ddos_protection_config = struct
           ddos_protection;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_recaptcha_options_config = struct
@@ -675,10 +646,7 @@ module Security_policy_recaptcha_options_config = struct
           redirect_site_key;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Security_policy_rule_http_header_action_http_header_option = struct
@@ -1782,9 +1750,9 @@ module Security_policy = struct
           user_defined_fields;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
         [
           [ "creationTimestamp" ];
           [ "id" ];
@@ -1792,23 +1760,8 @@ module Security_policy = struct
           [ "parent" ];
           [ "region" ];
           [ "selfLink" ];
-        ];
-        List.map
-          (List.cons "adaptiveProtectionConfig")
-          Security_policy_adaptive_protection_config.patch_read_only;
-        List.map
-          (List.cons "advancedOptionsConfig")
-          Security_policy_advanced_options_config.patch_read_only;
-        List.map
-          (List.cons "ddosProtectionConfig")
-          Security_policy_ddos_protection_config.patch_read_only;
-        List.map
-          (List.cons "recaptchaOptionsConfig")
-          Security_policy_recaptcha_options_config.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+        ]
+      jsont ?before after
 end
 
 module Security_policy_list_warning_code = struct

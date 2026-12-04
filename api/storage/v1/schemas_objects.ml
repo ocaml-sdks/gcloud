@@ -134,10 +134,7 @@ module Object_contexts = struct
           custom;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Object_customer_encryption = struct
@@ -170,10 +167,7 @@ module Object_customer_encryption = struct
         Gcloud_runtime.Patch.value "keySha256" Jsont.string key_sha256;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Object_owner = struct
@@ -203,10 +197,7 @@ module Object_owner = struct
         Gcloud_runtime.Patch.value "entityId" Jsont.string entity_id;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Object_retention = struct
@@ -238,10 +229,7 @@ module Object_retention = struct
           retain_until_time;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Object_zonal_availability_info = struct
@@ -269,10 +257,7 @@ module Object_zonal_availability_info = struct
           available_zones;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Object = struct
@@ -660,22 +645,7 @@ module Object = struct
           Object_zonal_availability_info.patch_jsont zonal_availability_info;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map (List.cons "contexts") Object_contexts.patch_read_only;
-        List.map
-          (List.cons "customerEncryption")
-          Object_customer_encryption.patch_read_only;
-        List.map (List.cons "owner") Object_owner.patch_read_only;
-        List.map (List.cons "retention") Object_retention.patch_read_only;
-        List.map
-          (List.cons "zonalAvailabilityInfo")
-          Object_zonal_availability_info.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Compose_request_source_objects_item_object_preconditions = struct

@@ -123,18 +123,18 @@ module Health_source = struct
         Gcloud_runtime.Patch.value "sources" (Jsont.list Jsont.string) sources;
       ]
 
-  let patch_read_only =
-    [
-      [ "creationTimestamp" ];
-      [ "id" ];
-      [ "kind" ];
-      [ "region" ];
-      [ "selfLink" ];
-      [ "selfLinkWithId" ];
-    ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "region" ];
+          [ "selfLink" ];
+          [ "selfLinkWithId" ];
+        ]
+      jsont ?before after
 end
 
 module Health_sources_scoped_list_warning_code = struct

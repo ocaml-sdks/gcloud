@@ -283,18 +283,18 @@ module Firewall_policy = struct
         Gcloud_runtime.Patch.value "shortName" Jsont.string short_name;
       ]
 
-  let patch_read_only =
-    [
-      [ "creationTimestamp" ];
-      [ "kind" ];
-      [ "parent" ];
-      [ "region" ];
-      [ "ruleTupleCount" ];
-      [ "selfLinkWithId" ];
-    ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "creationTimestamp" ];
+          [ "kind" ];
+          [ "parent" ];
+          [ "region" ];
+          [ "ruleTupleCount" ];
+          [ "selfLinkWithId" ];
+        ]
+      jsont ?before after
 end
 
 module Firewall_policy_list_warning_code = struct

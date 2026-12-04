@@ -387,19 +387,19 @@ module Service_attachment = struct
         Gcloud_runtime.Patch.value "targetService" Jsont.string target_service;
       ]
 
-  let patch_read_only =
-    [
-      [ "connectedEndpoints" ];
-      [ "creationTimestamp" ];
-      [ "id" ];
-      [ "kind" ];
-      [ "pscServiceAttachmentId" ];
-      [ "region" ];
-      [ "selfLink" ];
-    ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "connectedEndpoints" ];
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "pscServiceAttachmentId" ];
+          [ "region" ];
+          [ "selfLink" ];
+        ]
+      jsont ?before after
 end
 
 module Service_attachments_scoped_list_warning_code = struct

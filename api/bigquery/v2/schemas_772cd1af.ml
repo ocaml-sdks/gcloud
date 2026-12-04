@@ -29,8 +29,5 @@ module Dataset_reference = struct
         Gcloud_runtime.Patch.value "projectId" Jsont.string project_id;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

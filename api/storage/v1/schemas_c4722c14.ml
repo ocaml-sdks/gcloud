@@ -29,10 +29,7 @@ module Bucket_access_control_project_team = struct
         Gcloud_runtime.Patch.value "team" Jsont.string team;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_access_control = struct
@@ -152,13 +149,5 @@ module Bucket_access_control = struct
         Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map (List.cons "projectTeam")
-          Bucket_access_control_project_team.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end

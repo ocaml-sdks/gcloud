@@ -871,8 +871,8 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
                 ^ "    }")
         in
         let mli, ml =
-          E.generate ~patches:shared.patched ~profile:gprofile ~header
-            ~title:group ~group
+          E.generate ~patches:shared.patched ~read_only:shared.read_only
+            ~profile:gprofile ~header ~title:group ~group
             (entries, gops, gskipped @ front)
         in
         let mli, ml =

@@ -26,10 +26,8 @@ module Packet_mirroring_forwarding_rule_info = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "url" Jsont.string url ]
 
-  let patch_read_only = [ [ "canonicalUrl" ] ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:[ [ "canonicalUrl" ] ] jsont ?before after
 end
 
 module Packet_mirroring_enable = struct
@@ -106,10 +104,7 @@ module Packet_mirroring_filter = struct
           Packet_mirroring_filter_direction.jsont direction;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Packet_mirroring_mirrored_resource_info_instance_info = struct
@@ -196,10 +191,7 @@ module Packet_mirroring_mirrored_resource_info = struct
         Gcloud_runtime.Patch.value "tags" (Jsont.list Jsont.string) tags;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Packet_mirroring_network_info = struct
@@ -226,10 +218,8 @@ module Packet_mirroring_network_info = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "url" Jsont.string url ]
 
-  let patch_read_only = [ [ "canonicalUrl" ] ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff ~omit:[ [ "canonicalUrl" ] ] jsont ?before after
 end
 
 module Packet_mirroring = struct
@@ -367,22 +357,18 @@ module Packet_mirroring = struct
         Gcloud_runtime.Patch.value "region" Jsont.string region;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        [ [ "creationTimestamp" ]; [ "id" ]; [ "kind" ]; [ "selfLink" ] ];
-        List.map (List.cons "collectorIlb")
-          Packet_mirroring_forwarding_rule_info.patch_read_only;
-        List.map (List.cons "filter") Packet_mirroring_filter.patch_read_only;
-        List.map
-          (List.cons "mirroredResources")
-          Packet_mirroring_mirrored_resource_info.patch_read_only;
-        List.map (List.cons "network")
-          Packet_mirroring_network_info.patch_read_only;
-      ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff
+      ~omit:
+        [
+          [ "collectorIlb"; "canonicalUrl" ];
+          [ "creationTimestamp" ];
+          [ "id" ];
+          [ "kind" ];
+          [ "network"; "canonicalUrl" ];
+          [ "selfLink" ];
+        ]
+      jsont ?before after
 end
 
 module Packet_mirrorings_scoped_list_warning_code = struct

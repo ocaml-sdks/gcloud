@@ -976,10 +976,7 @@ module Router_bgp = struct
           Gcloud_runtime.Uint32.jsont keepalive_interval;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Router_bgp_peer_advertise_mode = struct
@@ -1990,10 +1987,7 @@ module Router_params = struct
           resource_manager_tags;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Router = struct
@@ -2163,16 +2157,10 @@ module Router = struct
         Gcloud_runtime.Patch.value "selfLink" Jsont.string self_link;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        [ [ "creationTimestamp" ]; [ "kind" ] ];
-        List.map (List.cons "bgp") Router_bgp.patch_read_only;
-        List.map (List.cons "params") Router_params.patch_read_only;
-      ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "creationTimestamp" ]; [ "kind" ] ]
+      jsont ?before after
 end
 
 module Routers_scoped_list_warning_code = struct

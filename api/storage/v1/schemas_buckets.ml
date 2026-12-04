@@ -66,10 +66,7 @@ module Bucket_autoclass = struct
           toggle_time;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_billing = struct
@@ -93,10 +90,7 @@ module Bucket_billing = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "requesterPays" Jsont.bool requester_pays ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_cors_item = struct
@@ -157,10 +151,7 @@ module Bucket_custom_placement_config = struct
           data_locations;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module
@@ -228,10 +219,7 @@ module Bucket_encryption_customer_managed_encryption_enforcement_config = struct
           .jsont restriction_mode;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module
@@ -300,10 +288,7 @@ struct
           .jsont restriction_mode;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module
@@ -371,10 +356,7 @@ module Bucket_encryption_google_managed_encryption_enforcement_config = struct
           .jsont restriction_mode;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_encryption = struct
@@ -456,25 +438,7 @@ module Bucket_encryption = struct
           .patch_jsont google_managed_encryption_enforcement_config;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map
-          (List.cons "customerManagedEncryptionEnforcementConfig")
-          Bucket_encryption_customer_managed_encryption_enforcement_config
-          .patch_read_only;
-        List.map
-          (List.cons "customerSuppliedEncryptionEnforcementConfig")
-          Bucket_encryption_customer_supplied_encryption_enforcement_config
-          .patch_read_only;
-        List.map
-          (List.cons "googleManagedEncryptionEnforcementConfig")
-          Bucket_encryption_google_managed_encryption_enforcement_config
-          .patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_hierarchical_namespace = struct
@@ -498,10 +462,7 @@ module Bucket_hierarchical_namespace = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "enabled" Jsont.bool enabled ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_iam_configuration_bucket_policy_only = struct
@@ -533,10 +494,7 @@ module Bucket_iam_configuration_bucket_policy_only = struct
           locked_time;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_iam_configuration_uniform_bucket_level_access = struct
@@ -569,10 +527,7 @@ module Bucket_iam_configuration_uniform_bucket_level_access = struct
           locked_time;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_iam_configuration = struct
@@ -635,19 +590,7 @@ module Bucket_iam_configuration = struct
           uniform_bucket_level_access;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map
-          (List.cons "bucketPolicyOnly")
-          Bucket_iam_configuration_bucket_policy_only.patch_read_only;
-        List.map
-          (List.cons "uniformBucketLevelAccess")
-          Bucket_iam_configuration_uniform_bucket_level_access.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_ip_filter_public_network_source = struct
@@ -675,10 +618,7 @@ module Bucket_ip_filter_public_network_source = struct
           (Jsont.list Jsont.string) allowed_ip_cidr_ranges;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_ip_filter_vpc_network_sources_item = struct
@@ -781,16 +721,7 @@ module Bucket_ip_filter = struct
           vpc_network_sources;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map
-          (List.cons "publicNetworkSource")
-          Bucket_ip_filter_public_network_source.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_lifecycle_rule_item_action = struct
@@ -983,10 +914,7 @@ module Bucket_lifecycle = struct
           rule;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_logging = struct
@@ -1017,10 +945,7 @@ module Bucket_logging = struct
           log_object_prefix;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_object_retention = struct
@@ -1043,10 +968,7 @@ module Bucket_object_retention = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "mode" Jsont.string mode ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_owner = struct
@@ -1076,10 +998,7 @@ module Bucket_owner = struct
         Gcloud_runtime.Patch.value "entityId" Jsont.string entity_id;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_retention_policy = struct
@@ -1123,10 +1042,7 @@ module Bucket_retention_policy = struct
           retention_period;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_soft_delete_policy_hard_delete_pause = struct
@@ -1158,10 +1074,7 @@ module Bucket_soft_delete_policy_hard_delete_pause = struct
         Gcloud_runtime.Patch.value "enabled" Jsont.bool enabled;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_soft_delete_policy = struct
@@ -1208,16 +1121,7 @@ module Bucket_soft_delete_policy = struct
           Gcloud_runtime.int64_string retention_duration_seconds;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map
-          (List.cons "hardDeletePause")
-          Bucket_soft_delete_policy_hard_delete_pause.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_versioning = struct
@@ -1240,10 +1144,7 @@ module Bucket_versioning = struct
     Gcloud_runtime.Patch.make
       [ Gcloud_runtime.Patch.value "enabled" Jsont.bool enabled ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_website = struct
@@ -1276,10 +1177,7 @@ module Bucket_website = struct
         Gcloud_runtime.Patch.value "notFoundPage" Jsont.string not_found_page;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket = struct
@@ -1667,40 +1565,7 @@ module Bucket = struct
         Gcloud_runtime.Patch.value "website" Bucket_website.patch_jsont website;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map (List.cons "autoclass") Bucket_autoclass.patch_read_only;
-        List.map (List.cons "billing") Bucket_billing.patch_read_only;
-        List.map
-          (List.cons "customPlacementConfig")
-          Bucket_custom_placement_config.patch_read_only;
-        List.map (List.cons "encryption") Bucket_encryption.patch_read_only;
-        List.map
-          (List.cons "hierarchicalNamespace")
-          Bucket_hierarchical_namespace.patch_read_only;
-        List.map
-          (List.cons "iamConfiguration")
-          Bucket_iam_configuration.patch_read_only;
-        List.map (List.cons "ipFilter") Bucket_ip_filter.patch_read_only;
-        List.map (List.cons "lifecycle") Bucket_lifecycle.patch_read_only;
-        List.map (List.cons "logging") Bucket_logging.patch_read_only;
-        List.map
-          (List.cons "objectRetention")
-          Bucket_object_retention.patch_read_only;
-        List.map (List.cons "owner") Bucket_owner.patch_read_only;
-        List.map
-          (List.cons "retentionPolicy")
-          Bucket_retention_policy.patch_read_only;
-        List.map
-          (List.cons "softDeletePolicy")
-          Bucket_soft_delete_policy.patch_read_only;
-        List.map (List.cons "versioning") Bucket_versioning.patch_read_only;
-        List.map (List.cons "website") Bucket_website.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Bucket_storage_layout_custom_placement_config = struct

@@ -74,10 +74,7 @@ module Distribution_policy = struct
           zones;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_properties_patch = struct
@@ -120,10 +117,7 @@ module Instance_properties_patch = struct
         Gcloud_runtime.Patch.map "metadata" Jsont.string metadata;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_all_instances_config = struct
@@ -151,15 +145,7 @@ module Instance_group_manager_all_instances_config = struct
           Instance_properties_patch.patch_jsont properties;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map (List.cons "properties")
-          Instance_properties_patch.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_auto_healing_policy = struct
@@ -360,10 +346,7 @@ module Instance_group_manager_instance_flexibility_policy = struct
           .jsont instance_selections;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module
@@ -474,10 +457,7 @@ module Instance_group_manager_instance_lifecycle_policy_on_repair = struct
           .jsont allow_changing_zone;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_instance_lifecycle_policy = struct
@@ -566,16 +546,7 @@ module Instance_group_manager_instance_lifecycle_policy = struct
           on_repair;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map (List.cons "onRepair")
-          Instance_group_manager_instance_lifecycle_policy_on_repair
-          .patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_list_managed_instances_results = struct
@@ -619,10 +590,7 @@ module Instance_group_manager_resource_policies = struct
         Gcloud_runtime.Patch.value "workloadPolicy" Jsont.string workload_policy;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_standby_policy_mode = struct
@@ -675,10 +643,7 @@ module Instance_group_manager_standby_policy = struct
           Instance_group_manager_standby_policy_mode.jsont mode;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Stateful_policy_preserved_state_disk_device_auto_delete = struct
@@ -810,10 +775,7 @@ module Stateful_policy_preserved_state = struct
           Stateful_policy_preserved_state_network_ip.jsont internal_i_ps;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Stateful_policy = struct
@@ -841,16 +803,7 @@ module Stateful_policy = struct
           Stateful_policy_preserved_state.patch_jsont preserved_state;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map
-          (List.cons "preservedState")
-          Stateful_policy_preserved_state.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_status_all_instances_config = struct
@@ -1542,10 +1495,7 @@ module Instance_group_manager_target_size_policy = struct
           Instance_group_manager_target_size_policy_mode.jsont mode;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Instance_group_manager_update_policy_instance_redistribution_type =
@@ -1764,18 +1714,10 @@ module Instance_group_manager_update_policy = struct
           Instance_group_manager_update_policy_type.jsont type_;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
-        List.map (List.cons "maxSurge")
-          Schemas_40a85162.Fixed_or_percent.patch_read_only;
-        List.map
-          (List.cons "maxUnavailable")
-          Schemas_40a85162.Fixed_or_percent.patch_read_only;
-      ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "maxSurge"; "calculated" ]; [ "maxUnavailable"; "calculated" ] ]
+      jsont ?before after
 end
 
 module Instance_group_manager_version = struct
@@ -2145,9 +2087,9 @@ module Instance_group_manager = struct
           versions;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
         [
           [ "creationTimestamp" ];
           [ "currentActions" ];
@@ -2159,36 +2101,11 @@ module Instance_group_manager = struct
           [ "satisfiesPzs" ];
           [ "selfLink" ];
           [ "status" ];
+          [ "updatePolicy"; "maxSurge"; "calculated" ];
+          [ "updatePolicy"; "maxUnavailable"; "calculated" ];
           [ "zone" ];
-        ];
-        List.map
-          (List.cons "allInstancesConfig")
-          Instance_group_manager_all_instances_config.patch_read_only;
-        List.map
-          (List.cons "distributionPolicy")
-          Distribution_policy.patch_read_only;
-        List.map
-          (List.cons "instanceFlexibilityPolicy")
-          Instance_group_manager_instance_flexibility_policy.patch_read_only;
-        List.map
-          (List.cons "instanceLifecyclePolicy")
-          Instance_group_manager_instance_lifecycle_policy.patch_read_only;
-        List.map
-          (List.cons "resourcePolicies")
-          Instance_group_manager_resource_policies.patch_read_only;
-        List.map
-          (List.cons "standbyPolicy")
-          Instance_group_manager_standby_policy.patch_read_only;
-        List.map (List.cons "statefulPolicy") Stateful_policy.patch_read_only;
-        List.map
-          (List.cons "targetSizePolicy")
-          Instance_group_manager_target_size_policy.patch_read_only;
-        List.map (List.cons "updatePolicy")
-          Instance_group_manager_update_policy.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+        ]
+      jsont ?before after
 end
 
 module Instance_managed_by_igm_error_managed_instance_error = struct

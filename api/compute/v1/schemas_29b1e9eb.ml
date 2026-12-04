@@ -783,10 +783,10 @@ module Network_interface = struct
         Gcloud_runtime.Patch.value "vlan" Jsont.int vlan;
       ]
 
-  let patch_read_only = [ [ "ipv6AccessType" ]; [ "kind" ] ]
-
   let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+    Gcloud_runtime.Patch.diff
+      ~omit:[ [ "ipv6AccessType" ]; [ "kind" ] ]
+      jsont ?before after
 end
 
 module Network_performance_config_total_egress_bandwidth_tier = struct
@@ -1305,10 +1305,7 @@ module Shielded_instance_config = struct
         Gcloud_runtime.Patch.value "enableVtpm" Jsont.bool enable_vtpm;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Tags = struct

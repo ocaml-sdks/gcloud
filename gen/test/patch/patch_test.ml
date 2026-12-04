@@ -169,17 +169,13 @@ let () =
   show "a read-only member changed"
     (P.Widget.patch_of ~before { before with id = Some "2" })
 
-(* The read-only paths patch_of leaves out. A read-only member reached
-   through a group of mutually recursive schemas (Ping, Pong) is not among
-   them (openapi-gen 75cae67): ping.pong.etag is sent. In api/ no
+(* The read-only paths patch_of leaves out, computed by the generator
+   (openapi-gen 534cb70): a read-only member reached through a group of
+   mutually recursive schemas (Ping, Pong) is left out too, and so is an
+   object this leaves empty (ping.pong.etag changed gives {}). In api/ no
    read-only member is reached that way. *)
 let () =
-  print_endline "== patch_read_only";
-  let paths l = String.concat " " (List.map (String.concat ".") l) in
-  Printf.printf "Widget: [%s]\nPing: [%s]\nPong: [%s]\n"
-    (paths P.Widget.patch_read_only)
-    (paths P.Ping.patch_read_only)
-    (paths P.Pong.patch_read_only);
+  print_endline "== read-only paths";
   let w etag =
     P.Widget.make ~ping:(P.Ping.make ~pong:(P.Pong.make ~etag ~n:1 ()) ()) ()
   in

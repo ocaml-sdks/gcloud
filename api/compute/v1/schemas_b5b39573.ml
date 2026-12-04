@@ -47,10 +47,7 @@ module Image_params = struct
           resource_manager_tags;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Image_raw_disk = struct
@@ -90,10 +87,7 @@ module Image_raw_disk = struct
         Gcloud_runtime.Patch.value "source" Jsont.string source;
       ]
 
-  let patch_read_only = []
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+  let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after
 end
 
 module Image_status = struct
@@ -458,9 +452,9 @@ module Image = struct
           storage_locations;
       ]
 
-  let patch_read_only =
-    List.concat
-      [
+  let patch_of ?before after =
+    Gcloud_runtime.Patch.diff
+      ~omit:
         [
           [ "creationTimestamp" ];
           [ "deprecated" ];
@@ -474,26 +468,6 @@ module Image = struct
           [ "sourceImageId" ];
           [ "sourceSnapshotId" ];
           [ "status" ];
-        ];
-        List.map
-          (List.cons "imageEncryptionKey")
-          Schemas_7e35206f.Customer_encryption_key.patch_read_only;
-        List.map (List.cons "params") Image_params.patch_read_only;
-        List.map (List.cons "rawDisk") Image_raw_disk.patch_read_only;
-        List.map
-          (List.cons "shieldedInstanceInitialState")
-          Schemas_035f57aa.Initial_state_config.patch_read_only;
-        List.map
-          (List.cons "sourceDiskEncryptionKey")
-          Schemas_7e35206f.Customer_encryption_key.patch_read_only;
-        List.map
-          (List.cons "sourceImageEncryptionKey")
-          Schemas_7e35206f.Customer_encryption_key.patch_read_only;
-        List.map
-          (List.cons "sourceSnapshotEncryptionKey")
-          Schemas_7e35206f.Customer_encryption_key.patch_read_only;
-      ]
-
-  let patch_of ?before after =
-    Gcloud_runtime.Patch.diff ~omit:patch_read_only jsont ?before after
+        ]
+      jsont ?before after
 end

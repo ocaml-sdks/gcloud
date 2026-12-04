@@ -329,6 +329,29 @@ let load path =
 
 (* Browsers *)
 
+(* A regular file this process may execute (not a directory or a file
+   without the permission: the search goes on, as a shell's). *)
+let executable f =
+  match Unix.stat f with
+  | { Unix.st_kind = Unix.S_REG; _ } -> (
+      match Unix.access f [ Unix.X_OK ] with
+      | () -> true
+      | exception Unix.Unix_error _ -> false)
+  | _ -> false
+  | exception Unix.Unix_error _ -> false
+
+(* A command still running when open_browser returns is reaped when it
+   exits, by a thread waiting for it (no zombie left; ECHILD if the
+   program reaps its children itself). *)
+let reap_later pid =
+  let rec go () =
+    match Unix.waitpid [] pid with
+    | _ -> ()
+    | exception Unix.Unix_error (Unix.EINTR, _, _) -> go ()
+    | exception Unix.Unix_error _ -> ()
+  in
+  ignore (Thread.create go ())
+
 let in_path prog =
   match Sys.getenv_opt "PATH" with
   | None -> None
@@ -336,7 +359,7 @@ let in_path prog =
       List.find_map
         (fun d ->
           let f = Filename.concat d prog in
-          if d <> "" && Sys.file_exists f then Some f else None)
+          if d <> "" && executable f then Some f else None)
         (String.split_on_char ':' p)
 
 let open_browser url =
@@ -368,11 +391,13 @@ let open_browser url =
         | pid ->
             (* xdg-open returns at once when a browser is running, but may
                run one in the foreground: 2 s at most, then the listener
-               must be served (the command is left running, and reaped by
-               the system when this program ends). *)
+               must be served (the command is left running, and reaped
+               when it exits). *)
             let rec poll n =
               match Unix.waitpid [ Unix.WNOHANG ] pid with
-              | 0, _ when n = 0 -> Ok ()
+              | 0, _ when n = 0 ->
+                  reap_later pid;
+                  Ok ()
               | 0, _ ->
                   Unix.sleepf 0.05;
                   poll (n - 1)

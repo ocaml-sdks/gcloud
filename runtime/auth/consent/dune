@@ -6,4 +6,4 @@
 (library
  (name gcloud_auth_consent)
  (public_name gcloud-auth-consent)
- (libraries gcloud.auth unix mirage-crypto-rng.unix))
+ (libraries gcloud.auth unix threads.posix mirage-crypto-rng.unix))

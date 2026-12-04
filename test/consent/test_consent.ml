@@ -664,6 +664,34 @@ let files () =
     (Array.to_list (Sys.readdir d));
   Unix.rmdir d
 
+(* This process's children, running and zombies (Linux's /proc: the
+   parent's pid is the fourth field of /proc/PID/stat, after the command
+   name in parentheses). *)
+let children () =
+  let me = Unix.getpid () in
+  Array.fold_left
+    (fun (r, z) e ->
+      match int_of_string_opt e with
+      | None -> (r, z)
+      | Some _ -> (
+          match
+            In_channel.with_open_bin
+              (Filename.concat (Filename.concat "/proc" e) "stat")
+              In_channel.input_all
+          with
+          | exception Sys_error _ -> (r, z)
+          | st -> (
+              let i = String.rindex st ')' in
+              match
+                String.split_on_char ' '
+                  (String.sub st (i + 2) (String.length st - i - 2))
+              with
+              | state :: ppid :: _ when int_of_string_opt ppid = Some me ->
+                  if state = "Z" then (r, z + 1) else (r + 1, z)
+              | _ -> (r, z))))
+    (0, 0)
+    (try Sys.readdir "/proc" with Sys_error _ -> [||])
+
 let browser () =
   print_endline "== open_browser (with a fake xdg-open: nothing is opened)";
   let d = tmp_dir () in
@@ -700,9 +728,38 @@ let browser () =
   in
   run "returning at once" "exit 0\n";
   run "failing" "exit 3\n";
-  (* A browser in the foreground: open_browser returns, the command runs on
-     (5 s, then it exits). *)
-  run "running on" "PATH=/usr/bin:/bin exec sleep 5\n";
+  (* A browser in the foreground: open_browser returns after 2 s, the
+     command runs on (2.5 s, then it exits); once it has exited, it is
+     reaped (review 3, 8): no zombie left. *)
+  run "running on" "PATH=/usr/bin:/bin exec sleep 2.5\n";
+  Unix.sleepf 1.;
+  let rec gone n =
+    children () = (0, 0)
+    || n > 0
+       &&
+       (Unix.sleepf 0.05;
+        gone (n - 1))
+  in
+  let ok = gone 20 in
+  let running, zombies = children () in
+  Printf.printf
+    "the command, once exited, reaped: %b (children running %d, zombies %d)\n"
+    ok running zombies;
+  (* A directory, then a file that is not executable, named xdg-open
+     earlier in PATH: skipped (review 3, 8). *)
+  let d0 = Filename.concat d "first" in
+  Unix.mkdir d0 0o700;
+  Unix.putenv "PATH" (d0 ^ ":" ^ d);
+  let shadow = Filename.concat d0 "xdg-open" in
+  Unix.mkdir shadow 0o700;
+  run "xdg-open a directory earlier in PATH" "exit 0\n";
+  Unix.rmdir shadow;
+  Out_channel.with_open_bin shadow (fun oc -> output_string oc "#!/bin/sh\n");
+  Unix.chmod shadow 0o600;
+  run "xdg-open not executable earlier in PATH" "exit 0\n";
+  Sys.remove shadow;
+  Unix.rmdir d0;
+  Unix.putenv "PATH" d;
   Sys.remove (Filename.concat d "xdg-open");
   (match L.open_browser url with
   | Ok () -> print_endline "no command: opened!"

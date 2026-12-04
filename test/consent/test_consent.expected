@@ -102,6 +102,9 @@ load, unreadable: error: PATH: Permission denied (within 0.5 s: true)
 returning at once: Ok (within 3 s: true; the URL as its only argument: true)
 failing: exited with 3 (within 3 s: true; the URL as its only argument: true)
 running on: Ok (within 3 s: true; the URL as its only argument: true)
+the command, once exited, reaped: true (children running 0, zombies 0)
+xdg-open a directory earlier in PATH: Ok (within 3 s: true; the URL as its only argument: true)
+xdg-open not executable earlier in PATH: Ok (within 3 s: true; the URL as its only argument: true)
 no command: no xdg-open or open: open the URL yourself
 Gcloud_auth_consent.open_browser: not an authorization URL of Google's
 Gcloud_auth_consent.open_browser: not an authorization URL of Google's

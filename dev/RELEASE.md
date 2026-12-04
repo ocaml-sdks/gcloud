@@ -41,10 +41,14 @@ The GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    `dev/openapi-gen-pin.sh`): error messages in plain text
    (`json_error`, which gcloud's own renderings now use too) and
    `Client.with_base_url`, which media exchanges use (`dev/notes/port.md`,
-   "openapi-gen a8b2fe4").
+   "openapi-gen a8b2fe4"). Then openapi-gen `f1b292b` (upstream `main`;
+   `dev/openapi-gen-pin.sh`, branch `pin-f1b`): an acronym with a
+   one-letter suffix stays one word in snake-cased names, which renames
+   six members of Compute (`i_pv4_range` to `ipv4_range`, `external_i_ps`
+   to `external_ips`: `dev/notes/compute.md`, finding 4), nothing else of
+   the packaged APIs.
    When openapi-gen tags 0.1.0: move the pin to the tag
-   (`dev/openapi-gen-pin.sh`), regenerate (Compute's members may be
-   renamed by upstream's naming fix), and run 3 and 4.
+   (`dev/openapi-gen-pin.sh`), regenerate, and run 3 and 4.
 2. The open questions below are decided (license, names, OCaml bounds,
    the clone budget); what remains open is which further APIs to package.
 3. With the patch work merged: `dune build`, `dune test`, `dune build @doc`

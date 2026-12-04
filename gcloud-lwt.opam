@@ -46,8 +46,8 @@ build: [
 dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
 pin-depends: [
-  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#a8b2fe42ff018a6f5680ee78c1481700bfdd912b"]
-  ["openapi-lwt.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#a8b2fe42ff018a6f5680ee78c1481700bfdd912b"]
-  ["openapi-lwt-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#a8b2fe42ff018a6f5680ee78c1481700bfdd912b"]
-  ["openapi-lwt-cohttp.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#a8b2fe42ff018a6f5680ee78c1481700bfdd912b"]
+  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#f1b292b3d2458f60876d64f7004558ea0d05294e"]
+  ["openapi-lwt.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#f1b292b3d2458f60876d64f7004558ea0d05294e"]
+  ["openapi-lwt-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#f1b292b3d2458f60876d64f7004558ea0d05294e"]
+  ["openapi-lwt-cohttp.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#f1b292b3d2458f60876d64f7004558ea0d05294e"]
 ]

@@ -61,7 +61,8 @@ ln -s ../../openapi-gen vendor/openapi-gen
   `gcloud-api-<api>.<version>`) and an odoc index. Their stanzas in
   `dune-project`, between markers, are generated too.
 - `runtime/`: `Gcloud_runtime` (`gcloud.runtime`), `auth/` (`gcloud.auth`;
-  `service_account/`: `gcloud-auth-service-account`), `media/`
+  `service_account/`: `gcloud-auth-service-account`; `consent/`:
+  `gcloud-auth-consent`, the consent flow's listener), `media/`
   (`gcloud.media`), and the runners `lwt/`, `eio/`, `async/`
   (`Openapi_lwt.Make (Gcloud_runtime.Api)` and the like).
 - `services/<service>/`: the service layers (`gcloud-services.<service>`)
@@ -69,7 +70,9 @@ ln -s ../../openapi-gen vendor/openapi-gen
 - `test/`: offline tests, each in the most downstream package it links:
   `test/` (errors, credentials, URLs, time types), `auth/` (credentials
   against fakes of the token endpoints, metadata server, IAM Credentials,
-  STS), `io/` (pages, operations, retries against a fake API), `media/`
+  STS), `consent/` (the consent flow: PKCE, the client file, the
+  loopback listener against a simulated browser, the 0600 file), `io/`
+  (pages, operations, retries against a fake API), `media/`
   (uploads and downloads against a fake of Cloud Storage, with faults),
   `services/` (the layers against fakes); with Lwt, Eio and Async.
 - `checks/`: what needs the network (not run by `dune test`): `live/`
@@ -116,7 +119,7 @@ Each package builds alone, as opam builds it: `dune build -p PACKAGE
 job).
 
 OCaml 4.14 (`gcloud`, `gcloud-lwt`, `gcloud-auth-service-account`,
-`gcloud-gen`, `gcloud-services`, `gcloud-services-lwt`, the API packages;
+`gcloud-auth-consent`, `gcloud-gen`, `gcloud-services`, `gcloud-services-lwt`, the API packages;
 CI's `ocaml-4_14` job), in a 4.14 switch, without the Eio and Async
 packages: `dune build --build-dir _build_414 --only-packages LIST @install
 @runtest` (the checks' Lwt executables build the same way).

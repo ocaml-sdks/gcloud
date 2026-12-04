@@ -1,0 +1,9 @@
+; The consent flow offline: Gcloud_auth.Consent (pure) and
+; gcloud-auth-consent (the loopback listener against a browser simulated
+; in a thread, the 0600 file). Bounded: the listener's deadlines, socket
+; timeouts on the browser's side.
+
+(test
+ (name test_consent)
+ (package gcloud-auth-consent)
+ (libraries gcloud.auth gcloud-auth-consent threads.posix unix))

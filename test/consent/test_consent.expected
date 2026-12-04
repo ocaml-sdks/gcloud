@@ -1,0 +1,85 @@
+== SHA-256 (FIPS 180-4 examples) and PKCE (RFC 7636 B)
+empty: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+abc: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+448 bits: 248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1
+a x 1000000: cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0
+challenge: E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
+verifier: 43 chars, unreserved: true
+short random: Gcloud_auth.Consent: ~random gave 5 bytes, not 32
+Gcloud_auth_consent.random: 32 and 32 bytes, equal: false
+== client files
+desktop: client 123-abc.apps.googleusercontent.com, project proj
+v2 auth_uri, older token_uri: client 123-abc.apps.googleusercontent.com, project proj
+token_uri elsewhere: invalid credentials: OAuth client file: installed.token_uri is https://evil.example/token?key=REDACTED, not Google's (~trust_urls:true to accept the file; Google's endpoints are used anyway)
+token_uri elsewhere, trusted: client 123-abc.apps.googleusercontent.com, project proj
+auth_uri elsewhere: invalid credentials: OAuth client file: installed.auth_uri is https://accounts.google.com.evil.example/o/oauth2/auth, not Google's (~trust_urls:true to accept the file; Google's endpoints are used anyway)
+auth_uri over http: invalid credentials: OAuth client file: installed.auth_uri is http://accounts.google.com/o/oauth2/auth, not Google's (~trust_urls:true to accept the file; Google's endpoints are used anyway)
+web client: unsupported credentials: OAuth client file: a web application client ("web"); the consent flow of installed applications needs a Desktop app client ("installed")
+no secret: invalid credentials: OAuth client file: missing member "installed.client_secret"
+not a client file: invalid credentials: OAuth client file: no "installed" object (not a Desktop app client's file)
+not JSON: invalid credentials: OAuth client file: not JSON: Expected JSON value but found G
+another universe: invalid credentials: OAuth client file: universe_domain example.test, not the expected googleapis.com (to accept it: ~universe_domain:"example.test", or GOOGLE_CLOUD_UNIVERSE_DOMAIN=example.test)
+another universe, expected: unsupported credentials: user credentials in universe example.test (only googleapis.com is supported)
+caller in another universe: invalid credentials: OAuth client file: universe_domain googleapis.com, not the expected example.test (to accept it: ~universe_domain:"googleapis.com", or GOOGLE_CLOUD_UNIVERSE_DOMAIN=googleapis.com)
+== the authorization URL
+https://accounts.google.com/o/oauth2/v2/auth
+  client_id = 123-abc.apps.googleusercontent.com
+  redirect_uri = http://127.0.0.1:43210/
+  response_type = code
+  scope = https://www.googleapis.com/auth/gmail.readonly openid
+  state = JUpvlLneAyhNcpe84QYrUHWav-QJLlN4ncLnDDFWe6A
+  code_challenge = hrJKR8Xxz69H170ZiTLMRnIug2V1TKANJ5DXlZlGzMQ
+  code_challenge_method = S256
+  access_type = offline
+  login_hint = user@example.com
+  prompt = consent
+redirect URI: http://127.0.0.1:43210/
+two sessions, same state: false
+no scope: Gcloud_auth.Consent.start: no scope
+port 0: Gcloud_auth.Consent.start: a port in [1, 65535]
+constant random: Gcloud_auth.Consent.start: ~random gave the same bytes twice (not a random source)
+params setting state: Gcloud_auth.Consent.start: ~params sets state
+== requests to the listener
+the redirect: code, HTTP/1.1 200 OK
+percent-encoded code: code, HTTP/1.1 200 OK
+favicon: ignored, HTTP/1.1 404 Not Found
+another path with the state: ignored, HTTP/1.1 404 Not Found
+another host: ignored, HTTP/1.1 400 Bad Request
+localhost: ignored, HTTP/1.1 400 Bad Request
+no host: ignored, HTTP/1.1 400 Bad Request
+POST: ignored, HTTP/1.1 405 Method Not Allowed
+not HTTP: ignored, HTTP/1.1 405 Method Not Allowed
+no state: failed: invalid credentials: consent: the redirect has no state, HTTP/1.1 400 Bad Request
+another state: failed: invalid credentials: consent: the redirect's state is not this session's (a redirect of another authorization), HTTP/1.1 400 Bad Request
+the state cut short: failed: invalid credentials: consent: the redirect's state is not this session's (a redirect of another authorization), HTTP/1.1 400 Bad Request
+the state twice: failed: invalid credentials: consent: the redirect has several state parameters, HTTP/1.1 400 Bad Request
+the code twice: failed: invalid credentials: consent: the redirect has several code parameters, HTTP/1.1 400 Bad Request
+no code: failed: invalid credentials: consent: the redirect has no code, HTTP/1.1 400 Bad Request
+empty code: failed: invalid credentials: consent: the redirect has no code, HTTP/1.1 400 Bad Request
+access denied: failed: https://accounts.google.com/o/oauth2/v2/auth: HTTP 302 access_denied: the authorization was not granted, HTTP/1.1 400 Bad Request
+an error with a description: failed: https://accounts.google.com/o/oauth2/v2/auth: HTTP 302 invalid_scope: Some scope???[31m<script>, HTTP/1.1 400 Bad Request
+an error, another state: failed: invalid credentials: consent: the redirect's state is not this session's (a redirect of another authorization), HTTP/1.1 400 Bad Request
+an error without state: failed: invalid credentials: consent: the redirect has no state, HTTP/1.1 400 Bad Request
+== the listener
+  favicon: HTTP/1.1 404 Not Found
+  another host: HTTP/1.1 400 Bad Request
+  9000-byte header: HTTP/1.1 431 Request Header Fields Too Large
+  the redirect: HTTP/1.1 200 OK
+  idle connection: closed
+wait: a code
+error redirect: https://accounts.google.com/o/oauth2/v2/auth: HTTP 302 access_denied: the authorization was not granted
+nothing: no credentials: consent: no redirect reached the listener within 0.3s (within 2 s: true)
+idle only: no credentials: consent: no redirect reached the listener within 0.6s; the connection: closed
+3 requests elsewhere, at most 3: no credentials: consent: 3 requests reached the listener, none the redirect
+another port: Gcloud_auth_consent.wait: the session is for another port
+== the credential file
+saved over a 0644 file: mode 600
+loaded back: same: true
+of_string: same: true
+saved over a link: a link still: false, its target untouched: true, mode 600
+missing directory: an error
+files left: link.json other user.json
+== open_browser (refusals only: nothing is opened)
+Gcloud_auth_consent.open_browser: not an authorization URL of Google's
+Gcloud_auth_consent.open_browser: not an authorization URL of Google's
+Gcloud_auth_consent.open_browser: not a URL

@@ -571,7 +571,7 @@ module type S = sig
 
   val run_query_batch : ?read:read -> client -> Query.t -> batch io
   (** One request: a batch of results, maybe not all of them
-      ({!next_query}). *)
+      ({!Gcloud_datastore.next_query}). *)
 
   val run_query : ?read:read -> client -> Query.t -> entity_result list io
   (** All the results, held in memory: give the query a limit, or use
@@ -584,8 +584,8 @@ module type S = sig
     ('a -> entity_result -> 'a io) ->
     'a ->
     'a io
-  (** The results, a batch at a time ({!next_query}). Without [read] [At],
-      each batch reads the latest data. *)
+  (** The results, a batch at a time ({!Gcloud_datastore.next_query}).
+      Without [read] [At], each batch reads the latest data. *)
 
   val run_gql :
     ?read:read ->

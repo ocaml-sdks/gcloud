@@ -1,7 +1,7 @@
 (** Firestore with Eio ({!Gcloud_firestore}), in direct style: e.g.
     [Gcloud_firestore_eio.get client (Gcloud_firestore.doc users "alice")].
     Failures raise {!Gcloud_runtime.exception-Error}. Cancelling the fiber
-    running {!run_transaction} rolls the transaction back (a rollback
+    running {!Gcloud_firestore.S.run_transaction} rolls the transaction back (a rollback
     request, protected from the cancellation, with a timeout of 10 s). *)
 
 include

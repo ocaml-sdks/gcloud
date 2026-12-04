@@ -9,10 +9,10 @@
     raise [Invalid_argument] when built (the operations taking them fail with
     it, before any request).
 
-    {b References.} A {!database} is a project and a database id
-    ([(default)] or a named database); a {!collection} and a {!doc} are paths
+    {b References.} A {!type-database} is a project and a database id
+    ([(default)] or a named database); a {!type-collection} and a {!type-doc} are paths
     in it ([users], [users/alice], [users/alice/posts]). They are values,
-    built without I/O ({!collection}, {!doc}, {!subcollection}); {!S.database}
+    built without I/O ({!val-collection}, {!val-doc}, {!subcollection}); {!S.database}
     takes the client's project. Ids are checked as Firestore documents them:
     valid UTF-8, at most 1,500 bytes, no [/], not [.] nor [..], not
     [__.*__]. In URLs, document paths are percent-encoded but for unreserved
@@ -213,7 +213,7 @@ module Decode : sig
   val document : 'a fields -> document -> ('a, string) result
 
   val document_exn : 'a fields -> document -> 'a
-  (** Raises [Failure] with {!document}'s message. *)
+  (** Raises [Failure] with {!val-document}'s message. *)
 
   val fields : 'a fields -> (string * value) list -> ('a, string) result
   val value : 'a t -> value -> ('a, string) result
@@ -487,7 +487,7 @@ module type S = sig
   type client
 
   val database : ?project:string -> ?database:string -> client -> database io
-  (** The client's project ({!RUNNER.default_project}) unless [project]. *)
+  (** The client's project ({!Gcloud_firestore.RUNNER.default_project}) unless [project]. *)
 
   (** {1 Reading documents} *)
 
@@ -560,7 +560,7 @@ module type S = sig
     doc ->
     fields ->
     write_result io
-  (** Fails with [ALREADY_EXISTS] ({!is_already_exists}) if it exists. *)
+  (** Fails with [ALREADY_EXISTS] ({!Gcloud_firestore.is_already_exists}) if it exists. *)
 
   val set :
     ?merge:merge ->
@@ -577,7 +577,7 @@ module type S = sig
     (Field_path.t * change) list ->
     write_result io
   (** Fails with [NOT_FOUND] if it does not exist (unless [precondition]),
-      [FAILED_PRECONDITION] if an {!Update_time} does not hold. *)
+      [FAILED_PRECONDITION] if an {!Gcloud_firestore.Update_time} does not hold. *)
 
   val delete : ?precondition:precondition -> client -> doc -> unit io
 
@@ -614,7 +614,7 @@ module type S = sig
     'a io
   (** The results, [page_size] at a time (default 500): each page a query
       starting after the last document of the previous one
-      ({!Query.start_after_document}), so that only a page is held at a
+      ({!Gcloud_firestore.Query.start_after_document}), so that only a page is held at a
       time. Without [read_time], each page reads the latest data (a
       document changed in between may be skipped or seen twice: give a
       [read_time] for a snapshot, within the past hour). The query's own

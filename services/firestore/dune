@@ -1,0 +1,12 @@
+; Firestore over the generated API, written once over a runner
+; (Gcloud_firestore.Make); instances in lwt/, eio/, async/.
+
+(library
+ (name gcloud_firestore)
+ (public_name gcloud-services.firestore)
+ (libraries
+  gcloud.runtime
+  gcloud-api-firestore.v1
+  openapi-runtime
+  jsont
+  ptime))

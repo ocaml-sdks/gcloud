@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Hand-written layers over Google APIs for the common tasks"
 description:
-  "One library per service, as a functor over a runner: gcloud-services.storage (Cloud Storage), gcloud-services.pubsub, gcloud-services.secretmanager, gcloud-services.bigquery, gcloud-services.logging, and gcloud-services.logging-logs (a Logs reporter, where logs is installed). Instances: gcloud-services-lwt, gcloud-services-eio, gcloud-services-async."
+  "One library per service, as a functor over a runner: gcloud-services.storage (Cloud Storage), gcloud-services.pubsub, gcloud-services.secretmanager, gcloud-services.bigquery, gcloud-services.logging, gcloud-services.firestore, and gcloud-services.logging-logs (a Logs reporter, where logs is installed). Instances: gcloud-services-lwt, gcloud-services-eio, gcloud-services-async."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
@@ -13,6 +13,7 @@ depends: [
   "dune" {>= "3.18"}
   "gcloud" {= version}
   "gcloud-api-bigquery" {= version}
+  "gcloud-api-firestore" {= version}
   "gcloud-api-iamcredentials" {= version}
   "gcloud-api-logging" {= version}
   "gcloud-api-pubsub" {= version}

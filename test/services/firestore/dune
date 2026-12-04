@@ -1,0 +1,73 @@
+; Gcloud_firestore against an in-memory Firestore behind Fake_api
+; (test/io), with Lwt, Eio and Async: the same scenarios, the same output
+; (but for the cancellation, each runner's own); and the pure parts
+; (values, field paths, ids, queries and writes as sent), property-style
+; with a fixed seed.
+
+(library
+ (name fs_scenarios)
+ (modules fake_firestore scenarios)
+ (libraries
+  fake_api
+  gcloud.runtime
+  gcloud-services.firestore
+  gcloud-api-firestore.v1
+  jsont
+  jsont.bytesrw
+  ptime))
+
+(test
+ (name test_fs_pure)
+ (modules test_fs_pure)
+ (package gcloud-services)
+ (libraries
+  gcloud.runtime
+  gcloud-services.firestore
+  gcloud-api-firestore.v1
+  jsont
+  jsont.bytesrw
+  ptime))
+
+(test
+ (name test_fs_lwt)
+ (modules test_fs_lwt)
+ (package gcloud-services-lwt)
+ (libraries
+  fs_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services.firestore
+  gcloud-services-lwt.firestore
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(test
+ (name test_fs_eio)
+ (modules test_fs_eio)
+ (package gcloud-services-eio)
+ (libraries
+  fs_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-eio
+  gcloud-services.firestore
+  gcloud-services-eio.firestore
+  eio
+  eio_main))
+
+(test
+ (name test_fs_async)
+ (modules test_fs_async)
+ (package gcloud-services-async)
+ (libraries
+  fs_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-async
+  gcloud-services.firestore
+  gcloud-services-async.firestore
+  async_kernel
+  async_unix
+  core))

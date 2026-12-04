@@ -1,0 +1,9 @@
+(library
+ (name gcloud_firestore_eio)
+ (public_name gcloud-services-eio.firestore)
+ (libraries
+  gcloud-services.firestore
+  gcloud-api-firestore.v1
+  gcloud.runtime
+  gcloud-eio
+  eio))

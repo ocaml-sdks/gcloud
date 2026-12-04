@@ -4,8 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `78bc31d` (pinned; the branch
-`credentials-provider` needs openapi-gen `1f712be`, not pinned yet).
+`gcloud-services-async`. On openapi-gen `bb8f151` (pinned).
 
 ### The generated APIs
 

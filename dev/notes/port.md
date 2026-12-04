@@ -516,16 +516,14 @@ rebase onto `f9df174`, the Datastore layer, where marked "after"):
   the stricter base64). No resource left. `checks/workspace` built, not run
   (it needs the owner's consent).
 
-## Credentials providers (openapi-gen `1f712be`, branch `credentials-provider`)
+## Credentials providers (openapi-gen `bb8f151`, 2026-12-04)
 
-**Not pinned.** `1f712be` (openapi-gen branch `credentials`) is local to
-its maintainer and not on GitHub: this branch builds against a checkout of
-it at `vendor/openapi-gen`, not against the pinned `78bc31d`
-(`vendor/OPENAPI_GEN_VERSION`, the templates and opam files are
-unchanged). To pin once upstream pushes it: `dev/openapi-gen-pin.sh
-<commit>`, then the checks below again. Asked for by gcloud (the
-remarks above on `Client.with_auth` and client headers), as the
-validation of the API before upstream's 0.1.0.
+Asked for by gcloud (the remarks above on `Client.with_auth` and client
+headers), ported first against `1f712be` (openapi-gen branch
+`credentials`, then local to its maintainer, as the validation of the
+API before upstream's 0.1.0), then, after upstream acted on the findings
+below, pinned to `bb8f151` (branch `graphql-pacing`, on GitHub, to be
+upstream's `main`; `dev/openapi-gen-pin.sh`, `opam lint` passing).
 
 Upstream (`git log 78bc31d..1f712be`: 5 commits): `Client.make
 ?credentials`, a function `?rejected:(string * string) list -> unit ->
@@ -538,8 +536,16 @@ at once, whatever its method, once per call, outside the retry count
 redirect to another origin; `?credentials:false` on each call sends
 neither the static auth nor the provider's headers; `with_credentials`,
 `with_auth` dropping the provider. Generator: a schema named `Ptime` is
-`Ptime_`; `gen/gen-api.sh`: `api/`, `dune-project` and the opam files
-unchanged (checked).
+`Ptime_`. Then (`1f712be..bb8f151`, 4 commits): `Profile.path_encoder`
+and `Openapi_runtime.path_strict` (not used here: Firestore's
+`encode_path` would need `(default)` sent as `%28default%29` confirmed
+live first); `Profile.default` to start profiles from; `op.mutation`
+(`make ?mutation`) for pacing (gcloud builds no `op` record by hand:
+nothing broke); and, after this port, a provider giving the rejected
+headers back declines the renewal (the 401 stands, nothing resent, no
+`Retry` event), Lwt's provider under `Lwt.apply`, and documentation of
+findings 2, 4 and 6. `gen/gen-api.sh` twice at `1f712be`, `984186e` and
+`bb8f151`: `api/`, `dune-project` and the opam files unchanged.
 
 ### The design
 
@@ -554,11 +560,14 @@ unchanged (checked).
   each I/O (no runner dependency). `Auth.authorize` stays (public; for a
   request without a runner client), unused by the runners.
 - Clients of credentials (`of_credentials`, `default`) give it to
-  `R.Client.make ~credentials` with `Headers []`; `Auth.static`
-  credentials do not (`Auth.fixed_headers`: their headers as static
-  runner credentials), since a provider cannot decline the renewal and
-  the runner would resend the request with the same token
-  (`test/auth`'s "static token: requests: 1" would become 2).
+  `R.Client.make ~credentials` with `Headers []`, `Auth.static`
+  credentials included: after a 401 their provider gives the same
+  headers back, which declines the renewal (`test/auth` "static token":
+  one request). With `1f712be` the runner resent the request anyway
+  (finding 1), and the port gave static credentials no provider
+  (`Auth.fixed_headers`, removed with `bb8f151`). Likewise a renewal
+  that brings back the same token (a metadata server may): one API
+  request, the 401 as it was (`test/auth` "renewed to the same token").
 - `Client.make` (bearer token, API key, anonymous): the token and the
   quota project are the runner's static credentials,
   `Gcloud_runtime.runner_auth ?quota_project` (`Token t` without a quota
@@ -595,13 +604,14 @@ session request for provider and static clients). Differences:
 - A 401 with a provider: one resend inside the runner, at once, not
   counted as a retry; before, a second whole `run` with a fresh retry
   budget. Same count when the 401 comes first (1 + the policy's
-  retries); fewer attempts when retries came before it (openapi-gen
-  `checks`, below: 503, 503, 401, then 503 fails, 4 attempts; before, the
-  second run had 3 more). Token requests unchanged: one renewal for N
-  concurrent 401s (`test/auth` "all refused with 401 once": 1), and now
-  a late 401 (refused with a token renewed since) keeps the new token
-  (`test/auth` "401s, concurrent and late"; before, `invalidate` already
-  compared tokens, so the same).
+  retries); fewer attempts when retries came before it (experiment E5,
+  below: 503, 503, 401, then 503 fails, 4 attempts; before, the second
+  run had 3 more). Token requests unchanged: one renewal for N
+  concurrent 401s (`test/auth` "all refused with 401 once": 1), and a
+  late 401 (refused with a token renewed since) keeps the new token
+  (`test/auth` "401s, concurrent and late"; `invalidate` already
+  compared tokens). A renewal bringing back the rejected token: one API
+  request now (the runner declines), two before.
 - Log events (`~log`, `GCLOUD_LOG`): a 401 renewed is `Retry` after
   attempt 1 in 0 s, then `Request` attempt 2; before, `Failure` then a
   new `Request` attempt 1. For an `exchange`, the `Retry`'s error is the
@@ -646,10 +656,18 @@ session request for provider and static clients). Differences:
   cancellation does not; Async, a call given up (`with_timeout`) goes on
   and sends its request, nothing reaches a monitor. As the cache was.
 
-### Upstream findings (to pass on)
+### Upstream findings (passed on; their state at `bb8f151`)
 
 Reproductions: `gcloud-scratch/cred/exp/` (`exp_lwt.ml`, `exp_eio.ml`,
-`exp_async.ml`, against `1f712be` installed in a prefix):
+`exp_async.ml`, against `1f712be`, then `bb8f151`, installed in a
+prefix). At `bb8f151`: 1 and 3 fixed (E2: one request; E1: the Lwt
+promise fails with the exception), 2, 4 and 6 documented upstream (E3,
+E6 unchanged, as documented), 5 left for after 0.1.0 (gcloud keeps its
+`of_config` rebuild). gcloud and 4: token requests never go through a
+client: `Gcloud_lwt.http` (and Eio's, Async's) is the module-level
+`R.run`, with the module's own pacing state, and gcloud's `Api` has no
+pacing (`Pacing.none`), so a refresh cannot wait for a slot of the client
+whose request asked for it. The findings as first written:
 
 1. A provider cannot decline a renewal: with fixed credentials (a token
    that will not change), a 401 sends the request twice with the same

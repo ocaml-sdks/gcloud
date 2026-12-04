@@ -1,0 +1,40 @@
+; Live check of Gcloud_datastore (opt-in, not run by dune test): a named
+; Datastore-mode database gcloud-ocaml-check-* created and deleted (or the
+; one named by GCLOUD_CHECK_DATASTORE_DATABASE, kept), kinds
+; gcloud-ocaml-check-ds-* in it, deleted at the end. See scenario.ml.
+
+(library
+ (name ds_live_scenario)
+ (modules scenario)
+ (libraries
+  gcloud.runtime
+  gcloud-services.datastore
+  gcloud-api-datastore.v1
+  gcloud-api-firestore.v1
+  jsont.bytesrw
+  ptime))
+
+(executable
+ (name live_lwt)
+ (modules live_lwt)
+ (libraries
+  ds_live_scenario
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services.datastore
+  gcloud-services-lwt.datastore
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(executable
+ (name live_eio)
+ (modules live_eio)
+ (libraries
+  ds_live_scenario
+  gcloud.runtime
+  gcloud-eio
+  gcloud-services.datastore
+  gcloud-services-eio.datastore
+  eio
+  eio_main))

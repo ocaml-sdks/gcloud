@@ -252,6 +252,12 @@ union); a transaction is retried as a whole, after `ABORTED`.
   not, for such ids.
 - Names in answers carry the project id; references to another project
   or database are read as such (`doc_database`).
+- **Billing**: the free tier (a daily quota of 50,000 reads, 20,000
+  writes and 20,000 deletes, 1 GiB stored) applies to one database per
+  project ("Cloud Firestore allows exactly one free database per
+  project", quotas page); other databases, named ones included, are
+  billed from their first operation. Creating or deleting a database
+  costs nothing in itself.
 
 ## The generated layer
 

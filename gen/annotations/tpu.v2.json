@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of tpu:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of tpu:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.tpu.v2"
@@ -221,6 +221,9 @@
           "parent": {"class": "scalar"},
           "multisliceParams": {"class": "oneof", "oneof": "name_strategy"},
           "node": {"class": "message"}
+        },
+        "oneofs": {
+          "name_strategy": ["nodeId", "multisliceParams"]
         }
       },
       "Operation": {
@@ -231,6 +234,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "name": {"class": "scalar"},
           "metadata": {"class": "message", "wkt": "Any"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -256,6 +262,10 @@
           "name": {"class": "scalar"},
           "spot": {"class": "oneof", "oneof": "tier"},
           "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "resource": ["tpu"],
+          "tier": ["spot", "guaranteed"]
         }
       },
       "QueuedResourceState": {
@@ -271,6 +281,9 @@
           "suspendingData": {"class": "oneof", "oneof": "state_data"},
           "acceptedData": {"class": "oneof", "oneof": "state_data"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "state_data": ["creatingData", "acceptedData", "provisioningData", "failedData", "deletingData", "activeData", "suspendingData", "suspendedData"]
         }
       },
       "QueueingPolicy": {
@@ -281,6 +294,9 @@
           "validUntilTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "start_timing_constraints"},
           "validAfterTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "start_timing_constraints"},
           "validUntilDuration": {"class": "oneof", "wkt": "Duration", "oneof": "start_timing_constraints"}
+        },
+        "oneofs": {
+          "start_timing_constraints": ["validUntilDuration", "validUntilTime", "validAfterDuration", "validAfterTime", "validInterval"]
         }
       },
       "RuntimeVersion": {

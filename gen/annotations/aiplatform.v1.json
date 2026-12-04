@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of aiplatform:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of aiplatform:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.aiplatform.v1"
@@ -741,6 +741,9 @@
           "trainingConfig": {"class": "message"},
           "maxDataItemPercentage": {"class": "oneof", "oneof": "human_labeling_budget"},
           "maxDataItemCount": {"class": "oneof", "oneof": "human_labeling_budget"}
+        },
+        "oneofs": {
+          "human_labeling_budget": ["maxDataItemCount", "maxDataItemPercentage"]
         }
       },
       "GoogleCloudAiplatformV1AddContextArtifactsAndExecutionsRequest": {
@@ -873,7 +876,10 @@
           "pointwiseMetricResult": {"class": "oneof", "oneof": "aggregation_result"},
           "rougeMetricValue": {"class": "oneof", "oneof": "aggregation_result"}
         },
-        "unmatched": ["customCodeExecutionResult"]
+        "unmatched": ["customCodeExecutionResult"],
+        "oneofs": {
+          "aggregation_result": ["pointwiseMetricResult", "pairwiseMetricResult", "exactMatchMetricValue", "bleuMetricValue", "rougeMetricValue"]
+        }
       },
       "GoogleCloudAiplatformV1AllowedTeammates": {
         "message": null,
@@ -941,6 +947,9 @@
         "message": "google.cloud.aiplatform.v1.ApiAuth",
         "members": {
           "apiKeyConfig": {"class": "oneof", "oneof": "auth_config"}
+        },
+        "oneofs": {
+          "auth_config": ["apiKeyConfig"]
         }
       },
       "GoogleCloudAiplatformV1ApiAuthApiKeyConfig": {
@@ -1065,6 +1074,9 @@
           "vertexRagStore": {"class": "oneof", "oneof": "data_source"},
           "contents": {"class": "repeated"},
           "model": {"class": "message"}
+        },
+        "oneofs": {
+          "data_source": ["vertexRagStore"]
         }
       },
       "GoogleCloudAiplatformV1AugmentPromptRequestModel": {
@@ -1246,6 +1258,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "dataset": {"class": "oneof", "oneof": "result"},
           "request": {"class": "message"}
+        },
+        "oneofs": {
+          "result": ["error", "model", "dataset"]
         }
       },
       "GoogleCloudAiplatformV1BatchMigrateResourcesRequest": {
@@ -1301,6 +1316,9 @@
           "vertexMultimodalDatasetSource": {"class": "oneof", "oneof": "source"},
           "bigquerySource": {"class": "oneof", "oneof": "source"},
           "gcsSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["gcsSource", "bigquerySource", "vertexMultimodalDatasetSource"]
         }
       },
       "GoogleCloudAiplatformV1BatchPredictionJobInstanceConfig": {
@@ -1319,6 +1337,9 @@
           "predictionsFormat": {"class": "scalar"},
           "vertexMultimodalDatasetDestination": {"class": "oneof", "oneof": "destination"},
           "bigqueryDestination": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsDestination", "bigqueryDestination", "vertexMultimodalDatasetDestination"]
         }
       },
       "GoogleCloudAiplatformV1BatchPredictionJobOutputInfo": {
@@ -1328,6 +1349,9 @@
           "bigqueryOutputTable": {"class": "scalar"},
           "bigqueryOutputDataset": {"class": "oneof", "oneof": "output_location"},
           "vertexMultimodalDatasetName": {"class": "oneof", "oneof": "output_location"}
+        },
+        "oneofs": {
+          "output_location": ["gcsOutputDirectory", "bigqueryOutputDataset", "vertexMultimodalDatasetName"]
         }
       },
       "GoogleCloudAiplatformV1BatchReadFeatureValuesOperationMetadata": {
@@ -1345,6 +1369,9 @@
           "destination": {"class": "message"},
           "entityTypeSpecs": {"class": "repeated"},
           "passThroughFields": {"class": "repeated"}
+        },
+        "oneofs": {
+          "read_option": ["csvReadInstances", "bigqueryReadInstances"]
         }
       },
       "GoogleCloudAiplatformV1BatchReadFeatureValuesRequestEntityTypeSpec": {
@@ -1463,6 +1490,9 @@
           "toolConfig": {"class": "message"},
           "systemInstruction": {"class": "message"},
           "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "expiration": ["expireTime", "ttl"]
         }
       },
       "GoogleCloudAiplatformV1CachedContentUsageMetadata": {
@@ -1768,6 +1798,9 @@
           "sourceModel": {"class": "scalar"},
           "modelId": {"class": "oneof", "oneof": "destination_model"},
           "parentModel": {"class": "oneof", "oneof": "destination_model"}
+        },
+        "oneofs": {
+          "destination_model": ["modelId", "parentModel"]
         }
       },
       "GoogleCloudAiplatformV1CopyModelResponse": {
@@ -2060,12 +2093,18 @@
         "message": "google.cloud.aiplatform.v1.CustomOutput",
         "members": {
           "rawOutputs": {"class": "oneof", "oneof": "custom_output"}
+        },
+        "oneofs": {
+          "custom_output": ["rawOutputs"]
         }
       },
       "GoogleCloudAiplatformV1CustomOutputFormatConfig": {
         "message": "google.cloud.aiplatform.v1.CustomOutputFormatConfig",
         "members": {
           "returnRawOutput": {"class": "oneof", "oneof": "custom_output_format_config"}
+        },
+        "oneofs": {
+          "custom_output_format_config": ["returnRawOutput"]
         }
       },
       "GoogleCloudAiplatformV1DataAgentConfig": {
@@ -2186,6 +2225,9 @@
         "members": {
           "selectTimeRangeAndFeature": {"class": "oneof", "oneof": "DeleteOption"},
           "selectEntity": {"class": "oneof", "oneof": "DeleteOption"}
+        },
+        "oneofs": {
+          "DeleteOption": ["selectEntity", "selectTimeRangeAndFeature"]
         }
       },
       "GoogleCloudAiplatformV1DeleteFeatureValuesRequestSelectEntity": {
@@ -2207,6 +2249,9 @@
         "members": {
           "selectTimeRangeAndFeature": {"class": "oneof", "oneof": "response"},
           "selectEntity": {"class": "oneof", "oneof": "response"}
+        },
+        "oneofs": {
+          "response": ["selectEntity", "selectTimeRangeAndFeature"]
         }
       },
       "GoogleCloudAiplatformV1DeleteFeatureValuesResponseSelectEntity": {
@@ -2301,6 +2346,9 @@
           "deployConfig": {"class": "message"},
           "huggingFaceModelId": {"class": "oneof", "oneof": "artifacts"},
           "endpointConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "artifacts": ["publisherModelName", "huggingFaceModelId"]
         }
       },
       "GoogleCloudAiplatformV1DeployRequestDeployConfig": {
@@ -2404,7 +2452,10 @@
           "disableContainerLogging": {"class": "scalar"},
           "privateEndpoints": {"class": "message"}
         },
-        "unmatched": ["gdcConnectedModel"]
+        "unmatched": ["gdcConnectedModel"],
+        "oneofs": {
+          "prediction_resources": ["dedicatedResources", "automaticResources", "sharedResources"]
+        }
       },
       "GoogleCloudAiplatformV1DeployedModelRef": {
         "message": "google.cloud.aiplatform.v1.DeployedModelRef",
@@ -2583,6 +2634,9 @@
         "members": {
           "csvSource": {"class": "oneof", "oneof": "EntityIdsSource"},
           "entityIdField": {"class": "scalar"}
+        },
+        "oneofs": {
+          "EntityIdsSource": ["csvSource"]
         }
       },
       "GoogleCloudAiplatformV1EntityType": {
@@ -2674,7 +2728,10 @@
           "pairwiseSummarizationQualityInput": {"class": "oneof", "oneof": "metric_inputs"},
           "cometInput": {"class": "oneof", "oneof": "metric_inputs"}
         },
-        "unmatched": ["allowCrossRegionModel", "autoraterConfig", "instance", "metricSources", "metrics", "rubricBasedInstructionFollowingInput", "trajectoryAnyOrderMatchInput", "trajectoryExactMatchInput", "trajectoryInOrderMatchInput", "trajectoryPrecisionInput", "trajectoryRecallInput", "trajectorySingleToolUseInput"]
+        "unmatched": ["allowCrossRegionModel", "autoraterConfig", "instance", "metricSources", "metrics", "rubricBasedInstructionFollowingInput", "trajectoryAnyOrderMatchInput", "trajectoryExactMatchInput", "trajectoryInOrderMatchInput", "trajectoryPrecisionInput", "trajectoryRecallInput", "trajectorySingleToolUseInput"],
+        "oneofs": {
+          "metric_inputs": ["exactMatchInput", "bleuInput", "rougeInput", "fluencyInput", "coherenceInput", "safetyInput", "groundednessInput", "fulfillmentInput", "summarizationQualityInput", "pairwiseSummarizationQualityInput", "summarizationHelpfulnessInput", "summarizationVerbosityInput", "questionAnsweringQualityInput", "pairwiseQuestionAnsweringQualityInput", "questionAnsweringRelevanceInput", "questionAnsweringHelpfulnessInput", "questionAnsweringCorrectnessInput", "pointwiseMetricInput", "pairwiseMetricInput", "toolCallValidInput", "toolNameMatchInput", "toolParameterKeyMatchInput", "toolParameterKvMatchInput", "cometInput", "metricxInput"]
+        }
       },
       "GoogleCloudAiplatformV1EvaluateInstancesResponse": {
         "message": "google.cloud.aiplatform.v1.EvaluateInstancesResponse",
@@ -2706,7 +2763,10 @@
           "rougeResults": {"class": "oneof", "oneof": "evaluation_results"},
           "questionAnsweringHelpfulnessResult": {"class": "oneof", "oneof": "evaluation_results"}
         },
-        "unmatched": ["rubricBasedInstructionFollowingResult", "trajectoryAnyOrderMatchResults", "trajectoryExactMatchResults", "trajectoryInOrderMatchResults", "trajectoryPrecisionResults", "trajectoryRecallResults", "trajectorySingleToolUseResults"]
+        "unmatched": ["rubricBasedInstructionFollowingResult", "trajectoryAnyOrderMatchResults", "trajectoryExactMatchResults", "trajectoryInOrderMatchResults", "trajectoryPrecisionResults", "trajectoryRecallResults", "trajectorySingleToolUseResults"],
+        "oneofs": {
+          "evaluation_results": ["exactMatchResults", "bleuResults", "rougeResults", "fluencyResult", "coherenceResult", "safetyResult", "groundednessResult", "fulfillmentResult", "summarizationQualityResult", "pairwiseSummarizationQualityResult", "summarizationHelpfulnessResult", "summarizationVerbosityResult", "questionAnsweringQualityResult", "pairwiseQuestionAnsweringQualityResult", "questionAnsweringRelevanceResult", "questionAnsweringHelpfulnessResult", "questionAnsweringCorrectnessResult", "pointwiseMetricResult", "pairwiseMetricResult", "toolCallValidResults", "toolNameMatchResults", "toolParameterKeyMatchResults", "toolParameterKvMatchResults", "cometResult", "metricxResult"]
+        }
       },
       "GoogleCloudAiplatformV1EvaluatedAnnotation": {
         "message": "google.cloud.aiplatform.v1.EvaluatedAnnotation",
@@ -2742,6 +2802,9 @@
         "members": {
           "gcsSource": {"class": "oneof", "oneof": "source"},
           "bigquerySource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["gcsSource", "bigquerySource"]
         }
       },
       "GoogleCloudAiplatformV1EvaluationInstance": {
@@ -2976,6 +3039,10 @@
           "exampleGcsSource": {"class": "oneof", "oneof": "source"},
           "neighborCount": {"class": "scalar"},
           "presets": {"class": "oneof", "oneof": "config"}
+        },
+        "oneofs": {
+          "source": ["exampleGcsSource"],
+          "config": ["nearestNeighborSearchConfig", "presets"]
         }
       },
       "GoogleCloudAiplatformV1ExamplesExampleGcsSource": {
@@ -3119,6 +3186,9 @@
           "indexDisplayNameMapping": {"class": "oneof", "wkt": "Value", "oneof": "display_name_mapping"},
           "outputTensorName": {"class": "scalar"},
           "displayNameMappingKey": {"class": "oneof", "oneof": "display_name_mapping"}
+        },
+        "oneofs": {
+          "display_name_mapping": ["indexDisplayNameMapping", "displayNameMappingKey"]
         }
       },
       "GoogleCloudAiplatformV1ExplanationMetadataOverride": {
@@ -3142,6 +3212,9 @@
           "integratedGradientsAttribution": {"class": "oneof", "oneof": "method"},
           "topK": {"class": "scalar"},
           "examples": {"class": "oneof", "oneof": "method"}
+        },
+        "oneofs": {
+          "method": ["sampledShapleyAttribution", "integratedGradientsAttribution", "xraiAttribution", "examples"]
         }
       },
       "GoogleCloudAiplatformV1ExplanationSpec": {
@@ -3169,6 +3242,10 @@
           "exportUse": {"class": "enum", "zero": "EXPORT_USE_UNSPECIFIED"},
           "filterSplit": {"class": "oneof", "oneof": "split"},
           "annotationsFilter": {"class": "scalar"}
+        },
+        "oneofs": {
+          "destination": ["gcsDestination"],
+          "split": ["fractionSplit", "filterSplit"]
         }
       },
       "GoogleCloudAiplatformV1ExportDataOperationMetadata": {
@@ -3205,6 +3282,9 @@
           "destination": {"class": "message"},
           "fullExport": {"class": "oneof", "oneof": "mode"},
           "snapshotExport": {"class": "oneof", "oneof": "mode"}
+        },
+        "oneofs": {
+          "mode": ["snapshotExport", "fullExport"]
         }
       },
       "GoogleCloudAiplatformV1ExportFeatureValuesRequestFullExport": {
@@ -3334,7 +3414,10 @@
           "description": {"class": "scalar"},
           "createTime": {"class": "message", "wkt": "Timestamp"}
         },
-        "unmatched": ["serviceAccountEmail", "serviceAgentType"]
+        "unmatched": ["serviceAccountEmail", "serviceAgentType"],
+        "oneofs": {
+          "source": ["bigQuery"]
+        }
       },
       "GoogleCloudAiplatformV1FeatureGroupBigQuery": {
         "message": "google.cloud.aiplatform.v1.FeatureGroup.BigQuery",
@@ -3387,6 +3470,9 @@
           "etag": {"class": "scalar"},
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "storage_type": ["bigtable", "optimized"]
         }
       },
       "GoogleCloudAiplatformV1FeatureOnlineStoreBigtable": {
@@ -3454,6 +3540,9 @@
           "int64ArrayValue": {"class": "oneof", "oneof": "value"},
           "stringArrayValue": {"class": "oneof", "oneof": "value"},
           "doubleValue": {"class": "oneof", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["boolValue", "doubleValue", "int64Value", "stringValue", "boolArrayValue", "doubleArrayValue", "int64ArrayValue", "stringArrayValue", "bytesValue", "structValue"]
         }
       },
       "GoogleCloudAiplatformV1FeatureValueDestination": {
@@ -3462,6 +3551,9 @@
           "csvDestination": {"class": "oneof", "oneof": "destination"},
           "bigqueryDestination": {"class": "oneof", "oneof": "destination"},
           "tfrecordDestination": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["bigqueryDestination", "tfrecordDestination", "csvDestination"]
         }
       },
       "GoogleCloudAiplatformV1FeatureValueList": {
@@ -3495,6 +3587,9 @@
           "name": {"class": "scalar"},
           "optimizedConfig": {"class": "message"},
           "labels": {"class": "map"}
+        },
+        "oneofs": {
+          "source": ["bigQuerySource", "featureRegistrySource", "vertexRagSource"]
         }
       },
       "GoogleCloudAiplatformV1FeatureViewBigQuerySource": {
@@ -3515,6 +3610,9 @@
         "members": {
           "key": {"class": "oneof", "oneof": "key_oneof"},
           "compositeKey": {"class": "oneof", "oneof": "key_oneof"}
+        },
+        "oneofs": {
+          "key_oneof": ["key", "compositeKey"]
         }
       },
       "GoogleCloudAiplatformV1FeatureViewDataKeyCompositeKey": {
@@ -3541,6 +3639,9 @@
         "members": {
           "value": {"class": "oneof", "oneof": "data_oneof"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "data_oneof": ["value"]
         }
       },
       "GoogleCloudAiplatformV1FeatureViewDirectWriteResponse": {
@@ -3581,6 +3682,9 @@
           "distanceMeasureType": {"class": "enum", "zero": "DISTANCE_MEASURE_TYPE_UNSPECIFIED"},
           "embeddingDimension": {"class": "optional"},
           "embeddingColumn": {"class": "scalar"}
+        },
+        "oneofs": {
+          "algorithm_config": ["treeAhConfig", "bruteForceConfig"]
         }
       },
       "GoogleCloudAiplatformV1FeatureViewIndexConfigTreeAHConfig": {
@@ -3673,6 +3777,9 @@
         "message": "google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig",
         "members": {
           "value": {"class": "oneof", "oneof": "threshold"}
+        },
+        "oneofs": {
+          "threshold": ["value"]
         }
       },
       "GoogleCloudAiplatformV1FeaturestoreOnlineServingConfig": {
@@ -3703,6 +3810,9 @@
           "dataKey": {"class": "message"},
           "protoStruct": {"class": "oneof", "wkt": "Struct", "oneof": "format"},
           "keyValues": {"class": "oneof", "oneof": "format"}
+        },
+        "oneofs": {
+          "format": ["keyValues", "protoStruct"]
         }
       },
       "GoogleCloudAiplatformV1FetchFeatureValuesResponseFeatureNameValuePairList": {
@@ -3716,6 +3826,9 @@
         "members": {
           "value": {"class": "oneof", "oneof": "data"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "data": ["value"]
         }
       },
       "GoogleCloudAiplatformV1FetchPredictOperationRequest": {
@@ -3762,6 +3875,9 @@
           "fractionLeafNodesToSearchOverride": {"class": "scalar"},
           "neighborCount": {"class": "scalar"},
           "datapoint": {"class": "message"}
+        },
+        "oneofs": {
+          "ranking": ["rrf"]
         }
       },
       "GoogleCloudAiplatformV1FindNeighborsRequestQueryRRF": {
@@ -3914,6 +4030,9 @@
         "members": {
           "inlineData": {"class": "oneof", "oneof": "data"},
           "fileData": {"class": "oneof", "oneof": "data"}
+        },
+        "oneofs": {
+          "data": ["inlineData", "fileData"]
         }
       },
       "GoogleCloudAiplatformV1GatewayConfig": {
@@ -4068,6 +4187,9 @@
           "taskDescription": {"class": "oneof", "oneof": "strategy"},
           "count": {"class": "scalar"},
           "examples": {"class": "repeated"}
+        },
+        "oneofs": {
+          "strategy": ["taskDescription"]
         }
       },
       "GoogleCloudAiplatformV1GenerateSyntheticDataResponse": {
@@ -4124,6 +4246,9 @@
         "members": {
           "autoMode": {"class": "oneof", "oneof": "routing_config"},
           "manualMode": {"class": "oneof", "oneof": "routing_config"}
+        },
+        "oneofs": {
+          "routing_config": ["autoMode", "manualMode"]
         }
       },
       "GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode": {
@@ -4225,7 +4350,10 @@
           "retrievedContext": {"class": "oneof", "oneof": "chunk_type"},
           "maps": {"class": "oneof", "oneof": "chunk_type"}
         },
-        "unmatched": ["image"]
+        "unmatched": ["image"],
+        "oneofs": {
+          "chunk_type": ["web", "retrievedContext", "maps"]
+        }
       },
       "GoogleCloudAiplatformV1GroundingChunkImage": {
         "message": null,
@@ -4272,6 +4400,9 @@
           "uri": {"class": "optional"},
           "title": {"class": "optional"},
           "ragChunk": {"class": "oneof", "oneof": "context_details"}
+        },
+        "oneofs": {
+          "context_details": ["ragChunk"]
         }
       },
       "GoogleCloudAiplatformV1GroundingChunkWeb": {
@@ -4369,6 +4500,9 @@
           "gcsSource": {"class": "oneof", "oneof": "source"},
           "annotationLabels": {"class": "map"},
           "dataItemLabels": {"class": "map"}
+        },
+        "oneofs": {
+          "source": ["gcsSource"]
         }
       },
       "GoogleCloudAiplatformV1ImportDataOperationMetadata": {
@@ -4436,6 +4570,10 @@
           "disableIngestionAnalysis": {"class": "scalar"},
           "featureTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "feature_time_source"},
           "bigquerySource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["avroSource", "bigquerySource", "csvSource"],
+          "feature_time_source": ["featureTimeField", "featureTime"]
         }
       },
       "GoogleCloudAiplatformV1ImportFeatureValuesRequestFeatureSpec": {
@@ -4476,6 +4614,11 @@
           "importResultBigquerySink": {"class": "oneof", "oneof": "import_result_sink"},
           "partialFailureGcsSink": {"class": "oneof", "oneof": "partial_failure_sink"},
           "googleDriveSource": {"class": "oneof", "oneof": "import_source"}
+        },
+        "oneofs": {
+          "import_source": ["gcsSource", "googleDriveSource", "slackSource", "jiraSource", "sharePointSources"],
+          "partial_failure_sink": ["partialFailureGcsSink", "partialFailureBigquerySink"],
+          "import_result_sink": ["importResultGcsSink", "importResultBigquerySink"]
         }
       },
       "GoogleCloudAiplatformV1ImportRagFilesRequest": {
@@ -4530,6 +4673,9 @@
           "namespace": {"class": "scalar"},
           "valueDouble": {"class": "oneof", "oneof": "Value"},
           "valueFloat": {"class": "oneof", "oneof": "Value"}
+        },
+        "oneofs": {
+          "Value": ["valueInt", "valueFloat", "valueDouble"]
         }
       },
       "GoogleCloudAiplatformV1IndexDatapointRestriction": {
@@ -4611,6 +4757,10 @@
           "annotationSchemaUri": {"class": "scalar"},
           "timestampSplit": {"class": "oneof", "oneof": "split"},
           "annotationsFilter": {"class": "scalar"}
+        },
+        "oneofs": {
+          "split": ["fractionSplit", "filterSplit", "predefinedSplit", "timestampSplit", "stratifiedSplit"],
+          "destination": ["gcsDestination", "bigqueryDestination"]
         }
       },
       "GoogleCloudAiplatformV1Int64Array": {
@@ -4669,7 +4819,10 @@
           "systemInstruction": {"class": "optional"},
           "metricPromptTemplate": {"class": "optional"}
         },
-        "unmatched": ["resultParserConfig", "rubricGenerationSpec"]
+        "unmatched": ["resultParserConfig", "rubricGenerationSpec"],
+        "oneofs": {
+          "rubrics_source": ["rubricGroupKey", "predefinedRubricGenerationSpec"]
+        }
       },
       "GoogleCloudAiplatformV1LargeModelReference": {
         "message": "google.cloud.aiplatform.v1.LargeModelReference",
@@ -5363,7 +5516,10 @@
           "pointwiseMetricSpec": {"class": "oneof", "oneof": "metric_spec"},
           "exactMatchSpec": {"class": "oneof", "oneof": "metric_spec"}
         },
-        "unmatched": ["customCodeExecutionSpec", "metadata"]
+        "unmatched": ["customCodeExecutionSpec", "metadata"],
+        "oneofs": {
+          "metric_spec": ["predefinedMetricSpec", "computationBasedMetricSpec", "llmBasedMetricSpec", "pointwiseMetricSpec", "pairwiseMetricSpec", "exactMatchSpec", "bleuSpec", "rougeSpec"]
+        }
       },
       "GoogleCloudAiplatformV1MetricMetadata": {
         "message": null,
@@ -5424,6 +5580,9 @@
           "mlEngineModelVersion": {"class": "oneof", "oneof": "resource"},
           "dataLabelingDataset": {"class": "oneof", "oneof": "resource"},
           "automlDataset": {"class": "oneof", "oneof": "resource"}
+        },
+        "oneofs": {
+          "resource": ["mlEngineModelVersion", "automlModel", "automlDataset", "dataLabelingDataset"]
         }
       },
       "GoogleCloudAiplatformV1MigratableResourceAutomlDataset": {
@@ -5469,6 +5628,9 @@
           "migrateMlEngineModelVersionConfig": {"class": "oneof", "oneof": "request"},
           "migrateAutomlModelConfig": {"class": "oneof", "oneof": "request"},
           "migrateDataLabelingDatasetConfig": {"class": "oneof", "oneof": "request"}
+        },
+        "oneofs": {
+          "request": ["migrateMlEngineModelVersionConfig", "migrateAutomlModelConfig", "migrateAutomlDatasetConfig", "migrateDataLabelingDatasetConfig"]
         }
       },
       "GoogleCloudAiplatformV1MigrateResourceRequestMigrateAutomlDatasetConfig": {
@@ -5513,6 +5675,9 @@
           "migratableResource": {"class": "message"},
           "model": {"class": "oneof", "oneof": "migrated_resource"},
           "dataset": {"class": "oneof", "oneof": "migrated_resource"}
+        },
+        "oneofs": {
+          "migrated_resource": ["dataset", "model"]
         }
       },
       "GoogleCloudAiplatformV1ModalityTokenCount": {
@@ -5574,6 +5739,9 @@
         "members": {
           "genieSource": {"class": "oneof", "oneof": "source"},
           "modelGardenSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["modelGardenSource", "genieSource"]
         }
       },
       "GoogleCloudAiplatformV1ModelContainerSpec": {
@@ -5727,6 +5895,9 @@
           "value": {"class": "oneof", "oneof": "kind"},
           "range": {"class": "oneof", "oneof": "kind"},
           "allValues": {"class": "oneof", "wrapper": "BoolValue", "oneof": "kind"}
+        },
+        "oneofs": {
+          "kind": ["value", "range", "allValues"]
         }
       },
       "GoogleCloudAiplatformV1ModelEvaluationSliceSliceSliceSpecValue": {
@@ -5734,6 +5905,9 @@
         "members": {
           "floatValue": {"class": "oneof", "oneof": "kind"},
           "stringValue": {"class": "oneof", "oneof": "kind"}
+        },
+        "oneofs": {
+          "kind": ["stringValue", "floatValue"]
         }
       },
       "GoogleCloudAiplatformV1ModelExplanation": {
@@ -5763,6 +5937,9 @@
           "notificationChannels": {"class": "repeated"},
           "emailAlertConfig": {"class": "oneof", "oneof": "alert"},
           "enableLogging": {"class": "scalar"}
+        },
+        "oneofs": {
+          "alert": ["emailAlertConfig"]
         }
       },
       "GoogleCloudAiplatformV1ModelMonitoringAlertConfigEmailAlertConfig": {
@@ -5793,6 +5970,9 @@
           "gcs": {"class": "oneof", "oneof": "destination"},
           "predictionFormat": {"class": "enum", "zero": "PREDICTION_FORMAT_UNSPECIFIED"},
           "bigquery": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcs", "bigquery"]
         }
       },
       "GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigPredictionDriftDetectionConfig": {
@@ -5812,6 +5992,9 @@
           "dataset": {"class": "oneof", "oneof": "data_source"},
           "targetField": {"class": "scalar"},
           "loggingSamplingStrategy": {"class": "message"}
+        },
+        "oneofs": {
+          "data_source": ["dataset", "gcsSource", "bigquerySource"]
         }
       },
       "GoogleCloudAiplatformV1ModelMonitoringObjectiveConfigTrainingPredictionSkewDetectionConfig": {
@@ -5935,6 +6118,9 @@
         "message": "google.cloud.aiplatform.v1.NasJobOutput",
         "members": {
           "multiTrialJobOutput": {"class": "oneof", "oneof": "output"}
+        },
+        "oneofs": {
+          "output": ["multiTrialJobOutput"]
         }
       },
       "GoogleCloudAiplatformV1NasJobOutputMultiTrialJobOutput": {
@@ -5950,6 +6136,9 @@
           "resumeNasJobId": {"class": "scalar"},
           "multiTrialAlgorithmSpec": {"class": "oneof", "oneof": "nas_algorithm_spec"},
           "searchSpaceSpec": {"class": "scalar"}
+        },
+        "oneofs": {
+          "nas_algorithm_spec": ["multiTrialAlgorithmSpec"]
         }
       },
       "GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpec": {
@@ -6014,6 +6203,9 @@
           "numericFilters": {"class": "repeated"},
           "perCrowdingAttributeNeighborCount": {"class": "scalar"},
           "embedding": {"class": "oneof", "oneof": "instance"}
+        },
+        "oneofs": {
+          "instance": ["entityId", "embedding"]
         }
       },
       "GoogleCloudAiplatformV1NearestNeighborQueryEmbedding": {
@@ -6030,6 +6222,9 @@
           "op": {"class": "optional", "zero": "OPERATOR_UNSPECIFIED"},
           "valueFloat": {"class": "oneof", "oneof": "Value"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "Value": ["valueInt", "valueFloat", "valueDouble"]
         }
       },
       "GoogleCloudAiplatformV1NearestNeighborQueryParameters": {
@@ -6142,6 +6337,13 @@
           "gcsOutputUri": {"class": "oneof", "oneof": "execution_sink"},
           "directNotebookSource": {"class": "oneof", "oneof": "notebook_source"},
           "workbenchRuntime": {"class": "oneof", "oneof": "runtime_environment"}
+        },
+        "oneofs": {
+          "notebook_source": ["dataformRepositorySource", "gcsNotebookSource", "directNotebookSource"],
+          "environment_spec": ["notebookRuntimeTemplateResourceName", "customEnvironmentSpec"],
+          "execution_sink": ["gcsOutputUri"],
+          "execution_identity": ["executionUser", "serviceAccount"],
+          "runtime_environment": ["workbenchRuntime"]
         }
       },
       "GoogleCloudAiplatformV1NotebookExecutionJobCustomEnvironmentSpec": {
@@ -6270,6 +6472,9 @@
           "env": {"class": "repeated"},
           "postStartupScriptConfig": {"class": "message"},
           "colabImage": {"class": "oneof", "oneof": "runtime_image"}
+        },
+        "oneofs": {
+          "runtime_image": ["colabImage"]
         }
       },
       "GoogleCloudAiplatformV1ObservabilityConfig": {
@@ -6332,6 +6537,9 @@
         "message": "google.cloud.aiplatform.v1.OutputConfig",
         "members": {
           "gcsDestination": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsDestination"]
         }
       },
       "GoogleCloudAiplatformV1OutputFieldSpec": {
@@ -6346,6 +6554,9 @@
         "message": "google.cloud.aiplatform.v1.OutputInfo",
         "members": {
           "gcsOutputDirectory": {"class": "oneof", "oneof": "output_location"}
+        },
+        "oneofs": {
+          "output_location": ["gcsOutputDirectory"]
         }
       },
       "GoogleCloudAiplatformV1PSCAutomationConfig": {
@@ -6371,6 +6582,9 @@
         "members": {
           "contentMapInstance": {"class": "oneof", "oneof": "instance"},
           "jsonInstance": {"class": "oneof", "oneof": "instance"}
+        },
+        "oneofs": {
+          "instance": ["jsonInstance", "contentMapInstance"]
         }
       },
       "GoogleCloudAiplatformV1PairwiseMetricResult": {
@@ -6470,12 +6684,19 @@
           "inlineData": {"class": "oneof", "oneof": "data"},
           "mediaResolution": {"class": "message"}
         },
-        "unmatched": ["audioTranscription", "speechMetadata", "toolCall", "toolResponse"]
+        "unmatched": ["audioTranscription", "speechMetadata", "toolCall", "toolResponse"],
+        "oneofs": {
+          "data": ["text", "inlineData", "fileData", "functionCall", "functionResponse", "executableCode", "codeExecutionResult"],
+          "metadata": ["videoMetadata"]
+        }
       },
       "GoogleCloudAiplatformV1PartMediaResolution": {
         "message": "google.cloud.aiplatform.v1.Part.MediaResolution",
         "members": {
           "level": {"class": "oneof", "oneof": "value", "zero": "MEDIA_RESOLUTION_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "value": ["level"]
         }
       },
       "GoogleCloudAiplatformV1PartToolCall": {
@@ -6495,6 +6716,9 @@
           "stringValue": {"class": "oneof", "oneof": "delta"},
           "willContinue": {"class": "scalar"},
           "numberValue": {"class": "oneof", "oneof": "delta"}
+        },
+        "oneofs": {
+          "delta": ["nullValue", "numberValue", "stringValue", "boolValue"]
         }
       },
       "GoogleCloudAiplatformV1PersistentDiskSpec": {
@@ -6577,6 +6801,9 @@
         "message": "google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig.InputArtifact",
         "members": {
           "artifactId": {"class": "oneof", "oneof": "kind"}
+        },
+        "oneofs": {
+          "kind": ["artifactId"]
         }
       },
       "GoogleCloudAiplatformV1PipelineTaskDetail": {
@@ -6617,6 +6844,9 @@
         "members": {
           "containerDetail": {"class": "oneof", "oneof": "details"},
           "customJobDetail": {"class": "oneof", "oneof": "details"}
+        },
+        "oneofs": {
+          "details": ["containerDetail", "customJobDetail"]
         }
       },
       "GoogleCloudAiplatformV1PipelineTaskExecutorDetailContainerDetail": {
@@ -6653,6 +6883,9 @@
         "members": {
           "contentMapInstance": {"class": "oneof", "oneof": "instance"},
           "jsonInstance": {"class": "oneof", "oneof": "instance"}
+        },
+        "oneofs": {
+          "instance": ["jsonInstance", "contentMapInstance"]
         }
       },
       "GoogleCloudAiplatformV1PointwiseMetricResult": {
@@ -6804,6 +7037,9 @@
           "periodSeconds": {"class": "scalar"},
           "exec": {"class": "oneof", "oneof": "probe_type"},
           "grpc": {"class": "oneof", "oneof": "probe_type"}
+        },
+        "oneofs": {
+          "probe_type": ["exec", "httpGet", "grpc", "tcpSocket"]
         }
       },
       "GoogleCloudAiplatformV1ProbeExecAction": {
@@ -6905,6 +7141,9 @@
           "automaticResources": {"class": "oneof", "oneof": "prediction_resources"},
           "title": {"class": "scalar"},
           "largeModelReference": {"class": "message"}
+        },
+        "oneofs": {
+          "prediction_resources": ["dedicatedResources", "automaticResources", "sharedResources"]
         }
       },
       "GoogleCloudAiplatformV1PublisherModelCallToActionDeployDeployMetadata": {
@@ -6968,6 +7207,9 @@
           "uri": {"class": "oneof", "oneof": "reference"},
           "resourceName": {"class": "oneof", "oneof": "reference"},
           "description": {"class": "oneof", "oneof": "reference"}
+        },
+        "oneofs": {
+          "reference": ["uri", "resourceName", "useCase", "description"]
         }
       },
       "GoogleCloudAiplatformV1PurgeArtifactsMetadata": {
@@ -7235,12 +7477,18 @@
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "corpusStatus": {"class": "message"}
         },
-        "unmatched": ["satisfiesPzi", "satisfiesPzs"]
+        "unmatched": ["satisfiesPzi", "satisfiesPzs"],
+        "oneofs": {
+          "backend_config": ["vectorDbConfig", "vertexAiSearchConfig"]
+        }
       },
       "GoogleCloudAiplatformV1RagEmbeddingModelConfig": {
         "message": "google.cloud.aiplatform.v1.RagEmbeddingModelConfig",
         "members": {
           "vertexPredictionEndpoint": {"class": "oneof", "oneof": "model_config"}
+        },
+        "oneofs": {
+          "model_config": ["vertexPredictionEndpoint"]
         }
       },
       "GoogleCloudAiplatformV1RagEmbeddingModelConfigVertexPredictionEndpoint": {
@@ -7274,12 +7522,18 @@
           "displayName": {"class": "scalar"},
           "name": {"class": "scalar"}
         },
-        "unmatched": ["userMetadata"]
+        "unmatched": ["userMetadata"],
+        "oneofs": {
+          "rag_file_source": ["gcsSource", "googleDriveSource", "directUploadSource", "slackSource", "jiraSource", "sharePointSources"]
+        }
       },
       "GoogleCloudAiplatformV1RagFileChunkingConfig": {
         "message": "google.cloud.aiplatform.v1.RagFileChunkingConfig",
         "members": {
           "fixedLengthChunking": {"class": "oneof", "oneof": "chunking_config"}
+        },
+        "oneofs": {
+          "chunking_config": ["fixedLengthChunking"]
         }
       },
       "GoogleCloudAiplatformV1RagFileChunkingConfigFixedLengthChunking": {
@@ -7294,6 +7548,9 @@
         "members": {
           "llmParser": {"class": "oneof", "oneof": "parser"},
           "layoutParser": {"class": "oneof", "oneof": "parser"}
+        },
+        "oneofs": {
+          "parser": ["layoutParser", "llmParser"]
         }
       },
       "GoogleCloudAiplatformV1RagFileParsingConfigLayoutParser": {
@@ -7324,7 +7581,10 @@
           "basic": {"class": "oneof", "oneof": "tier"},
           "scaled": {"class": "oneof", "oneof": "tier"}
         },
-        "unmatched": ["serverless", "spanner"]
+        "unmatched": ["serverless", "spanner"],
+        "oneofs": {
+          "tier": ["scaled", "basic", "unprovisioned"]
+        }
       },
       "GoogleCloudAiplatformV1RagManagedDbConfigSpanner": {
         "message": null,
@@ -7335,6 +7595,9 @@
         "members": {
           "ragRetrievalConfig": {"class": "message"},
           "text": {"class": "oneof", "oneof": "query"}
+        },
+        "oneofs": {
+          "query": ["text"]
         }
       },
       "GoogleCloudAiplatformV1RagRetrievalConfig": {
@@ -7351,6 +7614,9 @@
           "vectorSimilarityThreshold": {"class": "oneof", "oneof": "vector_db_threshold"},
           "metadataFilter": {"class": "scalar"},
           "vectorDistanceThreshold": {"class": "oneof", "oneof": "vector_db_threshold"}
+        },
+        "oneofs": {
+          "vector_db_threshold": ["vectorDistanceThreshold", "vectorSimilarityThreshold"]
         }
       },
       "GoogleCloudAiplatformV1RagRetrievalConfigRanking": {
@@ -7358,6 +7624,9 @@
         "members": {
           "rankService": {"class": "oneof", "oneof": "ranking_config"},
           "llmRanker": {"class": "oneof", "oneof": "ranking_config"}
+        },
+        "oneofs": {
+          "ranking_config": ["rankService", "llmRanker"]
         }
       },
       "GoogleCloudAiplatformV1RagRetrievalConfigRankingLlmRanker": {
@@ -7380,6 +7649,9 @@
           "pinecone": {"class": "oneof", "oneof": "vector_db"},
           "ragEmbeddingModelConfig": {"class": "message"},
           "vertexVectorSearch": {"class": "oneof", "oneof": "vector_db"}
+        },
+        "oneofs": {
+          "vector_db": ["ragManagedDb", "pinecone", "vertexVectorSearch"]
         }
       },
       "GoogleCloudAiplatformV1RagVectorDbConfigPinecone": {
@@ -7393,6 +7665,9 @@
         "members": {
           "knn": {"class": "oneof", "oneof": "retrieval_strategy"},
           "ann": {"class": "oneof", "oneof": "retrieval_strategy"}
+        },
+        "oneofs": {
+          "retrieval_strategy": ["knn", "ann"]
         }
       },
       "GoogleCloudAiplatformV1RagVectorDbConfigRagManagedDbANN": {
@@ -7475,6 +7750,9 @@
         "members": {
           "value": {"class": "oneof", "oneof": "data"},
           "values": {"class": "oneof", "oneof": "data"}
+        },
+        "oneofs": {
+          "data": ["value", "values"]
         }
       },
       "GoogleCloudAiplatformV1ReadFeatureValuesResponseFeatureDescriptor": {
@@ -7592,7 +7870,10 @@
           "packageSpec": {"class": "message"},
           "identityType": {"class": "enum", "zero": "IDENTITY_TYPE_UNSPECIFIED"}
         },
-        "unmatched": ["effectiveIdentity"]
+        "unmatched": ["effectiveIdentity"],
+        "oneofs": {
+          "deployment_source": ["sourceCodeSpec", "containerSpec"]
+        }
       },
       "GoogleCloudAiplatformV1ReasoningEngineSpecBuildSpec": {
         "message": "google.cloud.aiplatform.v1.ReasoningEngineSpec.BuildSpec",
@@ -7651,7 +7932,11 @@
           "developerConnectSource": {"class": "oneof", "oneof": "source"},
           "gitSource": {"class": "oneof", "oneof": "source"}
         },
-        "unmatched": ["agentConfigSource"]
+        "unmatched": ["agentConfigSource"],
+        "oneofs": {
+          "source": ["inlineSource", "developerConnectSource", "gitSource"],
+          "language_spec": ["pythonSpec", "imageSpec"]
+        }
       },
       "GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecAgentConfigSource": {
         "message": null,
@@ -7807,7 +8092,10 @@
           "vertexRagStore": {"class": "oneof", "oneof": "source"},
           "vertexAiSearch": {"class": "oneof", "oneof": "source"}
         },
-        "unmatched": ["externalApi"]
+        "unmatched": ["externalApi"],
+        "oneofs": {
+          "source": ["vertexAiSearch", "vertexRagStore"]
+        }
       },
       "GoogleCloudAiplatformV1RetrievalConfig": {
         "message": "google.cloud.aiplatform.v1.RetrievalConfig",
@@ -7827,6 +8115,9 @@
         "members": {
           "vertexRagStore": {"class": "oneof", "oneof": "data_source"},
           "query": {"class": "message"}
+        },
+        "oneofs": {
+          "data_source": ["vertexRagStore"]
         }
       },
       "GoogleCloudAiplatformV1RetrieveContextsRequestVertexRagStore": {
@@ -8000,6 +8291,10 @@
           "initialBatchSamplePercentage": {"class": "oneof", "oneof": "initial_batch_sample_size"},
           "followingBatchSamplePercentage": {"class": "oneof", "oneof": "following_batch_sample_size"},
           "sampleStrategy": {"class": "enum", "zero": "SAMPLE_STRATEGY_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "initial_batch_sample_size": ["initialBatchSamplePercentage"],
+          "following_batch_sample_size": ["followingBatchSamplePercentage"]
         }
       },
       "GoogleCloudAiplatformV1SampledShapleyAttribution": {
@@ -8116,6 +8411,10 @@
           "maxConcurrentRunCount": {"class": "scalar"},
           "maxConcurrentActiveRunCount": {"class": "scalar"},
           "lastResumeTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "time_specification": ["cron"],
+          "request": ["createPipelineJobRequest", "createNotebookExecutionJobRequest"]
         }
       },
       "GoogleCloudAiplatformV1ScheduleRunResponse": {
@@ -8817,6 +9116,9 @@
           "predictionType": {"class": "scalar"},
           "optimizationObjective": {"class": "scalar"},
           "additionalExperiments": {"class": "repeated"}
+        },
+        "oneofs": {
+          "additional_optimization_objective_config": ["optimizationObjectiveRecallValue", "optimizationObjectivePrecisionValue"]
         }
       },
       "GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformation": {
@@ -8830,6 +9132,9 @@
           "repeatedNumeric": {"class": "oneof", "oneof": "transformation_detail"},
           "timestamp": {"class": "oneof", "oneof": "transformation_detail"},
           "repeatedCategorical": {"class": "oneof", "oneof": "transformation_detail"}
+        },
+        "oneofs": {
+          "transformation_detail": ["auto", "numeric", "categorical", "timestamp", "text", "repeatedNumeric", "repeatedCategorical", "repeatedText"]
         }
       },
       "GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationAutoTransformation": {
@@ -9245,6 +9550,9 @@
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "displayName": {"class": "scalar"},
           "userId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "expiration": ["expireTime", "ttl"]
         }
       },
       "GoogleCloudAiplatformV1SessionEvent": {
@@ -9288,6 +9596,10 @@
           "clientSecret": {"class": "message"},
           "fileId": {"class": "scalar"},
           "tenantId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "folder_source": ["sharepointFolderPath", "sharepointFolderId"],
+          "drive_source": ["driveName", "driveId"]
         }
       },
       "GoogleCloudAiplatformV1ShieldedVmConfig": {
@@ -9323,6 +9635,9 @@
           "featureNoiseSigma": {"class": "oneof", "oneof": "GradientNoiseSigma"},
           "noisySampleCount": {"class": "scalar"},
           "noiseSigma": {"class": "oneof", "oneof": "GradientNoiseSigma"}
+        },
+        "oneofs": {
+          "GradientNoiseSigma": ["noiseSigma", "featureNoiseSigma"]
         }
       },
       "GoogleCloudAiplatformV1SpeakerVoiceConfig": {
@@ -9349,6 +9664,9 @@
           "ngramSpeculation": {"class": "oneof", "oneof": "speculation"},
           "speculativeTokenCount": {"class": "scalar"},
           "draftModelSpeculation": {"class": "oneof", "oneof": "speculation"}
+        },
+        "oneofs": {
+          "speculation": ["draftModelSpeculation", "ngramSpeculation"]
         }
       },
       "GoogleCloudAiplatformV1SpeculativeDecodingSpecDraftModelSpeculation": {
@@ -9468,6 +9786,9 @@
           "observationNoise": {"class": "enum", "zero": "OBSERVATION_NOISE_UNSPECIFIED"},
           "algorithm": {"class": "enum", "zero": "ALGORITHM_UNSPECIFIED"},
           "decayCurveStoppingSpec": {"class": "oneof", "oneof": "automated_stopping_spec"}
+        },
+        "oneofs": {
+          "automated_stopping_spec": ["decayCurveStoppingSpec", "medianAutomatedStoppingSpec", "convexAutomatedStoppingSpec"]
         }
       },
       "GoogleCloudAiplatformV1StudySpecConvexAutomatedStoppingSpec": {
@@ -9518,6 +9839,9 @@
           "integerValueSpec": {"class": "oneof", "oneof": "parameter_value_spec"},
           "doubleValueSpec": {"class": "oneof", "oneof": "parameter_value_spec"},
           "discreteValueSpec": {"class": "oneof", "oneof": "parameter_value_spec"}
+        },
+        "oneofs": {
+          "parameter_value_spec": ["doubleValueSpec", "integerValueSpec", "categoricalValueSpec", "discreteValueSpec"]
         }
       },
       "GoogleCloudAiplatformV1StudySpecParameterSpecCategoricalValueSpec": {
@@ -9534,6 +9858,9 @@
           "parentIntValues": {"class": "oneof", "oneof": "parent_value_condition"},
           "parentCategoricalValues": {"class": "oneof", "oneof": "parent_value_condition"},
           "parameterSpec": {"class": "message"}
+        },
+        "oneofs": {
+          "parent_value_condition": ["parentDiscreteValues", "parentIntValues", "parentCategoricalValues"]
         }
       },
       "GoogleCloudAiplatformV1StudySpecParameterSpecConditionalParameterSpecCategoricalValueCondition": {
@@ -9594,6 +9921,9 @@
         "members": {
           "maxDuration": {"class": "oneof", "wkt": "Duration", "oneof": "constraint"},
           "endTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "constraint"}
+        },
+        "oneofs": {
+          "constraint": ["maxDuration", "endTime"]
         }
       },
       "GoogleCloudAiplatformV1SuggestTrialsMetadata": {
@@ -9930,6 +10260,9 @@
         "message": "google.cloud.aiplatform.v1.ThresholdConfig",
         "members": {
           "value": {"class": "oneof", "oneof": "threshold"}
+        },
+        "oneofs": {
+          "threshold": ["value"]
         }
       },
       "GoogleCloudAiplatformV1TimeSeriesData": {
@@ -9948,6 +10281,9 @@
           "tensor": {"class": "oneof", "oneof": "value"},
           "wallTime": {"class": "message", "wkt": "Timestamp"},
           "scalar": {"class": "oneof", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["scalar", "tensor", "blobs"]
         }
       },
       "GoogleCloudAiplatformV1TimestampSplit": {
@@ -10338,6 +10674,9 @@
           "tuningJob": {"class": "oneof", "oneof": "tuned_model_ref"},
           "pipelineJob": {"class": "oneof", "oneof": "tuned_model_ref"},
           "tunedModel": {"class": "oneof", "oneof": "tuned_model_ref"}
+        },
+        "oneofs": {
+          "tuned_model_ref": ["tunedModel", "tuningJob", "pipelineJob"]
         }
       },
       "GoogleCloudAiplatformV1TuningDataStats": {
@@ -10345,7 +10684,10 @@
         "members": {
           "supervisedTuningDataStats": {"class": "oneof", "oneof": "tuning_data_stats"}
         },
-        "unmatched": ["preferenceOptimizationDataStats"]
+        "unmatched": ["preferenceOptimizationDataStats"],
+        "oneofs": {
+          "tuning_data_stats": ["supervisedTuningDataStats"]
+        }
       },
       "GoogleCloudAiplatformV1TuningJob": {
         "message": "google.cloud.aiplatform.v1.TuningJob",
@@ -10370,7 +10712,11 @@
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "name": {"class": "scalar"}
         },
-        "unmatched": ["gcsMetricsUri", "preferenceOptimizationSpec"]
+        "unmatched": ["gcsMetricsUri", "preferenceOptimizationSpec"],
+        "oneofs": {
+          "source_model": ["baseModel", "preTunedModel"],
+          "tuning_spec": ["supervisedTuningSpec"]
+        }
       },
       "GoogleCloudAiplatformV1UndeployIndexOperationMetadata": {
         "message": "google.cloud.aiplatform.v1.UndeployIndexOperationMetadata",
@@ -10543,6 +10889,9 @@
         "members": {
           "error": {"class": "oneof", "oneof": "result"},
           "ragFile": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["ragFile", "error"]
         }
       },
       "GoogleCloudAiplatformV1UpsertDatapointsRequest": {
@@ -10587,6 +10936,9 @@
           "dataLabelingJob": {"class": "oneof", "oneof": "reference"},
           "operation": {"class": "oneof", "oneof": "reference"},
           "method": {"class": "scalar"}
+        },
+        "oneofs": {
+          "reference": ["operation", "dataLabelingJob"]
         }
       },
       "GoogleCloudAiplatformV1UserScenario": {
@@ -10603,6 +10955,9 @@
           "intValue": {"class": "oneof", "oneof": "value"},
           "doubleValue": {"class": "oneof", "oneof": "value"},
           "stringValue": {"class": "oneof", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["intValue", "doubleValue", "stringValue"]
         }
       },
       "GoogleCloudAiplatformV1VertexAISearch": {
@@ -10675,7 +11030,10 @@
           "replicatedVoiceConfig": {"class": "oneof", "oneof": "voice_config"},
           "prebuiltVoiceConfig": {"class": "oneof", "oneof": "voice_config"}
         },
-        "unmatched": ["voice"]
+        "unmatched": ["voice"],
+        "oneofs": {
+          "voice_config": ["prebuiltVoiceConfig", "replicatedVoiceConfig"]
+        }
       },
       "GoogleCloudAiplatformV1WorkerPoolSpec": {
         "message": "google.cloud.aiplatform.v1.WorkerPoolSpec",
@@ -10687,6 +11045,9 @@
           "nfsMounts": {"class": "repeated"},
           "lustreMounts": {"class": "repeated"},
           "containerSpec": {"class": "oneof", "oneof": "task"}
+        },
+        "oneofs": {
+          "task": ["containerSpec", "pythonPackageSpec"]
         }
       },
       "GoogleCloudAiplatformV1WriteFeatureValuesPayload": {
@@ -10784,6 +11145,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "name": {"class": "scalar"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleRpcStatus": {

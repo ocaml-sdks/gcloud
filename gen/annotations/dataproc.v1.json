@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of dataproc:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of dataproc:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.dataproc.v1"
@@ -149,6 +149,9 @@
           "workerConfig": {"class": "message"},
           "basicAlgorithm": {"class": "oneof", "oneof": "algorithm"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "algorithm": ["basicAlgorithm"]
         }
       },
       "AutotuningConfig": {
@@ -177,7 +180,10 @@
           "yarnConfig": {"class": "oneof", "oneof": "config"},
           "cooldownPeriod": {"class": "message", "wkt": "Duration"}
         },
-        "unmatched": ["sparkStandaloneConfig"]
+        "unmatched": ["sparkStandaloneConfig"],
+        "oneofs": {
+          "config": ["yarnConfig"]
+        }
       },
       "BasicYarnAutoscalingConfig": {
         "message": "google.cloud.dataproc.v1.BasicYarnAutoscalingConfig",
@@ -210,6 +216,9 @@
           "creator": {"class": "scalar"},
           "environmentConfig": {"class": "message"},
           "pysparkNotebookBatch": {"class": "oneof", "oneof": "batch_config"}
+        },
+        "oneofs": {
+          "batch_config": ["pysparkBatch", "sparkBatch", "sparkRBatch", "sparkSqlBatch", "pysparkNotebookBatch"]
         }
       },
       "BatchOperationMetadata": {
@@ -278,7 +287,10 @@
           "encryptionConfig": {"class": "message"},
           "tempBucket": {"class": "scalar"}
         },
-        "unmatched": ["diagnosticBucket", "gkeClusterConfig"]
+        "unmatched": ["diagnosticBucket", "gkeClusterConfig"],
+        "oneofs": {
+          "provisioning_config": ["schedulingConfig"]
+        }
       },
       "ClusterMetrics": {
         "message": "google.cloud.dataproc.v1.ClusterMetrics",
@@ -433,6 +445,9 @@
           "networkTags": {"class": "repeated"},
           "authenticationConfig": {"class": "message"},
           "subnetworkUri": {"class": "oneof", "oneof": "network"}
+        },
+        "oneofs": {
+          "network": ["networkUri", "subnetworkUri"]
         }
       },
       "ExecutorMetrics": {
@@ -491,6 +506,9 @@
           "loggingConfig": {"class": "message"},
           "properties": {"class": "map"},
           "jarFileUris": {"class": "repeated"}
+        },
+        "oneofs": {
+          "driver": ["mainJarFileUri", "mainClass"]
         }
       },
       "GceClusterConfig": {
@@ -595,6 +613,9 @@
           "jarFileUris": {"class": "repeated"},
           "loggingConfig": {"class": "message"},
           "fileUris": {"class": "repeated"}
+        },
+        "oneofs": {
+          "driver": ["mainJarFileUri", "mainClass"]
         }
       },
       "HiveJob": {
@@ -606,6 +627,9 @@
           "continueOnFailure": {"class": "scalar"},
           "jarFileUris": {"class": "repeated"},
           "queryFileUri": {"class": "oneof", "oneof": "queries"}
+        },
+        "oneofs": {
+          "queries": ["queryFileUri", "queryList"]
         }
       },
       "IdentityConfig": {
@@ -727,6 +751,9 @@
           "hiveJob": {"class": "oneof", "oneof": "type_job"},
           "reference": {"class": "message"},
           "pigJob": {"class": "oneof", "oneof": "type_job"}
+        },
+        "oneofs": {
+          "type_job": ["hadoopJob", "sparkJob", "pysparkJob", "hiveJob", "pigJob", "sparkRJob", "sparkSqlJob", "prestoJob", "trinoJob", "flinkJob"]
         }
       },
       "JobData": {
@@ -810,6 +837,9 @@
           "gkeClusterConfig": {"class": "oneof", "oneof": "config"},
           "kubernetesSoftwareConfig": {"class": "message"},
           "kubernetesNamespace": {"class": "scalar"}
+        },
+        "oneofs": {
+          "config": ["gkeClusterConfig"]
         }
       },
       "KubernetesSoftwareConfig": {
@@ -829,6 +859,10 @@
           "idleStopTtl": {"class": "message", "wkt": "Duration"},
           "autoDeleteTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "ttl"},
           "autoDeleteTtl": {"class": "oneof", "wkt": "Duration", "oneof": "ttl"}
+        },
+        "oneofs": {
+          "ttl": ["autoDeleteTime", "autoDeleteTtl"],
+          "stop_ttl": ["autoStopTime", "autoStopTtl"]
         }
       },
       "ListAutoscalingPoliciesResponse": {
@@ -995,6 +1029,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OrderedJob": {
@@ -1014,6 +1051,9 @@
           "pysparkJob": {"class": "oneof", "oneof": "job_type"},
           "sparkJob": {"class": "oneof", "oneof": "job_type"},
           "sparkRJob": {"class": "oneof", "oneof": "job_type"}
+        },
+        "oneofs": {
+          "job_type": ["hadoopJob", "sparkJob", "pysparkJob", "hiveJob", "pigJob", "sparkRJob", "sparkSqlJob", "prestoJob", "trinoJob", "flinkJob"]
         }
       },
       "OutputMetrics": {
@@ -1029,6 +1069,9 @@
         "members": {
           "values": {"class": "oneof", "oneof": "validation_type"},
           "regex": {"class": "oneof", "oneof": "validation_type"}
+        },
+        "oneofs": {
+          "validation_type": ["regex", "values"]
         }
       },
       "PeripheralsConfig": {
@@ -1048,6 +1091,9 @@
           "jarFileUris": {"class": "repeated"},
           "queryFileUri": {"class": "oneof", "oneof": "queries"},
           "scriptVariables": {"class": "map"}
+        },
+        "oneofs": {
+          "queries": ["queryFileUri", "queryList"]
         }
       },
       "Policy": {
@@ -1072,6 +1118,9 @@
           "continueOnFailure": {"class": "scalar"},
           "queryList": {"class": "oneof", "oneof": "queries"},
           "clientTags": {"class": "repeated"}
+        },
+        "oneofs": {
+          "queries": ["queryFileUri", "queryList"]
         }
       },
       "ProcessSummary": {
@@ -1340,6 +1389,9 @@
           "environmentConfig": {"class": "message"},
           "uuid": {"class": "scalar"},
           "jupyterSession": {"class": "oneof", "oneof": "session_config"}
+        },
+        "oneofs": {
+          "session_config": ["jupyterSession", "sparkConnectSession"]
         }
       },
       "SessionOperationMetadata": {
@@ -1378,7 +1430,10 @@
           "updateTime": {"class": "message", "wkt": "Timestamp"},
           "runtimeConfig": {"class": "message"}
         },
-        "unmatched": ["displayName"]
+        "unmatched": ["displayName"],
+        "oneofs": {
+          "session_config": ["jupyterSession", "sparkConnectSession"]
+        }
       },
       "SetIamPolicyRequest": {
         "message": "google.iam.v1.SetIamPolicyRequest",
@@ -1447,6 +1502,9 @@
           "mainClass": {"class": "oneof", "oneof": "driver"},
           "args": {"class": "repeated"},
           "fileUris": {"class": "repeated"}
+        },
+        "oneofs": {
+          "driver": ["mainJarFileUri", "mainClass"]
         }
       },
       "SparkConnectExecutionInfo": {
@@ -1474,6 +1532,9 @@
           "fileUris": {"class": "repeated"},
           "jarFileUris": {"class": "repeated"},
           "mainJarFileUri": {"class": "oneof", "oneof": "driver"}
+        },
+        "oneofs": {
+          "driver": ["mainJarFileUri", "mainClass"]
         }
       },
       "SparkPlanGraph": {
@@ -1537,6 +1598,9 @@
           "properties": {"class": "map"},
           "jarFileUris": {"class": "repeated"},
           "queryFileUri": {"class": "oneof", "oneof": "queries"}
+        },
+        "oneofs": {
+          "queries": ["queryFileUri", "queryList"]
         }
       },
       "SparkStandaloneAutoscalingConfig": {
@@ -1739,6 +1803,9 @@
           "outputFormat": {"class": "scalar"},
           "loggingConfig": {"class": "message"},
           "clientTags": {"class": "repeated"}
+        },
+        "oneofs": {
+          "queries": ["queryFileUri", "queryList"]
         }
       },
       "UsageMetrics": {
@@ -1781,6 +1848,9 @@
           "stagingBucket": {"class": "scalar"},
           "kubernetesClusterConfig": {"class": "oneof", "oneof": "infrastructure_config"},
           "auxiliaryServicesConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "infrastructure_config": ["kubernetesClusterConfig"]
         }
       },
       "VirtualClusterOperationMetadata": {
@@ -1843,6 +1913,9 @@
         "members": {
           "managedCluster": {"class": "oneof", "oneof": "placement"},
           "clusterSelector": {"class": "oneof", "oneof": "placement"}
+        },
+        "oneofs": {
+          "placement": ["managedCluster", "clusterSelector"]
         }
       },
       "WriteSessionSparkApplicationContextRequest": {

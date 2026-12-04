@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of cloudkms:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of cloudkms:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.kms.v1"
@@ -17,6 +17,9 @@
         "members": {
           "quorumReply": {"class": "oneof", "oneof": "approval_payload"},
           "requiredActionQuorumReply": {"class": "oneof", "oneof": "approval_payload"}
+        },
+        "oneofs": {
+          "approval_payload": ["quorumReply", "requiredActionQuorumReply"]
         }
       },
       "AsymmetricDecryptRequest": {
@@ -145,6 +148,9 @@
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "importOnly": {"class": "scalar"},
           "primary": {"class": "message"}
+        },
+        "oneofs": {
+          "rotation_schedule": ["rotationPeriod"]
         }
       },
       "CryptoKeyVersion": {
@@ -219,6 +225,9 @@
           "externalMu": {"class": "oneof", "oneof": "digest"},
           "sha256": {"class": "oneof", "oneof": "digest"},
           "sha384": {"class": "oneof", "oneof": "digest"}
+        },
+        "oneofs": {
+          "digest": ["sha256", "sha384", "sha512", "externalMu"]
         }
       },
       "EkmConfig": {
@@ -306,6 +315,9 @@
           "cryptoKeyVersion": {"class": "scalar"},
           "trustedWrappingEnabled": {"class": "scalar"},
           "algorithm": {"class": "enum", "zero": "CRYPTO_KEY_VERSION_ALGORITHM_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "wrapped_key_material": ["rsaAesWrappedKey"]
         }
       },
       "ImportJob": {
@@ -512,6 +524,9 @@
           "metadata": {"class": "message", "wkt": "Any"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "Policy": {
@@ -709,6 +724,11 @@
           "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
           "addQuorumMember": {"class": "oneof", "oneof": "operation"},
           "upgradeKeyTrust": {"class": "oneof", "oneof": "operation"}
+        },
+        "oneofs": {
+          "approval_parameters": ["quorumParameters", "requiredActionQuorumParameters"],
+          "expiration": ["expireTime", "ttl"],
+          "operation": ["registerTwoFactorAuthKeys", "disableSingleTenantHsmInstance", "enableSingleTenantHsmInstance", "deleteSingleTenantHsmInstance", "addQuorumMember", "removeQuorumMember", "refreshSingleTenantHsmInstance", "upgradeKeyTrust"]
         }
       },
       "Source": {

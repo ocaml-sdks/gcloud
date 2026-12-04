@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of monitoring:v3 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of monitoring:v3 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.monitoring.v3"
@@ -74,6 +74,9 @@
           "latency": {"class": "oneof", "oneof": "sli_criteria"},
           "version": {"class": "repeated"},
           "method": {"class": "repeated"}
+        },
+        "oneofs": {
+          "sli_criteria": ["availability", "latency"]
         }
       },
       "BooleanTest": {
@@ -88,6 +91,9 @@
           "linearBuckets": {"class": "oneof", "oneof": "options"},
           "exponentialBuckets": {"class": "oneof", "oneof": "options"},
           "explicitBuckets": {"class": "oneof", "oneof": "options"}
+        },
+        "oneofs": {
+          "options": ["linearBuckets", "exponentialBuckets", "explicitBuckets"]
         }
       },
       "CloudEndpoints": {
@@ -146,6 +152,9 @@
           "conditionSql": {"class": "oneof", "oneof": "condition"},
           "conditionPrometheusQueryLanguage": {"class": "oneof", "oneof": "condition"},
           "conditionMatchedLog": {"class": "oneof", "oneof": "condition"}
+        },
+        "oneofs": {
+          "condition": ["conditionThreshold", "conditionAbsent", "conditionMatchedLog", "conditionMonitoringQueryLanguage", "conditionPrometheusQueryLanguage", "conditionSql"]
         }
       },
       "ContentMatcher": {
@@ -154,6 +163,9 @@
           "jsonPathMatcher": {"class": "oneof", "oneof": "additional_matcher_info"},
           "content": {"class": "scalar"},
           "matcher": {"class": "enum", "zero": "CONTENT_MATCHER_OPTION_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "additional_matcher_info": ["jsonPathMatcher"]
         }
       },
       "CreateCollectdTimeSeriesRequest": {
@@ -349,6 +361,9 @@
           "port": {"class": "scalar"},
           "headers": {"class": "map"},
           "requestMethod": {"class": "enum", "zero": "METHOD_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "auth_method": ["serviceAgentAuthentication"]
         }
       },
       "InternalChecker": {
@@ -391,6 +406,9 @@
           "int64Value": {"class": "oneof", "oneof": "value"},
           "boolValue": {"class": "oneof", "oneof": "value"},
           "stringValue": {"class": "oneof", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["boolValue", "int64Value", "stringValue"]
         }
       },
       "LatencyCriteria": {
@@ -699,6 +717,9 @@
           "basicSliPerformance": {"class": "oneof", "oneof": "type"},
           "threshold": {"class": "scalar"},
           "performance": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["performance", "basicSliPerformance"]
         }
       },
       "PingConfig": {
@@ -766,6 +787,9 @@
         "members": {
           "goodTotalRatio": {"class": "oneof", "oneof": "method"},
           "distributionCut": {"class": "oneof", "oneof": "method"}
+        },
+        "oneofs": {
+          "method": ["goodTotalRatio", "distributionCut"]
         }
       },
       "ResourceGroup": {
@@ -780,6 +804,9 @@
         "members": {
           "statusValue": {"class": "oneof", "oneof": "status_code"},
           "statusClass": {"class": "oneof", "oneof": "status_code", "zero": "STATUS_CLASS_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "status_code": ["statusValue", "statusClass"]
         }
       },
       "RowCountTest": {
@@ -807,6 +834,9 @@
           "cloudRun": {"class": "oneof", "oneof": "identifier"},
           "appEngine": {"class": "oneof", "oneof": "identifier"},
           "custom": {"class": "oneof", "oneof": "identifier"}
+        },
+        "oneofs": {
+          "identifier": ["custom", "appEngine", "cloudEndpoints", "clusterIstio", "meshIstio", "istioCanonicalService", "cloudRun", "gkeNamespace", "gkeWorkload", "gkeService"]
         }
       },
       "ServiceAgentAuthentication": {
@@ -821,6 +851,9 @@
           "basicSli": {"class": "oneof", "oneof": "type"},
           "requestBased": {"class": "oneof", "oneof": "type"},
           "windowsBased": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["basicSli", "requestBased", "windowsBased"]
         }
       },
       "ServiceLevelObjective": {
@@ -833,6 +866,9 @@
           "displayName": {"class": "scalar"},
           "goal": {"class": "scalar"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "period": ["rollingPeriod", "calendarPeriod"]
         }
       },
       "Snooze": {
@@ -863,6 +899,10 @@
           "rowCountTest": {"class": "oneof", "oneof": "evaluate"},
           "booleanTest": {"class": "oneof", "oneof": "evaluate"},
           "daily": {"class": "oneof", "oneof": "schedule"}
+        },
+        "oneofs": {
+          "schedule": ["minutes", "hourly", "daily"],
+          "evaluate": ["rowCountTest", "booleanTest"]
         }
       },
       "Status": {
@@ -877,6 +917,9 @@
         "message": "google.monitoring.v3.SyntheticMonitorTarget",
         "members": {
           "cloudFunctionV2": {"class": "oneof", "oneof": "target"}
+        },
+        "oneofs": {
+          "target": ["cloudFunctionV2"]
         }
       },
       "TcpCheck": {
@@ -948,6 +991,9 @@
         "members": {
           "count": {"class": "oneof", "oneof": "type"},
           "percent": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["count", "percent"]
         }
       },
       "Type": {
@@ -962,6 +1008,9 @@
           "doubleValue": {"class": "oneof", "oneof": "value"},
           "boolValue": {"class": "oneof", "oneof": "value"},
           "int64Value": {"class": "oneof", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["boolValue", "int64Value", "doubleValue", "stringValue", "distributionValue"]
         }
       },
       "UptimeCheckConfig": {
@@ -983,7 +1032,11 @@
           "resourceGroup": {"class": "oneof", "oneof": "resource"},
           "selectedRegions": {"class": "repeated"}
         },
-        "unmatched": ["disabled", "logCheckFailures"]
+        "unmatched": ["disabled", "logCheckFailures"],
+        "oneofs": {
+          "resource": ["monitoredResource", "resourceGroup", "syntheticMonitor"],
+          "check_request_type": ["httpCheck", "tcpCheck"]
+        }
       },
       "UptimeCheckIp": {
         "message": "google.monitoring.v3.UptimeCheckIp",
@@ -1016,6 +1069,9 @@
           "goodTotalRatioThreshold": {"class": "oneof", "oneof": "window_criterion"},
           "windowPeriod": {"class": "message", "wkt": "Duration"},
           "metricMeanInRange": {"class": "oneof", "oneof": "window_criterion"}
+        },
+        "oneofs": {
+          "window_criterion": ["goodBadMetricFilter", "goodTotalRatioThreshold", "metricMeanInRange", "metricSumInRange"]
         }
       }
     }

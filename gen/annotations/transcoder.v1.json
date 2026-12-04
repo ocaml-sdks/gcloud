@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of transcoder:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of transcoder:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.video.transcoder.v1"
@@ -18,6 +18,9 @@
           "animationStatic": {"class": "oneof", "oneof": "animation_type"},
           "animationFade": {"class": "oneof", "oneof": "animation_type"},
           "animationEnd": {"class": "oneof", "oneof": "animation_type"}
+        },
+        "oneofs": {
+          "animation_type": ["animationStatic", "animationFade", "animationEnd"]
         }
       },
       "AnimationEnd": {
@@ -117,6 +120,9 @@
         "members": {
           "yadif": {"class": "oneof", "oneof": "deinterlacing_filter"},
           "bwdif": {"class": "oneof", "oneof": "deinterlacing_filter"}
+        },
+        "oneofs": {
+          "deinterlacing_filter": ["yadif", "bwdif"]
         }
       },
       "Denoise": {
@@ -151,6 +157,9 @@
           "videoStream": {"class": "oneof", "oneof": "elementary_stream"},
           "textStream": {"class": "oneof", "oneof": "elementary_stream"},
           "audioStream": {"class": "oneof", "oneof": "elementary_stream"}
+        },
+        "oneofs": {
+          "elementary_stream": ["videoStream", "audioStream", "textStream"]
         }
       },
       "Encryption": {
@@ -162,6 +171,10 @@
           "secretManagerKeySource": {"class": "oneof", "oneof": "secret_source"},
           "drmSystems": {"class": "message"},
           "aes128": {"class": "oneof", "oneof": "encryption_mode"}
+        },
+        "oneofs": {
+          "encryption_mode": ["aes128", "sampleAes", "mpegCenc"],
+          "secret_source": ["secretManagerKeySource"]
         }
       },
       "Fmp4Config": {
@@ -196,6 +209,10 @@
           "preset": {"class": "scalar"},
           "heightPixels": {"class": "scalar"},
           "tune": {"class": "scalar"}
+        },
+        "oneofs": {
+          "gop_mode": ["gopFrameCount", "gopDuration"],
+          "color_format": ["sdr", "hlg"]
         }
       },
       "H265CodecSettings": {
@@ -224,6 +241,10 @@
           "profile": {"class": "scalar"},
           "vbvFullnessBits": {"class": "scalar"},
           "gopDuration": {"class": "oneof", "wkt": "Duration", "oneof": "gop_mode"}
+        },
+        "oneofs": {
+          "gop_mode": ["gopFrameCount", "gopDuration"],
+          "color_format": ["sdr", "hlg", "hdr10"]
         }
       },
       "Image": {
@@ -268,6 +289,9 @@
           "error": {"class": "message"},
           "startTime": {"class": "message", "wkt": "Timestamp"},
           "fillContentGaps": {"class": "scalar"}
+        },
+        "oneofs": {
+          "job_config": ["templateId", "config"]
         }
       },
       "JobConfig": {
@@ -317,6 +341,9 @@
           "muxStreams": {"class": "repeated"},
           "type": {"class": "enum", "zero": "MANIFEST_TYPE_UNSPECIFIED"},
           "dash": {"class": "oneof", "oneof": "manifest_config"}
+        },
+        "oneofs": {
+          "manifest_config": ["dash"]
         }
       },
       "MpegCommonEncryption": {
@@ -335,6 +362,9 @@
           "container": {"class": "scalar"},
           "fileName": {"class": "scalar"},
           "fmp4": {"class": "oneof", "oneof": "container_config"}
+        },
+        "oneofs": {
+          "container_config": ["fmp4"]
         }
       },
       "NormalizedCoordinate": {
@@ -411,6 +441,9 @@
           "endTimeOffset": {"class": "message", "wkt": "Duration"},
           "columnCount": {"class": "scalar"},
           "spriteWidthPixels": {"class": "scalar"}
+        },
+        "oneofs": {
+          "extraction_strategy": ["totalCount", "interval"]
         }
       },
       "Status": {
@@ -453,6 +486,9 @@
           "h264": {"class": "oneof", "oneof": "codec_settings"},
           "h265": {"class": "oneof", "oneof": "codec_settings"},
           "vp9": {"class": "oneof", "oneof": "codec_settings"}
+        },
+        "oneofs": {
+          "codec_settings": ["h264", "h265", "vp9"]
         }
       },
       "Vp9CodecSettings": {
@@ -471,6 +507,10 @@
           "pixelFormat": {"class": "scalar"},
           "bitrateBps": {"class": "scalar"},
           "crfLevel": {"class": "scalar"}
+        },
+        "oneofs": {
+          "gop_mode": ["gopFrameCount", "gopDuration"],
+          "color_format": ["sdr", "hlg"]
         }
       },
       "YadifConfig": {

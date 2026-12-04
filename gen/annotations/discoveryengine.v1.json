@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of discoveryengine:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of discoveryengine:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.discoveryengine.v1"
@@ -180,6 +180,9 @@
           "linearBuckets": {"class": "oneof", "oneof": "options"},
           "exponentialBuckets": {"class": "oneof", "oneof": "options"},
           "explicitBuckets": {"class": "oneof", "oneof": "options"}
+        },
+        "oneofs": {
+          "options": ["linearBuckets", "exponentialBuckets", "explicitBuckets"]
         }
       },
       "GoogleApiDistributionBucketOptionsExplicit": {
@@ -294,6 +297,9 @@
           "lineNumber": {"class": "scalar"},
           "userEvent": {"class": "oneof", "oneof": "line_content"},
           "gcsPath": {"class": "scalar"}
+        },
+        "oneofs": {
+          "line_content": ["document", "userEvent"]
         }
       },
       "GoogleCloudDiscoveryengineLoggingServiceContext": {
@@ -326,7 +332,10 @@
           "serviceName": {"class": "scalar"},
           "userDefinedScopesMapping": {"class": "map"}
         },
-        "unmatched": ["customerManagedScopes"]
+        "unmatched": ["customerManagedScopes"],
+        "oneofs": {
+          "action_config_params": ["actionParams", "jsonActionParams"]
+        }
       },
       "GoogleCloudDiscoveryengineV1ActionConfigScopeList": {
         "message": "google.cloud.discoveryengine.v1.ActionConfig.ScopeList",
@@ -577,6 +586,9 @@
         "message": "google.cloud.discoveryengine.v1.AnswerQueryRequest.EndUserSpec.EndUserMetaData",
         "members": {
           "chunkInfo": {"class": "oneof", "oneof": "content"}
+        },
+        "oneofs": {
+          "content": ["chunkInfo"]
         }
       },
       "GoogleCloudDiscoveryengineV1AnswerQueryRequestEndUserSpecEndUserMetaDataChunkInfo": {
@@ -652,6 +664,9 @@
         "members": {
           "searchResultList": {"class": "oneof", "oneof": "input"},
           "searchParams": {"class": "oneof", "oneof": "input"}
+        },
+        "oneofs": {
+          "input": ["searchParams", "searchResultList"]
         }
       },
       "GoogleCloudDiscoveryengineV1AnswerQueryRequestSearchSpecSearchParams": {
@@ -676,6 +691,9 @@
         "members": {
           "chunkInfo": {"class": "oneof", "oneof": "content"},
           "unstructuredDocumentInfo": {"class": "oneof", "oneof": "content"}
+        },
+        "oneofs": {
+          "content": ["unstructuredDocumentInfo", "chunkInfo"]
         }
       },
       "GoogleCloudDiscoveryengineV1AnswerQueryRequestSearchSpecSearchResultListSearchResultChunkInfo": {
@@ -752,6 +770,9 @@
           "chunkInfo": {"class": "oneof", "oneof": "content"},
           "structuredDocumentInfo": {"class": "oneof", "oneof": "content"},
           "unstructuredDocumentInfo": {"class": "oneof", "oneof": "content"}
+        },
+        "oneofs": {
+          "content": ["unstructuredDocumentInfo", "chunkInfo", "structuredDocumentInfo"]
         }
       },
       "GoogleCloudDiscoveryengineV1AnswerReferenceChunkInfo": {
@@ -814,6 +835,9 @@
         "members": {
           "searchAction": {"class": "oneof", "oneof": "action"},
           "observation": {"class": "message"}
+        },
+        "oneofs": {
+          "action": ["searchAction"]
         }
       },
       "GoogleCloudDiscoveryengineV1AnswerStepActionObservation": {
@@ -885,6 +909,9 @@
         "members": {
           "modelArmorViolation": {"class": "oneof", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["modelArmorViolation", "error"]
         }
       },
       "GoogleCloudDiscoveryengineV1AssistAnswerCustomerPolicyEnforcementResultPolicyEnforcementResult": {
@@ -892,6 +919,9 @@
         "members": {
           "modelArmorEnforcementResult": {"class": "oneof", "oneof": "enforcement_result"},
           "bannedPhraseEnforcementResult": {"class": "oneof", "oneof": "enforcement_result"}
+        },
+        "oneofs": {
+          "enforcement_result": ["bannedPhraseEnforcementResult", "modelArmorEnforcementResult"]
         }
       },
       "GoogleCloudDiscoveryengineV1AssistAnswerReply": {
@@ -899,6 +929,9 @@
         "members": {
           "groundedContent": {"class": "oneof", "oneof": "reply"},
           "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "reply": ["groundedContent"]
         }
       },
       "GoogleCloudDiscoveryengineV1AssistUserMetadata": {
@@ -933,6 +966,9 @@
           "text": {"class": "oneof", "oneof": "data"},
           "thought": {"class": "scalar"},
           "inlineData": {"class": "oneof", "oneof": "data"}
+        },
+        "oneofs": {
+          "data": ["text", "inlineData", "file", "executableCode", "codeExecutionResult"]
         }
       },
       "GoogleCloudDiscoveryengineV1AssistantContentBlob": {
@@ -1007,6 +1043,9 @@
           "textGroundingMetadata": {"class": "oneof", "oneof": "metadata"},
           "citationMetadata": {"class": "message"},
           "content": {"class": "message"}
+        },
+        "oneofs": {
+          "metadata": ["textGroundingMetadata"]
         }
       },
       "GoogleCloudDiscoveryengineV1AssistantGroundedContentTextGroundingMetadata": {
@@ -1122,6 +1161,9 @@
         "members": {
           "fhirResource": {"class": "oneof", "oneof": "matcher_value"},
           "uri": {"class": "oneof", "oneof": "matcher_value"}
+        },
+        "oneofs": {
+          "matcher_value": ["uri", "fhirResource"]
         }
       },
       "GoogleCloudDiscoveryengineV1BatchUpdateUserLicensesMetadata": {
@@ -1138,6 +1180,9 @@
         "members": {
           "inlineSource": {"class": "oneof", "oneof": "source"},
           "deleteUnassignedUserLicenses": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source": ["inlineSource"]
         }
       },
       "GoogleCloudDiscoveryengineV1BatchUpdateUserLicensesRequestInlineSource": {
@@ -1163,6 +1208,9 @@
           "dataSchema": {"class": "scalar"},
           "projectId": {"class": "scalar"},
           "partitionDate": {"class": "oneof", "oneof": "partition"}
+        },
+        "oneofs": {
+          "partition": ["partitionDate"]
         }
       },
       "GoogleCloudDiscoveryengineV1BigtableOptions": {
@@ -1380,6 +1428,9 @@
           "groupId": {"class": "scalar"},
           "frequency": {"class": "oneof", "oneof": "ranking_info"},
           "globalScore": {"class": "oneof", "oneof": "ranking_info"}
+        },
+        "oneofs": {
+          "ranking_info": ["globalScore", "frequency"]
         }
       },
       "GoogleCloudDiscoveryengineV1Condition": {
@@ -1418,6 +1469,9 @@
           "solutionType": {"class": "enum", "zero": "SOLUTION_TYPE_UNSPECIFIED"},
           "name": {"class": "scalar"},
           "displayName": {"class": "scalar"}
+        },
+        "oneofs": {
+          "action": ["boostAction", "filterAction", "redirectAction", "synonymsAction", "promoteAction"]
         }
       },
       "GoogleCloudDiscoveryengineV1ControlBoostAction": {
@@ -1428,6 +1482,9 @@
           "fixedBoost": {"class": "oneof", "oneof": "boost_spec"},
           "boost": {"class": "scalar"},
           "interpolationBoostSpec": {"class": "oneof", "oneof": "boost_spec"}
+        },
+        "oneofs": {
+          "boost_spec": ["fixedBoost", "interpolationBoostSpec"]
         }
       },
       "GoogleCloudDiscoveryengineV1ControlBoostActionInterpolationBoostSpec": {
@@ -1496,6 +1553,9 @@
           "userInput": {"class": "oneof", "oneof": "message"},
           "reply": {"class": "oneof", "oneof": "message"},
           "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "message": ["userInput", "reply"]
         }
       },
       "GoogleCloudDiscoveryengineV1ConverseConversationRequest": {
@@ -1632,7 +1692,10 @@
           "vpcscEnabled": {"class": "scalar"},
           "createTime": {"class": "message", "wkt": "Timestamp"}
         },
-        "unmatched": ["identityRefreshInterval"]
+        "unmatched": ["identityRefreshInterval"],
+        "oneofs": {
+          "data_connector_params": ["params", "jsonParams"]
+        }
       },
       "GoogleCloudDiscoveryengineV1DataConnectorConnectorMetadata": {
         "message": "google.cloud.discoveryengine.v1.DataConnector.ConnectorMetadata",
@@ -1651,6 +1714,9 @@
           "additionalParams": {"class": "message", "wkt": "Struct"},
           "authParams": {"class": "oneof", "wkt": "Struct", "oneof": "auth_config"},
           "jsonAuthParams": {"class": "oneof", "oneof": "auth_config"}
+        },
+        "oneofs": {
+          "auth_config": ["authParams", "jsonAuthParams"]
         }
       },
       "GoogleCloudDiscoveryengineV1DataConnectorFederatedConfig": {
@@ -1659,6 +1725,9 @@
           "additionalParams": {"class": "message", "wkt": "Struct"},
           "jsonAuthParams": {"class": "oneof", "oneof": "auth_config"},
           "authParams": {"class": "oneof", "wkt": "Struct", "oneof": "auth_config"}
+        },
+        "oneofs": {
+          "auth_config": ["authParams", "jsonAuthParams"]
         }
       },
       "GoogleCloudDiscoveryengineV1DataConnectorRealtimeSyncConfig": {
@@ -1686,6 +1755,9 @@
           "keyPropertyMappings": {"class": "map"},
           "jsonParams": {"class": "oneof", "oneof": "entity_params"},
           "healthcareFhirConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "entity_params": ["params", "jsonParams"]
         }
       },
       "GoogleCloudDiscoveryengineV1DataProtectionPolicy": {
@@ -1746,6 +1818,9 @@
           "alloyDbConfig": {"class": "oneof", "oneof": "data_source_config"},
           "thirdPartyOauthConfig": {"class": "oneof", "oneof": "data_source_config"},
           "notebooklmConfig": {"class": "oneof", "oneof": "data_source_config"}
+        },
+        "oneofs": {
+          "data_source_config": ["alloyDbConfig", "thirdPartyOauthConfig", "notebooklmConfig"]
         }
       },
       "GoogleCloudDiscoveryengineV1DataStoreFederatedSearchConfigAlloyDbConfig": {
@@ -1856,6 +1931,9 @@
           "destinations": {"class": "repeated"},
           "params": {"class": "oneof", "wkt": "Struct", "oneof": "destination_config_params"},
           "jsonParams": {"class": "oneof", "oneof": "destination_config_params"}
+        },
+        "oneofs": {
+          "destination_config_params": ["params", "jsonParams"]
         }
       },
       "GoogleCloudDiscoveryengineV1DestinationConfigDestination": {
@@ -1863,6 +1941,9 @@
         "members": {
           "host": {"class": "oneof", "oneof": "destination"},
           "port": {"class": "scalar"}
+        },
+        "oneofs": {
+          "destination": ["host"]
         }
       },
       "GoogleCloudDiscoveryengineV1DisableAdvancedSiteSearchMetadata": {
@@ -1901,6 +1982,9 @@
           "id": {"class": "scalar"},
           "aclInfo": {"class": "message"},
           "content": {"class": "message"}
+        },
+        "oneofs": {
+          "data": ["structData", "jsonData"]
         }
       },
       "GoogleCloudDiscoveryengineV1DocumentAclInfo": {
@@ -1922,6 +2006,9 @@
           "uri": {"class": "oneof", "oneof": "content"},
           "rawBytes": {"class": "oneof", "oneof": "content"},
           "mimeType": {"class": "scalar"}
+        },
+        "oneofs": {
+          "content": ["rawBytes", "uri"]
         }
       },
       "GoogleCloudDiscoveryengineV1DocumentIndexStatus": {
@@ -1942,6 +2029,9 @@
           "name": {"class": "oneof", "oneof": "document_descriptor"},
           "conversionValue": {"class": "optional"},
           "joined": {"class": "scalar"}
+        },
+        "oneofs": {
+          "document_descriptor": ["id", "name", "uri"]
         }
       },
       "GoogleCloudDiscoveryengineV1DocumentProcessingConfig": {
@@ -1957,6 +2047,9 @@
         "message": "google.cloud.discoveryengine.v1.DocumentProcessingConfig.ChunkingConfig",
         "members": {
           "layoutBasedChunkingConfig": {"class": "oneof", "oneof": "chunk_mode"}
+        },
+        "oneofs": {
+          "chunk_mode": ["layoutBasedChunkingConfig"]
         }
       },
       "GoogleCloudDiscoveryengineV1DocumentProcessingConfigChunkingConfigLayoutBasedChunkingConfig": {
@@ -1972,6 +2065,9 @@
           "layoutParsingConfig": {"class": "oneof", "oneof": "type_dedicated_config"},
           "ocrParsingConfig": {"class": "oneof", "oneof": "type_dedicated_config"},
           "digitalParsingConfig": {"class": "oneof", "oneof": "type_dedicated_config"}
+        },
+        "oneofs": {
+          "type_dedicated_config": ["digitalParsingConfig", "ocrParsingConfig", "layoutParsingConfig"]
         }
       },
       "GoogleCloudDiscoveryengineV1DocumentProcessingConfigParsingConfigLayoutParsingConfig": {
@@ -2047,7 +2143,11 @@
           "configurableBillingApproach": {"class": "enum", "zero": "CONFIGURABLE_BILLING_APPROACH_UNSPECIFIED"},
           "procurementContactEmails": {"class": "repeated"}
         },
-        "unmatched": ["delayedGlobalFeatureToggleStateAllowed", "effectiveFeatures", "featurePolicies", "globalFeatureToggleState"]
+        "unmatched": ["delayedGlobalFeatureToggleStateAllowed", "effectiveFeatures", "featurePolicies", "globalFeatureToggleState"],
+        "oneofs": {
+          "engine_config": ["chatEngineConfig", "searchEngineConfig", "mediaRecommendationEngineConfig"],
+          "engine_metadata": ["chatEngineMetadata"]
+        }
       },
       "GoogleCloudDiscoveryengineV1EngineChatEngineConfig": {
         "message": "google.cloud.discoveryengine.v1.Engine.ChatEngineConfig",
@@ -2120,6 +2220,9 @@
         "members": {
           "recommendedForYouConfig": {"class": "oneof", "oneof": "type_dedicated_config"},
           "mostPopularConfig": {"class": "oneof", "oneof": "type_dedicated_config"}
+        },
+        "oneofs": {
+          "type_dedicated_config": ["recommendedForYouConfig", "mostPopularConfig"]
         }
       },
       "GoogleCloudDiscoveryengineV1EngineMediaRecommendationEngineConfigMostPopularFeatureConfig": {
@@ -2259,6 +2362,9 @@
           "externalIdentityName": {"class": "scalar"},
           "externalIdentity": {"class": "scalar"},
           "userId": {"class": "oneof", "oneof": "identity_provider_id"}
+        },
+        "oneofs": {
+          "identity_provider_id": ["userId", "groupId"]
         }
       },
       "GoogleCloudDiscoveryengineV1IdentityMappingEntryOperationMetadata": {
@@ -2313,6 +2419,9 @@
           "gcsSource": {"class": "oneof", "oneof": "source"},
           "inlineSource": {"class": "oneof", "oneof": "source"},
           "bigquerySource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["inlineSource", "gcsSource", "bigquerySource"]
         }
       },
       "GoogleCloudDiscoveryengineV1ImportCompletionSuggestionsRequestInlineSource": {
@@ -2356,6 +2465,9 @@
           "updateMask": {"class": "message", "wkt": "FieldMask"},
           "autoGenerateIds": {"class": "scalar"},
           "forceRefreshContent": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source": ["inlineSource", "gcsSource", "bigquerySource", "fhirStoreSource", "spannerSource", "cloudSqlSource", "firestoreSource", "alloyDbSource", "bigtableSource"]
         }
       },
       "GoogleCloudDiscoveryengineV1ImportDocumentsRequestInlineSource": {
@@ -2375,12 +2487,18 @@
         "message": "google.cloud.discoveryengine.v1.ImportErrorConfig",
         "members": {
           "gcsPrefix": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsPrefix"]
         }
       },
       "GoogleCloudDiscoveryengineV1ImportIdentityMappingsRequest": {
         "message": "google.cloud.discoveryengine.v1.ImportIdentityMappingsRequest",
         "members": {
           "inlineSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["inlineSource"]
         }
       },
       "GoogleCloudDiscoveryengineV1ImportIdentityMappingsRequestInlineSource": {
@@ -2407,6 +2525,9 @@
         "members": {
           "inlineSource": {"class": "oneof", "oneof": "source"},
           "gcsSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["inlineSource", "gcsSource"]
         }
       },
       "GoogleCloudDiscoveryengineV1ImportSuggestionDenyListEntriesRequestInlineSource": {
@@ -2439,6 +2560,9 @@
           "bigquerySource": {"class": "oneof", "oneof": "source"},
           "errorConfig": {"class": "message"},
           "gcsSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["inlineSource", "gcsSource", "bigquerySource"]
         }
       },
       "GoogleCloudDiscoveryengineV1ImportUserEventsRequestInlineSource": {
@@ -2463,6 +2587,10 @@
           "maximum": {"class": "oneof", "oneof": "max"},
           "exclusiveMinimum": {"class": "oneof", "oneof": "min"},
           "exclusiveMaximum": {"class": "oneof", "oneof": "max"}
+        },
+        "oneofs": {
+          "min": ["minimum", "exclusiveMinimum"],
+          "max": ["maximum", "exclusiveMaximum"]
         }
       },
       "GoogleCloudDiscoveryengineV1LicenseConfig": {
@@ -2652,6 +2780,9 @@
           "userId": {"class": "oneof", "oneof": "principal"},
           "externalEntityId": {"class": "oneof", "oneof": "principal"},
           "groupId": {"class": "oneof", "oneof": "principal"}
+        },
+        "oneofs": {
+          "principal": ["userId", "groupId", "externalEntityId"]
         }
       },
       "GoogleCloudDiscoveryengineV1Project": {
@@ -2791,6 +2922,9 @@
           "inlineSource": {"class": "oneof", "oneof": "source"},
           "force": {"class": "scalar"},
           "gcsSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["gcsSource", "inlineSource"]
         }
       },
       "GoogleCloudDiscoveryengineV1PurgeDocumentsRequestInlineSource": {
@@ -2810,6 +2944,9 @@
         "message": "google.cloud.discoveryengine.v1.PurgeErrorConfig",
         "members": {
           "gcsPrefix": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsPrefix"]
         }
       },
       "GoogleCloudDiscoveryengineV1PurgeIdentityMappingsRequest": {
@@ -2818,6 +2955,9 @@
           "force": {"class": "optional"},
           "filter": {"class": "scalar"},
           "inlineSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["inlineSource"]
         }
       },
       "GoogleCloudDiscoveryengineV1PurgeIdentityMappingsRequestInlineSource": {
@@ -2852,6 +2992,9 @@
         "members": {
           "text": {"class": "oneof", "oneof": "content"},
           "queryId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "content": ["text"]
         }
       },
       "GoogleCloudDiscoveryengineV1RankRequest": {
@@ -2952,6 +3095,9 @@
           "name": {"class": "scalar"},
           "jsonSchema": {"class": "oneof", "oneof": "schema"},
           "structSchema": {"class": "oneof", "wkt": "Struct", "oneof": "schema"}
+        },
+        "oneofs": {
+          "schema": ["structSchema", "jsonSchema"]
         }
       },
       "GoogleCloudDiscoveryengineV1SearchInfo": {
@@ -3163,6 +3309,9 @@
         "message": "google.cloud.discoveryengine.v1.SearchRequest.ImageQuery",
         "members": {
           "imageBytes": {"class": "oneof", "oneof": "image"}
+        },
+        "oneofs": {
+          "image": ["imageBytes"]
         }
       },
       "GoogleCloudDiscoveryengineV1SearchRequestNaturalLanguageQueryUnderstandingSpec": {
@@ -3193,6 +3342,9 @@
         "members": {
           "relevanceThreshold": {"class": "oneof", "oneof": "relevance_threshold_spec", "zero": "RELEVANCE_THRESHOLD_UNSPECIFIED"},
           "semanticRelevanceThreshold": {"class": "oneof", "oneof": "relevance_threshold_spec"}
+        },
+        "oneofs": {
+          "relevance_threshold_spec": ["relevanceThreshold", "semanticRelevanceThreshold"]
         }
       },
       "GoogleCloudDiscoveryengineV1SearchRequestRelevanceScoreSpec": {
@@ -3270,6 +3422,9 @@
           "value": {"class": "oneof", "oneof": "facet_value"},
           "interval": {"class": "oneof", "oneof": "facet_value"},
           "count": {"class": "scalar"}
+        },
+        "oneofs": {
+          "facet_value": ["value", "interval"]
         }
       },
       "GoogleCloudDiscoveryengineV1SearchResponseNaturalLanguageQueryUnderstandingInfo": {
@@ -3301,6 +3456,9 @@
           "geolocationConstraint": {"class": "oneof", "oneof": "expr"},
           "andExpr": {"class": "oneof", "oneof": "expr"},
           "numberConstraint": {"class": "oneof", "oneof": "expr"}
+        },
+        "oneofs": {
+          "expr": ["stringConstraint", "numberConstraint", "geolocationConstraint", "andExpr", "orExpr"]
         }
       },
       "GoogleCloudDiscoveryengineV1SearchResponseNaturalLanguageQueryUnderstandingInfoStructuredExtractedFilterGeolocationConstraint": {
@@ -3473,6 +3631,9 @@
           "mediaConfig": {"class": "oneof", "oneof": "vertical_config"},
           "genericConfig": {"class": "oneof", "oneof": "vertical_config"},
           "promoteControlIds": {"class": "repeated"}
+        },
+        "oneofs": {
+          "vertical_config": ["mediaConfig", "genericConfig"]
         }
       },
       "GoogleCloudDiscoveryengineV1ServingConfigGenericConfig": {
@@ -3489,6 +3650,9 @@
           "demoteContentWatchedPastDays": {"class": "scalar"},
           "contentFreshnessCutoffDays": {"class": "scalar"},
           "demotionEventType": {"class": "scalar"}
+        },
+        "oneofs": {
+          "demote_content_watched": ["contentWatchedPercentageThreshold", "contentWatchedSecondsThreshold"]
         }
       },
       "GoogleCloudDiscoveryengineV1Session": {
@@ -3517,6 +3681,9 @@
         "message": "google.cloud.discoveryengine.v1.SessionConfig.SessionTtl",
         "members": {
           "days": {"class": "oneof", "oneof": "time_info"}
+        },
+        "oneofs": {
+          "time_info": ["days"]
         }
       },
       "GoogleCloudDiscoveryengineV1SessionTurn": {
@@ -3563,6 +3730,9 @@
           "uri": {"class": "oneof", "oneof": "feed"},
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "feed": ["uri"]
         }
       },
       "GoogleCloudDiscoveryengineV1SpannerSource": {
@@ -3677,6 +3847,9 @@
         "message": "google.cloud.discoveryengine.v1.TargetSite.FailureReason",
         "members": {
           "quotaFailure": {"class": "oneof", "oneof": "failure"}
+        },
+        "oneofs": {
+          "failure": ["quotaFailure"]
         }
       },
       "GoogleCloudDiscoveryengineV1TargetSiteFailureReasonQuotaFailure": {
@@ -3714,6 +3887,9 @@
           "modelId": {"class": "scalar"},
           "modelType": {"class": "scalar"},
           "errorConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "training_input": ["gcsTrainingInput"]
         }
       },
       "GoogleCloudDiscoveryengineV1TrainCustomModelRequestGcsTrainingInput": {
@@ -3810,6 +3986,9 @@
         "members": {
           "point": {"class": "oneof", "oneof": "location"},
           "address": {"class": "oneof", "oneof": "location"}
+        },
+        "oneofs": {
+          "location": ["point", "address"]
         }
       },
       "GoogleCloudDiscoveryengineV1UserLicense": {
@@ -3966,6 +4145,9 @@
         "message": "google.cloud.discoveryengine.v1.WidgetConfig.Image",
         "members": {
           "url": {"class": "oneof", "oneof": "storage_method"}
+        },
+        "oneofs": {
+          "storage_method": ["url"]
         }
       },
       "GoogleCloudDiscoveryengineV1WidgetConfigNode": {
@@ -4267,6 +4449,9 @@
           "chunkInfo": {"class": "oneof", "oneof": "content"},
           "unstructuredDocumentInfo": {"class": "oneof", "oneof": "content"},
           "structuredDocumentInfo": {"class": "oneof", "oneof": "content"}
+        },
+        "oneofs": {
+          "content": ["unstructuredDocumentInfo", "chunkInfo", "structuredDocumentInfo"]
         }
       },
       "GoogleCloudDiscoveryengineV1alphaAnswerReferenceChunkInfo": {
@@ -4330,6 +4515,9 @@
         "members": {
           "searchAction": {"class": "oneof", "oneof": "action"},
           "observation": {"class": "message"}
+        },
+        "oneofs": {
+          "action": ["searchAction"]
         }
       },
       "GoogleCloudDiscoveryengineV1alphaAnswerStepActionObservation": {
@@ -4541,7 +4729,10 @@
           "redirectAction": {"class": "oneof", "oneof": "action"},
           "solutionType": {"class": "enum", "zero": "SOLUTION_TYPE_UNSPECIFIED"}
         },
-        "unmatched": ["promoteAction"]
+        "unmatched": ["promoteAction"],
+        "oneofs": {
+          "action": ["boostAction", "filterAction", "redirectAction", "synonymsAction"]
+        }
       },
       "GoogleCloudDiscoveryengineV1alphaControlBoostAction": {
         "message": "google.cloud.discoveryengine.v1alpha.Control.BoostAction",
@@ -4806,6 +4997,9 @@
         "message": "google.cloud.discoveryengine.v1alpha.DocumentProcessingConfig.ChunkingConfig",
         "members": {
           "layoutBasedChunkingConfig": {"class": "oneof", "oneof": "chunk_mode"}
+        },
+        "oneofs": {
+          "chunk_mode": ["layoutBasedChunkingConfig"]
         }
       },
       "GoogleCloudDiscoveryengineV1alphaDocumentProcessingConfigChunkingConfigLayoutBasedChunkingConfig": {
@@ -4821,6 +5015,9 @@
           "ocrParsingConfig": {"class": "oneof", "oneof": "type_dedicated_config"},
           "digitalParsingConfig": {"class": "oneof", "oneof": "type_dedicated_config"},
           "layoutParsingConfig": {"class": "oneof", "oneof": "type_dedicated_config"}
+        },
+        "oneofs": {
+          "type_dedicated_config": ["digitalParsingConfig", "ocrParsingConfig", "layoutParsingConfig"]
         }
       },
       "GoogleCloudDiscoveryengineV1alphaDocumentProcessingConfigParsingConfigLayoutParsingConfig": {
@@ -4863,7 +5060,11 @@
           "searchEngineConfig": {"class": "oneof", "oneof": "engine_config"},
           "similarDocumentsConfig": {"class": "oneof", "oneof": "engine_config"}
         },
-        "unmatched": ["agentGatewaySetting", "appType", "associatedAgentRegistry", "cmekConfig", "configurableBillingApproach", "connectorTenantInfo", "delayedGlobalFeatureToggleStateAllowed", "disableAnalytics", "effectiveFeatures", "featurePolicies", "features", "globalFeatureToggleState", "knowledgeGraphConfig", "marketplaceAgentVisibility", "modelConfigs", "observabilityConfig", "procurementContactEmails", "sessionConfig"]
+        "unmatched": ["agentGatewaySetting", "appType", "associatedAgentRegistry", "cmekConfig", "configurableBillingApproach", "connectorTenantInfo", "delayedGlobalFeatureToggleStateAllowed", "disableAnalytics", "effectiveFeatures", "featurePolicies", "features", "globalFeatureToggleState", "knowledgeGraphConfig", "marketplaceAgentVisibility", "modelConfigs", "observabilityConfig", "procurementContactEmails", "sessionConfig"],
+        "oneofs": {
+          "engine_config": ["similarDocumentsConfig", "chatEngineConfig", "searchEngineConfig", "mediaRecommendationEngineConfig"],
+          "engine_metadata": ["recommendationMetadata", "chatEngineMetadata"]
+        }
       },
       "GoogleCloudDiscoveryengineV1alphaEngineChatEngineConfig": {
         "message": "google.cloud.discoveryengine.v1alpha.Engine.ChatEngineConfig",
@@ -4988,6 +5189,9 @@
         "members": {
           "querySetSpec": {"class": "message"},
           "searchRequest": {"class": "oneof", "oneof": "search_spec"}
+        },
+        "oneofs": {
+          "search_spec": ["searchRequest"]
         }
       },
       "GoogleCloudDiscoveryengineV1alphaEvaluationEvaluationSpecQuerySetSpec": {
@@ -5092,6 +5296,9 @@
         "message": "google.cloud.discoveryengine.v1alpha.ImportErrorConfig",
         "members": {
           "gcsPrefix": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsPrefix"]
         }
       },
       "GoogleCloudDiscoveryengineV1alphaImportIdentityMappingsResponse": {
@@ -5155,6 +5362,10 @@
           "exclusiveMaximum": {"class": "oneof", "oneof": "max"},
           "minimum": {"class": "oneof", "oneof": "min"},
           "maximum": {"class": "oneof", "oneof": "max"}
+        },
+        "oneofs": {
+          "min": ["minimum", "exclusiveMinimum"],
+          "max": ["maximum", "exclusiveMaximum"]
         }
       },
       "GoogleCloudDiscoveryengineV1alphaLanguageInfo": {
@@ -5344,7 +5555,10 @@
           "text": {"class": "oneof", "oneof": "content"},
           "queryId": {"class": "scalar"}
         },
-        "unmatched": ["createTime", "parts"]
+        "unmatched": ["createTime", "parts"],
+        "oneofs": {
+          "content": ["text"]
+        }
       },
       "GoogleCloudDiscoveryengineV1alphaQueryPart": {
         "message": null,
@@ -5431,6 +5645,9 @@
           "name": {"class": "scalar"},
           "structSchema": {"class": "oneof", "wkt": "Struct", "oneof": "schema"},
           "fieldConfigs": {"class": "repeated"}
+        },
+        "oneofs": {
+          "schema": ["structSchema", "jsonSchema"]
         }
       },
       "GoogleCloudDiscoveryengineV1alphaSearchLinkPromotion": {
@@ -5628,6 +5845,9 @@
         "message": "google.cloud.discoveryengine.v1alpha.SearchRequest.ImageQuery",
         "members": {
           "imageBytes": {"class": "oneof", "oneof": "image"}
+        },
+        "oneofs": {
+          "image": ["imageBytes"]
         }
       },
       "GoogleCloudDiscoveryengineV1alphaSearchRequestNaturalLanguageQueryUnderstandingSpec": {
@@ -5778,6 +5998,9 @@
         "message": "google.cloud.discoveryengine.v1alpha.TargetSite.FailureReason",
         "members": {
           "quotaFailure": {"class": "oneof", "oneof": "failure"}
+        },
+        "oneofs": {
+          "failure": ["quotaFailure"]
         }
       },
       "GoogleCloudDiscoveryengineV1alphaTargetSiteFailureReasonQuotaFailure": {
@@ -5970,6 +6193,9 @@
           "promoteAction": {"class": "oneof", "oneof": "action"},
           "redirectAction": {"class": "oneof", "oneof": "action"},
           "boostAction": {"class": "oneof", "oneof": "action"}
+        },
+        "oneofs": {
+          "action": ["boostAction", "filterAction", "redirectAction", "synonymsAction", "promoteAction"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaControlBoostAction": {
@@ -5980,6 +6206,9 @@
           "interpolationBoostSpec": {"class": "oneof", "oneof": "boost_spec"},
           "dataStore": {"class": "scalar"},
           "boost": {"class": "scalar"}
+        },
+        "oneofs": {
+          "boost_spec": ["fixedBoost", "interpolationBoostSpec"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaControlBoostActionInterpolationBoostSpec": {
@@ -6120,6 +6349,9 @@
           "notebooklmConfig": {"class": "oneof", "oneof": "data_source_config"},
           "alloyDbConfig": {"class": "oneof", "oneof": "data_source_config"},
           "thirdPartyOauthConfig": {"class": "oneof", "oneof": "data_source_config"}
+        },
+        "oneofs": {
+          "data_source_config": ["alloyDbConfig", "thirdPartyOauthConfig", "notebooklmConfig"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaDataStoreFederatedSearchConfigAlloyDbConfig": {
@@ -6233,6 +6465,9 @@
         "message": "google.cloud.discoveryengine.v1beta.DocumentProcessingConfig.ChunkingConfig",
         "members": {
           "layoutBasedChunkingConfig": {"class": "oneof", "oneof": "chunk_mode"}
+        },
+        "oneofs": {
+          "chunk_mode": ["layoutBasedChunkingConfig"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaDocumentProcessingConfigChunkingConfigLayoutBasedChunkingConfig": {
@@ -6248,6 +6483,9 @@
           "layoutParsingConfig": {"class": "oneof", "oneof": "type_dedicated_config"},
           "ocrParsingConfig": {"class": "oneof", "oneof": "type_dedicated_config"},
           "digitalParsingConfig": {"class": "oneof", "oneof": "type_dedicated_config"}
+        },
+        "oneofs": {
+          "type_dedicated_config": ["digitalParsingConfig", "ocrParsingConfig", "layoutParsingConfig"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaDocumentProcessingConfigParsingConfigLayoutParsingConfig": {
@@ -6305,7 +6543,11 @@
           "knowledgeGraphConfig": {"class": "message"},
           "cmekConfig": {"class": "message"}
         },
-        "unmatched": ["associatedAgentRegistry", "delayedGlobalFeatureToggleStateAllowed", "effectiveFeatures", "featurePolicies", "globalFeatureToggleState", "sessionConfig"]
+        "unmatched": ["associatedAgentRegistry", "delayedGlobalFeatureToggleStateAllowed", "effectiveFeatures", "featurePolicies", "globalFeatureToggleState", "sessionConfig"],
+        "oneofs": {
+          "engine_config": ["chatEngineConfig", "searchEngineConfig", "mediaRecommendationEngineConfig"],
+          "engine_metadata": ["chatEngineMetadata"]
+        }
       },
       "GoogleCloudDiscoveryengineV1betaEngineChatEngineConfig": {
         "message": "google.cloud.discoveryengine.v1beta.Engine.ChatEngineConfig",
@@ -6378,6 +6620,9 @@
         "members": {
           "mostPopularConfig": {"class": "oneof", "oneof": "type_dedicated_config"},
           "recommendedForYouConfig": {"class": "oneof", "oneof": "type_dedicated_config"}
+        },
+        "oneofs": {
+          "type_dedicated_config": ["recommendedForYouConfig", "mostPopularConfig"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaEngineMediaRecommendationEngineConfigMostPopularFeatureConfig": {
@@ -6425,6 +6670,9 @@
         "members": {
           "searchRequest": {"class": "oneof", "oneof": "search_spec"},
           "querySetSpec": {"class": "message"}
+        },
+        "oneofs": {
+          "search_spec": ["searchRequest"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaEvaluationEvaluationSpecQuerySetSpec": {
@@ -6499,6 +6747,9 @@
         "message": "google.cloud.discoveryengine.v1beta.ImportErrorConfig",
         "members": {
           "gcsPrefix": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsPrefix"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaImportIdentityMappingsResponse": {
@@ -6564,6 +6815,10 @@
           "maximum": {"class": "oneof", "oneof": "max"},
           "exclusiveMinimum": {"class": "oneof", "oneof": "min"},
           "exclusiveMaximum": {"class": "oneof", "oneof": "max"}
+        },
+        "oneofs": {
+          "min": ["minimum", "exclusiveMinimum"],
+          "max": ["maximum", "exclusiveMaximum"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaLanguageInfo": {
@@ -6763,6 +7018,9 @@
           "jsonSchema": {"class": "oneof", "oneof": "schema"},
           "name": {"class": "scalar"},
           "structSchema": {"class": "oneof", "wkt": "Struct", "oneof": "schema"}
+        },
+        "oneofs": {
+          "schema": ["structSchema", "jsonSchema"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaSearchLinkPromotion": {
@@ -6990,6 +7248,9 @@
         "message": "google.cloud.discoveryengine.v1beta.SearchRequest.ImageQuery",
         "members": {
           "imageBytes": {"class": "oneof", "oneof": "image"}
+        },
+        "oneofs": {
+          "image": ["imageBytes"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaSearchRequestNaturalLanguageQueryUnderstandingSpec": {
@@ -7026,6 +7287,9 @@
         "members": {
           "relevanceThreshold": {"class": "oneof", "oneof": "relevance_threshold_spec", "zero": "RELEVANCE_THRESHOLD_UNSPECIFIED"},
           "semanticRelevanceThreshold": {"class": "oneof", "oneof": "relevance_threshold_spec"}
+        },
+        "oneofs": {
+          "relevance_threshold_spec": ["relevanceThreshold", "semanticRelevanceThreshold"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaSearchRequestRelevanceScoreSpec": {
@@ -7101,6 +7365,9 @@
           "uri": {"class": "oneof", "oneof": "feed"},
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "feed": ["uri"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaTargetSite": {
@@ -7122,6 +7389,9 @@
         "message": "google.cloud.discoveryengine.v1beta.TargetSite.FailureReason",
         "members": {
           "quotaFailure": {"class": "oneof", "oneof": "failure"}
+        },
+        "oneofs": {
+          "failure": ["quotaFailure"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaTargetSiteFailureReasonQuotaFailure": {
@@ -7181,6 +7451,9 @@
         "members": {
           "address": {"class": "oneof", "oneof": "location"},
           "point": {"class": "oneof", "oneof": "location"}
+        },
+        "oneofs": {
+          "location": ["point", "address"]
         }
       },
       "GoogleCloudDiscoveryengineV1betaUserLicense": {
@@ -7252,6 +7525,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "name": {"class": "scalar"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleMonitoringV3Point": {
@@ -7289,6 +7565,9 @@
           "int64Value": {"class": "oneof", "oneof": "value"},
           "boolValue": {"class": "oneof", "oneof": "value"},
           "doubleValue": {"class": "oneof", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["boolValue", "int64Value", "doubleValue", "stringValue", "distributionValue"]
         }
       },
       "GoogleRpcStatus": {
@@ -7319,6 +7598,9 @@
           "minutes": {"class": "scalar"},
           "hours": {"class": "scalar"},
           "nanos": {"class": "scalar"}
+        },
+        "oneofs": {
+          "time_offset": ["utcOffset", "timeZone"]
         }
       },
       "GoogleTypeExpr": {

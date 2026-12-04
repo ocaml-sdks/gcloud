@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of config:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of config:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.config.v1"
@@ -77,6 +77,9 @@
           "deleteBuild": {"class": "scalar"},
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "deleteLogs": {"class": "scalar"}
+        },
+        "oneofs": {
+          "blueprint": ["terraformBlueprint"]
         }
       },
       "DeploymentGroup": {
@@ -190,6 +193,9 @@
         "message": "google.cloud.config.v1.ExternalValueSource",
         "members": {
           "deploymentSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["deploymentSource"]
         }
       },
       "GitSource": {
@@ -322,6 +328,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "metadata": {"class": "message", "wkt": "Any"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -337,6 +346,9 @@
           "endTime": {"class": "message", "wkt": "Timestamp"},
           "previewMetadata": {"class": "oneof", "oneof": "resource_metadata"},
           "provisionDeploymentGroupMetadata": {"class": "oneof", "oneof": "resource_metadata"}
+        },
+        "oneofs": {
+          "resource_metadata": ["deploymentMetadata", "previewMetadata", "provisionDeploymentGroupMetadata"]
         }
       },
       "Policy": {
@@ -372,6 +384,9 @@
           "previewArtifacts": {"class": "message"},
           "terraformBlueprint": {"class": "oneof", "oneof": "blueprint"},
           "artifactsGcsBucket": {"class": "optional"}
+        },
+        "oneofs": {
+          "blueprint": ["terraformBlueprint"]
         }
       },
       "PreviewArtifacts": {
@@ -520,6 +535,9 @@
           "tfVersionConstraint": {"class": "scalar"},
           "tfVersion": {"class": "scalar"},
           "tfErrors": {"class": "repeated"}
+        },
+        "oneofs": {
+          "blueprint": ["terraformBlueprint"]
         }
       },
       "SetIamPolicyRequest": {
@@ -550,6 +568,9 @@
           "gcsSource": {"class": "oneof", "oneof": "source"},
           "gitSource": {"class": "oneof", "oneof": "source"},
           "externalValues": {"class": "map"}
+        },
+        "oneofs": {
+          "source": ["gcsSource", "gitSource"]
         }
       },
       "TerraformError": {

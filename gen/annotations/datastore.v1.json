@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of datastore:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of datastore:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.datastore.admin.v1",
@@ -14,6 +14,9 @@
           "sum": {"class": "oneof", "oneof": "operator"},
           "count": {"class": "oneof", "oneof": "operator"},
           "alias": {"class": "scalar"}
+        },
+        "oneofs": {
+          "operator": ["count", "sum", "avg"]
         }
       },
       "AggregationQuery": {
@@ -21,6 +24,9 @@
         "members": {
           "aggregations": {"class": "repeated"},
           "nestedQuery": {"class": "oneof", "oneof": "query_type"}
+        },
+        "oneofs": {
+          "query_type": ["nestedQuery"]
         }
       },
       "AggregationResult": {
@@ -86,6 +92,9 @@
           "singleUseTransaction": {"class": "oneof", "oneof": "transaction_selector"},
           "databaseId": {"class": "scalar"},
           "mutations": {"class": "repeated"}
+        },
+        "oneofs": {
+          "transaction_selector": ["transaction", "singleUseTransaction"]
         }
       },
       "CommitResponse": {
@@ -153,6 +162,9 @@
         "members": {
           "compositeFilter": {"class": "oneof", "oneof": "filter_type"},
           "propertyFilter": {"class": "oneof", "oneof": "filter_type"}
+        },
+        "oneofs": {
+          "filter_type": ["compositeFilter", "propertyFilter"]
         }
       },
       "FindNearest": {
@@ -271,6 +283,9 @@
           "step": {"class": "enum", "zero": "MIGRATION_STEP_UNSPECIFIED"},
           "redirectWritesStepDetails": {"class": "oneof", "oneof": "step_details"},
           "prepareStepDetails": {"class": "oneof", "oneof": "step_details"}
+        },
+        "oneofs": {
+          "step_details": ["prepareStepDetails", "redirectWritesStepDetails"]
         }
       },
       "GoogleDatastoreAdminV1MigrationStateEvent": {
@@ -364,6 +379,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "name": {"class": "scalar"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GqlQuery": {
@@ -380,6 +398,9 @@
         "members": {
           "cursor": {"class": "oneof", "oneof": "parameter_type"},
           "value": {"class": "oneof", "oneof": "parameter_type"}
+        },
+        "oneofs": {
+          "parameter_type": ["value", "cursor"]
         }
       },
       "Key": {
@@ -434,6 +455,10 @@
           "propertyMask": {"class": "message"},
           "insert": {"class": "oneof", "oneof": "operation"},
           "baseVersion": {"class": "oneof", "oneof": "conflict_detection_strategy"}
+        },
+        "oneofs": {
+          "operation": ["insert", "update", "upsert", "delete"],
+          "conflict_detection_strategy": ["baseVersion", "updateTime"]
         }
       },
       "MutationResult": {
@@ -461,6 +486,9 @@
           "name": {"class": "oneof", "oneof": "id_type"},
           "kind": {"class": "scalar"},
           "id": {"class": "oneof", "oneof": "id_type"}
+        },
+        "oneofs": {
+          "id_type": ["id", "name"]
         }
       },
       "PlanSummary": {
@@ -512,6 +540,9 @@
           "appendMissingElements": {"class": "oneof", "oneof": "transform_type"},
           "maximum": {"class": "oneof", "oneof": "transform_type"},
           "removeAllFromArray": {"class": "oneof", "oneof": "transform_type"}
+        },
+        "oneofs": {
+          "transform_type": ["setToServerValue", "increment", "maximum", "minimum", "appendMissingElements", "removeAllFromArray"]
         }
       },
       "Query": {
@@ -555,6 +586,9 @@
           "transaction": {"class": "oneof", "oneof": "consistency_type"},
           "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "consistency_type"},
           "newTransaction": {"class": "oneof", "oneof": "consistency_type"}
+        },
+        "oneofs": {
+          "consistency_type": ["readConsistency", "transaction", "newTransaction", "readTime"]
         }
       },
       "ReadWrite": {
@@ -595,6 +629,9 @@
           "gqlQuery": {"class": "oneof", "oneof": "query_type"},
           "partitionId": {"class": "message"},
           "databaseId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "query_type": ["aggregationQuery", "gqlQuery"]
         }
       },
       "RunAggregationQueryResponse": {
@@ -617,6 +654,9 @@
           "gqlQuery": {"class": "oneof", "oneof": "query_type"},
           "readOptions": {"class": "message"},
           "query": {"class": "oneof", "oneof": "query_type"}
+        },
+        "oneofs": {
+          "query_type": ["query", "gqlQuery"]
         }
       },
       "RunQueryResponse": {
@@ -647,6 +687,9 @@
         "members": {
           "readOnly": {"class": "oneof", "oneof": "mode"},
           "readWrite": {"class": "oneof", "oneof": "mode"}
+        },
+        "oneofs": {
+          "mode": ["readWrite", "readOnly"]
         }
       },
       "Value": {
@@ -665,6 +708,9 @@
           "booleanValue": {"class": "oneof", "oneof": "value_type"},
           "stringValue": {"class": "oneof", "oneof": "value_type"},
           "integerValue": {"class": "oneof", "oneof": "value_type"}
+        },
+        "oneofs": {
+          "value_type": ["nullValue", "booleanValue", "integerValue", "doubleValue", "timestampValue", "keyValue", "stringValue", "blobValue", "geoPointValue", "entityValue", "arrayValue"]
         }
       }
     }

@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of securityposture:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of securityposture:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.securityposture.v1"
@@ -24,6 +24,9 @@
           "orgPolicyConstraintCustom": {"class": "oneof", "oneof": "implementation"},
           "orgPolicyConstraint": {"class": "oneof", "oneof": "implementation"},
           "securityHealthAnalyticsModule": {"class": "oneof", "oneof": "implementation"}
+        },
+        "oneofs": {
+          "implementation": ["securityHealthAnalyticsModule", "securityHealthAnalyticsCustomModule", "orgPolicyConstraint", "orgPolicyConstraintCustom"]
         }
       },
       "CreateIaCValidationReportRequest": {
@@ -85,7 +88,10 @@
           "enforce": {"class": "oneof", "oneof": "kind"},
           "condition": {"class": "message"}
         },
-        "unmatched": ["parameters", "resourceTypes"]
+        "unmatched": ["parameters", "resourceTypes"],
+        "oneofs": {
+          "kind": ["values", "allowAll", "denyAll", "enforce"]
+        }
       },
       "GoogleCloudSecuritypostureV1PolicyRuleStringValues": {
         "message": "google.cloud.securityposture.v1.PolicyRule.StringValues",
@@ -169,6 +175,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "done": {"class": "scalar"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {

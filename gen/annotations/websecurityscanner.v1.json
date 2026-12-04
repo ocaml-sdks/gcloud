@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of websecurityscanner:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of websecurityscanner:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.websecurityscanner.v1"
@@ -12,6 +12,9 @@
           "googleAccount": {"class": "oneof", "oneof": "authentication"},
           "customAccount": {"class": "oneof", "oneof": "authentication"},
           "iapCredential": {"class": "oneof", "oneof": "authentication"}
+        },
+        "oneofs": {
+          "authentication": ["googleAccount", "customAccount", "iapCredential"]
         }
       },
       "CrawledUrl": {
@@ -85,6 +88,9 @@
         "message": "google.cloud.websecurityscanner.v1.ScanConfig.Authentication.IapCredential",
         "members": {
           "iapTestServiceAccountInfo": {"class": "oneof", "oneof": "iap_credentials"}
+        },
+        "oneofs": {
+          "iap_credentials": ["iapTestServiceAccountInfo"]
         }
       },
       "IapTestServiceAccountInfo": {

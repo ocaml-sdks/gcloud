@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of networkservices:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of networkservices:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.networkservices.v1"
@@ -26,7 +26,10 @@
           "googleManaged": {"class": "oneof", "oneof": "deployment_mode"},
           "labels": {"class": "map"}
         },
-        "unmatched": ["agentConnectivityTemplate"]
+        "unmatched": ["agentConnectivityTemplate"],
+        "oneofs": {
+          "deployment_mode": ["googleManaged", "selfManaged"]
+        }
       },
       "AgentGatewayAgentGatewayOutputCard": {
         "message": "google.cloud.networkservices.v1.AgentGateway.AgentGatewayOutputCard",
@@ -131,6 +134,9 @@
         "message": "google.cloud.networkservices.v1.EndpointMatcher",
         "members": {
           "metadataLabelMatcher": {"class": "oneof", "oneof": "matcher_type"}
+        },
+        "oneofs": {
+          "matcher_type": ["metadataLabelMatcher"]
         }
       },
       "EndpointMatcherMetadataLabelMatcher": {
@@ -294,6 +300,9 @@
         "members": {
           "weight": {"class": "optional"},
           "serviceName": {"class": "oneof", "oneof": "destination_type"}
+        },
+        "oneofs": {
+          "destination_type": ["serviceName"]
         }
       },
       "GrpcRouteFaultInjectionPolicy": {
@@ -441,6 +450,9 @@
           "exactMatch": {"class": "oneof", "oneof": "MatchType"},
           "prefixMatch": {"class": "oneof", "oneof": "MatchType"},
           "presentMatch": {"class": "oneof", "oneof": "MatchType"}
+        },
+        "oneofs": {
+          "MatchType": ["exactMatch", "regexMatch", "prefixMatch", "presentMatch", "suffixMatch", "rangeMatch"]
         }
       },
       "HttpRouteHeaderMatchIntegerRange": {
@@ -464,6 +476,9 @@
           "bytesBody": {"class": "oneof", "oneof": "HttpBody"},
           "stringBody": {"class": "oneof", "oneof": "HttpBody"},
           "status": {"class": "scalar"}
+        },
+        "oneofs": {
+          "HttpBody": ["stringBody", "bytesBody"]
         }
       },
       "HttpRouteQueryParameterMatch": {
@@ -473,6 +488,9 @@
           "regexMatch": {"class": "oneof", "oneof": "MatchType"},
           "queryParameter": {"class": "scalar"},
           "exactMatch": {"class": "oneof", "oneof": "MatchType"}
+        },
+        "oneofs": {
+          "MatchType": ["exactMatch", "regexMatch", "presentMatch"]
         }
       },
       "HttpRouteRedirect": {
@@ -529,6 +547,9 @@
           "prefixMatch": {"class": "oneof", "oneof": "PathMatch"},
           "fullPathMatch": {"class": "oneof", "oneof": "PathMatch"},
           "queryParameters": {"class": "repeated"}
+        },
+        "oneofs": {
+          "PathMatch": ["fullPathMatch", "prefixMatch", "regexMatch"]
         }
       },
       "HttpRouteRouteRule": {
@@ -832,6 +853,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "metadata": {"class": "message", "wkt": "Any"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -1077,6 +1101,9 @@
           "pluginConfigDigest": {"class": "scalar"},
           "imageUri": {"class": "scalar"},
           "pluginConfigData": {"class": "oneof", "oneof": "plugin_config_source"}
+        },
+        "oneofs": {
+          "plugin_config_source": ["pluginConfigData", "pluginConfigUri"]
         }
       },
       "WasmPluginVersionDetails": {
@@ -1091,6 +1118,9 @@
           "pluginConfigUri": {"class": "oneof", "oneof": "plugin_config_source"},
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "imageDigest": {"class": "scalar"}
+        },
+        "oneofs": {
+          "plugin_config_source": ["pluginConfigData", "pluginConfigUri"]
         }
       }
     }

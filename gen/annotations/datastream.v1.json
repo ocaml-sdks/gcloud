@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of datastream:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of datastream:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.datastream.v1"
@@ -17,6 +17,9 @@
           "postgresqlExcludedObjects": {"class": "oneof", "oneof": "excluded_objects"},
           "salesforceExcludedObjects": {"class": "oneof", "oneof": "excluded_objects"},
           "sqlServerExcludedObjects": {"class": "oneof", "oneof": "excluded_objects"}
+        },
+        "oneofs": {
+          "excluded_objects": ["oracleExcludedObjects", "mysqlExcludedObjects", "postgresqlExcludedObjects", "sqlServerExcludedObjects", "salesforceExcludedObjects", "mongodbExcludedObjects", "spannerExcludedObjects", "saasExcludedObjects"]
         }
       },
       "BackfillJob": {
@@ -49,6 +52,10 @@
           "dataFreshness": {"class": "message", "wkt": "Duration"},
           "sourceHierarchyDatasets": {"class": "oneof", "oneof": "dataset_config"},
           "appendOnly": {"class": "oneof", "oneof": "write_mode"}
+        },
+        "oneofs": {
+          "dataset_config": ["singleTargetDataset", "sourceHierarchyDatasets"],
+          "write_mode": ["merge", "appendOnly"]
         }
       },
       "BigQueryPartitioning": {
@@ -58,6 +65,9 @@
           "integerRangePartition": {"class": "oneof", "oneof": "partitioning"},
           "timeUnitPartition": {"class": "oneof", "oneof": "partitioning"},
           "ingestionTimePartition": {"class": "oneof", "oneof": "partitioning"}
+        },
+        "oneofs": {
+          "partitioning": ["integerRangePartition", "timeUnitPartition", "ingestionTimePartition"]
         }
       },
       "BinaryLogParser": {
@@ -65,6 +75,9 @@
         "members": {
           "oracleAsmLogFileAccess": {"class": "oneof", "oneof": "log_file_access"},
           "logFileDirectories": {"class": "oneof", "oneof": "log_file_access"}
+        },
+        "oneofs": {
+          "log_file_access": ["oracleAsmLogFileAccess", "logFileDirectories"]
         }
       },
       "BlmtConfig": {
@@ -83,6 +96,9 @@
           "mostRecentStartPosition": {"class": "oneof", "oneof": "start_position"},
           "specificStartPosition": {"class": "oneof", "oneof": "start_position"},
           "nextAvailableStartPosition": {"class": "oneof", "oneof": "start_position"}
+        },
+        "oneofs": {
+          "start_position": ["mostRecentStartPosition", "nextAvailableStartPosition", "specificStartPosition"]
         }
       },
       "ConnectionProfile": {
@@ -111,6 +127,10 @@
           "privateConnectivity": {"class": "oneof", "oneof": "connectivity"},
           "mysqlProfile": {"class": "oneof", "oneof": "profile"},
           "serviceNowProfile": {"class": "oneof", "oneof": "profile"}
+        },
+        "oneofs": {
+          "profile": ["oracleProfile", "gcsProfile", "mysqlProfile", "bigqueryProfile", "postgresqlProfile", "sqlServerProfile", "salesforceProfile", "mongodbProfile", "spannerProfile", "dataverseProfile", "salesforceMarketingCloudProfile", "serviceNowProfile", "workdayProfile"],
+          "connectivity": ["staticServiceIpConnectivity", "forwardSshConnectivity", "privateConnectivity"]
         }
       },
       "CustomizationRule": {
@@ -118,6 +138,9 @@
         "members": {
           "bigqueryPartitioning": {"class": "oneof", "oneof": "rule"},
           "bigqueryClustering": {"class": "oneof", "oneof": "rule"}
+        },
+        "oneofs": {
+          "rule": ["bigqueryPartitioning", "bigqueryClustering"]
         }
       },
       "DatasetTemplate": {
@@ -154,6 +177,9 @@
           "gcsDestinationConfig": {"class": "oneof", "oneof": "destination_stream_config"},
           "destinationConnectionProfile": {"class": "scalar"},
           "bigqueryDestinationConfig": {"class": "oneof", "oneof": "destination_stream_config"}
+        },
+        "oneofs": {
+          "destination_stream_config": ["gcsDestinationConfig", "bigqueryDestinationConfig"]
         }
       },
       "DiscoverConnectionProfileRequest": {
@@ -171,6 +197,11 @@
           "spannerDatabase": {"class": "oneof", "oneof": "data_object"},
           "mongodbCluster": {"class": "oneof", "oneof": "data_object"},
           "oracleRdbms": {"class": "oneof", "oneof": "data_object"}
+        },
+        "oneofs": {
+          "target": ["connectionProfile", "connectionProfileName"],
+          "hierarchy": ["fullHierarchy", "hierarchyDepth"],
+          "data_object": ["oracleRdbms", "mysqlRdbms", "postgresqlRdbms", "sqlServerRdbms", "salesforceOrg", "mongodbCluster", "spannerDatabase", "sourceCatalog"]
         }
       },
       "DiscoverConnectionProfileResponse": {
@@ -184,6 +215,9 @@
           "mongodbCluster": {"class": "oneof", "oneof": "data_object"},
           "postgresqlRdbms": {"class": "oneof", "oneof": "data_object"},
           "salesforceOrg": {"class": "oneof", "oneof": "data_object"}
+        },
+        "oneofs": {
+          "data_object": ["oracleRdbms", "mysqlRdbms", "postgresqlRdbms", "sqlServerRdbms", "salesforceOrg", "mongodbCluster", "spannerDatabase", "sourceCatalog"]
         }
       },
       "EncryptionAndServerValidation": {
@@ -211,6 +245,9 @@
         "message": "google.cloud.datastream.v1.EventFilter",
         "members": {
           "sqlWhereClause": {"class": "oneof", "oneof": "filter"}
+        },
+        "oneofs": {
+          "filter": ["sqlWhereClause"]
         }
       },
       "FetchStaticIpsResponse": {
@@ -232,6 +269,9 @@
           "port": {"class": "scalar"},
           "username": {"class": "scalar"},
           "password": {"class": "oneof", "oneof": "authentication_method"}
+        },
+        "oneofs": {
+          "authentication_method": ["password", "privateKey"]
         }
       },
       "GcsDestinationConfig": {
@@ -242,6 +282,9 @@
           "jsonFileFormat": {"class": "oneof", "oneof": "file_format"},
           "path": {"class": "scalar"},
           "fileRotationMb": {"class": "scalar"}
+        },
+        "oneofs": {
+          "file_format": ["avroFileFormat", "jsonFileFormat"]
         }
       },
       "GcsProfile": {
@@ -420,6 +463,9 @@
           "replicaSet": {"class": "scalar"},
           "srvConnectionFormat": {"class": "oneof", "oneof": "mongodb_connection_format"},
           "sslConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "mongodb_connection_format": ["srvConnectionFormat", "standardConnectionFormat"]
         }
       },
       "MongodbSourceConfig": {
@@ -510,6 +556,9 @@
           "excludeObjects": {"class": "message"},
           "maxConcurrentCdcTasks": {"class": "scalar"},
           "binaryLogPosition": {"class": "oneof", "oneof": "cdc_method"}
+        },
+        "oneofs": {
+          "cdc_method": ["binaryLogPosition", "gtid"]
         }
       },
       "MysqlSslConfig": {
@@ -556,6 +605,9 @@
         "message": "google.cloud.datastream.v1.Stream.RuleSet.ObjectFilter",
         "members": {
           "sourceObjectIdentifier": {"class": "oneof", "oneof": "filter_type"}
+        },
+        "oneofs": {
+          "filter_type": ["sourceObjectIdentifier"]
         }
       },
       "Operation": {
@@ -566,6 +618,9 @@
           "done": {"class": "scalar"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -659,6 +714,10 @@
           "maxConcurrentCdcTasks": {"class": "scalar"},
           "dropLargeObjects": {"class": "oneof", "oneof": "large_objects_handling"},
           "excludeObjects": {"class": "message"}
+        },
+        "oneofs": {
+          "large_objects_handling": ["dropLargeObjects", "streamLargeObjects"],
+          "cdc_method": ["logMiner", "binaryLogParser"]
         }
       },
       "OracleSslConfig": {
@@ -736,6 +795,9 @@
         "members": {
           "serverVerification": {"class": "oneof", "oneof": "encryption_setting"},
           "serverAndClientVerification": {"class": "oneof", "oneof": "encryption_setting"}
+        },
+        "oneofs": {
+          "encryption_setting": ["serverVerification", "serverAndClientVerification"]
         }
       },
       "PostgresqlTable": {
@@ -876,6 +938,9 @@
           "oauth2ClientCredentials": {"class": "oneof", "oneof": "credentials"},
           "domain": {"class": "scalar"},
           "userCredentials": {"class": "oneof", "oneof": "credentials"}
+        },
+        "oneofs": {
+          "credentials": ["userCredentials", "oauth2ClientCredentials"]
         }
       },
       "SalesforceSourceConfig": {
@@ -891,6 +956,9 @@
         "members": {
           "secretVersion": {"class": "oneof", "oneof": "value"},
           "rawValue": {"class": "oneof", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["rawValue", "secretVersion"]
         }
       },
       "ServerAndClientVerification": {
@@ -915,6 +983,9 @@
           "instance": {"class": "scalar"},
           "oauthClientCredentials": {"class": "oneof", "oneof": "credentials"},
           "userPasswordCredentials": {"class": "oneof", "oneof": "credentials"}
+        },
+        "oneofs": {
+          "credentials": ["userPasswordCredentials", "oauthClientCredentials"]
         }
       },
       "ServiceNowSourceConfig": {
@@ -952,6 +1023,9 @@
           "sourceConnectionProfile": {"class": "scalar"},
           "salesforceSourceConfig": {"class": "oneof", "oneof": "source_stream_config"},
           "workdaySourceConfig": {"class": "oneof", "oneof": "source_stream_config"}
+        },
+        "oneofs": {
+          "source_stream_config": ["oracleSourceConfig", "mysqlSourceConfig", "postgresqlSourceConfig", "sqlServerSourceConfig", "salesforceSourceConfig", "mongodbSourceConfig", "spannerSourceConfig", "dataverseSourceConfig", "salesforceMarketingCloudSourceConfig", "serviceNowSourceConfig", "workdaySourceConfig"]
         }
       },
       "SourceHierarchyDatasets": {
@@ -978,6 +1052,9 @@
           "postgresqlIdentifier": {"class": "oneof", "oneof": "source_identifier"},
           "salesforceIdentifier": {"class": "oneof", "oneof": "source_identifier"},
           "spannerIdentifier": {"class": "oneof", "oneof": "source_identifier"}
+        },
+        "oneofs": {
+          "source_identifier": ["oracleIdentifier", "mysqlIdentifier", "postgresqlIdentifier", "sqlServerIdentifier", "salesforceIdentifier", "mongodbIdentifier", "spannerIdentifier"]
         }
       },
       "SourceProperty": {
@@ -1059,6 +1136,9 @@
           "mysqlGtidPosition": {"class": "oneof", "oneof": "position"},
           "sqlServerLsnPosition": {"class": "oneof", "oneof": "position"},
           "mongodbChangeStreamPosition": {"class": "oneof", "oneof": "position"}
+        },
+        "oneofs": {
+          "position": ["mysqlLogPosition", "oracleScnPosition", "sqlServerLsnPosition", "mysqlGtidPosition", "mongodbChangeStreamPosition", "spannerChangeStreamPosition"]
         }
       },
       "SqlServerChangeTables": {
@@ -1134,6 +1214,9 @@
           "changeTables": {"class": "oneof", "oneof": "cdc_method"},
           "maxConcurrentBackfillTasks": {"class": "scalar"},
           "excludeObjects": {"class": "message"}
+        },
+        "oneofs": {
+          "cdc_method": ["transactionLogs", "changeTables"]
         }
       },
       "SqlServerSslConfig": {
@@ -1142,6 +1225,9 @@
           "basicEncryption": {"class": "oneof", "oneof": "encryption_setting"},
           "encryptionNotEnforced": {"class": "oneof", "oneof": "encryption_setting"},
           "encryptionAndServerValidation": {"class": "oneof", "oneof": "encryption_setting"}
+        },
+        "oneofs": {
+          "encryption_setting": ["encryptionNotEnforced", "basicEncryption", "encryptionAndServerValidation"]
         }
       },
       "SqlServerTable": {
@@ -1202,6 +1288,9 @@
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "labels": {"class": "map"},
           "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "backfill_strategy": ["backfillAll", "backfillNone"]
         }
       },
       "StreamObject": {

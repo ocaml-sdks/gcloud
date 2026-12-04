@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of saasservicemgmt:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of saasservicemgmt:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.saasplatform.saasservicemgmt.v1"
@@ -234,6 +234,9 @@
         "members": {
           "runParams": {"class": "oneof", "oneof": "action_params"},
           "action": {"class": "enum", "zero": "ROLLOUT_ACTION_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "action_params": ["runParams"]
         }
       },
       "RolloutKind": {
@@ -431,6 +434,9 @@
           "conditions": {"class": "repeated"},
           "schedule": {"class": "message"},
           "annotations": {"class": "map"}
+        },
+        "oneofs": {
+          "unit_operation_type": ["provision", "upgrade", "deprovision"]
         }
       },
       "UnitOperationCondition": {
@@ -471,6 +477,9 @@
           "variable": {"class": "scalar"},
           "to": {"class": "oneof", "oneof": "mapping_type"},
           "from": {"class": "oneof", "oneof": "mapping_type"}
+        },
+        "oneofs": {
+          "mapping_type": ["from", "to"]
         }
       }
     }

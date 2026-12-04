@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of pubsub:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of pubsub:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.pubsub.v1"
@@ -12,6 +12,9 @@
           "endpoint": {"class": "scalar"},
           "serviceAccountEmail": {"class": "scalar"},
           "unstructuredInference": {"class": "oneof", "oneof": "inference_mode"}
+        },
+        "oneofs": {
+          "inference_mode": ["unstructuredInference"]
         }
       },
       "AcknowledgeRequest": {
@@ -88,6 +91,9 @@
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "table": {"class": "scalar"},
           "writeMetadata": {"class": "scalar"}
+        },
+        "oneofs": {
+          "message_mapping": ["columnFamilyMapping"]
         }
       },
       "Binding": {
@@ -108,6 +114,9 @@
           "pubsubAvroFormat": {"class": "oneof", "oneof": "input_format"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "textFormat": {"class": "oneof", "oneof": "input_format"}
+        },
+        "oneofs": {
+          "input_format": ["textFormat", "avroFormat", "pubsubAvroFormat"]
         }
       },
       "CloudStorageConfig": {
@@ -124,6 +133,9 @@
           "serviceAccountEmail": {"class": "scalar"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "textConfig": {"class": "oneof", "oneof": "output_format"}
+        },
+        "oneofs": {
+          "output_format": ["textConfig", "avroConfig"]
         }
       },
       "ColumnFamilyMapping": {
@@ -131,6 +143,9 @@
         "members": {
           "delimitedKey": {"class": "oneof", "oneof": "key_definition"},
           "rowKeySchema": {"class": "oneof", "oneof": "key_definition"}
+        },
+        "oneofs": {
+          "key_definition": ["rowKeySchema", "delimitedKey"]
         }
       },
       "CommitSchemaRequest": {
@@ -210,6 +225,9 @@
           "cloudStorage": {"class": "oneof", "oneof": "source"},
           "confluentCloud": {"class": "oneof", "oneof": "source"},
           "platformLogsSettings": {"class": "message"}
+        },
+        "oneofs": {
+          "source": ["awsKinesis", "cloudStorage", "azureEventHubs", "awsMsk", "confluentCloud"]
         }
       },
       "JavaScriptUDF": {
@@ -283,6 +301,9 @@
           "disabled": {"class": "scalar"},
           "enabled": {"class": "scalar"},
           "javascriptUdf": {"class": "oneof", "oneof": "transform"}
+        },
+        "oneofs": {
+          "transform": ["javascriptUdf", "compression", "aiInference"]
         }
       },
       "ModifyAckDeadlineRequest": {
@@ -348,6 +369,9 @@
         "message": "google.pubsub.v1.PubsubClientTelemetry",
         "members": {
           "publishOperation": {"class": "oneof", "oneof": "operation"}
+        },
+        "oneofs": {
+          "operation": ["publishOperation"]
         }
       },
       "PubsubMessage": {
@@ -381,6 +405,10 @@
           "oidcToken": {"class": "oneof", "oneof": "authentication_method"},
           "pubsubWrapper": {"class": "oneof", "oneof": "wrapper"},
           "pushEndpoint": {"class": "scalar"}
+        },
+        "oneofs": {
+          "authentication_method": ["oidcToken"],
+          "wrapper": ["pubsubWrapper", "noWrapper"]
         }
       },
       "ReceivedMessage": {
@@ -413,6 +441,9 @@
           "revisionCreateTime": {"class": "message", "wkt": "Timestamp"},
           "revisionId": {"class": "scalar"},
           "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "configuration": ["compiledProtoSchema"]
         }
       },
       "SchemaSettings": {
@@ -429,6 +460,9 @@
         "members": {
           "snapshot": {"class": "oneof", "oneof": "target"},
           "time": {"class": "oneof", "wkt": "Timestamp", "oneof": "target"}
+        },
+        "oneofs": {
+          "target": ["time", "snapshot"]
         }
       },
       "SetIamPolicyRequest": {
@@ -541,6 +575,9 @@
           "message": {"class": "scalar"},
           "name": {"class": "oneof", "oneof": "schema_spec"},
           "schema": {"class": "oneof", "oneof": "schema_spec"}
+        },
+        "oneofs": {
+          "schema_spec": ["name", "schema"]
         }
       },
       "ValidateSchemaRequest": {

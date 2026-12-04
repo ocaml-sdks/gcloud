@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of eventarc:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of eventarc:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.eventarc.v1"
@@ -42,6 +42,9 @@
           "uid": {"class": "scalar"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "cryptoKeyName": {"class": "scalar"}
+        },
+        "oneofs": {
+          "transport": ["pubsubTopic"]
         }
       },
       "ChannelConnection": {
@@ -73,6 +76,9 @@
           "cloudFunction": {"class": "oneof", "oneof": "descriptor"},
           "networkConfig": {"class": "message"},
           "cloudRun": {"class": "oneof", "oneof": "descriptor"}
+        },
+        "oneofs": {
+          "descriptor": ["cloudRun", "cloudFunction", "gke", "workflow", "httpEndpoint"]
         }
       },
       "Enrollment": {
@@ -152,6 +158,9 @@
           "destination": {"class": "scalar"},
           "cryptoKeyName": {"class": "scalar"},
           "loggingConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "wide_scope_subscription": ["organizationSubscription", "projectSubscriptions"]
         }
       },
       "GoogleChannelConfig": {
@@ -173,6 +182,9 @@
           "outputPayloadFormat": {"class": "message"},
           "topic": {"class": "oneof", "oneof": "destination_descriptor"},
           "messageBus": {"class": "oneof", "oneof": "destination_descriptor"}
+        },
+        "oneofs": {
+          "destination_descriptor": ["httpEndpoint", "workflow", "messageBus", "topic"]
         }
       },
       "GoogleCloudEventarcV1PipelineDestinationAuthenticationConfig": {
@@ -180,6 +192,9 @@
         "members": {
           "googleOidc": {"class": "oneof", "oneof": "authentication_method_descriptor"},
           "oauthToken": {"class": "oneof", "oneof": "authentication_method_descriptor"}
+        },
+        "oneofs": {
+          "authentication_method_descriptor": ["googleOidc", "oauthToken"]
         }
       },
       "GoogleCloudEventarcV1PipelineDestinationAuthenticationConfigOAuthToken": {
@@ -213,6 +228,9 @@
         "message": "google.cloud.eventarc.v1.Pipeline.Mediation",
         "members": {
           "transformation": {"class": "oneof", "oneof": "mediation_descriptor"}
+        },
+        "oneofs": {
+          "mediation_descriptor": ["transformation"]
         }
       },
       "GoogleCloudEventarcV1PipelineMediationTransformation": {
@@ -227,6 +245,9 @@
           "json": {"class": "oneof", "oneof": "kind"},
           "protobuf": {"class": "oneof", "oneof": "kind"},
           "avro": {"class": "oneof", "oneof": "kind"}
+        },
+        "oneofs": {
+          "kind": ["protobuf", "avro", "json"]
         }
       },
       "GoogleCloudEventarcV1PipelineMessagePayloadFormatAvroFormat": {
@@ -265,6 +286,9 @@
           "done": {"class": "scalar"},
           "metadata": {"class": "message", "wkt": "Any"},
           "error": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleRpcStatus": {
@@ -499,6 +523,9 @@
         "message": "google.cloud.eventarc.v1.Transport",
         "members": {
           "pubsub": {"class": "oneof", "oneof": "intermediary"}
+        },
+        "oneofs": {
+          "intermediary": ["pubsub"]
         }
       },
       "Trigger": {

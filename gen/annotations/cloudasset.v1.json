@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of cloudasset:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of cloudasset:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.asset.v1"
@@ -80,6 +80,9 @@
         "members": {
           "googleDefinedConstraint": {"class": "oneof", "oneof": "constraint_definition"},
           "customConstraint": {"class": "oneof", "oneof": "constraint_definition"}
+        },
+        "oneofs": {
+          "constraint_definition": ["googleDefinedConstraint", "customConstraint"]
         }
       },
       "Asset": {
@@ -99,12 +102,18 @@
           "ancestors": {"class": "repeated"},
           "orgPolicy": {"class": "repeated"}
         },
-        "unmatched": ["assetExceptions"]
+        "unmatched": ["assetExceptions"],
+        "oneofs": {
+          "access_context_policy": ["accessPolicy", "accessLevel", "servicePerimeter"]
+        }
       },
       "AssetEnrichment": {
         "message": "google.cloud.asset.v1.AssetEnrichment",
         "members": {
           "resourceOwners": {"class": "oneof", "oneof": "EnrichmentData"}
+        },
+        "oneofs": {
+          "EnrichmentData": ["resourceOwners"]
         }
       },
       "AssetException": {
@@ -166,6 +175,9 @@
         "message": "google.cloud.asset.v1.IamPolicyAnalysisQuery.ConditionContext",
         "members": {
           "accessTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "TimeContext"}
+        },
+        "oneofs": {
+          "TimeContext": ["accessTime"]
         }
       },
       "ConditionEvaluation": {
@@ -244,6 +256,9 @@
         "message": "google.cloud.asset.v1.FeedOutputConfig",
         "members": {
           "pubsubDestination": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["pubsubDestination"]
         }
       },
       "GcsDestination": {
@@ -251,6 +266,9 @@
         "members": {
           "uriPrefix": {"class": "oneof", "oneof": "object_uri"},
           "uri": {"class": "oneof", "oneof": "object_uri"}
+        },
+        "oneofs": {
+          "object_uri": ["uri", "uriPrefix"]
         }
       },
       "GoogleCloudAssetV1Access": {
@@ -259,6 +277,9 @@
           "analysisState": {"class": "message"},
           "role": {"class": "oneof", "oneof": "oneof_access"},
           "permission": {"class": "oneof", "oneof": "oneof_access"}
+        },
+        "oneofs": {
+          "oneof_access": ["role", "permission"]
         }
       },
       "GoogleCloudAssetV1AccessControlList": {
@@ -277,6 +298,9 @@
           "governedIamPolicy": {"class": "oneof", "oneof": "governed_asset"},
           "policyBundle": {"class": "repeated"},
           "governedResource": {"class": "oneof", "oneof": "governed_asset"}
+        },
+        "oneofs": {
+          "governed_asset": ["governedResource", "governedIamPolicy"]
         }
       },
       "GoogleCloudAssetV1AnalyzeOrgPolicyGovernedAssetsResponseGovernedIamPolicy": {
@@ -318,6 +342,9 @@
           "name": {"class": "scalar"},
           "listConstraint": {"class": "oneof", "oneof": "constraint_type"},
           "description": {"class": "scalar"}
+        },
+        "oneofs": {
+          "constraint_type": ["listConstraint", "booleanConstraint"]
         }
       },
       "GoogleCloudAssetV1CustomConstraint": {
@@ -343,6 +370,9 @@
         "message": "google.cloud.asset.v1.GcsDestination",
         "members": {
           "uri": {"class": "oneof", "oneof": "object_uri"}
+        },
+        "oneofs": {
+          "object_uri": ["uri", "uriPrefix"]
         }
       },
       "GoogleCloudAssetV1GovernedContainer": {
@@ -400,6 +430,9 @@
           "condition": {"class": "message"},
           "values": {"class": "oneof", "oneof": "kind"},
           "allowAll": {"class": "oneof", "oneof": "kind"}
+        },
+        "oneofs": {
+          "kind": ["values", "allowAll", "denyAll", "enforce"]
         }
       },
       "GoogleCloudAssetV1StringValues": {
@@ -423,6 +456,9 @@
           "ancestors": {"class": "repeated"},
           "servicePerimeter": {"class": "oneof", "oneof": "access_context_policy"},
           "accessLevel": {"class": "oneof", "oneof": "access_context_policy"}
+        },
+        "oneofs": {
+          "access_context_policy": ["accessPolicy", "accessLevel", "servicePerimeter"]
         }
       },
       "GoogleCloudAssetV1p7beta1RelatedAsset": {
@@ -487,6 +523,9 @@
           "etag": {"class": "scalar"},
           "booleanPolicy": {"class": "oneof", "oneof": "policy_type"},
           "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "policy_type": ["listPolicy", "booleanPolicy", "restoreDefault"]
         }
       },
       "GoogleIdentityAccesscontextmanagerV1AccessLevel": {
@@ -497,6 +536,9 @@
           "custom": {"class": "oneof", "oneof": "level"},
           "name": {"class": "scalar"},
           "title": {"class": "scalar"}
+        },
+        "oneofs": {
+          "level": ["basic", "custom"]
         }
       },
       "GoogleIdentityAccesscontextmanagerV1AccessPolicy": {
@@ -607,7 +649,10 @@
           "accessLevel": {"class": "oneof", "oneof": "source"},
           "resource": {"class": "oneof", "oneof": "source"}
         },
-        "unmatched": ["pscEndpoint"]
+        "unmatched": ["pscEndpoint"],
+        "oneofs": {
+          "source": ["accessLevel", "resource"]
+        }
       },
       "GoogleIdentityAccesscontextmanagerV1IngressTo": {
         "message": "google.identity.accesscontextmanager.v1.ServicePerimeterConfig.IngressTo",
@@ -622,6 +667,9 @@
         "members": {
           "permission": {"class": "oneof", "oneof": "kind"},
           "method": {"class": "oneof", "oneof": "kind"}
+        },
+        "oneofs": {
+          "kind": ["method", "permission"]
         }
       },
       "GoogleIdentityAccesscontextmanagerV1Modifier": {
@@ -698,6 +746,9 @@
         "members": {
           "gcsDestination": {"class": "oneof", "oneof": "destination"},
           "bigqueryDestination": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsDestination", "bigqueryDestination"]
         }
       },
       "IamPolicyAnalysisQuery": {
@@ -765,6 +816,9 @@
           "type": {"class": "enum", "zero": "TYPE_UNSPECIFIED"},
           "installedPackage": {"class": "oneof", "oneof": "details"},
           "availablePackage": {"class": "oneof", "oneof": "details"}
+        },
+        "oneofs": {
+          "details": ["installedPackage", "availablePackage"]
         }
       },
       "ListAssetsResponse": {
@@ -794,6 +848,9 @@
           "analysis": {"class": "oneof", "oneof": "result"},
           "displayName": {"class": "scalar"},
           "error": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["analysis", "error"]
         }
       },
       "MoveAnalysisResult": {
@@ -817,6 +874,9 @@
           "metadata": {"class": "message", "wkt": "Any"},
           "name": {"class": "scalar"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "Options": {
@@ -858,6 +918,9 @@
         "members": {
           "gcsDestination": {"class": "oneof", "oneof": "destination"},
           "bigqueryDestination": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsDestination", "bigqueryDestination"]
         }
       },
       "PartitionSpec": {
@@ -906,6 +969,10 @@
           "outputConfig": {"class": "message"},
           "timeout": {"class": "message", "wkt": "Duration"},
           "readTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "time"}
+        },
+        "oneofs": {
+          "query": ["statement", "jobReference"],
+          "time": ["readTimeWindow", "readTime"]
         }
       },
       "QueryAssetsResponse": {
@@ -916,12 +983,18 @@
           "outputConfig": {"class": "oneof", "oneof": "response"},
           "error": {"class": "oneof", "oneof": "response"},
           "queryResult": {"class": "oneof", "oneof": "response"}
+        },
+        "oneofs": {
+          "response": ["error", "queryResult", "outputConfig"]
         }
       },
       "QueryContent": {
         "message": "google.cloud.asset.v1.SavedQuery.QueryContent",
         "members": {
           "iamPolicyAnalysisQuery": {"class": "oneof", "oneof": "query_content"}
+        },
+        "oneofs": {
+          "query_content": ["iamPolicyAnalysisQuery"]
         }
       },
       "QueryResult": {
@@ -1067,6 +1140,9 @@
           "googetPackage": {"class": "oneof", "oneof": "details"},
           "wuaPackage": {"class": "oneof", "oneof": "details"},
           "windowsApplication": {"class": "oneof", "oneof": "details"}
+        },
+        "oneofs": {
+          "details": ["yumPackage", "aptPackage", "zypperPackage", "googetPackage", "zypperPatch", "wuaPackage", "qfePackage", "cosPackage", "windowsApplication"]
         }
       },
       "Status": {

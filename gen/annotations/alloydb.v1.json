@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of alloydb:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of alloydb:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.alloydb.v1"
@@ -27,6 +27,10 @@
           "enabled": {"class": "optional"},
           "quantityBasedRetention": {"class": "oneof", "oneof": "retention"},
           "labels": {"class": "map"}
+        },
+        "oneofs": {
+          "schedule": ["weeklySchedule"],
+          "retention": ["timeBasedRetention", "quantityBasedRetention"]
         }
       },
       "Backup": {
@@ -139,7 +143,10 @@
           "secondaryConfig": {"class": "message"},
           "labels": {"class": "map"}
         },
-        "unmatched": ["backupdrBackupSource", "backupdrInfo", "maintenanceVersionSelectionPolicy"]
+        "unmatched": ["backupdrBackupSource", "backupdrInfo", "maintenanceVersionSelectionPolicy"],
+        "oneofs": {
+          "source": ["backupSource", "migrationSource", "cloudsqlBackupRunSource"]
+        }
       },
       "ClusterUpgradeDetails": {
         "message": "google.cloud.alloydb.v1.UpgradeClusterResponse.ClusterUpgradeDetails",
@@ -259,12 +266,19 @@
           "sqlExportOptions": {"class": "oneof", "oneof": "export_options"},
           "database": {"class": "scalar"},
           "gcsDestination": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsDestination"],
+          "export_options": ["csvExportOptions", "sqlExportOptions"]
         }
       },
       "ExportClusterResponse": {
         "message": "google.cloud.alloydb.v1.ExportClusterResponse",
         "members": {
           "gcsDestination": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["gcsDestination"]
         }
       },
       "FailoverInstanceRequest": {
@@ -322,6 +336,9 @@
           "csvImportOptions": {"class": "oneof", "oneof": "import_options"},
           "database": {"class": "scalar"},
           "user": {"class": "scalar"}
+        },
+        "oneofs": {
+          "import_options": ["sqlImportOptions", "csvImportOptions"]
         }
       },
       "ImportClusterResponse": {
@@ -534,6 +551,9 @@
           "name": {"class": "scalar"},
           "metadata": {"class": "message", "wkt": "Any"},
           "error": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -547,6 +567,9 @@
           "upgradeClusterStatus": {"class": "oneof", "oneof": "request_specific"},
           "endTime": {"class": "message", "wkt": "Timestamp"},
           "target": {"class": "scalar"}
+        },
+        "oneofs": {
+          "request_specific": ["batchCreateInstancesMetadata", "upgradeClusterStatus"]
         }
       },
       "Policy": {
@@ -669,7 +692,10 @@
           "requestId": {"class": "scalar"},
           "clusterId": {"class": "scalar"}
         },
-        "unmatched": ["backupdrBackupSource", "backupdrPitrSource"]
+        "unmatched": ["backupdrBackupSource", "backupdrPitrSource"],
+        "oneofs": {
+          "source": ["backupSource", "continuousBackupSource"]
+        }
       },
       "RestoreFromCloudSQLRequest": {
         "message": "google.cloud.alloydb.v1.RestoreFromCloudSQLRequest",
@@ -677,6 +703,9 @@
           "clusterId": {"class": "scalar"},
           "cluster": {"class": "message"},
           "cloudsqlBackupRunSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["cloudsqlBackupRunSource"]
         }
       },
       "Schedule": {
@@ -719,6 +748,9 @@
           "state": {"class": "enum", "zero": "STATUS_UNSPECIFIED"},
           "stage": {"class": "enum", "zero": "STAGE_UNSPECIFIED"},
           "readPoolInstancesUpgrade": {"class": "oneof", "oneof": "stage_specific_status"}
+        },
+        "oneofs": {
+          "stage_specific_status": ["readPoolInstancesUpgrade"]
         }
       },
       "Stats": {
@@ -887,6 +919,10 @@
           "integerRestrictions": {"class": "oneof", "oneof": "restrictions"},
           "recommendedIntegerValue": {"class": "oneof", "wrapper": "Int64Value", "oneof": "recommended_value"},
           "scope": {"class": "enum", "zero": "SCOPE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "restrictions": ["stringRestrictions", "integerRestrictions"],
+          "recommended_value": ["recommendedStringValue", "recommendedIntegerValue"]
         }
       },
       "SwitchoverClusterRequest": {

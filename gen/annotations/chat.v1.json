@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of chat:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of chat:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.chat.v1"
@@ -32,6 +32,9 @@
         "message": "google.chat.v1.AccessoryWidget",
         "members": {
           "buttonList": {"class": "oneof", "oneof": "action"}
+        },
+        "oneofs": {
+          "action": ["buttonList"]
         }
       },
       "ActionParameter": {
@@ -67,6 +70,9 @@
           "slashCommand": {"class": "oneof", "oneof": "metadata"},
           "type": {"class": "enum", "zero": "ANNOTATION_TYPE_UNSPECIFIED"},
           "startIndex": {"class": "optional"}
+        },
+        "oneofs": {
+          "metadata": ["userMention", "slashCommand", "richLinkMetadata", "customEmojiMetadata"]
         }
       },
       "AppCommandMetadata": {
@@ -93,6 +99,9 @@
           "name": {"class": "scalar"},
           "contentName": {"class": "scalar"},
           "attachmentDataRef": {"class": "oneof", "oneof": "data_ref"}
+        },
+        "oneofs": {
+          "data_ref": ["attachmentDataRef", "driveDataRef"]
         }
       },
       "AttachmentDataRef": {
@@ -115,6 +124,9 @@
           "customStatus": {"class": "message"},
           "name": {"class": "scalar"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "state_metadata": ["doNotDisturbMetadata"]
         }
       },
       "Button": {
@@ -122,6 +134,9 @@
         "members": {
           "textButton": {"class": "oneof", "oneof": "type"},
           "imageButton": {"class": "oneof", "oneof": "type"}
+        },
+        "oneofs": {
+          "type": ["textButton", "imageButton"]
         }
       },
       "CalendarEventLinkData": {
@@ -245,6 +260,9 @@
           "emoji": {"class": "message"},
           "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"},
           "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"}
+        },
+        "oneofs": {
+          "expiration": ["expireTime", "ttl"]
         }
       },
       "DateInput": {
@@ -276,6 +294,9 @@
         "members": {
           "actionStatus": {"class": "message"},
           "dialog": {"class": "oneof", "oneof": "action"}
+        },
+        "oneofs": {
+          "action": ["dialog"]
         }
       },
       "DoNotDisturbMetadata": {
@@ -308,6 +329,9 @@
         "message": "google.chat.v1.ElementsImage",
         "members": {
           "imageUri": {"class": "oneof", "oneof": "image"}
+        },
+        "oneofs": {
+          "image": ["imageUri"]
         }
       },
       "Emoji": {
@@ -315,6 +339,9 @@
         "members": {
           "customEmoji": {"class": "oneof", "oneof": "content"},
           "unicode": {"class": "oneof", "oneof": "content"}
+        },
+        "oneofs": {
+          "content": ["unicode", "customEmoji"]
         }
       },
       "EmojiReactionSummary": {
@@ -529,6 +556,9 @@
           "text": {"class": "scalar"},
           "contentText": {"class": "message"},
           "topLabel": {"class": "scalar"}
+        },
+        "oneofs": {
+          "control": ["button", "switchControl", "endIcon"]
         }
       },
       "GoogleAppsCardV1EventAction": {
@@ -571,6 +601,9 @@
           "iconUrl": {"class": "oneof", "oneof": "icons"},
           "knownIcon": {"class": "oneof", "oneof": "icons"},
           "imageType": {"class": "enum", "zero": "SQUARE"}
+        },
+        "oneofs": {
+          "icons": ["knownIcon", "iconUrl", "materialIcon"]
         }
       },
       "GoogleAppsCardV1Image": {
@@ -612,6 +645,9 @@
           "image": {"class": "oneof", "oneof": "data"},
           "buttonList": {"class": "oneof", "oneof": "data"},
           "textParagraph": {"class": "oneof", "oneof": "data"}
+        },
+        "oneofs": {
+          "data": ["textParagraph", "buttonList", "image"]
         }
       },
       "GoogleAppsCardV1OnClick": {
@@ -622,6 +658,9 @@
           "card": {"class": "oneof", "oneof": "data"},
           "action": {"class": "oneof", "oneof": "data"},
           "openLink": {"class": "oneof", "oneof": "data"}
+        },
+        "oneofs": {
+          "data": ["action", "openLink", "openDynamicLinkAction", "card", "overflowMenu"]
         }
       },
       "GoogleAppsCardV1OpenLink": {
@@ -652,7 +691,10 @@
         "members": {
           "commonDataSource": {"class": "oneof", "oneof": "data_source", "zero": "UNKNOWN"}
         },
-        "unmatched": ["hostAppDataSource"]
+        "unmatched": ["hostAppDataSource"],
+        "oneofs": {
+          "data_source": ["commonDataSource"]
+        }
       },
       "GoogleAppsCardV1Section": {
         "message": "google.apps.card.v1.Card.Section",
@@ -678,7 +720,10 @@
           "onChangeAction": {"class": "message"},
           "multiSelectMaxSelectedItems": {"class": "optional"}
         },
-        "unmatched": ["dataSourceConfigs", "hintText"]
+        "unmatched": ["dataSourceConfigs", "hintText"],
+        "oneofs": {
+          "multi_select_data_source": ["externalDataSource", "platformDataSource"]
+        }
       },
       "GoogleAppsCardV1SelectionItem": {
         "message": "google.apps.card.v1.SelectionInput.SelectionItem",
@@ -688,12 +733,18 @@
           "startIconUri": {"class": "oneof", "oneof": "start_icon"},
           "text": {"class": "scalar"},
           "value": {"class": "scalar"}
+        },
+        "oneofs": {
+          "start_icon": ["startIconUri"]
         }
       },
       "GoogleAppsCardV1SuggestionItem": {
         "message": "google.apps.card.v1.Suggestions.SuggestionItem",
         "members": {
           "text": {"class": "oneof", "oneof": "content"}
+        },
+        "oneofs": {
+          "content": ["text"]
         }
       },
       "GoogleAppsCardV1Suggestions": {
@@ -768,7 +819,10 @@
           "columns": {"class": "oneof", "oneof": "data"},
           "divider": {"class": "oneof", "oneof": "data"}
         },
-        "unmatched": ["eventActions", "id", "visibility"]
+        "unmatched": ["eventActions", "id", "visibility"],
+        "oneofs": {
+          "data": ["textParagraph", "image", "decoratedText", "buttonList", "textInput", "selectionInput", "dateTimePicker", "divider", "grid", "columns", "carousel", "chipList"]
+        }
       },
       "GoogleAppsCardV1Widgets": {
         "message": "google.apps.card.v1.Columns.Column.Widgets",
@@ -781,6 +835,9 @@
           "image": {"class": "oneof", "oneof": "data"},
           "dateTimePicker": {"class": "oneof", "oneof": "data"},
           "textParagraph": {"class": "oneof", "oneof": "data"}
+        },
+        "oneofs": {
+          "data": ["textParagraph", "image", "decoratedText", "buttonList", "textInput", "selectionInput", "dateTimePicker", "chipList"]
         }
       },
       "GoogleChatV1Section": {
@@ -817,6 +874,9 @@
           "name": {"class": "scalar"},
           "iconUrl": {"class": "oneof", "oneof": "icons"},
           "onClick": {"class": "message"}
+        },
+        "oneofs": {
+          "icons": ["icon", "iconUrl"]
         }
       },
       "Inputs": {
@@ -834,6 +894,10 @@
           "onClick": {"class": "message"},
           "topLabel": {"class": "scalar"},
           "content": {"class": "scalar"}
+        },
+        "oneofs": {
+          "icons": ["icon", "iconUrl"],
+          "control": ["button"]
         }
       },
       "ListCustomEmojisResponse": {
@@ -904,6 +968,9 @@
         "members": {
           "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
           "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"}
+        },
+        "oneofs": {
+          "expiration": ["expireTime", "ttl"]
         }
       },
       "MarkAsDoNotDisturbRequest": {
@@ -911,6 +978,9 @@
         "members": {
           "ttl": {"class": "oneof", "wkt": "Duration", "oneof": "expiration"},
           "expireTime": {"class": "oneof", "wkt": "Timestamp", "oneof": "expiration"}
+        },
+        "oneofs": {
+          "expiration": ["expireTime", "ttl"]
         }
       },
       "MatchedUrl": {
@@ -942,6 +1012,9 @@
           "role": {"class": "enum", "zero": "MEMBERSHIP_ROLE_UNSPECIFIED"},
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "deleteTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "memberType": ["member", "groupMember"]
         }
       },
       "MembershipBatchCreatedEventData": {
@@ -1081,6 +1154,9 @@
         "members": {
           "action": {"class": "oneof", "oneof": "data"},
           "openLink": {"class": "oneof", "oneof": "data"}
+        },
+        "oneofs": {
+          "data": ["action", "openLink"]
         }
       },
       "OpenLink": {
@@ -1116,6 +1192,9 @@
         "members": {
           "relativePosition": {"class": "oneof", "oneof": "position", "zero": "POSITION_UNSPECIFIED"},
           "sortOrder": {"class": "oneof", "oneof": "position"}
+        },
+        "oneofs": {
+          "position": ["sortOrder", "relativePosition"]
         }
       },
       "PositionSectionResponse": {
@@ -1128,6 +1207,9 @@
         "message": "google.chat.v1.Space.Principal",
         "members": {
           "audience": {"class": "oneof", "oneof": "principal_type"}
+        },
+        "oneofs": {
+          "principal_type": ["audience"]
         }
       },
       "QuotedMessageMetadata": {
@@ -1197,6 +1279,9 @@
           "uri": {"class": "scalar"},
           "richLinkType": {"class": "enum", "zero": "RICH_LINK_TYPE_UNSPECIFIED"},
           "meetSpaceLinkData": {"class": "oneof", "oneof": "data"}
+        },
+        "oneofs": {
+          "data": ["driveLinkData", "chatSpaceLinkData", "meetSpaceLinkData", "calendarEventLinkData"]
         }
       },
       "SearchMessageResult": {
@@ -1249,6 +1334,9 @@
         "members": {
           "space": {"class": "oneof", "oneof": "item"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "item": ["space"]
         }
       },
       "SelectionItems": {
@@ -1312,6 +1400,9 @@
           "singleUserBotDm": {"class": "scalar"},
           "membershipCount": {"class": "message"},
           "externalUserAllowed": {"class": "scalar"}
+        },
+        "oneofs": {
+          "space_permission_settings": ["predefinedPermissionSettings", "permissionSettings"]
         }
       },
       "SpaceBatchUpdatedEventData": {
@@ -1355,6 +1446,9 @@
           "membershipBatchUpdatedEventData": {"class": "oneof", "oneof": "payload"},
           "membershipBatchDeletedEventData": {"class": "oneof", "oneof": "payload"},
           "messageUpdatedEventData": {"class": "oneof", "oneof": "payload"}
+        },
+        "oneofs": {
+          "payload": ["messageCreatedEventData", "messageUpdatedEventData", "messageDeletedEventData", "messageBatchCreatedEventData", "messageBatchUpdatedEventData", "messageBatchDeletedEventData", "spaceUpdatedEventData", "spaceBatchUpdatedEventData", "membershipCreatedEventData", "membershipUpdatedEventData", "membershipDeletedEventData", "membershipBatchCreatedEventData", "membershipBatchUpdatedEventData", "membershipBatchDeletedEventData", "reactionCreatedEventData", "reactionDeletedEventData", "reactionBatchCreatedEventData", "reactionBatchDeletedEventData"]
         }
       },
       "SpaceNotificationSetting": {
@@ -1430,6 +1524,9 @@
         "members": {
           "suggestions": {"class": "oneof", "oneof": "updated_widget"},
           "widget": {"class": "scalar"}
+        },
+        "oneofs": {
+          "updated_widget": ["suggestions"]
         }
       },
       "UploadAttachmentRequest": {
@@ -1470,6 +1567,9 @@
           "textParagraph": {"class": "oneof", "oneof": "data"},
           "image": {"class": "oneof", "oneof": "data"},
           "buttons": {"class": "repeated"}
+        },
+        "oneofs": {
+          "data": ["textParagraph", "image", "keyValue"]
         }
       },
       "WorkflowDataSourceMarkup": {

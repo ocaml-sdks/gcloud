@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of ces:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of ces:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.ces.v1"
@@ -13,6 +13,9 @@
           "entityOperation": {"class": "oneof", "oneof": "action_spec"},
           "outputFields": {"class": "repeated"},
           "connectionActionId": {"class": "oneof", "oneof": "action_spec"}
+        },
+        "oneofs": {
+          "action_spec": ["connectionActionId", "entityOperation"]
         }
       },
       "ActionEntityOperation": {
@@ -49,7 +52,10 @@
           "remoteDialogflowAgent": {"class": "oneof", "oneof": "agent_type"},
           "llmAgent": {"class": "oneof", "oneof": "agent_type"}
         },
-        "unmatched": ["remoteA2aAgent"]
+        "unmatched": ["remoteA2aAgent"],
+        "oneofs": {
+          "agent_type": ["llmAgent", "remoteDialogflowAgent"]
+        }
       },
       "AgentAgentToolset": {
         "message": "google.cloud.ces.v1.Agent.AgentToolset",
@@ -131,6 +137,9 @@
           "gcsUri": {"class": "oneof", "oneof": "source"},
           "prebuiltAmbientNoise": {"class": "oneof", "oneof": "source", "zero": "PREBUILT_AMBIENT_NOISE_UNSPECIFIED"},
           "prebuiltAmbientSound": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["prebuiltAmbientNoise", "gcsUri", "prebuiltAmbientSound"]
         }
       },
       "ApiAuthentication": {
@@ -141,6 +150,9 @@
           "oauthConfig": {"class": "oneof", "oneof": "auth_config"},
           "apiKeyConfig": {"class": "oneof", "oneof": "auth_config"},
           "bearerTokenConfig": {"class": "oneof", "oneof": "auth_config"}
+        },
+        "oneofs": {
+          "auth_config": ["apiKeyConfig", "oauthConfig", "serviceAgentIdTokenAuthConfig", "serviceAccountAuthConfig", "bearerTokenConfig"]
         }
       },
       "ApiKeyConfig": {
@@ -299,6 +311,9 @@
           "pythonCode": {"class": "oneof", "oneof": "callback"},
           "description": {"class": "scalar"},
           "disabled": {"class": "scalar"}
+        },
+        "oneofs": {
+          "callback": ["pythonCode"]
         }
       },
       "CancelAssistantTurnRequest": {
@@ -397,6 +412,9 @@
           "toolResponse": {"class": "oneof", "oneof": "data"},
           "updatedVariables": {"class": "oneof", "wkt": "Struct", "oneof": "data"},
           "blob": {"class": "oneof", "oneof": "data"}
+        },
+        "oneofs": {
+          "data": ["text", "transcript", "blob", "payload", "image", "toolCall", "toolResponse", "agentTransfer", "updatedVariables", "defaultVariables"]
         }
       },
       "Citations": {
@@ -553,6 +571,9 @@
           "dataStoreSource": {"class": "oneof", "oneof": "search_source"},
           "modalityConfigs": {"class": "repeated"},
           "boostSpecs": {"class": "repeated"}
+        },
+        "oneofs": {
+          "search_source": ["dataStoreSource", "engineSource"]
         }
       },
       "DataStoreToolBoostSpec": {
@@ -675,6 +696,9 @@
         "members": {
           "oauth2AuthCodeConfig": {"class": "oneof", "oneof": "auth_config"},
           "oauth2JwtBearerConfig": {"class": "oneof", "oneof": "auth_config"}
+        },
+        "oneofs": {
+          "auth_config": ["oauth2AuthCodeConfig", "oauth2JwtBearerConfig"]
         }
       },
       "EndUserAuthConfigOauth2AuthCodeConfig": {
@@ -786,6 +810,10 @@
           "variables": {"class": "oneof", "wkt": "Struct", "oneof": "tool_execution_context"},
           "mockConfig": {"class": "message"},
           "tool": {"class": "oneof", "oneof": "tool_identifier"}
+        },
+        "oneofs": {
+          "tool_identifier": ["tool", "toolsetTool"],
+          "tool_execution_context": ["variables", "context"]
         }
       },
       "ExecuteToolResponse": {
@@ -797,6 +825,9 @@
           "citations": {"class": "message"},
           "variables": {"class": "message", "wkt": "Struct"},
           "response": {"class": "message", "wkt": "Struct"}
+        },
+        "oneofs": {
+          "tool_identifier": ["tool", "toolsetTool"]
         }
       },
       "ExperimentConfig": {
@@ -833,6 +864,9 @@
         "members": {
           "appContent": {"class": "oneof", "oneof": "app"},
           "appUri": {"class": "oneof", "oneof": "app"}
+        },
+        "oneofs": {
+          "app": ["appContent", "appUri"]
         }
       },
       "ExpressionCondition": {
@@ -915,7 +949,10 @@
           "displayName": {"class": "scalar"},
           "codeCallback": {"class": "oneof", "oneof": "guardrail_type"}
         },
-        "unmatched": ["supervisor"]
+        "unmatched": ["supervisor"],
+        "oneofs": {
+          "guardrail_type": ["contentFilter", "llmPromptSecurity", "llmPolicy", "modelSafety", "codeCallback"]
+        }
       },
       "GuardrailCodeCallback": {
         "message": "google.cloud.ces.v1.Guardrail.CodeCallback",
@@ -954,6 +991,9 @@
           "failOpen": {"class": "scalar"},
           "defaultSettings": {"class": "oneof", "oneof": "security_config"},
           "customPolicy": {"class": "oneof", "oneof": "security_config"}
+        },
+        "oneofs": {
+          "security_config": ["defaultSettings", "customPolicy"]
         }
       },
       "GuardrailLlmPromptSecurityDefaultSecuritySettings": {
@@ -997,7 +1037,10 @@
           "importOptions": {"class": "message"},
           "ignoreAppLock": {"class": "scalar"}
         },
-        "unmatched": ["jsonPatchContent", "jsonPatchGcsUri"]
+        "unmatched": ["jsonPatchContent", "jsonPatchGcsUri"],
+        "oneofs": {
+          "app": ["gcsUri", "appContent"]
+        }
       },
       "ImportAppRequestImportOptions": {
         "message": "google.cloud.ces.v1.ImportAppRequest.ImportOptions",
@@ -1357,6 +1400,9 @@
           "mockResponse": {"class": "message", "wkt": "Struct"},
           "tool": {"class": "scalar"},
           "expectedArgsPattern": {"class": "message", "wkt": "Struct"}
+        },
+        "oneofs": {
+          "tool_identifier": ["toolId", "toolset"]
         }
       },
       "ModelSettings": {
@@ -1409,6 +1455,9 @@
           "metadata": {"class": "message", "wkt": "Any"},
           "name": {"class": "scalar"},
           "error": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationCompletedEvent": {
@@ -1487,6 +1536,9 @@
         "members": {
           "toolsetTool": {"class": "oneof", "oneof": "tool_identifier"},
           "tool": {"class": "oneof", "oneof": "tool_identifier"}
+        },
+        "oneofs": {
+          "tool_identifier": ["tool", "toolsetTool"]
         }
       },
       "RetrieveToolSchemaResponse": {
@@ -1496,6 +1548,9 @@
           "inputSchema": {"class": "message"},
           "outputSchema": {"class": "message"},
           "tool": {"class": "oneof", "oneof": "tool_identifier"}
+        },
+        "oneofs": {
+          "tool_identifier": ["tool", "toolsetTool"]
         }
       },
       "RetrieveToolsRequest": {
@@ -1611,7 +1666,10 @@
           "image": {"class": "oneof", "oneof": "input_type"},
           "willContinue": {"class": "scalar"}
         },
-        "unmatched": ["recordingControl"]
+        "unmatched": ["recordingControl"],
+        "oneofs": {
+          "input_type": ["text", "dtmf", "audio", "toolResponses", "image", "blob", "variables", "event"]
+        }
       },
       "SessionOutput": {
         "message": "google.cloud.ces.v1.SessionOutput",
@@ -1627,7 +1685,10 @@
           "diagnosticInfo": {"class": "message"},
           "text": {"class": "oneof", "oneof": "output_type"}
         },
-        "unmatched": ["image", "progress"]
+        "unmatched": ["image", "progress"],
+        "oneofs": {
+          "output_type": ["text", "audio", "toolCalls", "citations", "googleSearchSuggestions", "endSession", "payload"]
+        }
       },
       "SessionOutputDiagnosticInfo": {
         "message": "google.cloud.ces.v1.SessionOutput.DiagnosticInfo",
@@ -1723,7 +1784,10 @@
           "googleSearchTool": {"class": "oneof", "oneof": "tool_type"},
           "openApiTool": {"class": "oneof", "oneof": "tool_type"}
         },
-        "unmatched": ["readOnly"]
+        "unmatched": ["readOnly"],
+        "oneofs": {
+          "tool_type": ["clientFunction", "openApiTool", "googleSearchTool", "connectorTool", "dataStoreTool", "pythonFunction", "mcpTool", "fileSearchTool", "systemTool", "agentTool", "widgetTool", "remoteAgentTool"]
+        }
       },
       "ToolCall": {
         "message": "google.cloud.ces.v1.ToolCall",
@@ -1734,7 +1798,10 @@
           "displayName": {"class": "scalar"},
           "toolsetTool": {"class": "oneof", "oneof": "tool_identifier"}
         },
-        "unmatched": ["agentName", "parentToolCallId", "targetApp"]
+        "unmatched": ["agentName", "parentToolCallId", "targetApp"],
+        "oneofs": {
+          "tool_identifier": ["tool", "toolsetTool"]
+        }
       },
       "ToolCalls": {
         "message": "google.cloud.ces.v1.ToolCalls",
@@ -1747,6 +1814,9 @@
         "members": {
           "codeBlock": {"class": "oneof", "oneof": "tool_response"},
           "enableFakeMode": {"class": "scalar"}
+        },
+        "oneofs": {
+          "tool_response": ["codeBlock"]
         }
       },
       "ToolResponse": {
@@ -1758,7 +1828,10 @@
           "toolsetTool": {"class": "oneof", "oneof": "tool_identifier"},
           "response": {"class": "message", "wkt": "Struct"}
         },
-        "unmatched": ["agentName", "parentToolCallId", "targetApp"]
+        "unmatched": ["agentName", "parentToolCallId", "targetApp"],
+        "oneofs": {
+          "tool_identifier": ["tool", "toolsetTool"]
+        }
       },
       "ToolResponses": {
         "message": "google.cloud.ces.v1.ToolResponses",
@@ -1781,6 +1854,9 @@
           "connectorToolset": {"class": "oneof", "oneof": "toolset_type"},
           "timeout": {"class": "message", "wkt": "Duration"},
           "etag": {"class": "scalar"}
+        },
+        "oneofs": {
+          "toolset_type": ["mcpToolset", "openApiToolset", "connectorToolset"]
         }
       },
       "ToolsetTool": {
@@ -1797,6 +1873,9 @@
           "childAgent": {"class": "scalar"},
           "disablePlannerTransfer": {"class": "oneof", "oneof": "rule_type"},
           "direction": {"class": "enum", "zero": "DIRECTION_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "rule_type": ["deterministicTransfer", "disablePlannerTransfer"]
         }
       },
       "TransferRuleDeterministicTransfer": {
@@ -1804,6 +1883,9 @@
         "members": {
           "expressionCondition": {"class": "oneof", "oneof": "condition_type"},
           "pythonCodeCondition": {"class": "oneof", "oneof": "condition_type"}
+        },
+        "oneofs": {
+          "condition_type": ["expressionCondition", "pythonCodeCondition"]
         }
       },
       "TransferRuleDisablePlannerTransfer": {
@@ -1818,6 +1900,9 @@
           "transferAgent": {"class": "oneof", "oneof": "action"},
           "respondImmediately": {"class": "oneof", "oneof": "action"},
           "generativeAnswer": {"class": "oneof", "oneof": "action"}
+        },
+        "oneofs": {
+          "action": ["respondImmediately", "transferAgent", "generativeAnswer"]
         }
       },
       "TriggerActionGenerativeAnswer": {
@@ -1899,6 +1984,9 @@
           "name": {"class": "scalar"},
           "uiConfig": {"class": "message", "wkt": "Struct"},
           "dataMapping": {"class": "message"}
+        },
+        "oneofs": {
+          "input": ["parameters"]
         }
       },
       "WidgetToolDataMapping": {

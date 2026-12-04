@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of analyticshub:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of analyticshub:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.bigquery.analyticshub.v1"
@@ -12,6 +12,9 @@
           "unstructuredInference": {"class": "oneof", "oneof": "inference_mode"},
           "serviceAccountEmail": {"class": "scalar"},
           "endpoint": {"class": "scalar"}
+        },
+        "oneofs": {
+          "inference_mode": ["unstructuredInference"]
         }
       },
       "AuditConfig": {
@@ -64,6 +67,9 @@
           "serviceAccountEmail": {"class": "scalar"},
           "writeMetadata": {"class": "scalar"},
           "table": {"class": "scalar"}
+        },
+        "oneofs": {
+          "message_mapping": ["columnFamilyMapping"]
         }
       },
       "Binding": {
@@ -87,6 +93,9 @@
           "textConfig": {"class": "oneof", "oneof": "output_format"},
           "maxDuration": {"class": "message", "wkt": "Duration"},
           "serviceAccountEmail": {"class": "scalar"}
+        },
+        "oneofs": {
+          "output_format": ["textConfig", "avroConfig"]
         }
       },
       "ColumnFamilyMapping": {
@@ -94,6 +103,9 @@
         "members": {
           "delimitedKey": {"class": "oneof", "oneof": "key_definition"},
           "rowKeySchema": {"class": "oneof", "oneof": "key_definition"}
+        },
+        "oneofs": {
+          "key_definition": ["rowKeySchema", "delimitedKey"]
         }
       },
       "Compression": {
@@ -262,6 +274,9 @@
           "linkedDataset": {"class": "oneof", "oneof": "reference"},
           "linkedPubsubSubscription": {"class": "oneof", "oneof": "reference"},
           "listing": {"class": "scalar"}
+        },
+        "oneofs": {
+          "reference": ["linkedDataset", "linkedPubsubSubscription"]
         }
       },
       "ListDataExchangesResponse": {
@@ -329,6 +344,9 @@
           "publisher": {"class": "message"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "commercialInfo": {"class": "optional"}
+        },
+        "oneofs": {
+          "source": ["bigqueryDataset", "pubsubTopic"]
         }
       },
       "MessageTransform": {
@@ -338,7 +356,10 @@
           "enabled": {"class": "scalar"},
           "disabled": {"class": "scalar"}
         },
-        "unmatched": ["aiInference", "compression"]
+        "unmatched": ["aiInference", "compression"],
+        "oneofs": {
+          "transform": ["javascriptUdf"]
+        }
       },
       "NoWrapper": {
         "message": "google.cloud.bigquery.analyticshub.v1.PushConfig.NoWrapper",
@@ -361,6 +382,9 @@
           "metadata": {"class": "message", "wkt": "Any"},
           "name": {"class": "scalar"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -406,6 +430,10 @@
           "noWrapper": {"class": "oneof", "oneof": "wrapper"},
           "oidcToken": {"class": "oneof", "oneof": "authentication_method"},
           "attributes": {"class": "map"}
+        },
+        "oneofs": {
+          "authentication_method": ["oidcToken"],
+          "wrapper": ["pubsubWrapper", "noWrapper"]
         }
       },
       "QueryTemplate": {
@@ -479,6 +507,9 @@
         "members": {
           "table": {"class": "oneof", "oneof": "resource"},
           "routine": {"class": "oneof", "oneof": "resource"}
+        },
+        "oneofs": {
+          "resource": ["table", "routine"]
         }
       },
       "SetIamPolicyRequest": {
@@ -493,6 +524,9 @@
         "members": {
           "dcrExchangeConfig": {"class": "oneof", "oneof": "environment"},
           "defaultExchangeConfig": {"class": "oneof", "oneof": "environment"}
+        },
+        "oneofs": {
+          "environment": ["defaultExchangeConfig", "dcrExchangeConfig"]
         }
       },
       "Status": {
@@ -530,6 +564,9 @@
         "members": {
           "destinationPubsubSubscription": {"class": "oneof", "oneof": "destination"},
           "destinationDataset": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["destinationDataset", "destinationPubsubSubscription"]
         }
       },
       "SubscribeListingResponse": {
@@ -556,6 +593,9 @@
           "resourceType": {"class": "enum", "zero": "SHARED_RESOURCE_TYPE_UNSPECIFIED"},
           "logLinkedDatasetQueryUserEmail": {"class": "optional"},
           "subscriberContact": {"class": "scalar"}
+        },
+        "oneofs": {
+          "resource_name": ["listing", "dataExchange"]
         }
       },
       "TestIamPermissionsRequest": {

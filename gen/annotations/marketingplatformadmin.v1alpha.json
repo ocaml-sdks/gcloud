@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of marketingplatformadmin:v1alpha matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of marketingplatformadmin:v1alpha matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.marketingplatform.admin.v1alpha"
@@ -13,6 +13,9 @@
           "organizationRoles": {"class": "repeated"},
           "name": {"class": "scalar"},
           "userEmail": {"class": "oneof", "oneof": "access_target"}
+        },
+        "oneofs": {
+          "access_target": ["userEmail", "userGroup"]
         }
       },
       "AnalyticsAccountLink": {
@@ -158,6 +161,9 @@
           "userGroup": {"class": "oneof", "oneof": "member"},
           "membershipRole": {"class": "enum", "zero": "MEMBERSHIP_ROLE_UNSPECIFIED"},
           "userEmail": {"class": "oneof", "oneof": "member"}
+        },
+        "oneofs": {
+          "member": ["userEmail", "userGroup"]
         }
       }
     }

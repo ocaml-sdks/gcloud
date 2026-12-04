@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of cloudtasks:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of cloudtasks:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.tasks.v2"
@@ -126,6 +126,9 @@
           "url": {"class": "scalar"},
           "oidcToken": {"class": "oneof", "oneof": "authorization_header"},
           "httpMethod": {"class": "enum", "zero": "HTTP_METHOD_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "authorization_header": ["oauthToken", "oidcToken"]
         }
       },
       "HttpTarget": {
@@ -136,6 +139,9 @@
           "uriOverride": {"class": "message"},
           "oauthToken": {"class": "oneof", "oneof": "authorization_header"},
           "headerOverrides": {"class": "repeated"}
+        },
+        "oneofs": {
+          "authorization_header": ["oauthToken", "oidcToken"]
         }
       },
       "ListLocationsResponse": {
@@ -191,6 +197,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "name": {"class": "scalar"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "PathOverride": {
@@ -285,6 +294,9 @@
           "dispatchDeadline": {"class": "message", "wkt": "Duration"},
           "lastAttempt": {"class": "message"},
           "httpRequest": {"class": "oneof", "oneof": "message_type"}
+        },
+        "oneofs": {
+          "message_type": ["appEngineHttpRequest", "httpRequest"]
         }
       },
       "TestIamPermissionsRequest": {

@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of developerconnect:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of developerconnect:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.developerconnect.v1"
@@ -18,7 +18,10 @@
           "createTime": {"class": "message", "wkt": "Timestamp"},
           "annotations": {"class": "map"}
         },
-        "unmatched": ["customOauthConfig", "proxyConfig", "uid"]
+        "unmatched": ["customOauthConfig", "proxyConfig", "uid"],
+        "oneofs": {
+          "account_connector_config": ["providerOauthConfig"]
+        }
       },
       "AddGitRepositoryLinkPullRequestCommentRequest": {
         "message": "google.cloud.developerconnect.v1.AddGitRepositoryLinkPullRequestCommentRequest",
@@ -57,6 +60,10 @@
           "googleArtifactRegistry": {"class": "oneof", "oneof": "artifact_storage"},
           "uri": {"class": "scalar"},
           "googleArtifactAnalysis": {"class": "oneof", "oneof": "artifact_metadata_storage"}
+        },
+        "oneofs": {
+          "artifact_storage": ["googleArtifactRegistry"],
+          "artifact_metadata_storage": ["googleArtifactAnalysis"]
         }
       },
       "ArtifactDeployment": {
@@ -77,12 +84,18 @@
         "members": {
           "username": {"class": "scalar"},
           "passwordSecretVersion": {"class": "oneof", "oneof": "password"}
+        },
+        "oneofs": {
+          "password": ["passwordSecretVersion"]
         }
       },
       "BearerTokenAuthentication": {
         "message": "google.cloud.developerconnect.v1.GenericHTTPEndpointConfig.BearerTokenAuthentication",
         "members": {
           "tokenSecretVersion": {"class": "oneof", "oneof": "token"}
+        },
+        "oneofs": {
+          "token": ["tokenSecretVersion"]
         }
       },
       "BitbucketCloudConfig": {
@@ -138,6 +151,9 @@
           "bitbucketCloudConfig": {"class": "oneof", "oneof": "connection_config"},
           "gitlabConfig": {"class": "oneof", "oneof": "connection_config"},
           "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "connection_config": ["githubConfig", "githubEnterpriseConfig", "gitlabConfig", "gitlabEnterpriseConfig", "bitbucketDataCenterConfig", "bitbucketCloudConfig", "secureSourceManagerInstanceConfig", "httpConfig"]
         }
       },
       "CryptoKeyConfig": {
@@ -286,6 +302,9 @@
           "basicAuthentication": {"class": "oneof", "oneof": "authentication"},
           "serviceDirectoryConfig": {"class": "message"},
           "hostUri": {"class": "scalar"}
+        },
+        "oneofs": {
+          "authentication": ["basicAuthentication", "bearerTokenAuthentication"]
         }
       },
       "GitHubConfig": {
@@ -395,6 +414,9 @@
           "errors": {"class": "repeated"},
           "annotations": {"class": "map"},
           "createTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "insights_config_context": ["appHubApplication", "projects"]
         }
       },
       "Installation": {
@@ -526,6 +548,9 @@
           "metadata": {"class": "message", "wkt": "Any"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -571,6 +596,9 @@
         "members": {
           "scopes": {"class": "repeated"},
           "systemProviderId": {"class": "oneof", "oneof": "oauth_provider_id", "zero": "SYSTEM_PROVIDER_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "oauth_provider_id": ["systemProviderId"]
         }
       },
       "ProxyConfig": {
@@ -630,6 +658,10 @@
           "appHubService": {"class": "oneof", "oneof": "derived_from"},
           "uri": {"class": "scalar"},
           "gkeWorkload": {"class": "oneof", "oneof": "runtime"}
+        },
+        "oneofs": {
+          "runtime": ["gkeWorkload", "googleCloudRun"],
+          "derived_from": ["appHubWorkload", "appHubService"]
         }
       },
       "SCMCommit": {
@@ -665,6 +697,9 @@
           "systemProviderId": {"class": "oneof", "oneof": "id", "zero": "SYSTEM_PROVIDER_UNSPECIFIED"},
           "ticket": {"class": "scalar"},
           "clientId": {"class": "scalar"}
+        },
+        "oneofs": {
+          "id": ["systemProviderId"]
         }
       },
       "Status": {

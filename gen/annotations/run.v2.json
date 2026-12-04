@@ -117,7 +117,7 @@
     }
   },
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of run:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of run:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.run.v2"
@@ -136,6 +136,9 @@
           "breakglassJustification": {"class": "scalar"},
           "policy": {"class": "oneof", "oneof": "binauthz_method"},
           "useDefault": {"class": "oneof", "oneof": "binauthz_method"}
+        },
+        "oneofs": {
+          "binauthz_method": ["useDefault", "policy"]
         }
       },
       "GoogleCloudRunV2BuildConfig": {
@@ -220,6 +223,9 @@
           "severity": {"class": "enum", "zero": "SEVERITY_UNSPECIFIED"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "type": {"class": "scalar"}
+        },
+        "oneofs": {
+          "reasons": ["reason", "revisionReason", "executionReason", "instanceReason"]
         }
       },
       "GoogleCloudRunV2Container": {
@@ -286,6 +292,9 @@
           "name": {"class": "scalar"},
           "value": {"class": "oneof", "oneof": "values"},
           "valueSource": {"class": "oneof", "oneof": "values"}
+        },
+        "oneofs": {
+          "values": ["value", "valueSource"]
         }
       },
       "GoogleCloudRunV2EnvVarSource": {
@@ -496,6 +505,9 @@
           "terminalCondition": {"class": "message"},
           "uid": {"class": "scalar"},
           "updateTime": {"class": "message", "wkt": "Timestamp"}
+        },
+        "oneofs": {
+          "create_execution": ["startExecutionToken", "runExecutionToken"]
         }
       },
       "GoogleCloudRunV2ListExecutionsResponse": {
@@ -600,6 +612,9 @@
           "periodSeconds": {"class": "scalar"},
           "tcpSocket": {"class": "oneof", "oneof": "probe_type"},
           "timeoutSeconds": {"class": "scalar"}
+        },
+        "oneofs": {
+          "probe_type": ["httpGet", "tcpSocket", "grpc"]
         }
       },
       "GoogleCloudRunV2ResourceRequirements": {
@@ -805,6 +820,9 @@
         "members": {
           "cloudStorageSource": {"class": "oneof", "oneof": "source_type"},
           "inlinedSource": {"class": "oneof", "oneof": "source_type"}
+        },
+        "oneofs": {
+          "source_type": ["cloudStorageSource", "inlinedSource"]
         }
       },
       "GoogleCloudRunV2SourceFile": {
@@ -849,6 +867,10 @@
           "storageSource": {"class": "oneof", "oneof": "source"},
           "tags": {"class": "repeated"},
           "workerPool": {"class": "scalar"}
+        },
+        "oneofs": {
+          "source": ["storageSource"],
+          "build_type": ["buildpackBuild", "dockerBuild"]
         }
       },
       "GoogleCloudRunV2SubmitBuildResponse": {
@@ -928,6 +950,9 @@
           "volumes": {"class": "repeated"},
           "vpcAccess": {"class": "message"},
           "workloadIdentityConfig": {"class": "message"}
+        },
+        "oneofs": {
+          "retries": ["maxRetries"]
         }
       },
       "GoogleCloudRunV2TrafficTarget": {
@@ -953,6 +978,9 @@
         "message": "google.cloud.run.v2.UploadSourceRequest",
         "members": {
           "service": {"class": "oneof", "oneof": "target"}
+        },
+        "oneofs": {
+          "target": ["service"]
         }
       },
       "GoogleCloudRunV2UploadSourceResponse": {
@@ -978,6 +1006,9 @@
           "name": {"class": "scalar"},
           "nfs": {"class": "oneof", "oneof": "volume_type"},
           "secret": {"class": "oneof", "oneof": "volume_type"}
+        },
+        "oneofs": {
+          "volume_type": ["secret", "cloudSqlInstance", "emptyDir", "nfs", "gcs"]
         }
       },
       "GoogleCloudRunV2VolumeMount": {
@@ -1237,7 +1268,10 @@
           "empty": {"class": "oneof", "oneof": "dep"},
           "gitSource": {"class": "oneof", "oneof": "dep"}
         },
-        "unmatched": ["genericArtifact"]
+        "unmatched": ["genericArtifact"],
+        "oneofs": {
+          "dep": ["empty", "gitSource"]
+        }
       },
       "GoogleDevtoolsCloudbuildV1DeveloperConnectConfig": {
         "message": null,
@@ -1294,6 +1328,9 @@
         "members": {
           "developerConnect": {"class": "oneof", "oneof": "repotype"},
           "url": {"class": "oneof", "oneof": "repotype"}
+        },
+        "oneofs": {
+          "repotype": ["url", "developerConnect"]
         }
       },
       "GoogleDevtoolsCloudbuildV1GoModule": {
@@ -1375,6 +1412,9 @@
           "repoName": {"class": "scalar"},
           "substitutions": {"class": "map"},
           "tagName": {"class": "oneof", "oneof": "revision"}
+        },
+        "oneofs": {
+          "revision": ["branchName", "tagName", "commitSha"]
         }
       },
       "GoogleDevtoolsCloudbuildV1Results": {
@@ -1423,7 +1463,10 @@
           "storageSource": {"class": "oneof", "oneof": "source"},
           "storageSourceManifest": {"class": "oneof", "oneof": "source"}
         },
-        "unmatched": ["developerConnectConfig"]
+        "unmatched": ["developerConnectConfig"],
+        "oneofs": {
+          "source": ["storageSource", "repoSource", "gitSource", "storageSourceManifest", "connectedRepository"]
+        }
       },
       "GoogleDevtoolsCloudbuildV1SourceProvenance": {
         "message": "google.devtools.cloudbuild.v1.SourceProvenance",
@@ -1584,6 +1627,9 @@
           "metadata": {"class": "message", "wkt": "Any"},
           "name": {"class": "scalar"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleLongrunningWaitOperationRequest": {

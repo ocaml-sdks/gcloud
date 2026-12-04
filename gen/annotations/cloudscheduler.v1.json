@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of cloudscheduler:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of cloudscheduler:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.scheduler.v1"
@@ -38,6 +38,9 @@
           "oidcToken": {"class": "oneof", "oneof": "authorization_header"},
           "uri": {"class": "scalar"},
           "headers": {"class": "map"}
+        },
+        "oneofs": {
+          "authorization_header": ["oauthToken", "oidcToken"]
         }
       },
       "Job": {
@@ -58,7 +61,10 @@
           "status": {"class": "message"},
           "description": {"class": "scalar"}
         },
-        "unmatched": ["satisfiesPzs"]
+        "unmatched": ["satisfiesPzs"],
+        "oneofs": {
+          "target": ["pubsubTarget", "appEngineHttpTarget", "httpTarget"]
+        }
       },
       "ListJobsResponse": {
         "message": "google.cloud.scheduler.v1.ListJobsResponse",
@@ -114,6 +120,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "done": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {

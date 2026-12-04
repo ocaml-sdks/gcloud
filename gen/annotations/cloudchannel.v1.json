@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of cloudchannel:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of cloudchannel:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.channel.v1"
@@ -246,6 +246,9 @@
           "discountAbsolute": {"class": "oneof", "oneof": "discount_value"},
           "discountType": {"class": "enum", "zero": "DISCOUNT_TYPE_UNSPECIFIED"},
           "discountPercentage": {"class": "oneof", "oneof": "discount_value"}
+        },
+        "oneofs": {
+          "discount_value": ["discountPercentage", "discountAbsolute"]
         }
       },
       "GoogleCloudChannelV1EduData": {
@@ -290,6 +293,9 @@
           "operatorType": {"class": "enum", "zero": "OPERATOR_TYPE_UNSPECIFIED"},
           "provisionedService": {"class": "message"},
           "entitlement": {"class": "scalar"}
+        },
+        "oneofs": {
+          "change_reason": ["suspensionReason", "cancellationReason", "activationReason", "otherChangeReason"]
         }
       },
       "GoogleCloudChannelV1EntitlementEvent": {
@@ -325,6 +331,9 @@
           "overwriteIfExists": {"class": "scalar"},
           "customer": {"class": "scalar"},
           "authToken": {"class": "scalar"}
+        },
+        "oneofs": {
+          "customer_identity": ["domain", "cloudIdentityId", "primaryAdminEmail"]
         }
       },
       "GoogleCloudChannelV1ListChannelPartnerLinksResponse": {
@@ -443,6 +452,9 @@
           "pageSize": {"class": "scalar"},
           "sku": {"class": "scalar"},
           "cloudIdentityId": {"class": "oneof", "oneof": "transferred_customer_identity"}
+        },
+        "oneofs": {
+          "transferred_customer_identity": ["cloudIdentityId", "customerName"]
         }
       },
       "GoogleCloudChannelV1ListTransferableOffersResponse": {
@@ -461,6 +473,9 @@
           "languageCode": {"class": "scalar"},
           "authToken": {"class": "scalar"},
           "pageToken": {"class": "scalar"}
+        },
+        "oneofs": {
+          "transferred_customer_identity": ["cloudIdentityId", "customerName"]
         }
       },
       "GoogleCloudChannelV1ListTransferableSkusResponse": {
@@ -693,18 +708,27 @@
           "intValue": {"class": "oneof", "oneof": "value"},
           "dateValue": {"class": "oneof", "oneof": "value"},
           "stringValue": {"class": "oneof", "oneof": "value"}
+        },
+        "oneofs": {
+          "value": ["stringValue", "intValue", "decimalValue", "moneyValue", "dateValue", "dateTimeValue"]
         }
       },
       "GoogleCloudChannelV1RepricingAdjustment": {
         "message": "google.cloud.channel.v1.RepricingAdjustment",
         "members": {
           "percentageAdjustment": {"class": "oneof", "oneof": "adjustment"}
+        },
+        "oneofs": {
+          "adjustment": ["percentageAdjustment"]
         }
       },
       "GoogleCloudChannelV1RepricingCondition": {
         "message": "google.cloud.channel.v1.RepricingCondition",
         "members": {
           "skuGroupCondition": {"class": "oneof", "oneof": "condition"}
+        },
+        "oneofs": {
+          "condition": ["skuGroupCondition"]
         }
       },
       "GoogleCloudChannelV1RepricingConfig": {
@@ -716,6 +740,9 @@
           "channelPartnerGranularity": {"class": "oneof", "oneof": "granularity"},
           "adjustment": {"class": "message"},
           "entitlementGranularity": {"class": "oneof", "oneof": "granularity"}
+        },
+        "oneofs": {
+          "granularity": ["entitlementGranularity", "channelPartnerGranularity"]
         }
       },
       "GoogleCloudChannelV1RepricingConfigEntitlementGranularity": {
@@ -785,6 +812,9 @@
         "members": {
           "customerEvent": {"class": "oneof", "oneof": "event"},
           "entitlementEvent": {"class": "oneof", "oneof": "event"}
+        },
+        "oneofs": {
+          "event": ["customerEvent", "entitlementEvent"]
         }
       },
       "GoogleCloudChannelV1SuspendEntitlementRequest": {
@@ -873,6 +903,9 @@
           "doubleValue": {"class": "oneof", "oneof": "kind"},
           "stringValue": {"class": "oneof", "oneof": "kind"},
           "boolValue": {"class": "oneof", "oneof": "kind"}
+        },
+        "oneofs": {
+          "kind": ["int64Value", "stringValue", "doubleValue", "protoValue", "boolValue"]
         }
       },
       "GoogleCloudChannelV1alpha1AssociationInfo": {
@@ -983,6 +1016,9 @@
           "done": {"class": "scalar"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "error": {"class": "oneof", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleRpcStatus": {
@@ -1013,6 +1049,9 @@
           "utcOffset": {"class": "oneof", "wkt": "Duration", "oneof": "time_offset"},
           "timeZone": {"class": "oneof", "oneof": "time_offset"},
           "month": {"class": "scalar"}
+        },
+        "oneofs": {
+          "time_offset": ["utcOffset", "timeZone"]
         }
       },
       "GoogleTypeDecimal": {

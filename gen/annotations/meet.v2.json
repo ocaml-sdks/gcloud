@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of meet:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of meet:v2 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.apps.meet.v2"
@@ -153,6 +153,9 @@
           "latestEndTime": {"class": "message", "wkt": "Timestamp"},
           "anonymousUser": {"class": "oneof", "oneof": "user"},
           "phoneUser": {"class": "oneof", "oneof": "user"}
+        },
+        "oneofs": {
+          "user": ["signedinUser", "anonymousUser", "phoneUser"]
         }
       },
       "ParticipantSession": {
@@ -186,6 +189,9 @@
           "driveDestination": {"class": "oneof", "oneof": "destination"},
           "name": {"class": "scalar"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "destination": ["driveDestination"]
         }
       },
       "RecordingConfig": {
@@ -209,6 +215,9 @@
           "endTime": {"class": "message", "wkt": "Timestamp"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "destination": ["docsDestination"]
         }
       },
       "SmartNotesConfig": {
@@ -248,6 +257,9 @@
           "startTime": {"class": "message", "wkt": "Timestamp"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"},
           "docsDestination": {"class": "oneof", "oneof": "destination"}
+        },
+        "oneofs": {
+          "destination": ["docsDestination"]
         }
       },
       "TranscriptEntry": {

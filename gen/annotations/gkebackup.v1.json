@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of gkebackup:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of gkebackup:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.gkebackup.v1"
@@ -62,7 +62,10 @@
           "containsVolumeData": {"class": "scalar"},
           "state": {"class": "enum", "zero": "STATE_UNSPECIFIED"}
         },
-        "unmatched": ["namespaceCount", "selectedNamespaceLabels", "troubleshootingInfo"]
+        "unmatched": ["namespaceCount", "selectedNamespaceLabels", "troubleshootingInfo"],
+        "oneofs": {
+          "backup_scope": ["allNamespaces", "selectedNamespaces", "selectedApplications"]
+        }
       },
       "BackupChannel": {
         "message": "google.cloud.gkebackup.v1.BackupChannel",
@@ -89,7 +92,10 @@
           "allNamespaces": {"class": "oneof", "oneof": "backup_scope"},
           "selectedApplications": {"class": "oneof", "oneof": "backup_scope"}
         },
-        "unmatched": ["selectedNamespaceLabels"]
+        "unmatched": ["selectedNamespaceLabels"],
+        "oneofs": {
+          "backup_scope": ["allNamespaces", "selectedNamespaces", "selectedApplications"]
+        }
       },
       "BackupConfigDetails": {
         "message": "google.cloud.gkebackup.v1.BackupPlanBinding.BackupPlanDetails.BackupConfigDetails",
@@ -100,6 +106,9 @@
           "allNamespaces": {"class": "oneof", "oneof": "backup_scope"},
           "encryptionKey": {"class": "message"},
           "includeVolumeData": {"class": "scalar"}
+        },
+        "oneofs": {
+          "backup_scope": ["allNamespaces", "selectedNamespaces", "selectedApplications"]
         }
       },
       "BackupPlan": {
@@ -173,6 +182,9 @@
           "cluster": {"class": "scalar"},
           "gkeVersion": {"class": "oneof", "oneof": "platform_version"},
           "k8sVersion": {"class": "scalar"}
+        },
+        "oneofs": {
+          "platform_version": ["gkeVersion", "anthosVersion"]
         }
       },
       "ClusterResourceRestoreScope": {
@@ -212,6 +224,9 @@
           "daysOfWeek": {"class": "oneof", "oneof": "recurrence"},
           "startTime": {"class": "message"},
           "duration": {"class": "message", "wkt": "Duration"}
+        },
+        "oneofs": {
+          "recurrence": ["singleOccurrenceDate", "daily", "daysOfWeek"]
         }
       },
       "Expr": {
@@ -260,6 +275,9 @@
           "done": {"class": "scalar"},
           "name": {"class": "scalar"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "GoogleRpcStatus": {
@@ -499,6 +517,9 @@
           "selectedApplications": {"class": "oneof", "oneof": "namespaced_resource_restore_scope"},
           "clusterResourceConflictPolicy": {"class": "enum", "zero": "CLUSTER_RESOURCE_CONFLICT_POLICY_UNSPECIFIED"},
           "substitutionRules": {"class": "repeated"}
+        },
+        "oneofs": {
+          "namespaced_resource_restore_scope": ["allNamespaces", "selectedNamespaces", "selectedApplications", "noNamespaces", "excludedNamespaces"]
         }
       },
       "RestoreOrder": {
@@ -660,6 +681,9 @@
         "members": {
           "volumeType": {"class": "oneof", "oneof": "scope", "zero": "VOLUME_TYPE_UNSPECIFIED"},
           "policy": {"class": "enum", "zero": "VOLUME_DATA_RESTORE_POLICY_UNSPECIFIED"}
+        },
+        "oneofs": {
+          "scope": ["volumeType"]
         }
       },
       "VolumeDataRestorePolicyOverride": {
@@ -667,6 +691,9 @@
         "members": {
           "policy": {"class": "enum", "zero": "VOLUME_DATA_RESTORE_POLICY_UNSPECIFIED"},
           "selectedPvcs": {"class": "oneof", "oneof": "scope"}
+        },
+        "oneofs": {
+          "scope": ["selectedPvcs"]
         }
       },
       "VolumeRestore": {

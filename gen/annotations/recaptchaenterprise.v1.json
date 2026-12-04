@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of recaptchaenterprise:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of recaptchaenterprise:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.recaptchaenterprise.v1"
@@ -122,6 +122,9 @@
           "challenge": {"class": "oneof", "oneof": "outcome"},
           "noChallenge": {"class": "oneof", "oneof": "outcome"},
           "condition": {"class": "scalar"}
+        },
+        "oneofs": {
+          "outcome": ["noChallenge", "challenge"]
         }
       },
       "GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome": {
@@ -152,6 +155,9 @@
           "phoneNumber": {"class": "oneof", "oneof": "endpoint"},
           "emailAddress": {"class": "oneof", "oneof": "endpoint"},
           "requestToken": {"class": "scalar"}
+        },
+        "oneofs": {
+          "endpoint": ["emailAddress", "phoneNumber"]
         }
       },
       "GoogleCloudRecaptchaenterpriseV1Event": {
@@ -184,6 +190,9 @@
           "redirect": {"class": "oneof", "oneof": "firewall_action_oneof"},
           "allow": {"class": "oneof", "oneof": "firewall_action_oneof"},
           "block": {"class": "oneof", "oneof": "firewall_action_oneof"}
+        },
+        "oneofs": {
+          "firewall_action_oneof": ["allow", "block", "includeRecaptchaScript", "redirect", "substitute", "setHeader"]
         }
       },
       "GoogleCloudRecaptchaenterpriseV1FirewallActionSetHeaderAction": {
@@ -299,6 +308,9 @@
           "labels": {"class": "map"},
           "displayName": {"class": "scalar"},
           "webSettings": {"class": "oneof", "oneof": "platform_settings"}
+        },
+        "oneofs": {
+          "platform_settings": ["webSettings", "androidSettings", "iosSettings", "expressSettings", "universalSettings"]
         }
       },
       "GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponse": {
@@ -576,6 +588,9 @@
           "username": {"class": "oneof", "oneof": "id_oneof"},
           "email": {"class": "oneof", "oneof": "id_oneof"},
           "phoneNumber": {"class": "oneof", "oneof": "id_oneof"}
+        },
+        "oneofs": {
+          "id_oneof": ["email", "phoneNumber", "username"]
         }
       },
       "GoogleCloudRecaptchaenterpriseV1UserInfo": {

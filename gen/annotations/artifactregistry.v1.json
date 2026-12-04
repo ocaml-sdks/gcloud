@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of artifactregistry:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of artifactregistry:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.devtools.artifactregistry.v1"
@@ -22,6 +22,9 @@
         "members": {
           "publicRepository": {"class": "oneof", "oneof": "upstream"},
           "customRepository": {"class": "oneof", "oneof": "upstream"}
+        },
+        "oneofs": {
+          "upstream": ["publicRepository", "customRepository"]
         }
       },
       "Attachment": {
@@ -74,6 +77,9 @@
           "action": {"class": "enum", "zero": "ACTION_UNSPECIFIED"},
           "mostRecentVersions": {"class": "oneof", "oneof": "condition_type"},
           "id": {"class": "scalar"}
+        },
+        "oneofs": {
+          "condition_type": ["condition", "mostRecentVersions"]
         }
       },
       "CleanupPolicyCondition": {
@@ -120,6 +126,9 @@
         "members": {
           "publicRepository": {"class": "oneof", "oneof": "upstream", "zero": "PUBLIC_REPOSITORY_UNSPECIFIED"},
           "customRepository": {"class": "oneof", "oneof": "upstream"}
+        },
+        "oneofs": {
+          "upstream": ["publicRepository", "customRepository"]
         }
       },
       "DockerRepositoryConfig": {
@@ -140,6 +149,10 @@
           "gcsPath": {"class": "oneof", "oneof": "destination"},
           "sourceVersion": {"class": "oneof", "oneof": "source_artifact"},
           "sourceTag": {"class": "oneof", "oneof": "source_artifact"}
+        },
+        "oneofs": {
+          "source_artifact": ["sourceVersion", "sourceTag"],
+          "destination": ["gcsPath"]
         }
       },
       "ExportArtifactResponse": {
@@ -154,6 +167,9 @@
           "name": {"class": "scalar"},
           "gcsObjectPath": {"class": "oneof", "oneof": "destination"},
           "hashes": {"class": "repeated"}
+        },
+        "oneofs": {
+          "destination": ["gcsObjectPath"]
         }
       },
       "Expr": {
@@ -284,6 +300,9 @@
         "members": {
           "error": {"class": "message"},
           "gcsSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["gcsSource"]
         }
       },
       "ImportAptArtifactsGcsSource": {
@@ -297,6 +316,9 @@
         "message": "google.devtools.artifactregistry.v1.ImportAptArtifactsRequest",
         "members": {
           "gcsSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["gcsSource"]
         }
       },
       "ImportAptArtifactsResponse": {
@@ -327,6 +349,9 @@
         "members": {
           "gcsSource": {"class": "oneof", "oneof": "source"},
           "error": {"class": "message"}
+        },
+        "oneofs": {
+          "source": ["gcsSource"]
         }
       },
       "ImportYumArtifactsGcsSource": {
@@ -340,6 +365,9 @@
         "message": "google.devtools.artifactregistry.v1.ImportYumArtifactsRequest",
         "members": {
           "gcsSource": {"class": "oneof", "oneof": "source"}
+        },
+        "oneofs": {
+          "source": ["gcsSource"]
         }
       },
       "ImportYumArtifactsResponse": {
@@ -471,6 +499,9 @@
         "members": {
           "publicRepository": {"class": "oneof", "oneof": "upstream", "zero": "PUBLIC_REPOSITORY_UNSPECIFIED"},
           "customRepository": {"class": "oneof", "oneof": "upstream"}
+        },
+        "oneofs": {
+          "upstream": ["publicRepository", "customRepository"]
         }
       },
       "MavenRepositoryConfig": {
@@ -496,6 +527,9 @@
         "members": {
           "publicRepository": {"class": "oneof", "oneof": "upstream", "zero": "PUBLIC_REPOSITORY_UNSPECIFIED"},
           "customRepository": {"class": "oneof", "oneof": "upstream"}
+        },
+        "oneofs": {
+          "upstream": ["publicRepository", "customRepository"]
         }
       },
       "Operation": {
@@ -506,6 +540,9 @@
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "done": {"class": "scalar"},
           "name": {"class": "scalar"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "Package": {
@@ -574,6 +611,9 @@
         "members": {
           "publicRepository": {"class": "oneof", "oneof": "upstream", "zero": "PUBLIC_REPOSITORY_UNSPECIFIED"},
           "customRepository": {"class": "oneof", "oneof": "upstream"}
+        },
+        "oneofs": {
+          "upstream": ["publicRepository", "customRepository"]
         }
       },
       "RemoteRepositoryConfig": {
@@ -590,7 +630,10 @@
           "aptRepository": {"class": "oneof", "oneof": "remote_source"},
           "disableUpstreamValidation": {"class": "scalar"}
         },
-        "unmatched": ["noCache"]
+        "unmatched": ["noCache"],
+        "oneofs": {
+          "remote_source": ["dockerRepository", "mavenRepository", "npmRepository", "pythonRepository", "aptRepository", "yumRepository", "commonRepository"]
+        }
       },
       "RemovePrewarmedArtifactRequest": {
         "message": null,
@@ -624,7 +667,11 @@
           "name": {"class": "scalar"},
           "registryUri": {"class": "scalar"}
         },
-        "unmatched": ["platformLogsConfig"]
+        "unmatched": ["platformLogsConfig"],
+        "oneofs": {
+          "format_config": ["mavenConfig", "dockerConfig"],
+          "mode_config": ["virtualRepositoryConfig", "remoteRepositoryConfig"]
+        }
       },
       "SetIamPolicyRequest": {
         "message": "google.iam.v1.SetIamPolicyRequest",
@@ -715,6 +762,9 @@
         "message": "google.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials",
         "members": {
           "usernamePasswordCredentials": {"class": "oneof", "oneof": "credentials"}
+        },
+        "oneofs": {
+          "credentials": ["usernamePasswordCredentials"]
         }
       },
       "UpstreamPolicy": {
@@ -781,6 +831,9 @@
         "members": {
           "publicRepository": {"class": "oneof", "oneof": "upstream"},
           "customRepository": {"class": "oneof", "oneof": "upstream"}
+        },
+        "oneofs": {
+          "upstream": ["publicRepository", "customRepository"]
         }
       }
     }

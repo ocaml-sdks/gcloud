@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of networkmanagement:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of networkmanagement:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.networkmanagement.v1"
@@ -179,7 +179,10 @@
           "filterExpr": {"class": "optional"},
           "subnet": {"class": "oneof", "oneof": "target_resource"}
         },
-        "unmatched": ["connectionLogging"]
+        "unmatched": ["connectionLogging"],
+        "oneofs": {
+          "target_resource": ["network", "subnet", "interconnectAttachment", "vpnTunnel"]
+        }
       },
       "Endpoint": {
         "message": "google.cloud.networkmanagement.v1.Endpoint",
@@ -541,6 +544,9 @@
           "error": {"class": "oneof", "oneof": "result"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"},
           "metadata": {"class": "message", "wkt": "Any"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -767,7 +773,10 @@
           "causesDrop": {"class": "scalar"},
           "cloudRunJob": {"class": "oneof", "oneof": "step_info"}
         },
-        "unmatched": ["viewerPermissionMissingInfo"]
+        "unmatched": ["viewerPermissionMissingInfo"],
+        "oneofs": {
+          "step_info": ["instance", "firewall", "route", "endpoint", "googleService", "forwardingRule", "hybridSubnet", "vpnGateway", "vpnTunnel", "interconnectAttachment", "vpcConnector", "directVpcEgressConnection", "serverlessExternalConnection", "deliver", "forward", "abort", "drop", "loadBalancer", "network", "gkeMaster", "gkePod", "ipMasqueradingSkipped", "gkeNetworkPolicy", "gkeNetworkPolicySkipped", "cloudSqlInstance", "redisInstance", "redisCluster", "cloudFunction", "appEngineVersion", "cloudRunRevision", "cloudRunJob", "nat", "proxyConnection", "loadBalancerBackendInfo", "storageBucket", "serverlessNeg", "ngfwPacketInspection", "dmsPrivateConnection", "datastreamPrivateConnection"]
+        }
       },
       "StorageBucketInfo": {
         "message": "google.cloud.networkmanagement.v1.StorageBucketInfo",
@@ -828,7 +837,10 @@
           "flowSampling": {"class": "optional"},
           "aggregationInterval": {"class": "optional", "zero": "AGGREGATION_INTERVAL_UNSPECIFIED"}
         },
-        "unmatched": ["connectionLogging"]
+        "unmatched": ["connectionLogging"],
+        "oneofs": {
+          "target_resource": ["network", "subnet", "interconnectAttachment", "vpnTunnel"]
+        }
       },
       "VpnGatewayInfo": {
         "message": "google.cloud.networkmanagement.v1.VpnGatewayInfo",

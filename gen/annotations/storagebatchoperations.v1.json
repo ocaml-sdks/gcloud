@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of storagebatchoperations:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of storagebatchoperations:v1 matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.cloud.storagebatchoperations.v1"
@@ -16,6 +16,9 @@
           "bucket": {"class": "scalar"},
           "prefixList": {"class": "oneof", "oneof": "object_configuration"},
           "manifest": {"class": "oneof", "oneof": "object_configuration"}
+        },
+        "oneofs": {
+          "object_configuration": ["prefixList", "manifest"]
         }
       },
       "BucketList": {
@@ -43,7 +46,11 @@
           "deleteObject": {"class": "oneof", "oneof": "transformation"},
           "putObjectHold": {"class": "oneof", "oneof": "transformation"}
         },
-        "unmatched": ["projectSource", "setObjectAcls"]
+        "unmatched": ["projectSource", "setObjectAcls"],
+        "oneofs": {
+          "object_configuration": ["prefixList", "manifest"],
+          "transformation": ["putObjectHold", "deleteObject", "putMetadata", "rewriteObject", "updateObjectCustomContext"]
+        }
       },
       "CancelJobRequest": {
         "message": "google.cloud.storagebatchoperations.v1.CancelJobRequest",
@@ -122,7 +129,11 @@
           "errorSummaries": {"class": "repeated"},
           "isMultiBucketJob": {"class": "scalar"}
         },
-        "unmatched": ["projectSource", "setObjectAcls"]
+        "unmatched": ["projectSource", "setObjectAcls"],
+        "oneofs": {
+          "source": ["bucketList"],
+          "transformation": ["putObjectHold", "deleteObject", "putMetadata", "rewriteObject", "updateObjectCustomContext"]
+        }
       },
       "ListBucketOperationsResponse": {
         "message": "google.cloud.storagebatchoperations.v1.ListBucketOperationsResponse",
@@ -203,6 +214,9 @@
           "name": {"class": "scalar"},
           "error": {"class": "oneof", "oneof": "result"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OperationMetadata": {
@@ -278,6 +292,9 @@
         "members": {
           "clearAll": {"class": "oneof", "oneof": "action"},
           "customContextUpdates": {"class": "oneof", "oneof": "action"}
+        },
+        "oneofs": {
+          "action": ["customContextUpdates", "clearAll"]
         }
       }
     }

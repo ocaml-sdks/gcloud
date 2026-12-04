@@ -1,6 +1,6 @@
 {
   "presence": {
-    "_comment": "gen/annotations: proto3 presence of the members of analyticsdata:v1beta matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option.",
+    "_comment": "gen/annotations: proto3 presence of the members of analyticsdata:v1beta matched to fields of googleapis, by dev/tools/presence_annotations.py (PLAN 6.6). class: scalar, enum, repeated, map (plain members: absent is the zero value), optional, message, oneof (option). oneof: its group; wkt, wrapper: well-known and wrapper message types; zero: an enum's value 0. Members not listed stay option. oneofs: the JSON names of all the alternatives of a group (a union if all are members of the group).",
     "googleapis": "fc38bc195c0db21fbf363f2b6d824b191e7496d1",
     "packages": [
       "google.analytics.data.v1beta"
@@ -120,6 +120,9 @@
           "name": {"class": "optional"},
           "dimensionFilter": {"class": "oneof", "oneof": "one_comparison"},
           "comparison": {"class": "oneof", "oneof": "one_comparison"}
+        },
+        "oneofs": {
+          "one_comparison": ["dimensionFilter", "comparison"]
         }
       },
       "ComparisonMetadata": {
@@ -181,6 +184,9 @@
           "upperCase": {"class": "oneof", "oneof": "one_expression"},
           "lowerCase": {"class": "oneof", "oneof": "one_expression"},
           "concatenate": {"class": "oneof", "oneof": "one_expression"}
+        },
+        "oneofs": {
+          "one_expression": ["lowerCase", "upperCase", "concatenate"]
         }
       },
       "DimensionHeader": {
@@ -211,6 +217,9 @@
         "message": "google.analytics.data.v1beta.DimensionValue",
         "members": {
           "value": {"class": "oneof", "oneof": "one_value"}
+        },
+        "oneofs": {
+          "one_value": ["value"]
         }
       },
       "Filter": {
@@ -222,6 +231,9 @@
           "emptyFilter": {"class": "oneof", "oneof": "one_filter"},
           "fieldName": {"class": "scalar"},
           "betweenFilter": {"class": "oneof", "oneof": "one_filter"}
+        },
+        "oneofs": {
+          "one_filter": ["stringFilter", "inListFilter", "numericFilter", "betweenFilter", "emptyFilter"]
         }
       },
       "FilterExpression": {
@@ -231,6 +243,9 @@
           "filter": {"class": "oneof", "oneof": "expr"},
           "andGroup": {"class": "oneof", "oneof": "expr"},
           "orGroup": {"class": "oneof", "oneof": "expr"}
+        },
+        "oneofs": {
+          "expr": ["andGroup", "orGroup", "notExpression", "filter"]
         }
       },
       "FilterExpressionList": {
@@ -308,6 +323,9 @@
         "message": "google.analytics.data.v1beta.MetricValue",
         "members": {
           "value": {"class": "oneof", "oneof": "one_value"}
+        },
+        "oneofs": {
+          "one_value": ["value"]
         }
       },
       "MinuteRange": {
@@ -330,6 +348,9 @@
         "members": {
           "int64Value": {"class": "oneof", "oneof": "one_value"},
           "doubleValue": {"class": "oneof", "oneof": "one_value"}
+        },
+        "oneofs": {
+          "one_value": ["int64Value", "doubleValue"]
         }
       },
       "Operation": {
@@ -340,6 +361,9 @@
           "name": {"class": "scalar"},
           "error": {"class": "oneof", "oneof": "result"},
           "response": {"class": "oneof", "wkt": "Any", "oneof": "result"}
+        },
+        "oneofs": {
+          "result": ["error", "response"]
         }
       },
       "OrderBy": {
@@ -349,6 +373,9 @@
           "dimension": {"class": "oneof", "oneof": "one_order_by"},
           "desc": {"class": "scalar"},
           "metric": {"class": "oneof", "oneof": "one_order_by"}
+        },
+        "oneofs": {
+          "one_order_by": ["metric", "dimension", "pivot"]
         }
       },
       "Pivot": {

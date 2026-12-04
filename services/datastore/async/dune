@@ -1,0 +1,10 @@
+(library
+ (name gcloud_datastore_async)
+ (public_name gcloud-services-async.datastore)
+ (libraries
+  gcloud-services.datastore
+  gcloud-services-async.runner
+  gcloud-api-datastore.v1
+  gcloud.runtime
+  gcloud-async
+  async_kernel))

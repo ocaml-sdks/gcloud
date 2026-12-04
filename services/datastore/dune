@@ -1,0 +1,13 @@
+; Datastore over the generated API, written once over a runner
+; (Gcloud_datastore.Make); instances in lwt/, eio/, async/.
+
+(library
+ (name gcloud_datastore)
+ (public_name gcloud-services.datastore)
+ (libraries
+  gcloud.runtime
+  gcloud-services.runner
+  gcloud-api-datastore.v1
+  openapi-runtime
+  jsont
+  ptime))

@@ -1,0 +1,10 @@
+(library
+ (name gcloud_datastore_lwt)
+ (public_name gcloud-services-lwt.datastore)
+ (libraries
+  gcloud-services.datastore
+  gcloud-services-lwt.runner
+  gcloud-api-datastore.v1
+  gcloud.runtime
+  gcloud-lwt
+  lwt))

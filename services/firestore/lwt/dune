@@ -1,0 +1,9 @@
+(library
+ (name gcloud_firestore_lwt)
+ (public_name gcloud-services-lwt.firestore)
+ (libraries
+  gcloud-services.firestore
+  gcloud-api-firestore.v1
+  gcloud.runtime
+  gcloud-lwt
+  lwt))

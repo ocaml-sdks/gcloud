@@ -1,0 +1,109 @@
+== values as sent
+{"doubleValue":"NaN"}
+{"doubleValue":"Infinity"}
+{"doubleValue":"-Infinity"}
+{"doubleValue":-0}
+{"integerValue":"-9223372036854775808"}
+{"bytesValue":"AP8="}
+{"stringValue":"é"}
+{"timestampValue":"1970-01-01T00:00:01.5Z"}
+{"mapValue":{"fields":{"__type__":{"stringValue":"__vector__"},"value":{"arrayValue":{"values":[{"doubleValue":1},{"doubleValue":0.5}]}}}}}
+{"referenceValue":"projects/p/databases/(default)/documents/a/b"}
+{"geoPointValue":{"latitude":1,"longitude":2}}
+{"mapValue":{"fields":{"a":{"arrayValue":{}},"b":{"nullValue":null}}}}
+a timestamp's nanoseconds, truncated: {"timestampValue":"2023-11-14T22:13:20.123456Z"}
+random values: 2000 round trips, 0 failures
+duplicate key: Gcloud_firestore: the key "a" is given twice
+error: "not/a/name" is not a document's name
+error: a pipeline's value (not a document's)
+null
+{__type__: "__vector__", value: [1, 2]}
+9223372036854775807
+== field paths
+a -> same
+a.b_1 -> same
+`1a` -> same
+`a.b` -> same
+`a\`b` -> same
+`a\\b` -> same
+`sp ace`.x -> same
+`é` -> same
+__name__ -> same
+`\`` -> same
+"a.b.c": a / b / c
+"`a.b`.c": a.b / c
+"`a\\`b`": a`b
+"a..b": "a..b" is not a field path (an empty name)
+"a.": "a." is not a field path (it ends with .)
+".a": ".a" is not a field path (an empty name)
+"a b": "a b" is not a field path ("a b" is to be quoted with backticks)
+"`a": "`a" is not a field path (an unclosed `)
+"``": "``" is not a field path (an empty name)
+"`a`b": "`a`b" is not a field path (. expected at 3)
+"": an empty field path
+"a\\b": "a\\b" is not a field path ("a\\b" is to be quoted with backticks)
+"_x9": _x9
+random paths: 2000 round trips, 0 failures
+v []: Gcloud_firestore: an empty field path
+v [""]: Gcloud_firestore: an empty field name
+v ["\255"]: Gcloud_firestore: a field name that is not UTF-8
+v ["aaaaaaaaaa" (1501 bytes)]: Gcloud_firestore: a field name longer than 1,500 bytes
+== ids
+"alice": ok
+"": Gcloud_firestore: "" is not a collection or document id: empty
+"a/b": Gcloud_firestore: "a/b" is not a collection or document id: has a /
+".": Gcloud_firestore: "." is not a collection or document id: . or ..
+"..": Gcloud_firestore: ".." is not a collection or document id: . or ..
+"...": ok
+"__x__": Gcloud_firestore: "__x__" is not a collection or document id: reserved (__.*__)
+"__x": ok
+"_x_": ok
+"x__": ok
+"\255": Gcloud_firestore: "\255" is not a collection or document id: not UTF-8
+"aaaaaaaaaaaaaaaaaaaa...": ok
+"aaaaaaaaaaaaaaaaaaaa...": Gcloud_firestore: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...
+"pl+us": ok
+"x:commit": ok
+random ids: 5000 agree with the rules, 0 disagree
+projects/p/databases/(default)/documents/users/a/posts/p
+doc_of_name: equal true
+projects/p/databases/(default)/documents/a/__id7__: ok a/__id7__
+projects/p/databases/(default)/documents/a: "projects/p/databases/(default)/documents/a" is not a document's name
+projects/p/databases/(default)/documents: "projects/p/databases/(default)/documents" is not a document's name
+projects/p/databases/x/documents/a/b: Gcloud_firestore: "x" is not a database id ((default), or 4 to 63 of a-z, 0-9 and -, from a letter, not ending with -)
+projects/p/databases/db1/documents/a//b: "projects/p/databases/db1/documents/a//b": id "": empty
+nope: "nope" is not a document's name
+collection a/b: Gcloud_firestore: "a/b" is a document's path, not a collection's
+doc_of_path a: Gcloud_firestore: "a" is a collection's path, not a document's
+database "": Gcloud_firestore: "" is not a project id
+database ~database:"ab": Gcloud_firestore: "ab" is not a database id ((default), or 4 to 63 of a-z, 0-9 and -, from a letter, not ending with -)
+database ~database:"orders-1": ok
+database ~database:"orders-": Gcloud_firestore: "orders-" is not a database id ((default), or 4 to 63 of a-z, 0-9 and -, from a letter, not ending with -)
+parent_doc of users: none; of posts: users/a
+== writes as sent
+{"currentDocument":{"exists":false},"update":{"fields":{"a":{"integerValue":"1"}},"name":"projects/p/databases/(default)/documents/c/d"},"updateTransforms":[{"fieldPath":"t","setToServerValue":"REQUEST_TIME"}]}
+{"update":{"fields":{"a":{"integerValue":"1"},"m":{"mapValue":{"fields":{"e":{"mapValue":{}},"x":{"nullValue":null}}}}},"name":"projects/p/databases/(default)/documents/c/d"},"updateMask":{"fieldPaths":["a","m.x","m.e"]}}
+{"update":{"fields":{"m":{"mapValue":{"fields":{"x":{"nullValue":null}}}}},"name":"projects/p/databases/(default)/documents/c/d"},"updateMask":{"fieldPaths":["m.x","z"]}}
+{"currentDocument":{"exists":true},"update":{"fields":{"m":{"mapValue":{"fields":{"x":{"booleanValue":true}}}}},"name":"projects/p/databases/(default)/documents/c/d"},"updateMask":{"fieldPaths":["m.x","`a.b`"]},"updateTransforms":[{"fieldPath":"n","increment":{"doubleValue":1.5}},{"appendMissingElements":{"values":[{"integerValue":"1"}]},"fieldPath":"l"}]}
+{"currentDocument":{"updateTime":"1970-01-01T00:00:01.5Z"},"delete":"projects/p/databases/(default)/documents/c/d"}
+update []: Gcloud_firestore: update: no field to change
+update a, a.b: Gcloud_firestore: update: the field paths a and a.b overlap
+update a, a: Gcloud_firestore: update: the field paths a and a overlap
+set, a duplicate key: Gcloud_firestore: the key "a" is given twice
+merge a, a.b: Gcloud_firestore: set ~merge: the field paths a and a.b overlap
+== queries as sent
+{"from":[{"collectionId":"users"}],"where":{"compositeFilter":{"filters":[{"unaryFilter":{"field":{"fieldPath":"a"},"op":"IS_NULL"}},{"unaryFilter":{"field":{"fieldPath":"b"},"op":"IS_NOT_NAN"}},{"fieldFilter":{"field":{"fieldPath":"c"},"op":"EQUAL","value":{"integerValue":"1"}}}],"op":"AND"}}}
+{"endAt":{"values":[{"integerValue":"1"}]},"from":[{"collectionId":"users"}],"limit":2,"orderBy":[{"direction":"DESCENDING","field":{"fieldPath":"age"}},{"direction":"ASCENDING","field":{"fieldPath":"name"}}],"startAt":{"values":[{"integerValue":"9"},{"stringValue":"z"}]}}
+Gcloud_firestore: limit_to_last needs an order (order_by)
+{"from":[{"collectionId":"users"}],"orderBy":[{"direction":"ASCENDING","field":{"fieldPath":"age"}},{"direction":"ASCENDING","field":{"fieldPath":"__name__"}}],"startAt":{"values":[{"integerValue":"30"},{"referenceValue":"projects/p/databases/(default)/documents/users/u1"}]},"where":{"fieldFilter":{"field":{"fieldPath":"age"},"op":"GREATER_THAN","value":{"integerValue":"3"}}}}
+{"endAt":{"values":[{"stringValue":"n"},{"referenceValue":"projects/p/databases/(default)/documents/users/u1"}]},"from":[{"collectionId":"users"}],"orderBy":[{"direction":"DESCENDING","field":{"fieldPath":"name"}},{"direction":"DESCENDING","field":{"fieldPath":"__name__"}}]}
+Gcloud_firestore: a cursor: the document users/u1 has no field missing
+{"from":[{"allDescendants":true,"collectionId":"posts"}],"offset":3,"select":{"fields":[{"fieldPath":"__name__"}]}}
+parent: projects/p/databases/(default)/documents/users/u1
+== decoders
+ok a [x] -
+field "address.lines[2]": expected a string, got 42
+field "name": absent
+field "n": expected an integer that fits in an int, got 9223372036854775807
+a=1., b=-, c=0.5
+expected an even integer, got 3

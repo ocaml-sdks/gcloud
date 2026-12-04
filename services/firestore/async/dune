@@ -1,0 +1,9 @@
+(library
+ (name gcloud_firestore_async)
+ (public_name gcloud-services-async.firestore)
+ (libraries
+  gcloud-services.firestore
+  gcloud-api-firestore.v1
+  gcloud.runtime
+  gcloud-async
+  async_kernel))

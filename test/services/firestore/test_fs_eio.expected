@@ -1,0 +1,125 @@
+== references
+projects/p/databases/(default)
+projects/p/databases/other-db
+database Bad_Id: Invalid_argument: Gcloud_firestore: "Bad_Id" is not a database id ((default), or 4 to 63 of a-z, 0-9 and -, from a letter, not ending with -)
+projects/p/databases/(default)/documents/users/alice | users/alice/posts | users/alice/posts/p1
+== writes
+create: updated 2023-11-14T22:13:22Z, transforms []
+create again: ALREADY_EXISTS
+get: {address={city: "Paris", zip: "75001"}, age=30, name="Alice"}
+exists true, nobody false
+update: {address={city: "Lyon"}, age=31, name="Alice", odd.name=true}
+masked: {address={city: "Lyon"}, odd.name=true}
+update missing: NOT_FOUND
+update, stale update time: FAILED_PRECONDITION
+update, current update time: ok
+update nothing: Invalid_argument: Gcloud_firestore: update: no field to change
+update overlapping: Invalid_argument: Gcloud_firestore: update: the field paths address and address.city overlap
+set, merge all: {address={city: "Nice"}, age=40, name="Bob", tags=["a"]}
+set, merge fields (age absent: removed): {address={city: "Nice"}, name="Robert", tags=["a"]}
+set: {name="Bob"}
+== transforms
+set with transforms: updated 2023-11-14T22:13:32Z, transforms [2023-11-14T22:13:32.000000Z, 5, 0.5, 3, null]
+update with transforms: updated 2023-11-14T22:13:33Z, transforms [7, 3, -1, null]
+{at=2023-11-14T22:13:32.000000Z, hi=3, lo=-1, n=7, tags=["c", "a"], x=0.5}
+== values
+a=[1, "x", {k: null}], b=b"\000\255\128", d=1.5, g=geo(48.85, -2.35), i=-9223372036854775808, inf=Infinity, m={a: {}, z: 1}, nan=NaN, ninf=-Infinity, null=null, r=ref(users/alice/posts/p1), s="h\195\169 \"q\"", t=true, ts=2023-11-14T22:13:20.123456Z, v=vector[0.25, -1, 3]
+equal after the round trip (ts truncated to µs): true
+== decode
+Alice, 31, Lyon, -
+field "a[0]": expected a map, got 1
+== special ids
+listed: %41 | (par) | a=b&c | pl+us | q?x#y | sp ace | x:commit | été
+counted: 8
+query under x:commit: 1
+id with a slash: Invalid_argument: Gcloud_firestore: "a/b" is not a collection or document id: has a /
+reserved id: Invalid_argument: Gcloud_firestore: "__x__" is not a collection or document id: reserved (__.*__)
+== get_all, read times
+bob:found, nobody:absent, alice:found, bob:found
+two databases: Invalid_argument: Gcloud_firestore: get_all: u/x is not in database projects/p/databases/(default)
+at the earlier time: {name="Bob"}; now: {name="Bobby"}
+another database: NOT_FOUND
+== lists
+fold_documents: alice bob carol dave erin frank
+collections: counters odd ids users values
+under alice: posts
+== queries
+all: alice bob carol dave erin frank
+age >= 30: alice dave frank
+age >= 30 desc, limit 2: frank dave
+by age, limit_to_last 2: dave frank
+by age, offset 1, limit 2: erin alice
+by age, start_after 28, end_at 40: alice dave
+in, not_in: carol
+tags contains even, or age > 45: erin frank
+eq Null: dave
+array_contains_any: carol dave
+by __name__ desc: frank erin dave
+limit_to_last without order: Invalid_argument: Gcloud_firestore: limit_to_last needs an order (order_by)
+select age, age < 31: users/carol {age=25}; users/erin {age=28}
+age < 31, start_after_document carol: erin
+collection group posts: p1
+collection group posts under bob: 
+fold_query by 2, offset 1, limit 4: erin alice dave frank
+fold_query by 2: 6
+fold_query limit_to_last: Invalid_argument: Gcloud_firestore.fold_query: limit_to_last
+== aggregations
+n=6, total=169, mean=33.8, none=null
+count up to 3: 3
+== stream errors, retries
+an error after the first result: ABORTED
+after a 503 (retried): alice
+get after a 503 (retried): found
+commit applied, answered 503 (not retried): HTTP 503 UNAVAILABLE: unavailable; n = 1
+commit after a 429 (retried): ok
+== commit, batch_write
+atomic commit: NOT_FOUND; carol's age 25
+commit: 2 results
+batch_write: 409 ALREADY_EXISTS, ok, 404 NOT_FOUND
+commit to another database: Invalid_argument: Gcloud_firestore: commit: u/x is not in database projects/p/databases/(default)
+== transactions
+no conflict: read 100
+  begin tx1 (optimistic)
+  commit tx1
+a conflict: 2 attempts, read 500; balance {balance=490}
+  begin tx2 (optimistic)
+  commit tx2: ABORTED
+  rollback tx2
+  begin tx3 (optimistic, retrying tx2)
+  commit tx3
+always a conflict, 3 attempts: ABORTED
+  begin tx4 (optimistic)
+  commit tx4: ABORTED
+  rollback tx4
+  begin tx5 (optimistic, retrying tx4)
+  commit tx5: ABORTED
+  rollback tx5
+  begin tx6 (optimistic, retrying tx5)
+  commit tx6: ABORTED
+  rollback tx6
+  an outside write to a locked document: ABORTED
+pessimistic: ok
+  begin tx7 (pessimistic)
+  commit tx7
+f fails: Failure("the function fails")
+  begin tx8 (pessimistic)
+  rollback tx8
+a read after a write: Invalid_argument: Gcloud_firestore.Tx: a read after a write (a transaction reads first, then writes)
+  begin tx9 (pessimistic)
+  rollback tx9
+the commit fails: NOT_FOUND
+  begin tx10 (pessimistic)
+  commit tx10: NOT_FOUND
+  rollback tx10
+max_attempts 0: Invalid_argument: Gcloud_firestore.run_transaction: max_attempts < 1
+  in the read-only transaction: 1 accounts, n=6 users
+read-only at an earlier time: 490
+  begin tx11 (read-only)
+  commit tx11
+a write in a read-only transaction: Invalid_argument: Gcloud_firestore.Tx: a write in a read-only transaction
+  begin tx12 (read-only)
+  rollback tx12
+cancelled: the fiber cancelled (Fiber.first)
+  begin tx13 (pessimistic)
+  rollback tx13
+requests: 151

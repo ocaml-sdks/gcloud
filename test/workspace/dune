@@ -1,0 +1,20 @@
+; Gmail, Sheets and Drive's bindings against a local fake of their APIs
+; (test/io's), with Lwt: the requests as sent, the responses as decoded.
+
+(test
+ (name test_workspace_lwt)
+ (package gcloud-lwt)
+ (libraries
+  fake_api
+  gcloud.runtime
+  gcloud.auth
+  gcloud.media
+  gcloud-lwt
+  gcloud-api-gmail.v1
+  gcloud-api-sheets.v4
+  gcloud-api-drive.v3
+  openapi-runtime.runner
+  openapi-lwt-curl
+  jsont
+  jsont.bytesrw
+  lwt))

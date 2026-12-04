@@ -1,0 +1,84 @@
+== Gmail
+list: m1 m2 m3
+  > GET /gmail/v1/users/me/messages?maxResults=2&q=from%3Aalice%20is%3Aunread
+  > GET /gmail/v1/users/me/messages?maxResults=2&q=from%3Aalice%20is%3Aunread&pageToken=p2
+get (metadata): From: alice@example.com, Subject: Hi; labels INBOX,UNREAD; body data "Hello?"; internalDate 1767225600000
+  > GET /gmail/v1/users/me/messages/m1?format=metadata&metadataHeaders=From&metadataHeaders=Subject
+get (raw): "Hello??>>\255"
+  > GET /gmail/v1/users/me/messages/m1?format=raw
+-- send, the message in JSON (raw, base64url)
+sent: sent1
+  raw: URL-safe alphabet: true, decodes to the message: true
+  > POST /gmail/v1/users/me/messages/send
+    content-type: application/json
+    | {"raw":"RnJvbTogbWVAZXhhbXBsZS5jb20NClRvOiB5b3VAZXhhbXBsZS5jb20NClN1YmplY3Q6ID0_dXRmLTg_Qj93NmwwdzZrPT89DQpDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9dXRmLTgNCg0KSGVsbG8_Pz4NCg=="}
+-- send, the message as media (message/rfc822)
+sent: sent1
+  > POST /upload/gmail/v1/users/me/messages/send?uploadType=media
+    content-type: message/rfc822
+    | From: me@example.com
+    | To: you@example.com
+    | Subject: =?utf-8?B?w6l0w6k=?=
+    | Content-Type: text/plain; charset=utf-8
+    | 
+    | Hello??>
+    | 
+sent in a thread: sent1
+  > POST /upload/gmail/v1/users/me/messages/send?uploadType=multipart
+    content-type: multipart/related; boundary=BOUNDARY
+    | --BOUNDARY
+    | Content-Type: application/json; charset=UTF-8
+    | 
+    | {"threadId":"t9"}
+    | --BOUNDARY
+    | Content-Type: message/rfc822
+    | 
+    | From: me@example.com
+    | To: you@example.com
+    | Subject: =?utf-8?B?w6l0w6k=?=
+    | Content-Type: text/plain; charset=utf-8
+    | 
+    | Hello??>
+    | 
+    | --BOUNDARY--
+    | 
+== Sheets
+get: 'Sheet 1'!A1:B2 "name", "count" / "a", 1.5
+  > GET /v4/spreadsheets/1AbC-sheet_id/values/%27Sheet%201%27%21A1%3AB2?valueRenderOption=UNFORMATTED_VALUE
+update: 4 cells
+  > PUT /v4/spreadsheets/1AbC-sheet_id/values/%27Sheet%201%27%21A1%3AB2?valueInputOption=USER_ENTERED
+    content-type: application/json
+    | {"values":[["name","count"],["a",1.5]]}
+append: 'Sheet 1'!A3:B3
+  > POST /v4/spreadsheets/1AbC-sheet_id/values/Sheet%201:append?insertDataOption=INSERT_ROWS&valueInputOption=RAW
+    content-type: application/json
+    | {"values":[["b",2,true]]}
+batchUpdate: 2 replies; new sheet 42 Totals
+  > POST /v4/spreadsheets/1AbC-sheet_id:batchUpdate
+    content-type: application/json
+    | {"requests":[{"addSheet":{"properties":{"title":"Totals"}}},{"updateSpreadsheetProperties":{"fields":"title","properties":{"title":"Report"}}}]}
+== Drive
+list: f1 gcloud-a text/plain 14
+list: f2 gcloud-b application/vnd.google-apps.document -
+list: f3 gcloud-c text/plain -
+  > GET /drive/v3/files?fields=nextPageToken%2Cfiles%28id%2Cname%2CmimeType%2Csize%29&orderBy=name&pageSize=2&q=name%20contains%20%27gcloud%27%20and%20trashed%20%3D%20false
+  > GET /drive/v3/files?fields=nextPageToken%2Cfiles%28id%2Cname%2CmimeType%2Csize%29&orderBy=name&pageSize=2&q=name%20contains%20%27gcloud%27%20and%20trashed%20%3D%20false&pageToken=tok%2F2%2B
+get_media: "line 1\nline 2\n" (text/plain)
+  > GET /drive/v3/files/f1?alt=media
+export_media: "a,b\n1,2\n" (text/csv)
+  > GET /drive/v3/files/f2/export?mimeType=text%2Fcsv&alt=media
+create_media: new1 gcloud-new.txt
+  > POST /upload/drive/v3/files?uploadType=multipart
+    content-type: multipart/related; boundary=BOUNDARY
+    | --BOUNDARY
+    | Content-Type: application/json; charset=UTF-8
+    | 
+    | {"name":"gcloud-new.txt","parents":["root"]}
+    | --BOUNDARY
+    | Content-Type: text/plain
+    | 
+    | line 1
+    | line 2
+    | 
+    | --BOUNDARY--
+    | 

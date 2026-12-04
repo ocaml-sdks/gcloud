@@ -944,6 +944,47 @@ type error =
 
 exception Error of error
 
+let pp_api_error ppf e =
+  Format.fprintf ppf "HTTP %d%s: %s" e.code
+    (match e.status with Some s -> " " ^ s | None -> "")
+    e.message;
+  Option.iter (Format.fprintf ppf " (%s)") (error_reason e)
+
+(* A server stream's element carrying an error: a member "error" (the
+   google.rpc.Status that ends the stream). *)
+let has_error_member = function
+  | Jsont.Object (m, _) -> List.exists (fun ((n, _), _) -> n = "error") m
+  | _ -> false
+
+let stream item =
+  let dec j =
+    if has_error_member j then
+      Jsont.Error.msg Jsont.Meta.none
+        (match Jsont.Json.decode api_error_jsont j with
+        | Ok e -> Format.asprintf "an error in the stream: %a" pp_api_error e
+        | Error m -> "an error in the stream, not read: " ^ m)
+    else
+      match Jsont.Json.decode item j with
+      | Ok v -> v
+      | Error m -> Jsont.Error.msg Jsont.Meta.none m
+  in
+  let enc v =
+    match Jsont.Json.encode item v with
+    | Ok j -> j
+    | Error m -> Jsont.Error.msg Jsont.Meta.none m
+  in
+  Jsont.list (Jsont.map ~kind:"stream element" ~dec ~enc Jsont.json)
+
+(* The error ending a server stream answered 200 (an array whose element
+   carries it), if the body kept it. *)
+let stream_error body =
+  match decode_json (Jsont.list Jsont.json) body with
+  | Ok l -> (
+      match List.find_opt has_error_member l with
+      | Some j -> Result.to_option (Jsont.Json.decode api_error_jsont j)
+      | None -> None)
+  | Error _ -> None
+
 (* A rate limit (429) is Google's error too: the runner's Rate_limited
    only wraps it. *)
 let of_runner_error (e : Openapi_runner.error) =
@@ -953,16 +994,12 @@ let of_runner_error (e : Openapi_runner.error) =
         match decode_error_body body with
         | Ok a -> Some (if a.code = 0 then { a with code = status } else a)
         | Error _ -> None)
+    | Unexpected { status; body; _ } when status >= 200 && status < 300 ->
+        stream_error body
     | Rate_limited { error; _ } -> api error
     | _ -> None
   in
   match api e with Some a -> Api a | None -> Other e
-
-let pp_api_error ppf e =
-  Format.fprintf ppf "HTTP %d%s: %s" e.code
-    (match e.status with Some s -> " " ^ s | None -> "")
-    e.message;
-  Option.iter (Format.fprintf ppf " (%s)") (error_reason e)
 
 let pp_error ppf = function
   | Api e -> pp_api_error ppf e

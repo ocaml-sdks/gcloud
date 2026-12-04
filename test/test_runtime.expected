@@ -9,6 +9,9 @@ HTTP 404, unexpected response: Expected JSON value but found <
 HTTP 409 ABORTED: Transaction is aborted.
   status ABORTED, 0 details, 0 errors
 HTTP 400, unexpected response: Expected failure object but found array
+stream: 2 elements
+stream: HTTP 409 ABORTED: Aborted mid-stream.
+stream: HTTP 200, unexpected response: an error in the stream, not read: Expected error item object but found number File "-": File "-": at index 0 of File "-": array<error item object> File "-": in member errors of File "-": error object File "-": in member error of File "-": error response object (at [1])
 == requests
 GET https://storage.googleapis.com/storage/v1/b/gcp-public-data-landsat/o/LC08%2F01%2Findex.csv
   User-Agent: GCLOUD

@@ -58,20 +58,21 @@ end
 @canonical Gcloud_monitoring_v3.Bucket_options *)
 module Bucket_options : sig
   type t = {
-    explicit_buckets : Explicit.t option;  (** The explicit buckets. *)
-    exponential_buckets : Exponential.t option;  (** The exponential buckets. *)
-    linear_buckets : Linear.t option;  (** The linear bucket. *)
+    options : options option;
+        (** At most one of [explicitBuckets], [exponentialBuckets], [linearBuckets] (group [options]): see {!type-options}. *)
   }
+
+  and options =
+    | Explicit_buckets of Explicit.t
+        (** [explicitBuckets]: The explicit buckets. *)
+    | Exponential_buckets of Exponential.t
+        (** [exponentialBuckets]: The exponential buckets. *)
+    | Linear_buckets of Linear.t  (** [linearBuckets]: The linear bucket. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?explicit_buckets:Explicit.t ->
-    ?exponential_buckets:Exponential.t ->
-    ?linear_buckets:Linear.t ->
-    unit ->
-    t
+  val make : ?options:options -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -158,25 +159,24 @@ end
 @canonical Gcloud_monitoring_v3.Typed_value *)
 module Typed_value : sig
   type t = {
-    bool_value : bool option;  (** A Boolean value: true or false. *)
-    distribution_value : Distribution.t option;  (** A distribution value. *)
-    double_value : float option;
-        (** A 64-bit double-precision floating-point number. Its magnitude is approximately ±10±300 and it has 16 significant digits of precision. *)
-    int64_value : int64 option;
-        (** A 64-bit integer. Its range is approximately ±9.2x1018. *)
-    string_value : string option;  (** A variable-length string value. *)
+    value : value option;
+        (** At most one of [boolValue], [distributionValue], [doubleValue], [int64Value], [stringValue] (group [value]): see {!type-value}. *)
   }
+
+  and value =
+    | Bool_value of bool  (** [boolValue]: A Boolean value: true or false. *)
+    | Distribution_value of Distribution.t
+        (** [distributionValue]: A distribution value. *)
+    | Double_value of float
+        (** [doubleValue]: A 64-bit double-precision floating-point number. Its magnitude is approximately ±10±300 and it has 16 significant digits of precision. *)
+    | Int64_value of int64
+        (** [int64Value]: A 64-bit integer. Its range is approximately ±9.2x1018. *)
+    | String_value of string
+        (** [stringValue]: A variable-length string value. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?bool_value:bool ->
-    ?distribution_value:Distribution.t ->
-    ?double_value:float ->
-    ?int64_value:int64 ->
-    ?string_value:string ->
-    unit ->
-    t
+  val make : ?value:value -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

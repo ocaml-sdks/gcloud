@@ -195,24 +195,44 @@ end
 
 module Repo_source = struct
   type t = {
-    branch_name : string option;
-    commit_sha : string option;
+    revision : revision option;
     dir : string;
     project_id : string;
     repo_name : string;
-    tag_name : string option;
   }
+
+  and revision =
+    | Branch_name of string
+    | Commit_sha of string
+    | Tag_name of string
 
   let jsont =
     Jsont.Object.map ~kind:"Repo_source"
       (fun branch_name commit_sha dir project_id repo_name tag_name ->
-        { branch_name; commit_sha; dir; project_id; repo_name; tag_name })
+        {
+          revision =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Branch_name v) branch_name;
+                Stdlib.Option.map (fun v -> Commit_sha v) commit_sha;
+                Stdlib.Option.map (fun v -> Tag_name v) tag_name;
+              ];
+          dir;
+          project_id;
+          repo_name;
+        })
     |> Jsont.Object.mem "branchName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch_name)
+         ~enc:(fun (r : t) ->
+           match r.revision with
+           | Stdlib.Option.Some (Branch_name v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "commitSha" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commit_sha)
+         ~enc:(fun (r : t) ->
+           match r.revision with
+           | Stdlib.Option.Some (Commit_sha v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "dir"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -230,12 +250,14 @@ module Repo_source = struct
          ~enc:(fun (r : t) -> r.repo_name)
     |> Jsont.Object.mem "tagName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag_name)
+         ~enc:(fun (r : t) ->
+           match r.revision with
+           | Stdlib.Option.Some (Tag_name v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?branch_name ?commit_sha ?(dir = "") ?(project_id = "")
-      ?(repo_name = "") ?tag_name () =
-    { branch_name; commit_sha; dir; project_id; repo_name; tag_name }
+  let make ?revision ?(dir = "") ?(project_id = "") ?(repo_name = "") () =
+    { revision; dir; project_id; repo_name }
 end
 
 module Storage_source = struct
@@ -278,28 +300,45 @@ module Storage_source = struct
 end
 
 module Source = struct
-  type t = {
-    git_uri : string option;
-    repo_source : Repo_source.t option;
-    storage_source : Storage_source.t option;
-  }
+  type t = { source : source option }
+
+  and source =
+    | Git_uri of string
+    | Repo_source of Repo_source.t
+    | Storage_source of Storage_source.t
 
   let jsont =
     Jsont.Object.map ~kind:"Source" (fun git_uri repo_source storage_source ->
-        { git_uri; repo_source; storage_source })
+        {
+          source =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Git_uri v) git_uri;
+                Stdlib.Option.map (fun v -> Repo_source v) repo_source;
+                Stdlib.Option.map (fun v -> Storage_source v) storage_source;
+              ];
+        })
     |> Jsont.Object.mem "gitUri" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.git_uri)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Git_uri v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "repoSource" (Jsont.option Repo_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repo_source)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Repo_source v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "storageSource" (Jsont.option Storage_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage_source)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Storage_source v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?git_uri ?repo_source ?storage_source () =
-    { git_uri; repo_source; storage_source }
+  let make ?source () = { source }
 end
 
 module Source_provenance = struct
@@ -333,13 +372,12 @@ end
 
 module Build_config = struct
   type t = {
-    automatic_update_policy : Automatic_update_policy.t option;
+    runtime_update_policy : runtime_update_policy option;
     build : string;
     docker_registry : Build_config_docker_registry.t;
     docker_repository : string;
     entry_point : string;
     environment_variables : string Gcloud_runtime.String_map.t;
-    on_deploy_update_policy : On_deploy_update_policy.t option;
     runtime : string;
     service_account : string;
     source : Source.t option;
@@ -347,6 +385,10 @@ module Build_config = struct
     source_token : string option;
     worker_pool : string;
   }
+
+  and runtime_update_policy =
+    | Automatic_update_policy of Automatic_update_policy.t
+    | On_deploy_update_policy of On_deploy_update_policy.t
 
   let jsont =
     Jsont.Object.map ~kind:"Build_config"
@@ -366,13 +408,21 @@ module Build_config = struct
         worker_pool
       ->
         {
-          automatic_update_policy;
+          runtime_update_policy =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Automatic_update_policy v)
+                  automatic_update_policy;
+                Stdlib.Option.map
+                  (fun v -> On_deploy_update_policy v)
+                  on_deploy_update_policy;
+              ];
           build;
           docker_registry;
           docker_repository;
           entry_point;
           environment_variables;
-          on_deploy_update_policy;
           runtime;
           service_account;
           source;
@@ -383,7 +433,11 @@ module Build_config = struct
     |> Jsont.Object.mem "automaticUpdatePolicy"
          (Jsont.option Automatic_update_policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.automatic_update_policy)
+         ~enc:(fun (r : t) ->
+           match r.runtime_update_policy with
+           | Stdlib.Option.Some (Automatic_update_policy v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "build"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -416,7 +470,11 @@ module Build_config = struct
     |> Jsont.Object.mem "onDeployUpdatePolicy"
          (Jsont.option On_deploy_update_policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_deploy_update_policy)
+         ~enc:(fun (r : t) ->
+           match r.runtime_update_policy with
+           | Stdlib.Option.Some (On_deploy_update_policy v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "runtime"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -444,21 +502,20 @@ module Build_config = struct
          ~enc:(fun (r : t) -> r.worker_pool)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?automatic_update_policy ?(build = "")
+  let make ?runtime_update_policy ?(build = "")
       ?(docker_registry =
         Build_config_docker_registry.DOCKER_REGISTRY_UNSPECIFIED)
       ?(docker_repository = "") ?(entry_point = "")
-      ?(environment_variables = Gcloud_runtime.String_map.empty)
-      ?on_deploy_update_policy ?(runtime = "") ?(service_account = "") ?source
-      ?source_provenance ?source_token ?(worker_pool = "") () =
+      ?(environment_variables = Gcloud_runtime.String_map.empty) ?(runtime = "")
+      ?(service_account = "") ?source ?source_provenance ?source_token
+      ?(worker_pool = "") () =
     {
-      automatic_update_policy;
+      runtime_update_policy;
       build;
       docker_registry;
       docker_repository;
       entry_point;
       environment_variables;
-      on_deploy_update_policy;
       runtime;
       service_account;
       source;

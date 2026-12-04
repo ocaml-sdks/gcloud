@@ -37,16 +37,29 @@ end
 module Operation = struct
   type t = {
     done_ : bool;
-    error : Status.t option;
+    result : result_ option;
     metadata : Jsont.json Gcloud_runtime.String_map.t option;
     name : string;
-    response : Jsont.json Gcloud_runtime.String_map.t option;
   }
+
+  and result_ =
+    | Error of Status.t
+    | Response of Jsont.json Gcloud_runtime.String_map.t
 
   let jsont =
     Jsont.Object.map ~kind:"Operation"
       (fun done_ error metadata name response ->
-        { done_; error; metadata; name; response })
+        {
+          done_;
+          result =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Error v) error;
+                Stdlib.Option.map (fun v -> Response v) response;
+              ];
+          metadata;
+          name;
+        })
     |> Jsont.Object.mem "done"
          (Gcloud_runtime.lenient false Jsont.bool)
          ~dec_absent:false
@@ -54,7 +67,10 @@ module Operation = struct
          ~enc:(fun (r : t) -> r.done_)
     |> Jsont.Object.mem "error" (Jsont.option Status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
+         ~enc:(fun (r : t) ->
+           match r.result with
+           | Stdlib.Option.Some (Error v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "metadata"
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -67,9 +83,12 @@ module Operation = struct
     |> Jsont.Object.mem "response"
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response)
+         ~enc:(fun (r : t) ->
+           match r.result with
+           | Stdlib.Option.Some (Response v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(done_ = false) ?error ?metadata ?(name = "") ?response () =
-    { done_; error; metadata; name; response }
+  let make ?(done_ = false) ?result ?metadata ?(name = "") () =
+    { done_; result; metadata; name }
 end

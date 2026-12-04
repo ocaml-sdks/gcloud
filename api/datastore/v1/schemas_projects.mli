@@ -82,16 +82,19 @@ module Aggregation : sig
            );] Requires: * Must be unique across all aggregation aliases. * \
            Conform to entity property name limitations. Absent or null in a \
            response: [\"\"], as an empty value."]
-    avg : Avg.t option;  (** Average aggregator. *)
-    count : Count.t option;  (** Count aggregator. *)
-    sum : Sum.t option;  (** Sum aggregator. *)
+    operator : operator option;
+        (** At most one of [avg], [count], [sum] (group [operator]): see {!type-operator}. *)
   }
+
+  and operator =
+    | Avg of Avg.t  (** [avg]: Average aggregator. *)
+    | Count of Count.t  (** [count]: Count aggregator. *)
+    | Sum of Sum.t  (** [sum]: Sum aggregator. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?alias:string -> ?avg:Avg.t -> ?count:Count.t -> ?sum:Sum.t -> unit -> t
+  val make : ?alias:string -> ?operator:operator -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -182,18 +185,22 @@ end
 @canonical Gcloud_datastore_v1.Path_element *)
 module Path_element : sig
   type t = {
-    id : int64 option;
-        (** The auto-allocated ID of the entity. Never equal to zero. Values less than zero are discouraged and may not be supported in the future. *)
+    id_type : id_type option;
+        (** At most one of [id], [name] (group [id_type]): see {!type-id_type}. *)
     kind : string;
         (** The kind of the entity. A kind matching regex [__.*__] is reserved/read-only. A kind must not contain more than 1500 bytes when UTF-8 encoded. Cannot be [""]. Must be valid UTF-8 bytes. Legacy values that are not valid UTF-8 are encoded as [__bytes__] where `` is the base-64 encoding of the bytes. Absent or null in a response: [""], as an empty value. *)
-    name : string option;
-        (** The name of the entity. A name matching regex [__.*__] is reserved/read-only. A name must not be more than 1500 bytes when UTF-8 encoded. Cannot be [""]. Must be valid UTF-8 bytes. Legacy values that are not valid UTF-8 are encoded as [__bytes__] where `` is the base-64 encoding of the bytes. *)
   }
+
+  and id_type =
+    | Id of int64
+        (** [id]: The auto-allocated ID of the entity. Never equal to zero. Values less than zero are discouraged and may not be supported in the future. *)
+    | Name of string
+        (** [name]: The name of the entity. A name matching regex [__.*__] is reserved/read-only. A name must not be more than 1500 bytes when UTF-8 encoded. Cannot be [""]. Must be valid UTF-8 bytes. Legacy values that are not valid UTF-8 are encoded as [__bytes__] where `` is the base-64 encoding of the bytes. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?id:int64 -> ?kind:string -> ?name:string -> unit -> t
+  val make : ?id_type:id_type -> ?kind:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -274,46 +281,40 @@ end
 @canonical Gcloud_datastore_v1.Value *)
 and Value : sig
   type t = {
-    array_value : Array_value.t option;
-        (** An array value. Cannot contain another array value. A [Value] instance that sets field [array_value] must not set fields [meaning] or [exclude_from_indexes]. *)
-    blob_value : string option;
-        (** A blob value. May have at most 1,000,000 bytes. When [exclude_from_indexes] is false, may have at most 1500 bytes. In JSON requests, must be base64-encoded. *)
-    boolean_value : bool option;  (** A boolean value. *)
-    double_value : float option;  (** A double value. *)
-    entity_value : Entity.t option;
-        (** An entity value. - May have no key. - May have a key with an incomplete key path. - May have a reserved/read-only key. *)
+    value_type : value_type option;
+        (** At most one of [arrayValue], [blobValue], [booleanValue], [doubleValue], [entityValue], [geoPointValue], [integerValue], [keyValue], [nullValue], [stringValue], [timestampValue] (group [value_type]): see {!type-value_type}. *)
     exclude_from_indexes : bool;
         (** If the value should be excluded from all indexes including those defined explicitly. *)
-    geo_point_value : Lat_lng.t option;
-        (** A geo point value representing a point on the surface of Earth. *)
-    integer_value : int64 option;  (** An integer value. *)
-    key_value : Key.t option;  (** A key value. *)
     meaning : int;
         (** The [meaning] field should only be populated for backwards compatibility. *)
-    null_value : string option;  (** A null value. *)
-    string_value : string option;
-        (** A UTF-8 encoded string value. When [exclude_from_indexes] is false (it is indexed) , may have at most 1500 bytes. Otherwise, may be set to at most 1,000,000 bytes. *)
-    timestamp_value : Ptime.t option;
-        (** A timestamp value. When stored in the Datastore, precise only to microseconds; any additional precision is rounded down. *)
   }
+
+  and value_type =
+    | Array_value of Array_value.t
+        (** [arrayValue]: An array value. Cannot contain another array value. A [Value] instance that sets field [array_value] must not set fields [meaning] or [exclude_from_indexes]. *)
+    | Blob_value of string
+        (** [blobValue]: A blob value. May have at most 1,000,000 bytes. When [exclude_from_indexes] is false, may have at most 1500 bytes. In JSON requests, must be base64-encoded. *)
+    | Boolean_value of bool  (** [booleanValue]: A boolean value. *)
+    | Double_value of float  (** [doubleValue]: A double value. *)
+    | Entity_value of Entity.t
+        (** [entityValue]: An entity value. - May have no key. - May have a key with an incomplete key path. - May have a reserved/read-only key. *)
+    | Geo_point_value of Lat_lng.t
+        (** [geoPointValue]: A geo point value representing a point on the surface of Earth. *)
+    | Integer_value of int64  (** [integerValue]: An integer value. *)
+    | Key_value of Key.t  (** [keyValue]: A key value. *)
+    | Null_value  (** [nullValue]: A null value. *)
+    | String_value of string
+        (** [stringValue]: A UTF-8 encoded string value. When [exclude_from_indexes] is false (it is indexed) , may have at most 1500 bytes. Otherwise, may be set to at most 1,000,000 bytes. *)
+    | Timestamp_value of Ptime.t
+        (** [timestampValue]: A timestamp value. When stored in the Datastore, precise only to microseconds; any additional precision is rounded down. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?array_value:Array_value.t ->
-    ?blob_value:string ->
-    ?boolean_value:bool ->
-    ?double_value:float ->
-    ?entity_value:Entity.t ->
+    ?value_type:value_type ->
     ?exclude_from_indexes:bool ->
-    ?geo_point_value:Lat_lng.t ->
-    ?integer_value:int64 ->
-    ?key_value:Key.t ->
     ?meaning:int ->
-    ?null_value:string ->
-    ?string_value:string ->
-    ?timestamp_value:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -364,18 +365,20 @@ end
 @canonical Gcloud_datastore_v1.Filter *)
 and Filter : sig
   type t = {
-    composite_filter : Composite_filter.t option;  (** A composite filter. *)
-    property_filter : Property_filter.t option;  (** A filter on a property. *)
+    filter_type : filter_type option;
+        (** At most one of [compositeFilter], [propertyFilter] (group [filter_type]): see {!type-filter_type}. *)
   }
+
+  and filter_type =
+    | Composite_filter of Composite_filter.t
+        (** [compositeFilter]: A composite filter. *)
+    | Property_filter of Property_filter.t
+        (** [propertyFilter]: A filter on a property. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?composite_filter:Composite_filter.t ->
-    ?property_filter:Property_filter.t ->
-    unit ->
-    t
+  val make : ?filter_type:filter_type -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -744,16 +747,20 @@ end
 @canonical Gcloud_datastore_v1.Transaction_options *)
 module Transaction_options : sig
   type t = {
-    read_only : Read_only.t option;
-        (** The transaction should only allow reads. *)
-    read_write : Read_write.t option;
-        (** The transaction should allow both reads and writes. *)
+    mode : mode option;
+        (** At most one of [readOnly], [readWrite] (group [mode]): see {!type-mode}. *)
   }
+
+  and mode =
+    | Read_only of Read_only.t
+        (** [readOnly]: The transaction should only allow reads. *)
+    | Read_write of Read_write.t
+        (** [readWrite]: The transaction should allow both reads and writes. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?read_only:Read_only.t -> ?read_write:Read_write.t -> unit -> t
+  val make : ?mode:mode -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -881,35 +888,30 @@ end
 @canonical Gcloud_datastore_v1.Property_transform *)
 module Property_transform : sig
   type t = {
-    append_missing_elements : Array_value.t option;
-        (** Appends the given elements in order if they are not already present in the current property value. If the property is not an array, or if the property does not yet exist, it is first set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when checking if a value is missing. NaN is equal to NaN, and the null value is equal to the null value. If the input contains multiple equivalent values, only the first will be considered. The corresponding transform result will be the null value. *)
-    increment : Value.t option;
-        (** Adds the given value to the property's current value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the given value. If either of the given value or the current property value are doubles, both values will be interpreted as doubles. Double arithmetic and representation of double values follows IEEE 754 semantics. If there is positive/negative integer overflow, the property is resolved to the largest magnitude positive/negative integer. *)
-    maximum : Value.t option;
-        (** Sets the property to the maximum of its current value and the given value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the given value. If a maximum operation is applied where the property and the input value are of mixed types (that is - one is an integer and one is a double) the property takes on the type of the larger operand. If the operands are equivalent (e.g. 3 and 3.0), the property does not change. 0, 0.0, and -0.0 are all zero. The maximum of a zero stored value and zero input value is always the stored value. The maximum of any numeric value x and NaN is NaN. *)
-    minimum : Value.t option;
-        (** Sets the property to the minimum of its current value and the given value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the input value. If a minimum operation is applied where the property and the input value are of mixed types (that is - one is an integer and one is a double) the property takes on the type of the smaller operand. If the operands are equivalent (e.g. 3 and 3.0), the property does not change. 0, 0.0, and -0.0 are all zero. The minimum of a zero stored value and zero input value is always the stored value. The minimum of any numeric value x and NaN is NaN. *)
+    transform_type : transform_type option;
+        (** At most one of [appendMissingElements], [increment], [maximum], [minimum], [removeAllFromArray], [setToServerValue] (group [transform_type]): see {!type-transform_type}. *)
     property : string;
         (** Optional. The name of the property. Property paths (a list of property names separated by dots ([.])) may be used to refer to properties inside entity values. For example [foo.bar] means the property [bar] inside the entity property [foo]. If a property name contains a dot [.] or a backlslash [\ ], then that name must be escaped. Absent or null in a response: [""], as an empty value. *)
-    remove_all_from_array : Array_value.t option;
-        (** Removes all of the given elements from the array in the property. If the property is not an array, or if the property does not yet exist, it is set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when deciding whether an element should be removed. NaN is equal to NaN, and the null value is equal to the null value. This will remove all equivalent values if there are duplicates. The corresponding transform result will be the null value. *)
-    set_to_server_value : Property_transform_set_to_server_value.t option;
-        (** Sets the property to the given server value. *)
   }
+
+  and transform_type =
+    | Append_missing_elements of Array_value.t
+        (** [appendMissingElements]: Appends the given elements in order if they are not already present in the current property value. If the property is not an array, or if the property does not yet exist, it is first set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when checking if a value is missing. NaN is equal to NaN, and the null value is equal to the null value. If the input contains multiple equivalent values, only the first will be considered. The corresponding transform result will be the null value. *)
+    | Increment of Value.t
+        (** [increment]: Adds the given value to the property's current value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the given value. If either of the given value or the current property value are doubles, both values will be interpreted as doubles. Double arithmetic and representation of double values follows IEEE 754 semantics. If there is positive/negative integer overflow, the property is resolved to the largest magnitude positive/negative integer. *)
+    | Maximum of Value.t
+        (** [maximum]: Sets the property to the maximum of its current value and the given value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the given value. If a maximum operation is applied where the property and the input value are of mixed types (that is - one is an integer and one is a double) the property takes on the type of the larger operand. If the operands are equivalent (e.g. 3 and 3.0), the property does not change. 0, 0.0, and -0.0 are all zero. The maximum of a zero stored value and zero input value is always the stored value. The maximum of any numeric value x and NaN is NaN. *)
+    | Minimum of Value.t
+        (** [minimum]: Sets the property to the minimum of its current value and the given value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the input value. If a minimum operation is applied where the property and the input value are of mixed types (that is - one is an integer and one is a double) the property takes on the type of the smaller operand. If the operands are equivalent (e.g. 3 and 3.0), the property does not change. 0, 0.0, and -0.0 are all zero. The minimum of a zero stored value and zero input value is always the stored value. The minimum of any numeric value x and NaN is NaN. *)
+    | Remove_all_from_array of Array_value.t
+        (** [removeAllFromArray]: Removes all of the given elements from the array in the property. If the property is not an array, or if the property does not yet exist, it is set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when deciding whether an element should be removed. NaN is equal to NaN, and the null value is equal to the null value. This will remove all equivalent values if there are duplicates. The corresponding transform result will be the null value. *)
+    | Set_to_server_value of Property_transform_set_to_server_value.t
+        (** [setToServerValue]: Sets the property to the given server value. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?append_missing_elements:Array_value.t ->
-    ?increment:Value.t ->
-    ?maximum:Value.t ->
-    ?minimum:Value.t ->
-    ?property:string ->
-    ?remove_all_from_array:Array_value.t ->
-    ?set_to_server_value:Property_transform_set_to_server_value.t ->
-    unit ->
-    t
+  val make : ?transform_type:transform_type -> ?property:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -918,39 +920,43 @@ end
 @canonical Gcloud_datastore_v1.Mutation *)
 module Mutation : sig
   type t = {
-    base_version : int64 option;
-        (** The version of the entity that this mutation is being applied to. If this does not match the current version on the server, the mutation conflicts. *)
+    conflict_detection_strategy : conflict_detection_strategy option;
+        (** At most one of [baseVersion], [updateTime] (group [conflict_detection_strategy]): see {!type-conflict_detection_strategy}. *)
     conflict_resolution_strategy : Mutation_conflict_resolution_strategy.t;
         (** The strategy to use when a conflict is detected. Defaults to [SERVER_VALUE]. If this is set, then [conflict_detection_strategy] must also be set. *)
-    delete : Key.t option;
-        (** The key of the entity to delete. The entity may or may not already exist. Must have a complete key path and must not be reserved/read-only. *)
-    insert : Entity.t option;
-        (** The entity to insert. The entity must not already exist. The entity key's final path element may be incomplete. *)
+    operation : operation option;
+        (** At most one of [delete], [insert], [update], [upsert] (group [operation]): see {!type-operation}. *)
     property_mask : Property_mask.t option;
         (** The properties to write in this mutation. None of the properties in the mask may have a reserved name, except for [__key__]. This field is ignored for [delete]. If the entity already exists, only properties referenced in the mask are updated, others are left untouched. Properties referenced in the mask but not in the entity are deleted. *)
     property_transforms : Property_transform.t list;
         (** Optional. The transforms to perform on the entity. This field can be set only when the operation is [insert], [update], or [upsert]. If present, the transforms are be applied to the entity regardless of the property mask, in order, after the operation. *)
-    update : Entity.t option;
-        (** The entity to update. The entity must already exist. Must have a complete key path. *)
-    update_time : Ptime.t option;
-        (** The update time of the entity that this mutation is being applied to. If this does not match the current update time on the server, the mutation conflicts. *)
-    upsert : Entity.t option;
-        (** The entity to upsert. The entity may or may not already exist. The entity key's final path element may be incomplete. *)
   }
+
+  and conflict_detection_strategy =
+    | Base_version of int64
+        (** [baseVersion]: The version of the entity that this mutation is being applied to. If this does not match the current version on the server, the mutation conflicts. *)
+    | Update_time of Ptime.t
+        (** [updateTime]: The update time of the entity that this mutation is being applied to. If this does not match the current update time on the server, the mutation conflicts. *)
+
+  and operation =
+    | Delete of Key.t
+        (** [delete]: The key of the entity to delete. The entity may or may not already exist. Must have a complete key path and must not be reserved/read-only. *)
+    | Insert of Entity.t
+        (** [insert]: The entity to insert. The entity must not already exist. The entity key's final path element may be incomplete. *)
+    | Update of Entity.t
+        (** [update]: The entity to update. The entity must already exist. Must have a complete key path. *)
+    | Upsert of Entity.t
+        (** [upsert]: The entity to upsert. The entity may or may not already exist. The entity key's final path element may be incomplete. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?base_version:int64 ->
+    ?conflict_detection_strategy:conflict_detection_strategy ->
     ?conflict_resolution_strategy:Mutation_conflict_resolution_strategy.t ->
-    ?delete:Key.t ->
-    ?insert:Entity.t ->
+    ?operation:operation ->
     ?property_mask:Property_mask.t ->
     ?property_transforms:Property_transform.t list ->
-    ?update:Entity.t ->
-    ?update_time:Ptime.t ->
-    ?upsert:Entity.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -969,11 +975,15 @@ module Commit_request : sig
         (** The mutations to perform. When mode is [TRANSACTIONAL], mutations affecting a single entity are applied in order. The following sequences of mutations affecting a single entity are not permitted in a single [Commit] request: - [insert] followed by [insert] - [update] followed by [insert] - [upsert] followed by [insert] - [delete] followed by [update] When mode is [NON_TRANSACTIONAL], no two mutations may affect a single entity. *)
     request_options : Request_options.t option;
         (** Optional. The options for this request. *)
-    single_use_transaction : Transaction_options.t option;
-        (** Options for beginning a new transaction for this request. The transaction is committed when the request completes. If specified, TransactionOptions.mode must be TransactionOptions.ReadWrite. *)
-    transaction : string option;
-        (** The identifier of the transaction associated with the commit. A transaction identifier is returned by a call to Datastore.BeginTransaction. *)
+    transaction_selector : transaction_selector option;
+        (** At most one of [singleUseTransaction], [transaction] (group [transaction_selector]): see {!type-transaction_selector}. *)
   }
+
+  and transaction_selector =
+    | Single_use_transaction of Transaction_options.t
+        (** [singleUseTransaction]: Options for beginning a new transaction for this request. The transaction is committed when the request completes. If specified, TransactionOptions.mode must be TransactionOptions.ReadWrite. *)
+    | Transaction of string
+        (** [transaction]: The identifier of the transaction associated with the commit. A transaction identifier is returned by a call to Datastore.BeginTransaction. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -983,8 +993,7 @@ module Commit_request : sig
     ?mode:Commit_request_mode.t ->
     ?mutations:Mutation.t list ->
     ?request_options:Request_options.t ->
-    ?single_use_transaction:Transaction_options.t ->
-    ?transaction:string ->
+    ?transaction_selector:transaction_selector ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1247,15 +1256,19 @@ end
 @canonical Gcloud_datastore_v1.Gql_query_parameter *)
 module Gql_query_parameter : sig
   type t = {
-    cursor : string option;
-        (** A query cursor. Query cursors are returned in query result batches. *)
-    value : Value.t option;  (** A value parameter. *)
+    parameter_type : parameter_type option;
+        (** At most one of [cursor], [value] (group [parameter_type]): see {!type-parameter_type}. *)
   }
+
+  and parameter_type =
+    | Cursor of string
+        (** [cursor]: A query cursor. Query cursors are returned in query result batches. *)
+    | Value of Value.t  (** [value]: A value parameter. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?cursor:string -> ?value:Value.t -> unit -> t
+  val make : ?parameter_type:parameter_type -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1313,26 +1326,24 @@ end
 @canonical Gcloud_datastore_v1.Read_options *)
 module Read_options : sig
   type t = {
-    new_transaction : Transaction_options.t option;
-        (** Options for beginning a new transaction for this request. The new transaction identifier will be returned in the corresponding response as either LookupResponse.transaction or RunQueryResponse.transaction. *)
-    read_consistency : Read_options_read_consistency.t option;
-        (** The non-transactional read consistency to use. *)
-    read_time : Ptime.t option;
-        (** Reads entities as they were at the given time. This value is only supported for Cloud Firestore in Datastore mode. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. *)
-    transaction : string option;
-        (** The identifier of the transaction in which to read. A transaction identifier is returned by a call to Datastore.BeginTransaction. *)
+    consistency_type : consistency_type option;
+        (** At most one of [newTransaction], [readConsistency], [readTime], [transaction] (group [consistency_type]): see {!type-consistency_type}. *)
   }
+
+  and consistency_type =
+    | New_transaction of Transaction_options.t
+        (** [newTransaction]: Options for beginning a new transaction for this request. The new transaction identifier will be returned in the corresponding response as either LookupResponse.transaction or RunQueryResponse.transaction. *)
+    | Read_consistency of Read_options_read_consistency.t
+        (** [readConsistency]: The non-transactional read consistency to use. *)
+    | Read_time of Ptime.t
+        (** [readTime]: Reads entities as they were at the given time. This value is only supported for Cloud Firestore in Datastore mode. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. *)
+    | Transaction of string
+        (** [transaction]: The identifier of the transaction in which to read. A transaction identifier is returned by a call to Datastore.BeginTransaction. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?new_transaction:Transaction_options.t ->
-    ?read_consistency:Read_options_read_consistency.t ->
-    ?read_time:Ptime.t ->
-    ?transaction:string ->
-    unit ->
-    t
+  val make : ?consistency_type:consistency_type -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1562,13 +1573,12 @@ end
 @canonical Gcloud_datastore_v1.Run_aggregation_query_request *)
 module Run_aggregation_query_request : sig
   type t = {
-    aggregation_query : Aggregation_query.t option;  (** The query to run. *)
+    query_type : query_type option;
+        (** At most one of [aggregationQuery], [gqlQuery] (group [query_type]): see {!type-query_type}. *)
     database_id : string;
         (** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. Absent or null in a response: [""], as an empty value. *)
     explain_options : Explain_options.t option;
         (** Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned. *)
-    gql_query : Gql_query.t option;
-        (** The GQL query to run. This query must be an aggregation query. *)
     partition_id : Partition_id.t option;
         (** Entities are partitioned into subsets, identified by a partition ID. Queries are scoped to a single partition. This partition ID is normalized with the standard default context partition ID. *)
     read_options : Read_options.t option;  (** The options for this query. *)
@@ -1576,14 +1586,19 @@ module Run_aggregation_query_request : sig
         (** Optional. The options for this request. *)
   }
 
+  and query_type =
+    | Aggregation_query of Aggregation_query.t
+        (** [aggregationQuery]: The query to run. *)
+    | Gql_query of Gql_query.t
+        (** [gqlQuery]: The GQL query to run. This query must be an aggregation query. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?aggregation_query:Aggregation_query.t ->
+    ?query_type:query_type ->
     ?database_id:string ->
     ?explain_options:Explain_options.t ->
-    ?gql_query:Gql_query.t ->
     ?partition_id:Partition_id.t ->
     ?read_options:Read_options.t ->
     ?request_options:Request_options.t ->
@@ -1629,17 +1644,21 @@ module Run_query_request : sig
         (** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. Absent or null in a response: [""], as an empty value. *)
     explain_options : Explain_options.t option;
         (** Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned. *)
-    gql_query : Gql_query.t option;
-        (** The GQL query to run. This query must be a non-aggregation query. *)
+    query_type : query_type option;
+        (** At most one of [gqlQuery], [query] (group [query_type]): see {!type-query_type}. *)
     partition_id : Partition_id.t option;
         (** Entities are partitioned into subsets, identified by a partition ID. Queries are scoped to a single partition. This partition ID is normalized with the standard default context partition ID. *)
     property_mask : Property_mask.t option;
         (** The properties to return. This field must not be set for a projection query. See LookupRequest.property_mask. *)
-    query : Query.t option;  (** The query to run. *)
     read_options : Read_options.t option;  (** The options for this query. *)
     request_options : Request_options.t option;
         (** Optional. The options for this request. *)
   }
+
+  and query_type =
+    | Gql_query of Gql_query.t
+        (** [gqlQuery]: The GQL query to run. This query must be a non-aggregation query. *)
+    | Query of Query.t  (** [query]: The query to run. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1647,10 +1666,9 @@ module Run_query_request : sig
   val make :
     ?database_id:string ->
     ?explain_options:Explain_options.t ->
-    ?gql_query:Gql_query.t ->
+    ?query_type:query_type ->
     ?partition_id:Partition_id.t ->
     ?property_mask:Property_mask.t ->
-    ?query:Query.t ->
     ?read_options:Read_options.t ->
     ?request_options:Request_options.t ->
     unit ->

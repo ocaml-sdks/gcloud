@@ -84,24 +84,27 @@ end
 @canonical Gcloud_logging_v2.Bucket_metadata *)
 module Bucket_metadata : sig
   type t = {
-    create_bucket_request : Create_bucket_request.t option;
-        (** LongRunningCreateBucket RPC request. *)
+    request : request option;
+        (** At most one of [createBucketRequest], [updateBucketRequest] (group [request]): see {!type-request}. *)
     end_time : Ptime.t option;  (** The end time of an operation. *)
     start_time : Ptime.t option;  (** The create time of an operation. *)
     state : Bucket_metadata_state.t;  (** Output only. State of an operation. *)
-    update_bucket_request : Update_bucket_request.t option;
-        (** LongRunningUpdateBucket RPC request. *)
   }
+
+  and request =
+    | Create_bucket_request of Create_bucket_request.t
+        (** [createBucketRequest]: LongRunningCreateBucket RPC request. *)
+    | Update_bucket_request of Update_bucket_request.t
+        (** [updateBucketRequest]: LongRunningUpdateBucket RPC request. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?create_bucket_request:Create_bucket_request.t ->
+    ?request:request ->
     ?end_time:Ptime.t ->
     ?start_time:Ptime.t ->
     ?state:Bucket_metadata_state.t ->
-    ?update_bucket_request:Update_bucket_request.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -251,21 +254,24 @@ end
 @canonical Gcloud_logging_v2.Link_metadata *)
 module Link_metadata : sig
   type t = {
-    create_link_request : Create_link_request.t option;
-        (** CreateLink RPC request. *)
-    delete_link_request : Delete_link_request.t option;
-        (** DeleteLink RPC request. *)
+    request : request option;
+        (** At most one of [createLinkRequest], [deleteLinkRequest] (group [request]): see {!type-request}. *)
     end_time : Ptime.t option;  (** The end time of an operation. *)
     start_time : Ptime.t option;  (** The start time of an operation. *)
     state : Link_metadata_state.t;  (** Output only. State of an operation. *)
   }
 
+  and request =
+    | Create_link_request of Create_link_request.t
+        (** [createLinkRequest]: CreateLink RPC request. *)
+    | Delete_link_request of Delete_link_request.t
+        (** [deleteLinkRequest]: DeleteLink RPC request. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?create_link_request:Create_link_request.t ->
-    ?delete_link_request:Delete_link_request.t ->
+    ?request:request ->
     ?end_time:Ptime.t ->
     ?start_time:Ptime.t ->
     ?state:Link_metadata_state.t ->

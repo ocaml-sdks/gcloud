@@ -364,22 +364,25 @@ end
 
 module Service = struct
   type t = {
-    app_engine : App_engine.t option;
+    identifier : identifier option;
     basic_service : Basic_service.t option;
-    cloud_endpoints : Cloud_endpoints.t option;
-    cloud_run : Cloud_run.t option;
-    cluster_istio : Cluster_istio.t option;
-    custom : Custom.t option;
     display_name : string;
-    gke_namespace : Gke_namespace.t option;
-    gke_service : Gke_service.t option;
-    gke_workload : Gke_workload.t option;
-    istio_canonical_service : Istio_canonical_service.t option;
-    mesh_istio : Mesh_istio.t option;
     name : string;
     telemetry : Telemetry.t option;
     user_labels : string Gcloud_runtime.String_map.t;
   }
+
+  and identifier =
+    | App_engine of App_engine.t
+    | Cloud_endpoints of Cloud_endpoints.t
+    | Cloud_run of Cloud_run.t
+    | Cluster_istio of Cluster_istio.t
+    | Custom of Custom.t
+    | Gke_namespace of Gke_namespace.t
+    | Gke_service of Gke_service.t
+    | Gke_workload of Gke_workload.t
+    | Istio_canonical_service of Istio_canonical_service.t
+    | Mesh_istio of Mesh_istio.t
 
   let jsont =
     Jsont.Object.map ~kind:"Service"
@@ -401,40 +404,61 @@ module Service = struct
         user_labels
       ->
         {
-          app_engine;
+          identifier =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> App_engine v) app_engine;
+                Stdlib.Option.map (fun v -> Cloud_endpoints v) cloud_endpoints;
+                Stdlib.Option.map (fun v -> Cloud_run v) cloud_run;
+                Stdlib.Option.map (fun v -> Cluster_istio v) cluster_istio;
+                Stdlib.Option.map (fun v -> Custom v) custom;
+                Stdlib.Option.map (fun v -> Gke_namespace v) gke_namespace;
+                Stdlib.Option.map (fun v -> Gke_service v) gke_service;
+                Stdlib.Option.map (fun v -> Gke_workload v) gke_workload;
+                Stdlib.Option.map
+                  (fun v -> Istio_canonical_service v)
+                  istio_canonical_service;
+                Stdlib.Option.map (fun v -> Mesh_istio v) mesh_istio;
+              ];
           basic_service;
-          cloud_endpoints;
-          cloud_run;
-          cluster_istio;
-          custom;
           display_name;
-          gke_namespace;
-          gke_service;
-          gke_workload;
-          istio_canonical_service;
-          mesh_istio;
           name;
           telemetry;
           user_labels;
         })
     |> Jsont.Object.mem "appEngine" (Jsont.option App_engine.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app_engine)
+         ~enc:(fun (r : t) ->
+           match r.identifier with
+           | Stdlib.Option.Some (App_engine v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "basicService" (Jsont.option Basic_service.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.basic_service)
     |> Jsont.Object.mem "cloudEndpoints" (Jsont.option Cloud_endpoints.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloud_endpoints)
+         ~enc:(fun (r : t) ->
+           match r.identifier with
+           | Stdlib.Option.Some (Cloud_endpoints v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "cloudRun" (Jsont.option Cloud_run.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloud_run)
+         ~enc:(fun (r : t) ->
+           match r.identifier with
+           | Stdlib.Option.Some (Cloud_run v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "clusterIstio" (Jsont.option Cluster_istio.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cluster_istio)
+         ~enc:(fun (r : t) ->
+           match r.identifier with
+           | Stdlib.Option.Some (Cluster_istio v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "custom" (Jsont.option Custom.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom)
+         ~enc:(fun (r : t) ->
+           match r.identifier with
+           | Stdlib.Option.Some (Custom v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "displayName"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -442,20 +466,36 @@ module Service = struct
          ~enc:(fun (r : t) -> r.display_name)
     |> Jsont.Object.mem "gkeNamespace" (Jsont.option Gke_namespace.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gke_namespace)
+         ~enc:(fun (r : t) ->
+           match r.identifier with
+           | Stdlib.Option.Some (Gke_namespace v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "gkeService" (Jsont.option Gke_service.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gke_service)
+         ~enc:(fun (r : t) ->
+           match r.identifier with
+           | Stdlib.Option.Some (Gke_service v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "gkeWorkload" (Jsont.option Gke_workload.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gke_workload)
+         ~enc:(fun (r : t) ->
+           match r.identifier with
+           | Stdlib.Option.Some (Gke_workload v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "istioCanonicalService"
          (Jsont.option Istio_canonical_service.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.istio_canonical_service)
+         ~enc:(fun (r : t) ->
+           match r.identifier with
+           | Stdlib.Option.Some (Istio_canonical_service v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "meshIstio" (Jsont.option Mesh_istio.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mesh_istio)
+         ~enc:(fun (r : t) ->
+           match r.identifier with
+           | Stdlib.Option.Some (Mesh_istio v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "name"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -472,27 +512,9 @@ module Service = struct
          ~enc:(fun (r : t) -> r.user_labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?app_engine ?basic_service ?cloud_endpoints ?cloud_run ?cluster_istio
-      ?custom ?(display_name = "") ?gke_namespace ?gke_service ?gke_workload
-      ?istio_canonical_service ?mesh_istio ?(name = "") ?telemetry
-      ?(user_labels = Gcloud_runtime.String_map.empty) () =
-    {
-      app_engine;
-      basic_service;
-      cloud_endpoints;
-      cloud_run;
-      cluster_istio;
-      custom;
-      display_name;
-      gke_namespace;
-      gke_service;
-      gke_workload;
-      istio_canonical_service;
-      mesh_istio;
-      name;
-      telemetry;
-      user_labels;
-    }
+  let make ?identifier ?basic_service ?(display_name = "") ?(name = "")
+      ?telemetry ?(user_labels = Gcloud_runtime.String_map.empty) () =
+    { identifier; basic_service; display_name; name; telemetry; user_labels }
 end
 
 module List_services_response = struct

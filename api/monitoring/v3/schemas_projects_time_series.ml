@@ -20,29 +20,46 @@ module Create_time_series_request = struct
 end
 
 module Label_value = struct
-  type t = {
-    bool_value : bool option;
-    int64_value : int64 option;
-    string_value : string option;
-  }
+  type t = { value : value option }
+
+  and value =
+    | Bool_value of bool
+    | Int64_value of int64
+    | String_value of string
 
   let jsont =
     Jsont.Object.map ~kind:"Label_value"
       (fun bool_value int64_value string_value ->
-        { bool_value; int64_value; string_value })
+        {
+          value =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Bool_value v) bool_value;
+                Stdlib.Option.map (fun v -> Int64_value v) int64_value;
+                Stdlib.Option.map (fun v -> String_value v) string_value;
+              ];
+        })
     |> Jsont.Object.mem "boolValue" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bool_value)
+         ~enc:(fun (r : t) ->
+           match r.value with
+           | Stdlib.Option.Some (Bool_value v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "int64Value" (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.int64_value)
+         ~enc:(fun (r : t) ->
+           match r.value with
+           | Stdlib.Option.Some (Int64_value v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "stringValue" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.string_value)
+         ~enc:(fun (r : t) ->
+           match r.value with
+           | Stdlib.Option.Some (String_value v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?bool_value ?int64_value ?string_value () =
-    { bool_value; int64_value; string_value }
+  let make ?value () = { value }
 end
 
 module Point_data = struct

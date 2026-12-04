@@ -421,15 +421,19 @@ end
 @canonical Gcloud_run_v2.Git_source_repository *)
 module Git_source_repository : sig
   type t = {
-    developer_connect : string option;
-        (** The Developer Connect Git repository link formatted as [projects/*/locations/*/connections/*/gitRepositoryLink/*] *)
-    url : string option;  (** Location of the Git repository. *)
+    repotype : repotype option;
+        (** At most one of [developerConnect], [url] (group [repotype]): see {!type-repotype}. *)
   }
+
+  and repotype =
+    | Developer_connect of string
+        (** [developerConnect]: The Developer Connect Git repository link formatted as [projects/*/locations/*/connections/*/gitRepositoryLink/*] *)
+    | Url of string  (** [url]: Location of the Git repository. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?developer_connect:string -> ?url:string -> unit -> t
+  val make : ?repotype:repotype -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -472,23 +476,23 @@ end
 @canonical Gcloud_run_v2.Dependency *)
 module Dependency : sig
   type t = {
-    empty : bool option;
-        (** If set to true disable all dependency fetching (ignoring the default source as well). *)
+    dep : dep option;
+        (** At most one of [empty], [gitSource] (group [dep]): see {!type-dep}. *)
     generic_artifact : Generic_artifact_dependency.t option;
         (** Represents a generic artifact as a build dependency. *)
-    git_source : Git_source_dependency.t option;
-        (** Represents a git repository as a build dependency. *)
   }
+
+  and dep =
+    | Empty of bool
+        (** [empty]: If set to true disable all dependency fetching (ignoring the default source as well). *)
+    | Git_source of Git_source_dependency.t
+        (** [gitSource]: Represents a git repository as a build dependency. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?empty:bool ->
-    ?generic_artifact:Generic_artifact_dependency.t ->
-    ?git_source:Git_source_dependency.t ->
-    unit ->
-    t
+    ?dep:dep -> ?generic_artifact:Generic_artifact_dependency.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1319,9 +1323,8 @@ end
 @canonical Gcloud_run_v2.Repo_source *)
 module Repo_source : sig
   type t = {
-    branch_name : string option;
-        (** Regex matching branches to build. The syntax of the regular expressions accepted is the syntax accepted by RE2 and described at https://github.com/google/re2/wiki/Syntax *)
-    commit_sha : string option;  (** Explicit commit SHA to build. *)
+    revision : revision option;
+        (** At most one of [branchName], [commitSha], [tagName] (group [revision]): see {!type-revision}. *)
     dir : string;
         (** Optional. Directory, relative to the source root, in which to run the build. This must be a relative path. If a step's [dir] is specified and is an absolute path, this value is ignored for that step's execution. Absent or null in a response: [""], as an empty value. *)
     invert_regex : bool;
@@ -1332,22 +1335,25 @@ module Repo_source : sig
         (** Required. Name of the Cloud Source Repository. Absent or null in a response: [""], as an empty value. *)
     substitutions : string Gcloud_runtime.String_map.t;
         (** Optional. Substitutions to use in a triggered build. Should only be used with RunBuildTrigger *)
-    tag_name : string option;
-        (** Regex matching tags to build. The syntax of the regular expressions accepted is the syntax accepted by RE2 and described at https://github.com/google/re2/wiki/Syntax *)
   }
+
+  and revision =
+    | Branch_name of string
+        (** [branchName]: Regex matching branches to build. The syntax of the regular expressions accepted is the syntax accepted by RE2 and described at https://github.com/google/re2/wiki/Syntax *)
+    | Commit_sha of string  (** [commitSha]: Explicit commit SHA to build. *)
+    | Tag_name of string
+        (** [tagName]: Regex matching tags to build. The syntax of the regular expressions accepted is the syntax accepted by RE2 and described at https://github.com/google/re2/wiki/Syntax *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?branch_name:string ->
-    ?commit_sha:string ->
+    ?revision:revision ->
     ?dir:string ->
     ?invert_regex:bool ->
     ?project_id:string ->
     ?repo_name:string ->
     ?substitutions:string Gcloud_runtime.String_map.t ->
-    ?tag_name:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1427,30 +1433,30 @@ end
 @canonical Gcloud_run_v2.Source *)
 module Source : sig
   type t = {
-    connected_repository : Connected_repository.t option;
-        (** Optional. If provided, get the source from this 2nd-gen Google Cloud Build repository resource. *)
+    source : source option;
+        (** At most one of [connectedRepository], [gitSource], [repoSource], [storageSource], [storageSourceManifest] (group [source]): see {!type-source}. *)
     developer_connect_config : Developer_connect_config.t option;
         (** If provided, get the source from this Developer Connect config. *)
-    git_source : Git_source.t option;
-        (** If provided, get the source from this Git repository. *)
-    repo_source : Repo_source.t option;
-        (** If provided, get the source from this location in a Cloud Source Repository. *)
-    storage_source : Storage_source_devtools_cloudbuild_v1.t option;
-        (** If provided, get the source from this location in Cloud Storage. *)
-    storage_source_manifest : Storage_source_manifest.t option;
-        (** If provided, get the source from this manifest in Cloud Storage. This feature is in Preview; see description {{:https://github.com/GoogleCloudPlatform/cloud-builders/tree/master/gcs-fetcher} here}. *)
   }
+
+  and source =
+    | Connected_repository of Connected_repository.t
+        (** [connectedRepository]: Optional. If provided, get the source from this 2nd-gen Google Cloud Build repository resource. *)
+    | Git_source of Git_source.t
+        (** [gitSource]: If provided, get the source from this Git repository. *)
+    | Repo_source of Repo_source.t
+        (** [repoSource]: If provided, get the source from this location in a Cloud Source Repository. *)
+    | Storage_source of Storage_source_devtools_cloudbuild_v1.t
+        (** [storageSource]: If provided, get the source from this location in Cloud Storage. *)
+    | Storage_source_manifest of Storage_source_manifest.t
+        (** [storageSourceManifest]: If provided, get the source from this manifest in Cloud Storage. This feature is in Preview; see description {{:https://github.com/GoogleCloudPlatform/cloud-builders/tree/master/gcs-fetcher} here}. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?connected_repository:Connected_repository.t ->
+    ?source:source ->
     ?developer_connect_config:Developer_connect_config.t ->
-    ?git_source:Git_source.t ->
-    ?repo_source:Repo_source.t ->
-    ?storage_source:Storage_source_devtools_cloudbuild_v1.t ->
-    ?storage_source_manifest:Storage_source_manifest.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

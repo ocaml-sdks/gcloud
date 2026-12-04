@@ -284,7 +284,11 @@ module Make (R : RUNNER) = struct
   let replication_of ?replication ?location () =
     match (replication, location) with
     | (None | Some Automatic), None ->
-        Ok (Some (V1.Replication.make ~automatic:(V1.Automatic.make ()) ()))
+        Ok
+          (Some
+             (V1.Replication.make
+                ~replication:(V1.Replication.Automatic (V1.Automatic.make ()))
+                ()))
     | Some (User_managed ls), None ->
         let replicas =
           List.map (fun location -> V1.Replica.make ~location ()) ls
@@ -292,7 +296,9 @@ module Make (R : RUNNER) = struct
         Ok
           (Some
              (V1.Replication.make
-                ~user_managed:(V1.User_managed.make ~replicas ())
+                ~replication:
+                  (V1.Replication.User_managed
+                     (V1.User_managed.make ~replicas ()))
                 ()))
     | None, Some _ -> Ok None
     | Some _, Some _ ->
@@ -300,11 +306,25 @@ module Make (R : RUNNER) = struct
           (Invalid_argument
              "Gcloud_secretmanager.create: a regional secret has no replication")
 
+  (* The secret's expiration: a oneof (V1.Secret.expiration). *)
+  let expiration_of ?ttl ?expire_time () =
+    match (ttl, expire_time) with
+    | None, None -> Ok None
+    | Some d, None -> Ok (Some (V1.Secret.Ttl d))
+    | None, Some t -> Ok (Some (V1.Secret.Expire_time t))
+    | Some _, Some _ ->
+        Error
+          (Invalid_argument
+             "Gcloud_secretmanager.create: ttl and expire_time are exclusive")
+
   let create ?project ?location ?replication ?(labels = []) ?ttl ?expire_time
       client id =
-    match replication_of ?replication ?location () with
-    | Error e -> R.fail e
-    | Ok replication ->
+    match
+      ( replication_of ?replication ?location (),
+        expiration_of ?ttl ?expire_time () )
+    with
+    | Error e, _ | _, Error e -> R.fail e
+    | Ok replication, Ok expiration ->
         let* parent, id =
           match split_secret id with
           | Some pi -> R.return pi
@@ -313,8 +333,7 @@ module Make (R : RUNNER) = struct
               R.return (parent, id)
         in
         let body =
-          V1.Secret.make ?replication ~labels:(string_map labels) ?ttl
-            ?expire_time ()
+          V1.Secret.make ?replication ~labels:(string_map labels) ?expiration ()
         in
         run client (Secrets.create ~parent ~secret_id:id ~body ())
 

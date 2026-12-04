@@ -548,24 +548,27 @@ module Log_entry = struct
     error_groups : Log_error_group.t list option;
     http_request : Http_request.t option;
     insert_id : string;
-    json_payload : Jsont.json Gcloud_runtime.String_map.t option;
+    payload : payload option;
     labels : string Gcloud_runtime.String_map.t;
     log_name : string;
     metadata : Monitored_resource_metadata.t option;
     operation : Log_entry_operation.t option;
     otel : Jsont.json Gcloud_runtime.String_map.t option;
-    proto_payload : Jsont.json Gcloud_runtime.String_map.t option;
     receive_timestamp : Ptime.t option;
     resource : Monitored_resource.t option;
     severity : Log_entry_severity.t;
     source_location : Log_entry_source_location.t option;
     span_id : string;
     split : Log_split.t option;
-    text_payload : string option;
     timestamp : Ptime.t option;
     trace : string;
     trace_sampled : bool;
   }
+
+  and payload =
+    | Json_payload of Jsont.json Gcloud_runtime.String_map.t
+    | Proto_payload of Jsont.json Gcloud_runtime.String_map.t
+    | Text_payload of string
 
   let jsont =
     Jsont.Object.map ~kind:"Log_entry"
@@ -601,20 +604,24 @@ module Log_entry = struct
           error_groups;
           http_request;
           insert_id;
-          json_payload;
+          payload =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Json_payload v) json_payload;
+                Stdlib.Option.map (fun v -> Proto_payload v) proto_payload;
+                Stdlib.Option.map (fun v -> Text_payload v) text_payload;
+              ];
           labels;
           log_name;
           metadata;
           operation;
           otel;
-          proto_payload;
           receive_timestamp;
           resource;
           severity;
           source_location;
           span_id;
           split;
-          text_payload;
           timestamp;
           trace;
           trace_sampled;
@@ -643,7 +650,10 @@ module Log_entry = struct
     |> Jsont.Object.mem "jsonPayload"
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.json_payload)
+         ~enc:(fun (r : t) ->
+           match r.payload with
+           | Stdlib.Option.Some (Json_payload v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "labels"
          (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
             (Jsont.Object.as_string_map Jsont.string))
@@ -669,7 +679,10 @@ module Log_entry = struct
     |> Jsont.Object.mem "protoPayload"
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.proto_payload)
+         ~enc:(fun (r : t) ->
+           match r.payload with
+           | Stdlib.Option.Some (Proto_payload v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "receiveTimestamp"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -697,7 +710,10 @@ module Log_entry = struct
          ~enc:(fun (r : t) -> r.split)
     |> Jsont.Object.mem "textPayload" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_payload)
+         ~enc:(fun (r : t) ->
+           match r.payload with
+           | Stdlib.Option.Some (Text_payload v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "timestamp"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -715,12 +731,11 @@ module Log_entry = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?apphub ?apphub_destination ?apphub_source ?error_groups
-      ?http_request ?(insert_id = "") ?json_payload
+      ?http_request ?(insert_id = "") ?payload
       ?(labels = Gcloud_runtime.String_map.empty) ?(log_name = "") ?metadata
-      ?operation ?otel ?proto_payload ?receive_timestamp ?resource
+      ?operation ?otel ?receive_timestamp ?resource
       ?(severity = Log_entry_severity.DEFAULT) ?source_location ?(span_id = "")
-      ?split ?text_payload ?timestamp ?(trace = "") ?(trace_sampled = false) ()
-      =
+      ?split ?timestamp ?(trace = "") ?(trace_sampled = false) () =
     {
       apphub;
       apphub_destination;
@@ -728,20 +743,18 @@ module Log_entry = struct
       error_groups;
       http_request;
       insert_id;
-      json_payload;
+      payload;
       labels;
       log_name;
       metadata;
       operation;
       otel;
-      proto_payload;
       receive_timestamp;
       resource;
       severity;
       source_location;
       span_id;
       split;
-      text_payload;
       timestamp;
       trace;
       trace_sampled;

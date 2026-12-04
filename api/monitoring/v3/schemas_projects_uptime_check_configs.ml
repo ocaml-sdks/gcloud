@@ -213,24 +213,39 @@ module Response_status_code_status_class = struct
 end
 
 module Response_status_code = struct
-  type t = {
-    status_class : Response_status_code_status_class.t option;
-    status_value : int option;
-  }
+  type t = { status_code : status_code option }
+
+  and status_code =
+    | Status_class of Response_status_code_status_class.t
+    | Status_value of int
 
   let jsont =
     Jsont.Object.map ~kind:"Response_status_code"
-      (fun status_class status_value -> { status_class; status_value })
+      (fun status_class status_value ->
+        {
+          status_code =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Status_class v) status_class;
+                Stdlib.Option.map (fun v -> Status_value v) status_value;
+              ];
+        })
     |> Jsont.Object.mem "statusClass"
          (Jsont.option Response_status_code_status_class.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_class)
+         ~enc:(fun (r : t) ->
+           match r.status_code with
+           | Stdlib.Option.Some (Status_class v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "statusValue" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_value)
+         ~enc:(fun (r : t) ->
+           match r.status_code with
+           | Stdlib.Option.Some (Status_value v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?status_class ?status_value () = { status_class; status_value }
+  let make ?status_code () = { status_code }
 end
 
 module Http_check_content_type = struct
@@ -712,20 +727,26 @@ module Uptime_check_config = struct
     content_matchers : Content_matcher.t list;
     disabled : bool option;
     display_name : string;
-    http_check : Http_check.t option;
+    check_request_type : check_request_type option;
     internal_checkers : Internal_checker.t list;
     is_internal : bool;
     log_check_failures : bool option;
-    monitored_resource : Schemas_6073d4c7.Monitored_resource.t option;
+    resource : resource option;
     name : string;
     period : Ptime.Span.t option;
-    resource_group : Resource_group.t option;
     selected_regions : Uptime_check_config_selected_regions_item.t list;
-    synthetic_monitor : Synthetic_monitor_target.t option;
-    tcp_check : Tcp_check.t option;
     timeout : Ptime.Span.t option;
     user_labels : string Gcloud_runtime.String_map.t;
   }
+
+  and check_request_type =
+    | Http_check of Http_check.t
+    | Tcp_check of Tcp_check.t
+
+  and resource =
+    | Monitored_resource of Schemas_6073d4c7.Monitored_resource.t
+    | Resource_group of Resource_group.t
+    | Synthetic_monitor of Synthetic_monitor_target.t
 
   let jsont =
     Jsont.Object.map ~kind:"Uptime_check_config"
@@ -753,17 +774,29 @@ module Uptime_check_config = struct
           content_matchers;
           disabled;
           display_name;
-          http_check;
+          check_request_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Http_check v) http_check;
+                Stdlib.Option.map (fun v -> Tcp_check v) tcp_check;
+              ];
           internal_checkers;
           is_internal;
           log_check_failures;
-          monitored_resource;
+          resource =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Monitored_resource v)
+                  monitored_resource;
+                Stdlib.Option.map (fun v -> Resource_group v) resource_group;
+                Stdlib.Option.map
+                  (fun v -> Synthetic_monitor v)
+                  synthetic_monitor;
+              ];
           name;
           period;
-          resource_group;
           selected_regions;
-          synthetic_monitor;
-          tcp_check;
           timeout;
           user_labels;
         })
@@ -790,7 +823,10 @@ module Uptime_check_config = struct
          ~enc:(fun (r : t) -> r.display_name)
     |> Jsont.Object.mem "httpCheck" (Jsont.option Http_check.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_check)
+         ~enc:(fun (r : t) ->
+           match r.check_request_type with
+           | Stdlib.Option.Some (Http_check v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "internalCheckers"
          (Gcloud_runtime.lenient [] (Jsont.list Internal_checker.jsont))
          ~dec_absent:[]
@@ -807,7 +843,10 @@ module Uptime_check_config = struct
     |> Jsont.Object.mem "monitoredResource"
          (Jsont.option Schemas_6073d4c7.Monitored_resource.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.monitored_resource)
+         ~enc:(fun (r : t) ->
+           match r.resource with
+           | Stdlib.Option.Some (Monitored_resource v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "name"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -819,7 +858,10 @@ module Uptime_check_config = struct
          ~enc:(fun (r : t) -> r.period)
     |> Jsont.Object.mem "resourceGroup" (Jsont.option Resource_group.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_group)
+         ~enc:(fun (r : t) ->
+           match r.resource with
+           | Stdlib.Option.Some (Resource_group v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "selectedRegions"
          (Gcloud_runtime.lenient []
             (Jsont.list Uptime_check_config_selected_regions_item.jsont))
@@ -829,10 +871,16 @@ module Uptime_check_config = struct
     |> Jsont.Object.mem "syntheticMonitor"
          (Jsont.option Synthetic_monitor_target.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.synthetic_monitor)
+         ~enc:(fun (r : t) ->
+           match r.resource with
+           | Stdlib.Option.Some (Synthetic_monitor v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "tcpCheck" (Jsont.option Tcp_check.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tcp_check)
+         ~enc:(fun (r : t) ->
+           match r.check_request_type with
+           | Stdlib.Option.Some (Tcp_check v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "timeout"
          (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -848,27 +896,24 @@ module Uptime_check_config = struct
   let make
       ?(checker_type =
         Uptime_check_config_checker_type.CHECKER_TYPE_UNSPECIFIED)
-      ?(content_matchers = []) ?disabled ?(display_name = "") ?http_check
-      ?(internal_checkers = []) ?(is_internal = false) ?log_check_failures
-      ?monitored_resource ?(name = "") ?period ?resource_group
-      ?(selected_regions = []) ?synthetic_monitor ?tcp_check ?timeout
+      ?(content_matchers = []) ?disabled ?(display_name = "")
+      ?check_request_type ?(internal_checkers = []) ?(is_internal = false)
+      ?log_check_failures ?resource ?(name = "") ?period
+      ?(selected_regions = []) ?timeout
       ?(user_labels = Gcloud_runtime.String_map.empty) () =
     {
       checker_type;
       content_matchers;
       disabled;
       display_name;
-      http_check;
+      check_request_type;
       internal_checkers;
       is_internal;
       log_check_failures;
-      monitored_resource;
+      resource;
       name;
       period;
-      resource_group;
       selected_regions;
-      synthetic_monitor;
-      tcp_check;
       timeout;
       user_labels;
     }

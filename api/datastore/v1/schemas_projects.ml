@@ -57,16 +57,21 @@ module Sum = struct
 end
 
 module Aggregation = struct
-  type t = {
-    alias : string;
-    avg : Avg.t option;
-    count : Count.t option;
-    sum : Sum.t option;
-  }
+  type t = { alias : string; operator : operator option }
+  and operator = Avg of Avg.t | Count of Count.t | Sum of Sum.t
 
   let jsont =
     Jsont.Object.map ~kind:"Aggregation" (fun alias avg count sum ->
-        { alias; avg; count; sum })
+        {
+          alias;
+          operator =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Avg v) avg;
+                Stdlib.Option.map (fun v -> Count v) count;
+                Stdlib.Option.map (fun v -> Sum v) sum;
+              ];
+        })
     |> Jsont.Object.mem "alias"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -74,16 +79,25 @@ module Aggregation = struct
          ~enc:(fun (r : t) -> r.alias)
     |> Jsont.Object.mem "avg" (Jsont.option Avg.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.avg)
+         ~enc:(fun (r : t) ->
+           match r.operator with
+           | Stdlib.Option.Some (Avg v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "count" (Jsont.option Count.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.count)
+         ~enc:(fun (r : t) ->
+           match r.operator with
+           | Stdlib.Option.Some (Count v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "sum" (Jsont.option Sum.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sum)
+         ~enc:(fun (r : t) ->
+           match r.operator with
+           | Stdlib.Option.Some (Sum v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(alias = "") ?avg ?count ?sum () = { alias; avg; count; sum }
+  let make ?(alias = "") ?operator () = { alias; operator }
 end
 
 module Composite_filter_op = struct
@@ -180,14 +194,26 @@ module Partition_id = struct
 end
 
 module Path_element = struct
-  type t = { id : int64 option; kind : string; name : string option }
+  type t = { id_type : id_type option; kind : string }
+  and id_type = Id of int64 | Name of string
 
   let jsont =
     Jsont.Object.map ~kind:"Path_element" (fun id kind name ->
-        { id; kind; name })
+        {
+          id_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Id v) id;
+                Stdlib.Option.map (fun v -> Name v) name;
+              ];
+          kind;
+        })
     |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
+         ~enc:(fun (r : t) ->
+           match r.id_type with
+           | Stdlib.Option.Some (Id v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "kind"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -195,10 +221,13 @@ module Path_element = struct
          ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
+         ~enc:(fun (r : t) ->
+           match r.id_type with
+           | Stdlib.Option.Some (Name v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?id ?(kind = "") ?name () = { id; kind; name }
+  let make ?id_type ?(kind = "") () = { id_type; kind }
 end
 
 module Key = struct
@@ -290,38 +319,44 @@ end
 
 and Value_rec : sig
   type t = {
-    array_value : Array_value_rec.t option;
-    blob_value : string option;
-    boolean_value : bool option;
-    double_value : float option;
-    entity_value : Entity_rec.t option;
+    value_type : value_type option;
     exclude_from_indexes : bool;
-    geo_point_value : Lat_lng.t option;
-    integer_value : int64 option;
-    key_value : Key.t option;
     meaning : int;
-    null_value : string option;
-    string_value : string option;
-    timestamp_value : Ptime.t option;
   }
+
+  and value_type =
+    | Array_value of Array_value_rec.t
+    | Blob_value of string
+    | Boolean_value of bool
+    | Double_value of float
+    | Entity_value of Entity_rec.t
+    | Geo_point_value of Lat_lng.t
+    | Integer_value of int64
+    | Key_value of Key.t
+    | Null_value
+    | String_value of string
+    | Timestamp_value of Ptime.t
 
   val self : t Jsont.t Lazy.t
 end = struct
   type t = {
-    array_value : Array_value_rec.t option;
-    blob_value : string option;
-    boolean_value : bool option;
-    double_value : float option;
-    entity_value : Entity_rec.t option;
+    value_type : value_type option;
     exclude_from_indexes : bool;
-    geo_point_value : Lat_lng.t option;
-    integer_value : int64 option;
-    key_value : Key.t option;
     meaning : int;
-    null_value : string option;
-    string_value : string option;
-    timestamp_value : Ptime.t option;
   }
+
+  and value_type =
+    | Array_value of Array_value_rec.t
+    | Blob_value of string
+    | Boolean_value of bool
+    | Double_value of float
+    | Entity_value of Entity_rec.t
+    | Geo_point_value of Lat_lng.t
+    | Integer_value of int64
+    | Key_value of Key.t
+    | Null_value
+    | String_value of string
+    | Timestamp_value of Ptime.t
 
   let self =
     lazy
@@ -342,37 +377,60 @@ end = struct
            timestamp_value
          ->
            {
-             array_value;
-             blob_value;
-             boolean_value;
-             double_value;
-             entity_value;
+             value_type =
+               Stdlib.List.find_map Stdlib.Fun.id
+                 [
+                   Stdlib.Option.map (fun v -> Array_value v) array_value;
+                   Stdlib.Option.map (fun v -> Blob_value v) blob_value;
+                   Stdlib.Option.map (fun v -> Boolean_value v) boolean_value;
+                   Stdlib.Option.map (fun v -> Double_value v) double_value;
+                   Stdlib.Option.map (fun v -> Entity_value v) entity_value;
+                   Stdlib.Option.map
+                     (fun v -> Geo_point_value v)
+                     geo_point_value;
+                   Stdlib.Option.map (fun v -> Integer_value v) integer_value;
+                   Stdlib.Option.map (fun v -> Key_value v) key_value;
+                   Stdlib.Option.map (fun () -> Null_value) null_value;
+                   Stdlib.Option.map (fun v -> String_value v) string_value;
+                   Stdlib.Option.map
+                     (fun v -> Timestamp_value v)
+                     timestamp_value;
+                 ];
              exclude_from_indexes;
-             geo_point_value;
-             integer_value;
-             key_value;
              meaning;
-             null_value;
-             string_value;
-             timestamp_value;
            })
       |> Jsont.Object.mem "arrayValue"
            (Jsont.option (Jsont.rec' Array_value_rec.self))
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.array_value)
+           ~enc:(fun (r : t) ->
+             match r.value_type with
+             | Stdlib.Option.Some (Array_value v) -> Stdlib.Option.Some v
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.mem "blobValue" (Jsont.option Gcloud_runtime.base64)
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.blob_value)
+           ~enc:(fun (r : t) ->
+             match r.value_type with
+             | Stdlib.Option.Some (Blob_value v) -> Stdlib.Option.Some v
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.mem "booleanValue" (Jsont.option Jsont.bool)
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.boolean_value)
+           ~enc:(fun (r : t) ->
+             match r.value_type with
+             | Stdlib.Option.Some (Boolean_value v) -> Stdlib.Option.Some v
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.mem "doubleValue" (Jsont.option Jsont.number)
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.double_value)
+           ~enc:(fun (r : t) ->
+             match r.value_type with
+             | Stdlib.Option.Some (Double_value v) -> Stdlib.Option.Some v
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.mem "entityValue"
            (Jsont.option (Jsont.rec' Entity_rec.self))
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.entity_value)
+           ~enc:(fun (r : t) ->
+             match r.value_type with
+             | Stdlib.Option.Some (Entity_value v) -> Stdlib.Option.Some v
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.mem "excludeFromIndexes"
            (Gcloud_runtime.lenient false Jsont.bool)
            ~dec_absent:false
@@ -380,29 +438,53 @@ end = struct
            ~enc:(fun (r : t) -> r.exclude_from_indexes)
       |> Jsont.Object.mem "geoPointValue" (Jsont.option Lat_lng.jsont)
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.geo_point_value)
+           ~enc:(fun (r : t) ->
+             match r.value_type with
+             | Stdlib.Option.Some (Geo_point_value v) -> Stdlib.Option.Some v
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.mem "integerValue"
            (Jsont.option Gcloud_runtime.int64_string)
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.integer_value)
+           ~enc:(fun (r : t) ->
+             match r.value_type with
+             | Stdlib.Option.Some (Integer_value v) -> Stdlib.Option.Some v
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.mem "keyValue" (Jsont.option Key.jsont)
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.key_value)
+           ~enc:(fun (r : t) ->
+             match r.value_type with
+             | Stdlib.Option.Some (Key_value v) -> Stdlib.Option.Some v
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.mem "meaning"
            (Gcloud_runtime.lenient 0 Jsont.int)
            ~dec_absent:0
            ~enc_omit:(fun v -> v = 0)
            ~enc:(fun (r : t) -> r.meaning)
-      |> Jsont.Object.mem "nullValue" (Jsont.option Jsont.string)
+      |> Jsont.Object.mem "nullValue"
+           (Jsont.any ~kind:"null"
+              ~dec_null:(Jsont.null (Stdlib.Option.Some ()))
+              ~dec_string:
+                (Jsont.map ~dec:(fun _ -> Stdlib.Option.Some ()) Jsont.string)
+              ~enc:(fun _ -> Jsont.null (Stdlib.Option.Some ()))
+              ())
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.null_value)
+           ~enc:(fun (r : t) ->
+             match r.value_type with
+             | Stdlib.Option.Some Null_value -> Stdlib.Option.Some ()
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.mem "stringValue" (Jsont.option Jsont.string)
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.string_value)
+           ~enc:(fun (r : t) ->
+             match r.value_type with
+             | Stdlib.Option.Some (String_value v) -> Stdlib.Option.Some v
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.mem "timestampValue"
            (Gcloud_runtime.optional Gcloud_runtime.date_time)
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.timestamp_value)
+           ~enc:(fun (r : t) ->
+             match r.value_type with
+             | Stdlib.Option.Some (Timestamp_value v) -> Stdlib.Option.Some v
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 end
 
@@ -427,24 +509,8 @@ module Value = struct
 
   let jsont = Lazy.force self
 
-  let make ?array_value ?blob_value ?boolean_value ?double_value ?entity_value
-      ?(exclude_from_indexes = false) ?geo_point_value ?integer_value ?key_value
-      ?(meaning = 0) ?null_value ?string_value ?timestamp_value () =
-    {
-      array_value;
-      blob_value;
-      boolean_value;
-      double_value;
-      entity_value;
-      exclude_from_indexes;
-      geo_point_value;
-      integer_value;
-      key_value;
-      meaning;
-      null_value;
-      string_value;
-      timestamp_value;
-    }
+  let make ?value_type ?(exclude_from_indexes = false) ?(meaning = 0) () =
+    { value_type; exclude_from_indexes; meaning }
 end
 
 module Property_filter = struct
@@ -501,29 +567,48 @@ end = struct
 end
 
 and Filter_rec : sig
-  type t = {
-    composite_filter : Composite_filter_rec.t option;
-    property_filter : Property_filter.t option;
-  }
+  type t = { filter_type : filter_type option }
+
+  and filter_type =
+    | Composite_filter of Composite_filter_rec.t
+    | Property_filter of Property_filter.t
 
   val self : t Jsont.t Lazy.t
 end = struct
-  type t = {
-    composite_filter : Composite_filter_rec.t option;
-    property_filter : Property_filter.t option;
-  }
+  type t = { filter_type : filter_type option }
+
+  and filter_type =
+    | Composite_filter of Composite_filter_rec.t
+    | Property_filter of Property_filter.t
 
   let self =
     lazy
       (Jsont.Object.map ~kind:"Filter" (fun composite_filter property_filter ->
-           { composite_filter; property_filter })
+           {
+             filter_type =
+               Stdlib.List.find_map Stdlib.Fun.id
+                 [
+                   Stdlib.Option.map
+                     (fun v -> Composite_filter v)
+                     composite_filter;
+                   Stdlib.Option.map
+                     (fun v -> Property_filter v)
+                     property_filter;
+                 ];
+           })
       |> Jsont.Object.mem "compositeFilter"
            (Jsont.option (Jsont.rec' Composite_filter_rec.self))
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.composite_filter)
+           ~enc:(fun (r : t) ->
+             match r.filter_type with
+             | Stdlib.Option.Some (Composite_filter v) -> Stdlib.Option.Some v
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.mem "propertyFilter" (Jsont.option Property_filter.jsont)
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.property_filter)
+           ~enc:(fun (r : t) ->
+             match r.filter_type with
+             | Stdlib.Option.Some (Property_filter v) -> Stdlib.Option.Some v
+             | _ -> Stdlib.Option.None)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 end
 
@@ -540,9 +625,7 @@ module Filter = struct
   include Filter_rec
 
   let jsont = Lazy.force self
-
-  let make ?composite_filter ?property_filter () =
-    { composite_filter; property_filter }
+  let make ?filter_type () = { filter_type }
 end
 
 module Find_nearest_distance_measure = struct
@@ -1017,20 +1100,34 @@ module Read_write = struct
 end
 
 module Transaction_options = struct
-  type t = { read_only : Read_only.t option; read_write : Read_write.t option }
+  type t = { mode : mode option }
+  and mode = Read_only of Read_only.t | Read_write of Read_write.t
 
   let jsont =
     Jsont.Object.map ~kind:"Transaction_options" (fun read_only read_write ->
-        { read_only; read_write })
+        {
+          mode =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Read_only v) read_only;
+                Stdlib.Option.map (fun v -> Read_write v) read_write;
+              ];
+        })
     |> Jsont.Object.mem "readOnly" (Jsont.option Read_only.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
+         ~enc:(fun (r : t) ->
+           match r.mode with
+           | Stdlib.Option.Some (Read_only v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "readWrite" (Jsont.option Read_write.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_write)
+         ~enc:(fun (r : t) ->
+           match r.mode with
+           | Stdlib.Option.Some (Read_write v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?read_only ?read_write () = { read_only; read_write }
+  let make ?mode () = { mode }
 end
 
 module Begin_transaction_request = struct
@@ -1156,15 +1253,15 @@ module Property_transform_set_to_server_value = struct
 end
 
 module Property_transform = struct
-  type t = {
-    append_missing_elements : Array_value.t option;
-    increment : Value.t option;
-    maximum : Value.t option;
-    minimum : Value.t option;
-    property : string;
-    remove_all_from_array : Array_value.t option;
-    set_to_server_value : Property_transform_set_to_server_value.t option;
-  }
+  type t = { transform_type : transform_type option; property : string }
+
+  and transform_type =
+    | Append_missing_elements of Array_value.t
+    | Increment of Value.t
+    | Maximum of Value.t
+    | Minimum of Value.t
+    | Remove_all_from_array of Array_value.t
+    | Set_to_server_value of Property_transform_set_to_server_value.t
 
   let jsont =
     Jsont.Object.map ~kind:"Property_transform"
@@ -1178,26 +1275,49 @@ module Property_transform = struct
         set_to_server_value
       ->
         {
-          append_missing_elements;
-          increment;
-          maximum;
-          minimum;
+          transform_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Append_missing_elements v)
+                  append_missing_elements;
+                Stdlib.Option.map (fun v -> Increment v) increment;
+                Stdlib.Option.map (fun v -> Maximum v) maximum;
+                Stdlib.Option.map (fun v -> Minimum v) minimum;
+                Stdlib.Option.map
+                  (fun v -> Remove_all_from_array v)
+                  remove_all_from_array;
+                Stdlib.Option.map
+                  (fun v -> Set_to_server_value v)
+                  set_to_server_value;
+              ];
           property;
-          remove_all_from_array;
-          set_to_server_value;
         })
     |> Jsont.Object.mem "appendMissingElements" (Jsont.option Array_value.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.append_missing_elements)
+         ~enc:(fun (r : t) ->
+           match r.transform_type with
+           | Stdlib.Option.Some (Append_missing_elements v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "increment" (Jsont.option Value.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.increment)
+         ~enc:(fun (r : t) ->
+           match r.transform_type with
+           | Stdlib.Option.Some (Increment v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "maximum" (Jsont.option Value.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maximum)
+         ~enc:(fun (r : t) ->
+           match r.transform_type with
+           | Stdlib.Option.Some (Maximum v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "minimum" (Jsont.option Value.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minimum)
+         ~enc:(fun (r : t) ->
+           match r.transform_type with
+           | Stdlib.Option.Some (Minimum v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "property"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -1205,38 +1325,41 @@ module Property_transform = struct
          ~enc:(fun (r : t) -> r.property)
     |> Jsont.Object.mem "removeAllFromArray" (Jsont.option Array_value.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.remove_all_from_array)
+         ~enc:(fun (r : t) ->
+           match r.transform_type with
+           | Stdlib.Option.Some (Remove_all_from_array v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "setToServerValue"
          (Jsont.option Property_transform_set_to_server_value.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.set_to_server_value)
+         ~enc:(fun (r : t) ->
+           match r.transform_type with
+           | Stdlib.Option.Some (Set_to_server_value v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?append_missing_elements ?increment ?maximum ?minimum
-      ?(property = "") ?remove_all_from_array ?set_to_server_value () =
-    {
-      append_missing_elements;
-      increment;
-      maximum;
-      minimum;
-      property;
-      remove_all_from_array;
-      set_to_server_value;
-    }
+  let make ?transform_type ?(property = "") () = { transform_type; property }
 end
 
 module Mutation = struct
   type t = {
-    base_version : int64 option;
+    conflict_detection_strategy : conflict_detection_strategy option;
     conflict_resolution_strategy : Mutation_conflict_resolution_strategy.t;
-    delete : Key.t option;
-    insert : Entity.t option;
+    operation : operation option;
     property_mask : Property_mask.t option;
     property_transforms : Property_transform.t list;
-    update : Entity.t option;
-    update_time : Ptime.t option;
-    upsert : Entity.t option;
   }
+
+  and conflict_detection_strategy =
+    | Base_version of int64
+    | Update_time of Ptime.t
+
+  and operation =
+    | Delete of Key.t
+    | Insert of Entity.t
+    | Update of Entity.t
+    | Upsert of Entity.t
 
   let jsont =
     Jsont.Object.map ~kind:"Mutation"
@@ -1252,19 +1375,30 @@ module Mutation = struct
         upsert
       ->
         {
-          base_version;
+          conflict_detection_strategy =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Base_version v) base_version;
+                Stdlib.Option.map (fun v -> Update_time v) update_time;
+              ];
           conflict_resolution_strategy;
-          delete;
-          insert;
+          operation =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Delete v) delete;
+                Stdlib.Option.map (fun v -> Insert v) insert;
+                Stdlib.Option.map (fun v -> Update v) update;
+                Stdlib.Option.map (fun v -> Upsert v) upsert;
+              ];
           property_mask;
           property_transforms;
-          update;
-          update_time;
-          upsert;
         })
     |> Jsont.Object.mem "baseVersion" (Jsont.option Gcloud_runtime.int64_string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_version)
+         ~enc:(fun (r : t) ->
+           match r.conflict_detection_strategy with
+           | Stdlib.Option.Some (Base_version v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "conflictResolutionStrategy"
          (Gcloud_runtime.lenient
             Mutation_conflict_resolution_strategy.STRATEGY_UNSPECIFIED
@@ -1275,10 +1409,16 @@ module Mutation = struct
          ~enc:(fun (r : t) -> r.conflict_resolution_strategy)
     |> Jsont.Object.mem "delete" (Jsont.option Key.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete)
+         ~enc:(fun (r : t) ->
+           match r.operation with
+           | Stdlib.Option.Some (Delete v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "insert" (Jsont.option Entity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.insert)
+         ~enc:(fun (r : t) ->
+           match r.operation with
+           | Stdlib.Option.Some (Insert v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "propertyMask" (Jsont.option Property_mask.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.property_mask)
@@ -1289,31 +1429,35 @@ module Mutation = struct
          ~enc:(fun (r : t) -> r.property_transforms)
     |> Jsont.Object.mem "update" (Jsont.option Entity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update)
+         ~enc:(fun (r : t) ->
+           match r.operation with
+           | Stdlib.Option.Some (Update v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "updateTime"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
+         ~enc:(fun (r : t) ->
+           match r.conflict_detection_strategy with
+           | Stdlib.Option.Some (Update_time v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "upsert" (Jsont.option Entity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.upsert)
+         ~enc:(fun (r : t) ->
+           match r.operation with
+           | Stdlib.Option.Some (Upsert v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?base_version
+  let make ?conflict_detection_strategy
       ?(conflict_resolution_strategy =
-        Mutation_conflict_resolution_strategy.STRATEGY_UNSPECIFIED) ?delete
-      ?insert ?property_mask ?(property_transforms = []) ?update ?update_time
-      ?upsert () =
+        Mutation_conflict_resolution_strategy.STRATEGY_UNSPECIFIED) ?operation
+      ?property_mask ?(property_transforms = []) () =
     {
-      base_version;
+      conflict_detection_strategy;
       conflict_resolution_strategy;
-      delete;
-      insert;
+      operation;
       property_mask;
       property_transforms;
-      update;
-      update_time;
-      upsert;
     }
 end
 
@@ -1323,9 +1467,12 @@ module Commit_request = struct
     mode : Commit_request_mode.t;
     mutations : Mutation.t list;
     request_options : Request_options.t option;
-    single_use_transaction : Transaction_options.t option;
-    transaction : string option;
+    transaction_selector : transaction_selector option;
   }
+
+  and transaction_selector =
+    | Single_use_transaction of Transaction_options.t
+    | Transaction of string
 
   let jsont =
     Jsont.Object.map ~kind:"Commit_request"
@@ -1342,8 +1489,14 @@ module Commit_request = struct
           mode;
           mutations;
           request_options;
-          single_use_transaction;
-          transaction;
+          transaction_selector =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Single_use_transaction v)
+                  single_use_transaction;
+                Stdlib.Option.map (fun v -> Transaction v) transaction;
+              ];
         })
     |> Jsont.Object.mem "databaseId"
          (Gcloud_runtime.lenient "" Jsont.string)
@@ -1367,23 +1520,22 @@ module Commit_request = struct
     |> Jsont.Object.mem "singleUseTransaction"
          (Jsont.option Transaction_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.single_use_transaction)
+         ~enc:(fun (r : t) ->
+           match r.transaction_selector with
+           | Stdlib.Option.Some (Single_use_transaction v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "transaction" (Jsont.option Gcloud_runtime.base64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transaction)
+         ~enc:(fun (r : t) ->
+           match r.transaction_selector with
+           | Stdlib.Option.Some (Transaction v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?(database_id = "") ?(mode = Commit_request_mode.MODE_UNSPECIFIED)
-      ?(mutations = []) ?request_options ?single_use_transaction ?transaction ()
-      =
-    {
-      database_id;
-      mode;
-      mutations;
-      request_options;
-      single_use_transaction;
-      transaction;
-    }
+      ?(mutations = []) ?request_options ?transaction_selector () =
+    { database_id; mode; mutations; request_options; transaction_selector }
 end
 
 module Mutation_result = struct
@@ -1715,20 +1867,34 @@ module Import_entities_request = struct
 end
 
 module Gql_query_parameter = struct
-  type t = { cursor : string option; value : Value.t option }
+  type t = { parameter_type : parameter_type option }
+  and parameter_type = Cursor of string | Value of Value.t
 
   let jsont =
     Jsont.Object.map ~kind:"Gql_query_parameter" (fun cursor value ->
-        { cursor; value })
+        {
+          parameter_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Cursor v) cursor;
+                Stdlib.Option.map (fun v -> Value v) value;
+              ];
+        })
     |> Jsont.Object.mem "cursor" (Jsont.option Gcloud_runtime.base64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cursor)
+         ~enc:(fun (r : t) ->
+           match r.parameter_type with
+           | Stdlib.Option.Some (Cursor v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "value" (Jsont.option Value.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
+         ~enc:(fun (r : t) ->
+           match r.parameter_type with
+           | Stdlib.Option.Some (Value v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cursor ?value () = { cursor; value }
+  let make ?parameter_type () = { parameter_type }
 end
 
 module Gql_query = struct
@@ -1793,36 +1959,57 @@ module Read_options_read_consistency = struct
 end
 
 module Read_options = struct
-  type t = {
-    new_transaction : Transaction_options.t option;
-    read_consistency : Read_options_read_consistency.t option;
-    read_time : Ptime.t option;
-    transaction : string option;
-  }
+  type t = { consistency_type : consistency_type option }
+
+  and consistency_type =
+    | New_transaction of Transaction_options.t
+    | Read_consistency of Read_options_read_consistency.t
+    | Read_time of Ptime.t
+    | Transaction of string
 
   let jsont =
     Jsont.Object.map ~kind:"Read_options"
       (fun new_transaction read_consistency read_time transaction ->
-        { new_transaction; read_consistency; read_time; transaction })
+        {
+          consistency_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> New_transaction v) new_transaction;
+                Stdlib.Option.map (fun v -> Read_consistency v) read_consistency;
+                Stdlib.Option.map (fun v -> Read_time v) read_time;
+                Stdlib.Option.map (fun v -> Transaction v) transaction;
+              ];
+        })
     |> Jsont.Object.mem "newTransaction"
          (Jsont.option Transaction_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.new_transaction)
+         ~enc:(fun (r : t) ->
+           match r.consistency_type with
+           | Stdlib.Option.Some (New_transaction v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "readConsistency"
          (Jsont.option Read_options_read_consistency.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_consistency)
+         ~enc:(fun (r : t) ->
+           match r.consistency_type with
+           | Stdlib.Option.Some (Read_consistency v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "readTime"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_time)
+         ~enc:(fun (r : t) ->
+           match r.consistency_type with
+           | Stdlib.Option.Some (Read_time v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "transaction" (Jsont.option Gcloud_runtime.base64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transaction)
+         ~enc:(fun (r : t) ->
+           match r.consistency_type with
+           | Stdlib.Option.Some (Transaction v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?new_transaction ?read_consistency ?read_time ?transaction () =
-    { new_transaction; read_consistency; read_time; transaction }
+  let make ?consistency_type () = { consistency_type }
 end
 
 module Lookup_request = struct
@@ -2142,14 +2329,17 @@ end
 
 module Run_aggregation_query_request = struct
   type t = {
-    aggregation_query : Aggregation_query.t option;
+    query_type : query_type option;
     database_id : string;
     explain_options : Explain_options.t option;
-    gql_query : Gql_query.t option;
     partition_id : Partition_id.t option;
     read_options : Read_options.t option;
     request_options : Request_options.t option;
   }
+
+  and query_type =
+    | Aggregation_query of Aggregation_query.t
+    | Gql_query of Gql_query.t
 
   let jsont =
     Jsont.Object.map ~kind:"Run_aggregation_query_request"
@@ -2163,10 +2353,16 @@ module Run_aggregation_query_request = struct
         request_options
       ->
         {
-          aggregation_query;
+          query_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Aggregation_query v)
+                  aggregation_query;
+                Stdlib.Option.map (fun v -> Gql_query v) gql_query;
+              ];
           database_id;
           explain_options;
-          gql_query;
           partition_id;
           read_options;
           request_options;
@@ -2174,7 +2370,10 @@ module Run_aggregation_query_request = struct
     |> Jsont.Object.mem "aggregationQuery"
          (Jsont.option Aggregation_query.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aggregation_query)
+         ~enc:(fun (r : t) ->
+           match r.query_type with
+           | Stdlib.Option.Some (Aggregation_query v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "databaseId"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -2185,7 +2384,10 @@ module Run_aggregation_query_request = struct
          ~enc:(fun (r : t) -> r.explain_options)
     |> Jsont.Object.mem "gqlQuery" (Jsont.option Gql_query.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gql_query)
+         ~enc:(fun (r : t) ->
+           match r.query_type with
+           | Stdlib.Option.Some (Gql_query v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "partitionId" (Jsont.option Partition_id.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.partition_id)
@@ -2197,13 +2399,12 @@ module Run_aggregation_query_request = struct
          ~enc:(fun (r : t) -> r.request_options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?aggregation_query ?(database_id = "") ?explain_options ?gql_query
-      ?partition_id ?read_options ?request_options () =
+  let make ?query_type ?(database_id = "") ?explain_options ?partition_id
+      ?read_options ?request_options () =
     {
-      aggregation_query;
+      query_type;
       database_id;
       explain_options;
-      gql_query;
       partition_id;
       read_options;
       request_options;
@@ -2246,13 +2447,14 @@ module Run_query_request = struct
   type t = {
     database_id : string;
     explain_options : Explain_options.t option;
-    gql_query : Gql_query.t option;
+    query_type : query_type option;
     partition_id : Partition_id.t option;
     property_mask : Property_mask.t option;
-    query : Query.t option;
     read_options : Read_options.t option;
     request_options : Request_options.t option;
   }
+
+  and query_type = Gql_query of Gql_query.t | Query of Query.t
 
   let jsont =
     Jsont.Object.map ~kind:"Run_query_request"
@@ -2269,10 +2471,14 @@ module Run_query_request = struct
         {
           database_id;
           explain_options;
-          gql_query;
+          query_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Gql_query v) gql_query;
+                Stdlib.Option.map (fun v -> Query v) query;
+              ];
           partition_id;
           property_mask;
-          query;
           read_options;
           request_options;
         })
@@ -2286,7 +2492,10 @@ module Run_query_request = struct
          ~enc:(fun (r : t) -> r.explain_options)
     |> Jsont.Object.mem "gqlQuery" (Jsont.option Gql_query.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gql_query)
+         ~enc:(fun (r : t) ->
+           match r.query_type with
+           | Stdlib.Option.Some (Gql_query v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "partitionId" (Jsont.option Partition_id.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.partition_id)
@@ -2295,7 +2504,10 @@ module Run_query_request = struct
          ~enc:(fun (r : t) -> r.property_mask)
     |> Jsont.Object.mem "query" (Jsont.option Query.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
+         ~enc:(fun (r : t) ->
+           match r.query_type with
+           | Stdlib.Option.Some (Query v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "readOptions" (Jsont.option Read_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.read_options)
@@ -2304,15 +2516,14 @@ module Run_query_request = struct
          ~enc:(fun (r : t) -> r.request_options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(database_id = "") ?explain_options ?gql_query ?partition_id
-      ?property_mask ?query ?read_options ?request_options () =
+  let make ?(database_id = "") ?explain_options ?query_type ?partition_id
+      ?property_mask ?read_options ?request_options () =
     {
       database_id;
       explain_options;
-      gql_query;
+      query_type;
       partition_id;
       property_mask;
-      query;
       read_options;
       request_options;
     }

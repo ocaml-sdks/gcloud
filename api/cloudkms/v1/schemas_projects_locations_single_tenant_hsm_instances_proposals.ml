@@ -85,26 +85,42 @@ module Required_action_quorum_reply = struct
 end
 
 module Approve_single_tenant_hsm_instance_proposal_request = struct
-  type t = {
-    quorum_reply : Quorum_reply.t option;
-    required_action_quorum_reply : Required_action_quorum_reply.t option;
-  }
+  type t = { approval_payload : approval_payload option }
+
+  and approval_payload =
+    | Quorum_reply of Quorum_reply.t
+    | Required_action_quorum_reply of Required_action_quorum_reply.t
 
   let jsont =
     Jsont.Object.map ~kind:"Approve_single_tenant_hsm_instance_proposal_request"
       (fun quorum_reply required_action_quorum_reply ->
-        { quorum_reply; required_action_quorum_reply })
+        {
+          approval_payload =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Quorum_reply v) quorum_reply;
+                Stdlib.Option.map
+                  (fun v -> Required_action_quorum_reply v)
+                  required_action_quorum_reply;
+              ];
+        })
     |> Jsont.Object.mem "quorumReply" (Jsont.option Quorum_reply.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quorum_reply)
+         ~enc:(fun (r : t) ->
+           match r.approval_payload with
+           | Stdlib.Option.Some (Quorum_reply v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "requiredActionQuorumReply"
          (Jsont.option Required_action_quorum_reply.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required_action_quorum_reply)
+         ~enc:(fun (r : t) ->
+           match r.approval_payload with
+           | Stdlib.Option.Some (Required_action_quorum_reply v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?quorum_reply ?required_action_quorum_reply () =
-    { quorum_reply; required_action_quorum_reply }
+  let make ?approval_payload () = { approval_payload }
 end
 
 module Approve_single_tenant_hsm_instance_proposal_response = struct
@@ -373,30 +389,32 @@ end
 
 module Single_tenant_hsm_instance_proposal = struct
   type t = {
-    add_quorum_member : Add_quorum_member.t option;
+    operation : operation option;
     create_time : Ptime.t option;
-    delete_single_tenant_hsm_instance :
-      Delete_single_tenant_hsm_instance.t option;
     delete_time : Ptime.t option;
-    disable_single_tenant_hsm_instance :
-      Disable_single_tenant_hsm_instance.t option;
-    enable_single_tenant_hsm_instance :
-      Enable_single_tenant_hsm_instance.t option;
-    expire_time : Ptime.t option;
+    expiration : expiration option;
     failure_reason : string;
     name : string;
     purge_time : Ptime.t option;
-    quorum_parameters : Quorum_parameters.t option;
-    refresh_single_tenant_hsm_instance :
-      Refresh_single_tenant_hsm_instance.t option;
-    register_two_factor_auth_keys : Register_two_factor_auth_keys.t option;
-    remove_quorum_member : Remove_quorum_member.t option;
-    required_action_quorum_parameters :
-      Required_action_quorum_parameters.t option;
+    approval_parameters : approval_parameters option;
     state : Single_tenant_hsm_instance_proposal_state.t;
-    ttl : Ptime.Span.t option;
-    upgrade_key_trust : Upgrade_key_trust.t option;
   }
+
+  and operation =
+    | Add_quorum_member of Add_quorum_member.t
+    | Delete_single_tenant_hsm_instance of Delete_single_tenant_hsm_instance.t
+    | Disable_single_tenant_hsm_instance of Disable_single_tenant_hsm_instance.t
+    | Enable_single_tenant_hsm_instance of Enable_single_tenant_hsm_instance.t
+    | Refresh_single_tenant_hsm_instance of Refresh_single_tenant_hsm_instance.t
+    | Register_two_factor_auth_keys of Register_two_factor_auth_keys.t
+    | Remove_quorum_member of Remove_quorum_member.t
+    | Upgrade_key_trust of Upgrade_key_trust.t
+
+  and expiration = Expire_time of Ptime.t | Ttl of Ptime.Span.t
+
+  and approval_parameters =
+    | Quorum_parameters of Quorum_parameters.t
+    | Required_action_quorum_parameters of Required_action_quorum_parameters.t
 
   let jsont =
     Jsont.Object.map ~kind:"Single_tenant_hsm_instance_proposal"
@@ -421,28 +439,63 @@ module Single_tenant_hsm_instance_proposal = struct
         upgrade_key_trust
       ->
         {
-          add_quorum_member;
+          operation =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Add_quorum_member v)
+                  add_quorum_member;
+                Stdlib.Option.map
+                  (fun v -> Delete_single_tenant_hsm_instance v)
+                  delete_single_tenant_hsm_instance;
+                Stdlib.Option.map
+                  (fun v -> Disable_single_tenant_hsm_instance v)
+                  disable_single_tenant_hsm_instance;
+                Stdlib.Option.map
+                  (fun v -> Enable_single_tenant_hsm_instance v)
+                  enable_single_tenant_hsm_instance;
+                Stdlib.Option.map
+                  (fun v -> Refresh_single_tenant_hsm_instance v)
+                  refresh_single_tenant_hsm_instance;
+                Stdlib.Option.map
+                  (fun v -> Register_two_factor_auth_keys v)
+                  register_two_factor_auth_keys;
+                Stdlib.Option.map
+                  (fun v -> Remove_quorum_member v)
+                  remove_quorum_member;
+                Stdlib.Option.map
+                  (fun v -> Upgrade_key_trust v)
+                  upgrade_key_trust;
+              ];
           create_time;
-          delete_single_tenant_hsm_instance;
           delete_time;
-          disable_single_tenant_hsm_instance;
-          enable_single_tenant_hsm_instance;
-          expire_time;
+          expiration =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Expire_time v) expire_time;
+                Stdlib.Option.map (fun v -> Ttl v) ttl;
+              ];
           failure_reason;
           name;
           purge_time;
-          quorum_parameters;
-          refresh_single_tenant_hsm_instance;
-          register_two_factor_auth_keys;
-          remove_quorum_member;
-          required_action_quorum_parameters;
+          approval_parameters =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Quorum_parameters v)
+                  quorum_parameters;
+                Stdlib.Option.map
+                  (fun v -> Required_action_quorum_parameters v)
+                  required_action_quorum_parameters;
+              ];
           state;
-          ttl;
-          upgrade_key_trust;
         })
     |> Jsont.Object.mem "addQuorumMember" (Jsont.option Add_quorum_member.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.add_quorum_member)
+         ~enc:(fun (r : t) ->
+           match r.operation with
+           | Stdlib.Option.Some (Add_quorum_member v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "createTime"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -450,7 +503,11 @@ module Single_tenant_hsm_instance_proposal = struct
     |> Jsont.Object.mem "deleteSingleTenantHsmInstance"
          (Jsont.option Delete_single_tenant_hsm_instance.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_single_tenant_hsm_instance)
+         ~enc:(fun (r : t) ->
+           match r.operation with
+           | Stdlib.Option.Some (Delete_single_tenant_hsm_instance v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "deleteTime"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -458,15 +515,26 @@ module Single_tenant_hsm_instance_proposal = struct
     |> Jsont.Object.mem "disableSingleTenantHsmInstance"
          (Jsont.option Disable_single_tenant_hsm_instance.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disable_single_tenant_hsm_instance)
+         ~enc:(fun (r : t) ->
+           match r.operation with
+           | Stdlib.Option.Some (Disable_single_tenant_hsm_instance v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "enableSingleTenantHsmInstance"
          (Jsont.option Enable_single_tenant_hsm_instance.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_single_tenant_hsm_instance)
+         ~enc:(fun (r : t) ->
+           match r.operation with
+           | Stdlib.Option.Some (Enable_single_tenant_hsm_instance v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "expireTime"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expire_time)
+         ~enc:(fun (r : t) ->
+           match r.expiration with
+           | Stdlib.Option.Some (Expire_time v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "failureReason"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -484,23 +552,41 @@ module Single_tenant_hsm_instance_proposal = struct
     |> Jsont.Object.mem "quorumParameters"
          (Jsont.option Quorum_parameters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quorum_parameters)
+         ~enc:(fun (r : t) ->
+           match r.approval_parameters with
+           | Stdlib.Option.Some (Quorum_parameters v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "refreshSingleTenantHsmInstance"
          (Jsont.option Refresh_single_tenant_hsm_instance.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.refresh_single_tenant_hsm_instance)
+         ~enc:(fun (r : t) ->
+           match r.operation with
+           | Stdlib.Option.Some (Refresh_single_tenant_hsm_instance v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "registerTwoFactorAuthKeys"
          (Jsont.option Register_two_factor_auth_keys.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.register_two_factor_auth_keys)
+         ~enc:(fun (r : t) ->
+           match r.operation with
+           | Stdlib.Option.Some (Register_two_factor_auth_keys v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "removeQuorumMember"
          (Jsont.option Remove_quorum_member.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.remove_quorum_member)
+         ~enc:(fun (r : t) ->
+           match r.operation with
+           | Stdlib.Option.Some (Remove_quorum_member v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "requiredActionQuorumParameters"
          (Jsont.option Required_action_quorum_parameters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required_action_quorum_parameters)
+         ~enc:(fun (r : t) ->
+           match r.approval_parameters with
+           | Stdlib.Option.Some (Required_action_quorum_parameters v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "state"
          (Gcloud_runtime.lenient
             Single_tenant_hsm_instance_proposal_state.STATE_UNSPECIFIED
@@ -511,39 +597,32 @@ module Single_tenant_hsm_instance_proposal = struct
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "ttl" (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl)
+         ~enc:(fun (r : t) ->
+           match r.expiration with
+           | Stdlib.Option.Some (Ttl v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "upgradeKeyTrust" (Jsont.option Upgrade_key_trust.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.upgrade_key_trust)
+         ~enc:(fun (r : t) ->
+           match r.operation with
+           | Stdlib.Option.Some (Upgrade_key_trust v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?add_quorum_member ?create_time ?delete_single_tenant_hsm_instance
-      ?delete_time ?disable_single_tenant_hsm_instance
-      ?enable_single_tenant_hsm_instance ?expire_time ?(failure_reason = "")
-      ?(name = "") ?purge_time ?quorum_parameters
-      ?refresh_single_tenant_hsm_instance ?register_two_factor_auth_keys
-      ?remove_quorum_member ?required_action_quorum_parameters
-      ?(state = Single_tenant_hsm_instance_proposal_state.STATE_UNSPECIFIED)
-      ?ttl ?upgrade_key_trust () =
+  let make ?operation ?create_time ?delete_time ?expiration
+      ?(failure_reason = "") ?(name = "") ?purge_time ?approval_parameters
+      ?(state = Single_tenant_hsm_instance_proposal_state.STATE_UNSPECIFIED) ()
+      =
     {
-      add_quorum_member;
+      operation;
       create_time;
-      delete_single_tenant_hsm_instance;
       delete_time;
-      disable_single_tenant_hsm_instance;
-      enable_single_tenant_hsm_instance;
-      expire_time;
+      expiration;
       failure_reason;
       name;
       purge_time;
-      quorum_parameters;
-      refresh_single_tenant_hsm_instance;
-      register_two_factor_auth_keys;
-      remove_quorum_member;
-      required_action_quorum_parameters;
+      approval_parameters;
       state;
-      ttl;
-      upgrade_key_trust;
     }
 end
 

@@ -9,19 +9,22 @@ module Binary_authorization : sig
   type t = {
     breakglass_justification : string;
         (** Optional. If present, indicates to use Breakglass using this justification. If use_default is False, then it must be empty. For more information on breakglass, see https://cloud.google.com/binary-authorization/docs/using-breakglass Absent or null in a response: [""], as an empty value. *)
-    policy : string option;
-        (** Optional. The path to a binary authorization policy. Format: [projects/{project}/platforms/cloudRun/{policy-name}] *)
-    use_default : bool option;
-        (** Optional. If True, indicates to use the default project's binary authorization policy. If False, binary authorization will be disabled. *)
+    binauthz_method : binauthz_method option;
+        (** At most one of [policy], [useDefault] (group [binauthz_method]): see {!type-binauthz_method}. *)
   }
+
+  and binauthz_method =
+    | Policy of string
+        (** [policy]: Optional. The path to a binary authorization policy. Format: [projects/{project}/platforms/cloudRun/{policy-name}] *)
+    | Use_default of bool
+        (** [useDefault]: Optional. If True, indicates to use the default project's binary authorization policy. If False, binary authorization will be disabled. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
     ?breakglass_justification:string ->
-    ?policy:string ->
-    ?use_default:bool ->
+    ?binauthz_method:binauthz_method ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -208,23 +208,38 @@ module Row_key_schema = struct
 end
 
 module Column_family_mapping = struct
-  type t = {
-    delimited_key : Delimited_key.t option;
-    row_key_schema : Row_key_schema.t option;
-  }
+  type t = { key_definition : key_definition option }
+
+  and key_definition =
+    | Delimited_key of Delimited_key.t
+    | Row_key_schema of Row_key_schema.t
 
   let jsont =
     Jsont.Object.map ~kind:"Column_family_mapping"
-      (fun delimited_key row_key_schema -> { delimited_key; row_key_schema })
+      (fun delimited_key row_key_schema ->
+        {
+          key_definition =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Delimited_key v) delimited_key;
+                Stdlib.Option.map (fun v -> Row_key_schema v) row_key_schema;
+              ];
+        })
     |> Jsont.Object.mem "delimitedKey" (Jsont.option Delimited_key.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delimited_key)
+         ~enc:(fun (r : t) ->
+           match r.key_definition with
+           | Stdlib.Option.Some (Delimited_key v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "rowKeySchema" (Jsont.option Row_key_schema.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.row_key_schema)
+         ~enc:(fun (r : t) ->
+           match r.key_definition with
+           | Stdlib.Option.Some (Row_key_schema v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?delimited_key ?row_key_schema () = { delimited_key; row_key_schema }
+  let make ?key_definition () = { key_definition }
 end
 
 module Bigtable_config_state = struct
@@ -384,7 +399,7 @@ end
 
 module Cloud_storage_config = struct
   type t = {
-    avro_config : Avro_config.t option;
+    output_format : output_format option;
     bucket : string;
     filename_datetime_format : string;
     filename_prefix : string;
@@ -394,8 +409,11 @@ module Cloud_storage_config = struct
     max_messages : int64;
     service_account_email : string;
     state : Cloud_storage_config_state.t;
-    text_config : Text_config.t option;
   }
+
+  and output_format =
+    | Avro_config of Avro_config.t
+    | Text_config of Text_config.t
 
   let jsont =
     Jsont.Object.map ~kind:"Cloud_storage_config"
@@ -413,7 +431,12 @@ module Cloud_storage_config = struct
         text_config
       ->
         {
-          avro_config;
+          output_format =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Avro_config v) avro_config;
+                Stdlib.Option.map (fun v -> Text_config v) text_config;
+              ];
           bucket;
           filename_datetime_format;
           filename_prefix;
@@ -423,11 +446,13 @@ module Cloud_storage_config = struct
           max_messages;
           service_account_email;
           state;
-          text_config;
         })
     |> Jsont.Object.mem "avroConfig" (Jsont.option Avro_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.avro_config)
+         ~enc:(fun (r : t) ->
+           match r.output_format with
+           | Stdlib.Option.Some (Avro_config v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "bucket"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -475,15 +500,18 @@ module Cloud_storage_config = struct
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "textConfig" (Jsont.option Text_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_config)
+         ~enc:(fun (r : t) ->
+           match r.output_format with
+           | Stdlib.Option.Some (Text_config v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?avro_config ?(bucket = "") ?(filename_datetime_format = "")
+  let make ?output_format ?(bucket = "") ?(filename_datetime_format = "")
       ?(filename_prefix = "") ?(filename_suffix = "") ?(max_bytes = 0L)
       ?max_duration ?(max_messages = 0L) ?(service_account_email = "")
-      ?(state = Cloud_storage_config_state.STATE_UNSPECIFIED) ?text_config () =
+      ?(state = Cloud_storage_config_state.STATE_UNSPECIFIED) () =
     {
-      avro_config;
+      output_format;
       bucket;
       filename_datetime_format;
       filename_prefix;
@@ -493,7 +521,6 @@ module Cloud_storage_config = struct
       max_messages;
       service_account_email;
       state;
-      text_config;
     }
 end
 
@@ -586,16 +613,29 @@ end
 module Push_config = struct
   type t = {
     attributes : string Gcloud_runtime.String_map.t;
-    no_wrapper : No_wrapper.t option;
+    wrapper : wrapper option;
     oidc_token : Oidc_token.t option;
-    pubsub_wrapper : Pubsub_wrapper.t option;
     push_endpoint : string;
   }
+
+  and wrapper =
+    | No_wrapper of No_wrapper.t
+    | Pubsub_wrapper of Pubsub_wrapper.t
 
   let jsont =
     Jsont.Object.map ~kind:"Push_config"
       (fun attributes no_wrapper oidc_token pubsub_wrapper push_endpoint ->
-        { attributes; no_wrapper; oidc_token; pubsub_wrapper; push_endpoint })
+        {
+          attributes;
+          wrapper =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> No_wrapper v) no_wrapper;
+                Stdlib.Option.map (fun v -> Pubsub_wrapper v) pubsub_wrapper;
+              ];
+          oidc_token;
+          push_endpoint;
+        })
     |> Jsont.Object.mem "attributes"
          (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
             (Jsont.Object.as_string_map Jsont.string))
@@ -604,13 +644,19 @@ module Push_config = struct
          ~enc:(fun (r : t) -> r.attributes)
     |> Jsont.Object.mem "noWrapper" (Jsont.option No_wrapper.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.no_wrapper)
+         ~enc:(fun (r : t) ->
+           match r.wrapper with
+           | Stdlib.Option.Some (No_wrapper v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "oidcToken" (Jsont.option Oidc_token.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.oidc_token)
     |> Jsont.Object.mem "pubsubWrapper" (Jsont.option Pubsub_wrapper.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pubsub_wrapper)
+         ~enc:(fun (r : t) ->
+           match r.wrapper with
+           | Stdlib.Option.Some (Pubsub_wrapper v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "pushEndpoint"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -618,9 +664,9 @@ module Push_config = struct
          ~enc:(fun (r : t) -> r.push_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(attributes = Gcloud_runtime.String_map.empty) ?no_wrapper
-      ?oidc_token ?pubsub_wrapper ?(push_endpoint = "") () =
-    { attributes; no_wrapper; oidc_token; pubsub_wrapper; push_endpoint }
+  let make ?(attributes = Gcloud_runtime.String_map.empty) ?wrapper ?oidc_token
+      ?(push_endpoint = "") () =
+    { attributes; wrapper; oidc_token; push_endpoint }
 end
 
 module Retry_policy = struct
@@ -1011,21 +1057,35 @@ module Pull_response = struct
 end
 
 module Seek_request = struct
-  type t = { snapshot : string option; time : Ptime.t option }
+  type t = { target : target option }
+  and target = Snapshot of string | Time of Ptime.t
 
   let jsont =
     Jsont.Object.map ~kind:"Seek_request" (fun snapshot time ->
-        { snapshot; time })
+        {
+          target =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Snapshot v) snapshot;
+                Stdlib.Option.map (fun v -> Time v) time;
+              ];
+        })
     |> Jsont.Object.mem "snapshot" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot)
+         ~enc:(fun (r : t) ->
+           match r.target with
+           | Stdlib.Option.Some (Snapshot v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "time"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time)
+         ~enc:(fun (r : t) ->
+           match r.target with
+           | Stdlib.Option.Some (Time v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?snapshot ?time () = { snapshot; time }
+  let make ?target () = { target }
 end
 
 module Seek_response = struct

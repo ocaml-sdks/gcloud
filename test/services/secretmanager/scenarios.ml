@@ -74,9 +74,11 @@ module Make (R : RUNNER) = struct
     pr "created %s, labels %d, automatic %b, ttl %s" s.name
       (G.String_map.cardinal s.labels)
       (match s.replication with
-      | Some { automatic = Some _; _ } -> true
+      | Some { replication = Some (Automatic _) } -> true
       | _ -> false)
-      (match s.ttl with Some d -> G.duration_to_string d | None -> "-");
+      (match s.expiration with
+      | Some (Ttl d) -> G.duration_to_string d
+      | Some (Expire_time _) | None -> "-");
     let* s =
       R.create ~project
         ~replication:(User_managed [ "europe-west1"; "us-east1" ])
@@ -84,7 +86,7 @@ module Make (R : RUNNER) = struct
     in
     pr "created %s, replicas %d" s.name
       (match s.replication with
-      | Some { user_managed = Some u; _ } -> List.length u.replicas
+      | Some { replication = Some (User_managed u) } -> List.length u.replicas
       | _ -> 0);
     let* s = R.create ~project ~location:"europe-west1" c "s3" in
     pr "created %s, replication %b" s.name (s.replication <> None);
@@ -95,6 +97,20 @@ module Make (R : RUNNER) = struct
           R.create ~project ~location:"l" ~replication:Automatic c "s9")
     in
     pr "regional with replication: %s" (describe r);
+    let* r =
+      attempt (fun () ->
+          R.create ~project ~ttl:(Ptime.Span.of_int_s 60)
+            ~expire_time:Ptime.epoch c "s4")
+    in
+    pr "ttl and expire_time: %s" (describe r);
+    let* s =
+      R.create ~project ~expire_time:(Ptime.of_float_s 2e9 |> Option.get) c "s5"
+    in
+    pr "created %s, expire_time %s" s.name
+      (match s.expiration with
+      | Some (Expire_time t) -> G.date_time_to_string t
+      | Some (Ttl _) | None -> "-");
+    let* () = R.delete ~project c "s5" in
     let* b = R.exists ~project c "s1" in
     let* b' = R.exists ~project c "nope" in
     pr "exists s1 %b, nope %b" b b';

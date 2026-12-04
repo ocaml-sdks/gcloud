@@ -121,32 +121,53 @@ module Asymmetric_decrypt_response = struct
 end
 
 module Digest = struct
-  type t = {
-    external_mu : string option;
-    sha256 : string option;
-    sha384 : string option;
-    sha512 : string option;
-  }
+  type t = { digest : digest option }
+
+  and digest =
+    | External_mu of string
+    | Sha256 of string
+    | Sha384 of string
+    | Sha512 of string
 
   let jsont =
     Jsont.Object.map ~kind:"Digest" (fun external_mu sha256 sha384 sha512 ->
-        { external_mu; sha256; sha384; sha512 })
+        {
+          digest =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> External_mu v) external_mu;
+                Stdlib.Option.map (fun v -> Sha256 v) sha256;
+                Stdlib.Option.map (fun v -> Sha384 v) sha384;
+                Stdlib.Option.map (fun v -> Sha512 v) sha512;
+              ];
+        })
     |> Jsont.Object.mem "externalMu" (Jsont.option Gcloud_runtime.base64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_mu)
+         ~enc:(fun (r : t) ->
+           match r.digest with
+           | Stdlib.Option.Some (External_mu v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "sha256" (Jsont.option Gcloud_runtime.base64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha256)
+         ~enc:(fun (r : t) ->
+           match r.digest with
+           | Stdlib.Option.Some (Sha256 v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "sha384" (Jsont.option Gcloud_runtime.base64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha384)
+         ~enc:(fun (r : t) ->
+           match r.digest with
+           | Stdlib.Option.Some (Sha384 v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "sha512" (Jsont.option Gcloud_runtime.base64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha512)
+         ~enc:(fun (r : t) ->
+           match r.digest with
+           | Stdlib.Option.Some (Sha512 v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?external_mu ?sha256 ?sha384 ?sha512 () =
-    { external_mu; sha256; sha384; sha512 }
+  let make ?digest () = { digest }
 end
 
 module Asymmetric_sign_request = struct

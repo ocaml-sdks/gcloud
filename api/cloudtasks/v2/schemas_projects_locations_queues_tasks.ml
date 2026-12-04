@@ -190,15 +190,29 @@ module Http_request = struct
     body : string;
     headers : string Gcloud_runtime.String_map.t;
     http_method : Http_request_http_method.t;
-    oauth_token : Schemas_00c63cef.O_auth_token.t option;
-    oidc_token : Schemas_00c63cef.Oidc_token.t option;
+    authorization_header : authorization_header option;
     url : string;
   }
+
+  and authorization_header =
+    | Oauth_token of Schemas_00c63cef.O_auth_token.t
+    | Oidc_token of Schemas_00c63cef.Oidc_token.t
 
   let jsont =
     Jsont.Object.map ~kind:"Http_request"
       (fun body headers http_method oauth_token oidc_token url ->
-        { body; headers; http_method; oauth_token; oidc_token; url })
+        {
+          body;
+          headers;
+          http_method;
+          authorization_header =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Oauth_token v) oauth_token;
+                Stdlib.Option.map (fun v -> Oidc_token v) oidc_token;
+              ];
+          url;
+        })
     |> Jsont.Object.mem "body"
          (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
          ~dec_absent:""
@@ -221,11 +235,17 @@ module Http_request = struct
     |> Jsont.Object.mem "oauthToken"
          (Jsont.option Schemas_00c63cef.O_auth_token.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.oauth_token)
+         ~enc:(fun (r : t) ->
+           match r.authorization_header with
+           | Stdlib.Option.Some (Oauth_token v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "oidcToken"
          (Jsont.option Schemas_00c63cef.Oidc_token.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.oidc_token)
+         ~enc:(fun (r : t) ->
+           match r.authorization_header with
+           | Stdlib.Option.Some (Oidc_token v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "url"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -235,8 +255,8 @@ module Http_request = struct
 
   let make ?(body = "") ?(headers = Gcloud_runtime.String_map.empty)
       ?(http_method = Http_request_http_method.HTTP_METHOD_UNSPECIFIED)
-      ?oauth_token ?oidc_token ?(url = "") () =
-    { body; headers; http_method; oauth_token; oidc_token; url }
+      ?authorization_header ?(url = "") () =
+    { body; headers; http_method; authorization_header; url }
 end
 
 module Task_view = struct
@@ -260,12 +280,11 @@ end
 
 module Task = struct
   type t = {
-    app_engine_http_request : App_engine_http_request.t option;
+    message_type : message_type option;
     create_time : Ptime.t option;
     dispatch_count : int;
     dispatch_deadline : Ptime.Span.t option;
     first_attempt : Attempt.t option;
-    http_request : Http_request.t option;
     last_attempt : Attempt.t option;
     name : string;
     response_count : int;
@@ -273,6 +292,10 @@ module Task = struct
     schedule_time : Ptime.t option;
     view : Task_view.t;
   }
+
+  and message_type =
+    | App_engine_http_request of App_engine_http_request.t
+    | Http_request of Http_request.t
 
   let jsont =
     Jsont.Object.map ~kind:"Task"
@@ -291,12 +314,18 @@ module Task = struct
         view
       ->
         {
-          app_engine_http_request;
+          message_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> App_engine_http_request v)
+                  app_engine_http_request;
+                Stdlib.Option.map (fun v -> Http_request v) http_request;
+              ];
           create_time;
           dispatch_count;
           dispatch_deadline;
           first_attempt;
-          http_request;
           last_attempt;
           name;
           response_count;
@@ -307,7 +336,11 @@ module Task = struct
     |> Jsont.Object.mem "appEngineHttpRequest"
          (Jsont.option App_engine_http_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app_engine_http_request)
+         ~enc:(fun (r : t) ->
+           match r.message_type with
+           | Stdlib.Option.Some (App_engine_http_request v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "createTime"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -326,7 +359,10 @@ module Task = struct
          ~enc:(fun (r : t) -> r.first_attempt)
     |> Jsont.Object.mem "httpRequest" (Jsont.option Http_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_request)
+         ~enc:(fun (r : t) ->
+           match r.message_type with
+           | Stdlib.Option.Some (Http_request v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "lastAttempt" (Jsont.option Attempt.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_attempt)
@@ -355,17 +391,15 @@ module Task = struct
          ~enc:(fun (r : t) -> r.view)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?app_engine_http_request ?create_time ?(dispatch_count = 0)
-      ?dispatch_deadline ?first_attempt ?http_request ?last_attempt ?(name = "")
-      ?(response_count = 0) ?retry_config ?schedule_time
-      ?(view = Task_view.VIEW_UNSPECIFIED) () =
+  let make ?message_type ?create_time ?(dispatch_count = 0) ?dispatch_deadline
+      ?first_attempt ?last_attempt ?(name = "") ?(response_count = 0)
+      ?retry_config ?schedule_time ?(view = Task_view.VIEW_UNSPECIFIED) () =
     {
-      app_engine_http_request;
+      message_type;
       create_time;
       dispatch_count;
       dispatch_deadline;
       first_attempt;
-      http_request;
       last_attempt;
       name;
       response_count;

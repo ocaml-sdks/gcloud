@@ -66,12 +66,15 @@ end
 module Backup_schedule = struct
   type t = {
     create_time : Ptime.t option;
-    daily_recurrence : Daily_recurrence.t option;
+    recurrence : recurrence option;
     name : string;
     retention : Ptime.Span.t option;
     update_time : Ptime.t option;
-    weekly_recurrence : Weekly_recurrence.t option;
   }
+
+  and recurrence =
+    | Daily_recurrence of Daily_recurrence.t
+    | Weekly_recurrence of Weekly_recurrence.t
 
   let jsont =
     Jsont.Object.map ~kind:"Backup_schedule"
@@ -85,11 +88,17 @@ module Backup_schedule = struct
       ->
         {
           create_time;
-          daily_recurrence;
+          recurrence =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Daily_recurrence v) daily_recurrence;
+                Stdlib.Option.map
+                  (fun v -> Weekly_recurrence v)
+                  weekly_recurrence;
+              ];
           name;
           retention;
           update_time;
-          weekly_recurrence;
         })
     |> Jsont.Object.mem "createTime"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
@@ -97,7 +106,10 @@ module Backup_schedule = struct
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "dailyRecurrence" (Jsont.option Daily_recurrence.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.daily_recurrence)
+         ~enc:(fun (r : t) ->
+           match r.recurrence with
+           | Stdlib.Option.Some (Daily_recurrence v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "name"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -114,19 +126,14 @@ module Backup_schedule = struct
     |> Jsont.Object.mem "weeklyRecurrence"
          (Jsont.option Weekly_recurrence.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.weekly_recurrence)
+         ~enc:(fun (r : t) ->
+           match r.recurrence with
+           | Stdlib.Option.Some (Weekly_recurrence v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?create_time ?daily_recurrence ?(name = "") ?retention ?update_time
-      ?weekly_recurrence () =
-    {
-      create_time;
-      daily_recurrence;
-      name;
-      retention;
-      update_time;
-      weekly_recurrence;
-    }
+  let make ?create_time ?recurrence ?(name = "") ?retention ?update_time () =
+    { create_time; recurrence; name; retention; update_time }
 end
 
 module List_backup_schedules_response = struct

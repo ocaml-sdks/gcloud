@@ -34,10 +34,8 @@ end
 @canonical Gcloud_monitoring_v3.Basic_sli *)
 module Basic_sli : sig
   type t = {
-    availability : Availability_criteria.t option;
-        (** Good service is defined to be the count of requests made to this service that return successfully. *)
-    latency : Latency_criteria.t option;
-        (** Good service is defined to be the count of requests made to this service that are fast enough with respect to latency.threshold. *)
+    sli_criteria : sli_criteria option;
+        (** At most one of [availability], [latency] (group [sli_criteria]): see {!type-sli_criteria}. *)
     location : string list;
         (** OPTIONAL: The set of locations to which this SLI is relevant. Telemetry from other locations will not be used to calculate performance for this SLI. If omitted, this SLI applies to all locations in which the Service has activity. For service types that don't support breaking down by location, setting this field will result in an error. *)
     method_ : string list;
@@ -46,12 +44,17 @@ module Basic_sli : sig
         (** OPTIONAL: The set of API versions to which this SLI is relevant. Telemetry from other API versions will not be used to calculate performance for this SLI. If omitted, this SLI applies to all API versions. For service types that don't support breaking down by version, setting this field will result in an error. *)
   }
 
+  and sli_criteria =
+    | Availability of Availability_criteria.t
+        (** [availability]: Good service is defined to be the count of requests made to this service that return successfully. *)
+    | Latency of Latency_criteria.t
+        (** [latency]: Good service is defined to be the count of requests made to this service that are fast enough with respect to latency.threshold. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?availability:Availability_criteria.t ->
-    ?latency:Latency_criteria.t ->
+    ?sli_criteria:sli_criteria ->
     ?location:string list ->
     ?method_:string list ->
     ?version:string list ->
@@ -156,20 +159,20 @@ end
 @canonical Gcloud_monitoring_v3.Request_based_sli *)
 module Request_based_sli : sig
   type t = {
-    distribution_cut : Distribution_cut.t option;
-        (** distribution_cut is used when good_service is a count of values aggregated in a Distribution that fall into a good range. The total_service is the total count of all values aggregated in the Distribution. *)
-    good_total_ratio : Time_series_ratio.t option;
-        (** good_total_ratio is used when the ratio of good_service to total_service is computed from two TimeSeries. *)
+    method_ : method_ option;
+        (** At most one of [distributionCut], [goodTotalRatio] (group [method]): see {!type-method_}. *)
   }
+
+  and method_ =
+    | Distribution_cut of Distribution_cut.t
+        (** [distributionCut]: distribution_cut is used when good_service is a count of values aggregated in a Distribution that fall into a good range. The total_service is the total count of all values aggregated in the Distribution. *)
+    | Good_total_ratio of Time_series_ratio.t
+        (** [goodTotalRatio]: good_total_ratio is used when the ratio of good_service to total_service is computed from two TimeSeries. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?distribution_cut:Distribution_cut.t ->
-    ?good_total_ratio:Time_series_ratio.t ->
-    unit ->
-    t
+  val make : ?method_:method_ -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -178,23 +181,22 @@ end
 @canonical Gcloud_monitoring_v3.Performance_threshold *)
 module Performance_threshold : sig
   type t = {
-    basic_sli_performance : Basic_sli.t option;
-        (** BasicSli to evaluate to judge window quality. *)
-    performance : Request_based_sli.t option;
-        (** RequestBasedSli to evaluate to judge window quality. *)
+    type_ : type_ option;
+        (** At most one of [basicSliPerformance], [performance] (group [type]): see {!type-type_}. *)
     threshold : float;
         (** If window performance >= threshold, the window is counted as good. *)
   }
 
+  and type_ =
+    | Basic_sli_performance of Basic_sli.t
+        (** [basicSliPerformance]: BasicSli to evaluate to judge window quality. *)
+    | Performance of Request_based_sli.t
+        (** [performance]: RequestBasedSli to evaluate to judge window quality. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?basic_sli_performance:Basic_sli.t ->
-    ?performance:Request_based_sli.t ->
-    ?threshold:float ->
-    unit ->
-    t
+  val make : ?type_:type_ -> ?threshold:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -222,26 +224,27 @@ end
 @canonical Gcloud_monitoring_v3.Windows_based_sli *)
 module Windows_based_sli : sig
   type t = {
-    good_bad_metric_filter : string option;
-        (** A monitoring filter (https://cloud.google.com/monitoring/api/v3/filters) specifying a TimeSeries with ValueType = BOOL. The window is good if any true values appear in the window. *)
-    good_total_ratio_threshold : Performance_threshold.t option;
-        (** A window is good if its performance is high enough. *)
-    metric_mean_in_range : Metric_range.t option;
-        (** A window is good if the metric's value is in a good range, averaged across returned streams. *)
-    metric_sum_in_range : Metric_range.t option;
-        (** A window is good if the metric's value is in a good range, summed across returned streams. *)
+    window_criterion : window_criterion option;
+        (** At most one of [goodBadMetricFilter], [goodTotalRatioThreshold], [metricMeanInRange], [metricSumInRange] (group [window_criterion]): see {!type-window_criterion}. *)
     window_period : Ptime.Span.t option;
         (** Duration over which window quality is evaluated. Must be an integer fraction of a day and at least 60s. *)
   }
+
+  and window_criterion =
+    | Good_bad_metric_filter of string
+        (** [goodBadMetricFilter]: A monitoring filter (https://cloud.google.com/monitoring/api/v3/filters) specifying a TimeSeries with ValueType = BOOL. The window is good if any true values appear in the window. *)
+    | Good_total_ratio_threshold of Performance_threshold.t
+        (** [goodTotalRatioThreshold]: A window is good if its performance is high enough. *)
+    | Metric_mean_in_range of Metric_range.t
+        (** [metricMeanInRange]: A window is good if the metric's value is in a good range, averaged across returned streams. *)
+    | Metric_sum_in_range of Metric_range.t
+        (** [metricSumInRange]: A window is good if the metric's value is in a good range, summed across returned streams. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?good_bad_metric_filter:string ->
-    ?good_total_ratio_threshold:Performance_threshold.t ->
-    ?metric_mean_in_range:Metric_range.t ->
-    ?metric_sum_in_range:Metric_range.t ->
+    ?window_criterion:window_criterion ->
     ?window_period:Ptime.Span.t ->
     unit ->
     t
@@ -253,21 +256,22 @@ end
 @canonical Gcloud_monitoring_v3.Service_level_indicator *)
 module Service_level_indicator : sig
   type t = {
-    basic_sli : Basic_sli.t option;
-        (** Basic SLI on a well-known service type. *)
-    request_based : Request_based_sli.t option;  (** Request-based SLIs *)
-    windows_based : Windows_based_sli.t option;  (** Windows-based SLIs *)
+    type_ : type_ option;
+        (** At most one of [basicSli], [requestBased], [windowsBased] (group [type]): see {!type-type_}. *)
   }
+
+  and type_ =
+    | Basic_sli of Basic_sli.t
+        (** [basicSli]: Basic SLI on a well-known service type. *)
+    | Request_based of Request_based_sli.t
+        (** [requestBased]: Request-based SLIs *)
+    | Windows_based of Windows_based_sli.t
+        (** [windowsBased]: Windows-based SLIs *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?basic_sli:Basic_sli.t ->
-    ?request_based:Request_based_sli.t ->
-    ?windows_based:Windows_based_sli.t ->
-    unit ->
-    t
+  val make : ?type_:type_ -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -276,31 +280,34 @@ end
 @canonical Gcloud_monitoring_v3.Service_level_objective *)
 module Service_level_objective : sig
   type t = {
-    calendar_period : Service_level_objective_calendar_period.t option;
-        (** A calendar period, semantically "since the start of the current ". At this time, only DAY, WEEK, FORTNIGHT, and MONTH are supported. *)
+    period : period option;
+        (** At most one of [calendarPeriod], [rollingPeriod] (group [period]): see {!type-period}. *)
     display_name : string;
         (** Name used for UI elements listing this SLO. Absent or null in a response: [""], as an empty value. *)
     goal : float;
         (** The fraction of service that must be good in order for this objective to be met. 0 < goal <= 0.9999. *)
     name : string;
         (** Identifier. Resource name for this ServiceLevelObjective. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/services/\[SERVICE_ID\]/serviceLevelObjectives/\[SLO_NAME\] Absent or null in a response: [""], as an empty value. *)
-    rolling_period : Ptime.Span.t option;
-        (** A rolling time period, semantically "in the past ". Must be an integer multiple of 1 day no larger than 30 days. *)
     service_level_indicator : Service_level_indicator.t option;
         (** The definition of good service, used to measure and calculate the quality of the Service's performance with respect to a single aspect of service quality. *)
     user_labels : string Gcloud_runtime.String_map.t;
         (** Labels which have been used to annotate the service-level objective. Label keys must start with a letter. Label keys and values may contain lowercase letters, numbers, underscores, and dashes. Label keys and values have a maximum length of 63 characters, and must be less than 128 bytes in size. Up to 64 label entries may be stored. For labels which do not have a semantic value, the empty string may be supplied for the label value. *)
   }
 
+  and period =
+    | Calendar_period of Service_level_objective_calendar_period.t
+        (** [calendarPeriod]: A calendar period, semantically "since the start of the current ". At this time, only DAY, WEEK, FORTNIGHT, and MONTH are supported. *)
+    | Rolling_period of Ptime.Span.t
+        (** [rollingPeriod]: A rolling time period, semantically "in the past ". Must be an integer multiple of 1 day no larger than 30 days. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?calendar_period:Service_level_objective_calendar_period.t ->
+    ?period:period ->
     ?display_name:string ->
     ?goal:float ->
     ?name:string ->
-    ?rolling_period:Ptime.Span.t ->
     ?service_level_indicator:Service_level_indicator.t ->
     ?user_labels:string Gcloud_runtime.String_map.t ->
     unit ->

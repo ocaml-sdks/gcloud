@@ -24,24 +24,43 @@ end
 
 module Basic_sli = struct
   type t = {
-    availability : Availability_criteria.t option;
-    latency : Latency_criteria.t option;
+    sli_criteria : sli_criteria option;
     location : string list;
     method_ : string list;
     version : string list;
   }
 
+  and sli_criteria =
+    | Availability of Availability_criteria.t
+    | Latency of Latency_criteria.t
+
   let jsont =
     Jsont.Object.map ~kind:"Basic_sli"
       (fun availability latency location method_ version ->
-        { availability; latency; location; method_; version })
+        {
+          sli_criteria =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Availability v) availability;
+                Stdlib.Option.map (fun v -> Latency v) latency;
+              ];
+          location;
+          method_;
+          version;
+        })
     |> Jsont.Object.mem "availability"
          (Jsont.option Availability_criteria.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.availability)
+         ~enc:(fun (r : t) ->
+           match r.sli_criteria with
+           | Stdlib.Option.Some (Availability v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "latency" (Jsont.option Latency_criteria.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.latency)
+         ~enc:(fun (r : t) ->
+           match r.sli_criteria with
+           | Stdlib.Option.Some (Latency v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "location"
          (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -59,9 +78,8 @@ module Basic_sli = struct
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?availability ?latency ?(location = []) ?(method_ = [])
-      ?(version = []) () =
-    { availability; latency; location; method_; version }
+  let make ?sli_criteria ?(location = []) ?(method_ = []) ?(version = []) () =
+    { sli_criteria; location; method_; version }
 end
 
 module Range_google_monitoring_v3 = struct
@@ -181,44 +199,74 @@ module Time_series_ratio = struct
 end
 
 module Request_based_sli = struct
-  type t = {
-    distribution_cut : Distribution_cut.t option;
-    good_total_ratio : Time_series_ratio.t option;
-  }
+  type t = { method_ : method_ option }
+
+  and method_ =
+    | Distribution_cut of Distribution_cut.t
+    | Good_total_ratio of Time_series_ratio.t
 
   let jsont =
     Jsont.Object.map ~kind:"Request_based_sli"
       (fun distribution_cut good_total_ratio ->
-        { distribution_cut; good_total_ratio })
+        {
+          method_ =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Distribution_cut v) distribution_cut;
+                Stdlib.Option.map (fun v -> Good_total_ratio v) good_total_ratio;
+              ];
+        })
     |> Jsont.Object.mem "distributionCut" (Jsont.option Distribution_cut.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.distribution_cut)
+         ~enc:(fun (r : t) ->
+           match r.method_ with
+           | Stdlib.Option.Some (Distribution_cut v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "goodTotalRatio" (Jsont.option Time_series_ratio.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.good_total_ratio)
+         ~enc:(fun (r : t) ->
+           match r.method_ with
+           | Stdlib.Option.Some (Good_total_ratio v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?distribution_cut ?good_total_ratio () =
-    { distribution_cut; good_total_ratio }
+  let make ?method_ () = { method_ }
 end
 
 module Performance_threshold = struct
-  type t = {
-    basic_sli_performance : Basic_sli.t option;
-    performance : Request_based_sli.t option;
-    threshold : float;
-  }
+  type t = { type_ : type_ option; threshold : float }
+
+  and type_ =
+    | Basic_sli_performance of Basic_sli.t
+    | Performance of Request_based_sli.t
 
   let jsont =
     Jsont.Object.map ~kind:"Performance_threshold"
       (fun basic_sli_performance performance threshold ->
-        { basic_sli_performance; performance; threshold })
+        {
+          type_ =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Basic_sli_performance v)
+                  basic_sli_performance;
+                Stdlib.Option.map (fun v -> Performance v) performance;
+              ];
+          threshold;
+        })
     |> Jsont.Object.mem "basicSliPerformance" (Jsont.option Basic_sli.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.basic_sli_performance)
+         ~enc:(fun (r : t) ->
+           match r.type_ with
+           | Stdlib.Option.Some (Basic_sli_performance v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "performance" (Jsont.option Request_based_sli.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.performance)
+         ~enc:(fun (r : t) ->
+           match r.type_ with
+           | Stdlib.Option.Some (Performance v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "threshold"
          (Gcloud_runtime.lenient 0. Jsont.number)
          ~dec_absent:0.
@@ -226,8 +274,7 @@ module Performance_threshold = struct
          ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?basic_sli_performance ?performance ?(threshold = 0.) () =
-    { basic_sli_performance; performance; threshold }
+  let make ?type_ ?(threshold = 0.) () = { type_; threshold }
 end
 
 module Metric_range = struct
@@ -251,12 +298,15 @@ end
 
 module Windows_based_sli = struct
   type t = {
-    good_bad_metric_filter : string option;
-    good_total_ratio_threshold : Performance_threshold.t option;
-    metric_mean_in_range : Metric_range.t option;
-    metric_sum_in_range : Metric_range.t option;
+    window_criterion : window_criterion option;
     window_period : Ptime.Span.t option;
   }
+
+  and window_criterion =
+    | Good_bad_metric_filter of string
+    | Good_total_ratio_threshold of Performance_threshold.t
+    | Metric_mean_in_range of Metric_range.t
+    | Metric_sum_in_range of Metric_range.t
 
   let jsont =
     Jsont.Object.map ~kind:"Windows_based_sli"
@@ -268,78 +318,117 @@ module Windows_based_sli = struct
         window_period
       ->
         {
-          good_bad_metric_filter;
-          good_total_ratio_threshold;
-          metric_mean_in_range;
-          metric_sum_in_range;
+          window_criterion =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Good_bad_metric_filter v)
+                  good_bad_metric_filter;
+                Stdlib.Option.map
+                  (fun v -> Good_total_ratio_threshold v)
+                  good_total_ratio_threshold;
+                Stdlib.Option.map
+                  (fun v -> Metric_mean_in_range v)
+                  metric_mean_in_range;
+                Stdlib.Option.map
+                  (fun v -> Metric_sum_in_range v)
+                  metric_sum_in_range;
+              ];
           window_period;
         })
     |> Jsont.Object.mem "goodBadMetricFilter" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.good_bad_metric_filter)
+         ~enc:(fun (r : t) ->
+           match r.window_criterion with
+           | Stdlib.Option.Some (Good_bad_metric_filter v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "goodTotalRatioThreshold"
          (Jsont.option Performance_threshold.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.good_total_ratio_threshold)
+         ~enc:(fun (r : t) ->
+           match r.window_criterion with
+           | Stdlib.Option.Some (Good_total_ratio_threshold v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "metricMeanInRange" (Jsont.option Metric_range.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metric_mean_in_range)
+         ~enc:(fun (r : t) ->
+           match r.window_criterion with
+           | Stdlib.Option.Some (Metric_mean_in_range v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "metricSumInRange" (Jsont.option Metric_range.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metric_sum_in_range)
+         ~enc:(fun (r : t) ->
+           match r.window_criterion with
+           | Stdlib.Option.Some (Metric_sum_in_range v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "windowPeriod"
          (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.window_period)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?good_bad_metric_filter ?good_total_ratio_threshold
-      ?metric_mean_in_range ?metric_sum_in_range ?window_period () =
-    {
-      good_bad_metric_filter;
-      good_total_ratio_threshold;
-      metric_mean_in_range;
-      metric_sum_in_range;
-      window_period;
-    }
+  let make ?window_criterion ?window_period () =
+    { window_criterion; window_period }
 end
 
 module Service_level_indicator = struct
-  type t = {
-    basic_sli : Basic_sli.t option;
-    request_based : Request_based_sli.t option;
-    windows_based : Windows_based_sli.t option;
-  }
+  type t = { type_ : type_ option }
+
+  and type_ =
+    | Basic_sli of Basic_sli.t
+    | Request_based of Request_based_sli.t
+    | Windows_based of Windows_based_sli.t
 
   let jsont =
     Jsont.Object.map ~kind:"Service_level_indicator"
       (fun basic_sli request_based windows_based ->
-        { basic_sli; request_based; windows_based })
+        {
+          type_ =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Basic_sli v) basic_sli;
+                Stdlib.Option.map (fun v -> Request_based v) request_based;
+                Stdlib.Option.map (fun v -> Windows_based v) windows_based;
+              ];
+        })
     |> Jsont.Object.mem "basicSli" (Jsont.option Basic_sli.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.basic_sli)
+         ~enc:(fun (r : t) ->
+           match r.type_ with
+           | Stdlib.Option.Some (Basic_sli v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "requestBased" (Jsont.option Request_based_sli.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_based)
+         ~enc:(fun (r : t) ->
+           match r.type_ with
+           | Stdlib.Option.Some (Request_based v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "windowsBased" (Jsont.option Windows_based_sli.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.windows_based)
+         ~enc:(fun (r : t) ->
+           match r.type_ with
+           | Stdlib.Option.Some (Windows_based v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?basic_sli ?request_based ?windows_based () =
-    { basic_sli; request_based; windows_based }
+  let make ?type_ () = { type_ }
 end
 
 module Service_level_objective = struct
   type t = {
-    calendar_period : Service_level_objective_calendar_period.t option;
+    period : period option;
     display_name : string;
     goal : float;
     name : string;
-    rolling_period : Ptime.Span.t option;
     service_level_indicator : Service_level_indicator.t option;
     user_labels : string Gcloud_runtime.String_map.t;
   }
+
+  and period =
+    | Calendar_period of Service_level_objective_calendar_period.t
+    | Rolling_period of Ptime.Span.t
 
   let jsont =
     Jsont.Object.map ~kind:"Service_level_objective"
@@ -353,18 +442,25 @@ module Service_level_objective = struct
         user_labels
       ->
         {
-          calendar_period;
+          period =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Calendar_period v) calendar_period;
+                Stdlib.Option.map (fun v -> Rolling_period v) rolling_period;
+              ];
           display_name;
           goal;
           name;
-          rolling_period;
           service_level_indicator;
           user_labels;
         })
     |> Jsont.Object.mem "calendarPeriod"
          (Jsont.option Service_level_objective_calendar_period.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.calendar_period)
+         ~enc:(fun (r : t) ->
+           match r.period with
+           | Stdlib.Option.Some (Calendar_period v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "displayName"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -383,7 +479,10 @@ module Service_level_objective = struct
     |> Jsont.Object.mem "rollingPeriod"
          (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rolling_period)
+         ~enc:(fun (r : t) ->
+           match r.period with
+           | Stdlib.Option.Some (Rolling_period v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "serviceLevelIndicator"
          (Jsont.option Service_level_indicator.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -396,18 +495,10 @@ module Service_level_objective = struct
          ~enc:(fun (r : t) -> r.user_labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?calendar_period ?(display_name = "") ?(goal = 0.) ?(name = "")
-      ?rolling_period ?service_level_indicator
-      ?(user_labels = Gcloud_runtime.String_map.empty) () =
-    {
-      calendar_period;
-      display_name;
-      goal;
-      name;
-      rolling_period;
-      service_level_indicator;
-      user_labels;
-    }
+  let make ?period ?(display_name = "") ?(goal = 0.) ?(name = "")
+      ?service_level_indicator ?(user_labels = Gcloud_runtime.String_map.empty)
+      () =
+    { period; display_name; goal; name; service_level_indicator; user_labels }
 end
 
 module List_service_level_objectives_response = struct

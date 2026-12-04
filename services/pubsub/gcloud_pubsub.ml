@@ -689,8 +689,10 @@ module Make (R : RUNNER) = struct
                         (fun (service_account_email, audience) ->
                           V1.Oidc_token.make ~service_account_email ~audience ())
                         p.oidc)
-                   ?no_wrapper:
-                     (if p.unwrapped then Some (V1.No_wrapper.make ()) else None)
+                   ?wrapper:
+                     (if p.unwrapped then
+                        Some (No_wrapper (V1.No_wrapper.make ()))
+                      else None)
                    ()));
         ack_deadline_seconds = ack_deadline |? config.ack_deadline_seconds;
         message_retention_duration =
@@ -746,11 +748,12 @@ module Make (R : RUNNER) = struct
     R.return ()
 
   let seek_to_time ?project client id time =
-    seek ?project client id (V1.Seek_request.make ~time ())
+    seek ?project client id (V1.Seek_request.make ~target:(Time time) ())
 
   let seek_to_snapshot ?project client id ~snapshot =
     let* snapshot = resolve ?project client snapshot_name snapshot in
-    seek ?project client id (V1.Seek_request.make ~snapshot ())
+    seek ?project client id
+      (V1.Seek_request.make ~target:(Snapshot snapshot) ())
 
   let create_snapshot ?project ?(labels = []) client ~subscription id =
     let* name = resolve ?project client snapshot_name id in

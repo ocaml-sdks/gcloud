@@ -80,17 +80,20 @@ module Env_var : sig
   type t = {
     name : string;
         (** Required. Name of the environment variable. Must not exceed 32768 characters. Absent or null in a response: [""], as an empty value. *)
-    value : string option;
-        (** Literal value of the environment variable. Defaults to "", and the maximum length is 32768 bytes. Variable references are not supported in Cloud Run. *)
-    value_source : Env_var_source.t option;
-        (** Source for the environment variable's value. *)
+    values : values option;
+        (** At most one of [value], [valueSource] (group [values]): see {!type-values}. *)
   }
+
+  and values =
+    | Value of string
+        (** [value]: Literal value of the environment variable. Defaults to "", and the maximum length is 32768 bytes. Variable references are not supported in Cloud Run. *)
+    | Value_source of Env_var_source.t
+        (** [valueSource]: Source for the environment variable's value. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?name:string -> ?value:string -> ?value_source:Env_var_source.t -> unit -> t
+  val make : ?name:string -> ?values:values -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -381,18 +384,12 @@ end
 @canonical Gcloud_run_v2.Condition *)
 module Condition : sig
   type t = {
-    execution_reason : Condition_execution_reason.t option;
-        (** Output only. A reason for the execution condition. *)
-    instance_reason : Condition_instance_reason.t option;
-        (** Output only. A reason for the instance condition. *)
+    reasons : reasons option;
+        (** At most one of [executionReason], [instanceReason], [reason], [revisionReason] (group [reasons]): see {!type-reasons}. *)
     last_transition_time : Ptime.t option;
         (** Output only. Last time the condition transitioned from one status to another. *)
     message : string;
         (** Output only. Human readable message indicating details about the current status. Absent or null in a response: [""], as an empty value. *)
-    reason : Condition_reason.t option;
-        (** Output only. A common (service-level) reason for this condition. *)
-    revision_reason : Condition_revision_reason.t option;
-        (** Output only. A reason for the revision condition. *)
     severity : Condition_severity.t;
         (** Output only. How to interpret failures of this condition, one of Error, Warning, Info *)
     state : Condition_state.t;  (** Output only. State of the condition. *)
@@ -400,16 +397,23 @@ module Condition : sig
         (** Output only. type is used to communicate the status of the reconciliation process. See also: https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting Types common to all resources include: * "Ready": True when the Resource is ready. Absent or null in a response: [""], as an empty value. *)
   }
 
+  and reasons =
+    | Execution_reason of Condition_execution_reason.t
+        (** [executionReason]: Output only. A reason for the execution condition. *)
+    | Instance_reason of Condition_instance_reason.t
+        (** [instanceReason]: Output only. A reason for the instance condition. *)
+    | Reason of Condition_reason.t
+        (** [reason]: Output only. A common (service-level) reason for this condition. *)
+    | Revision_reason of Condition_revision_reason.t
+        (** [revisionReason]: Output only. A reason for the revision condition. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?execution_reason:Condition_execution_reason.t ->
-    ?instance_reason:Condition_instance_reason.t ->
+    ?reasons:reasons ->
     ?last_transition_time:Ptime.t ->
     ?message:string ->
-    ?reason:Condition_reason.t ->
-    ?revision_reason:Condition_revision_reason.t ->
     ?severity:Condition_severity.t ->
     ?state:Condition_state.t ->
     ?type_:string ->
@@ -498,30 +502,32 @@ module Probe : sig
   type t = {
     failure_threshold : int;
         (** Optional. Minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1. *)
-    grpc : Grpc_action.t option;
-        (** Optional. GRPC specifies an action involving a gRPC port. Exactly one of httpGet, tcpSocket, or grpc must be specified. *)
-    http_get : Http_get_action.t option;
-        (** Optional. HTTPGet specifies the http request to perform. Exactly one of httpGet, tcpSocket, or grpc must be specified. *)
+    probe_type : probe_type option;
+        (** At most one of [grpc], [httpGet], [tcpSocket] (group [probe_type]): see {!type-probe_type}. *)
     initial_delay_seconds : int;
         (** Optional. Number of seconds after the container has started before the probe is initiated. Defaults to 0 seconds. Minimum value is 0. Maximum value for liveness probe is 3600. Maximum value for startup probe is 240. *)
     period_seconds : int;
         (** Optional. How often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1. Maximum value for liveness probe is 3600. Maximum value for startup probe is 240. Must be greater or equal than timeout_seconds. *)
-    tcp_socket : Tcp_socket_action.t option;
-        (** Optional. TCPSocket specifies an action involving a TCP port. Exactly one of httpGet, tcpSocket, or grpc must be specified. *)
     timeout_seconds : int;
         (** Optional. Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. Maximum value is 3600. Must be smaller than period_seconds. *)
   }
+
+  and probe_type =
+    | Grpc of Grpc_action.t
+        (** [grpc]: Optional. GRPC specifies an action involving a gRPC port. Exactly one of httpGet, tcpSocket, or grpc must be specified. *)
+    | Http_get of Http_get_action.t
+        (** [httpGet]: Optional. HTTPGet specifies the http request to perform. Exactly one of httpGet, tcpSocket, or grpc must be specified. *)
+    | Tcp_socket of Tcp_socket_action.t
+        (** [tcpSocket]: Optional. TCPSocket specifies an action involving a TCP port. Exactly one of httpGet, tcpSocket, or grpc must be specified. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
     ?failure_threshold:int ->
-    ?grpc:Grpc_action.t ->
-    ?http_get:Http_get_action.t ->
+    ?probe_type:probe_type ->
     ?initial_delay_seconds:int ->
     ?period_seconds:int ->
-    ?tcp_socket:Tcp_socket_action.t ->
     ?timeout_seconds:int ->
     unit ->
     t
@@ -609,20 +615,20 @@ end
 @canonical Gcloud_run_v2.Source_code *)
 module Source_code : sig
   type t = {
-    cloud_storage_source : Schemas_0b3a91ce.Cloud_storage_source.t option;
-        (** The source is a Cloud Storage bucket. *)
-    inlined_source : Inlined_source.t option;
-        (** Optional. Input only. Source code inlined in the request. Cloud Run will store the inlined_source to Cloud Storage and replace the field with cloud_storage_source. This field is only supported in Cloud Run Service. *)
+    source_type : source_type option;
+        (** At most one of [cloudStorageSource], [inlinedSource] (group [source_type]): see {!type-source_type}. *)
   }
+
+  and source_type =
+    | Cloud_storage_source of Schemas_0b3a91ce.Cloud_storage_source.t
+        (** [cloudStorageSource]: The source is a Cloud Storage bucket. *)
+    | Inlined_source of Inlined_source.t
+        (** [inlinedSource]: Optional. Input only. Source code inlined in the request. Cloud Run will store the inlined_source to Cloud Storage and replace the field with cloud_storage_source. This field is only supported in Cloud Run Service. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?cloud_storage_source:Schemas_0b3a91ce.Cloud_storage_source.t ->
-    ?inlined_source:Inlined_source.t ->
-    unit ->
-    t
+  val make : ?source_type:source_type -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -916,32 +922,28 @@ end
 @canonical Gcloud_run_v2.Volume *)
 module Volume : sig
   type t = {
-    cloud_sql_instance : Cloud_sql_instance.t option;
-        (** For Cloud SQL volumes, contains the specific instances that should be mounted. Visit https://cloud.google.com/sql/docs/mysql/connect-run for more information on how to connect Cloud SQL and Cloud Run. *)
-    empty_dir : Empty_dir_volume_source.t option;
-        (** Ephemeral storage used as a shared volume. *)
-    gcs : Gcs_volume_source.t option;
-        (** Persistent storage backed by a Google Cloud Storage bucket. *)
+    volume_type : volume_type option;
+        (** At most one of [cloudSqlInstance], [emptyDir], [gcs], [nfs], [secret] (group [volume_type]): see {!type-volume_type}. *)
     name : string;
         (** Required. Volume's name. Absent or null in a response: [""], as an empty value. *)
-    nfs : Nfs_volume_source.t option;
-        (** For NFS Voumes, contains the path to the nfs Volume *)
-    secret : Secret_volume_source.t option;
-        (** Secret represents a secret that should populate this volume. *)
   }
+
+  and volume_type =
+    | Cloud_sql_instance of Cloud_sql_instance.t
+        (** [cloudSqlInstance]: For Cloud SQL volumes, contains the specific instances that should be mounted. Visit https://cloud.google.com/sql/docs/mysql/connect-run for more information on how to connect Cloud SQL and Cloud Run. *)
+    | Empty_dir of Empty_dir_volume_source.t
+        (** [emptyDir]: Ephemeral storage used as a shared volume. *)
+    | Gcs of Gcs_volume_source.t
+        (** [gcs]: Persistent storage backed by a Google Cloud Storage bucket. *)
+    | Nfs of Nfs_volume_source.t
+        (** [nfs]: For NFS Voumes, contains the path to the nfs Volume *)
+    | Secret of Secret_volume_source.t
+        (** [secret]: Secret represents a secret that should populate this volume. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?cloud_sql_instance:Cloud_sql_instance.t ->
-    ?empty_dir:Empty_dir_volume_source.t ->
-    ?gcs:Gcs_volume_source.t ->
-    ?name:string ->
-    ?nfs:Nfs_volume_source.t ->
-    ?secret:Secret_volume_source.t ->
-    unit ->
-    t
+  val make : ?volume_type:volume_type -> ?name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

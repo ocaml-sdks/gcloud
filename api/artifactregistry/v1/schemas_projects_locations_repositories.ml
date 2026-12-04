@@ -91,31 +91,48 @@ module Remote_repository_config_apt_repository_public_repository = struct
 end
 
 module Apt_repository = struct
-  type t = {
-    custom_repository :
-      Remote_repository_config_apt_repository_custom_repository.t option;
-    public_repository :
-      Remote_repository_config_apt_repository_public_repository.t option;
-  }
+  type t = { upstream : upstream option }
+
+  and upstream =
+    | Custom_repository of
+        Remote_repository_config_apt_repository_custom_repository.t
+    | Public_repository of
+        Remote_repository_config_apt_repository_public_repository.t
 
   let jsont =
     Jsont.Object.map ~kind:"Apt_repository"
       (fun custom_repository public_repository ->
-        { custom_repository; public_repository })
+        {
+          upstream =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Custom_repository v)
+                  custom_repository;
+                Stdlib.Option.map
+                  (fun v -> Public_repository v)
+                  public_repository;
+              ];
+        })
     |> Jsont.Object.mem "customRepository"
          (Jsont.option
             Remote_repository_config_apt_repository_custom_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_repository)
+         ~enc:(fun (r : t) ->
+           match r.upstream with
+           | Stdlib.Option.Some (Custom_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "publicRepository"
          (Jsont.option
             Remote_repository_config_apt_repository_public_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_repository)
+         ~enc:(fun (r : t) ->
+           match r.upstream with
+           | Stdlib.Option.Some (Public_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?custom_repository ?public_repository () =
-    { custom_repository; public_repository }
+  let make ?upstream () = { upstream }
 end
 
 module Binding = struct
@@ -321,15 +338,29 @@ end
 module Cleanup_policy = struct
   type t = {
     action : Cleanup_policy_action.t;
-    condition : Cleanup_policy_condition.t option;
+    condition_type : condition_type option;
     id : string;
-    most_recent_versions : Cleanup_policy_most_recent_versions.t option;
   }
+
+  and condition_type =
+    | Condition of Cleanup_policy_condition.t
+    | Most_recent_versions of Cleanup_policy_most_recent_versions.t
 
   let jsont =
     Jsont.Object.map ~kind:"Cleanup_policy"
       (fun action condition id most_recent_versions ->
-        { action; condition; id; most_recent_versions })
+        {
+          action;
+          condition_type =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Condition v) condition;
+                Stdlib.Option.map
+                  (fun v -> Most_recent_versions v)
+                  most_recent_versions;
+              ];
+          id;
+        })
     |> Jsont.Object.mem "action"
          (Gcloud_runtime.lenient Cleanup_policy_action.ACTION_UNSPECIFIED
             Cleanup_policy_action.jsont)
@@ -339,7 +370,10 @@ module Cleanup_policy = struct
     |> Jsont.Object.mem "condition"
          (Jsont.option Cleanup_policy_condition.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
+         ~enc:(fun (r : t) ->
+           match r.condition_type with
+           | Stdlib.Option.Some (Condition v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "id"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -348,12 +382,15 @@ module Cleanup_policy = struct
     |> Jsont.Object.mem "mostRecentVersions"
          (Jsont.option Cleanup_policy_most_recent_versions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.most_recent_versions)
+         ~enc:(fun (r : t) ->
+           match r.condition_type with
+           | Stdlib.Option.Some (Most_recent_versions v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(action = Cleanup_policy_action.ACTION_UNSPECIFIED) ?condition
-      ?(id = "") ?most_recent_versions () =
-    { action; condition; id; most_recent_versions }
+  let make ?(action = Cleanup_policy_action.ACTION_UNSPECIFIED) ?condition_type
+      ?(id = "") () =
+    { action; condition_type; id }
 end
 
 module Common_remote_repository = struct
@@ -407,29 +444,46 @@ module Docker_repository_public_repository = struct
 end
 
 module Docker_repository = struct
-  type t = {
-    custom_repository :
-      Remote_repository_config_docker_repository_custom_repository.t option;
-    public_repository : Docker_repository_public_repository.t option;
-  }
+  type t = { upstream : upstream option }
+
+  and upstream =
+    | Custom_repository of
+        Remote_repository_config_docker_repository_custom_repository.t
+    | Public_repository of Docker_repository_public_repository.t
 
   let jsont =
     Jsont.Object.map ~kind:"Docker_repository"
       (fun custom_repository public_repository ->
-        { custom_repository; public_repository })
+        {
+          upstream =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Custom_repository v)
+                  custom_repository;
+                Stdlib.Option.map
+                  (fun v -> Public_repository v)
+                  public_repository;
+              ];
+        })
     |> Jsont.Object.mem "customRepository"
          (Jsont.option
             Remote_repository_config_docker_repository_custom_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_repository)
+         ~enc:(fun (r : t) ->
+           match r.upstream with
+           | Stdlib.Option.Some (Custom_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "publicRepository"
          (Jsont.option Docker_repository_public_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_repository)
+         ~enc:(fun (r : t) ->
+           match r.upstream with
+           | Stdlib.Option.Some (Public_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?custom_repository ?public_repository () =
-    { custom_repository; public_repository }
+  let make ?upstream () = { upstream }
 end
 
 module Docker_repository_config = struct
@@ -451,27 +505,41 @@ end
 module Export_artifact_request = struct
   type t = {
     gcs_path : string option;
-    source_tag : string option;
-    source_version : string option;
+    source_artifact : source_artifact option;
   }
+
+  and source_artifact = Source_tag of string | Source_version of string
 
   let jsont =
     Jsont.Object.map ~kind:"Export_artifact_request"
       (fun gcs_path source_tag source_version ->
-        { gcs_path; source_tag; source_version })
+        {
+          gcs_path;
+          source_artifact =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Source_tag v) source_tag;
+                Stdlib.Option.map (fun v -> Source_version v) source_version;
+              ];
+        })
     |> Jsont.Object.mem "gcsPath" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.gcs_path)
     |> Jsont.Object.mem "sourceTag" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_tag)
+         ~enc:(fun (r : t) ->
+           match r.source_artifact with
+           | Stdlib.Option.Some (Source_tag v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "sourceVersion" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_version)
+         ~enc:(fun (r : t) ->
+           match r.source_artifact with
+           | Stdlib.Option.Some (Source_version v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?gcs_path ?source_tag ?source_version () =
-    { gcs_path; source_tag; source_version }
+  let make ?gcs_path ?source_artifact () = { gcs_path; source_artifact }
 end
 
 module Export_artifact_response = struct
@@ -794,29 +862,46 @@ module Maven_repository_public_repository = struct
 end
 
 module Maven_repository = struct
-  type t = {
-    custom_repository :
-      Remote_repository_config_maven_repository_custom_repository.t option;
-    public_repository : Maven_repository_public_repository.t option;
-  }
+  type t = { upstream : upstream option }
+
+  and upstream =
+    | Custom_repository of
+        Remote_repository_config_maven_repository_custom_repository.t
+    | Public_repository of Maven_repository_public_repository.t
 
   let jsont =
     Jsont.Object.map ~kind:"Maven_repository"
       (fun custom_repository public_repository ->
-        { custom_repository; public_repository })
+        {
+          upstream =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Custom_repository v)
+                  custom_repository;
+                Stdlib.Option.map
+                  (fun v -> Public_repository v)
+                  public_repository;
+              ];
+        })
     |> Jsont.Object.mem "customRepository"
          (Jsont.option
             Remote_repository_config_maven_repository_custom_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_repository)
+         ~enc:(fun (r : t) ->
+           match r.upstream with
+           | Stdlib.Option.Some (Custom_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "publicRepository"
          (Jsont.option Maven_repository_public_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_repository)
+         ~enc:(fun (r : t) ->
+           match r.upstream with
+           | Stdlib.Option.Some (Public_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?custom_repository ?public_repository () =
-    { custom_repository; public_repository }
+  let make ?upstream () = { upstream }
 end
 
 module No_cache_fetching = struct
@@ -844,29 +929,46 @@ module Npm_repository_public_repository = struct
 end
 
 module Npm_repository = struct
-  type t = {
-    custom_repository :
-      Remote_repository_config_npm_repository_custom_repository.t option;
-    public_repository : Npm_repository_public_repository.t option;
-  }
+  type t = { upstream : upstream option }
+
+  and upstream =
+    | Custom_repository of
+        Remote_repository_config_npm_repository_custom_repository.t
+    | Public_repository of Npm_repository_public_repository.t
 
   let jsont =
     Jsont.Object.map ~kind:"Npm_repository"
       (fun custom_repository public_repository ->
-        { custom_repository; public_repository })
+        {
+          upstream =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Custom_repository v)
+                  custom_repository;
+                Stdlib.Option.map
+                  (fun v -> Public_repository v)
+                  public_repository;
+              ];
+        })
     |> Jsont.Object.mem "customRepository"
          (Jsont.option
             Remote_repository_config_npm_repository_custom_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_repository)
+         ~enc:(fun (r : t) ->
+           match r.upstream with
+           | Stdlib.Option.Some (Custom_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "publicRepository"
          (Jsont.option Npm_repository_public_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_repository)
+         ~enc:(fun (r : t) ->
+           match r.upstream with
+           | Stdlib.Option.Some (Public_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?custom_repository ?public_repository () =
-    { custom_repository; public_repository }
+  let make ?upstream () = { upstream }
 end
 
 module Python_repository_public_repository = struct
@@ -888,29 +990,46 @@ module Python_repository_public_repository = struct
 end
 
 module Python_repository = struct
-  type t = {
-    custom_repository :
-      Remote_repository_config_python_repository_custom_repository.t option;
-    public_repository : Python_repository_public_repository.t option;
-  }
+  type t = { upstream : upstream option }
+
+  and upstream =
+    | Custom_repository of
+        Remote_repository_config_python_repository_custom_repository.t
+    | Public_repository of Python_repository_public_repository.t
 
   let jsont =
     Jsont.Object.map ~kind:"Python_repository"
       (fun custom_repository public_repository ->
-        { custom_repository; public_repository })
+        {
+          upstream =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Custom_repository v)
+                  custom_repository;
+                Stdlib.Option.map
+                  (fun v -> Public_repository v)
+                  public_repository;
+              ];
+        })
     |> Jsont.Object.mem "customRepository"
          (Jsont.option
             Remote_repository_config_python_repository_custom_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_repository)
+         ~enc:(fun (r : t) ->
+           match r.upstream with
+           | Stdlib.Option.Some (Custom_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "publicRepository"
          (Jsont.option Python_repository_public_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_repository)
+         ~enc:(fun (r : t) ->
+           match r.upstream with
+           | Stdlib.Option.Some (Public_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?custom_repository ?public_repository () =
-    { custom_repository; public_repository }
+  let make ?upstream () = { upstream }
 end
 
 module Username_password_credentials = struct
@@ -954,47 +1073,67 @@ module Upstream_credentials = struct
 end
 
 module Yum_repository = struct
-  type t = {
-    custom_repository :
-      Remote_repository_config_yum_repository_custom_repository.t option;
-    public_repository :
-      Remote_repository_config_yum_repository_public_repository.t option;
-  }
+  type t = { upstream : upstream option }
+
+  and upstream =
+    | Custom_repository of
+        Remote_repository_config_yum_repository_custom_repository.t
+    | Public_repository of
+        Remote_repository_config_yum_repository_public_repository.t
 
   let jsont =
     Jsont.Object.map ~kind:"Yum_repository"
       (fun custom_repository public_repository ->
-        { custom_repository; public_repository })
+        {
+          upstream =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Custom_repository v)
+                  custom_repository;
+                Stdlib.Option.map
+                  (fun v -> Public_repository v)
+                  public_repository;
+              ];
+        })
     |> Jsont.Object.mem "customRepository"
          (Jsont.option
             Remote_repository_config_yum_repository_custom_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_repository)
+         ~enc:(fun (r : t) ->
+           match r.upstream with
+           | Stdlib.Option.Some (Custom_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "publicRepository"
          (Jsont.option
             Remote_repository_config_yum_repository_public_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_repository)
+         ~enc:(fun (r : t) ->
+           match r.upstream with
+           | Stdlib.Option.Some (Public_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?custom_repository ?public_repository () =
-    { custom_repository; public_repository }
+  let make ?upstream () = { upstream }
 end
 
 module Remote_repository_config = struct
   type t = {
-    apt_repository : Apt_repository.t option;
-    common_repository : Common_remote_repository.t option;
+    remote_source : remote_source option;
     description : string;
     disable_upstream_validation : bool;
-    docker_repository : Docker_repository.t option;
-    maven_repository : Maven_repository.t option;
     no_cache : No_cache_fetching.t option;
-    npm_repository : Npm_repository.t option;
-    python_repository : Python_repository.t option;
     upstream_credentials : Upstream_credentials.t option;
-    yum_repository : Yum_repository.t option;
   }
+
+  and remote_source =
+    | Apt_repository of Apt_repository.t
+    | Common_repository of Common_remote_repository.t
+    | Docker_repository of Docker_repository.t
+    | Maven_repository of Maven_repository.t
+    | Npm_repository of Npm_repository.t
+    | Python_repository of Python_repository.t
+    | Yum_repository of Yum_repository.t
 
   let jsont =
     Jsont.Object.map ~kind:"Remote_repository_config"
@@ -1012,25 +1151,41 @@ module Remote_repository_config = struct
         yum_repository
       ->
         {
-          apt_repository;
-          common_repository;
+          remote_source =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Apt_repository v) apt_repository;
+                Stdlib.Option.map
+                  (fun v -> Common_repository v)
+                  common_repository;
+                Stdlib.Option.map
+                  (fun v -> Docker_repository v)
+                  docker_repository;
+                Stdlib.Option.map (fun v -> Maven_repository v) maven_repository;
+                Stdlib.Option.map (fun v -> Npm_repository v) npm_repository;
+                Stdlib.Option.map
+                  (fun v -> Python_repository v)
+                  python_repository;
+                Stdlib.Option.map (fun v -> Yum_repository v) yum_repository;
+              ];
           description;
           disable_upstream_validation;
-          docker_repository;
-          maven_repository;
           no_cache;
-          npm_repository;
-          python_repository;
           upstream_credentials;
-          yum_repository;
         })
     |> Jsont.Object.mem "aptRepository" (Jsont.option Apt_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.apt_repository)
+         ~enc:(fun (r : t) ->
+           match r.remote_source with
+           | Stdlib.Option.Some (Apt_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "commonRepository"
          (Jsont.option Common_remote_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.common_repository)
+         ~enc:(fun (r : t) ->
+           match r.remote_source with
+           | Stdlib.Option.Some (Common_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "description"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -1044,45 +1199,53 @@ module Remote_repository_config = struct
     |> Jsont.Object.mem "dockerRepository"
          (Jsont.option Docker_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.docker_repository)
+         ~enc:(fun (r : t) ->
+           match r.remote_source with
+           | Stdlib.Option.Some (Docker_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "mavenRepository" (Jsont.option Maven_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maven_repository)
+         ~enc:(fun (r : t) ->
+           match r.remote_source with
+           | Stdlib.Option.Some (Maven_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "noCache" (Jsont.option No_cache_fetching.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.no_cache)
     |> Jsont.Object.mem "npmRepository" (Jsont.option Npm_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.npm_repository)
+         ~enc:(fun (r : t) ->
+           match r.remote_source with
+           | Stdlib.Option.Some (Npm_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "pythonRepository"
          (Jsont.option Python_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.python_repository)
+         ~enc:(fun (r : t) ->
+           match r.remote_source with
+           | Stdlib.Option.Some (Python_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "upstreamCredentials"
          (Jsont.option Upstream_credentials.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upstream_credentials)
     |> Jsont.Object.mem "yumRepository" (Jsont.option Yum_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.yum_repository)
+         ~enc:(fun (r : t) ->
+           match r.remote_source with
+           | Stdlib.Option.Some (Yum_repository v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?apt_repository ?common_repository ?(description = "")
-      ?(disable_upstream_validation = false) ?docker_repository
-      ?maven_repository ?no_cache ?npm_repository ?python_repository
-      ?upstream_credentials ?yum_repository () =
+  let make ?remote_source ?(description = "")
+      ?(disable_upstream_validation = false) ?no_cache ?upstream_credentials ()
+      =
     {
-      apt_repository;
-      common_repository;
+      remote_source;
       description;
       disable_upstream_validation;
-      docker_repository;
-      maven_repository;
       no_cache;
-      npm_repository;
-      python_repository;
       upstream_credentials;
-      yum_repository;
     }
 end
 
@@ -1262,23 +1425,29 @@ module Repository = struct
     create_time : Ptime.t option;
     description : string;
     disallow_unspecified_mode : bool;
-    docker_config : Docker_repository_config.t option;
+    format_config : format_config option;
     format : Repository_format.t;
     kms_key_name : string;
     labels : string Gcloud_runtime.String_map.t;
-    maven_config : Maven_repository_config.t option;
     mode : Repository_mode.t;
     name : string;
     platform_logs_config : Schemas_bd2d4044.Platform_logs_config.t option;
     registry_uri : string;
-    remote_repository_config : Remote_repository_config.t option;
+    mode_config : mode_config option;
     satisfies_pzi : bool;
     satisfies_pzs : bool;
     size_bytes : int64;
     update_time : Ptime.t option;
-    virtual_repository_config : Virtual_repository_config.t option;
     vulnerability_scanning_config : Vulnerability_scanning_config.t option;
   }
+
+  and format_config =
+    | Docker_config of Docker_repository_config.t
+    | Maven_config of Maven_repository_config.t
+
+  and mode_config =
+    | Remote_repository_config of Remote_repository_config.t
+    | Virtual_repository_config of Virtual_repository_config.t
 
   let jsont =
     Jsont.Object.map ~kind:"Repository"
@@ -1311,21 +1480,33 @@ module Repository = struct
           create_time;
           description;
           disallow_unspecified_mode;
-          docker_config;
+          format_config =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Docker_config v) docker_config;
+                Stdlib.Option.map (fun v -> Maven_config v) maven_config;
+              ];
           format;
           kms_key_name;
           labels;
-          maven_config;
           mode;
           name;
           platform_logs_config;
           registry_uri;
-          remote_repository_config;
+          mode_config =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Remote_repository_config v)
+                  remote_repository_config;
+                Stdlib.Option.map
+                  (fun v -> Virtual_repository_config v)
+                  virtual_repository_config;
+              ];
           satisfies_pzi;
           satisfies_pzs;
           size_bytes;
           update_time;
-          virtual_repository_config;
           vulnerability_scanning_config;
         })
     |> Jsont.Object.mem "cleanupPolicies"
@@ -1356,7 +1537,10 @@ module Repository = struct
     |> Jsont.Object.mem "dockerConfig"
          (Jsont.option Docker_repository_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.docker_config)
+         ~enc:(fun (r : t) ->
+           match r.format_config with
+           | Stdlib.Option.Some (Docker_config v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "format"
          (Gcloud_runtime.lenient Repository_format.FORMAT_UNSPECIFIED
             Repository_format.jsont)
@@ -1377,7 +1561,10 @@ module Repository = struct
     |> Jsont.Object.mem "mavenConfig"
          (Jsont.option Maven_repository_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maven_config)
+         ~enc:(fun (r : t) ->
+           match r.format_config with
+           | Stdlib.Option.Some (Maven_config v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "mode"
          (Gcloud_runtime.lenient Repository_mode.MODE_UNSPECIFIED
             Repository_mode.jsont)
@@ -1401,7 +1588,11 @@ module Repository = struct
     |> Jsont.Object.mem "remoteRepositoryConfig"
          (Jsont.option Remote_repository_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.remote_repository_config)
+         ~enc:(fun (r : t) ->
+           match r.mode_config with
+           | Stdlib.Option.Some (Remote_repository_config v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "satisfiesPzi"
          (Gcloud_runtime.lenient false Jsont.bool)
          ~dec_absent:false
@@ -1424,7 +1615,11 @@ module Repository = struct
     |> Jsont.Object.mem "virtualRepositoryConfig"
          (Jsont.option Virtual_repository_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.virtual_repository_config)
+         ~enc:(fun (r : t) ->
+           match r.mode_config with
+           | Stdlib.Option.Some (Virtual_repository_config v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "vulnerabilityScanningConfig"
          (Jsont.option Vulnerability_scanning_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1433,35 +1628,32 @@ module Repository = struct
 
   let make ?(cleanup_policies = Gcloud_runtime.String_map.empty)
       ?(cleanup_policy_dry_run = false) ?create_time ?(description = "")
-      ?(disallow_unspecified_mode = false) ?docker_config
+      ?(disallow_unspecified_mode = false) ?format_config
       ?(format = Repository_format.FORMAT_UNSPECIFIED) ?(kms_key_name = "")
-      ?(labels = Gcloud_runtime.String_map.empty) ?maven_config
+      ?(labels = Gcloud_runtime.String_map.empty)
       ?(mode = Repository_mode.MODE_UNSPECIFIED) ?(name = "")
-      ?platform_logs_config ?(registry_uri = "") ?remote_repository_config
+      ?platform_logs_config ?(registry_uri = "") ?mode_config
       ?(satisfies_pzi = false) ?(satisfies_pzs = false) ?(size_bytes = 0L)
-      ?update_time ?virtual_repository_config ?vulnerability_scanning_config ()
-      =
+      ?update_time ?vulnerability_scanning_config () =
     {
       cleanup_policies;
       cleanup_policy_dry_run;
       create_time;
       description;
       disallow_unspecified_mode;
-      docker_config;
+      format_config;
       format;
       kms_key_name;
       labels;
-      maven_config;
       mode;
       name;
       platform_logs_config;
       registry_uri;
-      remote_repository_config;
+      mode_config;
       satisfies_pzi;
       satisfies_pzs;
       size_bytes;
       update_time;
-      virtual_repository_config;
       vulnerability_scanning_config;
     }
 end

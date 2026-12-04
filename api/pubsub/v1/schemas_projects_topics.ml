@@ -363,14 +363,17 @@ end
 
 module Cloud_storage = struct
   type t = {
-    avro_format : Avro_format.t option;
+    input_format : input_format option;
     bucket : string;
     match_glob : string;
     minimum_object_create_time : Ptime.t option;
-    pubsub_avro_format : Pub_sub_avro_format.t option;
     state : Cloud_storage_state.t;
-    text_format : Text_format.t option;
   }
+
+  and input_format =
+    | Avro_format of Avro_format.t
+    | Pubsub_avro_format of Pub_sub_avro_format.t
+    | Text_format of Text_format.t
 
   let jsont =
     Jsont.Object.map ~kind:"Cloud_storage"
@@ -384,17 +387,26 @@ module Cloud_storage = struct
         text_format
       ->
         {
-          avro_format;
+          input_format =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Avro_format v) avro_format;
+                Stdlib.Option.map
+                  (fun v -> Pubsub_avro_format v)
+                  pubsub_avro_format;
+                Stdlib.Option.map (fun v -> Text_format v) text_format;
+              ];
           bucket;
           match_glob;
           minimum_object_create_time;
-          pubsub_avro_format;
           state;
-          text_format;
         })
     |> Jsont.Object.mem "avroFormat" (Jsont.option Avro_format.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.avro_format)
+         ~enc:(fun (r : t) ->
+           match r.input_format with
+           | Stdlib.Option.Some (Avro_format v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "bucket"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -412,7 +424,10 @@ module Cloud_storage = struct
     |> Jsont.Object.mem "pubsubAvroFormat"
          (Jsont.option Pub_sub_avro_format.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pubsub_avro_format)
+         ~enc:(fun (r : t) ->
+           match r.input_format with
+           | Stdlib.Option.Some (Pubsub_avro_format v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "state"
          (Gcloud_runtime.lenient Cloud_storage_state.STATE_UNSPECIFIED
             Cloud_storage_state.jsont)
@@ -421,21 +436,16 @@ module Cloud_storage = struct
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "textFormat" (Jsont.option Text_format.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_format)
+         ~enc:(fun (r : t) ->
+           match r.input_format with
+           | Stdlib.Option.Some (Text_format v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?avro_format ?(bucket = "") ?(match_glob = "")
-      ?minimum_object_create_time ?pubsub_avro_format
-      ?(state = Cloud_storage_state.STATE_UNSPECIFIED) ?text_format () =
-    {
-      avro_format;
-      bucket;
-      match_glob;
-      minimum_object_create_time;
-      pubsub_avro_format;
-      state;
-      text_format;
-    }
+  let make ?input_format ?(bucket = "") ?(match_glob = "")
+      ?minimum_object_create_time
+      ?(state = Cloud_storage_state.STATE_UNSPECIFIED) () =
+    { input_format; bucket; match_glob; minimum_object_create_time; state }
 end
 
 module Confluent_cloud_state = struct
@@ -607,13 +617,16 @@ end
 
 module Ingestion_data_source_settings = struct
   type t = {
-    aws_kinesis : Aws_kinesis.t option;
-    aws_msk : Aws_msk.t option;
-    azure_event_hubs : Azure_event_hubs.t option;
-    cloud_storage : Cloud_storage.t option;
-    confluent_cloud : Confluent_cloud.t option;
+    source : source option;
     platform_logs_settings : Platform_logs_settings.t option;
   }
+
+  and source =
+    | Aws_kinesis of Aws_kinesis.t
+    | Aws_msk of Aws_msk.t
+    | Azure_event_hubs of Azure_event_hubs.t
+    | Cloud_storage of Cloud_storage.t
+    | Confluent_cloud of Confluent_cloud.t
 
   let jsont =
     Jsont.Object.map ~kind:"Ingestion_data_source_settings"
@@ -626,44 +639,55 @@ module Ingestion_data_source_settings = struct
         platform_logs_settings
       ->
         {
-          aws_kinesis;
-          aws_msk;
-          azure_event_hubs;
-          cloud_storage;
-          confluent_cloud;
+          source =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Aws_kinesis v) aws_kinesis;
+                Stdlib.Option.map (fun v -> Aws_msk v) aws_msk;
+                Stdlib.Option.map (fun v -> Azure_event_hubs v) azure_event_hubs;
+                Stdlib.Option.map (fun v -> Cloud_storage v) cloud_storage;
+                Stdlib.Option.map (fun v -> Confluent_cloud v) confluent_cloud;
+              ];
           platform_logs_settings;
         })
     |> Jsont.Object.mem "awsKinesis" (Jsont.option Aws_kinesis.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aws_kinesis)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Aws_kinesis v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "awsMsk" (Jsont.option Aws_msk.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aws_msk)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Aws_msk v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "azureEventHubs" (Jsont.option Azure_event_hubs.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.azure_event_hubs)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Azure_event_hubs v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "cloudStorage" (Jsont.option Cloud_storage.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloud_storage)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Cloud_storage v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "confluentCloud" (Jsont.option Confluent_cloud.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confluent_cloud)
+         ~enc:(fun (r : t) ->
+           match r.source with
+           | Stdlib.Option.Some (Confluent_cloud v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "platformLogsSettings"
          (Jsont.option Platform_logs_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.platform_logs_settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?aws_kinesis ?aws_msk ?azure_event_hubs ?cloud_storage
-      ?confluent_cloud ?platform_logs_settings () =
-    {
-      aws_kinesis;
-      aws_msk;
-      azure_event_hubs;
-      cloud_storage;
-      confluent_cloud;
-      platform_logs_settings;
-    }
+  let make ?source ?platform_logs_settings () =
+    { source; platform_logs_settings }
 end
 
 module Message_storage_policy = struct

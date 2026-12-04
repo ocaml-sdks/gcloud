@@ -326,8 +326,8 @@ let handle t ~now ~meth ~path ~query ~body =
                        else now +. float r.ack_deadline_seconds))
           | "POST", "seek" -> (
               let r = decode V1.Seek_request.jsont body in
-              match (r.time, r.snapshot) with
-              | Some time, _ ->
+              match r.target with
+              | Some (Time time) ->
                   List.iter
                     (fun m ->
                       m.acked <-
@@ -337,7 +337,7 @@ let handle t ~now ~meth ~path ~query ~body =
                       m.lease_until <- neg_infinity)
                     s.msgs;
                   ok_empty
-              | None, Some snap -> (
+              | Some (Snapshot snap) -> (
                   match Hashtbl.find_opt t.snapshots snap with
                   | None -> not_found ()
                   | Some (_, state) ->
@@ -349,7 +349,7 @@ let handle t ~now ~meth ~path ~query ~body =
                           m.lease_until <- neg_infinity)
                         s.msgs;
                       ok_empty)
-              | None, None -> error 400 "seek: nothing" "INVALID_ARGUMENT")
+              | None -> error 400 "seek: nothing" "INVALID_ARGUMENT")
           | _ -> error 400 "bad request" "INVALID_ARGUMENT"))
   | "GET", [ "projects"; p; "subscriptions" ], "" ->
       let l =

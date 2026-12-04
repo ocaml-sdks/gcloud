@@ -310,23 +310,34 @@ module User_managed = struct
 end
 
 module Replication = struct
-  type t = {
-    automatic : Automatic.t option;
-    user_managed : User_managed.t option;
-  }
+  type t = { replication : replication option }
+  and replication = Automatic of Automatic.t | User_managed of User_managed.t
 
   let jsont =
     Jsont.Object.map ~kind:"Replication" (fun automatic user_managed ->
-        { automatic; user_managed })
+        {
+          replication =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Automatic v) automatic;
+                Stdlib.Option.map (fun v -> User_managed v) user_managed;
+              ];
+        })
     |> Jsont.Object.mem "automatic" (Jsont.option Automatic.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.automatic)
+         ~enc:(fun (r : t) ->
+           match r.replication with
+           | Stdlib.Option.Some (Automatic v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "userManaged" (Jsont.option User_managed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_managed)
+         ~enc:(fun (r : t) ->
+           match r.replication with
+           | Stdlib.Option.Some (User_managed v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?automatic ?user_managed () = { automatic; user_managed }
+  let make ?replication () = { replication }
 end
 
 module Status = struct
@@ -487,7 +498,7 @@ module Secret = struct
     create_time : Ptime.t option;
     customer_managed_encryption : Customer_managed_encryption.t option;
     etag : string;
-    expire_time : Ptime.t option;
+    expiration : expiration option;
     labels : string Gcloud_runtime.String_map.t;
     name : string;
     policy_member : Resource_policy_member.t option;
@@ -496,10 +507,11 @@ module Secret = struct
     secret_type : Secret_secret_type.t;
     tags : string Gcloud_runtime.String_map.t;
     topics : Topic.t list;
-    ttl : Ptime.Span.t option;
     version_aliases : int64 Gcloud_runtime.String_map.t;
     version_destroy_ttl : Ptime.Span.t option;
   }
+
+  and expiration = Expire_time of Ptime.t | Ttl of Ptime.Span.t
 
   let jsont =
     Jsont.Object.map ~kind:"Secret"
@@ -526,7 +538,12 @@ module Secret = struct
           create_time;
           customer_managed_encryption;
           etag;
-          expire_time;
+          expiration =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Expire_time v) expire_time;
+                Stdlib.Option.map (fun v -> Ttl v) ttl;
+              ];
           labels;
           name;
           policy_member;
@@ -535,7 +552,6 @@ module Secret = struct
           secret_type;
           tags;
           topics;
-          ttl;
           version_aliases;
           version_destroy_ttl;
         })
@@ -561,7 +577,10 @@ module Secret = struct
     |> Jsont.Object.mem "expireTime"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expire_time)
+         ~enc:(fun (r : t) ->
+           match r.expiration with
+           | Stdlib.Option.Some (Expire_time v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "labels"
          (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
             (Jsont.Object.as_string_map Jsont.string))
@@ -602,7 +621,10 @@ module Secret = struct
          ~enc:(fun (r : t) -> r.topics)
     |> Jsont.Object.mem "ttl" (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl)
+         ~enc:(fun (r : t) ->
+           match r.expiration with
+           | Stdlib.Option.Some (Ttl v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "versionAliases"
          (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
             (Jsont.Object.as_string_map Gcloud_runtime.int64_string))
@@ -616,11 +638,11 @@ module Secret = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?(annotations = Gcloud_runtime.String_map.empty) ?create_time
-      ?customer_managed_encryption ?(etag = "") ?expire_time
+      ?customer_managed_encryption ?(etag = "") ?expiration
       ?(labels = Gcloud_runtime.String_map.empty) ?(name = "") ?policy_member
       ?replication ?rotation
       ?(secret_type = Secret_secret_type.SECRET_TYPE_UNSPECIFIED)
-      ?(tags = Gcloud_runtime.String_map.empty) ?(topics = []) ?ttl
+      ?(tags = Gcloud_runtime.String_map.empty) ?(topics = [])
       ?(version_aliases = Gcloud_runtime.String_map.empty) ?version_destroy_ttl
       () =
     {
@@ -628,7 +650,7 @@ module Secret = struct
       create_time;
       customer_managed_encryption;
       etag;
-      expire_time;
+      expiration;
       labels;
       name;
       policy_member;
@@ -637,7 +659,6 @@ module Secret = struct
       secret_type;
       tags;
       topics;
-      ttl;
       version_aliases;
       version_destroy_ttl;
     }

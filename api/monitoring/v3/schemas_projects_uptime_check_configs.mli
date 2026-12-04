@@ -173,19 +173,19 @@ end
 @canonical Gcloud_monitoring_v3.Response_status_code *)
 module Response_status_code : sig
   type t = {
-    status_class : Response_status_code_status_class.t option;
-        (** A class of status codes to accept. *)
-    status_value : int option;  (** A status code to accept. *)
+    status_code : status_code option;
+        (** At most one of [statusClass], [statusValue] (group [status_code]): see {!type-status_code}. *)
   }
+
+  and status_code =
+    | Status_class of Response_status_code_status_class.t
+        (** [statusClass]: A class of status codes to accept. *)
+    | Status_value of int  (** [statusValue]: A status code to accept. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?status_class:Response_status_code_status_class.t ->
-    ?status_value:int ->
-    unit ->
-    t
+  val make : ?status_code:status_code -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -541,8 +541,8 @@ module Uptime_check_config : sig
     disabled : bool option;  (** Whether the check is disabled or not. *)
     display_name : string;
         (** A human-friendly name for the Uptime check configuration. The display name should be unique within a Cloud Monitoring Workspace in order to make it easier to identify; however, uniqueness is not enforced. Required. Absent or null in a response: [""], as an empty value. *)
-    http_check : Http_check.t option;
-        (** Contains information needed to make an HTTP or HTTPS check. *)
+    check_request_type : check_request_type option;
+        (** At most one of [httpCheck], [tcpCheck] (group [check_request_type]): see {!type-check_request_type}. *)
     internal_checkers : Internal_checker.t list;
         (** The internal checkers that this check will egress from. If is_internal is true and this list is empty, the check will egress from all the InternalCheckers configured for the project that owns this UptimeCheckConfig.
 
@@ -553,25 +553,33 @@ module Uptime_check_config : sig
 {b Deprecated.} *)
     log_check_failures : bool option;
         (** To specify whether to log the results of failed probes to Cloud Logging. *)
-    monitored_resource : Schemas_6073d4c7.Monitored_resource.t option;
-        (** The monitored resource (https://cloud.google.com/monitoring/api/resources) associated with the configuration. The following monitored resource types are valid for this field: uptime_url, gce_instance, gae_app, aws_ec2_instance, aws_elb_load_balancer k8s_service servicedirectory_service cloud_run_revision *)
+    resource : resource option;
+        (** At most one of [monitoredResource], [resourceGroup], [syntheticMonitor] (group [resource]): see {!type-resource}. *)
     name : string;
         (** Identifier. A unique resource name for this Uptime check configuration. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/uptimeCheckConfigs/\[UPTIME_CHECK_ID\] \[PROJECT_ID_OR_NUMBER\] is the Workspace host project associated with the Uptime check.This field should be omitted when creating the Uptime check configuration; on create, the resource name is assigned by the server and included in the response. Absent or null in a response: [""], as an empty value. *)
     period : Ptime.Span.t option;
         (** How often, in seconds, the Uptime check is performed. Currently, the only supported values are 60s (1 minute), 300s (5 minutes), 600s (10 minutes), and 900s (15 minutes). Optional, defaults to 60s. *)
-    resource_group : Resource_group.t option;
-        (** The group resource associated with the configuration. *)
     selected_regions : Uptime_check_config_selected_regions_item.t list;
         (** The list of regions from which the check will be run. Some regions contain one location, and others contain more than one. If this field is specified, enough regions must be provided to include a minimum of 3 locations. Not specifying this field will result in Uptime checks running from all available regions. *)
-    synthetic_monitor : Synthetic_monitor_target.t option;
-        (** Specifies a Synthetic Monitor to invoke. *)
-    tcp_check : Tcp_check.t option;
-        (** Contains information needed to make a TCP check. *)
     timeout : Ptime.Span.t option;
         (** The maximum amount of time to wait for the request to complete (must be between 1 and 60 seconds). Required. *)
     user_labels : string Gcloud_runtime.String_map.t;
         (** User-supplied key/value data to be used for organizing and identifying the UptimeCheckConfig objects.The field can contain up to 64 entries. Each key and value is limited to 63 Unicode characters or 128 bytes, whichever is smaller. Labels and values can contain only lowercase letters, numerals, underscores, and dashes. Keys must begin with a letter. *)
   }
+
+  and check_request_type =
+    | Http_check of Http_check.t
+        (** [httpCheck]: Contains information needed to make an HTTP or HTTPS check. *)
+    | Tcp_check of Tcp_check.t
+        (** [tcpCheck]: Contains information needed to make a TCP check. *)
+
+  and resource =
+    | Monitored_resource of Schemas_6073d4c7.Monitored_resource.t
+        (** [monitoredResource]: The monitored resource (https://cloud.google.com/monitoring/api/resources) associated with the configuration. The following monitored resource types are valid for this field: uptime_url, gce_instance, gae_app, aws_ec2_instance, aws_elb_load_balancer k8s_service servicedirectory_service cloud_run_revision *)
+    | Resource_group of Resource_group.t
+        (** [resourceGroup]: The group resource associated with the configuration. *)
+    | Synthetic_monitor of Synthetic_monitor_target.t
+        (** [syntheticMonitor]: Specifies a Synthetic Monitor to invoke. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -581,17 +589,14 @@ module Uptime_check_config : sig
     ?content_matchers:Content_matcher.t list ->
     ?disabled:bool ->
     ?display_name:string ->
-    ?http_check:Http_check.t ->
+    ?check_request_type:check_request_type ->
     ?internal_checkers:Internal_checker.t list ->
     ?is_internal:bool ->
     ?log_check_failures:bool ->
-    ?monitored_resource:Schemas_6073d4c7.Monitored_resource.t ->
+    ?resource:resource ->
     ?name:string ->
     ?period:Ptime.Span.t ->
-    ?resource_group:Resource_group.t ->
     ?selected_regions:Uptime_check_config_selected_regions_item.t list ->
-    ?synthetic_monitor:Synthetic_monitor_target.t ->
-    ?tcp_check:Tcp_check.t ->
     ?timeout:Ptime.Span.t ->
     ?user_labels:string Gcloud_runtime.String_map.t ->
     unit ->

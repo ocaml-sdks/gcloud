@@ -218,15 +218,29 @@ module Http_target = struct
     body : string;
     headers : string Gcloud_runtime.String_map.t;
     http_method : Http_target_http_method.t;
-    oauth_token : O_auth_token.t option;
-    oidc_token : Oidc_token.t option;
+    authorization_header : authorization_header option;
     uri : string;
   }
+
+  and authorization_header =
+    | Oauth_token of O_auth_token.t
+    | Oidc_token of Oidc_token.t
 
   let jsont =
     Jsont.Object.map ~kind:"Http_target"
       (fun body headers http_method oauth_token oidc_token uri ->
-        { body; headers; http_method; oauth_token; oidc_token; uri })
+        {
+          body;
+          headers;
+          http_method;
+          authorization_header =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map (fun v -> Oauth_token v) oauth_token;
+                Stdlib.Option.map (fun v -> Oidc_token v) oidc_token;
+              ];
+          uri;
+        })
     |> Jsont.Object.mem "body"
          (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
          ~dec_absent:""
@@ -247,10 +261,16 @@ module Http_target = struct
          ~enc:(fun (r : t) -> r.http_method)
     |> Jsont.Object.mem "oauthToken" (Jsont.option O_auth_token.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.oauth_token)
+         ~enc:(fun (r : t) ->
+           match r.authorization_header with
+           | Stdlib.Option.Some (Oauth_token v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "oidcToken" (Jsont.option Oidc_token.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.oidc_token)
+         ~enc:(fun (r : t) ->
+           match r.authorization_header with
+           | Stdlib.Option.Some (Oidc_token v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "uri"
          (Gcloud_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -260,8 +280,8 @@ module Http_target = struct
 
   let make ?(body = "") ?(headers = Gcloud_runtime.String_map.empty)
       ?(http_method = Http_target_http_method.HTTP_METHOD_UNSPECIFIED)
-      ?oauth_token ?oidc_token ?(uri = "") () =
-    { body; headers; http_method; oauth_token; oidc_token; uri }
+      ?authorization_header ?(uri = "") () =
+    { body; headers; http_method; authorization_header; uri }
 end
 
 module Pubsub_target = struct
@@ -388,13 +408,11 @@ end
 
 module Job = struct
   type t = {
-    app_engine_http_target : App_engine_http_target.t option;
+    target : target option;
     attempt_deadline : Ptime.Span.t option;
     description : string;
-    http_target : Http_target.t option;
     last_attempt_time : Ptime.t option;
     name : string;
-    pubsub_target : Pubsub_target.t option;
     retry_config : Retry_config.t option;
     satisfies_pzs : bool option;
     schedule : string;
@@ -404,6 +422,11 @@ module Job = struct
     time_zone : string;
     user_update_time : Ptime.t option;
   }
+
+  and target =
+    | App_engine_http_target of App_engine_http_target.t
+    | Http_target of Http_target.t
+    | Pubsub_target of Pubsub_target.t
 
   let jsont =
     Jsont.Object.map ~kind:"Job"
@@ -425,13 +448,19 @@ module Job = struct
         user_update_time
       ->
         {
-          app_engine_http_target;
+          target =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> App_engine_http_target v)
+                  app_engine_http_target;
+                Stdlib.Option.map (fun v -> Http_target v) http_target;
+                Stdlib.Option.map (fun v -> Pubsub_target v) pubsub_target;
+              ];
           attempt_deadline;
           description;
-          http_target;
           last_attempt_time;
           name;
-          pubsub_target;
           retry_config;
           satisfies_pzs;
           schedule;
@@ -444,7 +473,11 @@ module Job = struct
     |> Jsont.Object.mem "appEngineHttpTarget"
          (Jsont.option App_engine_http_target.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app_engine_http_target)
+         ~enc:(fun (r : t) ->
+           match r.target with
+           | Stdlib.Option.Some (App_engine_http_target v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "attemptDeadline"
          (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -456,7 +489,10 @@ module Job = struct
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "httpTarget" (Jsont.option Http_target.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_target)
+         ~enc:(fun (r : t) ->
+           match r.target with
+           | Stdlib.Option.Some (Http_target v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "lastAttemptTime"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -468,7 +504,10 @@ module Job = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "pubsubTarget" (Jsont.option Pubsub_target.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pubsub_target)
+         ~enc:(fun (r : t) ->
+           match r.target with
+           | Stdlib.Option.Some (Pubsub_target v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "retryConfig" (Jsont.option Retry_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_config)
@@ -503,19 +542,16 @@ module Job = struct
          ~enc:(fun (r : t) -> r.user_update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?app_engine_http_target ?attempt_deadline ?(description = "")
-      ?http_target ?last_attempt_time ?(name = "") ?pubsub_target ?retry_config
-      ?satisfies_pzs ?(schedule = "") ?schedule_time
+  let make ?target ?attempt_deadline ?(description = "") ?last_attempt_time
+      ?(name = "") ?retry_config ?satisfies_pzs ?(schedule = "") ?schedule_time
       ?(state = Job_state.STATE_UNSPECIFIED) ?status ?(time_zone = "")
       ?user_update_time () =
     {
-      app_engine_http_target;
+      target;
       attempt_deadline;
       description;
-      http_target;
       last_attempt_time;
       name;
-      pubsub_target;
       retry_config;
       satisfies_pzs;
       schedule;

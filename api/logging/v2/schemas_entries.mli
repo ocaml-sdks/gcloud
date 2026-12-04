@@ -391,8 +391,8 @@ module Log_entry : sig
         (** Optional. Information about the HTTP request associated with this log entry, if applicable. *)
     insert_id : string;
         (** Optional. A unique identifier for the log entry. If you provide a value, then Logging considers other log entries in the same project, with the same timestamp, and with the same insert_id to be duplicates which are removed in a single query result. However, there are no guarantees of de-duplication in the export of logs.If the insert_id is omitted when writing a log entry, the Logging API assigns its own unique identifier in this field.In queries, the insert_id is also used to order log entries that have the same log_name and timestamp values. Absent or null in a response: [""], as an empty value. *)
-    json_payload : Jsont.json Gcloud_runtime.String_map.t option;
-        (** The log entry payload, represented as a structure that is expressed as a JSON object. *)
+    payload : payload option;
+        (** At most one of [jsonPayload], [protoPayload], [textPayload] (group [payload]): see {!type-payload}. *)
     labels : string Gcloud_runtime.String_map.t;
         (** Optional. A map of key, value pairs that provides additional information about the log entry. The labels can be user-defined or system-defined.User-defined labels are arbitrary key, value pairs that you can use to classify logs.System-defined labels are defined by cloud services for platform logs. They have two components - a service namespace component and the attribute name. For example: compute.googleapis.com/resource_name.Cloud Logging truncates label keys that exceed 512 B and label values that exceed 64 KB upon their associated log entry being written. The truncation is indicated by an ellipsis at the end of the character string. *)
     log_name : string;
@@ -405,8 +405,6 @@ module Log_entry : sig
         (** Optional. Information about an operation associated with the log entry, if applicable. *)
     otel : Jsont.json Gcloud_runtime.String_map.t option;
         (** Optional. The structured OpenTelemetry protocol payload. Contains the OpenTelemetry Resource, Instrumentation Scope, and Entities attributes for this log as they are defined in the OTLP specification, and any other fields that do not have a direct analog in the LogEntry. See https://opentelemetry.io/docs/specs/otel/logs/data-model/ *)
-    proto_payload : Jsont.json Gcloud_runtime.String_map.t option;
-        (** The log entry payload, represented as a protocol buffer. Some Google Cloud Platform services use this field for their log entry payloads.The following protocol buffer types are supported; user-defined types are not supported:"type.googleapis.com/google.cloud.audit.AuditLog" "type.googleapis.com/google.appengine.logging.v1.RequestLog" *)
     receive_timestamp : Ptime.t option;
         (** Output only. The time the log entry was received by Logging. *)
     resource : Monitored_resource.t option;
@@ -419,8 +417,6 @@ module Log_entry : sig
         (** Optional. The ID of the Cloud Trace (https://docs.cloud.google.com/trace/docs) span associated with the current operation in which the log is being written.A Span (https://docs.cloud.google.com/trace/docs/reference/v2/rest/v2/projects.traces/batchWrite#Span) represents a single operation within a trace. Whereas a trace may involve multiple different microservices running on multiple different machines, a span generally corresponds to a single logical operation being performed in a single instance of a microservice on one specific machine. Spans are the nodes within the tree that is a trace.Applications that are instrumented for tracing (https://docs.cloud.google.com/trace/docs/setup) will generally assign a new, unique span ID on each incoming request. It is also common to create and record additional spans corresponding to internal processing elements as well as issuing requests to dependencies.The span ID is expected to be a 16-character, hexadecimal encoding of an 8-byte array and should not be zero. It should be unique within the trace and should, ideally, be generated in a manner that is uniformly random.Example values: 000000000000004a 7a2190356c3fc94b 0000f00300090021 d39223e101960076 Absent or null in a response: [""], as an empty value. *)
     split : Log_split.t option;
         (** Optional. Information indicating this LogEntry is part of a sequence of multiple log entries split from a single LogEntry. *)
-    text_payload : string option;
-        (** The log entry payload, represented as a Unicode string (UTF-8). *)
     timestamp : Ptime.t option;
         (** Optional. The time the event described by the log entry occurred. This time is used to compute the log entry's age and to enforce the logs retention period. If this field is omitted in a new log entry, then Logging assigns it the current time. Timestamps have nanosecond accuracy, but trailing zeros in the fractional seconds might be omitted when the timestamp is displayed. *)
     trace : string;
@@ -428,6 +424,14 @@ module Log_entry : sig
     trace_sampled : bool;
         (** Optional. The sampling decision of the span associated with the log entry at the time the log entry was created. This field corresponds to the sampled flag in the W3C trace-context specification (https://www.w3.org/TR/trace-context/#sampled-flag). A non-sampled trace value is still useful as a request correlation identifier. The default is False. *)
   }
+
+  and payload =
+    | Json_payload of Jsont.json Gcloud_runtime.String_map.t
+        (** [jsonPayload]: The log entry payload, represented as a structure that is expressed as a JSON object. *)
+    | Proto_payload of Jsont.json Gcloud_runtime.String_map.t
+        (** [protoPayload]: The log entry payload, represented as a protocol buffer. Some Google Cloud Platform services use this field for their log entry payloads.The following protocol buffer types are supported; user-defined types are not supported:"type.googleapis.com/google.cloud.audit.AuditLog" "type.googleapis.com/google.appengine.logging.v1.RequestLog" *)
+    | Text_payload of string
+        (** [textPayload]: The log entry payload, represented as a Unicode string (UTF-8). *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -439,20 +443,18 @@ module Log_entry : sig
     ?error_groups:Log_error_group.t list ->
     ?http_request:Http_request.t ->
     ?insert_id:string ->
-    ?json_payload:Jsont.json Gcloud_runtime.String_map.t ->
+    ?payload:payload ->
     ?labels:string Gcloud_runtime.String_map.t ->
     ?log_name:string ->
     ?metadata:Monitored_resource_metadata.t ->
     ?operation:Log_entry_operation.t ->
     ?otel:Jsont.json Gcloud_runtime.String_map.t ->
-    ?proto_payload:Jsont.json Gcloud_runtime.String_map.t ->
     ?receive_timestamp:Ptime.t ->
     ?resource:Monitored_resource.t ->
     ?severity:Log_entry_severity.t ->
     ?source_location:Log_entry_source_location.t ->
     ?span_id:string ->
     ?split:Log_split.t ->
-    ?text_payload:string ->
     ?timestamp:Ptime.t ->
     ?trace:string ->
     ?trace_sampled:bool ->

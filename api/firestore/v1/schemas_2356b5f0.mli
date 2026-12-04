@@ -239,29 +239,26 @@ end
 @canonical Gcloud_firestore_v1.Index_field *)
 module Index_field : sig
   type t = {
-    array_config : Index_field_array_config.t option;
-        (** Indicates that this field supports operations on [array_value]s. *)
+    value_mode : value_mode option;
+        (** At most one of [arrayConfig], [order], [searchConfig], [vectorConfig] (group [value_mode]): see {!type-value_mode}. *)
     field_path : string;
         (** Can be {b name}. For single field indexes, this must match the name of the field or may be omitted. Absent or null in a response: [""], as an empty value. *)
-    order : Index_field_order.t option;
-        (** Indicates that this field supports ordering by the specified order or comparing using =, !=, <, <=, >, >=. *)
-    search_config : Search_config.t option;
-        (** Indicates that this field supports search operations. *)
-    vector_config : Vector_config.t option;
-        (** Indicates that this field supports nearest neighbor and distance operations on vector. *)
   }
+
+  and value_mode =
+    | Array_config of Index_field_array_config.t
+        (** [arrayConfig]: Indicates that this field supports operations on [array_value]s. *)
+    | Order of Index_field_order.t
+        (** [order]: Indicates that this field supports ordering by the specified order or comparing using =, !=, <, <=, >, >=. *)
+    | Search_config of Search_config.t
+        (** [searchConfig]: Indicates that this field supports search operations. *)
+    | Vector_config of Vector_config.t
+        (** [vectorConfig]: Indicates that this field supports nearest neighbor and distance operations on vector. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?array_config:Index_field_array_config.t ->
-    ?field_path:string ->
-    ?order:Index_field_order.t ->
-    ?search_config:Search_config.t ->
-    ?vector_config:Vector_config.t ->
-    unit ->
-    t
+  val make : ?value_mode:value_mode -> ?field_path:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

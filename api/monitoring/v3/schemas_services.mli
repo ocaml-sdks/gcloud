@@ -277,26 +277,12 @@ end
 @canonical Gcloud_monitoring_v3.Service *)
 module Service : sig
   type t = {
-    app_engine : App_engine.t option;  (** Type used for App Engine services. *)
+    identifier : identifier option;
+        (** At most one of [appEngine], [cloudEndpoints], [cloudRun], [clusterIstio], [custom], [gkeNamespace], [gkeService], [gkeWorkload], [istioCanonicalService], [meshIstio] (group [identifier]): see {!type-identifier}. *)
     basic_service : Basic_service.t option;
         (** Message that contains the service type and service labels of this service if it is a basic service. Documentation and examples here (https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring/api/api-structures#basic-svc-w-basic-sli). *)
-    cloud_endpoints : Cloud_endpoints.t option;
-        (** Type used for Cloud Endpoints services. *)
-    cloud_run : Cloud_run.t option;  (** Type used for Cloud Run services. *)
-    cluster_istio : Cluster_istio.t option;
-        (** Type used for Istio services that live in a Kubernetes cluster. *)
-    custom : Custom.t option;  (** Custom service type. *)
     display_name : string;
         (** Name used for UI elements listing this Service. Absent or null in a response: [""], as an empty value. *)
-    gke_namespace : Gke_namespace.t option;
-        (** Type used for GKE Namespaces. *)
-    gke_service : Gke_service.t option;
-        (** Type used for GKE Services (the Kubernetes concept of a service). *)
-    gke_workload : Gke_workload.t option;  (** Type used for GKE Workloads. *)
-    istio_canonical_service : Istio_canonical_service.t option;
-        (** Type used for canonical services scoped to an Istio mesh. Metrics for Istio are documented here (https://istio.io/latest/docs/reference/config/metrics/) *)
-    mesh_istio : Mesh_istio.t option;
-        (** Type used for Istio services scoped to an Istio mesh. *)
     name : string;
         (** Identifier. Resource name for this Service. The format is: projects/\[PROJECT_ID_OR_NUMBER\]/services/\[SERVICE_ID\] Absent or null in a response: [""], as an empty value. *)
     telemetry : Telemetry.t option;
@@ -305,22 +291,34 @@ module Service : sig
         (** Labels which have been used to annotate the service. Label keys must start with a letter. Label keys and values may contain lowercase letters, numbers, underscores, and dashes. Label keys and values have a maximum length of 63 characters, and must be less than 128 bytes in size. Up to 64 label entries may be stored. For labels which do not have a semantic value, the empty string may be supplied for the label value. *)
   }
 
+  and identifier =
+    | App_engine of App_engine.t
+        (** [appEngine]: Type used for App Engine services. *)
+    | Cloud_endpoints of Cloud_endpoints.t
+        (** [cloudEndpoints]: Type used for Cloud Endpoints services. *)
+    | Cloud_run of Cloud_run.t
+        (** [cloudRun]: Type used for Cloud Run services. *)
+    | Cluster_istio of Cluster_istio.t
+        (** [clusterIstio]: Type used for Istio services that live in a Kubernetes cluster. *)
+    | Custom of Custom.t  (** [custom]: Custom service type. *)
+    | Gke_namespace of Gke_namespace.t
+        (** [gkeNamespace]: Type used for GKE Namespaces. *)
+    | Gke_service of Gke_service.t
+        (** [gkeService]: Type used for GKE Services (the Kubernetes concept of a service). *)
+    | Gke_workload of Gke_workload.t
+        (** [gkeWorkload]: Type used for GKE Workloads. *)
+    | Istio_canonical_service of Istio_canonical_service.t
+        (** [istioCanonicalService]: Type used for canonical services scoped to an Istio mesh. Metrics for Istio are documented here (https://istio.io/latest/docs/reference/config/metrics/) *)
+    | Mesh_istio of Mesh_istio.t
+        (** [meshIstio]: Type used for Istio services scoped to an Istio mesh. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?app_engine:App_engine.t ->
+    ?identifier:identifier ->
     ?basic_service:Basic_service.t ->
-    ?cloud_endpoints:Cloud_endpoints.t ->
-    ?cloud_run:Cloud_run.t ->
-    ?cluster_istio:Cluster_istio.t ->
-    ?custom:Custom.t ->
     ?display_name:string ->
-    ?gke_namespace:Gke_namespace.t ->
-    ?gke_service:Gke_service.t ->
-    ?gke_workload:Gke_workload.t ->
-    ?istio_canonical_service:Istio_canonical_service.t ->
-    ?mesh_istio:Mesh_istio.t ->
     ?name:string ->
     ?telemetry:Telemetry.t ->
     ?user_labels:string Gcloud_runtime.String_map.t ->

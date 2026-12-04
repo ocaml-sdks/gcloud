@@ -83,16 +83,19 @@ module Aggregation : sig
            Requires: * Must be unique across all aggregation aliases. * \
            Conform to document field name limitations. Absent or null in a \
            response: [\"\"], as an empty value."]
-    avg : Avg.t option;  (** Average aggregator. *)
-    count : Count.t option;  (** Count aggregator. *)
-    sum : Sum.t option;  (** Sum aggregator. *)
+    operator : operator option;
+        (** At most one of [avg], [count], [sum] (group [operator]): see {!type-operator}. *)
   }
+
+  and operator =
+    | Avg of Avg.t  (** [avg]: Average aggregator. *)
+    | Count of Count.t  (** [count]: Count aggregator. *)
+    | Sum of Sum.t  (** [sum]: Sum aggregator. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?alias:string -> ?avg:Avg.t -> ?count:Count.t -> ?sum:Sum.t -> unit -> t
+  val make : ?alias:string -> ?operator:operator -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -213,54 +216,41 @@ end
 @canonical Gcloud_firestore_v1.Value *)
 and Value : sig
   type t = {
-    array_value : Array_value.t option;
-        (** An array value. In Standard edition databases, an array value cannot directly contain another array value, though it can contain a map which contains another array. In Enterprise edition databases, an array value can contain another array value. *)
-    boolean_value : bool option;  (** A boolean value. *)
-    bytes_value : string option;
-        (** A bytes value. In Standard edition databases: * The value must not exceed 1 MiB - 89 bytes. * Only the first 1,500 bytes are considered by queries. In Enterprise edition databases, there is no limit on the size of the value. However, it is still subject to document and index entry size limits. *)
-    double_value : float option;  (** A double value. *)
-    field_reference_value : string option;
-        (** Value which references a field. This is considered relative (vs absolute) since it only refers to a field and not a field within a particular document. {b Requires:} * Must follow field reference limitations. * Not allowed to be used when writing documents. *)
-    function_value : Function.t option;
-        (** A value that represents an unevaluated expression. {b Requires:} * Not allowed to be used when writing documents. *)
-    geo_point_value : Lat_lng.t option;
-        (** A geo point value representing a point on the surface of Earth. *)
-    integer_value : int64 option;  (** An integer value. *)
-    map_value : Map_value.t option;  (** A map value. *)
-    null_value : string option;  (** A null value. *)
-    pipeline_value : Pipeline.t option;
-        (** A value that represents an unevaluated pipeline. {b Requires:} * Not allowed to be used when writing documents. *)
-    reference_value : string option;
-        (** A reference to a document. For example: [projects/{project_id}/databases/{database_id}/documents/{document_path}]. *)
-    string_value : string option;
-        (** A string value. In Standard edition databases: * The string, represented as UTF-8, must not exceed 1 MiB - 89 bytes. * Only the first 1,500 bytes of the UTF-8 representation are considered by queries. In Enterprise edition databases, there is no limit on the size of the value. However, it is still subject to document and index entry size limits. *)
-    timestamp_value : Ptime.t option;
-        (** A timestamp value. Precise only to microseconds. When stored, any additional precision is rounded down. *)
-    variable_reference_value : string option;
-        (** Pointer to a variable defined elsewhere in a pipeline. Unlike [field_reference_value] which references a field within a document, this refers to a variable, defined in a separate namespace than the fields of a document. *)
+    value_type : value_type option;
+        (** At most one of [arrayValue], [booleanValue], [bytesValue], [doubleValue], [fieldReferenceValue], [functionValue], [geoPointValue], [integerValue], [mapValue], [nullValue], [pipelineValue], [referenceValue], [stringValue], [timestampValue], [variableReferenceValue] (group [value_type]): see {!type-value_type}. *)
   }
+
+  and value_type =
+    | Array_value of Array_value.t
+        (** [arrayValue]: An array value. In Standard edition databases, an array value cannot directly contain another array value, though it can contain a map which contains another array. In Enterprise edition databases, an array value can contain another array value. *)
+    | Boolean_value of bool  (** [booleanValue]: A boolean value. *)
+    | Bytes_value of string
+        (** [bytesValue]: A bytes value. In Standard edition databases: * The value must not exceed 1 MiB - 89 bytes. * Only the first 1,500 bytes are considered by queries. In Enterprise edition databases, there is no limit on the size of the value. However, it is still subject to document and index entry size limits. *)
+    | Double_value of float  (** [doubleValue]: A double value. *)
+    | Field_reference_value of string
+        (** [fieldReferenceValue]: Value which references a field. This is considered relative (vs absolute) since it only refers to a field and not a field within a particular document. {b Requires:} * Must follow field reference limitations. * Not allowed to be used when writing documents. *)
+    | Function_value of Function.t
+        (** [functionValue]: A value that represents an unevaluated expression. {b Requires:} * Not allowed to be used when writing documents. *)
+    | Geo_point_value of Lat_lng.t
+        (** [geoPointValue]: A geo point value representing a point on the surface of Earth. *)
+    | Integer_value of int64  (** [integerValue]: An integer value. *)
+    | Map_value of Map_value.t  (** [mapValue]: A map value. *)
+    | Null_value  (** [nullValue]: A null value. *)
+    | Pipeline_value of Pipeline.t
+        (** [pipelineValue]: A value that represents an unevaluated pipeline. {b Requires:} * Not allowed to be used when writing documents. *)
+    | Reference_value of string
+        (** [referenceValue]: A reference to a document. For example: [projects/{project_id}/databases/{database_id}/documents/{document_path}]. *)
+    | String_value of string
+        (** [stringValue]: A string value. In Standard edition databases: * The string, represented as UTF-8, must not exceed 1 MiB - 89 bytes. * Only the first 1,500 bytes of the UTF-8 representation are considered by queries. In Enterprise edition databases, there is no limit on the size of the value. However, it is still subject to document and index entry size limits. *)
+    | Timestamp_value of Ptime.t
+        (** [timestampValue]: A timestamp value. Precise only to microseconds. When stored, any additional precision is rounded down. *)
+    | Variable_reference_value of string
+        (** [variableReferenceValue]: Pointer to a variable defined elsewhere in a pipeline. Unlike [field_reference_value] which references a field within a document, this refers to a variable, defined in a separate namespace than the fields of a document. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?array_value:Array_value.t ->
-    ?boolean_value:bool ->
-    ?bytes_value:string ->
-    ?double_value:float ->
-    ?field_reference_value:string ->
-    ?function_value:Function.t ->
-    ?geo_point_value:Lat_lng.t ->
-    ?integer_value:int64 ->
-    ?map_value:Map_value.t ->
-    ?null_value:string ->
-    ?pipeline_value:Pipeline.t ->
-    ?reference_value:string ->
-    ?string_value:string ->
-    ?timestamp_value:Ptime.t ->
-    ?variable_reference_value:string ->
-    unit ->
-    t
+  val make : ?value_type:value_type -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -366,16 +356,20 @@ end
 @canonical Gcloud_firestore_v1.Transaction_options *)
 module Transaction_options : sig
   type t = {
-    read_only : Read_only.t option;
-        (** The transaction can only be used for read operations. *)
-    read_write : Read_write.t option;
-        (** The transaction can be used for both read and write operations. *)
+    mode : mode option;
+        (** At most one of [readOnly], [readWrite] (group [mode]): see {!type-mode}. *)
   }
+
+  and mode =
+    | Read_only of Read_only.t
+        (** [readOnly]: The transaction can only be used for read operations. *)
+    | Read_write of Read_write.t
+        (** [readWrite]: The transaction can be used for both read and write operations. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?read_only:Read_only.t -> ?read_write:Read_write.t -> unit -> t
+  val make : ?mode:mode -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -404,14 +398,19 @@ module Batch_get_documents_request : sig
         (** The names of the documents to retrieve. In the format: [projects/{project_id}/databases/{database_id}/documents/{document_path}]. The request will fail if any of the document is not a child resource of the given [database]. Duplicate names will be elided. *)
     mask : Document_mask.t option;
         (** The fields to return. If not set, returns all fields. If a document has a field that is not present in this mask, that field will not be returned in the response. *)
-    new_transaction : Transaction_options.t option;
-        (** Starts a new transaction and reads the documents. Defaults to a read-only transaction. The new transaction ID will be returned as the first response in the stream. *)
-    read_time : Ptime.t option;
-        (** Reads documents as they were at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. *)
+    consistency_selector : consistency_selector option;
+        (** At most one of [newTransaction], [readTime], [transaction] (group [consistency_selector]): see {!type-consistency_selector}. *)
     request_options : Request_options.t option;
         (** Optional. The request options for this request. *)
-    transaction : string option;  (** Reads documents in a transaction. *)
   }
+
+  and consistency_selector =
+    | New_transaction of Transaction_options.t
+        (** [newTransaction]: Starts a new transaction and reads the documents. Defaults to a read-only transaction. The new transaction ID will be returned as the first response in the stream. *)
+    | Read_time of Ptime.t
+        (** [readTime]: Reads documents as they were at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. *)
+    | Transaction of string
+        (** [transaction]: Reads documents in a transaction. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -419,10 +418,8 @@ module Batch_get_documents_request : sig
   val make :
     ?documents:string list ->
     ?mask:Document_mask.t ->
-    ?new_transaction:Transaction_options.t ->
-    ?read_time:Ptime.t ->
+    ?consistency_selector:consistency_selector ->
     ?request_options:Request_options.t ->
-    ?transaction:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -461,25 +458,24 @@ end
 @canonical Gcloud_firestore_v1.Batch_get_documents_response *)
 module Batch_get_documents_response : sig
   type t = {
-    found : Document.t option;  (** A document that was requested. *)
-    missing : string option;
-        (** A document name that was requested but does not exist. In the format: [projects/{project_id}/databases/{database_id}/documents/{document_path}]. *)
+    result : result_ option;
+        (** At most one of [found], [missing] (group [result]): see {!type-result_}. *)
     read_time : Ptime.t option;
         (** The time at which the document was read. This may be monotically increasing, in this case the previous documents in the result stream are guaranteed not to have changed between their read_time and this one. *)
     transaction : string;
         (** The transaction that was started as part of this request. Will only be set in the first response, and only if BatchGetDocumentsRequest.new_transaction was set in the request. Absent or null in a response: [""], as an empty value. *)
   }
 
+  and result_ =
+    | Found of Document.t  (** [found]: A document that was requested. *)
+    | Missing of string
+        (** [missing]: A document name that was requested but does not exist. In the format: [projects/{project_id}/databases/{database_id}/documents/{document_path}]. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?found:Document.t ->
-    ?missing:string ->
-    ?read_time:Ptime.t ->
-    ?transaction:string ->
-    unit ->
-    t
+    ?result:result_ -> ?read_time:Ptime.t -> ?transaction:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -488,16 +484,20 @@ end
 @canonical Gcloud_firestore_v1.Precondition *)
 module Precondition : sig
   type t = {
-    exists : bool option;
-        (** When set to [true], the target document must exist. When set to [false], the target document must not exist. *)
-    update_time : Ptime.t option;
-        (** When set, the target document must exist and have been last updated at that time. Timestamp must be microsecond aligned. *)
+    condition_type : condition_type option;
+        (** At most one of [exists], [updateTime] (group [condition_type]): see {!type-condition_type}. *)
   }
+
+  and condition_type =
+    | Exists of bool
+        (** [exists]: When set to [true], the target document must exist. When set to [false], the target document must not exist. *)
+    | Update_time of Ptime.t
+        (** [updateTime]: When set, the target document must exist and have been last updated at that time. Timestamp must be microsecond aligned. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?exists:bool -> ?update_time:Ptime.t -> unit -> t
+  val make : ?condition_type:condition_type -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -526,35 +526,30 @@ end
 @canonical Gcloud_firestore_v1.Field_transform *)
 module Field_transform : sig
   type t = {
-    append_missing_elements : Array_value.t option;
-        (** Append the given elements in order if they are not already present in the current field value. If the field is not an array, or if the field does not yet exist, it is first set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when checking if a value is missing. NaN is equal to NaN, and Null is equal to Null. If the input contains multiple equivalent values, only the first will be considered. The corresponding transform_result will be the null value. *)
+    transform_type : transform_type option;
+        (** At most one of [appendMissingElements], [increment], [maximum], [minimum], [removeAllFromArray], [setToServerValue] (group [transform_type]): see {!type-transform_type}. *)
     field_path : string;
         (** The path of the field. See Document.fields for the field path syntax reference. Absent or null in a response: [""], as an empty value. *)
-    increment : Value.t option;
-        (** Adds the given value to the field's current value. This must be an integer or a double value. If the field is not an integer or double, or if the field does not yet exist, the transformation will set the field to the given value. If either of the given value or the current field value are doubles, both values will be interpreted as doubles. Double arithmetic and representation of double values follow IEEE 754 semantics. If there is positive/negative integer overflow, the field is resolved to the largest magnitude positive/negative integer. *)
-    maximum : Value.t option;
-        (** Sets the field to the maximum of its current value and the given value. This must be an integer or a double value. If the field is not an integer or double, or if the field does not yet exist, the transformation will set the field to the given value. If a maximum operation is applied where the field and the input value are of mixed types (that is - one is an integer and one is a double) the field takes on the type of the larger operand. If the operands are equivalent (e.g. 3 and 3.0), the field does not change. 0, 0.0, and -0.0 are all zero. The maximum of a zero stored value and zero input value is always the stored value. The maximum of any numeric value x and NaN is NaN. *)
-    minimum : Value.t option;
-        (** Sets the field to the minimum of its current value and the given value. This must be an integer or a double value. If the field is not an integer or double, or if the field does not yet exist, the transformation will set the field to the input value. If a minimum operation is applied where the field and the input value are of mixed types (that is - one is an integer and one is a double) the field takes on the type of the smaller operand. If the operands are equivalent (e.g. 3 and 3.0), the field does not change. 0, 0.0, and -0.0 are all zero. The minimum of a zero stored value and zero input value is always the stored value. The minimum of any numeric value x and NaN is NaN. *)
-    remove_all_from_array : Array_value.t option;
-        (** Remove all of the given elements from the array in the field. If the field is not an array, or if the field does not yet exist, it is set to the empty array. Equivalent numbers of the different types (e.g. 3L and 3.0) are considered equal when deciding whether an element should be removed. NaN is equal to NaN, and Null is equal to Null. This will remove all equivalent values if there are duplicates. The corresponding transform_result will be the null value. *)
-    set_to_server_value : Field_transform_set_to_server_value.t option;
-        (** Sets the field to the given server value. *)
   }
+
+  and transform_type =
+    | Append_missing_elements of Array_value.t
+        (** [appendMissingElements]: Append the given elements in order if they are not already present in the current field value. If the field is not an array, or if the field does not yet exist, it is first set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when checking if a value is missing. NaN is equal to NaN, and Null is equal to Null. If the input contains multiple equivalent values, only the first will be considered. The corresponding transform_result will be the null value. *)
+    | Increment of Value.t
+        (** [increment]: Adds the given value to the field's current value. This must be an integer or a double value. If the field is not an integer or double, or if the field does not yet exist, the transformation will set the field to the given value. If either of the given value or the current field value are doubles, both values will be interpreted as doubles. Double arithmetic and representation of double values follow IEEE 754 semantics. If there is positive/negative integer overflow, the field is resolved to the largest magnitude positive/negative integer. *)
+    | Maximum of Value.t
+        (** [maximum]: Sets the field to the maximum of its current value and the given value. This must be an integer or a double value. If the field is not an integer or double, or if the field does not yet exist, the transformation will set the field to the given value. If a maximum operation is applied where the field and the input value are of mixed types (that is - one is an integer and one is a double) the field takes on the type of the larger operand. If the operands are equivalent (e.g. 3 and 3.0), the field does not change. 0, 0.0, and -0.0 are all zero. The maximum of a zero stored value and zero input value is always the stored value. The maximum of any numeric value x and NaN is NaN. *)
+    | Minimum of Value.t
+        (** [minimum]: Sets the field to the minimum of its current value and the given value. This must be an integer or a double value. If the field is not an integer or double, or if the field does not yet exist, the transformation will set the field to the input value. If a minimum operation is applied where the field and the input value are of mixed types (that is - one is an integer and one is a double) the field takes on the type of the smaller operand. If the operands are equivalent (e.g. 3 and 3.0), the field does not change. 0, 0.0, and -0.0 are all zero. The minimum of a zero stored value and zero input value is always the stored value. The minimum of any numeric value x and NaN is NaN. *)
+    | Remove_all_from_array of Array_value.t
+        (** [removeAllFromArray]: Remove all of the given elements from the array in the field. If the field is not an array, or if the field does not yet exist, it is set to the empty array. Equivalent numbers of the different types (e.g. 3L and 3.0) are considered equal when deciding whether an element should be removed. NaN is equal to NaN, and Null is equal to Null. This will remove all equivalent values if there are duplicates. The corresponding transform_result will be the null value. *)
+    | Set_to_server_value of Field_transform_set_to_server_value.t
+        (** [setToServerValue]: Sets the field to the given server value. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?append_missing_elements:Array_value.t ->
-    ?field_path:string ->
-    ?increment:Value.t ->
-    ?maximum:Value.t ->
-    ?minimum:Value.t ->
-    ?remove_all_from_array:Array_value.t ->
-    ?set_to_server_value:Field_transform_set_to_server_value.t ->
-    unit ->
-    t
+  val make : ?transform_type:transform_type -> ?field_path:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -584,25 +579,27 @@ module Write : sig
   type t = {
     current_document : Precondition.t option;
         (** An optional precondition on the document. The write will fail if this is set and not met by the target document. *)
-    delete : string option;
-        (** A document name to delete. In the format: [projects/{project_id}/databases/{database_id}/documents/{document_path}]. *)
-    transform : Document_transform.t option;
-        (** Applies a transformation to a document. *)
-    update : Document.t option;  (** A document to write. *)
+    operation : operation option;
+        (** At most one of [delete], [transform], [update] (group [operation]): see {!type-operation}. *)
     update_mask : Document_mask.t option;
         (** The fields to update in this write. This field can be set only when the operation is [update]. If the mask is not set for an [update] and the document exists, any existing data will be overwritten. If the mask is set and the document on the server has fields not covered by the mask, they are left unchanged. Fields referenced in the mask, but not present in the input document, are deleted from the document on the server. The field paths in this mask must not contain a reserved field name. *)
     update_transforms : Field_transform.t list;
         (** The transforms to perform after update. This field can be set only when the operation is [update]. If present, this write is equivalent to performing [update] and [transform] to the same document atomically and in order. *)
   }
 
+  and operation =
+    | Delete of string
+        (** [delete]: A document name to delete. In the format: [projects/{project_id}/databases/{database_id}/documents/{document_path}]. *)
+    | Transform of Document_transform.t
+        (** [transform]: Applies a transformation to a document. *)
+    | Update of Document.t  (** [update]: A document to write. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
     ?current_document:Precondition.t ->
-    ?delete:string ->
-    ?transform:Document_transform.t ->
-    ?update:Document.t ->
+    ?operation:operation ->
     ?update_mask:Document_mask.t ->
     ?update_transforms:Field_transform.t list ->
     unit ->
@@ -936,21 +933,22 @@ end
 @canonical Gcloud_firestore_v1.Filter *)
 module rec Filter : sig
   type t = {
-    composite_filter : Composite_filter.t option;  (** A composite filter. *)
-    field_filter : Field_filter.t option;  (** A filter on a document field. *)
-    unary_filter : Unary_filter.t option;
-        (** A filter that takes exactly one argument. *)
+    filter_type : filter_type option;
+        (** At most one of [compositeFilter], [fieldFilter], [unaryFilter] (group [filter_type]): see {!type-filter_type}. *)
   }
+
+  and filter_type =
+    | Composite_filter of Composite_filter.t
+        (** [compositeFilter]: A composite filter. *)
+    | Field_filter of Field_filter.t
+        (** [fieldFilter]: A filter on a document field. *)
+    | Unary_filter of Unary_filter.t
+        (** [unaryFilter]: A filter that takes exactly one argument. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?composite_filter:Composite_filter.t ->
-    ?field_filter:Field_filter.t ->
-    ?unary_filter:Unary_filter.t ->
-    unit ->
-    t
+  val make : ?filter_type:filter_type -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1110,28 +1108,30 @@ module Execute_pipeline_request : sig
   type t = {
     auto_commit_transaction : bool;
         (** Optional. Automatically commits the transaction after the pipeline has been executed. Only permitted in combination with [transaction] or [new_transaction]. *)
-    new_transaction : Transaction_options.t option;
-        (** Execute the pipeline in a new transaction. The identifier of the newly created transaction will be returned in the first response on the stream. This defaults to a read-only transaction. *)
-    read_time : Ptime.t option;
-        (** Execute the pipeline in a snapshot transaction at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. *)
+    consistency_selector : consistency_selector option;
+        (** At most one of [newTransaction], [readTime], [transaction] (group [consistency_selector]): see {!type-consistency_selector}. *)
     request_options : Request_options.t option;
         (** Optional. The request options for this request. *)
     structured_pipeline : Structured_pipeline.t option;
         (** A pipelined operation. *)
-    transaction : string option;
-        (** Run the query within an already active transaction. The value here is the opaque transaction ID to execute the query in. *)
   }
+
+  and consistency_selector =
+    | New_transaction of Transaction_options.t
+        (** [newTransaction]: Execute the pipeline in a new transaction. The identifier of the newly created transaction will be returned in the first response on the stream. This defaults to a read-only transaction. *)
+    | Read_time of Ptime.t
+        (** [readTime]: Execute the pipeline in a snapshot transaction at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. *)
+    | Transaction of string
+        (** [transaction]: Run the query within an already active transaction. The value here is the opaque transaction ID to execute the query in. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
     ?auto_commit_transaction:bool ->
-    ?new_transaction:Transaction_options.t ->
-    ?read_time:Ptime.t ->
+    ?consistency_selector:consistency_selector ->
     ?request_options:Request_options.t ->
     ?structured_pipeline:Structured_pipeline.t ->
-    ?transaction:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1519,31 +1519,37 @@ end
 @canonical Gcloud_firestore_v1.Target *)
 module Target : sig
   type t = {
-    documents : Documents_target.t option;
-        (** A target specified by a set of document names. *)
+    target_type : target_type option;
+        (** At most one of [documents], [query] (group [target_type]): see {!type-target_type}. *)
     expected_count : int option;
         (** The number of documents that last matched the query at the resume token or read time. This value is only relevant when a [resume_type] is provided. This value being present and greater than zero signals that the client wants [ExistenceFilter.unchanged_names] to be included in the response. *)
     once : bool;
         (** If the target should be removed once it is current and consistent. *)
-    query : Query_target.t option;  (** A target specified by a query. *)
-    read_time : Ptime.t option;
-        (** Start listening after a specific [read_time]. The client must know the state of matching documents at this time. *)
-    resume_token : string option;
-        (** A resume token from a prior TargetChange for an identical target. Using a resume token with a different target is unsupported and may fail. *)
+    resume_type : resume_type option;
+        (** At most one of [readTime], [resumeToken] (group [resume_type]): see {!type-resume_type}. *)
     target_id : int;
         (** The target ID that identifies the target on the stream. Must be a positive number and non-zero. If [target_id] is 0 (or unspecified), the server will assign an ID for this target and return that in a [TargetChange::ADD] event. Once a target with [target_id=0] is added, all subsequent targets must also have [target_id=0]. If an [AddTarget] request with [target_id != 0] is sent to the server after a target with [target_id=0] is added, the server will immediately send a response with a [TargetChange::Remove] event. Note that if the client sends multiple [AddTarget] requests without an ID, the order of IDs returned in [TargetChange.target_ids] are undefined. Therefore, clients should provide a target ID instead of relying on the server to assign one. If [target_id] is non-zero, there must not be an existing active target on this stream with the same ID. *)
   }
+
+  and target_type =
+    | Documents of Documents_target.t
+        (** [documents]: A target specified by a set of document names. *)
+    | Query of Query_target.t  (** [query]: A target specified by a query. *)
+
+  and resume_type =
+    | Read_time of Ptime.t
+        (** [readTime]: Start listening after a specific [read_time]. The client must know the state of matching documents at this time. *)
+    | Resume_token of string
+        (** [resumeToken]: A resume token from a prior TargetChange for an identical target. Using a resume token with a different target is unsupported and may fail. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?documents:Documents_target.t ->
+    ?target_type:target_type ->
     ?expected_count:int ->
     ?once:bool ->
-    ?query:Query_target.t ->
-    ?read_time:Ptime.t ->
-    ?resume_token:string ->
+    ?resume_type:resume_type ->
     ?target_id:int ->
     unit ->
     t
@@ -1555,22 +1561,26 @@ end
 @canonical Gcloud_firestore_v1.Listen_request *)
 module Listen_request : sig
   type t = {
-    add_target : Target.t option;  (** A target to add to this stream. *)
+    target_change : target_change option;
+        (** At most one of [addTarget], [removeTarget] (group [target_change]): see {!type-target_change}. *)
     labels : string Gcloud_runtime.String_map.t;
         (** Labels associated with this target change. *)
-    remove_target : int option;
-        (** The ID of a target to remove from this stream. *)
     request_options : Request_options.t option;
         (** Optional. The request options for the request. *)
   }
+
+  and target_change =
+    | Add_target of Target.t
+        (** [addTarget]: A target to add to this stream. *)
+    | Remove_target of int
+        (** [removeTarget]: The ID of a target to remove from this stream. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?add_target:Target.t ->
+    ?target_change:target_change ->
     ?labels:string Gcloud_runtime.String_map.t ->
-    ?remove_target:int ->
     ?request_options:Request_options.t ->
     unit ->
     t
@@ -1638,27 +1648,26 @@ end
 @canonical Gcloud_firestore_v1.Listen_response *)
 module Listen_response : sig
   type t = {
-    document_change : Document_change.t option;  (** A Document has changed. *)
-    document_delete : Document_delete.t option;
-        (** A Document has been deleted. *)
-    document_remove : Document_remove.t option;
-        (** A Document has been removed from a target (because it is no longer relevant to that target). *)
-    filter : Existence_filter.t option;
-        (** A filter to apply to the set of documents previously returned for the given target. Returned when documents may have been removed from the given target, but the exact documents are unknown. *)
-    target_change : Target_change.t option;  (** Targets have changed. *)
+    response_type : response_type option;
+        (** At most one of [documentChange], [documentDelete], [documentRemove], [filter], [targetChange] (group [response_type]): see {!type-response_type}. *)
   }
+
+  and response_type =
+    | Document_change of Document_change.t
+        (** [documentChange]: A Document has changed. *)
+    | Document_delete of Document_delete.t
+        (** [documentDelete]: A Document has been deleted. *)
+    | Document_remove of Document_remove.t
+        (** [documentRemove]: A Document has been removed from a target (because it is no longer relevant to that target). *)
+    | Filter of Existence_filter.t
+        (** [filter]: A filter to apply to the set of documents previously returned for the given target. Returned when documents may have been removed from the given target, but the exact documents are unknown. *)
+    | Target_change of Target_change.t
+        (** [targetChange]: Targets have changed. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?document_change:Document_change.t ->
-    ?document_delete:Document_delete.t ->
-    ?document_remove:Document_remove.t ->
-    ?filter:Existence_filter.t ->
-    ?target_change:Target_change.t ->
-    unit ->
-    t
+  val make : ?response_type:response_type -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1762,28 +1771,30 @@ module Run_aggregation_query_request : sig
   type t = {
     explain_options : Explain_options.t option;
         (** Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned. *)
-    new_transaction : Transaction_options.t option;
-        (** Starts a new transaction as part of the query, defaulting to read-only. The new transaction ID will be returned as the first response in the stream. *)
-    read_time : Ptime.t option;
-        (** Executes the query at the given timestamp. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. *)
+    consistency_selector : consistency_selector option;
+        (** At most one of [newTransaction], [readTime], [transaction] (group [consistency_selector]): see {!type-consistency_selector}. *)
     request_options : Request_options.t option;
         (** Optional. The request options for the request. *)
     structured_aggregation_query : Structured_aggregation_query.t option;
         (** An aggregation query. *)
-    transaction : string option;
-        (** Run the aggregation within an already active transaction. The value here is the opaque transaction ID to execute the query in. *)
   }
+
+  and consistency_selector =
+    | New_transaction of Transaction_options.t
+        (** [newTransaction]: Starts a new transaction as part of the query, defaulting to read-only. The new transaction ID will be returned as the first response in the stream. *)
+    | Read_time of Ptime.t
+        (** [readTime]: Executes the query at the given timestamp. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. *)
+    | Transaction of string
+        (** [transaction]: Run the aggregation within an already active transaction. The value here is the opaque transaction ID to execute the query in. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
     ?explain_options:Explain_options.t ->
-    ?new_transaction:Transaction_options.t ->
-    ?read_time:Ptime.t ->
+    ?consistency_selector:consistency_selector ->
     ?request_options:Request_options.t ->
     ?structured_aggregation_query:Structured_aggregation_query.t ->
-    ?transaction:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1824,27 +1835,29 @@ module Run_query_request : sig
   type t = {
     explain_options : Explain_options.t option;
         (** Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned. *)
-    new_transaction : Transaction_options.t option;
-        (** Starts a new transaction and reads the documents. Defaults to a read-only transaction. The new transaction ID will be returned as the first response in the stream. *)
-    read_time : Ptime.t option;
-        (** Reads documents as they were at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. *)
+    consistency_selector : consistency_selector option;
+        (** At most one of [newTransaction], [readTime], [transaction] (group [consistency_selector]): see {!type-consistency_selector}. *)
     request_options : Request_options.t option;
         (** Optional. The request options for this request. *)
     structured_query : Structured_query.t option;  (** A structured query. *)
-    transaction : string option;
-        (** Run the query within an already active transaction. The value here is the opaque transaction ID to execute the query in. *)
   }
+
+  and consistency_selector =
+    | New_transaction of Transaction_options.t
+        (** [newTransaction]: Starts a new transaction and reads the documents. Defaults to a read-only transaction. The new transaction ID will be returned as the first response in the stream. *)
+    | Read_time of Ptime.t
+        (** [readTime]: Reads documents as they were at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. *)
+    | Transaction of string
+        (** [transaction]: Run the query within an already active transaction. The value here is the opaque transaction ID to execute the query in. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
     ?explain_options:Explain_options.t ->
-    ?new_transaction:Transaction_options.t ->
-    ?read_time:Ptime.t ->
+    ?consistency_selector:consistency_selector ->
     ?request_options:Request_options.t ->
     ?structured_query:Structured_query.t ->
-    ?transaction:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

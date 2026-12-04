@@ -207,19 +207,20 @@ module Entry = struct
           | No_payload -> No_payload);
       }
     in
-    let text_payload, json_payload, proto_payload =
+    let payload : V2.Log_entry.payload option =
       match e.payload with
-      | Text s -> (Some s, None, None)
-      | Json l -> (None, Some (map_of l), None)
+      | Text s -> Some (Text_payload s)
+      | Json l -> Some (Json_payload (map_of l))
       | Proto (Jsont.Object (mems, _)) ->
-          (None, None, Some (map_of (List.map (fun ((n, _), v) -> (n, v)) mems)))
-      | Proto _ | No_payload -> (None, None, None)
+          Some
+            (Proto_payload (map_of (List.map (fun ((n, _), v) -> (n, v)) mems)))
+      | Proto _ | No_payload -> None
     in
     V2.Log_entry.make ?log_name:e.log_name
       ~severity:(Severity.to_raw e.severity)
-      ?text_payload ?json_payload ?proto_payload ~labels:(map_of e.labels)
-      ?timestamp:e.timestamp ?trace:e.trace ?span_id:e.span_id
-      ~trace_sampled:e.trace_sampled ?http_request:e.http_request
+      ?payload ~labels:(map_of e.labels) ?timestamp:e.timestamp ?trace:e.trace
+      ?span_id:e.span_id ~trace_sampled:e.trace_sampled
+      ?http_request:e.http_request
       ?source_location:
         (Option.map
            (fun l ->
@@ -240,11 +241,11 @@ module Entry = struct
            (Smap.bindings m))
     in
     let payload =
-      match (r.text_payload, r.json_payload, r.proto_payload) with
-      | Some s, _, _ -> Text s
-      | None, Some m, _ -> Json (Smap.bindings m)
-      | None, None, Some m -> Proto (obj m)
-      | None, None, None -> No_payload
+      match r.payload with
+      | Some (Text_payload s) -> Text s
+      | Some (Json_payload m) -> Json (Smap.bindings m)
+      | Some (Proto_payload m) -> Proto (obj m)
+      | None -> No_payload
     in
     {
       log_name = opt r.log_name;

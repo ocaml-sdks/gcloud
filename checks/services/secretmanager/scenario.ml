@@ -87,9 +87,9 @@ module Make (R : RUNNER) = struct
     check "created, automatic replication, an expire time from the ttl"
       (String.ends_with ~suffix:("/secrets/" ^ id) s.name
       && (match s.replication with
-        | Some { automatic = Some _; _ } -> true
+        | Some { replication = Some (Automatic _) } -> true
         | _ -> false)
-      && s.expire_time <> None);
+      && match s.expiration with Some (Expire_time _) -> true | _ -> false);
     let* r = attempt (fun () -> R.create ~project c id) in
     check "created again: ALREADY_EXISTS" (describe r = "ALREADY_EXISTS");
     let* b = R.exists ~project c id in

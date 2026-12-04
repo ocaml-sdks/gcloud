@@ -103,28 +103,43 @@ end
 
 module Bucket_metadata = struct
   type t = {
-    create_bucket_request : Create_bucket_request.t option;
+    request : request option;
     end_time : Ptime.t option;
     start_time : Ptime.t option;
     state : Bucket_metadata_state.t;
-    update_bucket_request : Update_bucket_request.t option;
   }
+
+  and request =
+    | Create_bucket_request of Create_bucket_request.t
+    | Update_bucket_request of Update_bucket_request.t
 
   let jsont =
     Jsont.Object.map ~kind:"Bucket_metadata"
       (fun
         create_bucket_request end_time start_time state update_bucket_request ->
         {
-          create_bucket_request;
+          request =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Create_bucket_request v)
+                  create_bucket_request;
+                Stdlib.Option.map
+                  (fun v -> Update_bucket_request v)
+                  update_bucket_request;
+              ];
           end_time;
           start_time;
           state;
-          update_bucket_request;
         })
     |> Jsont.Object.mem "createBucketRequest"
          (Jsont.option Create_bucket_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_bucket_request)
+         ~enc:(fun (r : t) ->
+           match r.request with
+           | Stdlib.Option.Some (Create_bucket_request v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "endTime"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -144,19 +159,16 @@ module Bucket_metadata = struct
     |> Jsont.Object.mem "updateBucketRequest"
          (Jsont.option Update_bucket_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_bucket_request)
+         ~enc:(fun (r : t) ->
+           match r.request with
+           | Stdlib.Option.Some (Update_bucket_request v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?create_bucket_request ?end_time ?start_time
-      ?(state = Bucket_metadata_state.OPERATION_STATE_UNSPECIFIED)
-      ?update_bucket_request () =
-    {
-      create_bucket_request;
-      end_time;
-      start_time;
-      state;
-      update_bucket_request;
-    }
+  let make ?request ?end_time ?start_time
+      ?(state = Bucket_metadata_state.OPERATION_STATE_UNSPECIFIED) () =
+    { request; end_time; start_time; state }
 end
 
 module Copy_log_entries_metadata_state = struct
@@ -390,19 +402,30 @@ end
 
 module Link_metadata = struct
   type t = {
-    create_link_request : Create_link_request.t option;
-    delete_link_request : Delete_link_request.t option;
+    request : request option;
     end_time : Ptime.t option;
     start_time : Ptime.t option;
     state : Link_metadata_state.t;
   }
 
+  and request =
+    | Create_link_request of Create_link_request.t
+    | Delete_link_request of Delete_link_request.t
+
   let jsont =
     Jsont.Object.map ~kind:"Link_metadata"
       (fun create_link_request delete_link_request end_time start_time state ->
         {
-          create_link_request;
-          delete_link_request;
+          request =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Create_link_request v)
+                  create_link_request;
+                Stdlib.Option.map
+                  (fun v -> Delete_link_request v)
+                  delete_link_request;
+              ];
           end_time;
           start_time;
           state;
@@ -410,11 +433,17 @@ module Link_metadata = struct
     |> Jsont.Object.mem "createLinkRequest"
          (Jsont.option Create_link_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_link_request)
+         ~enc:(fun (r : t) ->
+           match r.request with
+           | Stdlib.Option.Some (Create_link_request v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "deleteLinkRequest"
          (Jsont.option Delete_link_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_link_request)
+         ~enc:(fun (r : t) ->
+           match r.request with
+           | Stdlib.Option.Some (Delete_link_request v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "endTime"
          (Gcloud_runtime.optional Gcloud_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -432,9 +461,9 @@ module Link_metadata = struct
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?create_link_request ?delete_link_request ?end_time ?start_time
+  let make ?request ?end_time ?start_time
       ?(state = Link_metadata_state.OPERATION_STATE_UNSPECIFIED) () =
-    { create_link_request; delete_link_request; end_time; start_time; state }
+    { request; end_time; start_time; state }
 end
 
 module Location_metadata = struct

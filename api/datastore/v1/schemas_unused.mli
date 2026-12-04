@@ -374,20 +374,23 @@ end
 @canonical Gcloud_datastore_v1.Migration_progress_event *)
 module Migration_progress_event : sig
   type t = {
-    prepare_step_details : Prepare_step_details.t option;
-        (** Details for the [PREPARE] step. *)
-    redirect_writes_step_details : Redirect_writes_step_details.t option;
-        (** Details for the [REDIRECT_WRITES] step. *)
+    step_details : step_details option;
+        (** At most one of [prepareStepDetails], [redirectWritesStepDetails] (group [step_details]): see {!type-step_details}. *)
     step : Migration_progress_event_step.t;
         (** The step that is starting. An event with step set to [START] indicates that the migration has been reverted back to the initial pre-migration state. *)
   }
+
+  and step_details =
+    | Prepare_step_details of Prepare_step_details.t
+        (** [prepareStepDetails]: Details for the [PREPARE] step. *)
+    | Redirect_writes_step_details of Redirect_writes_step_details.t
+        (** [redirectWritesStepDetails]: Details for the [REDIRECT_WRITES] step. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?prepare_step_details:Prepare_step_details.t ->
-    ?redirect_writes_step_details:Redirect_writes_step_details.t ->
+    ?step_details:step_details ->
     ?step:Migration_progress_event_step.t ->
     unit ->
     t

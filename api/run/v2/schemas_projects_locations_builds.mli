@@ -109,12 +109,10 @@ end
 @canonical Gcloud_run_v2.Submit_build_request *)
 module Submit_build_request : sig
   type t = {
-    buildpack_build : Buildpacks_build.t option;
-        (** Build the source using Buildpacks. *)
+    build_type : build_type option;
+        (** At most one of [buildpackBuild], [dockerBuild] (group [build_type]): see {!type-build_type}. *)
     client : string;
         (** Optional. The client that initiated the build request. Absent or null in a response: [""], as an empty value. *)
-    docker_build : Docker_build.t option;
-        (** Build the source using Docker. This means the source has a Dockerfile. *)
     image_uri : string;
         (** Required. Artifact Registry URI to store the built image. Absent or null in a response: [""], as an empty value. *)
     machine_type : string;
@@ -130,13 +128,18 @@ module Submit_build_request : sig
         (** Optional. Name of the Cloud Build private pool that should be used to build the function. The format of this field is [projects/{project}/locations/{region}/workerPools/{workerPool}] where [{project}] and [{region}] are the project id and region respectively where the worker pool is defined and [{workerPool}] is the short name of the worker pool. Absent or null in a response: [""], as an empty value. *)
   }
 
+  and build_type =
+    | Buildpack_build of Buildpacks_build.t
+        (** [buildpackBuild]: Build the source using Buildpacks. *)
+    | Docker_build of Docker_build.t
+        (** [dockerBuild]: Build the source using Docker. This means the source has a Dockerfile. *)
+
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?buildpack_build:Buildpacks_build.t ->
+    ?build_type:build_type ->
     ?client:string ->
-    ?docker_build:Docker_build.t ->
     ?image_uri:string ->
     ?machine_type:string ->
     ?release_track:Submit_build_request_release_track.t ->

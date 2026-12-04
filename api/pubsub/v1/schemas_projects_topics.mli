@@ -260,33 +260,35 @@ end
 @canonical Gcloud_pubsub_v1.Cloud_storage *)
 module Cloud_storage : sig
   type t = {
-    avro_format : Avro_format.t option;
-        (** Optional. Data from Cloud Storage will be interpreted in Avro format. *)
+    input_format : input_format option;
+        (** At most one of [avroFormat], [pubsubAvroFormat], [textFormat] (group [input_format]): see {!type-input_format}. *)
     bucket : string;
         (** Optional. Cloud Storage bucket. The bucket name must be without any prefix like "gs://". See the {{:https://cloud.google.com/storage/docs/buckets#naming} bucket naming requirements}. Absent or null in a response: [""], as an empty value. *)
     match_glob : string;
         (** Optional. Glob pattern used to match objects that will be ingested. If unset, all objects will be ingested. See the {{:https://cloud.google.com/storage/docs/json_api/v1/objects/list#list-objects-and-prefixes-using-glob} supported patterns}. Absent or null in a response: [""], as an empty value. *)
     minimum_object_create_time : Ptime.t option;
         (** Optional. Only objects with a larger or equal creation timestamp will be ingested. *)
-    pubsub_avro_format : Pub_sub_avro_format.t option;
-        (** Optional. It will be assumed data from Cloud Storage was written via {{:https://cloud.google.com/pubsub/docs/cloudstorage} Cloud Storage subscriptions}. *)
     state : Cloud_storage_state.t;
         (** Output only. An output-only field that indicates the state of the Cloud Storage ingestion source. *)
-    text_format : Text_format.t option;
-        (** Optional. Data from Cloud Storage will be interpreted as text. *)
   }
+
+  and input_format =
+    | Avro_format of Avro_format.t
+        (** [avroFormat]: Optional. Data from Cloud Storage will be interpreted in Avro format. *)
+    | Pubsub_avro_format of Pub_sub_avro_format.t
+        (** [pubsubAvroFormat]: Optional. It will be assumed data from Cloud Storage was written via {{:https://cloud.google.com/pubsub/docs/cloudstorage} Cloud Storage subscriptions}. *)
+    | Text_format of Text_format.t
+        (** [textFormat]: Optional. Data from Cloud Storage will be interpreted as text. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?avro_format:Avro_format.t ->
+    ?input_format:input_format ->
     ?bucket:string ->
     ?match_glob:string ->
     ?minimum_object_create_time:Ptime.t ->
-    ?pubsub_avro_format:Pub_sub_avro_format.t ->
     ?state:Cloud_storage_state.t ->
-    ?text_format:Text_format.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -400,27 +402,28 @@ end
 @canonical Gcloud_pubsub_v1.Ingestion_data_source_settings *)
 module Ingestion_data_source_settings : sig
   type t = {
-    aws_kinesis : Aws_kinesis.t option;
-        (** Optional. Amazon Kinesis Data Streams. *)
-    aws_msk : Aws_msk.t option;  (** Optional. Amazon MSK. *)
-    azure_event_hubs : Azure_event_hubs.t option;
-        (** Optional. Azure Event Hubs. *)
-    cloud_storage : Cloud_storage.t option;  (** Optional. Cloud Storage. *)
-    confluent_cloud : Confluent_cloud.t option;
-        (** Optional. Confluent Cloud. *)
+    source : source option;
+        (** At most one of [awsKinesis], [awsMsk], [azureEventHubs], [cloudStorage], [confluentCloud] (group [source]): see {!type-source}. *)
     platform_logs_settings : Platform_logs_settings.t option;
         (** Optional. Platform Logs settings. If unset, no Platform Logs will be generated. *)
   }
+
+  and source =
+    | Aws_kinesis of Aws_kinesis.t
+        (** [awsKinesis]: Optional. Amazon Kinesis Data Streams. *)
+    | Aws_msk of Aws_msk.t  (** [awsMsk]: Optional. Amazon MSK. *)
+    | Azure_event_hubs of Azure_event_hubs.t
+        (** [azureEventHubs]: Optional. Azure Event Hubs. *)
+    | Cloud_storage of Cloud_storage.t
+        (** [cloudStorage]: Optional. Cloud Storage. *)
+    | Confluent_cloud of Confluent_cloud.t
+        (** [confluentCloud]: Optional. Confluent Cloud. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?aws_kinesis:Aws_kinesis.t ->
-    ?aws_msk:Aws_msk.t ->
-    ?azure_event_hubs:Azure_event_hubs.t ->
-    ?cloud_storage:Cloud_storage.t ->
-    ?confluent_cloud:Confluent_cloud.t ->
+    ?source:source ->
     ?platform_logs_settings:Platform_logs_settings.t ->
     unit ->
     t

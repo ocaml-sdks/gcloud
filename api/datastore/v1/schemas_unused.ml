@@ -532,23 +532,45 @@ end
 
 module Migration_progress_event = struct
   type t = {
-    prepare_step_details : Prepare_step_details.t option;
-    redirect_writes_step_details : Redirect_writes_step_details.t option;
+    step_details : step_details option;
     step : Migration_progress_event_step.t;
   }
+
+  and step_details =
+    | Prepare_step_details of Prepare_step_details.t
+    | Redirect_writes_step_details of Redirect_writes_step_details.t
 
   let jsont =
     Jsont.Object.map ~kind:"Migration_progress_event"
       (fun prepare_step_details redirect_writes_step_details step ->
-        { prepare_step_details; redirect_writes_step_details; step })
+        {
+          step_details =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Prepare_step_details v)
+                  prepare_step_details;
+                Stdlib.Option.map
+                  (fun v -> Redirect_writes_step_details v)
+                  redirect_writes_step_details;
+              ];
+          step;
+        })
     |> Jsont.Object.mem "prepareStepDetails"
          (Jsont.option Prepare_step_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prepare_step_details)
+         ~enc:(fun (r : t) ->
+           match r.step_details with
+           | Stdlib.Option.Some (Prepare_step_details v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "redirectWritesStepDetails"
          (Jsont.option Redirect_writes_step_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redirect_writes_step_details)
+         ~enc:(fun (r : t) ->
+           match r.step_details with
+           | Stdlib.Option.Some (Redirect_writes_step_details v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "step"
          (Gcloud_runtime.lenient
             Migration_progress_event_step.MIGRATION_STEP_UNSPECIFIED
@@ -559,9 +581,9 @@ module Migration_progress_event = struct
          ~enc:(fun (r : t) -> r.step)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?prepare_step_details ?redirect_writes_step_details
+  let make ?step_details
       ?(step = Migration_progress_event_step.MIGRATION_STEP_UNSPECIFIED) () =
-    { prepare_step_details; redirect_writes_step_details; step }
+    { step_details; step }
 end
 
 module Migration_state_event_state = struct

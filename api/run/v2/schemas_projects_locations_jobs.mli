@@ -222,11 +222,9 @@ module Job : sig
         (** Output only. The generation of this Job. See comments in [reconciling] for additional information on reconciliation process in Cloud Run. *)
     reconciling : bool;
         (** Output only. Returns true if the Job is currently being acted upon by the system to bring it into the desired state. When a new Job is created, or an existing one is updated, Cloud Run will asynchronously perform all necessary steps to bring the Job to the desired state. This process is called reconciliation. While reconciliation is in process, [observed_generation] and [latest_succeeded_execution], will have transient values that might mismatch the intended state: Once reconciliation is over (and this field is false), there are two possible outcomes: reconciliation succeeded and the state matches the Job, or there was an error, and reconciliation failed. This state can be found in [terminal_condition.state]. If reconciliation succeeded, the following fields will match: [observed_generation] and [generation], [latest_succeeded_execution] and [latest_created_execution]. If reconciliation failed, [observed_generation] and [latest_succeeded_execution] will have the state of the last succeeded execution or empty for newly created Job. Additional information on the failure can be found in [terminal_condition] and [conditions]. *)
-    run_execution_token : string option;
-        (** A unique string used as a suffix for creating a new execution. The Job will become ready when the execution is successfully completed. The sum of job name and token length must be fewer than 63 characters. *)
+    create_execution : create_execution option;
+        (** At most one of [runExecutionToken], [startExecutionToken] (group [create_execution]): see {!type-create_execution}. *)
     satisfies_pzs : bool;  (** Output only. Reserved for future use. *)
-    start_execution_token : string option;
-        (** A unique string used as a suffix creating a new execution. The Job will become ready when the execution is successfully started. The sum of job name and token length must be fewer than 63 characters. *)
     template : Execution_template.t option;
         (** Required. The template used to create executions for this Job. *)
     terminal_condition : Schemas_21b6faff.Condition.t option;
@@ -235,6 +233,12 @@ module Job : sig
         (** Output only. Server assigned unique identifier for the Execution. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted. Absent or null in a response: [""], as an empty value. *)
     update_time : Ptime.t option;  (** Output only. The last-modified time. *)
   }
+
+  and create_execution =
+    | Run_execution_token of string
+        (** [runExecutionToken]: A unique string used as a suffix for creating a new execution. The Job will become ready when the execution is successfully completed. The sum of job name and token length must be fewer than 63 characters. *)
+    | Start_execution_token of string
+        (** [startExecutionToken]: A unique string used as a suffix creating a new execution. The Job will become ready when the execution is successfully started. The sum of job name and token length must be fewer than 63 characters. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -260,9 +264,8 @@ module Job : sig
     ?name:string ->
     ?observed_generation:int64 ->
     ?reconciling:bool ->
-    ?run_execution_token:string ->
+    ?create_execution:create_execution ->
     ?satisfies_pzs:bool ->
-    ?start_execution_token:string ->
     ?template:Execution_template.t ->
     ?terminal_condition:Schemas_21b6faff.Condition.t ->
     ?uid:string ->

@@ -70,24 +70,22 @@ end
 @canonical Gcloud_artifactregistry_v1.Apt_repository *)
 module Apt_repository : sig
   type t = {
-    custom_repository :
-      Remote_repository_config_apt_repository_custom_repository.t option;
-        (** Customer-specified remote repository. *)
-    public_repository :
-      Remote_repository_config_apt_repository_public_repository.t option;
-        (** One of the publicly available Apt repositories supported by Artifact Registry. *)
+    upstream : upstream option;
+        (** At most one of [customRepository], [publicRepository] (group [upstream]): see {!type-upstream}. *)
   }
+
+  and upstream =
+    | Custom_repository of
+        Remote_repository_config_apt_repository_custom_repository.t
+        (** [customRepository]: Customer-specified remote repository. *)
+    | Public_repository of
+        Remote_repository_config_apt_repository_public_repository.t
+        (** [publicRepository]: One of the publicly available Apt repositories supported by Artifact Registry. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?custom_repository:
-      Remote_repository_config_apt_repository_custom_repository.t ->
-    ?public_repository:
-      Remote_repository_config_apt_repository_public_repository.t ->
-    unit ->
-    t
+  val make : ?upstream:upstream -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -252,22 +250,25 @@ end
 module Cleanup_policy : sig
   type t = {
     action : Cleanup_policy_action.t;  (** Policy action. *)
-    condition : Cleanup_policy_condition.t option;
-        (** Policy condition for matching versions. *)
+    condition_type : condition_type option;
+        (** At most one of [condition], [mostRecentVersions] (group [condition_type]): see {!type-condition_type}. *)
     id : string;
         (** The user-provided ID of the cleanup policy. Absent or null in a response: [""], as an empty value. *)
-    most_recent_versions : Cleanup_policy_most_recent_versions.t option;
-        (** Policy condition for retaining a minimum number of versions. May only be specified with a Keep action. *)
   }
+
+  and condition_type =
+    | Condition of Cleanup_policy_condition.t
+        (** [condition]: Policy condition for matching versions. *)
+    | Most_recent_versions of Cleanup_policy_most_recent_versions.t
+        (** [mostRecentVersions]: Policy condition for retaining a minimum number of versions. May only be specified with a Keep action. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
     ?action:Cleanup_policy_action.t ->
-    ?condition:Cleanup_policy_condition.t ->
+    ?condition_type:condition_type ->
     ?id:string ->
-    ?most_recent_versions:Cleanup_policy_most_recent_versions.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -329,22 +330,21 @@ end
 @canonical Gcloud_artifactregistry_v1.Docker_repository *)
 module Docker_repository : sig
   type t = {
-    custom_repository :
-      Remote_repository_config_docker_repository_custom_repository.t option;
-        (** Customer-specified remote repository. *)
-    public_repository : Docker_repository_public_repository.t option;
-        (** One of the publicly available Docker repositories supported by Artifact Registry. *)
+    upstream : upstream option;
+        (** At most one of [customRepository], [publicRepository] (group [upstream]): see {!type-upstream}. *)
   }
+
+  and upstream =
+    | Custom_repository of
+        Remote_repository_config_docker_repository_custom_repository.t
+        (** [customRepository]: Customer-specified remote repository. *)
+    | Public_repository of Docker_repository_public_repository.t
+        (** [publicRepository]: One of the publicly available Docker repositories supported by Artifact Registry. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?custom_repository:
-      Remote_repository_config_docker_repository_custom_repository.t ->
-    ?public_repository:Docker_repository_public_repository.t ->
-    unit ->
-    t
+  val make : ?upstream:upstream -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -371,21 +371,20 @@ module Export_artifact_request : sig
   type t = {
     gcs_path : string option;
         (** The Cloud Storage path to export the artifact to. Should start with the bucket name, and optionally have a directory path. Examples: [dst_bucket], [dst_bucket/sub_dir]. Existing objects with the same path will be overwritten. *)
-    source_tag : string option;
-        (** The artifact tag to export. Format:projects/\{project\}/locations/\{location\}/repositories/\{repository\}/packages/\{package\}/tags/\{tag\} *)
-    source_version : string option;
-        (** The artifact version to export. Format: projects/\{project\}/locations/\{location\}/repositories/\{repository\}/packages/\{package\}/versions/\{version\} *)
+    source_artifact : source_artifact option;
+        (** At most one of [sourceTag], [sourceVersion] (group [source_artifact]): see {!type-source_artifact}. *)
   }
+
+  and source_artifact =
+    | Source_tag of string
+        (** [sourceTag]: The artifact tag to export. Format:projects/\{project\}/locations/\{location\}/repositories/\{repository\}/packages/\{package\}/tags/\{tag\} *)
+    | Source_version of string
+        (** [sourceVersion]: The artifact version to export. Format: projects/\{project\}/locations/\{location\}/repositories/\{repository\}/packages/\{package\}/versions/\{version\} *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?gcs_path:string ->
-    ?source_tag:string ->
-    ?source_version:string ->
-    unit ->
-    t
+  val make : ?gcs_path:string -> ?source_artifact:source_artifact -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -642,22 +641,21 @@ end
 @canonical Gcloud_artifactregistry_v1.Maven_repository *)
 module Maven_repository : sig
   type t = {
-    custom_repository :
-      Remote_repository_config_maven_repository_custom_repository.t option;
-        (** Customer-specified remote repository. *)
-    public_repository : Maven_repository_public_repository.t option;
-        (** One of the publicly available Maven repositories supported by Artifact Registry. *)
+    upstream : upstream option;
+        (** At most one of [customRepository], [publicRepository] (group [upstream]): see {!type-upstream}. *)
   }
+
+  and upstream =
+    | Custom_repository of
+        Remote_repository_config_maven_repository_custom_repository.t
+        (** [customRepository]: Customer-specified remote repository. *)
+    | Public_repository of Maven_repository_public_repository.t
+        (** [publicRepository]: One of the publicly available Maven repositories supported by Artifact Registry. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?custom_repository:
-      Remote_repository_config_maven_repository_custom_repository.t ->
-    ?public_repository:Maven_repository_public_repository.t ->
-    unit ->
-    t
+  val make : ?upstream:upstream -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -696,22 +694,21 @@ end
 @canonical Gcloud_artifactregistry_v1.Npm_repository *)
 module Npm_repository : sig
   type t = {
-    custom_repository :
-      Remote_repository_config_npm_repository_custom_repository.t option;
-        (** Customer-specified remote repository. *)
-    public_repository : Npm_repository_public_repository.t option;
-        (** One of the publicly available Npm repositories supported by Artifact Registry. *)
+    upstream : upstream option;
+        (** At most one of [customRepository], [publicRepository] (group [upstream]): see {!type-upstream}. *)
   }
+
+  and upstream =
+    | Custom_repository of
+        Remote_repository_config_npm_repository_custom_repository.t
+        (** [customRepository]: Customer-specified remote repository. *)
+    | Public_repository of Npm_repository_public_repository.t
+        (** [publicRepository]: One of the publicly available Npm repositories supported by Artifact Registry. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?custom_repository:
-      Remote_repository_config_npm_repository_custom_repository.t ->
-    ?public_repository:Npm_repository_public_repository.t ->
-    unit ->
-    t
+  val make : ?upstream:upstream -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -739,22 +736,21 @@ end
 @canonical Gcloud_artifactregistry_v1.Python_repository *)
 module Python_repository : sig
   type t = {
-    custom_repository :
-      Remote_repository_config_python_repository_custom_repository.t option;
-        (** Customer-specified remote repository. *)
-    public_repository : Python_repository_public_repository.t option;
-        (** One of the publicly available Python repositories supported by Artifact Registry. *)
+    upstream : upstream option;
+        (** At most one of [customRepository], [publicRepository] (group [upstream]): see {!type-upstream}. *)
   }
+
+  and upstream =
+    | Custom_repository of
+        Remote_repository_config_python_repository_custom_repository.t
+        (** [customRepository]: Customer-specified remote repository. *)
+    | Public_repository of Python_repository_public_repository.t
+        (** [publicRepository]: One of the publicly available Python repositories supported by Artifact Registry. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?custom_repository:
-      Remote_repository_config_python_repository_custom_repository.t ->
-    ?public_repository:Python_repository_public_repository.t ->
-    unit ->
-    t
+  val make : ?upstream:upstream -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -798,24 +794,22 @@ end
 @canonical Gcloud_artifactregistry_v1.Yum_repository *)
 module Yum_repository : sig
   type t = {
-    custom_repository :
-      Remote_repository_config_yum_repository_custom_repository.t option;
-        (** Customer-specified remote repository. *)
-    public_repository :
-      Remote_repository_config_yum_repository_public_repository.t option;
-        (** One of the publicly available Yum repositories supported by Artifact Registry. *)
+    upstream : upstream option;
+        (** At most one of [customRepository], [publicRepository] (group [upstream]): see {!type-upstream}. *)
   }
+
+  and upstream =
+    | Custom_repository of
+        Remote_repository_config_yum_repository_custom_repository.t
+        (** [customRepository]: Customer-specified remote repository. *)
+    | Public_repository of
+        Remote_repository_config_yum_repository_public_repository.t
+        (** [publicRepository]: One of the publicly available Yum repositories supported by Artifact Registry. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?custom_repository:
-      Remote_repository_config_yum_repository_custom_repository.t ->
-    ?public_repository:
-      Remote_repository_config_yum_repository_public_repository.t ->
-    unit ->
-    t
+  val make : ?upstream:upstream -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -824,45 +818,43 @@ end
 @canonical Gcloud_artifactregistry_v1.Remote_repository_config *)
 module Remote_repository_config : sig
   type t = {
-    apt_repository : Apt_repository.t option;
-        (** Specific settings for an Apt remote repository. *)
-    common_repository : Common_remote_repository.t option;
-        (** Common remote repository settings. Used as the remote repository upstream URL. *)
+    remote_source : remote_source option;
+        (** At most one of [aptRepository], [commonRepository], [dockerRepository], [mavenRepository], [npmRepository], [pythonRepository], [yumRepository] (group [remote_source]): see {!type-remote_source}. *)
     description : string;
         (** The description of the remote source. Absent or null in a response: [""], as an empty value. *)
     disable_upstream_validation : bool;
         (** Input only. A create/update remote repo option to avoid making a HEAD/GET request to validate a remote repo and any supplied upstream credentials. *)
-    docker_repository : Docker_repository.t option;
-        (** Specific settings for a Docker remote repository. *)
-    maven_repository : Maven_repository.t option;
-        (** Specific settings for a Maven remote repository. *)
     no_cache : No_cache_fetching.t option;
         (** The remote repository will act as a non-caching proxy. *)
-    npm_repository : Npm_repository.t option;
-        (** Specific settings for an Npm remote repository. *)
-    python_repository : Python_repository.t option;
-        (** Specific settings for a Python remote repository. *)
     upstream_credentials : Upstream_credentials.t option;
         (** Optional. The credentials used to access the remote repository. *)
-    yum_repository : Yum_repository.t option;
-        (** Specific settings for a Yum remote repository. *)
   }
+
+  and remote_source =
+    | Apt_repository of Apt_repository.t
+        (** [aptRepository]: Specific settings for an Apt remote repository. *)
+    | Common_repository of Common_remote_repository.t
+        (** [commonRepository]: Common remote repository settings. Used as the remote repository upstream URL. *)
+    | Docker_repository of Docker_repository.t
+        (** [dockerRepository]: Specific settings for a Docker remote repository. *)
+    | Maven_repository of Maven_repository.t
+        (** [mavenRepository]: Specific settings for a Maven remote repository. *)
+    | Npm_repository of Npm_repository.t
+        (** [npmRepository]: Specific settings for an Npm remote repository. *)
+    | Python_repository of Python_repository.t
+        (** [pythonRepository]: Specific settings for a Python remote repository. *)
+    | Yum_repository of Yum_repository.t
+        (** [yumRepository]: Specific settings for a Yum remote repository. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?apt_repository:Apt_repository.t ->
-    ?common_repository:Common_remote_repository.t ->
+    ?remote_source:remote_source ->
     ?description:string ->
     ?disable_upstream_validation:bool ->
-    ?docker_repository:Docker_repository.t ->
-    ?maven_repository:Maven_repository.t ->
     ?no_cache:No_cache_fetching.t ->
-    ?npm_repository:Npm_repository.t ->
-    ?python_repository:Python_repository.t ->
     ?upstream_credentials:Upstream_credentials.t ->
-    ?yum_repository:Yum_repository.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -993,16 +985,14 @@ module Repository : sig
         (** The user-provided description of the repository. Absent or null in a response: [""], as an empty value. *)
     disallow_unspecified_mode : bool;
         (** Optional. If this is true, an unspecified repo type will be treated as error rather than defaulting to standard. *)
-    docker_config : Docker_repository_config.t option;
-        (** Docker repository config contains repository level configuration for the repositories of docker type. *)
+    format_config : format_config option;
+        (** At most one of [dockerConfig], [mavenConfig] (group [format_config]): see {!type-format_config}. *)
     format : Repository_format.t;
         (** Optional. The format of packages that are stored in the repository. *)
     kms_key_name : string;
         (** The Cloud KMS resource name of the customer managed encryption key that's used to encrypt the contents of the Repository. Has the form: [projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key]. This value may not be changed after the Repository has been created. Absent or null in a response: [""], as an empty value. *)
     labels : string Gcloud_runtime.String_map.t;
         (** Labels with user-defined metadata. This field may contain up to 64 entries. Label keys and values may be no longer than 63 characters. Label keys must begin with a lowercase letter and may only contain lowercase letters, numeric characters, underscores, and dashes. *)
-    maven_config : Maven_repository_config.t option;
-        (** Maven repository config contains repository level configuration for the repositories of maven type. *)
     mode : Repository_mode.t;  (** Optional. The mode of the repository. *)
     name : string;
         (** The name of the repository, for example: [projects/p1/locations/us-central1/repositories/repo1]. For each location in a project, repository names must be unique. Absent or null in a response: [""], as an empty value. *)
@@ -1010,8 +1000,8 @@ module Repository : sig
         (** Optional. Configuration for platform logs. *)
     registry_uri : string;
         (** Output only. The repository endpoint, for example: [us-docker.pkg.dev/my-proj/my-repo]. Absent or null in a response: [""], as an empty value. *)
-    remote_repository_config : Remote_repository_config.t option;
-        (** Configuration specific for a Remote Repository. *)
+    mode_config : mode_config option;
+        (** At most one of [remoteRepositoryConfig], [virtualRepositoryConfig] (group [mode_config]): see {!type-mode_config}. *)
     satisfies_pzi : bool;
         (** Output only. Whether or not this repository satisfies PZI. *)
     satisfies_pzs : bool;
@@ -1020,11 +1010,21 @@ module Repository : sig
         (** Output only. The size, in bytes, of all artifact storage in this repository. Repositories that are generally available or in public preview use this to calculate storage costs. *)
     update_time : Ptime.t option;
         (** Output only. The time when the repository was last updated. *)
-    virtual_repository_config : Virtual_repository_config.t option;
-        (** Configuration specific for a Virtual Repository. *)
     vulnerability_scanning_config : Vulnerability_scanning_config.t option;
         (** Optional. Config and state for vulnerability scanning of resources within this Repository. *)
   }
+
+  and format_config =
+    | Docker_config of Docker_repository_config.t
+        (** [dockerConfig]: Docker repository config contains repository level configuration for the repositories of docker type. *)
+    | Maven_config of Maven_repository_config.t
+        (** [mavenConfig]: Maven repository config contains repository level configuration for the repositories of maven type. *)
+
+  and mode_config =
+    | Remote_repository_config of Remote_repository_config.t
+        (** [remoteRepositoryConfig]: Configuration specific for a Remote Repository. *)
+    | Virtual_repository_config of Virtual_repository_config.t
+        (** [virtualRepositoryConfig]: Configuration specific for a Virtual Repository. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1035,21 +1035,19 @@ module Repository : sig
     ?create_time:Ptime.t ->
     ?description:string ->
     ?disallow_unspecified_mode:bool ->
-    ?docker_config:Docker_repository_config.t ->
+    ?format_config:format_config ->
     ?format:Repository_format.t ->
     ?kms_key_name:string ->
     ?labels:string Gcloud_runtime.String_map.t ->
-    ?maven_config:Maven_repository_config.t ->
     ?mode:Repository_mode.t ->
     ?name:string ->
     ?platform_logs_config:Schemas_bd2d4044.Platform_logs_config.t ->
     ?registry_uri:string ->
-    ?remote_repository_config:Remote_repository_config.t ->
+    ?mode_config:mode_config ->
     ?satisfies_pzi:bool ->
     ?satisfies_pzs:bool ->
     ?size_bytes:int64 ->
     ?update_time:Ptime.t ->
-    ?virtual_repository_config:Virtual_repository_config.t ->
     ?vulnerability_scanning_config:Vulnerability_scanning_config.t ->
     unit ->
     t

@@ -165,7 +165,7 @@ module Make (P : T) = struct
           (Option.fold ~none:"-"
              ~some:(fun (o : V1.Oidc_token.t) -> o.audience)
              pc.oidc_token)
-          (pc.no_wrapper <> None)
+          (match pc.wrapper with Some (No_wrapper _) -> true | _ -> false)
     | None -> pr "  no push config");
     pr "  ack deadline %d, retention %s, retain acked %b, filter %s"
       s.ack_deadline_seconds

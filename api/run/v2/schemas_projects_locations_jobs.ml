@@ -297,14 +297,17 @@ module Job = struct
     name : string;
     observed_generation : int64;
     reconciling : bool;
-    run_execution_token : string option;
+    create_execution : create_execution option;
     satisfies_pzs : bool;
-    start_execution_token : string option;
     template : Execution_template.t option;
     terminal_condition : Schemas_21b6faff.Condition.t option;
     uid : string;
     update_time : Ptime.t option;
   }
+
+  and create_execution =
+    | Run_execution_token of string
+    | Start_execution_token of string
 
   let jsont =
     Jsont.Object.map ~kind:"Job"
@@ -358,9 +361,17 @@ module Job = struct
           name;
           observed_generation;
           reconciling;
-          run_execution_token;
+          create_execution =
+            Stdlib.List.find_map Stdlib.Fun.id
+              [
+                Stdlib.Option.map
+                  (fun v -> Run_execution_token v)
+                  run_execution_token;
+                Stdlib.Option.map
+                  (fun v -> Start_execution_token v)
+                  start_execution_token;
+              ];
           satisfies_pzs;
-          start_execution_token;
           template;
           terminal_condition;
           uid;
@@ -469,7 +480,10 @@ module Job = struct
          ~enc:(fun (r : t) -> r.reconciling)
     |> Jsont.Object.mem "runExecutionToken" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.run_execution_token)
+         ~enc:(fun (r : t) ->
+           match r.create_execution with
+           | Stdlib.Option.Some (Run_execution_token v) -> Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "satisfiesPzs"
          (Gcloud_runtime.lenient false Jsont.bool)
          ~dec_absent:false
@@ -477,7 +491,11 @@ module Job = struct
          ~enc:(fun (r : t) -> r.satisfies_pzs)
     |> Jsont.Object.mem "startExecutionToken" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_execution_token)
+         ~enc:(fun (r : t) ->
+           match r.create_execution with
+           | Stdlib.Option.Some (Start_execution_token v) ->
+               Stdlib.Option.Some v
+           | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "template" (Jsont.option Execution_template.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.template)
@@ -504,9 +522,9 @@ module Job = struct
       ?(generation = 0L) ?(labels = Gcloud_runtime.String_map.empty)
       ?(last_modifier = "") ?latest_created_execution
       ?(launch_stage = Job_launch_stage.LAUNCH_STAGE_UNSPECIFIED) ?(name = "")
-      ?(observed_generation = 0L) ?(reconciling = false) ?run_execution_token
-      ?(satisfies_pzs = false) ?start_execution_token ?template
-      ?terminal_condition ?(uid = "") ?update_time () =
+      ?(observed_generation = 0L) ?(reconciling = false) ?create_execution
+      ?(satisfies_pzs = false) ?template ?terminal_condition ?(uid = "")
+      ?update_time () =
     {
       annotations;
       binary_authorization;
@@ -528,9 +546,8 @@ module Job = struct
       name;
       observed_generation;
       reconciling;
-      run_execution_token;
+      create_execution;
       satisfies_pzs;
-      start_execution_token;
       template;
       terminal_condition;
       uid;

@@ -11,7 +11,8 @@
   gcloud.runtime
   gcloud-api-compute.v1
   openapi-runtime.runner
-  jsont))
+  jsont
+  jsont.bytesrw))
 
 (executable
  (name live_lwt)

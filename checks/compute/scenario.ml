@@ -6,9 +6,11 @@
      iterator), zones.get, regions.get (quotas: doubles),
      machineTypes.get, an aggregated list (machineTypes, filtered) by small
      pages: what pages of a map give;
-   - API versions: that aggregated list with and without
-     returnPartialSuccess, with and without an X-Goog-Api-Version header
-     (2026-09-01, 2026-11-01), and a method of the dated version only;
+   - API versions: the version the generated operations send
+     (x-goog-api-version, the methods' apiVersion), that aggregated list
+     with and without returnPartialSuccess, with other versions
+     (2026-09-01, 2026-11-01, the legacy v1, none), and a method of the
+     dated version only; each operation's version and its polls';
    - responses decoded with the generated codecs and encoded back,
      compared with the raw JSON (members the schema lacks, values written
      otherwise: int64 as strings, enums);
@@ -234,11 +236,49 @@ module Make (R : RUNNER) = struct
                 incr failures;
                 List.iter (fun d -> pr "shape of %s: %s" what d) l))
 
+  (* With GCLOUD_CHECK_DUMP=DIR, raw responses are written there
+     (RUNNER-N-WHAT.json, the project id as PROJECT), to compare the shapes
+     of two runs. *)
+  let dumped = ref 0
+
+  let dump what (raw : Jsont.json) =
+    match Sys.getenv_opt "GCLOUD_CHECK_DUMP" with
+    | Some dir when dir <> "" ->
+        incr dumped;
+        let safe =
+          String.map
+            (fun c ->
+              match c with
+              | 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '-' | '.' -> c
+              | _ -> '_')
+            what
+        in
+        let f =
+          Filename.concat dir
+            (Printf.sprintf "%s-%02d-%s.json" R.name !dumped safe)
+        in
+        Out_channel.with_open_bin f (fun oc ->
+            output_string oc
+              (scrub
+                 (Result.get_ok (Jsont_bytesrw.encode_string Jsont.json raw))))
+    | _ -> ()
+
+  (* The API version an operation is sent with (its x-goog-api-version). *)
+  let version_of (op : _ G.op) =
+    match
+      List.find_opt
+        (fun (k, _) -> String.lowercase_ascii k = "x-goog-api-version")
+        op.headers
+    with
+    | Some (_, v) -> v
+    | None -> "none"
+
   (* A response, raw and decoded; its shape printed. *)
   let fetch what (op : 'a G.op) : 'a R.io =
     match op.response with
     | G.Json codec -> (
         let* raw = R.run { op with response = G.Json Jsont.json } in
+        dump what raw;
         shape_of what codec raw;
         match Jsont.Json.decode codec raw with
         | Ok v -> R.return v
@@ -305,7 +345,12 @@ module Make (R : RUNNER) = struct
     ignore (R.events ());
     let t0 = R.now () in
     let* o = R.run op in
+    dump (what ^ " (operation)") (G.Operation.raw o);
     pr "%s: %s" what (op_line o);
+    pr "  sent with version %s, polled with version %s" (version_of op)
+      (match G.Operation.get o with
+      | get -> version_of get
+      | exception Invalid_argument _ -> "(no poll)");
     pr "  kind %s, scope %s"
       (str (member "kind" (G.Operation.raw o)))
       (scrub (Filename.dirname (str (member "selfLink" (G.Operation.raw o)))));
@@ -467,20 +512,34 @@ module Make (R : RUNNER) = struct
 
   (* API versions (dev/notes/compute.md, "API versions"): the committed
      Discovery document is Compute's dated version 2026-11-01 (its methods'
-     apiVersion), which has no returnPartialSuccess; the operations send no
-     X-Goog-Api-Version, so Compute answers as its legacy v1, which has it.
-     An aggregated list with and without the parameter, with and without
-     the header; a misspelt parameter, a value not a boolean and an unknown
-     version as controls; a method of the dated version only. Observations,
-     read only. *)
+     apiVersion), which has no returnPartialSuccess; the generated
+     operations send it as x-goog-api-version (without it, Compute answers
+     as its legacy v1, which has the parameter). An aggregated list with
+     and without the parameter, with other versions (by with_headers, which
+     replaces the generated one, in any case) and with none; a misspelt
+     parameter, a value not a boolean and an unknown version as controls;
+     a method of the dated version only. Observations, read only. With
+     GCLOUD_CHECK_DUMP, the raw responses are kept. *)
   let api_versions () =
     let filter = "name = e2-micro" in
     let agg = C.Machine_types.aggregated_list ~project ~filter () in
-    let variant ?version ?(query = []) (op : _ G.op) =
+    pr "aggregatedList as generated: x-goog-api-version %s" (version_of agg);
+    (* [version]: the header, by [with_headers] ([name]: its spelling);
+       [""]: none (the generated one removed). *)
+    let variant ?version ?(name = "x-goog-api-version") ?(query = [])
+        (op : _ G.op) =
       let op = { op with query = query @ op.query } in
       match version with
       | None -> op
-      | Some v -> G.with_headers [ ("x-goog-api-version", v) ] op
+      | Some "" ->
+          {
+            op with
+            headers =
+              List.filter
+                (fun (k, _) -> String.lowercase_ascii k <> "x-goog-api-version")
+                op.headers;
+          }
+      | Some v -> G.with_headers [ (name, v) ] op
     in
     let keys : Jsont.json -> string list = function
       | Object (ms, _) -> List.map (fun ((n, _), _) -> n) ms
@@ -488,14 +547,15 @@ module Make (R : RUNNER) = struct
     in
     let codec = match agg.response with G.Json c -> c in
     let scopes = ref [] in
-    let probe what ?version ?query () =
-      let op = variant ?version ?query agg in
+    let probe what ?version ?name ?query () =
+      let op = variant ?version ?name ?query agg in
       let* r =
         attempt (fun () -> R.run { op with response = G.Json Jsont.json })
       in
       (match r with
       | Error e -> pr "%s: %s" what (show_error e)
       | Ok raw -> (
+          dump ("aggregatedList " ^ what) raw;
           match Jsont.Json.decode codec raw with
           | Error e ->
               incr failures;
@@ -543,6 +603,16 @@ module Make (R : RUNNER) = struct
     let* () =
       probe "  version 1999-01-01 (none such)" ~version:"1999-01-01" ()
     in
+    let* () = probe "  version v1 (the legacy one)" ~version:"v1" () in
+    let* () =
+      probe "  version v1, as X-Goog-Api-Version" ~version:"v1"
+        ~name:"X-Goog-Api-Version" ()
+    in
+    let* () =
+      probe "  version v1, returnPartialSuccess=true" ~version:"v1" ~query:rps
+        ()
+    in
+    let* () = probe "  no version header" ~version:"" () in
     (match List.rev !scopes with
     | (_, s0) :: rest ->
         check "api versions: the same scopes in every successful answer"
@@ -564,9 +634,16 @@ module Make (R : RUNNER) = struct
       | Error e -> pr "%s: %s" what (show_error e));
       R.return ()
     in
-    let* () = iam "sslPolicies.getIamPolicy (a missing policy), no version" in
-    iam ~version:"2026-11-01"
-      "sslPolicies.getIamPolicy (a missing policy), version 2026-11-01"
+    let* () = iam "sslPolicies.getIamPolicy (a missing policy), as generated" in
+    let* () =
+      iam ~version:"2026-11-01"
+        "sslPolicies.getIamPolicy (a missing policy), version 2026-11-01"
+    in
+    let* () =
+      iam ~version:"v1"
+        "sslPolicies.getIamPolicy (a missing policy), version v1"
+    in
+    iam ~version:"" "sslPolicies.getIamPolicy (a missing policy), no version"
 
   let network () =
     let net = prefix ^ "-net" in

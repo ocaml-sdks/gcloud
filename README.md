@@ -18,7 +18,8 @@
 
 First release in preparation (0.1.0, not published): the packages are
 pinned from this repository. What works was checked against fakes with
-the three runners and live in a test project with Lwt and Eio; the
+the three runners and live in a test project with Lwt and Eio (the
+service layers with Async too); the
 [limits](doc/limits.md) say what was not. In short: REST only (no gRPC:
 no BigQuery Storage API, no Pub/Sub StreamingPull, no streaming RPCs);
 the metadata server, workload identity federation and domain-wide

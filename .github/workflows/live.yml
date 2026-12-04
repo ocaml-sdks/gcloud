@@ -14,7 +14,9 @@
 #   Logging, BigQuery: create and delete gcloud-ocaml-check-* resources;
 #   Firestore and Datastore: create and delete gcloud-ocaml-check-*
 #   databases, datastore.databases.create and .delete, and their
-#   documents and entities),
+#   documents and entities; Compute Engine: create and delete
+#   gcloud-ocaml-check-* networks, firewall rules, disks and instances,
+#   roles/compute.instanceAdmin.v1, .networkAdmin and .securityAdmin),
 #   and the APIs enabled (IAM Credentials, STS, and those);
 # - in the repository's Actions variables: GCLOUD_LIVE_ENABLED=true,
 #   GCLOUD_CHECK_PROJECT, GCLOUD_WIF_PROVIDER
@@ -60,9 +62,11 @@ jobs:
       - run: ./_build/default/checks/live_api/live_eio.exe
       - run: ./_build/default/checks/media/live_lwt.exe
       - run: ./_build/default/checks/media/live_eio.exe
+      - run: ./_build/default/checks/compute/live_lwt.exe
+      - run: ./_build/default/checks/compute/live_eio.exe
       - run: |
           for s in storage pubsub secretmanager bigquery logging firestore datastore; do
             ./_build/default/checks/services/$s/live_lwt.exe
             ./_build/default/checks/services/$s/live_eio.exe
+            ./_build/default/checks/services/$s/live_async.exe
           done
-          ./_build/default/checks/services/storage/live_async.exe

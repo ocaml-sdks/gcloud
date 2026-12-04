@@ -77,9 +77,11 @@ ln -s ../../openapi-gen vendor/openapi-gen
   (uploads and downloads against a fake of Cloud Storage, with faults),
   `services/` (the layers against fakes); with Lwt, Eio and Async.
 - `checks/`: what needs the network (not run by `dune test`): `live/`
-  (anonymous), `live_api/`, `media/`, `services/*/` (with credentials,
-  creating and deleting `gcloud-ocaml-check-*` resources in
-  `GCLOUD_CHECK_PROJECT`), `auth/` (which credentials this machine has),
+  (anonymous); with credentials, creating and deleting
+  `gcloud-ocaml-check-*` resources in `GCLOUD_CHECK_PROJECT`:
+  `live_api/`, `media/`, `services/*/` (Lwt, Eio and Async), `compute/`
+  (Compute Engine's own operations: a network, a disk and an `e2-micro`
+  instance, a cent or so); `auth/` (which credentials this machine has),
   `workspace/` (a user's consent, Gmail read only, Sheets and Drive on
   `gcloud-ocaml-check-*` files: `dev/notes/workspace.md`),
   `js/` (js_of_ocaml under node).
@@ -113,6 +115,8 @@ GCLOUD_CHECK_PROJECT=p ./_build/default/checks/live_api/live_eio.exe  # resource
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_lwt.exe     # a bucket in p, ~4 MiB
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_eio.exe
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_lwt.exe  # and the other layers
+GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_async.exe # each layer, Async too
+GCLOUD_CHECK_PROJECT=p ./_build/default/checks/compute/live_lwt.exe   # and live_eio.exe
 ./_build/default/checks/auth/auth_check.exe # prints the ADC source; no token
 node _build/default/checks/js/smoke.bc.js   # js_of_ocaml, network, no credentials
 ```

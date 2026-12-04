@@ -174,6 +174,16 @@ Results (runs of 2026-12-04, Europe to europe-west1):
 - Operations counted by each run of the check: 83 to 87 requests, 3,880
   to 3,885 entity reads, 1,040 writes, 1,022 deletes.
 
+Async (later the same day): `checks/services/datastore/live_async.exe`,
+the functor with `Gcloud_datastore_async` (results through the pipe), on
+its own database, deleted at the end (then 404 `NOT_FOUND`): 0 failures.
+Two concurrent transfers: 3 attempts in all, 1.4 s; a transaction left
+open after a read, then an outside write: 409 `ABORTED` after 19.8 s.
+Async cannot cancel: `cancel_in_transaction` makes the function fail
+(`Exit`), the transaction is rolled back and a write right after takes
+0.1 s. 1,000 entities: batches 300, 300, 300, 100 in 0.4 s (peak RSS up
+by 5 MiB), `fold_query` 0.5 s, count 1,000; kinds left: none.
+
 ## Sources
 
 Research of 2026-12-04: googleapis

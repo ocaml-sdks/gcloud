@@ -256,6 +256,15 @@ What they showed (both runners):
   network's and the server's more than the runners'. The memory is a
   ratio (about 4 to 5 KiB per KiB of document held), not a ceiling.
 
+Async (later the same day): `checks/services/firestore/live_async.exe`,
+the functor with `Gcloud_firestore_async` (the stream a pipe), on its own
+database (created at once, free tier true, `PESSIMISTIC`; deleted, then
+`NOT_FOUND`): 0 failures, the same results. Async cannot cancel, so its
+`cancel_in_transaction` makes the function fail after its read (as the
+offline Async test does): rolled back, the write right after 0.1 s.
+1,000 documents: written in 0.6 s, `run_query` 0.2 s (peak RSS up by 4.4
+MiB), `fold_query` by 100 0.4 s, by 500 0.3 s.
+
 Earlier probe (raw requests, the same day): pessimistic contention, an
 outside write waited 19.6 s, then `409 ABORTED` "Too much contention on
 these documents"; optimistic: the outside write went through and the

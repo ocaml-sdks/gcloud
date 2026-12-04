@@ -182,6 +182,9 @@ let topic_names client ~project =
 
 Where Discovery does not say which member holds the items, `gen/pages.json`
 does; Compute's `aggregatedList` pages have the map's bindings as items.
+Every page has every scope (those without items on that page carry a
+warning only; `maxResults` counts the items), so `all` and `items` give a
+scope once per page: merge the bindings by key.
 
 ## Long-running operations
 

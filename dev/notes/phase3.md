@@ -15,7 +15,7 @@ credentials), 2026-12-01/02.
 | `pages.json`: the 77 unresolved, and 49 more | 43 filled; the others offer no helper (why, per method) |
 | Standard operations: `wait`, backoff, deadline, cancel, errors | done; live: Storage `folders.rename` and `deleteRecursive` |
 | Typed results from annotations (6.5 b, a as fallback) | done for the 12 committed APIs (`gen/annotations`, 5 files) |
-| Compute's status operations | done, offline only (Compute is not enabled); Cloud SQL, GKE, DNS, Deployment Manager noted |
+| Compute's status operations | done; live since 2026-12-04 (`checks/compute`: global and zonal operations through `/wait`, `dev/notes/compute.md`); Cloud SQL, GKE, DNS, Deployment Manager noted |
 | Typed error details, `RetryInfo`, `Retry-After`, idempotency | done; live 400/403/404/409 |
 | Async | compiled, not run (as before) |
 

@@ -105,5 +105,8 @@ Cost: 14 entries, within the free allotment.
 - Resource detection: offline only (fake environments and metadata) but
   `global` here; not run on Cloud Run, GKE or GCE.
 - `partial_success` and its partial errors: not run live.
-- The Async instance: offline only.
+- The Async instance: live once (2026-12-04,
+  `checks/services/logging/live_async.exe`, 0 failures: 7 entries read
+  back after three 5 s polls, the 5 batched ones through the pipe, the
+  log listed, deleted, none left).
 - `entries.tail`: gRPC only, out of scope.

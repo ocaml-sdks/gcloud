@@ -21,6 +21,6 @@ packages above), `gcloud-services-lwt`, `gcloud-services-eio`,
 streams, Eio flows and sequences, Async pipes). `gcloud-services.logging-logs`
 is built where `logs` is installed.
 
-Every layer was checked live with Lwt and Eio (Storage with Async too)
-in a test project, and offline against fakes with the three runners
-(`checks/services/`, `test/services/`).
+Every layer was checked live with Lwt, Eio and Async in a test project,
+and offline against fakes with the three runners (`checks/services/`,
+`test/services/`).

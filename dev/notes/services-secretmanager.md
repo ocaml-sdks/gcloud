@@ -60,7 +60,11 @@ listed in the location, the generated `get` on the global endpoint:
 0 in `europe-west1`.
 
 Not run live: user-managed replication, `expire_time`, clearing all
-labels, `delete ~etag`, the Async instance.
+labels, `delete ~etag`.
+
+Async (2026-12-04): `checks/services/secretmanager/live_async.exe`, the
+same steps with `Gcloud_secretmanager_async` (the stream a pipe), 0
+failures in 15.4 s; left: 0 global, 0 in `europe-west1`.
 
 ## Offline
 

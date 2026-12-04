@@ -16,7 +16,7 @@ Server-sent events over REST ([alt=sse], e.g. Vertex AI's [streamGenerateContent
 
 {ul
 {- {b The metadata server, workload identity federation and federated users}: tested offline only. (Service-account keys and impersonation were checked live with Lwt and Eio, signed URLs with Lwt.)}
-{- {b Async} live: the Storage layer only; the runner itself and the other layers against fakes.}
+{- {b Async} live: through the service layers (all seven were checked live with Async, as with Lwt and Eio); the generated APIs' own live checks ([live_api], Compute, media) ran with Lwt and Eio only.}
 {- {b mTLS endpoints} (and certificate-bound tokens): not supported; the endpoints are listed ([mtls_root_url]), not used.}
 {- {b Universe domains} other than [googleapis.com]: offline only.}
 {- {b Batch requests} ([batchPath]): not supported (concurrency does the same job; a design: [dev/notes/workspace.md]).}
@@ -24,7 +24,8 @@ Server-sent events over REST ([alt=sse], e.g. Vertex AI's [streamGenerateContent
 {- {b Executable and AWS subject tokens} of [external_account] files: refused ([Unsupported]).}
 {- {b Emulators}: the Pub/Sub and Datastore emulators were not tried.}
 {- {b [Logs] at [Debug]} with Eio over TLS ([tls.tracing]): the transport's messages carry access tokens and bodies (Lwt's cohttp backend over TLS: not measured) ({{!page-authentication} Tokens in logs}).}
-{- The APIs beyond those the checks call: generated, compiled and their codecs tested on synthetic documents; the APIs with hand-written protos are assumed to follow proto3 JSON as the ones checked do.}
+{- The APIs beyond those the checks call: generated, compiled and their codecs tested on synthetic documents; the APIs with hand-written protos are assumed to follow proto3 JSON as the ones checked do. (Compute Engine was checked live: its own operations, aggregated lists, errors.)}
+{- {b Non-finite doubles} in requests ([NaN], [Infinity], written as proto3 JSON's strings): stored and read back by Firestore and Datastore; parsed by BigQuery (a text that is not a double gives 400 [TYPE_DOUBLE]), whose one member tried, a view's privacy budget, refuses them as values, with the 500 it gives [-1]. Elsewhere untried.}
 {- Record members of REST-first APIs are all options; a member that a partial response ([fields], a view) leaves out reads as zero in proto-backed APIs.}}
 
 {1 Packages}

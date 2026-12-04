@@ -749,7 +749,10 @@ Decisions:
   and Drive have their own JSON histories. The risk: such an API
   answering 400 for a non-finite value, where `null` was read as "not
   set"; never a different value stored. No live check (it would need
-  writes in those APIs).
+  writes in those APIs). (2026-12-04: BigQuery tried, a view's privacy
+  policy: the strings are parsed (`"abc"` gives 400 `TYPE_DOUBLE`), the
+  values refused as `-1` is, with a 500:
+  `dev/notes/services-bigquery.md`.)
 - 10: `meaning` not kept on values: the value type would need a field
   for it on every value, or the entity a table of meanings with the
   values read (python-datastore's), to write them back only for values

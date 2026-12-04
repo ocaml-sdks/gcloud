@@ -664,7 +664,7 @@ Reproductions: `gcloud-scratch/cred/exp/` (`exp_lwt.ml`, `exp_eio.ml`,
 prefix). At `bb8f151`: 1 and 3 fixed (E2: one request; E1: the Lwt
 promise fails with the exception), 2, 4 and 6 documented upstream (E3,
 E6 unchanged, as documented), 5 left for after 0.1.0 (gcloud keeps its
-`of_config` rebuild). gcloud and 4: token requests never go through a
+`of_config` rebuild; `Client.with_base_url` in `a8b2fe4`, below). gcloud and 4: token requests never go through a
 client: `Gcloud_lwt.http` (and Eio's, Async's) is the module-level
 `R.run`, with the module's own pacing state, and gcloud's `Api` has no
 pacing (`Pacing.none`), so a refresh cannot wait for a slot of the client
@@ -745,3 +745,130 @@ brought documentation only: `@doc`, `@fmt` and the documentation's
   suspend of the machine; the database was deleted). Nothing left
   (`leftovers.sh`, `gcloud firestore databases list`); no token nor
   session URI in the logs.
+
+## openapi-gen `a8b2fe4` (2026-12-04, branch `pin-a8b`)
+
+From `bb8f151` (`git log bb8f151..a8b2fe4`: 2 commits, upstream
+`main`; `dev/openapi-gen-pin.sh a8b2fe42ff01`, `opam lint` passing).
+`gen/gen-api.sh` twice: `api/`, `dune-project` and the opam files
+unchanged (the generator did not change; the generated code renders no
+jsont error itself).
+
+### Plain error messages (`c6ab2ce`)
+
+jsont styles its messages with ANSI escapes when `TERM` is set and
+`NO_COLOR` is not (and under js_of_ocaml), so the messages built from
+`Jsont.Error.to_string` or from the `string` errors of the unprimed
+`Jsont.Json.decode`/`encode` and `Jsont_bytesrw.decode_string`/
+`encode_string` carried escapes into error values and logs, over
+several lines (`File "-": ...`). Upstream now renders its own through
+`Openapi_runtime.json_error` (jsont's message on one line, then the path
+as `(at .member[2].other)`, without escapes) and documents
+`Openapi_runtime.plain`. gcloud's own renderings now do the same, with
+the primed functions (`decode'`, `encode'`, `decode_string'`,
+`encode_string'`) and `json_error`:
+
+- `Gcloud_runtime`: `with_nulls` (a body that does not encode),
+  `Page.next` (a body token), `base64url` (decoding), `J.to_string`,
+  `Operation.result` (the result that does not decode, in the
+  `Unexpected` reason) and `Operation.metadata_as` (its `string` error);
+  `stream`: an element's own error, and an error element that does not
+  read, are raised again as jsont errors at their path within the
+  element (`Jsont.Error.make_msg` with the element's context), so that
+  the stream's index prefixes it: one path, `[1].error.errors[0]`,
+  rather than two `(at ...)`.
+- `Gcloud_media`: the metadata of an upload that does not encode.
+- `Gcloud_auth`: credential files and token responses that are not
+  JSON (it kept the first line of `plain e`; the same text, as tests
+  show), and its JSON writer.
+- `Gcloud_storage`'s upload sessions (`Uploads.to_string`),
+  `Gcloud_logging.Structured.to_string`, `Gcloud_firestore`'s
+  `run_stream` (an error element not read, an element that does not
+  decode: the path within the element, the index not known there).
+- Left as they are: the places that discard the error (`Error _`,
+  `Result.to_option`, `Result.get_ok`), the tests' and checks' own
+  helpers.
+
+`test/services/firestore` no longer turns jsont's styler off.
+`test/plain` (package `gcloud`, run with `TERM=xterm` and `NO_COLOR`
+empty, as upstream's `test/plain`) checks that jsont styles its messages
+there, then prints each message above with `STYLED` or `plain`: before
+the change, `with_nulls`, `Page.next`, `metadata_as` and
+`Operation.result` were `STYLED` and on several lines.
+
+Expected outputs that changed, all from multi-line text with jsont's
+`File "-":` lines to one line with a path:
+
+- `test/test_runtime.expected` (a stream's error element not read):
+  `... an error in the stream, not read: Expected error item object but
+  found number File "-": File "-": at index 0 of ... (at [1])` is now
+  `... found number (at [1].error.errors[0])`.
+- `test/services/firestore/test_fs_{lwt,eio,async}.expected` (an error
+  not read strictly after the first result): eight lines (the message
+  then seven `File "-":` lines) are now one, `... Expected error item
+  object but found number (at .error.errors[0])`.
+
+Nothing else changed: the credential-file messages of `test/auth`
+(`not JSON: Expected JSON value but found end of text`) read the same.
+
+### `Client.with_base_url` (`a8b2fe4`)
+
+Upstream's finding 5 above, resolved. Media exchanges went to a second
+runner client per gcloud client, `session`, rebuilt with `R.Client.of_config
+?credentials { config with base_url = None }` when the client had a base
+URL. They now go to `R.Client.with_base_url client.runner None`, made at
+each exchange (a record copy), in the three runners; the `session` field
+and `runners` are gone. The same: the configuration but the base URL
+(timeout, retry, log, user agent, static auth), the provider (Lwt's
+guarded once, as before), the client headers (none: gcloud passes no
+`?headers` to `R.Client.make`). Shared now, not before: the pacing
+(Google's `Api` has none) and the response cache (`exchange` does not use
+it). `test/media`'s output unchanged (token and quota project on session
+requests, none with `~credentials:false`, none to a session URI on
+another host); `checks/media` live with Lwt and Eio. `Client.headers`:
+not used.
+
+### Upstream, from gcloud's side
+
+- A message given back to jsont as text with its path
+  (`Jsont.Error.msg Meta.none (json_error e)`, as `Dates.optional` does)
+  would get the outer path appended as a second `(at ...)` if the inner
+  error had a path (not in `Dates.optional`, which decodes a lone
+  string); keeping the inner context (`Jsont.Error.make_msg ctx meta
+  ...`, or raising the error again, as `list_page_jsont` now does)
+  composes one path. gcloud does the latter in `stream`, whose error
+  elements are objects.
+- `json_error` drops the location (`decode_json` decodes with
+  `~locs:false` anyway) and jsont's description of the context (`in
+  member name of thing object`): only member names and indices are left,
+  which is what an error value wants.
+- `with_base_url` takes a `string option`, which reads well for `None`;
+  for a session URI the operation's own URL is absolute anyway, so `None`
+  is the only value gcloud needs.
+
+### Checks
+
+On the branch rebased on `cce733b`, where not said otherwise:
+
+- 5.4: `dune build @install @runtest @fmt` in a fresh build directory,
+  cache disabled, with `TERM=xterm` and again with `TERM=dumb` (60 test
+  outputs each); `@doc` (0 warnings). `test/plain` written first: before
+  the change it showed the four `STYLED` messages above.
+- 4.14.2: the CI set (`OCAML_414` and the 23 API packages, `dune build
+  -p`, `@install @runtest`, a fresh build directory, cache disabled; 33
+  test outputs, `test/plain` among them), openapi-gen's packages built
+  from the vendored `a8b2fe4`.
+- `gen/gen-api.sh` twice: no difference; after the commits,
+  `git status --porcelain -- api dune-project '*.opam'` empty.
+- 10 runs each, before the rebase, with `TERM=xterm` and `NO_COLOR`
+  empty: `test_media` (curl, cohttp, Eio, Async), `test_fs_{lwt,eio,async}`,
+  `test_plain`: no difference.
+- Live, the check project, before the rebase (which brought tests and
+  documentation only), each once: `checks/media` (Lwt, Eio: every
+  resumable session through the client without base URL),
+  `checks/services/storage` (Lwt, Eio), `checks/services/firestore`
+  (Lwt, Eio: `run_query` through `run_stream`, a database created and
+  deleted; its errors, such as a missing index, are HTTP errors: an error
+  element in a 200 stream is tested offline only), `checks/auth` (`live_lwt`, `live_eio`): no failure. Nothing
+  left (`leftovers.sh`, `gcloud firestore databases list`); no token in
+  the logs, session URIs' `upload_id` shown as `...`.

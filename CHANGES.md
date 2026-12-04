@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `bb8f151` (pinned).
+`gcloud-services-async`. On openapi-gen `a8b2fe4` (pinned).
 
 ### The generated APIs
 
@@ -119,6 +119,13 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   with the same token (a late 401 keeps the token renewed since).
   Session URIs elsewhere than the API's host get neither token nor quota
   project. `Gcloud_runtime.runner_auth ?quota_project`.
+- Error messages are plain text on one line: those built from a JSON
+  error (a response, a stream's element, an operation's result or
+  metadata that does not decode, a credential file or token response
+  that is not JSON, a body that does not encode) give jsont's message
+  then the path to the value, as `(at [1].error.errors[0])`
+  (`Gcloud_runtime.json_error`), never the ANSI escapes that jsont adds
+  when `TERM` is set, nor its `File "-":` lines.
 - A user's consent for a program with its own OAuth client, for Gmail,
   Drive, Sheets and the other Workspace APIs: `Gcloud_auth.Consent` (the
   PKCE authorization URL, the client file read as untrusted, what the

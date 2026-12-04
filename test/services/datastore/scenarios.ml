@@ -524,10 +524,26 @@ module Make (R : RUNNER) = struct
                  (eq "tag" (value_of (List.nth_opt g.positional_bindings 0)))
             |> keys_only |> limit 2));
     let* rs =
-      R.run_gql ~positional:[ Value (String "odd") ] c p
+      R.run_gql ~allow_literals:true ~positional:[ Value (String "odd") ] c p
         "SELECT __key__ FROM Q WHERE tag = @1 LIMIT 2"
     in
     pr "positional, keys only: %s" (props rs);
+    (* Review 4, 9: literals refused by default; a name bound twice
+       refused. *)
+    let* r =
+      attempt (fun () ->
+          R.run_gql ~positional:[ Value (String "odd") ] c p
+            "SELECT __key__ FROM Q WHERE tag = @1 LIMIT 2")
+    in
+    pr "a literal, by default: %s" (describe r);
+    let* r =
+      attempt (fun () ->
+          R.run_gql
+            ~named:[ ("min", Value (Ds.int 2)); ("min", Value (Ds.int 5)) ]
+            c p "SELECT * FROM Q WHERE n >= @min")
+    in
+    pr "a name bound twice: %s"
+      (match r with Ok rs -> names rs | Error _ -> describe r);
     let* r = attempt (fun () -> R.run_gql c p "SELECT nonsense") in
     pr "an unknown query: %s" (describe r);
     pr "== aggregations";

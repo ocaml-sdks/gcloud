@@ -80,6 +80,8 @@ kinds: Auto C M Q V
 == GQL
 a named binding, in batches of 3: e2 e3 e4 e5 e7 e8 e9 parent
 positional, keys only: e3{} e5{}
+a literal, by default: INVALID_ARGUMENT: Disallowed literal in the GQL query (allowLiterals is false).
+a name bound twice: Invalid_argument: Gcloud_datastore: run_gql: "min" bound twice
 an unknown query: INVALID_ARGUMENT: GQL query not registered in the fake: SELECT nonsense
 == aggregations
 n=11, up=3, sum=139, avg=13.9, none=null
@@ -155,5 +157,5 @@ cancelled: the fiber cancelled (Fiber.first)
   begin tx20 (read-write)
   rollback tx20
 the routing header: project_id=p&database_id=dsdb
-requests: 321
+requests: 322
 two concurrent transactions: {balance: 70}

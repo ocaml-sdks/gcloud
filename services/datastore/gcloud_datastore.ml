@@ -1477,14 +1477,16 @@ module Make (R : RUNNER) = struct
         V1.Gql_query_parameter.make ~parameter_type:(Value (value_to_raw v)) ()
     | Cursor c -> V1.Gql_query_parameter.make ~parameter_type:(Cursor c) ()
 
-  let run_gql ?read ?(allow_literals = true) ?(named = []) ?(positional = [])
+  let run_gql ?read ?(allow_literals = false) ?(named = []) ?(positional = [])
       client p gql =
     let* query =
       guard (fun () ->
           V1.Gql_query.make ~query_string:gql ~allow_literals
             ~named_bindings:
               (List.fold_left
-                 (fun m (k, b) -> SM.add k (gql_param b) m)
+                 (fun m (k, b) ->
+                   if SM.mem k m then invalid "run_gql: %S bound twice" k;
+                   SM.add k (gql_param b) m)
                  SM.empty named)
             ~positional_bindings:(List.map gql_param positional)
             ())

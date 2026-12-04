@@ -602,8 +602,11 @@ module type S = sig
     string ->
     entity_result list io
   (** A GQL query's results (all of them: the batches after the first run
-      the query as Datastore parsed it). [allow_literals] (default [true]):
-      values written in the query; else bound ([@name], [@1]). *)
+      the query as Datastore parsed it). Values are bound ([@name] in
+      [named], [@1] in [positional]): a literal in the query is refused
+      unless [allow_literals] (default [false], the API's default: building
+      a query string from data invites GQL injection). Raises
+      [Invalid_argument] if a name is bound twice. *)
 
   val aggregate :
     ?read:read ->

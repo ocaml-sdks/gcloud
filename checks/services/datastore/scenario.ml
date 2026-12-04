@@ -721,14 +721,27 @@ module Make (R : RUNNER) = struct
     (match r with
     | Ok l -> check ("GQL named: " ^ ids l) (ids l = "e7 e8 e9")
     | Error _ -> check ("GQL named: " ^ describe r) false);
+    let positional =
+      Printf.sprintf "SELECT __key__ FROM `%s` WHERE tag = @1 LIMIT 2" qk
+    in
     let* r =
       attempt (fun () ->
-          R.run_gql ~positional:[ Value (String "odd") ] c p
-            (Printf.sprintf "SELECT __key__ FROM `%s` WHERE tag = @1 LIMIT 2" qk))
+          R.run_gql ~allow_literals:true ~positional:[ Value (String "odd") ] c
+            p positional)
     in
     (match r with
     | Ok l -> check ("GQL positional, keys: " ^ ids l) (List.length l = 2)
     | Error _ -> check ("GQL positional: " ^ describe r) false);
+    (* Review 4, 9: allow_literals false by default. *)
+    let* r =
+      attempt (fun () ->
+          R.run_gql ~positional:[ Value (String "odd") ] c p positional)
+    in
+    check
+      ("GQL: a literal (LIMIT 2) refused by default: " ^ describe r)
+      (match r with
+      | Error (G.Error (Api { status = Some "INVALID_ARGUMENT"; _ })) -> true
+      | _ -> false);
     let* (raw : V1.Run_query_response.t) =
       R.run_op
       @@ G.with_headers (Ds.routing_header p)

@@ -20,7 +20,7 @@ This draft builds on two existing projects:
 | 1. Generator on every document | done: 523 of 523 documents generate and compile (`phase1.md`, `size.md`) |
 | 2. Authentication | done; user credentials and impersonation checked live, the other sources offline (`auth.md`) |
 | 3. Runtime features | done but server streaming (3.6) and mTLS (`phase3.md`, `media.md`, `generator-pass-2.md`) |
-| 4. Service layers | Storage, Pub/Sub, Secret Manager, BigQuery, Logging done (`services-*.md`); Firestore/Datastore and Vertex AI not started |
+| 4. Service layers | Storage, Pub/Sub, Secret Manager, BigQuery, Logging, Firestore (Native mode) done (`services-*.md`); Datastore designed (`services-datastore.md`), Vertex AI not started |
 | 5. Packaging, documentation, release | prepared on branch `release-prep`, not published (`dev/RELEASE.md`) |
 | 6. gRPC | not started |
 
@@ -258,6 +258,10 @@ In this order, each usable on its own:
    `googleapis.com` hosts. mTLS: not done.
 6. **Server streaming** over REST (`alt=sse`, e.g. Vertex AI's `streamGenerateContent`) with
    `Openapi_runtime.Sse`. To do: find which methods stream, since Discovery does not mark them.
+   Without `alt=sse`, a server stream answers one JSON array of its responses: Firestore's four
+   (`batchGet`, `runQuery`, `runAggregationQuery`, `executePipeline`) are annotated
+   (`gen/annotations`, `streaming`) and return lists (2026-12-04, `services-firestore.md`); the
+   other 27 candidates of 9 APIs are not annotated yet.
 
 **Acceptance:** each feature has an offline test against a local fake, and one live check
 (read-only where possible): list all pages of something, create and wait for an operation,

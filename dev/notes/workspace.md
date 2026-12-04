@@ -134,7 +134,7 @@ either alphabet). 10 of the 523 documents have such members.
 | PKCE verifier: 43 characters of `[A-Za-z0-9_-]` from 32 CSPRNG bytes; challenge S256 | `test/consent` (RFC 7636 appendix B vector; length and alphabet; a short random refused; two `random` calls differ; FIPS 180-4 SHA-256 vectors including 1,000,000 bytes) |
 | Listener: loopback only, one redirect, fixed page, other paths ignored, timeouts | `test/consent` ("the listener": an idle preconnect, `/favicon.ico`, another Host, a 9000-byte head answered 431, the redirect; the idle connection closed; a 0.3 s deadline; an idle-only connection closed by the read timeout; `max_requests`; "authorize": the port closed afterwards, also when `show` raises). Binding to 127.0.0.1 and refusing non-loopback peers are by construction (no non-loopback peer in a test). |
 | `error=` redirect: a clear error | `test/consent` (access_denied; an error description with CR, LF, ESC and HTML reduced to printable ASCII); `test/consent` "error redirect" through the listener |
-| Code, tokens, client secret, verifier never in logs, errors or printers | `test/consent` (every error message and page checked for the secret, the code and the refresh token); `test/auth` (exchange failures: no refresh token, `invalid_grant`, checked for the code and secret; `describe`); `test/io/test_logs_{lwt,cohttp,eio,async}` (Logs at Debug and the runner's log events during an exchange, a call and a refresh: the code, verifier, client secret, refresh token and both access tokens in no message; 6 log events each). No printer exists for `code`, `session` or `grant`. |
+| Code, tokens, client secret, verifier never in logs, errors or printers | `test/consent` (every error message and page checked for the secret, the code and the refresh token); `test/auth` (exchange failures: no refresh token, `invalid_grant`, checked for the code and secret; `describe`); `test/io/test_logs_{lwt,cohttp,eio,async}` (Logs at Debug and the runner's log events during an exchange, a call and a refresh: the code, verifier, client secret, refresh token and both access tokens in no message; 6 log events each). No printer exists for `code`, `session` or `grant`. Over plain HTTP to the fake: with Eio over TLS, the `tls` library's `tls.tracing` hex-dumps the token request at `Debug` (doc/authentication.md, "Tokens in logs"), the code and secret included. |
 | Token endpoint fixed; client file untrusted (`?trust_urls`) | `test/consent` ("client files": foreign `token_uri` and `auth_uri` refused, the query redacted; an `http` URL; `~trust_urls`; web clients; universes) |
 | File mode 0600, links not followed | `test/consent` ("the credential file": over a 0644 file, over a symbolic link, a missing directory; round trip) |
 | No silent browser | `test/consent` ("open_browser" with a fake `xdg-open` on `PATH`: the URL its only argument; non-Google URLs, `file:` and URLs with spaces refused); the library never calls it |
@@ -286,6 +286,13 @@ Nothing in this branch ran against Google. In particular, unverified:
   the app);
 - domain-wide delegation (needs a Workspace domain and an
   administrator): neither with a key nor with `signJwt`.
+
+The guide's console steps and limits (the menu "Google Auth platform"
+with Branding, Audience, Clients; 100 test users; test users'
+authorizations expiring after seven days; refresh tokens unused for six
+months; the secret shown only at creation; the scope categories) are
+from Google's public pages read on 2026-12-04, not from using the
+console.
 
 ## A later live check (the owner's steps)
 

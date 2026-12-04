@@ -19,7 +19,8 @@ Server-sent events over REST ([alt=sse], e.g. Vertex AI's [streamGenerateContent
 {- {b Async} live: the Storage layer only; the runner itself and the other layers against fakes.}
 {- {b mTLS endpoints} (and certificate-bound tokens): not supported; the endpoints are listed ([mtls_root_url]), not used.}
 {- {b Universe domains} other than [googleapis.com]: offline only.}
-{- {b Batch requests} ([batchPath]): not supported (concurrency does the same job).}
+{- {b Batch requests} ([batchPath]): not supported (concurrency does the same job; a design: [dev/notes/workspace.md]).}
+{- {b A user's consent} ([gcloud-auth-consent]) and {b domain-wide delegation} ([~subject]): offline only (a fake token endpoint, a simulated browser); never run against Google.}
 {- {b Executable and AWS subject tokens} of [external_account] files: refused ([Unsupported]).}
 {- {b Emulators}: the Pub/Sub and Datastore emulators were not tried.}
 {- {b [Logs] at [Debug]} with Eio over TLS ([tls.tracing]): the transport's messages carry access tokens and bodies (Lwt's cohttp backend over TLS: not measured) ({{!page-authentication} Tokens in logs}).}
@@ -28,4 +29,4 @@ Server-sent events over REST ([alt=sse], e.g. Vertex AI's [streamGenerateContent
 
 {1 Packages}
 
-20 APIs are packaged; the others are generated in your project ({{!page-generating} Generating other APIs}). Versions other than the preferred one of each API are not annotated (their members are options, their operations' results JSON) unless their annotations are given.
+23 APIs are packaged; the others are generated in your project ({{!page-generating} Generating other APIs}). Versions other than the preferred one of each API are not annotated (their members are options, their operations' results JSON) unless their annotations are given.

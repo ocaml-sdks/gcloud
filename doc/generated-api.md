@@ -160,7 +160,9 @@ let topics client ~project =
 The standard parameter `fields` asks for a partial response
 (`Gcloud_runtime.with_fields`; members left out read as absent, or zero
 for plain members). On a list, `Page.with_fields` keeps `nextPageToken`
-in the mask: without it, a list stops after its first page. Some APIs
+in the mask: without it, a list stops after its first page (BigQuery's
+`tabledata.list` and `jobs.getQueryResults` name it `pageToken`:
+`~next:"pageToken"`). Some APIs
 answer few members unless asked (Drive's `files.list`: `id`, `name`,
 `mimeType` and `kind`).
 

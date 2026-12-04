@@ -28,7 +28,10 @@ which methods stream.
   endpoints are listed (`mtls_root_url`), not used.
 - **Universe domains** other than `googleapis.com`: offline only.
 - **Batch requests** (`batchPath`): not supported (concurrency does the
-  same job).
+  same job; a design: `dev/notes/workspace.md`).
+- **A user's consent** (`gcloud-auth-consent`) and **domain-wide
+  delegation** (`~subject`): offline only (a fake token endpoint, a
+  simulated browser); never run against Google.
 - **Executable and AWS subject tokens** of `external_account` files:
   refused (`Unsupported`).
 - **Emulators**: the Pub/Sub and Datastore emulators were not tried.
@@ -45,7 +48,7 @@ which methods stream.
 
 ## Packages
 
-20 APIs are packaged; the others are generated in your project
+23 APIs are packaged; the others are generated in your project
 ([Generating other APIs](generating.md)). Versions other than the
 preferred one of each API are not annotated (their members are options,
 their operations' results JSON) unless their annotations are given.

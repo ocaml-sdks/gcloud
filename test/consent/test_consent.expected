@@ -80,6 +80,9 @@ a request then a reset: no credentials: consent: no redirect reached the listene
   descriptors left open: 0
 the redirect then a reset: a code
   descriptors left open: 0
+== SIGPIPE
+a reset before the answer, then the redirect: a code
+  ignored for the process meanwhile: false; the handler: called 0 times, still installed: true; SIGPIPE pending: false
 == authorize
 redirect URI: http://127.0.0.1:PORT/
 a code, for the session of that port: true

@@ -468,6 +468,85 @@ let resets () =
         (Printexc.to_string e));
   Printf.printf "  descriptors left open: %d\n" (fd_count () - before)
 
+(* Whether SIGPIPE is ignored by the process (Linux's /proc: SigIgn,
+   bit 12 for signal 13). *)
+let sigpipe_ignored () =
+  match In_channel.with_open_bin "/proc/self/status" In_channel.input_all with
+  | exception Sys_error _ -> false
+  | st -> (
+      match
+        List.find_opt
+          (String.starts_with ~prefix:"SigIgn:")
+          (String.split_on_char '\n' st)
+      with
+      | None -> false
+      | Some l ->
+          let hex = String.trim (String.sub l 7 (String.length l - 7)) in
+          Int64.logand (Int64.of_string ("0x" ^ hex)) 0x1000L <> 0L)
+
+(* A browser closing its connection (FIN, then an RST) before the page:
+   the listener's write fails with EPIPE, which raises SIGPIPE (review 3,
+   10). The process's disposition must not change, even for a moment,
+   and the program's handler must neither run nor be replaced. *)
+let sigpipe () =
+  print_endline "== SIGPIPE";
+  let handled = ref 0 in
+  let previous =
+    Sys.signal Sys.sigpipe (Sys.Signal_handle (fun _ -> incr handled))
+  in
+  let l = L.listen () in
+  let port = L.port l in
+  let s = C.start ~random:L.random ~port ~scopes:[ "openid" ] (client ()) in
+  let c = connect port in
+  send_all c
+    (Printf.sprintf "GET /favicon.ico HTTP/1.1\r\nHost: 127.0.0.1:%d\r\n\r\n"
+       port);
+  Unix.shutdown c Unix.SHUTDOWN_SEND;
+  Unix.sleepf 0.05;
+  reset c;
+  Unix.sleepf 0.05;
+  (* Another thread looks at the disposition every 5 ms (5 s at most). *)
+  let stop = ref false and seen_ignored = ref false in
+  let watcher =
+    Thread.create
+      (fun () ->
+        let n = ref 0 in
+        while (not !stop) && !n < 1000 do
+          if sigpipe_ignored () then seen_ignored := true;
+          incr n;
+          Thread.delay 0.005
+        done)
+      ()
+  in
+  let browser =
+    Thread.create
+      (fun () ->
+        Thread.delay 0.3;
+        ignore (exchange port (redirect_request ~port ~state:(state s))))
+      ()
+  in
+  let r =
+    match L.wait ~timeout:5. l s with
+    | Ok _ -> "a code"
+    | Error e -> pp_error e
+    | exception e -> "raised " ^ Printexc.to_string e
+  in
+  stop := true;
+  Thread.join watcher;
+  Thread.join browser;
+  L.close l;
+  let installed =
+    match Sys.signal Sys.sigpipe previous with
+    | Sys.Signal_handle _ -> true
+    | _ -> false
+  in
+  Printf.printf "a reset before the answer, then the redirect: %s\n" r;
+  Printf.printf
+    "  ignored for the process meanwhile: %b; the handler: called %d times, \
+     still installed: %b; SIGPIPE pending: %b\n"
+    !seen_ignored !handled installed
+    (List.mem Sys.sigpipe (Unix.sigpending ()))
+
 (* authorize: listen, start, show, wait, close. The browser is a thread
    started by [show], with the port and state read from the URL. *)
 let authorize () =
@@ -781,12 +860,16 @@ let browser () =
     ]
 
 let () =
+  (* This program's own writes to the listener (a browser's) may meet a
+     closed connection. *)
+  Sys.set_signal Sys.sigpipe Sys.Signal_ignore;
   sha256 ();
   client_files ();
   url ();
   handle ();
   listener ();
   resets ();
+  sigpipe ();
   authorize ();
   files ();
   browser ()

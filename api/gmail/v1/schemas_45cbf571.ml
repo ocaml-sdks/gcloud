@@ -15,7 +15,7 @@ module Message_part_body = struct
     |> Jsont.Object.mem "attachmentId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attachment_id)
-    |> Jsont.Object.mem "data" (Jsont.option Gcloud_runtime.base64)
+    |> Jsont.Object.mem "data" (Jsont.option Gcloud_runtime.base64url)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "size" (Jsont.option Jsont.int)

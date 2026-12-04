@@ -474,6 +474,33 @@ let with_notes ?(deprecated = false) (s : json) =
   | _, Some d -> Some (`String (String.trim d ^ " " ^ String.concat " " notes))
   | _, None -> Some (`String (String.concat " " notes))
 
+(* Bytes whose description says they are in the URL-safe alphabet of
+   base64 (10 members of the 523 documents of 2026-12-01: Gmail's raw and
+   data, Admin's photoData, Drive's thumbnail image...): written so
+   (format google-base64url, Gcloud_runtime.base64url), as their servers
+   may refuse the standard alphabet. *)
+let url_safe_bytes (s : json) =
+  let d =
+    String.lowercase_ascii (Option.value ~default:"" (str "description" s))
+  in
+  let has sub =
+    let n = String.length sub and m = String.length d in
+    let rec go i = i + n <= m && (String.sub d i n = sub || go (i + 1)) in
+    go 0
+  in
+  List.exists has
+    [
+      "base64url";
+      "base64-url";
+      "url-safe";
+      "urlsafe";
+      "url safe";
+      "web-safe";
+      "websafe";
+      "rfc 4648 section 5";
+      "rfc 4648, section 5";
+    ]
+
 (* A Discovery schema (or the schema part of a parameter) as an OpenAPI
    one. Keys OpenAPI has no use for keep their value as x-google-KEY. *)
 let rec schema ~rename (s : json) : json =
@@ -483,6 +510,12 @@ let rec schema ~rename (s : json) : json =
         match with_notes s with
         | Some d -> List.remove_assoc "description" kv @ [ ("description", d) ]
         | None -> kv
+      in
+      let kv =
+        if str "format" s = Some "byte" && url_safe_bytes s then
+          ("format", `String "google-base64url")
+          :: List.remove_assoc "format" kv
+        else kv
       in
       `Assoc
         (List.concat_map

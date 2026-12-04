@@ -8,7 +8,7 @@
   media variant not generated files.watch (media download): the method is not generated
   presence not applied Presence.mode: enum: value 0 is MODE_UNSPECIFIED, Discovery's first MODE_A
   presence not applied Presence.wrong: repeated, but not of that shape in Discovery
-example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 33 methods generated, 1 skipped, media variants: 4 uploads, 2 downloads, 2 not generated, 11 paginated (8 resolved), 13 of 90 members plain, 0 merge patches (0 patch types)
+example:v1: 35 schemas (8 renamed), 35 types, 6 resources, 33 methods generated, 1 skipped, media variants: 4 uploads, 2 downloads, 2 not generated, 11 paginated (8 resolved), 13 of 91 members plain, 0 merge patches (0 patch types)
 == schemas_projects_locations.mli: Widget_kind
 module Widget_kind : sig
   type t =
@@ -271,6 +271,7 @@ GET https://example.googleapis.com/b/b/f/d%2Fe
 size: 9007199254740993, state: ARCHIVED, parent's size (a number): 42
 {"name":"projects/p/items/i","size":"9007199254740993","count":3,"ratio":0.5,"createTime":"2026-12-01T00:00:00Z","labels":{"env":"prod"},"payload":{"any":[1,"x",null]},"tags":["a"],"parent":{"name":"projects/p/items/h","size":"42","state":"ACTIVE"},"children":[{"name":"c"}],"state":"ARCHIVED","owner":{"email":"e@example.com"},"tree":{"branches":[{"tree":{},"size":"1"}]}}
 widget: {"name":"w","serial":"18446744073709551615","blob":"+/8=","kind":"SQUARE","thing":{"other":{"name":"o"}},"spec":{"level":"HIGH"}}
+widget, base64url member: {"blob":"+/8=","blobUrl":"-_8="}
 serial: -1 (18446744073709551615), blob: "\251\255", kind: Other OVAL
 bad uint64: decode error: "18446744073709551616" is not uint64 (at .serial)
 uint32: {"asn":4294967295,"asns":[2147483648,7,0]}

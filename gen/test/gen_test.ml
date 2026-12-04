@@ -144,6 +144,10 @@ let () =
   (* uint64 above Int64.max_int; bytes in base64url, written in base64. *)
   roundtrip "widget" Ex.Widget.jsont
     {|{"name":"w","serial":"18446744073709551615","blob":"-_8","kind":"SQUARE","spec":{"level":"HIGH"},"thing":{"other":{"name":"o"}}}|};
+  (* A member documented as base64url (Gmail's raw, Admin's photoData):
+     read in either alphabet, written in base64url. *)
+  roundtrip "widget, base64url member" Ex.Widget.jsont
+    {|{"blob":"+/8=","blobUrl":"+/8="}|};
   (match
      Gcloud_runtime.decode_json Ex.Widget.jsont
        {|{"serial":"18446744073709551615","blob":"+/8=","kind":"OVAL"}|}

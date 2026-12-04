@@ -203,6 +203,11 @@
           "format": "byte",
           "description": "Some bytes."
         },
+        "blobUrl": {
+          "type": "string",
+          "format": "byte",
+          "description": "Some bytes, as a base64url encoded string (Gmail's raw)."
+        },
         "kind": {
           "type": "string",
           "enum": [

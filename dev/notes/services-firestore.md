@@ -259,5 +259,5 @@ reusable for about 5 minutes (the checks use random ids).
 
 Firestore databases in Datastore mode answer the Datastore API only;
 this layer refuses nothing up front: the requests fail (not checked
-live). The Datastore
-layer is designed, not written: `services-datastore.md`.
+live). For them, the Datastore layer (`services-datastore.md`), which
+shares this layer's runner signature and transaction loop.

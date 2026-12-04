@@ -1,160 +1,173 @@
-# Datastore service layer: design only (2026-12-04)
+# Datastore service layer (2026-12-04)
 
-PLAN Phase 4. **Not implemented.** The Firestore layer
-(`services-firestore.md`) took the session; a Datastore layer to the same
-standard (interface, fake, tests on three runners, guide, live check on
-a Datastore-mode database) is about as much work again, so this note
-stops at the design, for the next session. Nothing here was run but the
-research (facts gathered on 2026-12-04, sources below).
+PLAN Phase 4, done: `gcloud-services.datastore` (`Gcloud_datastore`,
+`services/datastore/`), a functor over the runner with Lwt, Eio and Async
+instances (`gcloud-services-{lwt,eio,async}.datastore`), for Firestore in
+Datastore mode over `gcloud-api-datastore.v1`. The interface
+(`gcloud_datastore.mli`) is the reference; the guide is
+`doc/services/datastore.md`. This note keeps the decisions, what the live
+check found, and the sources.
 
-## What the generated layer gives
+## What the generated layer gives, and what it lacks
 
-`gcloud-api-datastore.v1` (`Gcloud_datastore_v1.Projects`): `lookup`,
-`run_query`, `run_aggregation_query`, `begin_transaction`, `commit`,
-`rollback`, `allocate_ids`, `reserve_ids`; all `POST
-/v1/projects/{projectId}:method`, the database id in the body
-(`databaseId`). Keys travel in bodies, never in URLs: none of
-Firestore's path problems. No server stream (`runQuery` answers one
-batch). Doubles already go through `Gcloud_runtime.double` (regenerated
-with Firestore's change).
+`Gcloud_datastore_v1.Projects`: `lookup`, `run_query`,
+`run_aggregation_query`, `begin_transaction`, `commit`, `rollback`,
+`allocate_ids`, `reserve_ids`; all `POST /v1/projects/{projectId}:method`,
+the database id in the body. Keys travel in bodies, never in URLs: none
+of Firestore's path problems. No server stream. The codecs were checked
+on the wire shapes the layer sends and reads (`test_ds_pure`, "wire
+shapes", and live): bytes in base64 decoded, int64 as strings, doubles
+through `Gcloud_runtime.double` (`"NaN"`, `"Infinity"`), unspecified enums
+and default `excludeFromIndexes` omitted, `nullValue: null`.
 
-## Interface (sketch)
+**The one gap: the routing header.** A request to a named database must
+carry `x-goog-request-params: project_id=P&database_id=D`; without it
+Datastore answers `400 INVALID_ARGUMENT` "Missing routing header. Please
+fill in the request header with format
+x-goog-request-params:project_id=...&database_id=...", over REST too
+(found on the first live run). The Discovery document has no routing
+annotations (they are `google.api.routing` options of
+`google/datastore/v1/datastore.proto`), so the generated operations do
+not send it. The layer adds it to every request (`routing_header`,
+exported for the generated layer, with `Gcloud_runtime.with_headers`);
+the fake refuses a request to a named database without it (the
+scenarios fail at their first write when the layer does not send it:
+checked by disabling it). **Upstream** (gcloud-gen or openapi-gen, not
+patched here): generate the header for operations whose proto has
+routing parameters, from googleapis' protos or a per-API annotation
+(Datastore: `project_id` and `database_id` from the body; Firestore's
+REST paths carry the database already). No `gen/` or `api/` change was
+needed.
 
-```ocaml
-module Gcloud_datastore : sig
-  type partition = private { project : string; database : string; namespace : string }
-  val partition : ?database:string -> ?namespace:string -> string -> partition
+## Decisions
 
-  type id = Id of int64 | Name of string
-  type key                       (* a partition and a path of (kind, id) *)
-  val key : partition -> (string * id) list -> key
-  val incomplete : partition -> ?parent:key -> string -> key   (* last element without id *)
-  val child : key -> string -> id -> key
-  val parent : key -> key option
-  val kind : key -> string
-  val id : key -> id option
-  val is_complete : key -> bool
-  val key_to_raw : key -> V1.Key.t
-  val key_of_raw : V1.Key.t -> (key, string) result
+- **Keys**: the `Value` reference's rules, the entities page's for kinds
+  (no kind starting with `__`); checked when built (`Invalid_argument`,
+  long names cut to 40 bytes in messages). A database id as Firestore's
+  (4 to 63 of `a-z0-9-`); `"(default)"` read as `""`. Keys in answers
+  carry the project, the database and the namespace (live); a missing
+  project or database is filled from the request's partition.
+- **Indexing**: `unindexed : string list` per entity; for an array the
+  flag is set on each element (the reference: an `arrayValue` must not
+  set it). Reading an array of indexed and unindexed elements is an
+  error (python-datastore raises too); an empty array carries no flag, so
+  it reads back indexed (the normal form the pure test checks). `meaning`
+  is dropped. Long indexed strings are left to the server, whose message
+  names the property (live: "The value of property "long" is longer
+  than 1500 bytes.").
+- **Lookup**: by 1,000 keys (limits page; live, 1,002 keys in two
+  requests, 1.1 to 1.2 s), a key asked twice read once, answers matched
+  by database, namespace and path (their order is undefined), `deferred`
+  keys asked again at most 128 rounds (python-datastore `client.py:54`
+  `_MAX_LOOPS`), then an error.
+- **Commits**: `commit ?atomic`, default `true`: `TRANSACTIONAL` with a
+  single-use read-write transaction, all or nothing (live: the first
+  mutation not written when the second fails); `~atomic:false`:
+  `NON_TRANSACTIONAL`, as python-datastore without a transaction
+  (`batch.py:302`): earlier mutations applied (live), an entity at most
+  once (live: `INVALID_ARGUMENT` otherwise; atomic, twice is applied in
+  order). Conditions: `Version` (`baseVersion`) or `Update_time`; `Skip`
+  (the server's default) or `Fail`, which is `400 FAILED_PRECONDITION`
+  (live; not `ABORTED`, so a transaction does not retry it). A stale
+  delete is skipped with `conflict_detected` (live). Transform results:
+  `Maximum` gives the value kept, `Append_missing` null, `Server_time`
+  milliseconds (live).
+- **Property names**: masks and transforms take Firestore's field paths
+  (live: mask `a.b` is the embedded one, `` `a.b` `` the property named
+  so, `a\.b` refused): `property_path`. Queries take flat names, never
+  quoted (live, last run: a filter on `dotted.name` finds the top-level
+  property `dotted.name`, on `` `dotted.name` `` nothing): the interface
+  first said paths everywhere; corrected in the interface, the guide and
+  the fake.
+- **Queries**: a batch at a time; while `NOT_FINISHED`, from the end
+  cursor, offset less `skippedResults`, limit less the results given
+  (python-datastore `query.py:769-782, 831-848`), with a progress check
+  (no result, none skipped, the same cursor: an error, not a loop).
+  `run_query` (all, in memory), `fold_query` and the instances' streams
+  (a batch held), `run_query_batch`/`next_query` for the batches.
+  Cursors are opaque bytes, `cursor_to_string` in base64url.
+- **GQL**: `run_gql` with named and positional bindings; the batches after
+  the first run the query Datastore parsed (the answer's `query`, seen
+  live), an error if it has none.
+- **Transactions**: the loop shared with Firestore
+  (`gcloud-services.runner`, `Transaction`): rollback after any failure or
+  cancellation (under `on_failure`), retry on `ABORTED` only, the next
+  naming the previous (`previousTransaction`). Defaults Firestore's (5
+  attempts, 1 s ×2 up to 30 s), not Go datastore's (3, 20 ms ×1.3,
+  `transaction.go:43-47, 74`): the live contention case needed 3 attempts
+  for two transactions, and one API family should behave alike. Reads in
+  a transaction see its snapshot, not its mutations (the transactions
+  page; live: a read after an upsert of 1 gave the value before, 9): allowed and
+  documented, unlike Firestore's layer, which refuses a read after a
+  write. Incomplete keys refused in `Tx` (their ids would be lost).
+  Read-only transactions are not committed (no locks).
+- **Retries** per `datastore_grpc_service_config.json`: `lookup`,
+  `runQuery`, `runAggregationQuery`, `reserveIds` idempotent
+  (`UNAVAILABLE`, `DEADLINE_EXCEEDED`); `beginTransaction`, `commit`,
+  `rollback`, `allocateIds` have no policy: retried after 429 only.
+- **Sharing with Firestore**: only the runner signature with
+  `default_project`/`on_failure` and the transaction loop
+  (`gcloud-services.runner`, Firestore moved onto it, its outputs
+  unchanged). Values, keys, filters and queries differ and are not
+  shared.
 
-  type value =
-    | Null | Bool of bool | Int of int64 | Double of float
-    | Timestamp of Ptime.t | String of string | Blob of string
-    | Key of key | Geo_point of { latitude : float; longitude : float }
-    | Array of value list | Entity of entity
-  and entity = {
-    key : key option;                         (* none for embedded entities *)
-    properties : (string * value) list;
-    unindexed : string list;                  (* exclude_from_indexes *)
-  }
-  module Decode : (* as Gcloud_firestore.Decode, over properties *)
+## Tests
 
-  type mutation = Insert of entity | Upsert of entity | Update of entity | Delete of key
-  (* ?base_version or ?update_time (conflict detection, one of the two:
-     the generated Mutation's conflict_detection_strategy),
-     ?transforms (property transforms), ?mask (propertyMask) *)
+- `test/services/datastore`: `Fake_datastore`, an in-memory Datastore
+  (history on a logical clock; lookups with deferred keys on demand;
+  commits atomic or not with the statuses seen live; conditions, masks,
+  transforms; ids; queries with Datastore's order of types and keys, the
+  implicit order on inequality properties, unindexed and missing
+  properties invisible, arrays matched by element, batches of 3 with
+  offsets skipped a batch at a time; GQL by registered strings;
+  aggregations; transactions optimistic or pessimistic; the routing
+  header required; faults), the scenarios on the three runners (148
+  lines of output, the same but the cancellation), and the pure test
+  (fixed LCG seed: 500 random entities and 300 keys through JSON, 300
+  property paths parsed back, 200 cursors; key rules; mutations and
+  queries as sent; the paging rule; decoders).
+- Each test 10 times: no failure; peak RSS 7.5 MiB (pure), 22 MiB (Lwt),
+  24 MiB (Eio), 41 MiB (Async).
 
-  module Filter, Query (kind, ancestor, where, order_by, project, distinct_on,
-                        start/end cursor (opaque strings), limit, offset)
-  type aggregation = Count of int64 option | Sum of string | Avg of string
+What the fake does not model: lock waits (an outside write to an entity
+a pessimistic transaction read is `ABORTED` at once, not after a wait);
+composite indexes (every query is answered); projections of array
+properties (one result per element) and of embedded names; cursors are
+positions in the current results, not values; GQL parsing; eventual
+consistency; the limits (sizes, 500 transforms, disjunctions); the age
+limit of past reads; batch sizes by bytes or time; real version numbers.
 
-  module type RUNNER (* = Gcloud_firestore.RUNNER *)
-  module type S = sig
-    val partition : ?project:string -> ?database:string -> ?namespace:string -> client -> partition io
-    val lookup : ?read:read -> client -> key list -> (key * entity option) list io
-    val get : ?read:read -> client -> key -> entity option io
-    val allocate_ids : client -> key list -> key list io     (* incomplete -> complete *)
-    val reserve_ids : client -> key list -> unit io
-    val commit : client -> mutation list -> mutation_result list io   (* non-transactional *)
-    val insert / upsert / update / delete : ...
-    val run_query : ?read:read -> client -> Query.t -> batch io       (* one batch, with its cursor *)
-    val fold_query : ?read:read -> client -> Query.t -> ('a -> entity -> 'a io) -> 'a -> 'a io
-    val run_gql : ?read:read -> ?named:(string * value) list -> ?positional:value list -> client -> string -> batch io
-    val aggregate : ... ; val count : ...
-    val run_transaction : ?max_attempts:int -> ?backoff:_ -> ?read_only:bool -> client -> partition -> (transaction -> 'a io) -> 'a io
-    module Tx : sig (* lookup, run_query, aggregate; mutations buffered *) end
-  end
-end
-```
+## Live
 
-`read` is `Strong | Eventual | At of Ptime.t` (`readOptions`).
+`checks/services/datastore` (opt-in), with Lwt and Eio, each on a named
+Datastore-mode database `gcloud-ocaml-check-<hex>` it creates (Firestore
+Admin API, europe-west1, no delete protection) and deletes, kinds
+`gcloud-ocaml-check-ds-<runner>-<hex>*` in the default namespace and
+`gcloud-ocaml-check-ns`. A new database is free tier, `PESSIMISTIC`.
+Results (runs of 2026-12-04, Europe to europe-west1):
 
-## Decisions to make or made
-
-- **Keys**: the rules of the `Value` reference
-  (`.../datastore/docs/reference/data/rest/Shared.Types/Value`): kind and
-  name non-empty, at most 1,500 bytes, not `__.*__` (the entities page is
-  stricter: no kind starting with `__`; follow it for kinds); id never 0;
-  namespace and database `[A-Za-z\d\.\-_]{1,100}` or empty, not `__.*__`.
-  Checked when built (`Invalid_argument`), as Firestore's ids.
-- **Indexing**: `exclude_from_indexes` per property (`unindexed`); for an
-  array property it is set on each element (the reference: an
-  `arrayValue` "must not set fields meaning or excludeFromIndexes").
-  Strings and blobs over 1,500 bytes must be unindexed: check before
-  sending (`Invalid_argument`) or leave to the server (`INVALID_ARGUMENT`)
-  — to decide; the server's message names the property.
-- **Lookup**: at most 1,000 keys per request (limits page): chunks of
-  1,000; `deferred` keys looked up again, in a loop bounded as
-  python-datastore's (`client.py:54`, `_MAX_LOOPS = 128`: then an
-  error); answers matched to the keys asked (their order "is undefined").
-- **Queries**: a batch at a time; `moreResults = NOT_FINISHED`: run again
-  from `endCursor`, the offset reduced by `skippedResults`, the limit by
-  the results so far (python-datastore `query.py:769-782, 831-848`);
-  `MORE_RESULTS_AFTER_LIMIT`/`AFTER_CURSOR`/`NO_MORE_RESULTS` end the
-  fold. `limit` is an `Int32Value` (a bare number in proto3 JSON; the
-  generated field is an `int option`). Cursors are
-  opaque bytes (base64 in JSON): the type `cursor = string`, given back
-  in each batch.
-- **GQL**: cheap (`gqlQuery` with bindings; `allowLiterals`): include.
-- **Transactions**: the same loop as Firestore's (retry on `ABORTED`
-  from any part, roll back after any failure or cancellation, the next
-  naming the previous id, `previousTransaction`). Defaults to decide:
-  Go datastore's (3 attempts, backoff 20 ms ×1.3 up to 32 s:
-  `datastore/transaction.go:43-47, 74`) or Firestore's (5, 1 s ×2 up to
-  30 s); python-datastore has no automatic retry (the docs' sample
-  retries 5 times on `Conflict`). Recommendation: Go datastore's, as the
-  Datastore client of the same family. Begin, commit and rollback are not
-  retried by the service config
-  (`datastore_grpc_service_config.json:30-50`); lookup, runQuery,
-  runAggregationQuery and reserveIds are (`UNAVAILABLE`,
-  `DEADLINE_EXCEEDED`): sent `~idempotent:true`.
-- **Sharing with Firestore** (only what is the same): the `RUNNER`
-  signature with `on_failure`, and the transaction loop (attempts,
-  jittered backoff, rollback under `on_failure`). Proposed: an internal
-  module of `gcloud-services` (`Gcloud_services_transaction.Make (R)`,
-  parameterised by begin, commit, rollback and the retry test), the
-  Firestore layer moved onto it. Values, keys, filters and queries are
-  different types in the two APIs (Datastore's `Value` has no reference
-  or vector, has keys and embedded entities and per-value indexing):
-  not shared.
-- **Limits** to state: entity 1 MiB − 4 bytes, key 6 KiB, nesting 20,
-  request and transaction 10 MiB, 500 property transforms per entity;
-  the number of mutations per commit is not documented (the 500 of
-  older releases is gone from the limits page; Firestore removed its own
-  in 2023): measure it live.
-
-## Tests and live check (plan)
-
-- Fake (`test/services/datastore`): entities by key with versions,
-  lookup with injected `deferred` keys, commit (insert on existing:
-  `ALREADY_EXISTS`; update of missing: `NOT_FOUND`; `baseVersion`
-  mismatch: `conflictDetected`), allocateIds, queries (filters, orders,
-  projection, distinct on, ancestor, cursors, batches of a fixed size with
-  `NOT_FINISHED`), aggregations, transactions (optimistic conflict
-  `ABORTED`), faults. Pure tests: keys and values to JSON and back
-  (LCG-seeded), key rules.
-- Live (`checks/services/datastore`): a Datastore-mode database
-  `gcloud-ocaml-check-<hex>` created and deleted through the Firestore
-  Admin API (`type: DATASTORE_MODE`; `firestore.googleapis.com` is now
-  enabled in the check project), kinds `gcloud-ocaml-check-ds-*`;
-  to measure: the concurrency mode of a Datastore-mode database, the
-  batch size of `runQuery` (when `NOT_FINISHED` comes), mutations per
-  commit, deferred keys (likely never on a small database).
+- Contention: two concurrent transfers both committed, 3 attempts in
+  all, 1.4 to 1.6 s; a write right after a failed or cancelled
+  transaction 0.1 s.
+- Composite indexes needed (`FAILED_PRECONDITION`, "no matching index
+  found. recommended index is: ..."): a projection of two properties, an
+  equality with an order on another property.
+- Key order: by ancestor path first (children of `parent` after `e9`),
+  ids before names.
+- Aggregations: a `Sum` of strings is 0.
+- 1,000 entities of 1 KiB: written in 2 non-transactional commits of 500
+  (1.8 s); a query of all in batches of 300, 300, 300 and 100 (1.6 to
+  1.8 s, peak RSS up by 2 MiB); limit 700: 300, 300, 100; offset 600 and
+  limit 100: one batch; `fold_query` 1.6 to 1.9 s; count 1,000.
+- Operations counted by the check (Lwt): 83 to 87 requests, about 3,900
+  entity reads, 1,040 writes, 1,022 deletes.
 
 ## Sources
 
-As for Firestore (`services-firestore.md`), research of 2026-12-04:
-googleapis `0e66c11` (service configs, `query.proto`),
-google-cloud-python `63a1cfc` (python-datastore), google-cloud-go
-`bbffc9a` (`datastore/transaction.go`), and the Datastore reference and
-limits pages (updated 2026-12-03).
+Research of 2026-12-04: googleapis
+`0e66c11` (`datastore_grpc_service_config.json:30-50`, `query.proto`,
+`datastore.proto` routing options), google-cloud-python `63a1cfc`
+(python-datastore `client.py`, `query.py`, `batch.py`), google-cloud-go
+`bbffc9a` (`datastore/transaction.go`), the Datastore reference (`Value`,
+`Key`, `PartitionId`, `Mutation`), the entities, queries, transactions
+and limits pages (updated 2026-12-03).

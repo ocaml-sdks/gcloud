@@ -240,8 +240,8 @@ union); a transaction is retried as a whole, after `ABORTED`.
 - **No real-time updates**: `Listen` is a bidirectional gRPC stream,
   which this library does not have; there are no listeners or snapshots,
   and polling is not offered in their place.
-- Native mode only; for databases in Datastore mode, the Datastore API
-  (`gcloud-api-datastore`).
+- Native mode only; for databases in Datastore mode, the Datastore layer
+  ([datastore.md](datastore.md)).
 - Documents are at most 1 MiB, a request 10 MiB; a commit has no limit on
   its number of writes since 2023, but a document takes at most 500
   field transforms per commit; at most 30 disjunctions in a query's

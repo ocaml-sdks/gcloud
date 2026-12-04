@@ -78,7 +78,8 @@ needed.
   quoted (live, last run: a filter on `dotted.name` finds the top-level
   property `dotted.name`, on `` `dotted.name` `` nothing): the interface
   first said paths everywhere; corrected in the interface, the guide and
-  the fake.
+  the fake. Checked live for filters only; orders, projections and
+  distinct on are taken to name properties the same way.
 - **Queries**: a batch at a time; while `NOT_FINISHED`, from the end
   cursor, offset less `skippedResults`, limit less the results given
   (python-datastore `query.py:769-782, 831-848`), with a progress check
@@ -132,7 +133,7 @@ needed.
 What the fake does not model: lock waits (an outside write to an entity
 a pessimistic transaction read is `ABORTED` at once, not after a wait);
 composite indexes (every query is answered); projections of array
-properties (one result per element) and of embedded names; cursors are
+properties (one result per element); cursors are
 positions in the current results, not values; GQL parsing; eventual
 consistency; the limits (sizes, 500 transforms, disjunctions); the age
 limit of past reads; batch sizes by bytes or time; real version numbers.

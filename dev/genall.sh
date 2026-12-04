@@ -4,7 +4,9 @@
 # <api>_<version> per line) into the dune workspace OUT (on disk: all 523
 # documents take 350 MB of sources and 4 GB of build), build them (.cma and
 # .cmxa), and list the documents that failed to generate or to compile.
-# The workspace uses this repository's runtime/ and vendor/ (symlinks).
+# The workspace uses this repository's runtime/ and vendor/ (symlinks), and
+# its dune-project with a package gcloud-genall more, of which each library
+# is a sub-library (gcloud-genall.<library>).
 # ANNOTATIONS (environment): the annotations directory, by default
 # gen/annotations.
 set -eu
@@ -15,6 +17,7 @@ ANN=${ANNOTATIONS:-$ROOT/gen/annotations}
 GEN=$ROOT/${DUNE_BUILD_DIR:-_build}/default/gen/src/main.exe
 mkdir -p "$OUT/api"
 cp "$ROOT/dune-project" "$OUT/"
+printf '\n(package\n (name gcloud-genall)\n (allow_empty))\n' >> "$OUT/dune-project"
 echo '(vendored_dirs vendor)' > "$OUT/dune"
 ln -sfn "$ROOT/runtime" "$OUT/runtime"
 ln -sfn "$ROOT/vendor" "$OUT/vendor"
@@ -26,7 +29,7 @@ for f in "$DOCS"/*.json; do
   lib=$(printf 'gcloud_%s' "$b" | tr -c 'a-zA-Z0-9_\n' _)
   rm -rf "$OUT/api/$b"
   mkdir -p "$OUT/api/$b"
-  if "$GEN" --pages "$ROOT/gen/pages.json" --annotations "$ANN" "$f" "$OUT/api/$b" "$lib" "gcloud-api.$b" > "$OUT/api/$b.log" 2>&1; then
+  if "$GEN" --pages "$ROOT/gen/pages.json" --annotations "$ANN" "$f" "$OUT/api/$b" "$lib" "gcloud-genall.$lib" > "$OUT/api/$b.log" 2>&1; then
     targets="$targets ./api/$b/$lib.cma ./api/$b/$lib.cmxa"
   else
     echo "generation failed: $b ($(tail -1 "$OUT/api/$b.log"))"

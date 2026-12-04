@@ -787,8 +787,8 @@ module Filter = struct
   let and_ = composite AND
   let or_ = composite OR
 
-  (* The fields of inequality filters (Firestore orders by them when the
-     query has no order). *)
+  (* The fields of inequality filters (which complete the orders). *)
+
   let rec inequalities (f : t) =
     match f.filter_type with
     | Some (Field_filter { field = Some r; op; _ }) -> (
@@ -898,24 +898,24 @@ module Query = struct
   let rel q = match q.parent with None -> "" | Some d -> doc_path d
   let database q = q.db
 
-  (* The orders as Firestore completes them: without order, the fields of
-     inequality filters (by path); then __name__, in the last order's
-     direction. *)
+  (* The orders as Firestore (Standard edition) completes them, from the
+     StructuredQuery reference (orderBy): the orders given, then the fields
+     of inequality filters not in them, in the lexicographic order of their
+     paths, then __name__; the fields added with the last order's
+     direction (ascending without order). *)
   let normalized_orders q =
-    let orders =
-      if q.orders <> [] then q.orders
-      else
-        List.sort_uniq Field_path.compare
-          (List.concat_map Filter.inequalities q.filters)
-        |> List.filter (fun p -> p <> Field_path.document_id)
-        |> List.map (fun p -> (p, Ascending))
+    let dir =
+      match List.rev q.orders with (_, d) :: _ -> d | [] -> Ascending
     in
-    if List.exists (fun (p, _) -> p = Field_path.document_id) orders then orders
-    else
-      let dir =
-        match List.rev orders with (_, d) :: _ -> d | [] -> Ascending
-      in
-      orders @ [ (Field_path.document_id, dir) ]
+    let missing =
+      List.sort_uniq Field_path.compare
+        (List.concat_map Filter.inequalities q.filters)
+      |> List.filter (fun p ->
+          p <> Field_path.document_id && not (List.mem_assoc p q.orders))
+    in
+    let orders = q.orders @ List.map (fun p -> (p, dir)) missing in
+    if List.mem_assoc Field_path.document_id orders then orders
+    else orders @ [ (Field_path.document_id, dir) ]
 
   let cursor_of q = function
     | Values c -> (c, q.orders)
@@ -1513,6 +1513,9 @@ module Make (R : RUNNER) = struct
                   fun (d : document) -> { d with fields = project d.fields ps }
                 ))
       in
+      (* The completed orders from the first page on: the next pages start
+         after a document by them. *)
+      let q = { q with orders = Query.normalized_orders q } in
       let rec page q remaining acc =
         let n =
           match remaining with Some r -> min r page_size | None -> page_size

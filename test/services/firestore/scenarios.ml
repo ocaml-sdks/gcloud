@@ -540,6 +540,76 @@ module Make (R : RUNNER) = struct
     pr "avg of an absent field: %s" (fields a);
     let* n = R.count ~up_to:3L c q in
     pr "count up to 3: %Ld" n;
+    pr "== orders completed with inequality fields (review 4, 2)";
+    let ord = Fs.collection db "ordered" in
+    let* () =
+      List.fold_left
+        (fun acc (id, a, b) ->
+          let* () = acc in
+          let* _ =
+            R.set c (Fs.doc ord id)
+              [ ("x", Fs.int 1); ("a", Fs.int a); ("b", Fs.int b) ]
+          in
+          R.return ())
+        (R.return ())
+        [ ("d1", 3, 9); ("d2", 1, 8); ("d3", 2, 7); ("d4", 5, 6); ("d5", 4, 5) ]
+    in
+    let all_pages label q =
+      let* one =
+        R.fold_query ~page_size:1 c q (fun l d -> R.return (d :: l)) []
+      in
+      let* two =
+        R.fold_query ~page_size:2 c q (fun l d -> R.return (d :: l)) []
+      in
+      let* docs = R.run_query c q in
+      let* after =
+        match docs with
+        | _ :: d :: _ -> R.run_query c (Fs.Query.start_after_document d q)
+        | _ -> R.return []
+      in
+      let* before =
+        match List.rev docs with
+        | _ :: d :: _ -> R.run_query c (Fs.Query.end_before_document d q)
+        | _ -> R.return []
+      in
+      let* last = R.run_query c (Fs.Query.limit_to_last 2 q) in
+      pr
+        "%s: %s | by 1: %s | by 2: %s | after the 2nd: %s | before the 4th: %s \
+         | last 2: %s"
+        label (paths docs)
+        (paths (List.rev one))
+        (paths (List.rev two))
+        (paths after) (paths before) (paths last);
+      R.return ()
+    in
+    let a = fp "a" and b = fp "b" and x = fp "x" in
+    let* () =
+      all_pages "a > 0, order by x"
+        Fs.Query.(
+          collection ord |> where (Fs.Filter.gt a (Fs.int 0)) |> order_by x)
+    in
+    let* () =
+      all_pages "a > 0, order by x desc"
+        Fs.Query.(
+          collection ord
+          |> where (Fs.Filter.gt a (Fs.int 0))
+          |> order_by ~direction:Descending x)
+    in
+    let* () =
+      all_pages "b < 9 and a > 1, order by x"
+        Fs.Query.(
+          collection ord
+          |> where (Fs.Filter.lt b (Fs.int 9))
+          |> where (Fs.Filter.gt a (Fs.int 1))
+          |> order_by x)
+    in
+    let* () =
+      all_pages "a > 0, order by a desc"
+        Fs.Query.(
+          collection ord
+          |> where (Fs.Filter.gt a (Fs.int 0))
+          |> order_by ~direction:Descending a)
+    in
     pr "== stream errors, retries";
     Fake.fault fake "runQuery"
       (Error_after_first (Fake.error_json 409 "Aborted mid-stream." "ABORTED"));

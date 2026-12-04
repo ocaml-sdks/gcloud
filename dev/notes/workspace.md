@@ -10,6 +10,24 @@ Google: no consent, no token request, no API call. The only network
 access was unauthenticated: Discovery documents (`gen/update-spec.sh`)
 and documentation pages.
 
+## Live check (2026-12-04)
+
+`checks/workspace/live_lwt.exe` (built at d96115a, before the path
+parameter defaults: `~user_id:"me"` given), run by the owner with a
+Desktop app client of the test project (consent screen External, in
+Testing, the owner as test user), `GCLOUD_CHECK_WORKSPACE_WRITE=1`: all
+passed. The consent flow against Google (the URL opened in a browser on
+the same machine, the redirect to the loopback listener, the code
+exchanged, the three scopes granted, the file saved with mode 600); Gmail
+`users.getProfile`, `messages.list` and `get`; Sheets `create`,
+`batchUpdate`, `values.update`, `append`, `get`; Drive `files.export`
+(CSV, numbers in the account's locale: `"1,5"`), a multipart `create`,
+`list` with `q`, `fields` and pages of 1, `get` with `alt=media` (1020
+bytes, equal), `delete`. The check's two files were deleted, the saved
+credentials too. Not run live: domain-wide delegation (needs a Workspace
+domain and its administrator), the Eio and Async examples, a refresh
+after the first token's expiry.
+
 ## Decisions
 
 **Names (decided 2026-12-04).** Same project, same names: the Workspace

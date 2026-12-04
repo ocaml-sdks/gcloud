@@ -1272,6 +1272,56 @@ module Make (R : RUNNER) = struct
     in
     let* () = show_creds "metadata server" r in
     requests ();
+    print_endline "-- ~subject (domain-wide delegation) through the chain";
+    handle (fun r ->
+        if String.ends_with ~suffix:":signJwt" r.target then
+          F.json
+            {|{"keyId":"k1","signedJwt":"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ1In0.c2ln"}|}
+        else if
+          String.starts_with ~prefix:"/computeMetadata" r.target
+          || r.target = "/"
+        then metadata_handler next r
+        else iam_handler r);
+    F.clear (srv ());
+    let subject = "user@example.com" in
+    let* r =
+      Auth.default h ~getenv:key_env
+        ~signer_of_pem:Gcloud_auth_service_account.signer ~subject ()
+    in
+    let* () = show_creds "service account" r in
+    requests ();
+    let* r =
+      Auth.default h
+        ~getenv:(env (("GOOGLE_APPLICATION_CREDENTIALS", imp) :: base))
+        ~subject ()
+    in
+    let* () = show_creds "impersonated" r in
+    requests ();
+    let* r =
+      Auth.default h
+        ~getenv:(env (("GOOGLE_APPLICATION_CREDENTIALS", user) :: base))
+        ~subject ()
+    in
+    let* () = show_creds "user" r in
+    let* r =
+      Auth.default h
+        ~getenv:
+          (env
+             [
+               ("HOME", !tmp ^ "/home");
+               ("GCE_METADATA_HOST", fake ());
+               ("GCE_METADATA_IP", fake ());
+             ])
+        ~read_file:no_dmi ~subject ()
+    in
+    let* () = show_creds "metadata server" r in
+    requests ();
+    handle (fun r ->
+        if
+          String.starts_with ~prefix:"/computeMetadata" r.target
+          || r.target = "/"
+        then metadata_handler next r
+        else iam_handler r);
     print_endline "-- the project id not found at first (review-auth 12)";
     let fail = ref true in
     handle (fun r ->

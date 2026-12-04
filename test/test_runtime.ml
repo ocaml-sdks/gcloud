@@ -514,3 +514,38 @@ let () =
       "-a.b";
       "";
     ]
+
+(* with_fields: the standard parameter fields (a partial response); on a
+   paginated list, the next page token kept in the mask. *)
+let () =
+  print_endline "== with_fields";
+  let show what (op : _ Gcloud_runtime.op) =
+    Printf.printf "  %s: %s\n" what
+      (String.concat "&"
+         (List.map (fun (k, v) -> k ^ "=" ^ v) op.Gcloud_runtime.query))
+  in
+  let get =
+    Gcloud_pubsub_v1.Projects.Topics.get ~topic:"projects/p/topics/t" ()
+  in
+  show "a get" (Gcloud_runtime.with_fields "name,labels" get);
+  show "twice"
+    (Gcloud_runtime.with_fields "name"
+       (Gcloud_runtime.with_fields "labels" get));
+  let list =
+    Gcloud_pubsub_v1.Projects.Topics.list ~project:"projects/p" ~page_size:2 ()
+  in
+  show "a list, as given" (Gcloud_runtime.with_fields "topics(name)" list);
+  List.iter
+    (fun mask ->
+      show
+        ("a list's pages, " ^ mask)
+        (Gcloud_runtime.Page.with_fields mask list))
+    [
+      "topics(name)";
+      "nextPageToken,topics(name)";
+      "topics(name),nextPageToken";
+      "topics(name,nextPageToken)";
+      " nextPageToken ";
+      "*";
+      "";
+    ]

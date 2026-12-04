@@ -61,8 +61,8 @@ batchUpdate: 2 replies; new sheet 42 Totals
 list: f1 gcloud-a text/plain 14
 list: f2 gcloud-b application/vnd.google-apps.document -
 list: f3 gcloud-c text/plain -
-  > GET /drive/v3/files?fields=nextPageToken%2Cfiles%28id%2Cname%2CmimeType%2Csize%29&orderBy=name&pageSize=2&q=name%20contains%20%27gcloud%27%20and%20trashed%20%3D%20false
-  > GET /drive/v3/files?fields=nextPageToken%2Cfiles%28id%2Cname%2CmimeType%2Csize%29&orderBy=name&pageSize=2&q=name%20contains%20%27gcloud%27%20and%20trashed%20%3D%20false&pageToken=tok%2F2%2B
+  > GET /drive/v3/files?orderBy=name&pageSize=2&q=name%20contains%20%27gcloud%27%20and%20trashed%20%3D%20false&fields=nextPageToken%2Cfiles%28id%2Cname%2CmimeType%2Csize%29
+  > GET /drive/v3/files?orderBy=name&pageSize=2&q=name%20contains%20%27gcloud%27%20and%20trashed%20%3D%20false&fields=nextPageToken%2Cfiles%28id%2Cname%2CmimeType%2Csize%29&pageToken=tok%2F2%2B
 get_media: "line 1\nline 2\n" (text/plain)
   > GET /drive/v3/files/f1?alt=media
 export_media: "a,b\n1,2\n" (text/csv)

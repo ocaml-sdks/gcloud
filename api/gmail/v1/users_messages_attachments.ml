@@ -4,7 +4,7 @@ let _ = Api_endpoints.api (* registered first *)
 
 [@@@warning "-30"]
 
-let get ~user_id ~message_id ~id () =
+let get ?(user_id = "me") ~message_id ~id () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""

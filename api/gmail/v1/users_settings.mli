@@ -9,7 +9,7 @@
     Each function describes a request; run it with a transport. *)
 
 val get_auto_forwarding :
-  user_id:string ->
+  ?user_id:string ->
   unit ->
   Schemas_users_settings.Auto_forwarding.t Gcloud_runtime.op
 (** Gets the auto-forwarding setting for the specified account. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/forwarding_settings} Manage email forwarding}.
@@ -23,7 +23,7 @@ val get_auto_forwarding :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val get_imap :
-  user_id:string ->
+  ?user_id:string ->
   unit ->
   Schemas_users_settings.Imap_settings.t Gcloud_runtime.op
 (** Gets IMAP settings. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/pop_imap_settings} Configure POP and IMAP settings with the Gmail API}.
@@ -37,7 +37,7 @@ val get_imap :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val get_language :
-  user_id:string ->
+  ?user_id:string ->
   unit ->
   Schemas_users_settings.Language_settings.t Gcloud_runtime.op
 (** Gets language settings. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/language-settings} Manage language settings}.
@@ -51,7 +51,7 @@ val get_language :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val get_pop :
-  user_id:string ->
+  ?user_id:string ->
   unit ->
   Schemas_users_settings.Pop_settings.t Gcloud_runtime.op
 (** Gets POP settings. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/pop_imap_settings} Configure POP and IMAP settings with the Gmail API}.
@@ -65,7 +65,7 @@ val get_pop :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val get_vacation :
-  user_id:string ->
+  ?user_id:string ->
   unit ->
   Schemas_users_settings.Vacation_settings.t Gcloud_runtime.op
 (** Gets vacation responder settings. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/vacation_settings} Manage vacation settings with the Gmail API}.
@@ -79,7 +79,7 @@ val get_vacation :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val update_auto_forwarding :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_settings.Auto_forwarding.t ->
   unit ->
   Schemas_users_settings.Auto_forwarding.t Gcloud_runtime.op
@@ -94,7 +94,7 @@ val update_auto_forwarding :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val update_imap :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_settings.Imap_settings.t ->
   unit ->
   Schemas_users_settings.Imap_settings.t Gcloud_runtime.op
@@ -109,7 +109,7 @@ val update_imap :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val update_language :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_settings.Language_settings.t ->
   unit ->
   Schemas_users_settings.Language_settings.t Gcloud_runtime.op
@@ -124,7 +124,7 @@ val update_language :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val update_pop :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_settings.Pop_settings.t ->
   unit ->
   Schemas_users_settings.Pop_settings.t Gcloud_runtime.op
@@ -139,7 +139,7 @@ val update_pop :
 @param user_id User's email address. The special value "me" can be used to indicate the authenticated user. Default: [me]. *)
 
 val update_vacation :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_settings.Vacation_settings.t ->
   unit ->
   Schemas_users_settings.Vacation_settings.t Gcloud_runtime.op

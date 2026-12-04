@@ -31,7 +31,7 @@ end
 
     Each function describes a request; run it with a transport. *)
 
-val delete : user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
+val delete : ?user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
 (** Immediately and permanently deletes the specified thread. Any messages that belong to the thread are also deleted. This operation cannot be undone. Prefer [threads.trash] instead. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/threads} Manage threads}.
 
 {b Request:} [DELETE /gmail/v1/users/{userId}/threads/{id}]
@@ -45,7 +45,7 @@ val delete : user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
 @param id ID of the Thread to delete. *)
 
 val get :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   ?format:Format.t ->
   ?metadata_headers:string list ->
@@ -68,7 +68,7 @@ val get :
 @param metadata_headers When given and format is METADATA, only include headers specified. *)
 
 val list :
-  user_id:string ->
+  ?user_id:string ->
   ?include_spam_trash:bool ->
   ?label_ids:string list ->
   ?max_results:int ->
@@ -102,7 +102,7 @@ val list :
 @param q Only return threads matching the specified query. Supports the same query format as the Gmail search box. For example, ["from:someuser@example.com rfc822msgid: is:unread"]. Parameter cannot be used when accessing the api using the gmail.metadata scope. *)
 
 val modify :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   body:Schemas_users_threads.Modify_thread_request.t ->
   unit ->
@@ -120,7 +120,7 @@ val modify :
 @param id The ID of the thread to modify. *)
 
 val trash :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   unit ->
   Schemas_users_threads.Thread.t Gcloud_runtime.op
@@ -137,7 +137,7 @@ val trash :
 @param id The ID of the thread to Trash. *)
 
 val untrash :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   unit ->
   Schemas_users_threads.Thread.t Gcloud_runtime.op

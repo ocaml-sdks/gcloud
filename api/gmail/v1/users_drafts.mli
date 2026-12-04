@@ -35,7 +35,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val create :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_drafts.Draft.t ->
   unit ->
   Schemas_users_drafts.Draft.t Gcloud_runtime.op
@@ -49,7 +49,7 @@ val create :
 
 @param user_id The user's email address. The special value [me] can be used to indicate the authenticated user. Default: [me]. *)
 
-val delete : user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
+val delete : ?user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
 (** Immediately and permanently deletes the specified draft. Does not simply trash it. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/drafts} Create and send draft emails}.
 
 {b Request:} [DELETE /gmail/v1/users/{userId}/drafts/{id}]
@@ -63,7 +63,7 @@ val delete : user_id:string -> id:string -> unit -> unit Gcloud_runtime.op
 @param id The ID of the draft to delete. *)
 
 val get :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   ?format:Format.t ->
   unit ->
@@ -83,7 +83,7 @@ val get :
 @param format The format to return the draft in. Default: [full]. *)
 
 val list :
-  user_id:string ->
+  ?user_id:string ->
   ?include_spam_trash:bool ->
   ?max_results:int ->
   ?page_token:string ->
@@ -114,7 +114,7 @@ val list :
 @param q Only return draft messages matching the specified query. Supports the same query format as the Gmail search box. For example, ["from:someuser@example.com rfc822msgid: is:unread"]. *)
 
 val send :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_drafts.Draft.t ->
   unit ->
   Schemas_2e315cf2.Message.t Gcloud_runtime.op
@@ -129,7 +129,7 @@ val send :
 @param user_id The user's email address. The special value [me] can be used to indicate the authenticated user. Default: [me]. *)
 
 val update :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   body:Schemas_users_drafts.Draft.t ->
   unit ->
@@ -151,7 +151,7 @@ val update :
     Variants of the methods above sending or receiving data (media) rather than metadata. *)
 
 val create_media :
-  user_id:string ->
+  ?user_id:string ->
   ?body:Schemas_users_drafts.Draft.t ->
   unit ->
   Schemas_users_drafts.Draft.t Gcloud_media.upload
@@ -172,7 +172,7 @@ val create_media :
 @param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)
 
 val send_media :
-  user_id:string ->
+  ?user_id:string ->
   ?body:Schemas_users_drafts.Draft.t ->
   unit ->
   Schemas_2e315cf2.Message.t Gcloud_media.upload
@@ -193,7 +193,7 @@ val send_media :
 @param body The metadata (optional): the first part of a multipart upload, or what starts a resumable one. *)
 
 val update_media :
-  user_id:string ->
+  ?user_id:string ->
   id:string ->
   ?body:Schemas_users_drafts.Draft.t ->
   unit ->

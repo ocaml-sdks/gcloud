@@ -273,7 +273,7 @@ end
 module rec Array_value_rec : sig
   type t = { values : Value_rec.t list }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { values : Value_rec.t list }
 
@@ -294,7 +294,7 @@ and Entity_rec : sig
     properties : Value_rec.t Gcloud_runtime.String_map.t;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     key : Key.t option;
@@ -337,7 +337,7 @@ and Value_rec : sig
     | String_value of string
     | Timestamp_value of Ptime.t
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     value_type : value_type option;
@@ -491,14 +491,14 @@ end
 module Array_value = struct
   include Array_value_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ?(values = []) () = { values }
 end
 
 module Entity = struct
   include Entity_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?key ?(properties = Gcloud_runtime.String_map.empty) () =
     { key; properties }
@@ -507,7 +507,7 @@ end
 module Value = struct
   include Value_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?value_type ?(exclude_from_indexes = false) ?(meaning = 0) () =
     { value_type; exclude_from_indexes; meaning }
@@ -544,7 +544,7 @@ end
 module rec Composite_filter_rec : sig
   type t = { filters : Filter_rec.t list; op : Composite_filter_op.t }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { filters : Filter_rec.t list; op : Composite_filter_op.t }
 
@@ -573,7 +573,7 @@ and Filter_rec : sig
     | Composite_filter of Composite_filter_rec.t
     | Property_filter of Property_filter.t
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { filter_type : filter_type option }
 
@@ -615,7 +615,7 @@ end
 module Composite_filter = struct
   include Composite_filter_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?(filters = []) ?(op = Composite_filter_op.OPERATOR_UNSPECIFIED) () =
     { filters; op }
@@ -624,7 +624,7 @@ end
 module Filter = struct
   include Filter_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ?filter_type () = { filter_type }
 end
 

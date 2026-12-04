@@ -18,7 +18,8 @@
 ; request body, without response, initiated with PUT; downloads with and
 ; without response type; one of a method not generated); a server stream (a
 ; list: annotations/' streaming); endpoints (regional,
-; locational, two for one location, an mTLS root). The generated
+; locational, two for one location, an mTLS root), path parameters with
+; defaults (optional if strings or integers, in media variants too). The generated
 ; library is compiled, and gen_test prints the generator's report, requests
 ; (media ones through Gcloud_media's protocols), and values decoded and
 ; encoded back.

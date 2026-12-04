@@ -354,7 +354,7 @@ module Json_schema = struct
            ~enc:(fun (r : t) -> r.variant)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?ref ?additional_properties ?annotations ?default ?deprecated
       ?description ?enum ?enum_deprecated ?enum_descriptions ?format ?id ?items
@@ -769,7 +769,7 @@ module Rest_resource = struct
            ~enc:(fun (r : t) -> r.resources)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?deprecated ?methods ?resources () =
     { deprecated; methods; resources }

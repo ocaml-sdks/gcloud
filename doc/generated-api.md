@@ -12,7 +12,11 @@ I/O: they return a `'a Gcloud_runtime.op`, which a runner sends
   Methods are functions in snake case (`get_iam_policy`), with their
   parameters labelled: path parameters and required ones plain
   (`~bucket`), the others optional (`?max_results`), the request body
-  `~body`, and a final `()`.
+  `~body`, and a final `()`. A path parameter that Discovery gives a
+  default (a string or an integer) is optional, that default when left
+  out: Gmail's `?user_id`, `"me"`. A query parameter's default is the
+  server's: documented, and nothing is sent when the argument is left
+  out.
 - Schemas are modules of the library's main module, with a type `t`, a
   `make` function and a `jsont` codec (`Gcloud_pubsub_v1.Topic`). Long
   prefixes are removed (`GoogleCloudRunV2Service` is `Gcloud_run_v2.Service`);
@@ -120,7 +124,7 @@ API is a new constructor.
 | `google-fieldmask` | `string list` (`updateMask`) |
 | `int64`, `uint64` | `int64` (strings on the wire) |
 | `uint32` | `Gcloud_runtime.Uint32.t` in records, `int` for parameters |
-| `byte` | decoded bytes, a `string` (sent in base64; base64url where the API's documentation says so, as Gmail's `raw`; read in either alphabet) |
+| `byte` | decoded bytes, a `string` (sent in base64; base64url where the API's documentation says so, as Gmail's `raw`; read in either alphabet, padded or not, line breaks skipped; a malformed value, such as one with spaces, is a decoding error) |
 | `any`, `google.protobuf.Struct` | `Jsont.json` |
 
 A malformed value fails decoding; a value read back is the same instant or

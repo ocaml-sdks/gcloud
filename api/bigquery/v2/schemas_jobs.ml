@@ -2204,7 +2204,7 @@ module rec Query_parameter_type_struct_types_item_rec : sig
     type_ : Query_parameter_type_rec.t option;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     description : string option;
@@ -2238,7 +2238,7 @@ and Query_parameter_type_rec : sig
     type_ : string option;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     array_type : t option;
@@ -2292,14 +2292,14 @@ end
 module Query_parameter_type_struct_types_item = struct
   include Query_parameter_type_struct_types_item_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ?description ?name ?type_ () = { description; name; type_ }
 end
 
 module Query_parameter_type = struct
   include Query_parameter_type_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?array_type ?range_element_type ?struct_types ?timestamp_precision
       ?type_ () =
@@ -2312,7 +2312,7 @@ module rec Range_value_rec : sig
     start : Query_parameter_value_rec.t option;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     end_ : Query_parameter_value_rec.t option;
@@ -2341,7 +2341,7 @@ and Query_parameter_value_rec : sig
     value : string option;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     array_values : t list option;
@@ -2376,14 +2376,14 @@ end
 module Range_value = struct
   include Range_value_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ?end_ ?start () = { end_; start }
 end
 
 module Query_parameter_value = struct
   include Query_parameter_value_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?array_values ?range_value ?struct_values ?value () =
     { array_values; range_value; struct_values; value }

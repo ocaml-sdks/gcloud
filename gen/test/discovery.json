@@ -1621,6 +1621,122 @@
           "response": {
             "$ref": "Files"
           }
+        },
+        "shard": {
+          "id": "example.files.shard",
+          "path": "u/{userId}/s/{shard}/{zone}/{flag}/{serial}/{small}",
+          "httpMethod": "POST",
+          "description": "Shards a file: path parameters with defaults.",
+          "parameters": {
+            "userId": {
+              "type": "string",
+              "location": "path",
+              "required": true,
+              "default": "me",
+              "description": "The user, me for the caller."
+            },
+            "shard": {
+              "type": "integer",
+              "format": "int32",
+              "location": "path",
+              "required": true,
+              "default": "7"
+            },
+            "zone": {
+              "type": "string",
+              "location": "path",
+              "required": true,
+              "default": "NORTH",
+              "enum": [
+                "NORTH",
+                "SOUTH"
+              ],
+              "enumDescriptions": [
+                "North.",
+                "South."
+              ]
+            },
+            "flag": {
+              "type": "boolean",
+              "location": "path",
+              "required": true,
+              "default": "true"
+            },
+            "serial": {
+              "type": "string",
+              "format": "int64",
+              "location": "path",
+              "required": true,
+              "default": "5"
+            },
+            "small": {
+              "type": "integer",
+              "format": "uint32",
+              "location": "path",
+              "required": true,
+              "default": "3"
+            },
+            "limit": {
+              "type": "integer",
+              "format": "int32",
+              "location": "query",
+              "default": "10"
+            }
+          },
+          "parameterOrder": [
+            "userId",
+            "shard",
+            "zone",
+            "flag",
+            "serial",
+            "small"
+          ],
+          "request": {
+            "$ref": "File"
+          },
+          "response": {
+            "$ref": "File"
+          },
+          "supportsMediaUpload": true,
+          "mediaUpload": {
+            "accept": [
+              "*/*"
+            ],
+            "protocols": {
+              "simple": {
+                "multipart": true,
+                "path": "/upload/u/{userId}/s/{shard}/{zone}/{flag}/{serial}/{small}"
+              }
+            }
+          }
+        },
+        "fetch": {
+          "id": "example.files.fetch",
+          "path": "u/{userId}/f/{shard}",
+          "httpMethod": "GET",
+          "description": "Fetches a shard: a download with path parameters with defaults.",
+          "parameters": {
+            "userId": {
+              "type": "string",
+              "location": "path",
+              "required": true,
+              "default": "me"
+            },
+            "shard": {
+              "type": "integer",
+              "location": "path",
+              "required": true,
+              "default": "7"
+            }
+          },
+          "parameterOrder": [
+            "userId",
+            "shard"
+          ],
+          "response": {
+            "$ref": "File"
+          },
+          "supportsMediaDownload": true
         }
       }
     }

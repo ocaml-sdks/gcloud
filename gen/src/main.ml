@@ -388,15 +388,30 @@ let media ~env ~entries (g : Discovery.group) (ops : N.op list) =
                 (if p.prequired then "" else "?")
                 p.label (E.ty_s env p.pty)
             in
+            (* A path parameter with a default is optional, as in the
+               method's arguments. *)
             let pat (p : N.param) =
-              (if p.prequired then "~" else "?") ^ p.label
+              match p.pdefault with
+              | Some (d, _) -> Printf.sprintf "?(%s = %s)" p.label d
+              | None -> (if p.prequired then "~" else "?") ^ p.label
             in
             let param_docs =
               List.filter_map
                 (fun (p : N.param) ->
-                  Option.map
-                    (Printf.sprintf "@param %s %s" p.label)
-                    (E.md p.pdoc))
+                  let default =
+                    Option.map
+                      (fun (_, v) ->
+                        "Default: "
+                        ^ Openapi_gen.Markdown_odoc.code_span v
+                        ^ ".")
+                      p.pdefault
+                  in
+                  match (E.md p.pdoc, default) with
+                  | Some d, Some df ->
+                      Some (Printf.sprintf "@param %s %s %s" p.label d df)
+                  | Some d, None | None, Some d ->
+                      Some (Printf.sprintf "@param %s %s" p.label d)
+                  | None, None -> None)
                 op.params
             in
             let doc ?body paragraphs =
@@ -622,17 +637,21 @@ let media ~env ~entries (g : Discovery.group) (ops : N.op list) =
                        | None -> [])
                      @ [ "unit" ]))
                   after;
-                let args =
+                let args pat =
                   String.concat " "
                     (List.map pat ordered
                     @ (if body_ty = None then [] else [ "~body" ])
                     @ [ "()" ])
                 in
+                (* A defaulted argument is passed on as a value. *)
+                let pass (p : N.param) =
+                  if p.pdefault <> None then "~" ^ p.label else pat p
+                in
                 Printf.bprintf ml
                   "let %s %s =\n  Gcloud_media.download%s\n    (%s %s)\n\n" name
-                  args
+                  (args pat)
                   (match pin with Some (c, _) -> " ~pin:" ^ c | None -> "")
-                  fn args))
+                  fn (args pass)))
       kinds
   in
   List.iter emit

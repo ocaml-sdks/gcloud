@@ -35,8 +35,7 @@ let list c q =
   (* The first page, 20 messages at most (Gcloud_lwt.all or items would
      follow the next pages): ids only, so a get each. *)
   let* page =
-    Gcloud_lwt.run c
-      (Gmail.Users.Messages.list ~user_id:"me" ?q ~max_results:20 ())
+    Gcloud_lwt.run c (Gmail.Users.Messages.list ?q ~max_results:20 ())
   in
   let ids = page.items in
   Lwt_list.iter_s
@@ -44,7 +43,7 @@ let list c q =
       let id = Option.get m.id in
       let* m =
         Gcloud_lwt.run c
-          (Gmail.Users.Messages.get ~user_id:"me" ~id ~format:Metadata
+          (Gmail.Users.Messages.get ~id ~format:Metadata
              ~metadata_headers:[ "Subject" ] ())
       in
       Lwt_io.printlf "%s %s" id (Option.value ~default:"" (subject m)))
@@ -63,12 +62,10 @@ let send c ~to_ ~subject text =
   in
   (* As JSON: raw is the whole message, sent in base64url. For messages of
      more than a few MiB: Gcloud_lwt.Media.upload ~content_type:"message/rfc822"
-     c (Gmail.Users.Messages.send_media ~user_id:"me" ()) (String message). *)
+     c (Gmail.Users.Messages.send_media ()) (String message). *)
   let* m =
     Gcloud_lwt.run c
-      (Gmail.Users.Messages.send ~user_id:"me"
-         ~body:(Gmail.Message.make ~raw:message ())
-         ())
+      (Gmail.Users.Messages.send ~body:(Gmail.Message.make ~raw:message ()) ())
   in
   Lwt_io.printl ("sent " ^ Option.value ~default:"?" m.id)
 

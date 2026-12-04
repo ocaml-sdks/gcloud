@@ -9,7 +9,7 @@
     Each function describes a request; run it with a transport. *)
 
 val delete :
-  user_id:string ->
+  ?user_id:string ->
   send_as_email:string ->
   id:string ->
   unit ->
@@ -29,7 +29,7 @@ val delete :
 @param id The immutable ID for the SmimeInfo. *)
 
 val get :
-  user_id:string ->
+  ?user_id:string ->
   send_as_email:string ->
   id:string ->
   unit ->
@@ -49,7 +49,7 @@ val get :
 @param id The immutable ID for the SmimeInfo. *)
 
 val insert :
-  user_id:string ->
+  ?user_id:string ->
   send_as_email:string ->
   body:Schemas_users_settings_send_as_smime_info.Smime_info.t ->
   unit ->
@@ -67,7 +67,7 @@ val insert :
 @param send_as_email The email address that appears in the "From:" header for mail sent using this alias. *)
 
 val list :
-  user_id:string ->
+  ?user_id:string ->
   send_as_email:string ->
   unit ->
   Schemas_users_settings_send_as_smime_info.List_smime_info_response.t
@@ -85,7 +85,7 @@ val list :
 @param send_as_email The email address that appears in the "From:" header for mail sent using this alias. *)
 
 val set_default :
-  user_id:string ->
+  ?user_id:string ->
   send_as_email:string ->
   id:string ->
   unit ->

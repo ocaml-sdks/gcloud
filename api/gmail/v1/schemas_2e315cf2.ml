@@ -95,7 +95,7 @@ module Message_part = struct
            ~enc:(fun (r : t) -> r.parts)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?body ?filename ?headers ?mime_type ?part_id ?parts () =
     { body; filename; headers; mime_type; part_id; parts }

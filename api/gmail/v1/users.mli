@@ -9,7 +9,7 @@
     Each function describes a request; run it with a transport. *)
 
 val get_profile :
-  user_id:string -> unit -> Schemas_users.Profile.t Gcloud_runtime.op
+  ?user_id:string -> unit -> Schemas_users.Profile.t Gcloud_runtime.op
 (** Gets the current user's Gmail profile.
 
 {b Request:} [GET /gmail/v1/users/{userId}/profile]
@@ -20,7 +20,7 @@ val get_profile :
 
 @param user_id The user's email address. The special value [me] can be used to indicate the authenticated user. Default: [me]. *)
 
-val stop : user_id:string -> unit -> unit Gcloud_runtime.op
+val stop : ?user_id:string -> unit -> unit Gcloud_runtime.op
 (** Turn off push notification delivery for the given user mailbox. For more information, see {{:https://developers.google.com/workspace/gmail/api/guides/push} Configure push notifications in Gmail API}.
 
 {b Request:} [POST /gmail/v1/users/{userId}/stop]
@@ -32,7 +32,7 @@ val stop : user_id:string -> unit -> unit Gcloud_runtime.op
 @param user_id The user's email address. The special value [me] can be used to indicate the authenticated user. Default: [me]. *)
 
 val watch :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users.Watch_request.t ->
   unit ->
   Schemas_users.Watch_response.t Gcloud_runtime.op

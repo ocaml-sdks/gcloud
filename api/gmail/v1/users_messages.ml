@@ -43,7 +43,7 @@ module Internal_date_source = struct
       Jsont.string
 end
 
-let batch_delete ~user_id ~body () =
+let batch_delete ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -57,7 +57,7 @@ let batch_delete ~user_id ~body () =
          (Schemas_users_messages.Batch_delete_messages_request.jsont, body))
     ~response:Gcloud_runtime.Empty ()
 
-let batch_modify ~user_id ~body () =
+let batch_modify ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -71,7 +71,7 @@ let batch_modify ~user_id ~body () =
          (Schemas_users_messages.Batch_modify_messages_request.jsont, body))
     ~response:Gcloud_runtime.Empty ()
 
-let delete ~user_id ~id () =
+let delete ?(user_id = "me") ~id () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -83,7 +83,7 @@ let delete ~user_id ~id () =
          ])
     ~response:Gcloud_runtime.Empty ()
 
-let get ~user_id ~id ?format ?metadata_headers () =
+let get ?(user_id = "me") ~id ?format ?metadata_headers () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -102,7 +102,7 @@ let get ~user_id ~id ?format ?metadata_headers () =
          ])
     ~response:(Gcloud_runtime.Json Schemas_2e315cf2.Message.jsont) ()
 
-let import ~user_id ?deleted ?internal_date_source ?never_mark_spam
+let import ?(user_id = "me") ?deleted ?internal_date_source ?never_mark_spam
     ?process_for_calendar ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
@@ -126,7 +126,7 @@ let import ~user_id ?deleted ?internal_date_source ?never_mark_spam
     ~body:(Gcloud_runtime.Json_body (Schemas_2e315cf2.Message.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_2e315cf2.Message.jsont) ()
 
-let insert ~user_id ?deleted ?internal_date_source ~body () =
+let insert ?(user_id = "me") ?deleted ?internal_date_source ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -145,8 +145,8 @@ let insert ~user_id ?deleted ?internal_date_source ~body () =
     ~body:(Gcloud_runtime.Json_body (Schemas_2e315cf2.Message.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_2e315cf2.Message.jsont) ()
 
-let list ~user_id ?include_spam_trash ?label_ids ?max_results ?page_token ?q ()
-    =
+let list ?(user_id = "me") ?include_spam_trash ?label_ids ?max_results
+    ?page_token ?q () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -181,7 +181,7 @@ let list ~user_id ?include_spam_trash ?label_ids ?max_results ?page_token ?q ()
             Schemas_users_messages.List_messages_response.jsont))
     ()
 
-let modify ~user_id ~id ~body () =
+let modify ?(user_id = "me") ~id ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -197,7 +197,7 @@ let modify ~user_id ~id ~body () =
          (Schemas_users_messages.Modify_message_request.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_2e315cf2.Message.jsont) ()
 
-let send ~user_id ~body () =
+let send ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -209,7 +209,7 @@ let send ~user_id ~body () =
     ~body:(Gcloud_runtime.Json_body (Schemas_2e315cf2.Message.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_2e315cf2.Message.jsont) ()
 
-let trash ~user_id ~id () =
+let trash ?(user_id = "me") ~id () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -222,7 +222,7 @@ let trash ~user_id ~id () =
          ])
     ~response:(Gcloud_runtime.Json Schemas_2e315cf2.Message.jsont) ()
 
-let untrash ~user_id ~id () =
+let untrash ?(user_id = "me") ~id () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -235,8 +235,8 @@ let untrash ~user_id ~id () =
          ])
     ~response:(Gcloud_runtime.Json Schemas_2e315cf2.Message.jsont) ()
 
-let import_media ~user_id ?deleted ?internal_date_source ?never_mark_spam
-    ?process_for_calendar ?body () =
+let import_media ?(user_id = "me") ?deleted ?internal_date_source
+    ?never_mark_spam ?process_for_calendar ?body () =
   Gcloud_media.upload
     ~simple_path:
       (Stdlib.String.concat ""
@@ -280,7 +280,7 @@ let import_media ~user_id ?deleted ?internal_date_source ?never_mark_spam
             ])
        ~response:(Gcloud_runtime.Json Schemas_2e315cf2.Message.jsont) ())
 
-let insert_media ~user_id ?deleted ?internal_date_source ?body () =
+let insert_media ?(user_id = "me") ?deleted ?internal_date_source ?body () =
   Gcloud_media.upload
     ~simple_path:
       (Stdlib.String.concat ""
@@ -320,7 +320,7 @@ let insert_media ~user_id ?deleted ?internal_date_source ?body () =
             ])
        ~response:(Gcloud_runtime.Json Schemas_2e315cf2.Message.jsont) ())
 
-let send_media ~user_id ?body () =
+let send_media ?(user_id = "me") ?body () =
   Gcloud_media.upload
     ~simple_path:
       (Stdlib.String.concat ""

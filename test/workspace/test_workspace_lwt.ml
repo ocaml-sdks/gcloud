@@ -116,6 +116,8 @@ let gmail () =
       | "POST", "/upload/gmail/v1/users/me/messages/send" ->
           json {|{"id":"sent1","threadId":"t9","labelIds":["SENT"]}|}
       | _ -> json ~status:404 {|{"error":{"code":404,"message":"no"}}|});
+  (* userId: "me" by default, as Discovery says; given here, the others
+     leave it out. *)
   let* ids =
     Gcloud_lwt.all client
       (Gmail.Users.Messages.list ~user_id:"me" ~q:"from:alice is:unread"
@@ -127,7 +129,7 @@ let gmail () =
   requests ();
   let* m =
     run
-      (Gmail.Users.Messages.get ~user_id:"me" ~id:"m1"
+      (Gmail.Users.Messages.get ~id:"m1"
          ~format:Gmail.Users.Messages.Format.Metadata
          ~metadata_headers:[ "From"; "Subject" ] ())
   in
@@ -150,17 +152,12 @@ let gmail () =
     | _ -> "-")
     (match m.internal_date with Some d -> Int64.to_string d | None -> "-");
   requests ();
-  let* m =
-    run (Gmail.Users.Messages.get ~user_id:"me" ~id:"m1" ~format:Raw ())
-  in
+  let* m = run (Gmail.Users.Messages.get ~id:"m1" ~format:Raw ()) in
   Printf.printf "get (raw): %S\n" (Option.value ~default:"-" m.raw);
   requests ();
   print_endline "-- send, the message in JSON (raw, base64url)";
   let* sent =
-    run
-      (Gmail.Users.Messages.send ~user_id:"me"
-         ~body:(Gmail.Message.make ~raw:rfc822 ())
-         ())
+    run (Gmail.Users.Messages.send ~body:(Gmail.Message.make ~raw:rfc822 ()) ())
   in
   Printf.printf "sent: %s\n" (Option.get sent.id);
   (match Fake_api.requests server with
@@ -185,14 +182,14 @@ let gmail () =
   print_endline "-- send, the message as media (message/rfc822)";
   let* sent =
     Gcloud_lwt.Media.upload ~content_type:"message/rfc822" client
-      (Gmail.Users.Messages.send_media ~user_id:"me" ())
+      (Gmail.Users.Messages.send_media ())
       (String rfc822)
   in
   Printf.printf "sent: %s\n" (Option.get sent.id);
   requests ();
   let* sent =
     Gcloud_lwt.Media.upload ~content_type:"message/rfc822" client
-      (Gmail.Users.Messages.send_media ~user_id:"me"
+      (Gmail.Users.Messages.send_media
          ~body:(Gmail.Message.make ~thread_id:"t9" ())
          ())
       (String rfc822)

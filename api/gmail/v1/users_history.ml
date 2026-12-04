@@ -30,7 +30,7 @@ module History_types = struct
     Jsont.map ~kind:"History_types" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-let list ~user_id ?history_types ?label_id ?max_results ?page_token
+let list ?(user_id = "me") ?history_types ?label_id ?max_results ?page_token
     ?start_history_id () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:

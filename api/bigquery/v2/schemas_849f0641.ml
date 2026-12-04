@@ -978,7 +978,7 @@ module Table_field_schema = struct
            ~enc:(fun (r : t) -> r.type_)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?categories ?collation ?data_governance_tags_info ?data_policies
       ?data_policy_list ?default_value_expression ?description ?fields

@@ -9,7 +9,7 @@
     Each function describes a request; run it with a transport. *)
 
 val create :
-  user_id:string ->
+  ?user_id:string ->
   body:Schemas_users_settings_cse_identities.Cse_identity.t ->
   unit ->
   Schemas_users_settings_cse_identities.Cse_identity.t Gcloud_runtime.op
@@ -24,7 +24,7 @@ val create :
 @param user_id The requester's primary email address. To indicate the authenticated user, you can use the special value [me]. Default: [me]. *)
 
 val delete :
-  user_id:string -> cse_email_address:string -> unit -> unit Gcloud_runtime.op
+  ?user_id:string -> cse_email_address:string -> unit -> unit Gcloud_runtime.op
 (** Deletes a client-side encryption identity. The authenticated user can no longer use the identity to send encrypted messages. You cannot restore the identity after you delete it. Instead, use the CreateCseIdentity method to create another identity with the same configuration. For administrators managing identities and keypairs for users in their organization, requests require authorization with a {{:https://developers.google.com/identity/protocols/OAuth2ServiceAccount} service account} that has {{:https://developers.google.com/identity/protocols/OAuth2ServiceAccount#delegatingauthority} domain-wide delegation authority} to impersonate users with the [https://www.googleapis.com/auth/gmail.settings.basic] scope. For users managing their own identities and keypairs, requests require {{:https://support.google.com/a/answer/14153163} hardware key encryption} turned on and configured.
 
 {b Request:} [DELETE /gmail/v1/users/{userId}/settings/cse/identities/{cseEmailAddress}]
@@ -38,7 +38,7 @@ val delete :
 @param cse_email_address The primary email address associated with the client-side encryption identity configuration that's removed. *)
 
 val get :
-  user_id:string ->
+  ?user_id:string ->
   cse_email_address:string ->
   unit ->
   Schemas_users_settings_cse_identities.Cse_identity.t Gcloud_runtime.op
@@ -55,7 +55,7 @@ val get :
 @param cse_email_address The primary email address associated with the client-side encryption identity configuration that's retrieved. *)
 
 val list :
-  user_id:string ->
+  ?user_id:string ->
   ?page_size:int ->
   ?page_token:string ->
   unit ->
@@ -80,7 +80,7 @@ val list :
 @param page_token Pagination token indicating which page of identities to return. If the token is not supplied, then the API will return the first page of results. *)
 
 val patch :
-  user_id:string ->
+  ?user_id:string ->
   email_address:string ->
   body:Schemas_users_settings_cse_identities.Cse_identity.t ->
   unit ->

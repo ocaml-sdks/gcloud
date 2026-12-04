@@ -4,7 +4,7 @@ let _ = Api_endpoints.api (* registered first *)
 
 [@@@warning "-30"]
 
-let create ~user_id ~body () =
+let create ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -22,7 +22,7 @@ let create ~user_id ~body () =
          Schemas_users_settings_forwarding_addresses.Forwarding_address.jsont)
     ()
 
-let delete ~user_id ~forwarding_email () =
+let delete ?(user_id = "me") ~forwarding_email () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -34,7 +34,7 @@ let delete ~user_id ~forwarding_email () =
          ])
     ~response:Gcloud_runtime.Empty ()
 
-let get ~user_id ~forwarding_email () =
+let get ?(user_id = "me") ~forwarding_email () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -49,7 +49,7 @@ let get ~user_id ~forwarding_email () =
          Schemas_users_settings_forwarding_addresses.Forwarding_address.jsont)
     ()
 
-let list ~user_id () =
+let list ?(user_id = "me") () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""

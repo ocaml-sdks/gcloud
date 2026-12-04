@@ -77,7 +77,7 @@ end
 module rec Standard_sql_field_rec : sig
   type t = { name : string option; type_ : Standard_sql_data_type_rec.t option }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { name : string option; type_ : Standard_sql_data_type_rec.t option }
 
@@ -98,7 +98,7 @@ end
 and Standard_sql_struct_type_rec : sig
   type t = { fields : Standard_sql_field_rec.t list option }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { fields : Standard_sql_field_rec.t list option }
 
@@ -121,7 +121,7 @@ and Standard_sql_data_type_rec : sig
     type_kind : Standard_sql_data_type_type_kind.t option;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     array_element_type : t option;
@@ -157,21 +157,21 @@ end
 module Standard_sql_field = struct
   include Standard_sql_field_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ?name ?type_ () = { name; type_ }
 end
 
 module Standard_sql_struct_type = struct
   include Standard_sql_struct_type_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ?fields () = { fields }
 end
 
 module Standard_sql_data_type = struct
   include Standard_sql_data_type_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?array_element_type ?range_element_type ?struct_type ?type_kind () =
     { array_element_type; range_element_type; struct_type; type_kind }

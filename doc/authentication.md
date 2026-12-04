@@ -279,7 +279,7 @@ let client ~credentials_file =
 
 let unread client =
   Gcloud_lwt.all client
-    (Gcloud_gmail_v1.Users.Messages.list ~user_id:"me" ~q:"is:unread" ())
+    (Gcloud_gmail_v1.Users.Messages.list ~q:"is:unread" ())
 ```
 
 `load` reads a regular file of 64 KiB at most (not a directory, a FIFO

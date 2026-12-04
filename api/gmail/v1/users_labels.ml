@@ -4,7 +4,7 @@ let _ = Api_endpoints.api (* registered first *)
 
 [@@@warning "-30"]
 
-let create ~user_id ~body () =
+let create ?(user_id = "me") ~body () =
   Gcloud_runtime.make ~meth:`POST ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -16,7 +16,7 @@ let create ~user_id ~body () =
     ~body:(Gcloud_runtime.Json_body (Schemas_users_labels.Label.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_users_labels.Label.jsont) ()
 
-let delete ~user_id ~id () =
+let delete ?(user_id = "me") ~id () =
   Gcloud_runtime.make ~meth:`DELETE ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -28,7 +28,7 @@ let delete ~user_id ~id () =
          ])
     ~response:Gcloud_runtime.Empty ()
 
-let get ~user_id ~id () =
+let get ?(user_id = "me") ~id () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -40,7 +40,7 @@ let get ~user_id ~id () =
          ])
     ~response:(Gcloud_runtime.Json Schemas_users_labels.Label.jsont) ()
 
-let list ~user_id () =
+let list ?(user_id = "me") () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -52,7 +52,7 @@ let list ~user_id () =
     ~response:
       (Gcloud_runtime.Json Schemas_users_labels.List_labels_response.jsont) ()
 
-let patch ~user_id ~id ~body () =
+let patch ?(user_id = "me") ~id ~body () =
   Gcloud_runtime.make ~meth:`PATCH ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""
@@ -65,7 +65,7 @@ let patch ~user_id ~id ~body () =
     ~body:(Gcloud_runtime.Json_body (Schemas_users_labels.Label.jsont, body))
     ~response:(Gcloud_runtime.Json Schemas_users_labels.Label.jsont) ()
 
-let update ~user_id ~id ~body () =
+let update ?(user_id = "me") ~id ~body () =
   Gcloud_runtime.make ~meth:`PUT ~base_url:"https://gmail.googleapis.com/"
     ~path:
       (Stdlib.String.concat ""

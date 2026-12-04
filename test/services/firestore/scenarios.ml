@@ -925,6 +925,24 @@ module Make (R : RUNNER) = struct
     let* d = R.get c b in
     pr "Tx.delete: %s" (show d);
     print_log fake;
+    (* Review 4, 6: a handle used once its transaction has ended. *)
+    let late = Fs.doc users "late" in
+    let* tx = R.run_transaction c db (fun tx -> R.return tx) in
+    let* w =
+      attempt (fun () ->
+          R.Tx.set tx late [ ("x", Fs.int 1) ];
+          R.return ())
+    in
+    let* g = attempt (fun () -> R.Tx.get tx late) in
+    let* d = R.get c late in
+    pr "after the end: Tx.set %s, Tx.get %s; the document %s" (describe w)
+      (describe g) (show d);
+    let* tx = R.run_read_only c db (fun tx -> R.return tx) in
+    let* q =
+      attempt (fun () -> R.Tx.run_query tx (Fs.Query.collection users))
+    in
+    pr "after a read-only transaction: Tx.run_query %s" (describe q);
+    print_log fake;
     let* how =
       R.cancel_in_transaction c db (fun tx ->
           let* _ = balance tx in

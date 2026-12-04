@@ -1645,6 +1645,9 @@ module Make (R : RUNNER) = struct
     id : string;
     read_only : bool;
     mutable writes : Write.t list;  (** In reverse order. *)
+    mutable finished : bool;
+        (** Set once [f] has returned or failed, before the commit or the
+            rollback: the handle is no longer usable. *)
   }
 
   let begin_ client db options =
@@ -1674,8 +1677,15 @@ module Make (R : RUNNER) = struct
       ~begin_:(fun () -> begin_ client db options)
       ~began ~rollback:(rollback client db)
       (fun id ->
-        let t = { client; db; id; read_only; writes = [] } in
-        let* v = f t in
+        let t = { client; db; id; read_only; writes = []; finished = false } in
+        let* v =
+          R.on_failure
+            (fun () -> f t)
+            (fun _ ->
+              t.finished <- true;
+              R.return ())
+        in
+        t.finished <- true;
         let* _ = commit_raw ~transaction:id client db (List.rev t.writes) in
         R.return v)
 
@@ -1713,7 +1723,12 @@ module Make (R : RUNNER) = struct
     attempt ~began:ignore ~read_only:true client db options f
 
   module Tx = struct
+    let live t =
+      if t.finished then
+        invalid_arg "Gcloud_firestore.Tx: the transaction has ended"
+
     let reading t =
+      live t;
       if t.writes <> [] then
         invalid_arg
           "Gcloud_firestore.Tx: a read after a write (a transaction reads \
@@ -1736,6 +1751,7 @@ module Make (R : RUNNER) = struct
       aggregate_raw ~consistency:(Transaction t.id) t.client q aggs
 
     let write t w =
+      live t;
       if t.read_only then
         invalid_arg "Gcloud_firestore.Tx: a write in a read-only transaction";
       same_db "Tx.write" t.db [ Write.doc w ];
@@ -1752,6 +1768,9 @@ module Make (R : RUNNER) = struct
       write t (Write.update ?precondition d changes)
 
     let delete ?precondition t d = write t (Write.delete ?precondition d)
-    let id t = t.id
+
+    let id t =
+      live t;
+      t.id
   end
 end

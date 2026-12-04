@@ -664,12 +664,24 @@ module type S = sig
       have no other effect. A commit whose answer is lost is not retried
       (it may have been applied). [mode]: the database's by default
       ([Pessimistic] for Native databases). Limits: 270 s per
-      transaction, 60 s idle. *)
+      transaction, 60 s idle.
+
+      The handle belongs to [f]'s run: once [f] has returned or failed
+      (before the commit or the rollback is sent), any use of it raises
+      [Invalid_argument] (a read fails with it), rather than a write being
+      dropped. Other fibres may use it while [f] runs (reads run
+      concurrently in the transaction; writes are buffered in the order
+      made), but only until [f] returns: a fibre that outlives [f] gets
+      [Invalid_argument]. A transaction begun inside [f] is another one, not
+      nested: it does not see [f]'s writes, and it may wait on the locks
+      [f]'s transaction holds, which cannot be released before [f] returns:
+      do not. *)
 
   val run_read_only :
     ?read_time:Ptime.t -> client -> database -> (transaction -> 'a io) -> 'a io
   (** A read-only transaction: consistent reads (at [read_time] if given),
-      no writes ([Invalid_argument]), no locks, run once. *)
+      no writes ([Invalid_argument]), no locks, run once.The handle is usable while [f] runs
+      only, as {!run_transaction}'s. *)
 
   module Tx : sig
     val get :

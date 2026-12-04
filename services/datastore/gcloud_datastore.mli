@@ -640,12 +640,24 @@ module type S = sig
       cancellation, rolls the transaction back and goes on: [f] may run
       several times, so it should have no other effect. A commit whose
       answer is lost is not retried (it may have been applied). Limits: 270
-      s per transaction, 60 s idle, 10 MiB. *)
+      s per transaction, 60 s idle, 10 MiB.
+
+      The handle belongs to [f]'s run: once [f] has returned or failed
+      (before the commit or the rollback is sent), any use of it raises
+      [Invalid_argument] (a read fails with it), rather than a write being
+      dropped. Other fibres may use it while [f] runs (reads run
+      concurrently in the transaction; mutations are buffered in the order
+      made), but only until [f] returns: a fibre that outlives [f] gets
+      [Invalid_argument]. A transaction begun inside [f] is another one, not
+      nested: it does not see [f]'s mutations, and it may wait on the locks
+      [f]'s transaction holds, which cannot be released before [f] returns:
+      do not. *)
 
   val run_read_only :
     ?read_time:Ptime.t -> client -> partition -> (transaction -> 'a io) -> 'a io
   (** A read-only transaction: consistent reads (at [read_time] if given),
-      no mutations ([Invalid_argument]), run once. *)
+      no mutations ([Invalid_argument]), run once.The handle is usable while [f] runs
+      only, as {!run_transaction}'s. *)
 
   module Tx : sig
     val lookup :

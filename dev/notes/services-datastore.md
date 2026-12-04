@@ -100,7 +100,8 @@ end
   from `endCursor`, the offset reduced by `skippedResults`, the limit by
   the results so far (python-datastore `query.py:769-782, 831-848`);
   `MORE_RESULTS_AFTER_LIMIT`/`AFTER_CURSOR`/`NO_MORE_RESULTS` end the
-  fold. `limit` is an `Int32Value` (`{"value": n}` in JSON). Cursors are
+  fold. `limit` is an `Int32Value` (a bare number in proto3 JSON; the
+  generated field is an `int option`). Cursors are
   opaque bytes (base64 in JSON): the type `cursor = string`, given back
   in each batch.
 - **GQL**: cheap (`gqlQuery` with bindings; `allowLiterals`): include.

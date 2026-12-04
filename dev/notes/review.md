@@ -684,3 +684,109 @@ canonically; the leniency only turns a corrupted value into wrong bytes
 instead of an error. Not a security issue (no value of an attacker's is
 decoded, and none is sent: gcloud encodes).
 
+
+# Review 4, fixed (2026-12-04)
+
+The fourth review (`gcloud-scratch/review4/findings.md`, of `f9df174`:
+the Firestore and Datastore layers; two important findings, four minor,
+six nits) fixed on branch `review4-fixes`, from `main` at `d9cc8bf`,
+then rebased onto `ba6d0fe` (openapi-gen `78bc31d`; `api/` regenerated
+after the rebase, not merged). Each finding reproduced as a failing test
+first (outputs before the fix in `gcloud-scratch/fix4/before-*.txt`),
+then fixed; 10 and 12 partly documentation.
+
+| # | Finding | Status | Commit | Test |
+|---|---|---|---|---|
+| 1 | Datastore: a read-write transaction whose body makes no mutation never ended (its read locks held until it expired) | fixed: the commit is always sent, read-only transactions included, as Google's clients do (google-cloud-go `datastore/transaction.go:432-456`, python-datastore `transaction.py:308-345`); a rollback instead was rejected (not what the clients do) | `f06c6f7`, `da02539` | `test/services/datastore` "a body without mutation, then a write outside" (before: the fake's lock, ABORTED); live, PESSIMISTIC database: a transaction left open after a read (through the generated layer), then a plain write: ABORTED "too much contention" after 19.6 s (both runners); a body without mutation, then a write: ok in 0.1 s; a read-only transaction's commit: accepted |
+| 2 | Firestore: explicit orders not completed with inequality fields; `fold_query` and document cursors skipped or repeated documents | fixed: completion as the StructuredQuery reference's `orderBy` says (the missing inequality fields by path, then `__name__`, in the last order's direction); `fold_query` sends the completed orders from page 1 | `3670441`, `382b716` | `test/services/firestore` "orders completed with inequality fields" (four cases, run_query, pages of 1 and 2, `start_after_document`, `end_before_document`, `limit_to_last`; before: d1 lost by pages of 1, d4 twice descending); live (opt-in, four composite indexes, ready in 393 to 403 s): the four cases' results as documented and identical through run_query, pages of 1 and 2, both document cursors and `limit_to_last` |
+| 3 | Firestore: the project id raw in hand-built paths | fixed both ways: checked (Resource Manager's syntax: lowercase letters, digits, hyphens not at either end; a `domain:` prefix; length and first letter not checked, for older ids and project numbers) and encoded as the generated operations encode it | `629a353` | `test/services/firestore` "project ..." (14 ids; before: `a?b`, `a#b`, a newline, `a%2Fb` raw in the path) |
+| 4 | The generated stream operations dropped a mid-stream `{"error"}` element; `run_stream` skipped one not read strictly | fixed: `Gcloud_runtime.stream` (runtime), the generator's codec of streaming methods (`gen/`), `api/` regenerated (Firestore's four streams), an error answered 200 mapped to `Api`; `run_stream` tests for the member | `cc77515` (runtime), `658b423` (gen), `a19ed0a` (api), `2248332` | `gen/test` "an error after an item"; `test/test_runtime` "stream:"; `test/services/firestore` "the generated run_query, an error after the first result" (before: 2 elements, no error) and "an error not read strictly" (before: skipped) |
+| 5 | `batch_write`: writes without an answer read as successes | fixed: one status and one result per write, or an unexpected response | `df9b2fa` | `test/services/firestore` "batch_write, ..." (three short answers; before: 2 answers each) |
+| 6 | A `Tx` handle used after its transaction ended: writes dropped | fixed, both layers: a flag set when the body returns or fails, before the commit or rollback; `Invalid_argument` for any use after; use from other fibres during the body allowed and documented; nested transactions documented (independent, may wait on the outer one's locks), not refused | `31938c6` | both scenarios "after the end" (before: `Tx.set` ok and dropped; reads sent with an ended transaction); live (Datastore): `Invalid_argument` |
+| 7 | The protected rollback bounded by retries, not 10 s | fixed, both layers: `~retry:Retry.none`, one attempt of at most 10 s (a token refresh aside); documented | `b22a90e` | both pure tests, "the protected rollback, on a virtual clock" (a runner whose server answers each attempt at its timeout with a 429 and Retry-After 60; before: 3 attempts, 150 s; after: 1, 10 s) |
+| 8 | `Gcloud_runtime.double`: "1e400" read as infinity | fixed: a decimal beyond the range refused (number or string), as protobuf-java's `JsonFormat.parseDouble` (BigDecimal range check); below the range, 0 or a subnormal, as there and in Python's `json_format._ConvertFloat` (which, for a string, takes Python's `float`, so accepts `"1e400"` as infinity: the two references differ, Java's taken) | `50e5ab0` | `test/test_runtime` "== doubles" |
+| 9 | `run_gql`: literals allowed by default; a name bound twice overwrote | fixed: `allow_literals` false (the API's default), duplicates `Invalid_argument` | `3b546ff` | `test/services/datastore` (the fake refuses literals unless allowed); live: `LIMIT 2` refused by default, "Disallowed literal: 2." |
+| 10 | Datastore `meaning` dropped; one mixed-flag array failed a whole lookup or query | `meaning` still dropped, documented from the sources (NDB `model.py`: compressed `BlobProperty` 22 with zlib, `UserProperty` 20; python-datastore `helpers.py`: meanings written back for values unchanged), the mask as the way to keep it (live: a masked upsert kept meaning 22, a whole one dropped it); a mixed array reads as indexed | `120fb82` | `test/services/datastore` pure "an array of indexed and unindexed elements" (before: an error) |
+| 11 | The jitter's lazy shared `Random.State` | fixed: `Gcloud_runtime.rng ()`, the domain's own | `84b0984` | `test/services/runner` (4 domains, 10,000 delays each; the race did not show before in 20 runs: fixed by construction) |
+| 12 | Guides silent on billing | the free tier (one database per project, from the quotas page) in both guides | `de0d192` | — |
+
+Not reviewed, checked now:
+
+- A caller's headers cannot displace Datastore's routing header: the
+  layer's functions take no headers and its runner signature has none;
+  every request of the fake scenario carries it exactly once (`695ecd8`).
+  With openapi-gen `78bc31d`, client headers would replace an
+  operation's (`dev/notes/port.md`); gcloud's clients set none.
+- Commit limits: Firestore's quotas page gives no maximum number of
+  writes per commit (10 MiB a request, 500 field transforms a document);
+  Datastore's limits page none of mutations (10 MiB a request and a
+  transaction, 1,000 keys a lookup, 500 property transforms). The
+  `.mli`s' wording stands.
+- Nested transactions: documented (above, 6).
+
+Decisions:
+
+- 1: commit, not rollback. Both end the transaction; the clients commit
+  (an empty commit is cheap and also validates a read-write
+  transaction's reads in optimistic mode), and a rollback is not
+  idempotent.
+- 2: the completed orders are sent from the first page, so that every
+  page and cursor agrees with one order. The fake models Standard
+  edition only.
+- 4: the generator's change is the smallest: a `Custom_response` for the
+  annotations' streaming methods; the codec is the runtime's. An error
+  element beyond the 64 KiB of body the runners keep for errors is
+  reported as an unexpected response naming it, not as `Api` (the layer's
+  `run_stream` reads the whole body and gives `Api`).
+- 8: doubles of the other APIs. Non-finite values are written as
+  proto3 JSON's strings for every API (before this branch, `null`).
+  Known to accept them: Firestore and Datastore (live: NaN and the
+  infinities stored and read back). Not verified, and not restricted:
+  BigQuery (6 schema files with doubles), Cloud Tasks (1), Compute
+  (12), Drive (3), Logging (2), Monitoring (3), Cloud Run (3), Sheets
+  (4); all are served through Google's API front end, whose REST layer
+  parses proto3 JSON for the APIs with protos, but BigQuery v2, Compute
+  and Drive have their own JSON histories. The risk: such an API
+  answering 400 for a non-finite value, where `null` was read as "not
+  set"; never a different value stored. No live check (it would need
+  writes in those APIs).
+- 10: `meaning` not kept on values: the value type would need a field
+  for it on every value, or the entity a table of meanings with the
+  values read (python-datastore's), to write them back only for values
+  unchanged; the mask keeps them server-side instead. The mixed array as
+  indexed rather than unindexed: written back, an element too long for
+  an index fails loudly, where unindexed would silently remove the index
+  entries of the others.
+
+## Checks (2026-12-04, review4-fixes on ba6d0fe, openapi-gen 78bc31d)
+
+Gates, on a fresh clone of `144e4a2` (OCaml 5.4, `DUNE_CACHE=disabled`,
+openapi-gen `78bc31d` from a clone of its own):
+
+- `dune build @default @runtest`: ok; `@doc`: 0 warnings, 0 errors;
+  `@fmt`: ok; `opam lint`: clean; no file changed by the build.
+- `gen/gen-api.sh` twice: no change either time.
+- Packages alone (`dune build -p`, against a prefix of their
+  dependencies, each built alone too, `gcloud` among them):
+  `gcloud-api-firestore` (`@install`), `gcloud-gen`, `gcloud-services`,
+  `gcloud-services-lwt`, `-eio`, `-async` (`@install @runtest`): ok.
+- OCaml 4.14 (switch 4.14.2), the usual set: ok (the domains test is
+  enabled from 5.0 only).
+- The new and changed tests 10 times each (`test_fs_{lwt,eio,async,pure}`,
+  `test_ds_{lwt,eio,async,pure}`, `test_runner_domains`, `test_runtime`,
+  `gen_test`): identical outputs, at most 42 MB and 1.2 s a run.
+- `test_logging_lwt`'s stray write: not seen in any of these runs.
+
+Live, `<test-project>`, each check in a named database of its own,
+created and deleted by the check, its absence verified by name:
+
+- Firestore, Lwt and Eio, with `GCLOUD_CHECK_FIRESTORE_INDEXES=yes`:
+  0 failures each; the four composite indexes ready 403 s and 393 s after
+  the start; the four order cases as above.
+- Datastore (Datastore mode, PESSIMISTIC), Lwt and Eio: 0 failures
+  each; the cases of 1, 6, 9 and 10 as in the table (the open
+  transaction's write ABORTED after 19.6 s in both). A first Lwt run
+  failed its cleanup (ABORTED, three kinds left in the database, deleted
+  with it): the demonstration of 1 had left its transaction open, its
+  lock held; the check now rolls it back, and the reruns are those
+  above.

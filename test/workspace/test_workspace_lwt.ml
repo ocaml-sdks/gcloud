@@ -78,9 +78,7 @@ let page_token r =
     (query r)
 
 let json = Fake_api.json
-
-let raw ?(headers = []) body =
-  { Fake_api.status = 200; headers; body }
+let raw ?(headers = []) body = { Fake_api.status = 200; headers; body }
 
 (* Gmail *)
 
@@ -124,7 +122,8 @@ let gmail () =
          ~max_results:2 ())
   in
   Printf.printf "list: %s\n"
-    (String.concat " " (List.map (fun (m : Gmail.Message.t) -> Option.get m.id) ids));
+    (String.concat " "
+       (List.map (fun (m : Gmail.Message.t) -> Option.get m.id) ids));
   requests ();
   let* m =
     run
@@ -137,7 +136,9 @@ let gmail () =
     | Some { headers = Some hs; _ } ->
         List.map
           (fun (h : Gmail.Message_part_header.t) ->
-            Option.value ~default:"" h.name ^ ": " ^ Option.value ~default:"" h.value)
+            Option.value ~default:"" h.name
+            ^ ": "
+            ^ Option.value ~default:"" h.value)
           hs
     | _ -> []
   in
@@ -172,7 +173,8 @@ let gmail () =
           r.body
       with
       | Ok s ->
-          Printf.printf "  raw: URL-safe alphabet: %b, decodes to the message: %b\n"
+          Printf.printf
+            "  raw: URL-safe alphabet: %b, decodes to the message: %b\n"
             (not (String.exists (fun c -> c = '+' || c = '/') s))
             (Gcloud_auth.Jwt.base64url_decode
                (String.concat "" (String.split_on_char '=' s))
@@ -247,8 +249,7 @@ let sheets () =
           (Option.value ~default:[] v.values)));
   requests ();
   let values =
-    Jsont.Json.
-      [ [ string "name"; string "count" ]; [ string "a"; number 1.5 ] ]
+    Jsont.Json.[ [ string "name"; string "count" ]; [ string "a"; number 1.5 ] ]
   in
   let* u =
     run
@@ -270,9 +271,7 @@ let sheets () =
          ())
   in
   Printf.printf "append: %s\n"
-    (match a.updates with
-    | Some { updated_range = Some r; _ } -> r
-    | _ -> "-");
+    (match a.updates with Some { updated_range = Some r; _ } -> r | _ -> "-");
   requests ();
   let* b =
     run
@@ -292,7 +291,8 @@ let sheets () =
                     ~update_spreadsheet_properties:
                       (Sheets.Update_spreadsheet_properties_request.make
                          ~properties:
-                           (Sheets.Spreadsheet_properties.make ~title:"Report" ())
+                           (Sheets.Spreadsheet_properties.make ~title:"Report"
+                              ())
                          ~fields:[ "title" ] ())
                     ();
                 ]
@@ -323,7 +323,9 @@ let drive () =
               json
                 {|{"nextPageToken":"tok/2+","files":[{"id":"f1","name":"gcloud-a","mimeType":"text/plain","size":"14"},{"id":"f2","name":"gcloud-b","mimeType":"application/vnd.google-apps.document"}]}|}
           | Some _ ->
-              json {|{"files":[{"id":"f3","name":"gcloud-c","mimeType":"text/plain"}]}|})
+              json
+                {|{"files":[{"id":"f3","name":"gcloud-c","mimeType":"text/plain"}]}|}
+          )
       | "GET", "/drive/v3/files/f1" when List.mem "alt=media" (query r) ->
           raw ~headers:[ ("content-type", "text/plain") ] content
       | "GET", "/drive/v3/files/f2/export" ->
@@ -354,7 +356,8 @@ let drive () =
     files;
   requests ();
   let* m, s =
-    Gcloud_lwt.Media.download_string client (Drive.Files.get_media ~file_id:"f1" ())
+    Gcloud_lwt.Media.download_string client
+      (Drive.Files.get_media ~file_id:"f1" ())
   in
   Printf.printf "get_media: %S (%s)\n" s
     (Option.value ~default:"-" m.content_type);

@@ -411,3 +411,97 @@ retries, redirects, pacing, dates, and ptime), `Firewalls.list` 5.15 MB
 - `Rate_limited`'s reset time is lost when a 429 becomes `Api`.
 - Google's 403 rate limits: done (`cac014a`). `int64_string` is kept
   (upstream's `int64` writes numbers; Google wants strings).
+
+## openapi-gen 78bc31d (2026-12-04, branch `pin-move`)
+
+From `53389ad` (`git log 53389ad..78bc31d`, 27 commits). What gcloud
+sees:
+
+- Generator: recursive codecs say `Stdlib.Lazy` (102 lines of `api/`,
+  in `.ml` files only); responses by status are a union per operation
+  and an undeclared path parameter skips its operation (no Google API
+  has either: nothing in `api/`); a group's name in docs as a code span
+  and a server variable's default (none here); the patch types'
+  documentation gains a sentence on empty nested patches (255
+  comments of `api/`, `gen/test/patch`); a path parameter with a string
+  or integer `schema.default` is `?(name = default)` (`78bc31d`, asked
+  for Gmail's `userId`: `dev/notes/workspace.md`).
+- Runners: `Client.with_auth`; `?headers` on `Client.make`, `from_env`
+  and `of_config` (a call's replace the client's, which replace the
+  operation's); libcurl (Lwt's curl backend, Async) asks for compressed
+  responses in `run` (so `fold_pages`, `all`) only: `e122b93` asked in
+  downloads too, which gave a gzip-stored Storage object's stored bytes
+  and applied ranges to them, `13a0598` undid it (`test/media`'s output
+  unchanged; `checks/media` now resumes an interrupted download of such
+  an object, live); a download reads an error's body up to 64 KiB and
+  not a followed redirect's; a negative upload `~length` raises
+  `Invalid_argument`; `Log.redact_url` hides a URL's userinfo
+  (`test/auth`: two error messages now say `REDACTED@`); base64 decoding
+  refuses malformed values (`a5a8022`, review 3's finding 9).
+
+gcloud's side: `gen/src/discovery.ml` types an int32 path parameter's
+default and leaves the "Default:" note to openapi-gen (it was written
+twice); `gen/src/main.ml`'s media variants take such a parameter as the
+method does (Gmail's six did not compile; a download variant would not
+have parsed). `api/` differs only as above and in Gmail's 85 signatures
+(79 methods, 6 media variants: `user_id:string` to `?user_id:string`).
+None of the 22 other APIs changes: Drive, Sheets, Storage, BigQuery,
+Compute and the others have no path parameter with a default.
+
+Where the new runner features could simplify gcloud (not done):
+
+- The quota project: each runner adds `x-goog-user-project` to the
+  operation in three places (`run`, media's `authorised`, `exchange`
+  with credentials) for static credentials; client headers given at
+  `Client.make` would do it once. Not equivalent as it stands: the
+  media `exchange` builds its runner with `R.Client.of_config { config
+  with base_url = None; auth }`, which takes no headers from the client
+  (they are `of_config`'s argument, not the configuration's), and the
+  uncredentialed requests of a session (to its session URI) send no
+  quota header today and should not start to. A call's `?headers`
+  override it either way.
+- `Client.with_auth` could replace that `of_config` for the
+  uncredentialed exchange (sharing the client's pacing and cache instead
+  of a new runner), but it keeps the client's base URL, which the
+  exchange drops (the session URI is absolute; with an emulator's base
+  URL it would be rewritten); for credentials that expire,
+  gcloud's providers add the token to each operation
+  (`Auth.authorize`), which `with_auth` would not simplify.
+
+Checks (2026-12-04, at `0e5d55a` and the notes after it):
+
+- OCaml 5.4, a fresh build directory, cache disabled: `@default
+  @runtest` (54 test outputs, 1:33, 2.3 GB peak for the build's cgroup),
+  `@doc` (0 warnings), `@fmt`, `opam lint` (34 of 34);
+  `dev/openapi-gen-pin.sh 78bc31d9c8f0` once the commit was on GitHub:
+  no change; `gen/gen-api.sh` twice: `api/`, `dune-project` and the opam
+  files unchanged.
+- Each package alone (`dune build -p`, `@install @runtest`, against
+  openapi-gen `78bc31d` installed in a prefix from `git archive`): `gcloud`,
+  `gcloud-auth-service-account`, `gcloud-gen`, the 14 APIs that changed or
+  that the runners' and layers' tests use, `gcloud-lwt`, `gcloud-eio`,
+  `gcloud-async`, `gcloud-services` and its three instances: all pass.
+- OCaml 4.14 (`4.14.2` switch): the 30 packages, `--only-packages`,
+  `@install @runtest`: all pass but once `test_logging_lwt` (an extra
+  `POST /v2/entries:write` in the reading section). Not the move: the
+  test is timing-dependent at the old pin too (concurrent runs under
+  load: one of 100 at `53389ad`, a stray `write [late]`; none of 100 at
+  `78bc31d` then; 4 of 60 at `78bc31d` while other builds ran, 0 of 120
+  of each on a quiet machine). The likely source: `after_switch`'s writer,
+  never closed with Lwt (its switch is `unit`), whose "late" entry is
+  flushed after the batch delay (1 s) into a later section's requests.
+  Left as found (a test to fix: close that writer, or wait for it).
+- All documents (`dev/genall.sh`): 523 of 523 generated and compiled
+  (the directory's five other files are empty or not JSON, skipped);
+  21 min, 4.7 GB peak; no operation skipped for an undeclared path
+  parameter. Tree deleted.
+- Live, project of the brief, user credentials (Lwt with curl, Eio;
+  Async for Storage): `checks/live` (the Lwt one sends two requests with
+  a made-up API key, by design: "invalid API key"), `checks/media` (the
+  new interrupted gzip download included), `checks/services/storage`
+  (Lwt, Eio, Async), `checks/live_api` (0 failures each), and
+  `checks/services/{bigquery,logging,pubsub,secretmanager,firestore}`
+  with Lwt and Eio: 0 failures each (Firestore: a database created and
+  deleted per run; its 256 bytes value read back equal under the
+  stricter base64). No resource left. `checks/workspace` built, not run
+  (it needs the owner's consent).

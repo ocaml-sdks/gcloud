@@ -125,7 +125,7 @@ In the Cloud console, once, in a project of yours:
 {ol
 {- enable the API (APIs & Services, Library: Gmail API, Google Drive API, Google Sheets API);}
 {- configure the consent screen (Google Auth Platform, Branding and Audience): the app's name, and, while it is in "Testing", the users allowed to consent as test users (up to 100; their refresh tokens expire after 7 days in that state);}
-{- create an OAuth client of type "Desktop app" (Clients, Create client) and download its JSON file ([client_secret_*.json]).}}
+{- create an OAuth client of type "Desktop app" (Clients, Create client) and download its JSON file ([client_secret_*.json]) then: the console shows the secret only at creation.}}
 
 <!-- example: authentication.ml consent -->
 
@@ -166,7 +166,7 @@ let login ~client_file ~credentials_file =
                (Gcloud_lwt.Auth.of_grant http g)))
 ]}
 
-The authorization URL is given to [~show]: printed here; opening a browser is the program's choice ([Gcloud_auth_consent.open_browser url], with [xdg-open] or [open]). The listener accepts connections from loopback addresses only, answers each request with a fixed page, ignores other paths and hosts, and gives up after 5 minutes ([~timeout]). A redirect with another session's [state], or without one, ends the flow with an error, as does the user refusing ([error=access_denied]). The client file is read as untrusted input, as credential files are: its URLs must be Google's ([~trust_urls:true] accepts others, which are not used anyway), and only [googleapis.com] is supported. The code, the PKCE verifier, the client secret and the tokens are in no error message and no log event.
+The authorization URL is given to [~show]: printed here; opening a browser is the program's choice ([Gcloud_auth_consent.open_browser url], with [xdg-open] or [open]). The listener accepts connections from loopback addresses only, answers each request with a fixed page, ignores other paths and hosts, and gives up after 5 minutes ([~timeout]). A redirect with another session's [state], or without one, ends the flow with an error, as does the user refusing ([error=access_denied]). The client file is read as untrusted input, as credential files are: its URLs must be Google's ([~trust_urls:true] accepts others, which are not used anyway), and only [googleapis.com] is supported. The code, the PKCE verifier, the client secret and the tokens are in no error message, no log event of the runner and no message of its own to [Logs] (but Eio's TLS library hex-dumps requests at [Debug]: {{:#tokens-in-logs} Tokens in logs}).
 
 The saved file is an [authorized_user] file, the format of gcloud's: [GOOGLE_APPLICATION_CREDENTIALS=FILE] makes it what [Client.default] uses, or the program loads it:
 

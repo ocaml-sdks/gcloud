@@ -1,8 +1,9 @@
 # Google Cloud APIs from OCaml
 
 - **Google's REST APIs**, generated from their Discovery documents, with
-  their documentation: 20 APIs packaged (Cloud Storage, Pub/Sub, BigQuery,
-  Compute Engine, Secret Manager, Cloud Run, Logging, Firestore, ...), and
+  their documentation: 23 APIs packaged (Cloud Storage, Pub/Sub, BigQuery,
+  Compute Engine, Secret Manager, Cloud Run, Logging, Firestore, Gmail,
+  Drive, Sheets, ...), and
   any of the others generated in your own project by `gcloud-gen`.
 - **One API to run them**, with Lwt (natively, and under js_of_ocaml and
   wasm_of_ocaml), Eio or Async: application default credentials, retries,

@@ -156,7 +156,8 @@ In the Cloud console, once, in a project of yours:
    allowed to consent as test users (up to 100; their refresh tokens
    expire after 7 days in that state);
 3. create an OAuth client of type "Desktop app" (Clients, Create
-   client) and download its JSON file (`client_secret_*.json`).
+   client) and download its JSON file (`client_secret_*.json`) then: the
+   console shows the secret only at creation.
 
 <!-- example: authentication.ml consent -->
 ```ocaml
@@ -206,8 +207,10 @@ error, as does the user refusing (`error=access_denied`). The client
 file is read as untrusted input, as credential files are: its URLs must
 be Google's (`~trust_urls:true` accepts others, which are not used
 anyway), and only `googleapis.com` is supported. The code, the PKCE
-verifier, the client secret and the tokens are in no error message and
-no log event.
+verifier, the client secret and the tokens are in no error message, no
+log event of the runner and no message of its own to `Logs` (but Eio's
+TLS library hex-dumps requests at `Debug`: [Tokens in
+logs](#tokens-in-logs)).
 
 The saved file is an `authorized_user` file, the format of gcloud's:
 `GOOGLE_APPLICATION_CREDENTIALS=FILE` makes it what `Client.default`

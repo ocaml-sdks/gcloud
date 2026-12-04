@@ -88,7 +88,8 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   loopback redirect is answered), `Auth.exchange_code` and
   `Auth.of_grant`, and `gcloud-auth-consent` (native: the listener on
   127.0.0.1, the system's randomness, the credentials saved with mode
-  0600, `open_browser`); the secrets in no error, printer or log.
+  0600, `open_browser`); the secrets in no error, printer or log event
+  (but `tls.tracing` at `Debug` with Eio, as for every token).
 - `Gcloud_runtime.with_fields` and `Page.with_fields`: partial responses
   (`fields`), the next page token kept for lists. Bytes the API documents
   as base64url (Gmail's `raw`) are sent in that alphabet.

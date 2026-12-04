@@ -20,3 +20,6 @@ cloudscheduler v1
 cloudfunctions v2
 monitoring v3
 artifactregistry v1
+gmail v1
+sheets v4
+drive v3

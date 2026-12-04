@@ -1,0 +1,9 @@
+{0 gcloud-api-drive}
+
+Google Drive API ([drive:v3]), generated from its Discovery document by [gcloud-gen]; see the guides in the documentation of [gcloud].
+
+{1 Libraries}
+
+{ul
+{- [gcloud-api-drive.v3]: {!Gcloud_drive_v3} (Google's documentation: {{:https://developers.google.com/workspace/drive/}https://developers.google.com/workspace/drive/})}
+}

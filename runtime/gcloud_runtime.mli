@@ -261,6 +261,21 @@ val base64url : string Jsont.t
 val base64url_encode : string -> string
 (** The text of bytes as {!base64url} writes it. *)
 
+val double : float Jsont.t
+(** A [double] or [float] member, as proto3's JSON mapping has it: a JSON
+    number, or for the values that have none the strings ["NaN"],
+    ["Infinity"] and ["-Infinity"] (Jsont's [number] would write [null]);
+    read from a number, those strings or a number in a string ([null] reads
+    as [nan], as Jsont's [number] reads it). Firestore and Datastore
+    store NaN and the infinities. *)
+
+val double_to_string : float -> string
+(** A double's text as {!double} writes it in a string (for parameters):
+    [NaN], [Infinity], [-Infinity], or the number. *)
+
+val double_of_string : string -> (float, string) result
+(** A double's value, from {!double_to_string}'s text or a decimal number. *)
+
 (** {1 Errors} *)
 
 type error_item = {

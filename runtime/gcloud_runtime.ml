@@ -550,6 +550,44 @@ let base64url =
   of_string ~kind:"base64url" ~enc:base64url_encode (fun s ->
       Jsont.Json.decode Openapi_runtime.base64 (Jsont.Json.string s))
 
+(* proto3 JSON's float and double (protobuf.dev, "ProtoJSON Format"): a
+   number, or the strings "NaN", "Infinity", "-Infinity"; a number in a
+   string is accepted too. Jsont.number writes a non-finite float as null. *)
+let double_to_string f =
+  if Float.is_nan f then "NaN"
+  else if f = Float.infinity then "Infinity"
+  else if f = Float.neg_infinity then "-Infinity"
+  else Openapi_runtime.Query.float f
+
+let double_of_string s =
+  match s with
+  | "NaN" -> Ok Float.nan
+  | "Infinity" -> Ok Float.infinity
+  | "-Infinity" -> Ok Float.neg_infinity
+  | _ -> (
+      let decimal =
+        s <> ""
+        && String.for_all
+             (function
+               | '0' .. '9' | '-' | '+' | '.' | 'e' | 'E' -> true | _ -> false)
+             s
+      in
+      match if decimal then float_of_string_opt s else None with
+      | Some f -> Ok f
+      | None ->
+          Stdlib.Error
+            (Printf.sprintf
+               "%S is not a double (a number, NaN, Infinity or -Infinity)" s))
+
+let double_string =
+  of_string ~kind:"double" ~enc:double_to_string double_of_string
+
+let double =
+  Jsont.any ~kind:"double" ~dec_null:Jsont.number ~dec_number:Jsont.number
+    ~dec_string:double_string
+    ~enc:(fun f -> if Float.is_finite f then Jsont.number else double_string)
+    ()
+
 type error_item = {
   domain : string option;
   reason : string option;

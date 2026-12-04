@@ -1298,6 +1298,10 @@ module Consent = struct
               match (one "state", one "code", one "error") with
               | Error k, _, _ | _, Error k, _ | _, _, Error k ->
                   failed ("the redirect has several " ^ k ^ " parameters")
+              (* Not a redirect (a web page's <img> sends a bare GET /,
+                 the right Host included): ignored, not the end of the
+                 flow. *)
+              | Ok None, Ok None, Ok None -> (Ignored, page_not_found)
               | Ok None, _, _ -> failed "the redirect has no state"
               | Ok (Some st), _, _ when not (constant_time_equal st s.state) ->
                   failed

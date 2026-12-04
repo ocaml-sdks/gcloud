@@ -395,6 +395,74 @@ let listener () =
   L.close l;
   L.close l
 
+(* Descriptors open in this process (Linux's /proc; the tests run there). *)
+let fd_count () =
+  try Array.length (Sys.readdir "/proc/self/fd") with Sys_error _ -> 0
+
+(* A connection reset: SO_LINGER 0, then close (an RST, no FIN). *)
+let reset fd =
+  Unix.setsockopt_optint fd Unix.SO_LINGER (Some 0);
+  Unix.close fd
+
+let port_of_url url =
+  let r = List.assoc "redirect_uri" (query_of url) in
+  (* http://127.0.0.1:PORT/ *)
+  int_of_string (String.sub r 17 (String.length r - 18))
+
+let redirect_request ~port ~state =
+  Printf.sprintf
+    "GET /?state=%s&code=4%%2F0Atest-code&scope=openid HTTP/1.1\r\n\
+     Host: 127.0.0.1:%d\r\n\
+     \r\n"
+    state port
+
+let send_all fd s = ignore (Unix.write_substring fd s 0 (String.length s))
+
+(* Browsers that reset their connection (review 3, 1): no exception, no
+   descriptor left open, and a redirect read before the reset still gives
+   its code. *)
+let resets () =
+  print_endline "== peers resetting their connection";
+  (* A request then a reset, before the listener answers; an idle
+     connection besides. *)
+  let before = fd_count () in
+  let l = L.listen () in
+  let port = L.port l in
+  let s = C.start ~random:L.random ~port ~scopes:[ "openid" ] (client ()) in
+  let c = connect port and idle = connect port in
+  send_all c
+    (Printf.sprintf "GET /favicon.ico HTTP/1.1\r\nHost: 127.0.0.1:%d\r\n\r\n"
+       port);
+  reset c;
+  Unix.sleepf 0.1;
+  (match L.wait ~timeout:1. ~read_timeout:0.5 l s with
+  | Ok _ -> print_endline "a request then a reset: a code"
+  | Error e -> Printf.printf "a request then a reset: %s\n" (pp_error e)
+  | exception e ->
+      Printf.printf "a request then a reset: raised %s\n" (Printexc.to_string e));
+  Unix.close idle;
+  L.close l;
+  Printf.printf "  descriptors left open: %d\n" (fd_count () - before);
+  (* The redirect, then a reset: authorize still returns the code. *)
+  let before = fd_count () in
+  (match
+     L.authorize ~timeout:5.
+       ~show:(fun url ->
+         let port = port_of_url url in
+         let c = connect port in
+         send_all c
+           (redirect_request ~port ~state:(List.assoc "state" (query_of url)));
+         reset c;
+         Unix.sleepf 0.1)
+       ~scopes:[ "openid" ] (client ())
+   with
+  | Ok _ -> print_endline "the redirect then a reset: a code"
+  | Error e -> Printf.printf "the redirect then a reset: %s\n" (pp_error e)
+  | exception e ->
+      Printf.printf "the redirect then a reset: raised %s\n"
+        (Printexc.to_string e));
+  Printf.printf "  descriptors left open: %d\n" (fd_count () - before)
+
 (* authorize: listen, start, show, wait, close. The browser is a thread
    started by [show], with the port and state read from the URL. *)
 let authorize () =
@@ -587,6 +655,7 @@ let () =
   url ();
   handle ();
   listener ();
+  resets ();
   authorize ();
   files ();
   browser ()

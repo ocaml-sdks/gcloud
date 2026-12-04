@@ -72,6 +72,11 @@ nothing: no credentials: consent: no redirect reached the listener within 0.3s (
 idle only: no credentials: consent: no redirect reached the listener within 0.6s; the connection: closed
 3 requests elsewhere, at most 3: no credentials: consent: 3 requests reached the listener, none the redirect
 another port: Gcloud_auth_consent.wait: the session is for another port
+== peers resetting their connection
+a request then a reset: no credentials: consent: no redirect reached the listener within 1s
+  descriptors left open: 0
+the redirect then a reset: a code
+  descriptors left open: 0
 == authorize
 redirect URI: http://127.0.0.1:PORT/
 a code, for the session of that port: true

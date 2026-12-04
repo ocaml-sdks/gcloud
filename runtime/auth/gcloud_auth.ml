@@ -2057,21 +2057,42 @@ module Make (Io : IO) = struct
        ]
       @ match subject with Some s -> [ ("sub", jstr s) ] | None -> [])
 
-  let service_account http ~signer ?(scopes = [ cloud_platform_scope ]) ?subject
-      (f : File.service_account) () =
-    let iat = Float.round (http.now ()) in
-    let claims = grant_claims ~iss:f.client_email ~scopes ?subject iat in
-    match
-      Jwt.encode signer ~header:(Jwt.header ?kid:f.private_key_id ()) ~claims
-    with
-    | Error m -> return (Error (Invalid_credentials ("signing: " ^ m)))
-    | Ok assertion ->
-        let url = f.token_uri in
-        let* r =
-          post_form http url
-            [ ("grant_type", jwt_bearer_grant); ("assertion", assertion) ]
-        in
-        return (answer ~url (oauth_token http) r)
+  (* Domain-wide delegation needs the caller's scopes: those a Workspace
+     administrator allowed the service account's client id, which
+     cloud-platform (the default otherwise) almost never is (review 3,
+     7). *)
+  let delegation_error ?subject scopes =
+    match (subject, scopes) with
+    | Some "", _ ->
+        Some "~subject (domain-wide delegation) is empty: no user to act as"
+    | Some _, (None | Some []) ->
+        Some
+          "~subject (domain-wide delegation) needs ~scopes: those the domain's \
+           administrator allowed the service account's client id \
+           (cloud-platform, the default otherwise, almost never is)"
+    | _ -> None
+
+  let delegation_scopes what ?subject scopes =
+    match delegation_error ?subject scopes with
+    | Some m -> invalid_arg ("Gcloud_auth." ^ what ^ ": " ^ m)
+    | None -> Option.value scopes ~default:[ cloud_platform_scope ]
+
+  let service_account http ~signer ?scopes ?subject (f : File.service_account) =
+    let scopes = delegation_scopes "service_account" ?subject scopes in
+    fun () ->
+      let iat = Float.round (http.now ()) in
+      let claims = grant_claims ~iss:f.client_email ~scopes ?subject iat in
+      match
+        Jwt.encode signer ~header:(Jwt.header ?kid:f.private_key_id ()) ~claims
+      with
+      | Error m -> return (Error (Invalid_credentials ("signing: " ^ m)))
+      | Ok assertion ->
+          let url = f.token_uri in
+          let* r =
+            post_form http url
+              [ ("grant_type", jwt_bearer_grant); ("assertion", assertion) ]
+          in
+          return (answer ~url (oauth_token http) r)
 
   let self_signed_jwt ~now ~signer ?(lifetime = 3600.) target
       (f : File.service_account) () =
@@ -2315,34 +2336,36 @@ module Make (Io : IO) = struct
           in
           return (answer ~url (oauth_token http) r)
 
-  let impersonated http ~source ?(delegates = []) ?(lifetime = 3600)
-      ?(scopes = [ cloud_platform_scope ])
-      ?(universe_domain = default_universe_domain) ?subject email () =
-    match subject with
-    | Some subject ->
-        delegated http ~source ~delegates ~scopes ~universe_domain ~subject
-          email
-    | None ->
-        let url =
-          iam_credentials_url ~universe:universe_domain email
-            "generateAccessToken"
-        in
-        let body =
-          jobj
-            ((if delegates = [] then []
-              else [ ("delegates", Jsont.Json.list (List.map jstr delegates)) ])
-            @ [
-                ("scope", Jsont.Json.list (List.map jstr scopes));
-                ("lifetime", jstr (Printf.sprintf "%ds" lifetime));
-              ])
-        in
-        iam_call http ~source url body (fun j ->
-            match (str_nonempty j "accessToken", str j "expireTime") with
-            | Some token, Some e -> (
-                match parse_rfc3339 e with
-                | Some expiry -> Ok { token; expiry = Some expiry }
-                | None -> Error ("bad expireTime " ^ e))
-            | _ -> Error "no accessToken and expireTime in the response")
+  let impersonated http ~source ?(delegates = []) ?(lifetime = 3600) ?scopes
+      ?(universe_domain = default_universe_domain) ?subject email =
+    let scopes = delegation_scopes "impersonated" ?subject scopes in
+    fun () ->
+      match subject with
+      | Some subject ->
+          delegated http ~source ~delegates ~scopes ~universe_domain ~subject
+            email
+      | None ->
+          let url =
+            iam_credentials_url ~universe:universe_domain email
+              "generateAccessToken"
+          in
+          let body =
+            jobj
+              ((if delegates = [] then []
+                else
+                  [ ("delegates", Jsont.Json.list (List.map jstr delegates)) ])
+              @ [
+                  ("scope", Jsont.Json.list (List.map jstr scopes));
+                  ("lifetime", jstr (Printf.sprintf "%ds" lifetime));
+                ])
+          in
+          iam_call http ~source url body (fun j ->
+              match (str_nonempty j "accessToken", str j "expireTime") with
+              | Some token, Some e -> (
+                  match parse_rfc3339 e with
+                  | Some expiry -> Ok { token; expiry = Some expiry }
+                  | None -> Error ("bad expireTime " ^ e))
+              | _ -> Error "no accessToken and expireTime in the response")
 
   let impersonated_id_token http ~source ?(delegates = [])
       ?(include_email = false) ?(universe_domain = default_universe_domain)
@@ -2557,8 +2580,19 @@ module Make (Io : IO) = struct
              impersonated_service_account, or impersonated ~subject)"
             (File.kind file)))
 
+  (* [scopes]: the caller's, if given. [file_scopes_first]: an
+     impersonated_service_account file's scopes before the caller's, as
+     google-auth's default() (with_scopes_if_required: only credentials
+     without scopes take the caller's); otherwise the caller's first, as
+     its load_credentials_from_file (scopes or info["scopes"], an empty
+     list counting as none). With [subject], the caller's (review 3, 6). *)
   let rec provider_of_file http ~trust_urls ~universe_domain ~getenv ~read_file
-      ~signer_of_pem ~scopes ?subject (file : File.t) =
+      ~signer_of_pem ?scopes ?(file_scopes_first = false) ?subject
+      (file : File.t) =
+    let given = match scopes with Some (_ :: _ as s) -> Some s | _ -> None in
+    let scopes_or_default =
+      Option.value scopes ~default:[ cloud_platform_scope ]
+    in
     match file with
     | (Authorized_user _ | External_account _ | External_authorized_user _)
       when subject <> None ->
@@ -2589,11 +2623,13 @@ module Make (Io : IO) = struct
                       ^ " (only googleapis.com is supported)"))
                 else if universe <> default_universe_domain then
                   Ok
-                    ( self_signed_jwt ~now:http.now ~signer (`Scopes scopes) k,
+                    ( self_signed_jwt ~now:http.now ~signer
+                        (`Scopes scopes_or_default) k,
                       k.universe_domain )
                 else
                   Ok
-                    ( service_account http ~signer ~scopes ?subject k,
+                    ( service_account http ~signer ~scopes:scopes_or_default
+                        ?subject k,
                       k.universe_domain )))
     | Impersonated i -> (
         match
@@ -2615,7 +2651,17 @@ module Make (Io : IO) = struct
                 let source =
                   credentials ~now:http.now ~describe:"impersonation source" p
                 in
-                let scopes = Option.value i.scopes ~default:scopes in
+                let file =
+                  match i.scopes with Some (_ :: _ as s) -> Some s | _ -> None
+                in
+                let scopes =
+                  match (subject, given, file) with
+                  | Some _, Some s, _ -> s
+                  | None, Some s, _ when not file_scopes_first -> s
+                  | None, _, Some f -> f
+                  | None, Some s, None -> s
+                  | _ -> scopes_or_default
+                in
                 Ok
                   ( impersonated http ~source ~delegates:i.delegates ~scopes
                       ?universe_domain:u ?subject email,
@@ -2623,7 +2669,7 @@ module Make (Io : IO) = struct
     | External_account e ->
         Ok
           ( external_account http ~trust_urls ~universe_domain ~read_file
-              ~scopes e,
+              ~scopes:scopes_or_default e,
             e.universe_domain )
     | External_authorized_user e ->
         Ok
@@ -2645,15 +2691,19 @@ module Make (Io : IO) = struct
         | Some u -> u
         | None -> default_universe_domain)
 
-  let of_file http ?(trust_urls = false) ?universe_domain
-      ?(getenv = Sys.getenv_opt) ?(read_file = read_file_default) ?signer_of_pem
-      ?(scopes = [ cloud_platform_scope ]) ?quota_project ?describe ?subject
-      (file : File.t) =
+  let of_file_with ~file_scopes_first http ?(trust_urls = false)
+      ?universe_domain ?(getenv = Sys.getenv_opt)
+      ?(read_file = read_file_default) ?signer_of_pem ?scopes ?quota_project
+      ?describe ?subject (file : File.t) =
     let universe_domain = expected_universe ?universe_domain getenv in
     match
-      Result.bind (checked ~trust_urls ~universe_domain file) (fun () ->
-          provider_of_file http ~trust_urls ~universe_domain ~getenv ~read_file
-            ~signer_of_pem ~scopes ?subject file)
+      match delegation_error ?subject scopes with
+      | Some m -> Error (Invalid_credentials m)
+      | None ->
+          Result.bind (checked ~trust_urls ~universe_domain file) (fun () ->
+              provider_of_file http ~trust_urls ~universe_domain ~getenv
+                ~read_file ~signer_of_pem ?scopes ~file_scopes_first ?subject
+                file)
     with
     | Error e -> Error e
     | Ok (provider, universe_domain) ->
@@ -2677,6 +2727,8 @@ module Make (Io : IO) = struct
              ~project_id:(fun () -> return project)
              ~now:http.now ~describe provider)
 
+  let of_file = of_file_with ~file_scopes_first:false
+
   let default http ?trust_urls ?universe_domain ?(getenv = Sys.getenv_opt)
       ?(read_file = read_file_default) ?(file_exists = Sys.file_exists) ?windows
       ?signer_of_pem ?scopes ?quota_project ?subject () =
@@ -2689,9 +2741,9 @@ module Make (Io : IO) = struct
           | Ok file ->
               let describe = Printf.sprintf "%s (%s)" (File.kind file) path in
               return
-                (of_file http ?trust_urls ?universe_domain ~getenv ~read_file
-                   ?subject ?signer_of_pem ?scopes ?quota_project ~describe file)
-          )
+                (of_file_with ~file_scopes_first:true http ?trust_urls
+                   ?universe_domain ~getenv ~read_file ?subject ?signer_of_pem
+                   ?scopes ?quota_project ~describe file))
     in
     let source =
       match adc_source ~getenv ~file_exists ?windows () with
@@ -2701,54 +2753,58 @@ module Make (Io : IO) = struct
           Well_known_file path
       | s -> s
     in
-    match source with
-    | Env_file path ->
-        from_file ~what:("GOOGLE_APPLICATION_CREDENTIALS=" ^ path) path
-    | Well_known_file path -> (
-        let* c = from_file ~what:path path in
-        match c with
-        | Error _ as e -> return e
-        | Ok c ->
-            let* p = project_id c in
-            if p <> None then return (Ok c)
+    match delegation_error ?subject scopes with
+    | Some m -> return (Error (Invalid_credentials m))
+    | None -> (
+        match source with
+        | Env_file path ->
+            from_file ~what:("GOOGLE_APPLICATION_CREDENTIALS=" ^ path) path
+        | Well_known_file path -> (
+            let* c = from_file ~what:path path in
+            match c with
+            | Error _ as e -> return e
+            | Ok c ->
+                let* p = project_id c in
+                if p <> None then return (Ok c)
+                else
+                  let project = gcloud_project ~getenv ~read_file ?windows () in
+                  return (Ok { c with project_id = (fun () -> return project) })
+            )
+        | Metadata_server when subject <> None ->
+            (* Python's compute_engine credentials have no subject either. *)
+            return
+              (Error
+                 (Unsupported
+                    "~subject (domain-wide delegation) with the metadata \
+                     server's credentials: impersonate the attached service \
+                     account (impersonated ~subject, which signs with signJwt)"))
+        | Metadata_server ->
+            let* on_gce = Metadata.detect http ~getenv ~read_file () in
+            if not on_gce then
+              return
+                (Error
+                   (No_credentials
+                      "GOOGLE_APPLICATION_CREDENTIALS is not set, gcloud's \
+                       application_default_credentials.json does not exist, \
+                       and no metadata server answers"))
             else
-              let project = gcloud_project ~getenv ~read_file ?windows () in
-              return (Ok { c with project_id = (fun () -> return project) }))
-    | Metadata_server when subject <> None ->
-        (* Python's compute_engine credentials have no subject either. *)
-        return
-          (Error
-             (Unsupported
-                "~subject (domain-wide delegation) with the metadata server's \
-                 credentials: impersonate the attached service account \
-                 (impersonated ~subject, which signs with signJwt)"))
-    | Metadata_server ->
-        let* on_gce = Metadata.detect http ~getenv ~read_file () in
-        if not on_gce then
-          return
-            (Error
-               (No_credentials
-                  "GOOGLE_APPLICATION_CREDENTIALS is not set, gcloud's \
-                   application_default_credentials.json does not exist, and no \
-                   metadata server answers"))
-        else
-          let quota_project =
-            match quota_project with
-            | Some q -> Some q
-            | None -> nonempty getenv "GOOGLE_CLOUD_QUOTA_PROJECT"
-          in
-          let project_id () =
-            match env_project getenv with
-            | Some p -> return (Some p)
-            | None ->
-                let* r = Metadata.project_id http ~getenv () in
-                return (Result.to_option r)
-          in
-          (* Scopes only if asked for: the instance's otherwise. *)
-          return
-            (Ok
-               (credentials ?quota_project ~project_id ~now:http.now
-                  ~describe:
-                    ("metadata server (" ^ Metadata.host ~getenv () ^ ")")
-                  (Metadata.token http ~getenv ?scopes ())))
+              let quota_project =
+                match quota_project with
+                | Some q -> Some q
+                | None -> nonempty getenv "GOOGLE_CLOUD_QUOTA_PROJECT"
+              in
+              let project_id () =
+                match env_project getenv with
+                | Some p -> return (Some p)
+                | None ->
+                    let* r = Metadata.project_id http ~getenv () in
+                    return (Result.to_option r)
+              in
+              (* Scopes only if asked for: the instance's otherwise. *)
+              return
+                (Ok
+                   (credentials ?quota_project ~project_id ~now:http.now
+                      ~describe:
+                        ("metadata server (" ^ Metadata.host ~getenv () ^ ")")
+                      (Metadata.token http ~getenv ?scopes ()))))
 end

@@ -241,6 +241,17 @@ val field_mask_to_string : string list -> string
 (** A field mask's text, as {!field_mask} encodes it (for parameters,
     e.g. [updateMask]). *)
 
+val base64url : string Jsont.t
+(** Bytes, written in the URL-safe alphabet of base64 (RFC 4648 section 5:
+    [-] and [_], padded); read as {!base64} reads, in either alphabet,
+    padded or not. The codec of [byte] members whose description says
+    base64url or URL-safe (Gmail's [Message.raw] and [MessagePartBody.data],
+    Admin's [UserPhoto.photoData], Drive's thumbnail [image]): their
+    servers may refuse the standard alphabet. *)
+
+val base64url_encode : string -> string
+(** The text of bytes as {!base64url} writes it. *)
+
 (** {1 Errors} *)
 
 type error_item = {

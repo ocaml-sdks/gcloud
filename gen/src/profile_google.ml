@@ -30,6 +30,9 @@ let formats ~typ ~format : Profile.scalar option =
   | "string", "uint64" ->
       scalar ~zero:"0L" "int64" "uint64_string" "uint64_to_string"
   | "string", "byte" -> scalar ~zero:"\"\"" "string" "base64" "base64_encode"
+  (* Discovery.url_safe_bytes *)
+  | "string", "google-base64url" ->
+      scalar ~zero:"\"\"" "string" "base64url" "base64url_encode"
   | "string", "google-datetime" ->
       scalar "Ptime.t" "date_time" "date_time_to_string"
   | "string", "google-duration" ->

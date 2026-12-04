@@ -2,7 +2,7 @@
 ; (discovery.json): nested resources (one without methods), reserved
 ; expansion, request lines shared by two resources and by two methods of one
 ; resource, skipped methods, a recursive schema, maps,
-; any, int64, uint64 and bytes as strings, uint32 as Uint32.t, prefixed schema names (and their
+; any, int64, uint64 and bytes as strings (base64url where documented so), uint32 as Uint32.t, prefixed schema names (and their
 ; collisions), inline enums and objects, parameter enums (shared and not),
 ; enum and member docs, deprecation, Empty responses, pagination (rule and
 ; pages.json), a schema named like a resource, a list item quirk of

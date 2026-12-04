@@ -611,7 +611,7 @@ module File_content_hints_thumbnail = struct
   let jsont =
     Jsont.Object.map ~kind:"File_content_hints_thumbnail"
       (fun image mime_type -> { image; mime_type })
-    |> Jsont.Object.mem "image" (Jsont.option Gcloud_runtime.base64)
+    |> Jsont.Object.mem "image" (Jsont.option Gcloud_runtime.base64url)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.image)
     |> Jsont.Object.mem "mimeType" (Jsont.option Jsont.string)
@@ -628,7 +628,7 @@ module File_content_hints_thumbnail = struct
   let patch ?image ?mime_type () =
     Gcloud_runtime.Patch.make
       [
-        Gcloud_runtime.Patch.value "image" Gcloud_runtime.base64 image;
+        Gcloud_runtime.Patch.value "image" Gcloud_runtime.base64url image;
         Gcloud_runtime.Patch.value "mimeType" Jsont.string mime_type;
       ]
 

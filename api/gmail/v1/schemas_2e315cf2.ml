@@ -162,7 +162,7 @@ module Message = struct
     |> Jsont.Object.mem "payload" (Jsont.option Message_part.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payload)
-    |> Jsont.Object.mem "raw" (Jsont.option Gcloud_runtime.base64)
+    |> Jsont.Object.mem "raw" (Jsont.option Gcloud_runtime.base64url)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.raw)
     |> Jsont.Object.mem "sizeEstimate" (Jsont.option Jsont.int)

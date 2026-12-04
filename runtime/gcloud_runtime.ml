@@ -513,6 +513,18 @@ let field_mask =
   of_string ~kind:"google-fieldmask" ~enc:field_mask_to_string
     field_mask_of_string
 
+(* The URL-safe alphabet (RFC 4648 section 5), padded, for members
+   documented as base64url (Gmail's raw, Admin's photoData); read as
+   Openapi_runtime.base64 reads, in either alphabet. *)
+let base64url_encode s =
+  String.map
+    (function '+' -> '-' | '/' -> '_' | c -> c)
+    (Openapi_runtime.base64_encode s)
+
+let base64url =
+  of_string ~kind:"base64url" ~enc:base64url_encode (fun s ->
+      Jsont.Json.decode Openapi_runtime.base64 (Jsont.Json.string s))
+
 type error_item = {
   domain : string option;
   reason : string option;

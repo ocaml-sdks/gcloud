@@ -179,7 +179,9 @@ module Field_path : sig
 
   val document_id : t
   (** [__name__]: the document's name, for queries' filters, orders and
-      cursors (its value a {!Reference}). *)
+      cursors (its value a {!Reference}). Ordering by it alone in
+      descending order needs an index (checked live:
+      [FAILED_PRECONDITION]). *)
 
   val equal : t -> t -> bool
   val compare : t -> t -> int
@@ -626,8 +628,12 @@ module type S = sig
     (string * aggregation) list ->
     (string * value) list io
   (** At most 5 aggregations, by alias (letters, digits, [_], not starting
-      with a digit). The query's limit applies (the count of at most the
-      first N), not its order or cursors' document fields. *)
+      with a digit), in the order given. The query's limit applies (the
+      count of at most the first N). With a [Sum] or an [Avg], every
+      aggregation of the call counts only the documents that have the
+      fields summed or averaged (checked live: [Count] with [Sum] of a
+      field that one document lacks counts one less): ask for a count
+      alone for all of them. *)
 
   val count :
     ?up_to:int64 -> ?read_time:Ptime.t -> client -> Query.t -> int64 io

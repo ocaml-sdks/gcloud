@@ -498,13 +498,14 @@ module Make (R : RUNNER) = struct
     let* a =
       R.aggregate c q
         [
-          ("n", Count None);
-          ("total", Sum (fp "age"));
-          ("mean", Avg (fp "age"));
-          ("none", Avg (fp "nope"));
+          ("n", Count None); ("total", Sum (fp "age")); ("mean", Avg (fp "age"));
         ]
     in
-    pr "%s" (fields a);
+    pr "with a sum, the documents with the field only: %s" (fields a);
+    let* a = R.aggregate c q [ ("n", Count None) ] in
+    pr "count alone: %s" (fields a);
+    let* a = R.aggregate c q [ ("none", Avg (fp "nope")) ] in
+    pr "avg of an absent field: %s" (fields a);
     let* n = R.count ~up_to:3L c q in
     pr "count up to 3: %Ld" n;
     pr "== stream errors, retries";

@@ -80,7 +80,8 @@ let streaming = function
   | None -> []
   | Some j -> (
       match Discovery.member "streaming" j with
-      | Some (`Assoc l) -> List.map fst (List.filter (fun (k, _) -> k <> "_comment") l)
+      | Some (`Assoc l) ->
+          List.map fst (List.filter (fun (k, _) -> k <> "_comment") l)
       | _ -> [])
 
 (* Schema (Discovery name) -> member -> its proto3 presence; a oneof
@@ -658,7 +659,8 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
       ~pages_overrides:(pages_overrides pages api)
       ~annotations:(annotations file)
       ~presence:(if excluded = None then presence file else [])
-      ~streaming:(streaming file) ~status_operations:Profile_google.status_operations
+      ~streaming:(streaming file)
+      ~status_operations:Profile_google.status_operations
       ~operation_names:Profile_google.operation_names
       ~merge_patch:
         (merge_patch || List.mem_assoc name Profile_google.merge_patch)

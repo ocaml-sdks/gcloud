@@ -61,6 +61,7 @@ age < 31, start_after_document carol: erin
 collection group posts: p1
 collection group posts under bob: 
 fold_query by 2, offset 1, limit 4: erin alice dave frank
+fold_query by 2, select name, by age: users/carol {name="carol"}; users/erin {name="erin"}; users/alice {name="Alice"}; users/dave {name="dave"}; users/frank {name="frank"}
 fold_query by 2: 6
 fold_query limit_to_last: Invalid_argument: Gcloud_firestore.fold_query: limit_to_last
 == aggregations
@@ -122,4 +123,4 @@ a write in a read-only transaction: Invalid_argument: Gcloud_firestore.Tx: a wri
 cancelled: Lwt.cancel, the promise failed with Canceled
   begin tx13 (pessimistic)
   rollback tx13
-requests: 151
+requests: 154

@@ -37,12 +37,17 @@ module S = Fs_scenarios.Scenarios.Make (struct
     (* Once the transaction waits on the task. *)
     let* () = Lwt.pause () in
     Lwt.cancel p;
-    Lwt.catch
-      (fun () -> Lwt.map (fun () -> "not cancelled") p)
-      (function
-        | Lwt.Canceled ->
-            Lwt.return "Lwt.cancel, the promise failed with Canceled"
-        | e -> Lwt.return (Printexc.to_string e))
+    (* Bounded: 5 s. *)
+    Lwt.pick
+      [
+        Lwt.catch
+          (fun () -> Lwt.map (fun () -> "not cancelled") p)
+          (function
+            | Lwt.Canceled ->
+                Lwt.return "Lwt.cancel, the promise failed with Canceled"
+            | e -> Lwt.return (Printexc.to_string e));
+        Lwt.map (fun () -> "not cancelled after 5 s") (Lwt_unix.sleep 5.);
+      ]
 end)
 
 let () =

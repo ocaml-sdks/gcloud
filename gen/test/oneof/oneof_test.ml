@@ -115,6 +115,11 @@ let rec node (n : N.t) =
 let () =
   print_endline "== report";
   print_string (In_channel.with_open_bin "gen.log" In_channel.input_all);
+  print_endline "== unions in the --names file";
+  List.iter
+    (fun l -> if String.starts_with ~prefix:"+oneof" l then print_endline l)
+    (String.split_on_char '\n'
+       (In_channel.with_open_bin "oneoftest.names" In_channel.input_all));
   print_endline "== interfaces";
   section "schemas_things.mli" "module Thing : sig" "  val jsont";
   section "schemas_things.mli" "  val make :" "    t";

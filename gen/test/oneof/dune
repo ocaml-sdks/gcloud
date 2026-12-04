@@ -9,7 +9,8 @@
 ; by the annotations' oneofs; all stay options); a member without
 ; annotation; a recursive group (Node); a merge-patch PATCH and a field-mask PATCH. oneof_test prints the
 ; interfaces, values decoded (none, one, several, null, zero, unknown
-; alternatives) and encoded back, and the bodies sent.
+; alternatives) and encoded back, the bodies sent, and the unions of the
+; --names file (dev/tools/names_diff.py compares them across spec updates).
 
 (rule
  (targets
@@ -20,7 +21,8 @@
   schemas_unused.ml
   schemas_unused.mli
   things.ml
-  things.mli)
+  things.mli
+  oneoftest.names)
  (deps discovery.json annotations/oneoftest.v1.json ../pages.json)
  (action
   (with-stdout-to
@@ -29,6 +31,8 @@
     %{exe:../../src/main.exe}
     --no-dune
     --merge-patch
+    --names
+    oneoftest.names
     --pages
     ../pages.json
     --annotations
@@ -49,5 +53,5 @@
  (name oneof_test)
  (modules oneof_test)
  (package gcloud-gen)
- (deps gen.log schemas_things.mli things.mli)
+ (deps gen.log oneoftest.names schemas_things.mli things.mli)
  (libraries gcloud_oneoftest_v1 gcloud.runtime jsont jsont.bytesrw ptime))

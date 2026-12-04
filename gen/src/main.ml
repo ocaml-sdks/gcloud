@@ -740,7 +740,8 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
            profile.api libmod profile.spec)
        shared);
   (* For checking names across spec updates: each schema's module, after
-     its Discovery name (none for those defined inline). *)
+     its Discovery name (none for those defined inline); then each union,
+     as "+oneof", the module and field, and its members' JSON names. *)
   Option.iter
     (fun f ->
       let original = List.map (fun (o, r) -> (r, o)) d.renamed in
@@ -755,7 +756,29 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
                     else "-"
               in
               Printf.fprintf oc "%s\t%s\n" o (N.module_name n))
-            names))
+            names;
+          List.iter
+            (fun (e : N.entry) ->
+              match e.def with
+              | Record fs ->
+                  let alternatives =
+                    List.filter_map
+                      (fun (f : N.field) ->
+                        Option.map
+                          (fun (a : N.alternative) -> (a.label, f.json_name))
+                          f.alternative)
+                      fs
+                  in
+                  List.iter
+                    (fun l ->
+                      Printf.fprintf oc "+oneof\t%s.%s\t%s\n" e.mname l
+                        (String.concat " "
+                           (List.filter_map
+                              (fun (l', j) -> if l' = l then Some j else None)
+                              alternatives)))
+                    (List.sort_uniq compare (List.map fst alternatives))
+              | _ -> ())
+            shared.entries))
     names_file;
   let is_shared = Hashtbl.create 1024 in
   List.iter (fun n -> Hashtbl.replace is_shared n ()) names;

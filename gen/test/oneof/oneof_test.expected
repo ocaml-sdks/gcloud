@@ -1,5 +1,15 @@
 == report
 oneoftest:v1: 6 schemas (0 renamed), 6 types, 1 resources, 3 methods generated, 0 skipped, media variants: 0 uploads, 0 downloads, 0 not generated, 0 paginated (0 resolved), 7 of 34 members plain, 1 merge patches (4 patch types), 9 oneof unions (21 members)
+== unions in the --names file
++oneof	Node.kind	leaf node
++oneof	Thing.expiration	expireTime ttl
++oneof	Thing.kind	nullValue stringValue listValue structValue
++oneof	Thing.origin	createdBy createdFrom
++oneof	Thing.result	error response
++oneof	Thing.retries	maxRetries noRetry
++oneof	Thing.source	gcsUri blob size
++oneof	Thing.status	code detail
++oneof	Thing.type_	byUser byGroup
 == interfaces
 module Thing : sig
   type t = {

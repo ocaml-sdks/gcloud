@@ -36,9 +36,6 @@ module Client = struct
 
   type t = {
     runner : R.Client.t;
-    session : R.Client.t;
-        (* Media exchanges: the same credentials, no base URL (a session
-           URI is absolute). *)
     credentials : credentials;
     quota_project : string option;
     project : string option;
@@ -48,35 +45,16 @@ module Client = struct
     conn : conn;
   }
 
-  (* The runner's client, with static credentials or a provider, and the
-     session one. *)
-  let runners ?base_url ?timeout ?retry ?log ?user_agent ?cache ?credentials
-      auth conn =
-    let runner =
-      R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
-        ?credentials auth conn
-    in
-    let session =
-      match base_url with
-      | None -> runner
-      | Some _ ->
-          R.Client.of_config ?credentials
-            { (R.Client.config runner) with base_url = None }
-            conn
-    in
-    (runner, session)
-
   let make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?quota_project
       ?project ?location ?universe_domain ?(allow_http = false) auth conn =
-    let runner, session =
-      runners ?base_url ?timeout ?retry ?log ?user_agent ?cache
+    let runner =
+      R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
         (Gcloud_runtime.runner_auth ?quota_project auth)
         conn
     in
     {
       allow_http;
       runner;
-      session;
       credentials = Static auth;
       quota_project;
       project;
@@ -94,17 +72,16 @@ module Client = struct
 
   let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache ?project
       ?location ?(allow_http = false) c conn =
-    let runner, session =
+    let runner =
       (* Auth.static credentials too: their provider gives the rejected
          headers back after a 401, which the runner takes as final. *)
-      runners ?base_url ?timeout ?retry ?log ?user_agent ?cache
+      R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
         ~credentials:(Auth.credentials_provider c)
         (Openapi_runner.Headers []) conn
     in
     {
       allow_http;
       runner;
-      session;
       credentials = Provider c;
       quota_project = None;
       project;
@@ -294,7 +271,8 @@ module Media = struct
     let now (c : client) = R.now c.conn
     let retry_policy (c : Client.t) = (R.Client.config c.runner).retry
 
-    (* To the session URI as given (no base URL override), without API key;
+    (* To the session URI as given (the client without base URL: its
+       credentials, provider, headers, pacing and cache), without API key;
        without credentials at all unless asked (neither token nor quota
        project). One attempt: the protocol retries (after asking the server
        what it has); with a provider, a 401 renews the token and the
@@ -306,7 +284,8 @@ module Media = struct
           ~allow:client.allow_http op;
       runner_errors (fun () ->
           R.Client.exchange ?timeout ~retry:R.no_retry ~credentials
-            client.session op)
+            (R.Client.with_base_url client.runner None)
+            op)
 
     let with_body ?timeout (client : Client.t) op f =
       let op = prepare client op in

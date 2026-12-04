@@ -46,10 +46,9 @@ not.
   retry it) invalidates that token and runs the operation once more.
   PLAN §2's provider hook in the runner interface is not needed for
   `run`. Streamed downloads and uploads (Phase 3) can use the same route.
-  Superseded on branch `credentials-provider` (2026-12-04, openapi-gen
-  `1f712be`, not pinned yet): the runners ask `Auth.credentials_provider` per
-  attempt and resend after a 401 themselves (`port.md`, "Credentials
-  providers").
+  Superseded (2026-12-04, openapi-gen `bb8f151`): the runners ask
+  `Auth.credentials_provider` per attempt and resend after a 401
+  themselves (`port.md`, "Credentials providers").
 - **Token endpoints through the runner.** `http.send` is the runner's
   `run` of an operation with the full URL as `base_url`, an empty path and
   a `Raw` response; never the client's base URL (an emulator's). Error

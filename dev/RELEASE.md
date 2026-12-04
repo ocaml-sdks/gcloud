@@ -31,7 +31,11 @@ GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    a default optional (Gmail's `?user_id`), base64 decoded strictly,
    libcurl's compressed responses in `run` only, URLs' userinfo redacted
    in logs and errors, `Client.with_auth` and client headers (not used
-   here yet).
+   here yet). Then openapi-gen `bb8f151` (branch `graphql-pacing`, to be
+   upstream's `main`; `dev/openapi-gen-pin.sh`): credentials providers,
+   which the runners use (`dev/notes/port.md`, "Credentials providers"),
+   `Profile.path_encoder` and `path_strict` (not used yet), operations'
+   `mutation` for pacing.
 2. Decide the open questions below; apply the answers (`gen/apis`,
    `dune-project`, names).
 3. With the patch work merged: `dune build`, `dune test`, `dune build @doc`

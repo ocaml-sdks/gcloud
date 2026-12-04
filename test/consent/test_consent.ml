@@ -16,6 +16,13 @@ let hex s =
 
 let pp_error e = Format.asprintf "%a" A.pp_error e
 
+(* A timing assertion; with GCLOUD_TEST_TIMING set, the time measured
+   goes to stderr (not compared), for the margins. *)
+let within what limit dt =
+  if Sys.getenv_opt "GCLOUD_TEST_TIMING" <> None then
+    Printf.eprintf "timing %s: %.3f s (limit %g s)\n%!" what dt limit;
+  dt < limit
+
 (* Deterministic bytes, for outputs that do not change: not random. *)
 let counter seed =
   let c = ref seed in
@@ -376,7 +383,7 @@ let listener () =
   L.close l;
   Printf.printf "nothing: %s (within 2 s: %b)\n"
     (match r with Ok _ -> "a code" | Error e -> pp_error e)
-    (Unix.gettimeofday () -. t0 < 2.);
+    (within "nothing" 2. (Unix.gettimeofday () -. t0));
   (* An idle connection only: the read timeout closes it, then the
      deadline. *)
   let l = L.listen () in
@@ -602,7 +609,9 @@ let cancel () =
   (* Closed by the wait itself before it returned. *)
   Printf.printf
     "closed from another thread after 0.2 s: %s (within 1 s: %b); the port: %s\n"
-    r (dt < 1.) (port_state port);
+    r
+    (within "closed from another thread" 1. dt)
+    (port_state port);
   Unix.close idle;
   Printf.printf "  descriptors left open: %d\n" (fd_count () - before);
   Printf.printf "wait on a closed listener: %s\n"
@@ -664,7 +673,9 @@ let cancel () =
   let dt = Unix.gettimeofday () -. t0 in
   Printf.printf
     "authorize, closed from another thread: %s (within 1 s: %b); the port: %s\n"
-    r (dt < 1.) (port_state port)
+    r
+    (within "authorize, closed from another thread" 1. dt)
+    (port_state port)
 
 (* authorize: listen, start, show, wait, close. The browser is a thread
    started by [show], with the port and state read from the URL. *)
@@ -817,7 +828,7 @@ let files () =
       Buffer.contents b
     in
     Printf.printf "load, %s: %s (within 0.5 s: %b)\n" what r
-      (Unix.gettimeofday () -. t0 < 0.5)
+      (within ("load, " ^ what) 0.5 (Unix.gettimeofday () -. t0))
   in
   show "a directory" d;
   show "a missing file" (Filename.concat d "missing.json");
@@ -921,7 +932,8 @@ let browser () =
       | Error m ->
           if String.ends_with ~suffix:"exited with 3" m then "exited with 3"
           else m)
-      (elapsed < 3.) (seen 20);
+      (within ("open_browser, " ^ what) 3. elapsed)
+      (seen 20);
     try Sys.remove arg with Sys_error _ -> ()
   in
   run "returning at once" "exit 0\n";
@@ -938,7 +950,11 @@ let browser () =
        (Unix.sleepf 0.05;
         gone (n - 1))
   in
+  let t1 = Unix.gettimeofday () in
   let ok = gone 20 in
+  ignore
+    (within "the command reaped, after its exit and 1 s" 1.
+       (Unix.gettimeofday () -. t1));
   let running, zombies = children () in
   Printf.printf
     "the command, once exited, reaped: %b (children running %d, zombies %d)\n"

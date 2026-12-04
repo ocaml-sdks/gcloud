@@ -845,6 +845,179 @@ module Make (R : RUNNER) = struct
     Printf.printf "  requests: %d, source tokens: %d\n" (count ()) !n;
     return ()
 
+  (* The consent flow's code exchange (the listener is
+     test/consent's), then domain-wide delegation. *)
+  let consent_client : Gcloud_auth.Consent.client =
+    { client_id = "cid"; client_secret = "GOCSPX-secret"; project_id = None }
+
+  (* Fixed bytes, so that the output does not change: not random. *)
+  let fixed_random () =
+    let c = ref 0 in
+    fun n ->
+      String.init n (fun _ ->
+          incr c;
+          Char.chr (!c * 41 land 255))
+
+  let consent_session () =
+    Gcloud_auth.Consent.start ~random:(fixed_random ()) ~port:5555
+      ~scopes:[ "https://www.googleapis.com/auth/drive.file"; "openid" ]
+      consent_client
+
+  let redirect_code s code =
+    let url = Gcloud_auth.Consent.url s in
+    let q = List.nth (String.split_on_char '?' url) 1 in
+    let state = Option.get (form_value "state" (form_fields q)) in
+    match
+      Gcloud_auth.Consent.handle s
+        (Printf.sprintf
+           "GET /?state=%s&code=%s&scope=openid HTTP/1.1\r\n\
+            Host: 127.0.0.1:5555\r\n"
+           state code)
+    with
+    | Code c, _ -> c
+    | _ -> failwith "not a redirect"
+
+  let leaks what s =
+    List.iter
+      (fun x ->
+        let n = String.length x and m = String.length s in
+        let rec has i = i + n <= m && (String.sub s i n = x || has (i + 1)) in
+        if has 0 then Printf.printf "  LEAK in %s: %s\n" what x)
+      [ "GOCSPX-secret"; "4/0A"; "1//consent" ]
+
+  let consent () =
+    print_endline "== consent: the code exchange";
+    clock := t0;
+    let next = counter () in
+    handle (fun r ->
+        let f = form_fields r.body in
+        match (form_value "grant_type" f, form_value "code" f) with
+        | Some "authorization_code", Some c when pct_decode c = "4/0Agood" ->
+            token_json
+              ~extra:
+                {|,"refresh_token":"1//consent","scope":"https://www.googleapis.com/auth/drive.file openid","id_token":"x.y.z"|}
+              "first"
+        | Some "authorization_code", Some c
+          when pct_decode c = "4/0Aaccess-only" ->
+            token_json "first"
+        | Some "authorization_code", _ ->
+            oauth_error "invalid_grant" "Malformed auth code."
+        | _ -> token_json (Printf.sprintf "refreshed-%d" (next ())));
+    let h = http () in
+    let s = consent_session () in
+    let* r = Auth.exchange_code h s (redirect_code s "4/0Agood") in
+    requests ();
+    match r with
+    | Error e ->
+        print_endline ("exchange: " ^ pp_auth_error e);
+        return ()
+    | Ok g ->
+        Printf.printf "grant: refresh token %s, client %s, first token %s\n"
+          g.user.refresh_token g.user.client_id (show_token g.token);
+        Printf.printf "  granted: %s\n" (String.concat " " g.granted_scopes);
+        let saved = Gcloud_auth.File.authorized_user_to_string g.user in
+        Printf.printf "  saved: read back the same: %b\n"
+          (Gcloud_auth.File.of_string saved
+          = Ok (Gcloud_auth.File.Authorized_user g.user));
+        let c = Auth.of_grant h ~quota_project:"billing" g in
+        let* () = get "of_grant" c in
+        Printf.printf "  requests: %d\n" (count ());
+        clock := t0 +. 3600.;
+        let* () = get "an hour later" c in
+        requests ();
+        let failing what code =
+          let* r = Auth.exchange_code h s (redirect_code s code) in
+          (match r with
+          | Ok _ -> Printf.printf "%s: a grant\n" what
+          | Error e ->
+              let m = pp_auth_error e in
+              leaks what m;
+              Printf.printf "%s: %s\n" what m);
+          F.clear (srv ());
+          return ()
+        in
+        let* () = failing "no refresh token" "4/0Aaccess-only" in
+        let* () = failing "a code refused" "4/0Abad" in
+        let d = Auth.describe c in
+        leaks "describe" d;
+        Printf.printf "describe: %s\n" d;
+        return ()
+
+  let delegation () =
+    print_endline "== domain-wide delegation";
+    clock := t0;
+    let next = counter () in
+    handle (fun r ->
+        if String.ends_with ~suffix:":signJwt" r.target then
+          if F.header r "authorization" = Some "Bearer denied" then
+            F.json ~status:403
+              {|{"error":{"code":403,"message":"Permission 'iam.serviceAccounts.signJwt' denied","status":"PERMISSION_DENIED"}}|}
+          else
+            F.json
+              {|{"keyId":"k1","signedJwt":"eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ1In0.c2ln"}|}
+        else
+          match form_value "grant_type" (form_fields r.body) with
+          | Some g
+            when pct_decode g = "urn:ietf:params:oauth:grant-type:jwt-bearer" ->
+              token_json (Printf.sprintf "dwd-%d" (next ()))
+          | _ -> oauth_error "unsupported_grant_type" "?");
+    let h = http () in
+    let scopes = [ "https://www.googleapis.com/auth/gmail.readonly" ] in
+    let* () =
+      get "with a key"
+        (creds
+           (Auth.service_account h ~signer:(signer ()) ~scopes
+              ~subject:"user@example.com" key))
+    in
+    requests ();
+    let* () =
+      get "keyless (signJwt)"
+        (creds
+           (Auth.impersonated h
+              ~source:(Auth.static "source-token")
+              ~delegates:
+                [ "projects/-/serviceAccounts/d@p.iam.gserviceaccount.com" ]
+              ~scopes ~subject:"user@example.com"
+              "target@p.iam.gserviceaccount.com"))
+    in
+    requests ();
+    let* () =
+      get "signJwt denied"
+        (creds
+           (Auth.impersonated h ~source:(Auth.static "denied") ~scopes
+              ~subject:"user@example.com" "target@p.iam.gserviceaccount.com"))
+    in
+    F.clear (srv ());
+    let* () =
+      get "another universe"
+        (creds
+           (Auth.impersonated h
+              ~source:(Auth.static "source-token")
+              ~universe_domain:"example.test" ~subject:"user@example.com"
+              "target@p.iam.gserviceaccount.com"))
+    in
+    let file ?universe_domain what f =
+      match
+        Auth.of_file h ?universe_domain
+          ~getenv:(fun _ -> None)
+          ~signer_of_pem:(fun _ -> Ok (signer ()))
+          ~subject:"user@example.com" f
+      with
+      | Ok _ -> Printf.printf "%s: credentials\n" what
+      | Error e -> Printf.printf "%s: %s\n" what (pp_auth_error e)
+    in
+    file "of_file, a key" (Gcloud_auth.File.Service_account key);
+    file "of_file, a key of another universe"
+      (Gcloud_auth.File.Service_account
+         { key with universe_domain = Some "example.test" });
+    file ~universe_domain:"example.test"
+      "of_file, a key of that universe, expected"
+      (Gcloud_auth.File.Service_account
+         { key with universe_domain = Some "example.test" });
+    file "of_file, a user" (Gcloud_auth.File.Authorized_user user);
+    Printf.printf "  requests: %d\n" (count ());
+    return ()
+
   let write_file name contents =
     let path = Filename.concat !tmp name in
     Out_channel.with_open_bin path (fun oc -> output_string oc contents);
@@ -1375,6 +1548,8 @@ module Make (R : RUNNER) = struct
         user_id_token_and_workforce;
         service_account;
         impersonation;
+        consent;
+        delegation;
         federation;
         adc;
         untrusted;

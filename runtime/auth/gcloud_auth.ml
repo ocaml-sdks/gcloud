@@ -354,6 +354,19 @@ module File = struct
     | Error e -> Error ("not JSON: " ^ e)
     | Ok (Jsont.Object _ as j) -> ( try Ok (of_json j) with Bad m -> Error m)
     | Ok _ -> Error "not a JSON object"
+
+  let authorized_user_to_string (u : authorized_user) =
+    let opt k = function Some v -> [ (k, jstr v) ] | None -> [] in
+    json_to_string
+      (jobj
+         ([
+            ("type", jstr "authorized_user");
+            ("client_id", jstr u.client_id);
+            ("client_secret", jstr u.client_secret);
+            ("refresh_token", jstr u.refresh_token);
+          ]
+         @ opt "quota_project_id" u.quota_project_id
+         @ opt "universe_domain" u.universe_domain))
 end
 
 (* What a credential file may name (review-auth 1). *)
@@ -758,6 +771,570 @@ module type IO = sig
   val with_lock : mutex -> (unit -> 'a t) -> 'a t
 end
 
+let url_encode s =
+  let b = Buffer.create (String.length s) in
+  String.iter
+    (function
+      | ('A' .. 'Z' | 'a' .. 'z' | '0' .. '9' | '-' | '_' | '.' | '~') as c ->
+          Buffer.add_char b c
+      | c -> Printf.bprintf b "%%%02X" (Char.code c))
+    s;
+  Buffer.contents b
+
+let form_encode fields =
+  String.concat "&"
+    (List.map (fun (k, v) -> url_encode k ^ "=" ^ url_encode v) fields)
+
+(* What a token endpoint's error body says: OAuth's {"error",
+   "error_description"}, or Google's {"error": {"status", "message"}}. *)
+let refused ~url (r : Gcloud_runtime.raw) =
+  let oauth =
+    match parse_json r.body with
+    | Ok j -> (
+        match (mem "error" j, str j "error_description") with
+        | Some (Jsont.String (e, _)), d ->
+            Some (Some e, Option.value ~default:"" d)
+        | Some (Jsont.Object _ as e), _ ->
+            Some (str e "status", Option.value ~default:"" (str e "message"))
+        | _ -> None)
+    | Error _ -> None
+  in
+  let error, message =
+    match oauth with
+    | Some (e, m) -> (e, m)
+    | None ->
+        let b = String.trim r.body in
+        (None, if String.length b > 200 then String.sub b 0 200 ^ "..." else b)
+  in
+  Refused { url; status = r.status; error; message }
+
+let rec status_of_error : Openapi_runner.error -> int option = function
+  | Api { status; _ } | Status { status; _ } | Unexpected { status; _ } ->
+      Some status
+  | Rate_limited { error; _ } -> status_of_error error
+  | Transport _ | Runtime _ -> None
+
+(* FIPS 180-4, on Int32: native ints have 31 bits under wasm_of_ocaml.
+   Only short strings are hashed here. *)
+let sha256_k =
+  [|
+    0x428a2f98l;
+    0x71374491l;
+    0xb5c0fbcfl;
+    0xe9b5dba5l;
+    0x3956c25bl;
+    0x59f111f1l;
+    0x923f82a4l;
+    0xab1c5ed5l;
+    0xd807aa98l;
+    0x12835b01l;
+    0x243185bel;
+    0x550c7dc3l;
+    0x72be5d74l;
+    0x80deb1fel;
+    0x9bdc06a7l;
+    0xc19bf174l;
+    0xe49b69c1l;
+    0xefbe4786l;
+    0x0fc19dc6l;
+    0x240ca1ccl;
+    0x2de92c6fl;
+    0x4a7484aal;
+    0x5cb0a9dcl;
+    0x76f988dal;
+    0x983e5152l;
+    0xa831c66dl;
+    0xb00327c8l;
+    0xbf597fc7l;
+    0xc6e00bf3l;
+    0xd5a79147l;
+    0x06ca6351l;
+    0x14292967l;
+    0x27b70a85l;
+    0x2e1b2138l;
+    0x4d2c6dfcl;
+    0x53380d13l;
+    0x650a7354l;
+    0x766a0abbl;
+    0x81c2c92el;
+    0x92722c85l;
+    0xa2bfe8a1l;
+    0xa81a664bl;
+    0xc24b8b70l;
+    0xc76c51a3l;
+    0xd192e819l;
+    0xd6990624l;
+    0xf40e3585l;
+    0x106aa070l;
+    0x19a4c116l;
+    0x1e376c08l;
+    0x2748774cl;
+    0x34b0bcb5l;
+    0x391c0cb3l;
+    0x4ed8aa4al;
+    0x5b9cca4fl;
+    0x682e6ff3l;
+    0x748f82eel;
+    0x78a5636fl;
+    0x84c87814l;
+    0x8cc70208l;
+    0x90befffal;
+    0xa4506cebl;
+    0xbef9a3f7l;
+    0xc67178f2l;
+  |]
+
+let sha256 s =
+  let ( +: ) = Int32.add and ( ^: ) = Int32.logxor and ( &: ) = Int32.logand in
+  let shr = Int32.shift_right_logical in
+  let rotr x n = Int32.logor (shr x n) (Int32.shift_left x (32 - n)) in
+  let h =
+    [|
+      0x6a09e667l;
+      0xbb67ae85l;
+      0x3c6ef372l;
+      0xa54ff53al;
+      0x510e527fl;
+      0x9b05688cl;
+      0x1f83d9abl;
+      0x5be0cd19l;
+    |]
+  in
+  let len = String.length s in
+  let padded = (len + 9 + 63) / 64 * 64 in
+  let m = Bytes.make padded '\000' in
+  Bytes.blit_string s 0 m 0 len;
+  Bytes.set m len '\x80';
+  Bytes.set_int64_be m (padded - 8) (Int64.mul (Int64.of_int len) 8L);
+  let w = Array.make 64 0l in
+  for block = 0 to (padded / 64) - 1 do
+    for t = 0 to 15 do
+      w.(t) <- Bytes.get_int32_be m ((block * 64) + (t * 4))
+    done;
+    for t = 16 to 63 do
+      let x = w.(t - 15) and y = w.(t - 2) in
+      let s0 = rotr x 7 ^: rotr x 18 ^: shr x 3
+      and s1 = rotr y 17 ^: rotr y 19 ^: shr y 10 in
+      w.(t) <- w.(t - 16) +: s0 +: w.(t - 7) +: s1
+    done;
+    let a = ref h.(0) and b = ref h.(1) and c = ref h.(2) and d = ref h.(3) in
+    let e = ref h.(4) and f = ref h.(5) and g = ref h.(6) and hh = ref h.(7) in
+    for t = 0 to 63 do
+      let s1 = rotr !e 6 ^: rotr !e 11 ^: rotr !e 25 in
+      let ch = (!e &: !f) ^: (Int32.lognot !e &: !g) in
+      let t1 = !hh +: s1 +: ch +: sha256_k.(t) +: w.(t) in
+      let s0 = rotr !a 2 ^: rotr !a 13 ^: rotr !a 22 in
+      let maj = (!a &: !b) ^: (!a &: !c) ^: (!b &: !c) in
+      let t2 = s0 +: maj in
+      hh := !g;
+      g := !f;
+      f := !e;
+      e := !d +: t1;
+      d := !c;
+      c := !b;
+      b := !a;
+      a := t1 +: t2
+    done;
+    let add i x = h.(i) <- h.(i) +: x in
+    add 0 !a;
+    add 1 !b;
+    add 2 !c;
+    add 3 !d;
+    add 4 !e;
+    add 5 !f;
+    add 6 !g;
+    add 7 !hh
+  done;
+  let out = Bytes.create 32 in
+  Array.iteri (fun i x -> Bytes.set_int32_be out (i * 4) x) h;
+  Bytes.to_string out
+
+(* The OAuth 2.0 flow of installed applications (RFC 8252, with PKCE,
+   RFC 7636): what is pure. The listener (gcloud-auth-consent) and the
+   code exchange (Make) do the I/O. *)
+
+module Consent = struct
+  let authorization_endpoint = "https://accounts.google.com/o/oauth2/v2/auth"
+
+  (* What Google's client files name (the console writes the first two;
+     older files the others): accepted, never used. *)
+  let google_auth_uris =
+    [
+      "https://accounts.google.com/o/oauth2/auth";
+      "https://accounts.google.com/o/oauth2/v2/auth";
+    ]
+
+  let google_token_uris =
+    [
+      "https://oauth2.googleapis.com/token";
+      "https://accounts.google.com/o/oauth2/token";
+      "https://www.googleapis.com/oauth2/v4/token";
+    ]
+
+  type client = {
+    client_id : string;
+    client_secret : string;
+    project_id : string option;
+  }
+
+  let bad m = Error (Invalid_credentials ("OAuth client file: " ^ m))
+
+  let client_of_string ?(trust_urls = false) ?universe_domain
+      ?(getenv = Sys.getenv_opt) s =
+    let expected =
+      normal_universe
+        (match universe_domain with
+        | Some u -> u
+        | None -> (
+            match getenv "GOOGLE_CLOUD_UNIVERSE_DOMAIN" with
+            | Some u when String.trim u <> "" -> u
+            | _ -> default_universe_domain))
+    in
+    match parse_json s with
+    | Error e -> bad ("not JSON: " ^ e)
+    | Ok j -> (
+        match (mem "installed" j, mem "web" j) with
+        | Some (Jsont.Object _ as c), _ -> (
+            let url_ok allowed field =
+              match str c field with
+              | None -> Ok ()
+              | Some u when trust_urls || List.mem (String.trim u) allowed ->
+                  Ok ()
+              | Some u ->
+                  bad
+                    (Printf.sprintf
+                       "installed.%s is %s, not Google's (~trust_urls:true to \
+                        accept the file; Google's endpoints are used anyway)"
+                       field
+                       (Gcloud_runtime.redact_url u))
+            in
+            let universe =
+              normal_universe
+                (Option.value
+                   (str_nonempty c "universe_domain")
+                   ~default:
+                     (Option.value
+                        (str_nonempty j "universe_domain")
+                        ~default:default_universe_domain))
+            in
+            match
+              ( str_nonempty c "client_id",
+                str_nonempty c "client_secret",
+                url_ok google_auth_uris "auth_uri",
+                url_ok google_token_uris "token_uri" )
+            with
+            | None, _, _, _ -> bad "missing member \"installed.client_id\""
+            | _, None, _, _ -> bad "missing member \"installed.client_secret\""
+            | _, _, (Error _ as e), _ | _, _, _, (Error _ as e) -> e
+            | Some _, Some _, Ok (), Ok () when universe <> expected ->
+                bad
+                  (Printf.sprintf
+                     "universe_domain %s, not the expected %s (to accept it: \
+                      ~universe_domain:%S, or GOOGLE_CLOUD_UNIVERSE_DOMAIN=%s)"
+                     universe expected universe universe)
+            | Some _, Some _, Ok (), Ok ()
+              when universe <> default_universe_domain ->
+                Error
+                  (Unsupported
+                     (Printf.sprintf
+                        "user credentials in universe %s (only %s is supported)"
+                        universe default_universe_domain))
+            | Some client_id, Some client_secret, Ok (), Ok () ->
+                Ok
+                  {
+                    client_id;
+                    client_secret;
+                    project_id = str_nonempty c "project_id";
+                  })
+        | None, Some _ ->
+            Error
+              (Unsupported
+                 "OAuth client file: a web application client (\"web\"); the \
+                  consent flow of installed applications needs a Desktop app \
+                  client (\"installed\")")
+        | _ -> bad "no \"installed\" object (not a Desktop app client's file)")
+
+  (* PKCE *)
+
+  let random_bytes ~random n =
+    let s = random n in
+    if String.length s <> n then
+      invalid_arg
+        (Printf.sprintf "Gcloud_auth.Consent: ~random gave %d bytes, not %d"
+           (String.length s) n);
+    s
+
+  (* 32 random bytes: 43 characters of [A-Za-z0-9-_], RFC 7636 4.1's
+     recommendation. *)
+  let verifier ~random = Jwt.base64url (random_bytes ~random 32)
+  let challenge verifier = Jwt.base64url (sha256 verifier)
+
+  type session = {
+    client : client;
+    scopes : string list;
+    port : int;
+    state : string;
+    verifier : string;
+    url : string;
+  }
+
+  let redirect_path = "/"
+
+  let redirect_uri_of_port port =
+    Printf.sprintf "http://127.0.0.1:%d%s" port redirect_path
+
+  let start ~random ?login_hint ?(prompt = []) ?(params = []) ~port ~scopes
+      (client : client) =
+    if port < 1 || port > 65535 then
+      invalid_arg "Gcloud_auth.Consent.start: a port in [1, 65535]";
+    if scopes = [] then invalid_arg "Gcloud_auth.Consent.start: no scope";
+    let state = Jwt.base64url (random_bytes ~random 32) in
+    let verifier = verifier ~random in
+    if String.equal state verifier then
+      invalid_arg
+        "Gcloud_auth.Consent.start: ~random gave the same bytes twice (not a \
+         random source)";
+    let reserved =
+      [
+        "client_id";
+        "redirect_uri";
+        "response_type";
+        "scope";
+        "state";
+        "code_challenge";
+        "code_challenge_method";
+        "access_type";
+      ]
+    in
+    List.iter
+      (fun (k, _) ->
+        if List.mem k reserved then
+          invalid_arg ("Gcloud_auth.Consent.start: ~params sets " ^ k))
+      params;
+    let query =
+      [
+        ("client_id", client.client_id);
+        ("redirect_uri", redirect_uri_of_port port);
+        ("response_type", "code");
+        ("scope", String.concat " " scopes);
+        ("state", state);
+        ("code_challenge", challenge verifier);
+        ("code_challenge_method", "S256");
+        ("access_type", "offline");
+      ]
+      @ (match login_hint with Some h -> [ ("login_hint", h) ] | None -> [])
+      @ (match prompt with
+        | [] -> []
+        | p -> [ ("prompt", String.concat " " p) ])
+      @ params
+    in
+    {
+      client;
+      scopes;
+      port;
+      state;
+      verifier;
+      url = authorization_endpoint ^ "?" ^ form_encode query;
+    }
+
+  let url s = s.url
+  let redirect_uri s = redirect_uri_of_port s.port
+  let port s = s.port
+  let client s = s.client
+  let scopes s = s.scopes
+
+  (* The redirect *)
+
+  type code = { code : string; scope : string option }
+  type outcome = Ignored | Code of code | Failed of error
+
+  let constant_time_equal a b =
+    String.length a = String.length b
+    &&
+    let d = ref 0 in
+    String.iteri (fun i c -> d := !d lor (Char.code c lxor Char.code b.[i])) a;
+    !d = 0
+
+  let pct_decode s =
+    let n = String.length s in
+    let b = Buffer.create n in
+    let hex c =
+      match c with
+      | '0' .. '9' -> Some (Char.code c - 48)
+      | 'a' .. 'f' -> Some (Char.code c - 87)
+      | 'A' .. 'F' -> Some (Char.code c - 55)
+      | _ -> None
+    in
+    let rec go i =
+      if i < n then
+        match s.[i] with
+        | '+' ->
+            Buffer.add_char b ' ';
+            go (i + 1)
+        | '%' when i + 2 < n -> (
+            match (hex s.[i + 1], hex s.[i + 2]) with
+            | Some h, Some l ->
+                Buffer.add_char b (Char.chr ((h * 16) + l));
+                go (i + 3)
+            | _ ->
+                Buffer.add_char b '%';
+                go (i + 1))
+        | c ->
+            Buffer.add_char b c;
+            go (i + 1)
+    in
+    go 0;
+    Buffer.contents b
+
+  (* Text from the redirect's query (attacker-controlled), for an error
+     message: printable ASCII, at most [max] characters. *)
+  let sanitize ?(max = 200) s =
+    let s = if String.length s > max then String.sub s 0 max ^ "..." else s in
+    String.map (fun c -> if c >= ' ' && c <= '~' then c else '?') s
+
+  let page ~status ~reason body =
+    let body =
+      "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>" ^ reason
+      ^ "</title></head><body><p>" ^ body ^ "</p></body></html>\n"
+    in
+    Printf.sprintf
+      "HTTP/1.1 %d %s\r\n\
+       Content-Type: text/html; charset=utf-8\r\n\
+       Content-Length: %d\r\n\
+       Cache-Control: no-store\r\n\
+       Referrer-Policy: no-referrer\r\n\
+       X-Content-Type-Options: nosniff\r\n\
+       Connection: close\r\n\
+       \r\n\
+       %s"
+      status reason (String.length body) body
+
+  let page_ok =
+    page ~status:200 ~reason:"OK"
+      "The authorization was received: you can close this window."
+
+  let page_failed =
+    page ~status:400 ~reason:"Bad Request"
+      "The authorization failed: see the program's messages."
+
+  let page_not_found = page ~status:404 ~reason:"Not Found" "Not found."
+  let page_bad_host = page ~status:400 ~reason:"Bad Request" "Bad request."
+
+  let page_bad_method =
+    page ~status:405 ~reason:"Method Not Allowed" "Method not allowed."
+
+  let page_too_large =
+    page ~status:431 ~reason:"Request Header Fields Too Large" "Too large."
+
+  let max_request = 8192
+  let failed m = (Failed (Invalid_credentials ("consent: " ^ m)), page_failed)
+
+  let handle s head =
+    let lines = String.split_on_char '\n' head in
+    let lines =
+      List.map
+        (fun l ->
+          let n = String.length l in
+          if n > 0 && l.[n - 1] = '\r' then String.sub l 0 (n - 1) else l)
+        lines
+    in
+    let header name =
+      List.find_map
+        (fun l ->
+          match String.index_opt l ':' with
+          | Some i
+            when String.lowercase_ascii (String.trim (String.sub l 0 i)) = name
+            ->
+              Some
+                (String.trim (String.sub l (i + 1) (String.length l - i - 1)))
+          | _ -> None)
+        (match lines with _ :: r -> r | [] -> [])
+    in
+    match lines with
+    | [] -> (Ignored, page_not_found)
+    | request_line :: _ -> (
+        match String.split_on_char ' ' request_line with
+        | [ meth; target; version ]
+          when String.starts_with ~prefix:"HTTP/1." version -> (
+            let path, query =
+              match String.index_opt target '?' with
+              | Some i ->
+                  ( String.sub target 0 i,
+                    String.sub target (i + 1) (String.length target - i - 1) )
+              | None -> (target, "")
+            in
+            let host_ok =
+              match header "host" with
+              | Some h ->
+                  String.lowercase_ascii h
+                  = Printf.sprintf "127.0.0.1:%d" s.port
+              | None -> false
+            in
+            if path <> redirect_path then (Ignored, page_not_found)
+            else if not host_ok then (Ignored, page_bad_host)
+            else if meth <> "GET" then (Ignored, page_bad_method)
+            else
+              let params =
+                List.filter_map
+                  (fun kv ->
+                    if kv = "" then None
+                    else
+                      match String.index_opt kv '=' with
+                      | Some i ->
+                          Some
+                            ( pct_decode (String.sub kv 0 i),
+                              pct_decode
+                                (String.sub kv (i + 1)
+                                   (String.length kv - i - 1)) )
+                      | None -> Some (pct_decode kv, ""))
+                  (String.split_on_char '&' query)
+              in
+              let one k =
+                match List.filter (fun (n, _) -> n = k) params with
+                | [] -> Ok None
+                | [ (_, v) ] -> Ok (Some v)
+                | _ -> Error k
+              in
+              match (one "state", one "code", one "error") with
+              | Error k, _, _ | _, Error k, _ | _, _, Error k ->
+                  failed ("the redirect has several " ^ k ^ " parameters")
+              | Ok None, _, _ -> failed "the redirect has no state"
+              | Ok (Some st), _, _ when not (constant_time_equal st s.state) ->
+                  failed
+                    "the redirect's state is not this session's (a redirect of \
+                     another authorization)"
+              | Ok (Some _), _, Ok (Some e) ->
+                  let description =
+                    match one "error_description" with
+                    | Ok (Some d) -> sanitize d
+                    | _ -> ""
+                  in
+                  ( Failed
+                      (Refused
+                         {
+                           url = authorization_endpoint;
+                           status = 302;
+                           error = Some (sanitize ~max:64 e);
+                           message =
+                             (if description <> "" then description
+                              else "the authorization was not granted");
+                         }),
+                    page_failed )
+              | Ok (Some _), Ok (Some code), Ok None when code <> "" ->
+                  let scope =
+                    match one "scope" with Ok v -> v | Error _ -> None
+                  in
+                  (Code { code; scope }, page_ok)
+              | Ok (Some _), _, Ok None -> failed "the redirect has no code")
+        | _ -> (Ignored, page_bad_method))
+
+  type grant = {
+    user : File.authorized_user;
+    token : token;
+    granted_scopes : string list;
+  }
+end
+
 module type S = sig
   type 'a io
 
@@ -813,6 +1390,16 @@ module type S = sig
 
   val authorized_user_id_token : http -> File.authorized_user -> provider
 
+  val exchange_code :
+    http -> Consent.session -> Consent.code -> (Consent.grant, error) result io
+
+  val of_grant :
+    http ->
+    ?quota_project:string ->
+    ?describe:string ->
+    Consent.grant ->
+    credentials
+
   val external_authorized_user :
     http ->
     ?trust_urls:bool ->
@@ -824,6 +1411,7 @@ module type S = sig
     http ->
     signer:Jwt.signer ->
     ?scopes:string list ->
+    ?subject:string ->
     File.service_account ->
     provider
 
@@ -897,6 +1485,7 @@ module type S = sig
     ?lifetime:int ->
     ?scopes:string list ->
     ?universe_domain:string ->
+    ?subject:string ->
     string ->
     provider
 
@@ -940,6 +1529,7 @@ module type S = sig
     ?scopes:string list ->
     ?quota_project:string ->
     ?describe:string ->
+    ?subject:string ->
     File.t ->
     (credentials, error) result
 
@@ -954,52 +1544,10 @@ module type S = sig
     ?signer_of_pem:(string -> (Jwt.signer, string) result) ->
     ?scopes:string list ->
     ?quota_project:string ->
+    ?subject:string ->
     unit ->
     (credentials, error) result io
 end
-
-let url_encode s =
-  let b = Buffer.create (String.length s) in
-  String.iter
-    (function
-      | ('A' .. 'Z' | 'a' .. 'z' | '0' .. '9' | '-' | '_' | '.' | '~') as c ->
-          Buffer.add_char b c
-      | c -> Printf.bprintf b "%%%02X" (Char.code c))
-    s;
-  Buffer.contents b
-
-let form_encode fields =
-  String.concat "&"
-    (List.map (fun (k, v) -> url_encode k ^ "=" ^ url_encode v) fields)
-
-(* What a token endpoint's error body says: OAuth's {"error",
-   "error_description"}, or Google's {"error": {"status", "message"}}. *)
-let refused ~url (r : Gcloud_runtime.raw) =
-  let oauth =
-    match parse_json r.body with
-    | Ok j -> (
-        match (mem "error" j, str j "error_description") with
-        | Some (Jsont.String (e, _)), d ->
-            Some (Some e, Option.value ~default:"" d)
-        | Some (Jsont.Object _ as e), _ ->
-            Some (str e "status", Option.value ~default:"" (str e "message"))
-        | _ -> None)
-    | Error _ -> None
-  in
-  let error, message =
-    match oauth with
-    | Some (e, m) -> (e, m)
-    | None ->
-        let b = String.trim r.body in
-        (None, if String.length b > 200 then String.sub b 0 200 ^ "..." else b)
-  in
-  Refused { url; status = r.status; error; message }
-
-let rec status_of_error : Openapi_runner.error -> int option = function
-  | Api { status; _ } | Status { status; _ } | Unexpected { status; _ } ->
-      Some status
-  | Rate_limited { error; _ } -> status_of_error error
-  | Transport _ | Runtime _ -> None
 
 module Make (Io : IO) = struct
   type 'a io = 'a Io.t
@@ -1327,20 +1875,89 @@ module Make (Io : IO) = struct
         | Some token -> Ok { token; expiry = Jwt.expiry token }
         | None -> Error "no id_token in the response (no openid scope)")
 
-  let service_account http ~signer ?(scopes = [ cloud_platform_scope ])
-      (f : File.service_account) () =
-    let iat = Float.round (http.now ()) in
-    let claims =
-      jobj
+  (* The authorization code grant of the consent flow (Consent), at
+     Google's token endpoint whatever the client file names (as the
+     refresh grant of authorized_user, which then renews the token). *)
+  let exchange_code http (s : Consent.session) (c : Consent.code) =
+    let url = oauth_token_url in
+    let client = Consent.client s in
+    let* r =
+      post_form http url
         [
-          ("iss", jstr f.client_email);
-          ("scope", jstr (String.concat " " scopes));
-          (* Not [token_uri]: the Python library's constant. *)
-          ("aud", jstr oauth_token_url);
-          ("iat", Jsont.Json.number iat);
-          ("exp", Jsont.Json.number (iat +. 3600.));
+          ("grant_type", "authorization_code");
+          ("code", c.Consent.code);
+          ("client_id", client.client_id);
+          ("client_secret", client.client_secret);
+          ("redirect_uri", Consent.redirect_uri s);
+          ("code_verifier", s.Consent.verifier);
         ]
     in
+    return
+      (answer ~url
+         (fun j ->
+           match (oauth_token http j, str_nonempty j "refresh_token") with
+           | Error m, _ -> Error m
+           | Ok _, None ->
+               Error
+                 "no refresh_token in the response (the grant gives an access \
+                  token only)"
+           | Ok token, Some refresh_token ->
+               let granted =
+                 match str j "scope" with
+                 | Some s ->
+                     List.filter (( <> ) "") (String.split_on_char ' ' s)
+                 | None -> (
+                     match c.Consent.scope with
+                     | Some s ->
+                         List.filter (( <> ) "") (String.split_on_char ' ' s)
+                     | None -> [])
+               in
+               Ok
+                 {
+                   Consent.user =
+                     {
+                       File.client_id = client.client_id;
+                       client_secret = client.client_secret;
+                       refresh_token;
+                       quota_project_id = None;
+                       universe_domain = None;
+                     };
+                   token;
+                   granted_scopes = granted;
+                 })
+         r)
+
+  (* The grant's access token first, then the refresh grant. *)
+  let of_grant http ?quota_project ?(describe = "user credentials (consent)")
+      (g : Consent.grant) =
+    let first = ref (Some g.token) in
+    let refresh = authorized_user http g.user in
+    credentials ?quota_project ~now:http.now ~describe (fun () ->
+        match !first with
+        | Some t ->
+            first := None;
+            return (Ok t)
+        | None -> refresh ())
+
+  (* The claims of a JWT grant; [sub]: the user of a domain-wide
+     delegation (google-auth service_account.py, impersonated_credentials.py
+     with a subject). *)
+  let grant_claims ~iss ~scopes ?subject iat =
+    jobj
+      ([
+         ("iss", jstr iss);
+         ("scope", jstr (String.concat " " scopes));
+         (* Not [token_uri]: the Python library's constant. *)
+         ("aud", jstr oauth_token_url);
+         ("iat", Jsont.Json.number iat);
+         ("exp", Jsont.Json.number (iat +. 3600.));
+       ]
+      @ match subject with Some s -> [ ("sub", jstr s) ] | None -> [])
+
+  let service_account http ~signer ?(scopes = [ cloud_platform_scope ]) ?subject
+      (f : File.service_account) () =
+    let iat = Float.round (http.now ()) in
+    let claims = grant_claims ~iss:f.client_email ~scopes ?subject iat in
     match
       Jwt.encode signer ~header:(Jwt.header ?kid:f.private_key_id ()) ~claims
     with
@@ -1556,28 +2173,73 @@ module Make (Io : IO) = struct
         | Ok (_, r) -> return (answer ~url decode r))
     | Ok (_, r) -> return (answer ~url decode r)
 
+  let delegated http ~source ~delegates ~scopes ~universe_domain ~subject email
+      =
+    if normal_universe universe_domain <> default_universe_domain then
+      return
+        (Error
+           (Unsupported
+              (Printf.sprintf
+                 "domain-wide delegation in universe %s (only %s is supported)"
+                 universe_domain default_universe_domain)))
+    else
+      let url = iam_credentials_url ~universe:universe_domain email "signJwt" in
+      let iat = Float.round (http.now ()) in
+      let body =
+        jobj
+          ((if delegates = [] then []
+            else [ ("delegates", Jsont.Json.list (List.map jstr delegates)) ])
+          @ [
+              ( "payload",
+                jstr
+                  (json_to_string
+                     (grant_claims ~iss:email ~scopes ~subject iat)) );
+            ])
+      in
+      let* signed =
+        iam_call http ~source url body (fun j ->
+            match str_nonempty j "signedJwt" with
+            | Some jwt -> Ok jwt
+            | None -> Error "no signedJwt in the response")
+      in
+      match signed with
+      | Error e -> return (Error e)
+      | Ok assertion ->
+          let url = oauth_token_url in
+          let* r =
+            post_form http url
+              [ ("grant_type", jwt_bearer_grant); ("assertion", assertion) ]
+          in
+          return (answer ~url (oauth_token http) r)
+
   let impersonated http ~source ?(delegates = []) ?(lifetime = 3600)
       ?(scopes = [ cloud_platform_scope ])
-      ?(universe_domain = default_universe_domain) email () =
-    let url =
-      iam_credentials_url ~universe:universe_domain email "generateAccessToken"
-    in
-    let body =
-      jobj
-        ((if delegates = [] then []
-          else [ ("delegates", Jsont.Json.list (List.map jstr delegates)) ])
-        @ [
-            ("scope", Jsont.Json.list (List.map jstr scopes));
-            ("lifetime", jstr (Printf.sprintf "%ds" lifetime));
-          ])
-    in
-    iam_call http ~source url body (fun j ->
-        match (str_nonempty j "accessToken", str j "expireTime") with
-        | Some token, Some e -> (
-            match parse_rfc3339 e with
-            | Some expiry -> Ok { token; expiry = Some expiry }
-            | None -> Error ("bad expireTime " ^ e))
-        | _ -> Error "no accessToken and expireTime in the response")
+      ?(universe_domain = default_universe_domain) ?subject email () =
+    match subject with
+    | Some subject ->
+        delegated http ~source ~delegates ~scopes ~universe_domain ~subject
+          email
+    | None ->
+        let url =
+          iam_credentials_url ~universe:universe_domain email
+            "generateAccessToken"
+        in
+        let body =
+          jobj
+            ((if delegates = [] then []
+              else [ ("delegates", Jsont.Json.list (List.map jstr delegates)) ])
+            @ [
+                ("scope", Jsont.Json.list (List.map jstr scopes));
+                ("lifetime", jstr (Printf.sprintf "%ds" lifetime));
+              ])
+        in
+        iam_call http ~source url body (fun j ->
+            match (str_nonempty j "accessToken", str j "expireTime") with
+            | Some token, Some e -> (
+                match parse_rfc3339 e with
+                | Some expiry -> Ok { token; expiry = Some expiry }
+                | None -> Error ("bad expireTime " ^ e))
+            | _ -> Error "no accessToken and expireTime in the response")
 
   let impersonated_id_token http ~source ?(delegates = [])
       ?(include_email = false) ?(universe_domain = default_universe_domain)
@@ -1783,9 +2445,21 @@ module Make (Io : IO) = struct
     | Some p -> Some p
     | None -> nonempty getenv "GCLOUD_PROJECT"
 
+  let no_delegation (file : File.t) =
+    Error
+      (Unsupported
+         (Printf.sprintf
+            "~subject (domain-wide delegation) with %s credentials: it needs a \
+             service account (a key, or impersonation: \
+             impersonated_service_account, or impersonated ~subject)"
+            (File.kind file)))
+
   let rec provider_of_file http ~trust_urls ~universe_domain ~getenv ~read_file
-      ~signer_of_pem ~scopes (file : File.t) =
+      ~signer_of_pem ~scopes ?subject (file : File.t) =
     match file with
+    | (Authorized_user _ | External_account _ | External_authorized_user _)
+      when subject <> None ->
+        no_delegation file
     | Authorized_user u -> Ok (authorized_user http u, u.universe_domain)
     | Service_account k -> (
         match signer_of_pem with
@@ -1805,13 +2479,19 @@ module Make (Io : IO) = struct
                   Option.value k.universe_domain
                     ~default:default_universe_domain
                 in
-                if universe <> default_universe_domain then
+                if universe <> default_universe_domain && subject <> None then
+                  Error
+                    (Unsupported
+                       ("domain-wide delegation in universe " ^ universe
+                      ^ " (only googleapis.com is supported)"))
+                else if universe <> default_universe_domain then
                   Ok
                     ( self_signed_jwt ~now:http.now ~signer (`Scopes scopes) k,
                       k.universe_domain )
                 else
-                  Ok (service_account http ~signer ~scopes k, k.universe_domain)
-            ))
+                  Ok
+                    ( service_account http ~signer ~scopes ?subject k,
+                      k.universe_domain )))
     | Impersonated i -> (
         match
           provider_of_file http ~trust_urls ~universe_domain ~getenv ~read_file
@@ -1835,7 +2515,7 @@ module Make (Io : IO) = struct
                 let scopes = Option.value i.scopes ~default:scopes in
                 Ok
                   ( impersonated http ~source ~delegates:i.delegates ~scopes
-                      ?universe_domain:u email,
+                      ?universe_domain:u ?subject email,
                     u )))
     | External_account e ->
         Ok
@@ -1864,13 +2544,13 @@ module Make (Io : IO) = struct
 
   let of_file http ?(trust_urls = false) ?universe_domain
       ?(getenv = Sys.getenv_opt) ?(read_file = read_file_default) ?signer_of_pem
-      ?(scopes = [ cloud_platform_scope ]) ?quota_project ?describe
+      ?(scopes = [ cloud_platform_scope ]) ?quota_project ?describe ?subject
       (file : File.t) =
     let universe_domain = expected_universe ?universe_domain getenv in
     match
       Result.bind (checked ~trust_urls ~universe_domain file) (fun () ->
           provider_of_file http ~trust_urls ~universe_domain ~getenv ~read_file
-            ~signer_of_pem ~scopes file)
+            ~signer_of_pem ~scopes ?subject file)
     with
     | Error e -> Error e
     | Ok (provider, universe_domain) ->
@@ -1896,7 +2576,7 @@ module Make (Io : IO) = struct
 
   let default http ?trust_urls ?universe_domain ?(getenv = Sys.getenv_opt)
       ?(read_file = read_file_default) ?(file_exists = Sys.file_exists) ?windows
-      ?signer_of_pem ?scopes ?quota_project () =
+      ?signer_of_pem ?scopes ?quota_project ?subject () =
     let from_file ~what path =
       match read_file path with
       | Error m -> return (Error (Invalid_credentials (what ^ ": " ^ m)))
@@ -1907,7 +2587,8 @@ module Make (Io : IO) = struct
               let describe = Printf.sprintf "%s (%s)" (File.kind file) path in
               return
                 (of_file http ?trust_urls ?universe_domain ~getenv ~read_file
-                   ?signer_of_pem ?scopes ?quota_project ~describe file))
+                   ?subject ?signer_of_pem ?scopes ?quota_project ~describe file)
+          )
     in
     let source =
       match adc_source ~getenv ~file_exists ?windows () with
@@ -1930,6 +2611,14 @@ module Make (Io : IO) = struct
             else
               let project = gcloud_project ~getenv ~read_file ?windows () in
               return (Ok { c with project_id = (fun () -> return project) }))
+    | Metadata_server when subject <> None ->
+        (* Python's compute_engine credentials have no subject either. *)
+        return
+          (Error
+             (Unsupported
+                "~subject (domain-wide delegation) with the metadata server's \
+                 credentials: impersonate the attached service account \
+                 (impersonated ~subject, which signs with signJwt)"))
     | Metadata_server ->
         let* on_gce = Metadata.detect http ~getenv ~read_file () in
         if not on_gce then

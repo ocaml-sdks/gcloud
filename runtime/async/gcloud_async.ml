@@ -81,10 +81,10 @@ module Client = struct
 
   let default ?base_url ?timeout ?retry ?log ?user_agent ?cache ?allow_http
       ?trust_urls ?universe_domain ?scopes ?quota_project ?project ?location
-      ?signer_of_pem () =
+      ?signer_of_pem ?subject () =
     Deferred.map
       (Auth.default (http ?log ?user_agent ()) ?trust_urls ?universe_domain
-         ?scopes ?quota_project ?signer_of_pem ())
+         ?scopes ?quota_project ?signer_of_pem ?subject ())
       ~f:(function
         | Ok c ->
             of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache

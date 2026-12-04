@@ -63,6 +63,7 @@ module Client : sig
     ?project:string ->
     ?location:string ->
     ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->
+    ?subject:string ->
     unit ->
     t Async_kernel.Deferred.t
   (** As [Gcloud_lwt.Client.default]. *)

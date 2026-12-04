@@ -1468,25 +1468,28 @@ module Make (R : RUNNER) = struct
            ~body:(V1.Batch_write_request.make ~writes:raws ())
            ())
     in
-    let status i =
-      match List.nth_opt r.status i with
-      | Some (s : V1.Status.t) when s.code <> 0 ->
-          Some
-            (G.of_status (Jsont.Json.encode V1.Status.jsont s |> Result.get_ok))
-      | _ -> None
-    in
-    of_result
-      (all_ok
-         (List.mapi
-            (fun i _ ->
-              match status i with
-              | Some e -> Ok (Error e)
-              | None -> (
-                  match List.nth_opt r.write_results i with
-                  | Some w -> Result.map Result.ok (write_result w)
-                  | None ->
-                      Ok (Ok { update_time = None; transform_results = [] })))
-            writes))
+    (* One status and one result per write (the i-th for the i-th write),
+       or the answer is not read: a write without either is not a success. *)
+    let n = List.length writes in
+    if List.length r.status <> n || List.length r.write_results <> n then
+      R.fail
+        (unexpected
+           (Printf.sprintf
+              "batch_write: %d writes, %d statuses and %d results answered" n
+              (List.length r.status)
+              (List.length r.write_results)))
+    else
+      of_result
+        (all_ok
+           (List.map2
+              (fun (s : V1.Status.t) w ->
+                if s.code <> 0 then
+                  Ok
+                    (Error
+                       (G.of_status
+                          (Jsont.Json.encode V1.Status.jsont s |> Result.get_ok)))
+                else Result.map Result.ok (write_result w))
+              r.status r.write_results))
 
   (* Queries *)
 

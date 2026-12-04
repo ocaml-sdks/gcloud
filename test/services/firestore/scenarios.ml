@@ -34,6 +34,12 @@ module Make (R : RUNNER) = struct
   let fp = Fs.Field_path.of_string
   let v = Format.asprintf "%a" Fs.pp_value
 
+  let rec iter f = function
+    | [] -> R.return ()
+    | x :: rest ->
+        let* () = f x in
+        iter f rest
+
   let attempt f =
     R.catch
       (fun () -> R.bind (f ()) (fun v -> R.return (Ok v)))
@@ -733,6 +739,35 @@ module Make (R : RUNNER) = struct
                   Printf.sprintf "%d %s" e.code
                     (Option.value ~default:"-" e.status))
             rs));
+    (* Review 4, 5: an answer without one status and one result per write
+       is not read as successes. *)
+    let* () =
+      iter
+        (fun (what, body) ->
+          Fake.fault fake "batchWrite" (Respond (Fake_api.json body));
+          let* r =
+            attempt (fun () ->
+                R.batch_write c db
+                  [
+                    Fs.Write.set (Fs.doc users "h1") [];
+                    Fs.Write.set (Fs.doc users "h2") [];
+                  ])
+          in
+          pr "batch_write, %s: %s" what
+            (match r with
+            | Ok l -> Printf.sprintf "%d answers" (List.length l)
+            | Error _ -> describe r);
+          R.return ())
+        [
+          ( "one result, one status",
+            {|{"writeResults":[{"updateTime":"2024-01-01T00:00:00Z"}],"status":[{}]}|}
+          );
+          ("nothing", {|{}|});
+          ( "results but no status",
+            {|{"writeResults":[{"updateTime":"2024-01-01T00:00:00Z"},{"updateTime":"2024-01-01T00:00:00Z"}]}|}
+          );
+        ]
+    in
     let* r =
       attempt (fun () ->
           R.commit c db

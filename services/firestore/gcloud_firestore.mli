@@ -592,7 +592,8 @@ module type S = sig
     (write_result, Gcloud_runtime.api_error) result list io
   (** Not atomically ([batchWrite]): each write succeeds or fails on its
       own, in any order; a result per write. A document may be written once
-      per call. *)
+      per call. Fails (an unexpected response) unless the answer has one
+      status and one result per write. *)
 
   (** {1 Queries} *)
 

@@ -112,6 +112,9 @@ commit after a 429 (retried): ok
 atomic commit: NOT_FOUND; carol's age 25
 commit: 2 results
 batch_write: 409 ALREADY_EXISTS, ok, 404 NOT_FOUND
+batch_write, one result, one status: HTTP 200, unexpected response: batch_write: 2 writes, 1 statuses and 1 results answered
+batch_write, nothing: HTTP 200, unexpected response: batch_write: 2 writes, 0 statuses and 0 results answered
+batch_write, results but no status: HTTP 200, unexpected response: batch_write: 2 writes, 0 statuses and 2 results answered
 commit to another database: Invalid_argument: Gcloud_firestore: commit: u/x is not in database projects/p/databases/(default)
 == transactions
 no conflict: read 100
@@ -169,4 +172,4 @@ Tx.delete: absent
 cancelled: the fiber cancelled (Fiber.first)
   begin tx16 (pessimistic)
   rollback tx16
-requests: 235
+requests: 238

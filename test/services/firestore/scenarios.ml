@@ -80,7 +80,11 @@ module Make (R : RUNNER) = struct
 
   let main server =
     let fake = Fake.create () in
-    Fake_api.set_handler server (Fake.handle fake);
+    (* The targets as the fake receives them, as the backend sent them. *)
+    let targets = ref [] in
+    Fake_api.set_handler server (fun r ->
+        targets := r.Fake_api.target :: !targets;
+        Fake.handle fake r);
     let c = R.client ~base_url:(Fake_api.base_url server) in
     pr "== references";
     let* db = R.database c in
@@ -351,6 +355,95 @@ module Make (R : RUNNER) = struct
     pr "id with a slash: %s" (describe r);
     let* r = attempt (fun () -> R.get c (Fs.doc users "__x__")) in
     pr "reserved id: %s" (describe r);
+    (* The generated operations, used directly, encode names as the layer
+       does (Gcloud_runtime.path_strict): written by the layer, read by
+       them; the target as received. *)
+    pr "== special ids, through the generated operations";
+    let module D = Gcloud_firestore_v1.Projects.Databases.Documents in
+    let gen = Fs.collection db "gen ids" in
+    let last_target () =
+      match !targets with t :: _ -> t | [] -> "(no request)"
+    in
+    let* () =
+      iter
+        (fun id ->
+          let d = Fs.doc gen id in
+          let* _ = R.set c d [ ("id", String id) ] in
+          let* r =
+            attempt (fun () -> R.run_op c (D.get ~name:(Fs.doc_name d) ()))
+          in
+          pr "%S: %s -> %s" id (last_target ())
+            (match r with
+            | Ok (x : Gcloud_firestore_v1.Document.t) ->
+                if x.name = Fs.doc_name d then "the document" else x.name
+            | Error _ -> describe r);
+          R.return ())
+        (ids
+        @ [
+            "x:runQuery";
+            "@!$&'()*,;=";
+            "[b]{c}`|^\"<>\\";
+            "%2F";
+            "a%2Bb";
+            "...";
+          ])
+    in
+    let parent = Fs.doc_name (Fs.doc odd "x:commit") in
+    let* r =
+      attempt (fun () ->
+          R.run_op c
+            (D.run_query ~parent
+               ~body:
+                 (Gcloud_firestore_v1.Run_query_request.make
+                    ~structured_query:
+                      (Fs.Query.to_raw
+                         (Fs.Query.collection
+                            (Fs.subcollection (Fs.doc odd "x:commit") "sub")))
+                    ())
+               ()))
+    in
+    pr "run_query under x:commit: %s -> %s" (last_target ())
+      (match r with
+      | Ok l ->
+          string_of_int
+            (List.length
+               (List.filter
+                  (fun (x : Gcloud_firestore_v1.Run_query_response.t) ->
+                    x.document <> None)
+                  l))
+      | Error _ -> describe r);
+    let* r =
+      attempt (fun () -> R.run_op c (D.list ~parent ~collection_id:"sub" ()))
+    in
+    pr "list under x:commit: %s -> %s" (last_target ())
+      (match r with
+      | Ok p -> string_of_int (List.length p.items)
+      | Error _ -> describe r);
+    let* r =
+      attempt (fun () ->
+          R.run_op c
+            (D.list_collection_ids ~parent
+               ~body:(Gcloud_firestore_v1.List_collection_ids_request.make ())
+               ()))
+    in
+    pr "list_collection_ids under x:commit: %s -> %s" (last_target ())
+      (match r with Ok p -> String.concat "," p.items | Error _ -> describe r);
+    (* Deleted, so that the lists below are as before. *)
+    let* gen_docs = R.run_query c (Fs.Query.collection gen) in
+    let* _ =
+      R.batch_write c db
+        (List.map (fun (d : Fs.document) -> Fs.Write.delete d.doc) gen_docs)
+    in
+    List.iter
+      (fun name ->
+        pr "get %s: %s" name
+          (match D.get ~name () with
+          | op -> op.G.path
+          | exception Invalid_argument m -> "Invalid_argument: " ^ m))
+      [
+        Fs.database_name db ^ "/documents/c/..";
+        Fs.database_name db ^ "/documents/./x";
+      ];
     pr "== get_all, read times";
     let* l = R.get_all c [ bob; Fs.doc users "nobody"; alice; bob ] in
     pr "%s"

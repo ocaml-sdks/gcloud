@@ -3,9 +3,9 @@ projects/p/databases/(default)
 projects/p/databases/other-db
 database Bad_Id: Invalid_argument: Gcloud_firestore: "Bad_Id" is not a database id ((default), or 4 to 63 of a-z, 0-9 and -, from a letter, not ending with -)
 projects/p/databases/(default)/documents/users/alice | users/alice/posts | users/alice/posts/p1
-project "my-project-1": /v1/projects/my-project-1/databases/(default)/documents/c | /v1/projects/my-project-1/databases/db-1/documents/c
-project "example.com:my-project": /v1/projects/example.com:my-project/databases/(default)/documents/c | /v1/projects/example.com:my-project/databases/db-1/documents/c
-project "123456789012": /v1/projects/123456789012/databases/(default)/documents/c | /v1/projects/123456789012/databases/db-1/documents/c
+project "my-project-1": /v1/projects/my-project-1/databases/%28default%29/documents/c | /v1/projects/my-project-1/databases/db-1/documents/c
+project "example.com:my-project": /v1/projects/example.com%3Amy-project/databases/%28default%29/documents/c | /v1/projects/example.com%3Amy-project/databases/db-1/documents/c
+project "123456789012": /v1/projects/123456789012/databases/%28default%29/documents/c | /v1/projects/123456789012/databases/db-1/documents/c
 project "a?b": Gcloud_firestore: "a?b" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
 project "a#b": Gcloud_firestore: "a#b" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
 project "a%2Fb": Gcloud_firestore: "a%2Fb" is not a project id (a-z, 0-9 and -, not at either end, possibly after a domain and :)
@@ -51,6 +51,26 @@ counted: 8
 query under x:commit: 1
 id with a slash: Invalid_argument: Gcloud_firestore: "a/b" is not a collection or document id: has a /
 reserved id: Invalid_argument: Gcloud_firestore: "__x__" is not a collection or document id: reserved (__.*__)
+== special ids, through the generated operations
+"pl+us": /v1/projects/p/databases/%28default%29/documents/gen%20ids/pl%2Bus -> the document
+"x:commit": /v1/projects/p/databases/%28default%29/documents/gen%20ids/x%3Acommit -> the document
+"sp ace": /v1/projects/p/databases/%28default%29/documents/gen%20ids/sp%20ace -> the document
+"(par)": /v1/projects/p/databases/%28default%29/documents/gen%20ids/%28par%29 -> the document
+"a=b&c": /v1/projects/p/databases/%28default%29/documents/gen%20ids/a%3Db%26c -> the document
+"%41": /v1/projects/p/databases/%28default%29/documents/gen%20ids/%2541 -> the document
+"\195\169t\195\169": /v1/projects/p/databases/%28default%29/documents/gen%20ids/%C3%A9t%C3%A9 -> the document
+"q?x#y": /v1/projects/p/databases/%28default%29/documents/gen%20ids/q%3Fx%23y -> the document
+"x:runQuery": /v1/projects/p/databases/%28default%29/documents/gen%20ids/x%3ArunQuery -> the document
+"@!$&'()*,;=": /v1/projects/p/databases/%28default%29/documents/gen%20ids/%40%21%24%26%27%28%29%2A%2C%3B%3D -> the document
+"[b]{c}`|^\"<>\\": /v1/projects/p/databases/%28default%29/documents/gen%20ids/%5Bb%5D%7Bc%7D%60%7C%5E%22%3C%3E%5C -> the document
+"%2F": /v1/projects/p/databases/%28default%29/documents/gen%20ids/%252F -> the document
+"a%2Bb": /v1/projects/p/databases/%28default%29/documents/gen%20ids/a%252Bb -> the document
+"...": /v1/projects/p/databases/%28default%29/documents/gen%20ids/... -> the document
+run_query under x:commit: /v1/projects/p/databases/%28default%29/documents/odd%20ids/x%3Acommit:runQuery -> 1
+list under x:commit: /v1/projects/p/databases/%28default%29/documents/odd%20ids/x%3Acommit/sub -> 1
+list_collection_ids under x:commit: /v1/projects/p/databases/%28default%29/documents/odd%20ids/x%3Acommit:listCollectionIds -> sub
+get projects/p/databases/(default)/documents/c/..: Invalid_argument: Openapi_runtime.path_strict: ".." is not a valid path segment
+get projects/p/databases/(default)/documents/./x: Invalid_argument: Openapi_runtime.path_strict: "." is not a valid path segment
 == get_all, read times
 bob:found, nobody:absent, alice:found, bob:found
 two databases: Invalid_argument: Gcloud_firestore: get_all: u/x is not in database projects/p/databases/(default)
@@ -171,4 +191,4 @@ after a read-only transaction: Tx.run_query Invalid_argument: Gcloud_firestore.T
 cancelled: the fiber cancelled (Fiber.first)
   begin tx18 (pessimistic)
   rollback tx18
-requests: 243
+requests: 276

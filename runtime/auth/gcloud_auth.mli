@@ -168,6 +168,12 @@ module File : sig
   val impersonation_target : string -> string option
   (** The service account of an impersonation URL
       ([.../serviceAccounts/EMAIL:generateAccessToken]). *)
+
+  val authorized_user_to_string : authorized_user -> string
+  (** The JSON of an [authorized_user] file, which {!of_string} reads back
+      (e.g. what {!Consent} obtained, to save: [Gcloud_auth_consent.save]
+      writes it readable by its owner only). It holds the client secret and
+      the refresh token. *)
 end
 
 (** {1:untrusted Untrusted files}
@@ -306,6 +312,154 @@ val parse_rfc3339 : string -> float option
 (** [2026-12-01T16:00:00Z], with optional fractional seconds and offset, in
     seconds since the epoch. *)
 
+val sha256 : string -> string
+(** SHA-256 (FIPS 180-4) of a string: 32 raw bytes (PKCE's challenge; the
+    Storage layer's signed URLs). *)
+
+(** {1:consent User consent (installed applications)}
+
+    The OAuth 2.0 flow of a command-line or desktop program obtaining a
+    user's consent with its own OAuth client (a Desktop app client of the
+    Cloud console, whose [client_secret_*.json] file {!Consent.client_of_string}
+    reads), as Google documents it for desktop applications
+    (developers.google.com/identity/protocols/oauth2/native-app, 2026-11-19):
+    the authorization code flow with PKCE (S256) and a loopback redirect to
+    [http://127.0.0.1:PORT/], the port chosen by the system (RFC 8252, 7.3
+    and 8.3; custom schemes and the out-of-band copy and paste are no longer
+    supported for desktop clients).
+
+    What is pure is here: the client file, the session (its [state], PKCE
+    verifier and authorization URL) and what to answer each request
+    reaching the loopback listener ({!Consent.handle}). The listener and the
+    randomness ([gcloud-auth-consent], natively), and the code exchange
+    ({!S.exchange_code}, over a runner) do the I/O. The library never opens
+    a browser: the URL goes to the caller. *)
+
+module Consent : sig
+  val authorization_endpoint : string
+  (** [https://accounts.google.com/o/oauth2/v2/auth]. *)
+
+  type client = {
+    client_id : string;
+    client_secret : string;
+        (** Never printed by this library (an installed application's is
+            not confidential, but it identifies the application). *)
+    project_id : string option;
+        (** The project of the OAuth client: not a quota project. *)
+  }
+
+  val client_of_string :
+    ?trust_urls:bool ->
+    ?universe_domain:string ->
+    ?getenv:(string -> string option) ->
+    string ->
+    (client, error) result
+  (** A Desktop app client's file ([{"installed": {...}}]), an untrusted
+      input like a credential file ({{!untrusted}untrusted files}). Its
+      [auth_uri] and [token_uri] are never used: the flow goes to
+      {!authorization_endpoint} and {!Gcloud_auth.oauth_token_url}, where
+      the refresh of the {!File.authorized_user} credentials it gives goes
+      too. A file naming other URLs than Google's
+      ([https://accounts.google.com/o/oauth2/auth] or [.../v2/auth];
+      [https://oauth2.googleapis.com/token],
+      [https://accounts.google.com/o/oauth2/token],
+      [https://www.googleapis.com/oauth2/v4/token]) is refused
+      ([Invalid_credentials], the URL redacted) unless [trust_urls]
+      (default [false]: then they are accepted, and still not used). A
+      [universe_domain] other than the caller's ([universe_domain], else
+      [GOOGLE_CLOUD_UNIVERSE_DOMAIN], else [googleapis.com]) is refused as
+      {!check_universe} refuses credential files; any other than
+      [googleapis.com] is {!Unsupported} (user credentials, as
+      {!S.authorized_user}). A web application client (["web"]) is
+      {!Unsupported}. *)
+
+  val verifier : random:(int -> string) -> string
+  (** A PKCE code verifier: 32 bytes of [random] in base64url, 43
+      characters of [[A-Za-z0-9_-]] (RFC 7636 4.1's recommendation, and
+      Go's [oauth2.GenerateVerifier]). [random n] must give [n] bytes from
+      a cryptographically secure generator
+      ([Gcloud_auth_consent.random]); [Invalid_argument] if it gives
+      another number of bytes. *)
+
+  val challenge : string -> string
+  (** Its S256 challenge: base64url (unpadded) of its SHA-256. *)
+
+  type session
+  (** One authorization: the client, the scopes, the listener's port, a
+      [state] and a PKCE verifier (each from 32 bytes of [random]). *)
+
+  val start :
+    random:(int -> string) ->
+    ?login_hint:string ->
+    ?prompt:string list ->
+    ?params:(string * string) list ->
+    port:int ->
+    scopes:string list ->
+    client ->
+    session
+  (** A session whose redirect URI is [http://127.0.0.1:PORT/] ([port]: the
+      loopback listener's). [login_hint]: the account to propose;
+      [prompt]: e.g. [["consent"]], [["select_account"]]; [params]: other
+      parameters of the authorization URL (not those {!start} sets:
+      [Invalid_argument]). [Invalid_argument] without scopes, for a port
+      outside \[1, 65535\], or when [random] gives the same bytes twice. *)
+
+  val url : session -> string
+  (** The authorization URL, for the user's browser: [client_id],
+      [redirect_uri], [response_type=code], [scope], [state],
+      [code_challenge], [code_challenge_method=S256], [access_type=offline]
+      (Google's pages disagree on whether installed applications get a
+      refresh token without it; google-auth-oauthlib always sends it),
+      then [login_hint], [prompt], [params]. Give it to the user; opening a
+      browser is the caller's choice. *)
+
+  val redirect_uri : session -> string
+  val port : session -> int
+  val client : session -> client
+  val scopes : session -> string list
+
+  type code
+  (** An authorization code from the redirect: no printer (it is a secret
+      until exchanged). *)
+
+  type outcome =
+    | Ignored  (** Not the redirect: answered, keep listening. *)
+    | Code of code  (** The redirect, with this session's [state]. *)
+    | Failed of error
+        (** The redirect, refused: no [state], another session's, a
+            parameter given twice, no [code] ([Invalid_credentials]); an
+            [error] parameter ([Refused] with {!authorization_endpoint},
+            status 302, the error and its description reduced to printable
+            ASCII and cut). *)
+
+  val handle : session -> string -> outcome * string
+  (** [handle session head]: what to do with a request that reached the
+      listener ([head]: its request line and headers), and the response
+      to send: a fixed page, nothing of the request in it. The redirect is
+      a [GET] of the path [/] with [Host: 127.0.0.1:PORT]; another path, a
+      [Host] of another name (a page reaching the port through DNS
+      rebinding) or another method is {!Ignored}. The [state] is checked
+      before anything else, in constant time. *)
+
+  val max_request : int
+  (** 8192: the most a listener reads of a request's head; beyond, it
+      answers {!page_too_large}. *)
+
+  val page_too_large : string
+  (** The answer to a head larger than {!max_request} (431). *)
+
+  type grant = {
+    user : File.authorized_user;
+        (** The client and the refresh token: what to save
+            ({!File.authorized_user_to_string}) and load later as any
+            [authorized_user] file. *)
+    token : token;  (** The first access token. *)
+    granted_scopes : string list;
+        (** The scopes granted ([scope] of the token response): the user may
+            have unticked some (granular consent). *)
+  }
+end
+
 (** {1 Providers, over an I/O library} *)
 
 (** What a runner provides. *)
@@ -433,6 +587,23 @@ module type S = sig
       (gcloud's does). Its audience is the OAuth client id; its expiry, its
       [exp] claim. (The Python library's [Credentials.id_token].) *)
 
+  val exchange_code :
+    http -> Consent.session -> Consent.code -> (Consent.grant, error) result io
+  (** The authorization code of a consent ({!Consent.handle}) exchanged for
+      tokens at {!Gcloud_auth.oauth_token_url} ([grant_type=
+      authorization_code], with the client id and secret, the redirect URI
+      and the PKCE verifier). A response without [refresh_token] is an
+      error ([Unreachable], naming what is missing, not the body). *)
+
+  val of_grant :
+    http ->
+    ?quota_project:string ->
+    ?describe:string ->
+    Consent.grant ->
+    credentials
+  (** Credentials from a consent: its access token first, then the refresh
+      grant of {!authorized_user} (renewed as any credentials). *)
+
   val external_authorized_user :
     http ->
     ?trust_urls:bool ->
@@ -453,12 +624,17 @@ module type S = sig
     http ->
     signer:Jwt.signer ->
     ?scopes:string list ->
+    ?subject:string ->
     File.service_account ->
     provider
   (** A JWT signed with the key (claims [iss], [scope], [aud] =
       {!Gcloud_auth.oauth_token_url}, [iat], [exp] one hour later), exchanged at the
       file's [token_uri] ([urn:ietf:params:oauth:grant-type:jwt-bearer]).
-      [scopes] defaults to {!Gcloud_auth.cloud_platform_scope}. *)
+      [scopes] defaults to {!Gcloud_auth.cloud_platform_scope}. [subject]:
+      domain-wide delegation, the Google Workspace user the token acts as
+      (the JWT's [sub] claim, as google-auth's [with_subject]); the
+      service account's client id must be allowed these scopes in the
+      domain's Admin console. *)
 
   val self_signed_jwt :
     now:(unit -> float) ->
@@ -560,6 +736,7 @@ module type S = sig
     ?lifetime:int ->
     ?scopes:string list ->
     ?universe_domain:string ->
+    ?subject:string ->
     string ->
     provider
   (** [impersonated http ~source email]: an access token of service account
@@ -569,7 +746,20 @@ module type S = sig
       3600; at most 3600 unless an organisation policy allows 12 h);
       [scopes] defaults to {!Gcloud_auth.cloud_platform_scope}. If IAM
       Credentials refuses [source]'s token (401), it is renewed and the
-      call made once more. *)
+      call made once more.
+
+      [subject]: domain-wide delegation without a key, as google-auth's
+      impersonated credentials with a subject do and as Google's "Best
+      practices for managing service account keys" describe: the grant's
+      claims ([iss] = [email], [scope], [sub] = [subject], [aud] =
+      {!Gcloud_auth.oauth_token_url}, [exp] one hour after [iat]: the token
+      endpoint's limit, whatever [lifetime]) signed by IAM Credentials'
+      [signJwt] (the caller needs [iam.serviceAccounts.signJwt] on the
+      account: [roles/iam.serviceAccountTokenCreator]; for the attached
+      service account of a VM or Cloud Run, on itself), then exchanged at
+      {!Gcloud_auth.oauth_token_url} ([jwt-bearer]). Only in
+      [googleapis.com] ({!Gcloud_auth.Unsupported} elsewhere, as by
+      google-auth and Go's impersonate). *)
 
   val impersonated_id_token :
     http ->
@@ -630,6 +820,7 @@ module type S = sig
     ?scopes:string list ->
     ?quota_project:string ->
     ?describe:string ->
+    ?subject:string ->
     File.t ->
     (credentials, error) result
   (** Credentials from a credential file's contents. Service-account keys
@@ -643,7 +834,13 @@ module type S = sig
       {!Gcloud_auth.default_universe_domain}) is refused
       ({!Gcloud_auth.check_universe}), and federation files unless their
       URLs pass {!Gcloud_auth.check_urls} or [trust_urls] (default
-      [false]): see {{!Gcloud_auth.untrusted}untrusted files}. *)
+      [false]): see {{!Gcloud_auth.untrusted}untrusted files}. [subject]
+      (domain-wide delegation): for a [service_account] key, the JWT's
+      [sub] ({!service_account}; {!Gcloud_auth.Unsupported} outside
+      [googleapis.com], where keys use self-signed JWTs, as google-auth
+      refuses it); for an [impersonated_service_account] file,
+      {!impersonated}'s [subject]; {!Gcloud_auth.Unsupported} for the other
+      types. *)
 
   val default :
     http ->
@@ -656,6 +853,7 @@ module type S = sig
     ?signer_of_pem:(string -> (Jwt.signer, string) result) ->
     ?scopes:string list ->
     ?quota_project:string ->
+    ?subject:string ->
     unit ->
     (credentials, error) result io
   (** Application default credentials: the file of
@@ -670,7 +868,9 @@ module type S = sig
       [project/project-id].
       [read_file] defaults to reading with the standard library,
       [file_exists] to [Sys.file_exists]. [trust_urls] and
-      [universe_domain] as in {!of_file}. *)
+      [universe_domain] and [subject] as in {!of_file} (the metadata
+      server's credentials take no [subject]: {!Gcloud_auth.Unsupported};
+      impersonate the attached service account instead, {!impersonated}). *)
 end
 
 module Make (Io : IO) : S with type 'a io = 'a Io.t

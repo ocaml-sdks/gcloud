@@ -114,11 +114,13 @@ module Client : sig
     ?project:string ->
     ?location:string ->
     ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->
+    ?subject:string ->
     unit ->
     t Lwt.t
   (** A client with application default credentials ({!Auth.default}). Fails
       with [Gcloud_runtime.Error (Auth _)] if there are none. Service-account
-      keys need [signer_of_pem] ([Gcloud_auth_service_account.signer]). *)
+      keys need [signer_of_pem] ([Gcloud_auth_service_account.signer]).
+      [subject]: domain-wide delegation ({!Auth.default}). *)
 
   val credentials : t -> Auth.credentials option
   (** The credentials of {!of_credentials} and {!default}. *)

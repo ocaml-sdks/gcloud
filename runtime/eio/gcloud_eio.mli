@@ -88,6 +88,7 @@ module Client : sig
     ?project:string ->
     ?location:string ->
     ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->
+    ?subject:string ->
     conn ->
     t
   (** As [Gcloud_lwt.Client.default]; raises [Gcloud_runtime.Error (Auth _)]

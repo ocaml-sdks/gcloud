@@ -85,11 +85,12 @@ module Client = struct
 
   let default ?base_url ?timeout ?retry ?log ?user_agent ?cache ?allow_http
       ?trust_urls ?universe_domain ?scopes ?quota_project ?project ?location
-      ?signer_of_pem conn =
+      ?signer_of_pem ?subject conn =
     match
       Auth.default
         (http ?log ?user_agent conn)
-        ?trust_urls ?universe_domain ?scopes ?quota_project ?signer_of_pem ()
+        ?trust_urls ?universe_domain ?scopes ?quota_project ?signer_of_pem
+        ?subject ()
     with
     | Ok c ->
         of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache

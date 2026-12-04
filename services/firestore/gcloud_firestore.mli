@@ -619,7 +619,9 @@ module type S = sig
       document changed in between may be skipped or seen twice: give a
       [read_time] for a snapshot, within the past hour). The query's own
       limit and offset are kept; [limit_to_last] is refused
-      ([Invalid_argument]). *)
+      ([Invalid_argument]). With [select], the fields of the orders are
+      read too, for the cursors, and taken away from the documents given
+      to [f]. *)
 
   val aggregate :
     ?read_time:Ptime.t ->

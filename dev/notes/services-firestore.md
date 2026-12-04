@@ -145,8 +145,11 @@ type order and number equality, orders completed as the Standard
 edition does, cursors with `before`, offset, limit, projections,
 collection groups under a parent), runAggregationQuery (count with
 `up_to`, sum, avg; with a sum or avg, the documents having the fields
-only, as Firestore: live), listDocuments and listCollectionIds in pages,
-transactions (optimistic: `ABORTED` at commit after a write to what was
+only, as Firestore: live), listDocuments (with `showMissing`: the absent
+documents having a document below them, by name only) and
+listCollectionIds in pages, deletes (of a missing document: done, but
+`NOT_FOUND` with `Exists true`; the result without an update time, as
+the API's `WriteResult`), transactions (optimistic: `ABORTED` at commit after a write to what was
 read; pessimistic: an outside write to a document read is `ABORTED` at
 once, where Firestore waits about 20 s first; read-only at a time),
 errors in Firestore's shapes (stream errors in an array), and faults: an
@@ -155,7 +158,7 @@ error after a stream's first element. Paths are read as Firestore reads
 them (`+` a space, a final `:verb` a method), so the scenarios'
 `pl+us` and `x:commit` ids fail without the layer's encoding.
 
-Not modelled by the fake: `show_missing`, `in`/`not_in` limits, index
+Not modelled by the fake: `in`/`not_in` limits, index
 requirements, the 20 s lock wait, transaction expiry, `executePipeline`,
 `!=` excluding nulls.
 

@@ -302,6 +302,7 @@ POST https://example.googleapis.com/v1/projects/p/items:query
   {}
 2 items: a b
 empty: 0
+an error after an item: an error in the stream: HTTP 409 ABORTED: Aborted. (at [1])
 == operations
 archive: projects/p/operations/o1, done false: running
 GET https://example.googleapis.com/v1/projects/p/operations/o1

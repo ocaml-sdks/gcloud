@@ -206,7 +206,16 @@ let () =
   Printf.printf "%d items: %s\n" (List.length items)
     (String.concat " "
        (List.map (fun (i : Ex.Item.t) -> Option.get i.name) items));
-  Printf.printf "empty: %d\n" (List.length (decode op "[]"))
+  Printf.printf "empty: %d\n" (List.length (decode op "[]"));
+  (* An element carrying an error (the status ending the stream, answered
+     200) fails the decoding (Gcloud_runtime.stream). *)
+  Printf.printf "an error after an item: %s\n"
+    (match
+       decode op
+         {|[{"name":"a"},{"error":{"code":409,"message":"Aborted.","status":"ABORTED"}}]|}
+     with
+    | l -> Printf.sprintf "%d items, no error" (List.length l)
+    | exception Failure e -> e)
 
 let () =
   print_endline "== operations";

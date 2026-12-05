@@ -155,6 +155,7 @@ PATCH https://run.googleapis.com/v2/projects/p/locations/l/services/s?updateMask
   Secret Manager, a regional secret in europe-west1: https://secretmanager.europe-west1.rep.googleapis.com/
   Secret Manager, a global secret, client in us-east1: https://secretmanager.googleapis.com/
   Secret Manager, a secret in mars-1 (no endpoint listed): Invalid_argument: the resource name's location: https://secretmanager.googleapis.com/ lists no regional endpoint for mars-1
+  Secret Manager, a secret in mars-north1 (no endpoint listed): Invalid_argument: the resource name's location: https://secretmanager.googleapis.com/ lists no regional endpoint for mars-north1
   Cloud Run, client in europe-west1: https://run.europe-west1.rep.googleapis.com/
   Vertex AI, a model in global: https://aiplatform.googleapis.com/
   Vertex AI, a model in global, client in eu: https://aiplatform.googleapis.com/
@@ -165,6 +166,9 @@ PATCH https://run.googleapis.com/v2/projects/p/locations/l/services/s?updateMask
   Vertex AI, a model in europe-west1: https://europe-west1-aiplatform.googleapis.com/
   Vertex AI, a model in europe-west1, client in eu: https://europe-west1-aiplatform.googleapis.com/
   Vertex AI, a model in mars-1: Invalid_argument: the resource name's location: https://aiplatform.googleapis.com/ lists no regional or locational endpoint for mars-1
+  Vertex AI, a model in mars-north1: https://mars-north1-aiplatform.googleapis.com/
+  Vertex AI, a model in mars-north01: Invalid_argument: the resource name's location: https://aiplatform.googleapis.com/ lists no regional or locational endpoint for mars-north01
+  Vertex AI, a model in Europe-west1: Invalid_argument: the resource name's location: https://aiplatform.googleapis.com/ lists no regional or locational endpoint for Europe-west1
   Vertex AI, a publisher model (no location), client in europe-west1: https://aiplatform.googleapis.com/
 == universe domains
   "example.goog": https://storage.example.goog/storage/v1/

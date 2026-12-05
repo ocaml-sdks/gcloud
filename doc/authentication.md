@@ -297,7 +297,13 @@ gcloud-gen --fetch gmail v1 --methods gmail.methods   # gmail.v1.json
 (rule
  (targets gmail.ml gmail.mli)
  (action
-  (run gcloud-gen --methods %{dep:gmail.methods} %{dep:gmail.v1.json} -o gmail)))
+  (run
+   gcloud-gen
+   --methods
+   %{dep:gmail.methods}
+   %{dep:gmail.v1.json}
+   -o
+   gmail)))
 
 (library
  (name gmail)

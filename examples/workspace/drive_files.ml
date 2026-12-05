@@ -68,8 +68,8 @@ let () =
           (save c (Drive.Files.export_media ~file_id:id ~mime_type ()) path)
     | _ ->
         prerr_endline
-          "usage: drive_files.exe CREDENTIALS_FILE ls [QUERY] | put FILE [TYPE] | get \
-           ID FILE | export ID TYPE FILE";
+          "usage: drive_files.exe CREDENTIALS_FILE ls [QUERY] | put FILE \
+           [TYPE] | get ID FILE | export ID TYPE FILE";
         exit 2
   with Gcloud_runtime.Error e ->
     Format.eprintf "%a@." Gcloud_runtime.pp_error e;

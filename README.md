@@ -1,10 +1,11 @@
 # Google Cloud APIs from OCaml
 
 - **Google's REST APIs**, generated from their Discovery documents, with
-  their documentation: 23 APIs packaged (Cloud Storage, Pub/Sub, BigQuery,
-  Compute Engine, Secret Manager, Cloud Run, Logging, Firestore, Gmail,
-  Drive, Sheets, ...), and
-  any of the others generated in your own project by `gcloud-gen`.
+  their documentation: any of them (Compute Engine, Cloud Run, Gmail,
+  Drive, Sheets, ...) generated in your own project by `gcloud-gen`,
+  normally only the methods you call; packaged, the eight the service
+  layers use (Cloud Storage, Pub/Sub, BigQuery, Secret Manager, IAM
+  Credentials, Logging, Firestore, Datastore).
 - **One API to run them**, with Lwt (natively, and under js_of_ocaml and
   wasm_of_ocaml), Eio or Async: application default credentials, retries,
   pagination, long-running operations, resumable uploads and streamed
@@ -36,6 +37,10 @@ opam pin add -n git+https://github.com/ocaml-sdks/gcloud.git
 opam install gcloud-lwt openapi-lwt-curl gcloud-api-storage
 ```
 
+For an API that is not packaged, install `gcloud-gen` and generate the
+methods you call in your project ([Generating the APIs you
+use](doc/generating.md)): a methods file, the pruned Discovery document
+`gcloud-gen --fetch API VERSION --methods FILE` writes, and a dune rule.
 The opam files pin the `openapi-*` packages to the commit this repository
 is tested with. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, `gcloud-gen`,
@@ -149,10 +154,10 @@ included.
 | `gcloud-async` | `Gcloud_async`: with Async (libcurl) |
 | `gcloud-auth-service-account` | RS256 signing for service-account keys (mirage-crypto, x509) |
 | `gcloud-auth-consent` | A user's consent for a program with its own OAuth client (Gmail, Drive, Sheets): the loopback listener, the system's randomness, the 0600 credential file (native) |
-| `gcloud-api-<api>` | `gcloud-api-<api>.<version>` (`Gcloud_<api>_<version>`), one package per API: `artifactregistry` (v1), `bigquery` (v2), `cloudfunctions` (v2), `cloudkms` (v1), `cloudresourcemanager` (v3), `cloudscheduler` (v1), `cloudtasks` (v2), `compute` (v1), `datastore` (v1), `discovery` (v1), `drive` (v3), `firestore` (v1), `gmail` (v1), `iam` (v1), `iamcredentials` (v1), `logging` (v2), `monitoring` (v3), `pubsub` (v1), `run` (v2), `secretmanager` (v1), `sheets` (v4), `storage` (v1), `sts` (v1) |
+| `gcloud-api-<api>` | `gcloud-api-<api>.<version>` (`Gcloud_<api>_<version>`), the APIs the service layers use, one package each: `bigquery` (v2), `datastore` (v1), `firestore` (v1), `iamcredentials` (v1), `logging` (v2), `pubsub` (v1), `secretmanager` (v1), `storage` (v1) |
 | `gcloud-services` | The service layers, as functors over a runner: `gcloud-services.storage`, `.pubsub`, `.secretmanager`, `.bigquery`, `.logging`, `.logging-logs`, `.firestore`, `.datastore`, `.vertexai` (with `.vertexai.api`, the part of Vertex AI's API it uses) |
 | `gcloud-services-lwt`, `-eio`, `-async` | Their instances (`gcloud-services-lwt.storage`: `Gcloud_storage_lwt`, ...) |
-| `gcloud-gen` | The generator, its data, and `gcloud-gen-fetch`: bindings to any API version in your project |
+| `gcloud-gen` | The generator and its data (the annotations of the 311 preferred API versions): in your project, the methods you call of any API version, or a whole one |
 
 All are released together, with one version.
 
@@ -165,8 +170,9 @@ How the repository is organised, built, tested and regenerated:
 ## License
 
 ISC ([LICENSE.md](LICENSE.md)). The Discovery documents in `gen/spec`, and
-the pruned one in `examples/generate_subset`, are Google's, from
+the pruned ones in `examples/generate_subset` and `examples/workspace`,
+are Google's, from
 [discovery-artifact-manager](https://github.com/googleapis/discovery-artifact-manager)
-(Apache-2.0); `gen/spec/aiplatform.v1.json` is Vertex AI's, pruned to the
-methods of `gen/methods/aiplatform.v1` and the schemas they use
-(`gcloud-gen --methods`).
+(Apache-2.0); those of `gen/spec` that `gen/subsets` lists (AI Platform,
+Compute Engine, Cloud Run, ...) are pruned to the methods of
+`gen/methods/` and the schemas they use (`gcloud-gen --methods`).

@@ -10,6 +10,12 @@ first Lwt run counted 1 failure, the fingerprints' alphabet (finding 3),
 taken as a mismatch until `setLabels` showed Compute accepts it. Figures
 below from the last two runs unless said, the project as `PROJECT`.
 
+Since 2026-12-05 (the packaging decision, `dev/RELEASE.md` decision 3)
+there is no `gcloud-api-compute`: `checks/compute` and `test/io` use the
+private subset `test/apis/compute` (`gcloud_compute_v1`, the 25 methods
+they call, `gen/methods/compute.v1`), and CI's `whole-apis` job
+generates and compiles the whole API.
+
 ## What ran
 
 - **Pages.** `zones.list`: 130 zones; by pages of 20, 8 pages

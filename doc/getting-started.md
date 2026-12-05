@@ -17,11 +17,14 @@ Pick what you need:
 - a runner: `gcloud-lwt` (with a backend: `openapi-lwt-curl` or
   `openapi-lwt-cohttp` natively, `openapi-lwt-js` under js_of_ocaml and
   wasm_of_ocaml: see [JavaScript](javascript.md) for its pin), `gcloud-eio` or `gcloud-async`;
-- the APIs, one package each: `gcloud-api-storage` (library
-  `gcloud-api-storage.v1`, module `Gcloud_storage_v1`), `gcloud-api-pubsub`,
-  ... (the list is in the [README](../README.md#packages)); any other API is
-  generated in your project by `gcloud-gen`, the methods you call
-  ([Generating the APIs you use](generating.md));
+- the APIs: any API, generated in your project by `gcloud-gen`, the
+  methods you call (a methods file, the Discovery document pruned to them,
+  a dune rule: [Another API](#another-api) below, and [Generating the APIs
+  you use](generating.md)); the eight the service layers use are also
+  packages, one each: `gcloud-api-storage` (library `gcloud-api-storage.v1`,
+  module `Gcloud_storage_v1`), `gcloud-api-pubsub`, `gcloud-api-bigquery`,
+  `gcloud-api-secretmanager`, `gcloud-api-iamcredentials`,
+  `gcloud-api-logging`, `gcloud-api-firestore`, `gcloud-api-datastore`;
 - the service layers, if they cover what you do: `gcloud-services-lwt`
   (`-eio`, `-async`), for Cloud Storage, Pub/Sub, Secret Manager, BigQuery,
   Cloud Logging, Firestore and Datastore ([Service layers](services.md));
@@ -128,6 +131,46 @@ let main () =
     page.items;
   Lwt.return ()
 ```
+
+## Another API
+
+Any other API is generated in your project by `gcloud-gen` (`opam install
+gcloud-gen`), with the methods you call. For Compute Engine's instances,
+list the methods in a file, one Discovery id per line, and fetch the
+Discovery document pruned to them (`compute.v1.json`, to commit with the
+file):
+
+```sh
+printf 'instances.list\ninstances.get\n' > compute.methods
+gcloud-gen --fetch compute v1 --methods compute.methods
+```
+
+A rule generates the library, as one module, `Compute`:
+
+```dune
+(rule
+ (targets compute.ml compute.mli)
+ (action
+  (run
+   gcloud-gen
+   --methods
+   %{dep:compute.methods}
+   %{dep:compute.v1.json}
+   -o
+   compute)))
+
+(library
+ (name compute)
+ (modules compute)
+ (libraries gcloud.runtime jsont ptime))
+```
+
+and it is called as the packaged ones are: `Gcloud_lwt.all client
+(Compute.Instances.list ~project ~zone ())`. [Generating the APIs you
+use](generating.md) says more (what the pruned document keeps, costs, a
+whole API); [examples/generate_subset](../examples/generate_subset/) is
+this, complete, and [examples/workspace](../examples/workspace/) does the
+same for Gmail, Sheets and Drive.
 
 ## Errors
 

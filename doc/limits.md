@@ -79,7 +79,8 @@ layer does.
 
 ## Packages
 
-23 APIs are packaged; the others are generated in your project
-([Generating the APIs you use](generating.md)). Versions other than the
+Eight APIs are packaged, those the service layers use; the others are
+generated in your project ([Generating the APIs you use](generating.md)),
+normally the methods you call. Versions other than the
 preferred one of each API are not annotated (their members are options,
 their operations' results JSON) unless their annotations are given.

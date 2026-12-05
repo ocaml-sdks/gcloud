@@ -9,7 +9,8 @@
 
 ; As openapi-gen's: the runtime and credentials in one package, a package
 ; per runner, and what needs more dependencies apart; one package per API
-; (generated, below). The openapi-* packages are not released: their
+; a service layer uses (generated, below: gen/apis), the others generated
+; by users with gcloud-gen (the packaging decision of 2026-12-05). The openapi-* packages are not released: their
 ; commit is vendor/OPENAPI_GEN_VERSION, pinned by the opam files' templates
 ; (dev/openapi-gen-pin.sh). Tests are in the most downstream package they
 ; link.
@@ -17,7 +18,7 @@
 (package
  (name gcloud)
  (synopsis "Google Cloud APIs from OCaml: runtime, credentials, media")
- (description "Gcloud_runtime (what generated code calls: Google's errors and their details, pages, long-running operations, endpoints), Gcloud_auth (application default credentials, over any runner) and Gcloud_media (uploads and downloads). The APIs are the gcloud-api-* packages; run their operations with gcloud-lwt, gcloud-eio or gcloud-async.")
+ (description "Gcloud_runtime (what generated code calls: Google's errors and their details, pages, long-running operations, endpoints), Gcloud_auth (application default credentials, over any runner) and Gcloud_media (uploads and downloads). The APIs are generated in a project by gcloud-gen, the methods it calls (the eight the service layers use are also the gcloud-api-* packages); run their operations with gcloud-lwt, gcloud-eio or gcloud-async.")
  (depends (ocaml (>= 4.14)) dune (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0))
   (ptime (>= 1.1.0)) openapi-runtime))
 
@@ -134,7 +135,7 @@
 (package
  (name gcloud-gen)
  (synopsis "Generate OCaml bindings to any Google API from its Discovery document")
- (description "gcloud-gen, the generator of the gcloud-api-* packages, for the APIs they do not cover: a dune rule in a project generates the methods it calls as one module, from the Discovery document pruned to them (gcloud-gen --methods, -o), or a whole API version (gcloud-gen --dune-inc). Installed with it: the pagination overrides and the proto3 presence and long-running operation annotations of the preferred versions of the Discovery directory, and gcloud-gen-fetch, which fetches a Discovery document.")
+ (description "gcloud-gen, the generator of the gcloud-api-* packages, for any Google API: a dune rule in a project generates the methods it calls as one module, from the Discovery document pruned to them (gcloud-gen --methods, -o), or a whole API version (gcloud-gen --dune-inc). Installed with it: the pagination overrides and the proto3 presence and long-running operation annotations of the preferred versions of the Discovery directory, and gcloud-gen-fetch, which fetches a Discovery document.")
  (depends (ocaml (>= 4.14)) dune (yojson (>= 2.0.0)) openapi-gen
   (gcloud (and (= :version) :with-test)) (openapi-runtime :with-test)
   (jsont (and (>= 0.4.0) :with-test)) (bytesrw (and (>= 0.1.0) :with-test))

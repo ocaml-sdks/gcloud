@@ -10,6 +10,13 @@ Google: no consent, no token request, no API call. The only network
 access was unauthenticated: Discovery documents (`gen/update-spec.sh`)
 and documentation pages.
 
+Since 2026-12-05 (the packaging decision, `dev/RELEASE.md` decision 3),
+Gmail, Sheets and Drive are no longer packages: users generate the
+methods they call; this repository's tests and checks use private
+subsets (`test/apis/gmail`, `sheets`, `drive`: `gcloud_gmail_v1`, ...,
+`gen/subsets`), and the three examples became one project generating its
+own, `examples/workspace`. `gcloud-auth-consent` stays a package.
+
 ## Live check (2026-12-04)
 
 `checks/workspace/live_lwt.exe` (built at d96115a, before the path

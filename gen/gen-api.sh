@@ -3,10 +3,9 @@
 # package per API) from the Discovery documents in gen/spec/, and format it;
 # the API versions generated in part, into a layer's directory or a private
 # library's (gen/subsets: their methods, gen/methods, from their pruned
-# documents); and the API
-# packages' stanzas in dune-project (between the markers) and their opam
-# files. The output is committed, so that building the packages needs
-# neither the specs nor the generator.
+# documents); and the API packages' stanzas in dune-project (between the
+# markers) and their opam files. The output is committed, so that
+# building the packages needs neither the specs nor the generator.
 set -eu
 cd "$(dirname "$0")/.."
 dune build ./gen/src/main.exe

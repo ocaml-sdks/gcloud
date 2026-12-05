@@ -39,6 +39,11 @@ module type BASE = sig
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val fail : exn -> 'a io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
+
+  val protect : finally:(unit -> unit) -> (unit -> 'a io) -> 'a io
+  (** [finally] also on a cancellation (Eio's [catch] re-raises it
+      without calling its handler). *)
+
   val sleep : float -> unit io
   val now : unit -> float
 
@@ -139,16 +144,7 @@ module Runner (B : BASE) = struct
   let sleep () d = B.sleep d
   let now () = B.now ()
   let default_project () = B.return (Some "p")
-
-  let protect ~finally f =
-    B.catch
-      (fun () ->
-        let* v = f () in
-        finally ();
-        B.return v)
-      (fun e ->
-        finally ();
-        B.fail e)
+  let protect = B.protect
 
   let with_response_body ?timeout:_ ?on_response:_ () _ _ =
     B.fail (Failure "with_response_body")

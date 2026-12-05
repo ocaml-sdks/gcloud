@@ -19,6 +19,7 @@ module Base = struct
     | exception (Eio.Cancel.Cancelled _ as e) -> raise e
     | exception e -> h e
 
+  let protect ~finally f = Fun.protect ~finally f
   let sleep d = Eio.Time.sleep (get clock) d
   let now () = Eio.Time.now (get clock)
 

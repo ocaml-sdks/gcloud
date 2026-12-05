@@ -491,7 +491,8 @@ module type S = sig
       t scoped
     (** A publisher to a topic (resolved at the first send). With Eio, its
         requests run in the switch given: close it before the switch
-        ends. *)
+        ends. A request cancelled with the switch fails its messages with
+        {!Gcloud_pubsub.exception-Closed}, and closes the publisher. *)
 
     val publish : t -> outgoing -> string promise
     (** Queue a message: the promise is fulfilled with its id once

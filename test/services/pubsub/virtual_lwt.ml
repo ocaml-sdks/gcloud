@@ -33,6 +33,12 @@ module Base = struct
   let bind = Lwt.bind
   let fail = Lwt.fail
   let catch = Lwt.catch
+
+  let protect ~finally f =
+    Lwt.finalize f (fun () ->
+        finally ();
+        Lwt.return_unit)
+
   let sleep = sleep
   let now () = !now
 

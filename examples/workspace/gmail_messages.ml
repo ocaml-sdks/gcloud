@@ -77,7 +77,8 @@ let () =
           (send (client file) ~to_ ~subject (In_channel.input_all stdin))
     | _ ->
         prerr_endline
-          "usage: gmail_messages.exe CREDENTIALS_FILE list [QUERY] | send TO SUBJECT";
+          "usage: gmail_messages.exe CREDENTIALS_FILE list [QUERY] | send TO \
+           SUBJECT";
         exit 2
   with Gcloud_runtime.Error e ->
     Format.eprintf "%a@." Gcloud_runtime.pp_error e;

@@ -89,8 +89,8 @@ let () =
         Lwt_main.run (add_sheet (client file) id title)
     | _ ->
         prerr_endline
-          "usage: sheets_values.exe CREDENTIALS_FILE get ID RANGE | append ID RANGE \
-           V... | add-sheet ID TITLE";
+          "usage: sheets_values.exe CREDENTIALS_FILE get ID RANGE | append ID \
+           RANGE V... | add-sheet ID TITLE";
         exit 2
   with Gcloud_runtime.Error e ->
     Format.eprintf "%a@." Gcloud_runtime.pp_error e;

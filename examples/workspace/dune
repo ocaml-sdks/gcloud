@@ -11,7 +11,13 @@
 (rule
  (targets gmail.ml gmail.mli)
  (action
-  (run gcloud-gen --methods %{dep:gmail.methods} %{dep:gmail.v1.json} -o gmail)))
+  (run
+   gcloud-gen
+   --methods
+   %{dep:gmail.methods}
+   %{dep:gmail.v1.json}
+   -o
+   gmail)))
 
 (library
  (name gmail)
@@ -37,7 +43,13 @@
 (rule
  (targets drive.ml drive.mli)
  (action
-  (run gcloud-gen --methods %{dep:drive.methods} %{dep:drive.v3.json} -o drive)))
+  (run
+   gcloud-gen
+   --methods
+   %{dep:drive.methods}
+   %{dep:drive.v3.json}
+   -o
+   drive)))
 
 (library
  (name drive)

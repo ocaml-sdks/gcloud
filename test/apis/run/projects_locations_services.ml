@@ -59,23 +59,6 @@ let get ~name () =
     ~response:
       (Gcloud_runtime.Json Schemas_projects_locations_services.Service.jsont) ()
 
-let get_iam_policy ~resource ?options_requested_policy_version () =
-  Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/v2/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id resource);
-           ":getIamPolicy";
-         ])
-    ~query:
-      (Stdlib.List.concat
-         [
-           Gcloud_runtime.Query.opt "options.requestedPolicyVersion"
-             Stdlib.string_of_int options_requested_policy_version;
-         ])
-    ~response:(Gcloud_runtime.Json Schemas_409d9a5d.Policy.jsont) ()
-
 let list ~parent ?page_size ?page_token ?show_deleted () =
   Gcloud_runtime.make ~meth:`GET ~base_url:"https://run.googleapis.com/"
     ~path:
@@ -137,37 +120,3 @@ let patch ~name ?allow_missing ?force_new_revision ?update_mask ?validate_only
                ~base_url:"https://run.googleapis.com/" ~get:"/v2/{+name}" ())
             Schemas_projects_locations_services.Service.jsont))
     ()
-
-let set_iam_policy ~resource ~body () =
-  Gcloud_runtime.make ~meth:`POST ~base_url:"https://run.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/v2/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id resource);
-           ":setIamPolicy";
-         ])
-    ~body:
-      (Gcloud_runtime.Json_body
-         (Schemas_409d9a5d.Set_iam_policy_request.jsont, body))
-    ~response:(Gcloud_runtime.Json Schemas_409d9a5d.Policy.jsont) ()
-
-let test_iam_permissions ~resource ~body () =
-  Gcloud_runtime.make ~meth:`POST ~base_url:"https://run.googleapis.com/"
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/v2/";
-           Gcloud_runtime.path_reserved (Stdlib.Fun.id resource);
-           ":testIamPermissions";
-         ])
-    ~body:
-      (Gcloud_runtime.Json_body
-         (Schemas_409d9a5d.Test_iam_permissions_request.jsont, body))
-    ~response:
-      (Gcloud_runtime.Json Schemas_409d9a5d.Test_iam_permissions_response.jsont)
-    ()
-
-(** {1 Subresources} *)
-
-module Revisions = Projects_locations_services_revisions

@@ -25,7 +25,6 @@ depends: [
   "ptime" {>= "1.1.0"}
   "openapi-runtime"
   "gcloud-auth-service-account" {= version & with-test}
-  "gcloud-api-run" {= version & with-test}
   "odoc" {with-doc}
 ]
 depopts: ["logs"]

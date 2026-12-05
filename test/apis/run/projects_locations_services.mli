@@ -2,7 +2,7 @@
 
 (** Resource [projects.locations.services] of Cloud Run Admin API (run:v2).
 
-    Methods: {!val-create}, {!val-delete}, {!val-get}, {!val-get_iam_policy}, {!val-list}, {!val-patch}, {!val-set_iam_policy}, {!val-test_iam_permissions}. *)
+    Methods: {!val-create}, {!val-delete}, {!val-get}, {!val-list}, {!val-patch}. *)
 
 (** {1 Operations}
 
@@ -69,23 +69,6 @@ val get :
 
 @param name Required. The full name of the Service. Format: projects/\{project\}/locations/\{location\}/services/\{service\}, where \{project\} can be project id or number. Pattern: [^projects/[^/]+/locations/[^/]+/services/[^/]+$]. *)
 
-val get_iam_policy :
-  resource:string ->
-  ?options_requested_policy_version:int ->
-  unit ->
-  Schemas_409d9a5d.Policy.t Gcloud_runtime.op
-(** Gets the IAM Access Control policy currently in effect for the given Cloud Run Service. This result does not include any inherited policies.
-
-{b Request:} [GET /v2/{resource}:getIamPolicy]
-
-{b Method:} [run.projects.locations.services.getIamPolicy].
-
-{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
-
-@param resource REQUIRED: The resource for which the policy is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^projects/[^/]+/locations/[^/]+/services/[^/]+$].
-
-@param options_requested_policy_version Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the {{:https://cloud.google.com/iam/help/conditions/resource-policies} IAM documentation}. *)
-
 val list :
   parent:string ->
   ?page_size:int ->
@@ -143,37 +126,3 @@ val patch :
 @param update_mask Optional. The list of fields to be updated.
 
 @param validate_only Indicates that the request should be validated and default values populated, without persisting the request or updating any resources. *)
-
-val set_iam_policy :
-  resource:string ->
-  body:Schemas_409d9a5d.Set_iam_policy_request.t ->
-  unit ->
-  Schemas_409d9a5d.Policy.t Gcloud_runtime.op
-(** Sets the IAM Access control policy for the specified Service. Overwrites any existing policy.
-
-{b Request:} [POST /v2/{resource}:setIamPolicy]
-
-{b Method:} [run.projects.locations.services.setIamPolicy].
-
-{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run].
-
-@param resource REQUIRED: The resource for which the policy is being specified. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^projects/[^/]+/locations/[^/]+/services/[^/]+$]. *)
-
-val test_iam_permissions :
-  resource:string ->
-  body:Schemas_409d9a5d.Test_iam_permissions_request.t ->
-  unit ->
-  Schemas_409d9a5d.Test_iam_permissions_response.t Gcloud_runtime.op
-(** Returns permissions that a caller has on the specified Project. There are no permissions required for making this API call.
-
-{b Request:} [POST /v2/{resource}:testIamPermissions]
-
-{b Method:} [run.projects.locations.services.testIamPermissions].
-
-{b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/run], [https://www.googleapis.com/auth/run.readonly].
-
-@param resource REQUIRED: The resource for which the policy detail is being requested. See {{:https://cloud.google.com/apis/design/resource_names} Resource names} for the appropriate value for this field. Pattern: [^projects/[^/]+/locations/[^/]+/services/[^/]+$]. *)
-
-(** {1 Subresources} *)
-
-module Revisions = Projects_locations_services_revisions

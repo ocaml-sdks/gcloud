@@ -1,0 +1,9 @@
+# The methods of run:v2 in the library gcloud_run_v2 (test/apis/run;
+# gen/subsets), private: checks/live_api (a service created, listed,
+# patched and deleted through its operations), test/io and test (operations,
+# pages, query parameters) and the guides' examples (doc/examples).
+projects.locations.services.create
+projects.locations.services.delete
+projects.locations.services.get
+projects.locations.services.list
+projects.locations.services.patch

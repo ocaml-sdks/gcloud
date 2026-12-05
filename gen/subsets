@@ -8,3 +8,4 @@ aiplatform v1 services/vertexai/api gcloud_vertexai_api gcloud-services.vertexai
 # API, shared by the tests, checks and guides' examples that call it; the
 # library and module names are those the whole API's package had.
 compute v1 test/apis/compute gcloud_compute_v1 -
+run v2 test/apis/run gcloud_run_v2 -

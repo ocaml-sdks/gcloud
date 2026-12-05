@@ -1,0 +1,4 @@
+# The methods of cloudresourcemanager:v3 in the library
+# gcloud_cloudresourcemanager_v3 (test/apis/cloudresourcemanager;
+# gen/subsets), private: checks/live_api (the project's number).
+projects.get

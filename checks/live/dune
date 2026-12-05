@@ -7,7 +7,7 @@
  (libraries
   gcloud.runtime
   gcloud-lwt
-  gcloud-api-discovery.v1
+  gcloud_discovery_v1
   gcloud-api-storage.v1
   gcloud-api-pubsub.v1
   openapi-lwt-curl
@@ -20,7 +20,7 @@
  (libraries
   gcloud.runtime
   gcloud-eio
-  gcloud-api-discovery.v1
+  gcloud_discovery_v1
   gcloud-api-storage.v1
   eio
   eio_main))

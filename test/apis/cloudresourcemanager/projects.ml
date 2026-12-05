@@ -10,11 +10,4 @@ let get ~name () =
     ~path:
       (Stdlib.String.concat ""
          [ "/v3/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name) ])
-    ~response:
-      (Gcloud_runtime.Json
-         (Gcloud_runtime.Operation.jsont
-            (Gcloud_runtime.Operation.standard
-               ~base_url:"https://cloudresourcemanager.googleapis.com/"
-               ~get:"/v3/{+name}" ())
-            Jsont.json))
-    ()
+    ~response:(Gcloud_runtime.Json Schemas_projects.Project.jsont) ()

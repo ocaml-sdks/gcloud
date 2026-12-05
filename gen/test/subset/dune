@@ -76,6 +76,7 @@
 
 (rule
  (alias runtest)
+ (package gcloud-gen)
  (action
   (progn
    (diff forms.json forms_again.json)

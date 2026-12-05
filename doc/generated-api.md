@@ -400,10 +400,23 @@ mTLS endpoints are not supported.
 ## Per-call settings
 
 `run` takes `?timeout` (per attempt), `?retry`, `?idempotent`, `?headers`
-(added, replacing the operation's of the same name) and `?on_response`
-(the status and headers of every response). `Client.make ?cache` keeps
-`ETag`ged answers and sends `If-None-Match` (entries keyed by the request's
-headers, the token included).
+(added, replacing the operation's and the client's of the same name) and
+`?on_response` (the status and headers of every response). `Client.make
+?cache` keeps `ETag`ged answers and sends `If-None-Match` (entries keyed by
+the request's headers, the token included).
+
+`Client.make`, `of_credentials` and `default` take `?headers`, sent with
+every request of the client: calls, pages, the polls of long-running
+operations, media requests, those to an upload's session URI included
+(whatever its host, and although they carry no credentials). They replace
+the operation's headers of the same names, in any case: those it was
+generated with and those of `Gcloud_runtime.with_headers`; a call's `run
+~headers` replace them in turn. Credentials and the quota project are not
+client headers: `Authorization`, `x-goog-api-key` and
+`x-goog-user-project` fail with `Invalid_argument` (give them as the
+client's `auth`, credentials or `~quota_project`); a `User-Agent` or
+`Content-Type` is ignored (`~user_agent`). Client headers are not sent to
+token endpoints. Put no secret in them.
 
 <!-- example: generated_api.ml per-call -->
 ```ocaml
@@ -434,9 +447,25 @@ Google's clients send without it).
 A header of that name given with the call replaces it, in any case, and
 only one is sent: `Gcloud_runtime.with_headers [ ("x-goog-api-version",
 "2026-09-01") ] op`, or the runner's `run ~headers` (which replaces both).
-A client has no default headers: to choose a version for every call,
-apply `with_headers` to each operation, or wrap `run`. The polls of an
-operation keep the version of the method that started it, whatever its
-call sent; to poll under another, run `Gcloud_runtime.Operation.get o`
-with `with_headers`. Compute lists the versions it accepts when given one
-it does not know (400 `INVALID_ARGUMENT`); `v1` is its legacy one.
+The polls of an operation keep the version of the method that started
+it, whatever its call sent; to poll under another, run
+`Gcloud_runtime.Operation.get o` with `with_headers`.
+
+To choose a version for every call of a client, give it as a client
+header ([Per-call settings](#per-call-settings)): it replaces the
+operation's on every request of the client, the polls of its operations
+included, and so does it replace `with_headers`' (a call's `run ~headers`
+still replaces it):
+
+<!-- example: generated_api.ml client-headers -->
+```ocaml
+(* Every request of this client, and the polls of its operations, under
+   Compute's version 2026-09-01. *)
+let client () =
+  Gcloud_lwt.Client.default
+    ~headers:[ ("x-goog-api-version", "2026-09-01") ]
+    ()
+```
+
+Compute lists the versions it accepts when given one it does not know
+(400 `INVALID_ARGUMENT`); `v1` is its legacy one.

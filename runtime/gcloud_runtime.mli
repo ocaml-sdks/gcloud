@@ -33,11 +33,22 @@ val runner_auth : ?quota_project:string -> auth -> Openapi_runner.auth
     also [x-goog-user-project] (credentials too: not sent with
     [~credentials:false], nor after a redirect to another origin). *)
 
+val client_headers : what:string -> (string * string) list -> unit
+(** Raises [Invalid_argument] (naming [what]) if these headers, given as a
+    client's [~headers], name [Authorization], [x-goog-api-key] or
+    [x-goog-user-project] (in any case): how the runners refuse them.
+    Client headers are sent with every request of the client, to session
+    URIs and with [~credentials:false] too, and not checked for plain
+    [http]; credentials and the quota project are the client's [auth],
+    credentials and [quota_project]. *)
+
 val with_headers : (string * string) list -> 'a op -> 'a op
 (** The operation with these headers added, replacing any of the same name
     (case-insensitively): per-request credentials, or another API version
     than the one a generated operation sends ([x-goog-api-version]:
-    [doc/generated-api.md], "API versions"). *)
+    [doc/generated-api.md], "API versions"). A client's [~headers] replace
+    them in turn, as they replace the operation's own; a runner's
+    [run ~headers] replace both. *)
 
 val with_fields : string -> 'a op -> 'a op
 (** [with_fields mask op]: [op] asking for a partial response, the

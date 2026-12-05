@@ -250,9 +250,8 @@ version its document describes.
   any case, the runner's last; one header is sent (offline,
   `test/io`, and the generator's test). As in Google's Go client, whose
   call headers are set after the version (`gensupport.SetHeaders`). A
-  client has no default headers; the runners' client headers
-  (`Openapi_runner.with_headers`) come after the operation's and could
-  not override it anyway.
+  client had no default headers then (a client header, since: below,
+  "Per client").
 - **Operations.** The poller written for a method gets its version
   (`Operation.self_link ~headers`, `Operation.standard ~headers`, new):
   `Operation.get` (Compute's `POST .../wait`, `GET` for organization
@@ -313,6 +312,29 @@ europe-west1-.*`, the form of the listings at the end) gives the same
 zones, 3, under the version sent and under `v1`: a third run, Lwt and
 Eio together, 0 failures each, nothing left (instances.insert 8.5 and
 9.2 s, instances.delete 140.6 and 136.0 s).
+
+### Per client (2026-12-05, branch `runner-additions`)
+
+The runners' clients now take `?headers` (`port.md`, "Client headers and
+the body reader"): a client header `x-goog-api-version` replaces the
+generated one on every request of the client, the polls of its
+operations included, and `Gcloud_runtime.with_headers`' too (upstream
+adds client headers to the operation after them); a call's `run
+~headers` replaces it. Offline: `test/io` "client headers" (one header
+sent, the client's, on a call, both pages of `zones.list`, an insert and
+its polls; `run ~headers` above it).
+
+`checks/compute`'s "api versions" part adds `sslPolicies.getIamPolicy`
+on a missing policy through a second client of the same credentials made
+with `~headers:[ ("x-goog-api-version", "v1") ]`, and checks the legacy
+404. The check has no read-only mode (`GCLOUD_CHECK_COMPUTE_INSTANCE=no`
+still creates the network and the disk), so it ran whole, once, with Lwt:
+0 failures; that call answered 404 `NOT_FOUND` "Method:
+compute.v1.SslPoliciesService.GetPolicy not found for api_version: v1",
+as `with_headers` `v1` does, where the generated version gets "The
+resource ... was not found"; the rest as in the runs above
+(networks.insert 11.1 s); nothing left (the check's listing and
+`leftovers.sh`). Eio: compiled, not run live.
 
 ## Not run live
 

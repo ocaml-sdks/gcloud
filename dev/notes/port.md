@@ -821,8 +821,9 @@ URL. They now go to `R.Client.with_base_url client.runner None`, made at
 each exchange (a record copy), in the three runners; the `session` field
 and `runners` are gone. The same: the configuration but the base URL
 (timeout, retry, log, user agent, static auth), the provider (Lwt's
-guarded once, as before), the client headers (none: gcloud passes no
-`?headers` to `R.Client.make`). Shared now, not before: the pacing
+guarded once, as before), the client headers (none: gcloud passed no
+`?headers` to `R.Client.make` until "Client headers and the body
+reader", below). Shared now, not before: the pacing
 (Google's `Api` has none) and the response cache (`exchange` does not use
 it). `test/media`'s output unchanged (token and quota project on session
 requests, none with `~credentials:false`, none to a session URI on
@@ -873,3 +874,59 @@ On the branch rebased on `cce733b`, where not said otherwise:
   element in a 200 stream is tested offline only), `checks/auth` (`live_lwt`, `live_eio`): no failure. Nothing
   left (`leftovers.sh`, `gcloud firestore databases list`); no token in
   the logs, session URIs' `upload_id` shown as `...`.
+
+## Client headers and the body reader (2026-12-05, branch `runner-additions`)
+
+On openapi-gen `f1b292b`, unchanged.
+
+### Client headers
+
+The three runners' `Client.make`, `of_credentials` and `default` take
+`?headers`, given to upstream's `R.Client.make ?headers`. Upstream's
+rules, observed in `test/io` and `test/media` (the same output with Lwt,
+Eio and Async):
+
+- **Where they go:** every request of the client: `run`, pages, the polls
+  of long-running operations (`Gcloud_runtime.Operation.get` goes through
+  the same client), media metadata, uploads, downloads and the requests to
+  a session URI (`exchange` uses `R.Client.with_base_url client.runner
+  None`, which keeps them), with `~credentials:false` too (upstream
+  documents it: client headers are not credentials). Not to token
+  endpoints: `default` gives them only to `of_credentials`, not to `http`.
+- **Precedence:** upstream adds them to the operation
+  (`client_op c op = api_op (R.add_headers c.headers op)`), so they
+  replace the operation's headers of the same names, in any case: the
+  generated `x-goog-api-version` (one header sent, polls included) **and
+  `Gcloud_runtime.with_headers`'**, which writes into the same
+  `op.headers` and cannot be told apart. A call's `run ~headers` (a
+  later `add_headers`) replaces them. So the order is generated =
+  `with_headers` < client < `run ~headers`; the brief asked for
+  `with_headers` above the client, which upstream's design does not
+  allow without gcloud applying client headers itself (and it still
+  could not tell a generated header from a `with_headers` one).
+  Consequence: on a client with a version header, `Operation.get o` with
+  `with_headers` no longer chooses the polls' version; `run ~headers`
+  does. `Gcloud_runtime.RUNNER.run` has no `?headers` (unchanged), so a
+  functor-written layer cannot override a client header per call.
+- **Credentials and the quota project are refused** with
+  `Invalid_argument` (`Gcloud_runtime.client_headers`, called at
+  construction, before `Auth.default` in `default`): `Authorization`,
+  `x-goog-api-key`, `x-goog-user-project`, in any case. Why: a client
+  header goes to session URIs on other hosts and with
+  `~credentials:false`, where gcloud sends neither token nor quota project;
+  `check_http` does not see it (an `Anonymous` client with an
+  `Authorization` header would send it over plain `http` anywhere); and
+  its precedence would depend on the kind of credentials (upstream: client
+  headers replace static `auth`'s, `to_http`; a provider's headers replace
+  the client's, `add_credentials`), so a client `x-goog-user-project`
+  would win on `Client.make (Bearer _)` and lose on `of_credentials` with
+  a quota project. Credentials are the client's `auth` or credentials,
+  the quota project `~quota_project` or the credentials'. Redirects to
+  another origin drop `Authorization`, `Proxy-Authorization` and
+  `Cookie` by name anyway (`Redirect.credentials`). Other headers are the
+  user's to keep free of secrets (documented).
+- `User-Agent` and `Content-Type` among them are dropped by upstream
+  (`client_headers`): `test/io` shows the user agent still gcloud's.
+- The response cache keys include them (all request headers).
+- The guide's "API versions": a version per client is now possible
+  (and `doc/limits.md`); `Client.default ~headers` is its example.

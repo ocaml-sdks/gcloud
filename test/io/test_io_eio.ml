@@ -20,11 +20,21 @@ let () =
 
         let client = client
 
-        let client_with ?allow_http ?log ?(retries = false) ~base_url auth =
-          Gcloud_eio.Client.make ?allow_http ?log ~base_url ~timeout:10.
+        let client_with ?allow_http ?log ?(retries = false) ?headers ~base_url
+            auth =
+          Gcloud_eio.Client.make ?allow_http ?log ?headers ~base_url
+            ~timeout:10.
             ~retry:(if retries then retry else Openapi_runner.Retry.none)
             auth conn
 
+        let provided ?headers ~base_url token =
+          Gcloud_eio.Client.of_credentials ?headers ~base_url ~timeout:10.
+            ~retry:Openapi_runner.Retry.none
+            (Gcloud_eio.Auth.credentials ~now:Unix.gettimeofday ~describe:"test"
+               (fun () -> Ok { Gcloud_auth.token = token (); expiry = None }))
+            conn
+
+        let default_with ~headers () = Gcloud_eio.Client.default ~headers conn
         let return x = x
         let bind x f = f x
         let catch = Gcloud_eio.Io.catch

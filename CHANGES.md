@@ -106,7 +106,9 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   generated API failed (404 "Method ... not found for api_version: v1"),
   and the answers were not the document's interface. A call's header of
   that name (`Gcloud_runtime.with_headers`, a runner's `run ~headers`)
-  replaces it, in any case; the method's docs give the version.
+  replaces it, in any case; a client's (`Client.make ~headers`) replaces
+  it for every request of the client, polls included; the method's docs
+  give the version.
 
 ### Running them
 
@@ -169,6 +171,17 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 - Media (`Gcloud_media`): simple, multipart and resumable uploads,
   resumable from another process; streamed downloads with ranges, resumed
   after a broken transfer; CRC32C checked both ways.
+- Client headers: the runners' `Client.make`, `of_credentials` and
+  `default` take `?headers` (openapi-gen's client headers), sent with
+  every request of the client: calls, pages, the polls of operations,
+  media requests, those to a session URI included; they replace the
+  operation's headers of the same names (its `x-goog-api-version`, those
+  of `Gcloud_runtime.with_headers`), and a call's `run ~headers` replace
+  them. Not credentials: `Authorization`, `x-goog-api-key` and
+  `x-goog-user-project` among them fail with `Invalid_argument`
+  (`Gcloud_runtime.client_headers`), since client headers also go to
+  session URIs on other hosts, with `~credentials:false`, and unchecked
+  over plain `http`; not sent to token endpoints.
 
 ### Service layers
 

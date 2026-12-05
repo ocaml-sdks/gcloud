@@ -16,6 +16,14 @@ let () =
     let catch = Lwt.catch
     let fail = Lwt.fail
     let run op = Gcloud_lwt.run client op
+
+    let v1 =
+      Gcloud_lwt.Client.of_credentials
+        ~log:(fun e -> events := e :: !events)
+        ~headers:[ ("x-goog-api-version", "v1") ]
+        (Option.get (Gcloud_lwt.Client.credentials client))
+
+    let run_v1 op = Gcloud_lwt.run v1 op
     let all op = Gcloud_lwt.all client op
     let fold_pages f acc op = Gcloud_lwt.fold_pages client f acc op
 

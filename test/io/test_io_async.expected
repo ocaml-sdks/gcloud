@@ -28,6 +28,25 @@ instances.insert, wait: DONE
   > POST /compute/v1/projects/p/zones/z/instances: x-goog-api-version [v1]
   > POST /compute/v1/projects/p/zones/z/operations/op-4/wait: x-goog-api-version [2026-11-01]
   > POST /compute/v1/projects/p/zones/z/operations/op-4/wait: x-goog-api-version [2026-11-01]
+== client headers
+topics.get (no version of its own), user agent gcloud's: true
+  > GET /v1/projects/p/topics/t: x-client [c], x-goog-api-version [v1]
+zones.list, two pages: 2 zones
+  > GET /compute/v1/projects/p/zones: x-client [c], x-goog-api-version [v1]
+  > GET /compute/v1/projects/p/zones: x-client [c], x-goog-api-version [v1]
+zones.get with_headers 2026-09-01: the client's replace it
+  > GET /compute/v1/projects/p/zones/z: x-client [c], x-goog-api-version [v1]
+zones.get, a call's ?headers: they replace the client's
+  > GET /compute/v1/projects/p/zones/z: x-client [call], x-goog-api-version [2026-09-01]
+instances.insert, wait: DONE
+  > POST /compute/v1/projects/p/zones/z/instances: x-client [c], x-goog-api-version [v1]
+  > POST /compute/v1/projects/p/zones/z/operations/op-5/wait: x-client [c], x-goog-api-version [v1]
+  > POST /compute/v1/projects/p/zones/z/operations/op-5/wait: x-client [c], x-goog-api-version [v1]
+Client.make ~headers Authorization: Invalid_argument: authorization is not a client header (credentials and quota project are the client's own)
+Client.make ~headers x-goog-api-key: Invalid_argument: x-goog-api-key is not a client header (credentials and quota project are the client's own)
+Client.make ~headers X-Goog-User-Project: Invalid_argument: x-goog-user-project is not a client header (credentials and quota project are the client's own)
+Client.of_credentials ~headers authorization: Invalid_argument: authorization is not a client header (credentials and quota project are the client's own)
+Client.default ~headers authorization (before credentials): Invalid_argument: authorization is not a client header (credentials and quota project are the client's own)
 == credentials in logs and errors
 a token, 200: 2 events, the secret in: logs false, the error false
 a token, 401: 3 events, the secret in: logs false, the error false

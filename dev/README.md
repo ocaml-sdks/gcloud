@@ -47,9 +47,13 @@ ln -s ../../openapi-gen vendor/openapi-gen
     `src/main.ml`: `gcloud-gen` (one library per API version; `--dune-inc`
     for users' projects; `--package` for this repository's package
     stanzas).
-  - `apis`: the API versions packaged. `spec/`: their Discovery documents,
-    pinned to a commit of `googleapis/discovery-artifact-manager`
-    (`spec/VERSION`).
+  - `apis`: the API versions packaged. `subsets`: the API versions
+    generated in part into a layer's library (`aiplatform:v1` into
+    `services/vertexai/api`), with the methods kept in `methods/` and
+    `prune.py`, which prunes their documents (interim, until `gcloud-gen`
+    generates subsets: `dev/notes/services-vertexai.md`). `spec/`: their
+    Discovery documents (the subsets' pruned), pinned to a commit of
+    `googleapis/discovery-artifact-manager` (`spec/VERSION`).
   - `pages.json` (the items member of the paginated methods the
     generator's rule does not resolve) and `annotations/` (the result types
     of long-running operations, `dev/tools/lro_annotations.py`, and the
@@ -136,8 +140,8 @@ packages: `dune build --build-dir _build_414 --only-packages LIST @install
 ## Regenerating
 
 ```sh
-gen/gen-api.sh            # api/, the API packages' stanzas and opam files, from gen/spec/
-gen/update-spec.sh [REV]  # gen/spec/ at discovery-artifact-manager REV, regenerate, summarise
+gen/gen-api.sh            # api/, the subsets' libraries, the API packages' stanzas and opam files, from gen/spec/
+gen/update-spec.sh [REV]  # gen/spec/ at discovery-artifact-manager REV (the subsets pruned), regenerate, summarise
 ```
 
 `gen/gen-api.sh` twice gives the same tree (CI checks it). To package an

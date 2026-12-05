@@ -1,0 +1,5 @@
+# API versions generated in part, into a service layer's library
+# (gen/gen-api.sh): NAME VERSION DIR LIBRARY PUBLIC_NAME. gen/spec/NAME.VERSION.json
+# is the Discovery document pruned to the methods gen/methods/NAME.VERSION
+# lists, and the schemas they reach (gen/update-spec.sh, gen/prune.py).
+aiplatform v1 services/vertexai/api gcloud_vertexai_api gcloud-services.vertexai.api

@@ -164,4 +164,6 @@ How the repository is organised, built, tested and regenerated:
 ISC ([LICENSE.md](LICENSE.md)). The Discovery documents in `gen/spec` are
 Google's, from
 [discovery-artifact-manager](https://github.com/googleapis/discovery-artifact-manager)
-(Apache-2.0).
+(Apache-2.0); `gen/spec/aiplatform.v1.json` is Vertex AI's, pruned to the
+methods of `gen/methods/aiplatform.v1` and the schemas they use
+(`gen/prune.py`).

@@ -2,7 +2,8 @@
 # gen/update-spec.sh [REV]: update gen/spec/ to the Discovery documents of
 # googleapis/discovery-artifact-manager at REV (a commit, default: the
 # latest on master), for the API versions in gen/apis and gen/subsets (the
-# latter pruned to their methods, gen/prune.py), regenerate api/ and the
+# latter pruned to their methods, gcloud-gen --methods gen/methods/NAME.VERSION
+# --prune), regenerate api/ and the
 # subsets' directories, and
 # print what changed in the interfaces: per API version, the schemas whose
 # module was renamed (dev/tools/names_diff.py) and the files of api/
@@ -35,9 +36,12 @@ names() { # names DIR SPEC: the schema module names of SPEC into DIR
   curl -sfL "https://raw.githubusercontent.com/$REPO/$SHA/discoveries/$name.$version.json" -o "$f.new" \
     || { echo "cannot fetch $name.$version" >&2; rm -f "$f.new"; exit 1; }
   if [ -n "$subset" ]; then
-    # INTERIM, until gcloud-gen generates subsets (--methods): the one
-    # place to switch (dev/notes/services-vertexai.md).
-    python3 -I gen/prune.py "$f.new" "gen/methods/$name.$version" > "$f.pruned" \
+    # The document pruned to the subset's methods, its source recorded
+    # (dev/notes/subset.md).
+    "$GEN" --pages gen/pages.json --annotations gen/annotations \
+      --methods "gen/methods/$name.$version" \
+      --source "https://raw.githubusercontent.com/$REPO/$SHA/discoveries/$name.$version.json" \
+      --prune "$f.pruned" "$f.new" \
       || { rm -f "$f.new" "$f.pruned"; exit 1; }
     mv "$f.pruned" "$f.new"
   fi

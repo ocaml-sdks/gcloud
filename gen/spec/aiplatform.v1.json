@@ -5629,5 +5629,9 @@
   "servicePath": "",
   "title": "Agent Platform API",
   "version": "v1",
-  "version_module": true
+  "version_module": true,
+  "x-gcloud-gen": {
+    "comment": "Pruned by gcloud-gen --methods: the methods of a methods file, those its operations are polled with, and the schemas they reach. gcloud-gen generates them from this document as from the whole one, their types named as there.",
+    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/57da9a3e09644814cb844f249f00235f18af2c71/discoveries/aiplatform.v1.json"
+  }
 }

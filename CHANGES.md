@@ -258,8 +258,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   new paid accounts documented). Over the twelve methods of
   `aiplatform:v1` it uses, generated into `gcloud-services.vertexai.api`
   (`Gcloud_vertexai.Api`) from the Discovery document pruned to them
-  (`gen/subsets`, `gen/methods`; `gen/prune.py` until `gcloud-gen` makes
-  subsets).
+  (`gen/subsets`, `gen/methods`; `gcloud-gen --methods`).
 - Ids and names checked before any request: no `/` in an id, no `.` or
   `..` segment in a name (Pub/Sub, Secret Manager, Logging), object names
   by Storage's rules.

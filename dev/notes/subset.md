@@ -328,6 +328,36 @@ documents but GitHub's HTML error pages saved under their names
 (`contentwarehouse_v1`, `datalabeling_v1beta1`, `mybusinessqanda_v1`,
 `poly_v1`, `rapidmigrationassessment_v1`): `not a JSON document`.
 
+## The repository's subsets
+
+`gen/subsets` lists the API versions generated in part into a layer's
+library (`aiplatform:v1` into `services/vertexai/api`, the library
+`gcloud-services.vertexai.api`), and `gen/methods/NAME.VERSION` their
+methods; the Vertex AI layer brought them with an interim pruner,
+`gen/prune.py`. Now `gen/update-spec.sh` prunes the fetched document with
+`gcloud-gen --methods gen/methods/NAME.VERSION --source URL --prune`, and
+`gen/gen-api.sh` generates the subset with `--methods` (which checks that
+the committed document has every method listed) in its multi-file layout,
+which stays (15,000 lines: as one module it would compile in seconds too,
+but the layout works and its files are committed). `gen/methods/aiplatform.v1`
+is accepted as it is (full ids, `#` comments).
+
+Equivalence, on the snapshot's document (57da9a3e, 4.2 MB): `prune.py`'s
+output is the committed `gen/spec/aiplatform.v1.json`; `gcloud-gen`'s
+pruned document has the same 12 methods, the same 159 schemas and the
+same bytes up to the record appended (source only: no method added, as
+none of the 12 answers an operation, and no name recorded, the subset's
+names being the whole binding's); `gen/gen-api.sh` from it leaves
+`services/vertexai/api` unchanged, byte for byte. Where the two pruners
+differ in general, `gcloud-gen` is the right one: `prune.py` followed
+`$ref`s from a method's request and response only, and in schemas through
+properties, items and additional properties, where `gcloud-gen` follows
+any `$ref` (a parameter's, one nested elsewhere); `prune.py` would drop
+the `operations.get` and `cancel` an operation's poller is chosen from,
+and the generated method would lose its poller; and it records no names,
+so a subset whose names differ from the whole binding's would get other
+type names, silently.
+
 ## Rejected
 
 - **Pruning after the front end** (the OpenAPI form, or openapi-gen's
@@ -372,12 +402,17 @@ internals), which would serve openapi-gen's other users.
 
 ## For the follow-up (the packages removed)
 
-- In this repository, `gcloud-gen` has no installed data: a rule
-  generating a subset runs `%{exe:../../gen/src/main.exe}` with `--pages`
-  and `--annotations` pointing into `gen/` (as `gen/test/subset/dune`
-  does), on a pruned document made from `gen/spec` with `--prune` and
-  `--source`. The pruned documents of `gen/spec` APIs could be made by
-  `gen/gen-api.sh` from the methods files, so they follow spec updates.
+- In this repository, subsets go through `gen/subsets` and `gen/methods`
+  (above): a line and a methods file, then `gen/update-spec.sh REV` with
+  the pinned commit prunes the document and regenerates; the generated
+  code is committed, and CI's regeneration check and the spec-update
+  workflow cover it once its directory is added to their lists (they name
+  `services/vertexai/api`). `gen/subsets` gives a directory, library and
+  public name: a test's or a check's subset can be a library of its own
+  there (multi-file, as `gen-api.sh` writes; a `-o` form would need a line
+  in `gen-api.sh`). A rule running `%{exe:.../gen/src/main.exe}` with
+  `--pages` and `--annotations` pointing into `gen/` (as
+  `gen/test/subset/dune` does) is the other way, uncommitted.
 - Names are the whole binding's: code using `Gcloud_compute_v1.Instances`
   becomes `Compute.Instances` (the library's name), nothing else. Two
   libraries generating the same API have incompatible types: one subset

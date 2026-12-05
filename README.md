@@ -169,4 +169,4 @@ the pruned one in `examples/generate_subset`, are Google's, from
 [discovery-artifact-manager](https://github.com/googleapis/discovery-artifact-manager)
 (Apache-2.0); `gen/spec/aiplatform.v1.json` is Vertex AI's, pruned to the
 methods of `gen/methods/aiplatform.v1` and the schemas they use
-(`gen/prune.py`).
+(`gcloud-gen --methods`).

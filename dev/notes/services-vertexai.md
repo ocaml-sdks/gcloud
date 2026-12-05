@@ -46,7 +46,8 @@ open decisions it settles. Each item says whether it was checked
    (aiplatform:v1)" and does not say it is a subset: the layer's says so.
    Who needs more of Vertex AI generates the whole API
    (`doc/generating.md`).
-2. **Pruning: one interim script, one call.** `gcloud-gen` has no way yet
+2. **Pruning: one interim script, one call** (replaced by `gcloud-gen
+   --methods` since: "Switching to `gcloud-gen --methods`", below). `gcloud-gen` has no way yet
    to generate some methods only (the `subset-gen` branch adds
    `--methods`). Until then, `gen/spec/aiplatform.v1.json` is the
    snapshot's document (57da9a3e, revision 20261114) pruned by
@@ -214,6 +215,14 @@ rules, an event without end refused. Bounded: scripts are finite, the
 fake answers a fixed number of requests, waits are at most 5 s.
 
 ## Switching to `gcloud-gen --methods`
+
+Done on 2026-12-05 (`subset-gen`; `dev/notes/subset.md`, "The
+repository's subsets"): `gen/update-spec.sh` prunes with `gcloud-gen
+--methods gen/methods/NAME.VERSION --prune` (the source recorded),
+`gen/gen-api.sh` generates with `--methods`, and `gen/prune.py` is gone.
+The pruned document kept the same 12 methods and 159 schemas, byte for
+byte, with the record added; `services/vertexai/api` did not change. The
+plan, as it was:
 
 When `gcloud-gen` can generate some methods only (the `subset-gen`
 branch), the interim pruning goes:

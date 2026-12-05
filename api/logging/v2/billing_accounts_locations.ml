@@ -44,13 +44,6 @@ let list ~name ?extra_location_types ?filter ?page_size ?page_token () =
 (** {1 Subresources} *)
 
 module Buckets = Billing_accounts_locations_buckets
-(** Resource [billingAccounts.locations.buckets]. *)
-
 module Operations = Billing_accounts_locations_operations
-(** Resource [billingAccounts.locations.operations]. *)
-
 module Recent_queries = Billing_accounts_locations_recent_queries
-(** Resource [billingAccounts.locations.recentQueries]. *)
-
 module Saved_queries = Billing_accounts_locations_saved_queries
-(** Resource [billingAccounts.locations.savedQueries]. *)

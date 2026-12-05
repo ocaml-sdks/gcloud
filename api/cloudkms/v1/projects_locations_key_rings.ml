@@ -129,7 +129,4 @@ let test_iam_permissions ~resource ~body () =
 (** {1 Subresources} *)
 
 module Crypto_keys = Projects_locations_key_rings_crypto_keys
-(** Resource [projects.locations.keyRings.cryptoKeys]. *)
-
 module Import_jobs = Projects_locations_key_rings_import_jobs
-(** Resource [projects.locations.keyRings.importJobs]. *)

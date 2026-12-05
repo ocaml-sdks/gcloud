@@ -149,8 +149,6 @@ let undelete ~name ~body () =
 (** {1 Subresources} *)
 
 module Keys = Projects_locations_workload_identity_pools_providers_keys
-(** Resource [projects.locations.workloadIdentityPools.providers.keys]. *)
 
 module Operations =
   Projects_locations_workload_identity_pools_providers_operations
-(** Resource [projects.locations.workloadIdentityPools.providers.operations]. *)

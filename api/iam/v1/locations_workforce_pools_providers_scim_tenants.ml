@@ -195,4 +195,3 @@ let undelete ~name ~body () =
 (** {1 Subresources} *)
 
 module Tokens = Locations_workforce_pools_providers_scim_tenants_tokens
-(** Resource [locations.workforcePools.providers.scimTenants.tokens]. *)

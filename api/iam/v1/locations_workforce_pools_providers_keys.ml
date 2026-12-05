@@ -120,4 +120,3 @@ let undelete ~name ~body () =
 (** {1 Subresources} *)
 
 module Operations = Locations_workforce_pools_providers_keys_operations
-(** Resource [locations.workforcePools.providers.keys.operations]. *)

@@ -91,7 +91,4 @@ let patch ~name ?update_mask ~body () =
 (** {1 Subresources} *)
 
 module Tags = Projects_locations_repositories_packages_tags
-(** Resource [projects.locations.repositories.packages.tags]. *)
-
 module Versions = Projects_locations_repositories_packages_versions
-(** Resource [projects.locations.repositories.packages.versions]. *)

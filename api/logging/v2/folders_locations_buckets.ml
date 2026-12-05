@@ -137,7 +137,4 @@ let update_async ~name ?update_mask ~body () =
 (** {1 Subresources} *)
 
 module Links = Folders_locations_buckets_links
-(** Resource [folders.locations.buckets.links]. *)
-
 module Views = Folders_locations_buckets_views
-(** Resource [folders.locations.buckets.views]. *)

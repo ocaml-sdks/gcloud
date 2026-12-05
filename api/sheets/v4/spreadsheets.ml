@@ -97,10 +97,5 @@ let get_by_data_filter ~spreadsheet_id ~body () =
 (** {1 Subresources} *)
 
 module Developer_metadata = Spreadsheets_developer_metadata
-(** Resource [spreadsheets.developerMetadata]. *)
-
 module Sheets = Spreadsheets_sheets
-(** Resource [spreadsheets.sheets]. *)
-
 module Values = Spreadsheets_values
-(** Resource [spreadsheets.values]. *)

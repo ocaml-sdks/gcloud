@@ -228,4 +228,3 @@ let update ~name ~body () =
 (** {1 Subresources} *)
 
 module Keys = Projects_service_accounts_keys
-(** Resource [projects.serviceAccounts.keys]. *)

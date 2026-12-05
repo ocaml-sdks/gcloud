@@ -202,24 +202,14 @@ let restore ~parent ~body () =
 (** {1 Subresources} *)
 
 module Backup_schedules = Projects_databases_backup_schedules
-(** Resource [projects.databases.backupSchedules]. *)
-
 module Change_streams = Projects_databases_change_streams
-(** Resource [projects.databases.changeStreams]. *)
 
+(** Resource [projects.databases.collectionGroups] of Cloud Firestore API (firestore:v1), without methods: its subresources. *)
 module Collection_groups = struct
   module Fields = Projects_databases_collection_groups_fields
-  (** Resource [projects.databases.collectionGroups.fields]. *)
-
   module Indexes = Projects_databases_collection_groups_indexes
-  (** Resource [projects.databases.collectionGroups.indexes]. *)
 end
 
 module Documents = Projects_databases_documents
-(** Resource [projects.databases.documents]. *)
-
 module Operations = Projects_databases_operations
-(** Resource [projects.databases.operations]. *)
-
 module User_creds = Projects_databases_user_creds
-(** Resource [projects.databases.userCreds]. *)

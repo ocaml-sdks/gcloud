@@ -48,4 +48,3 @@ let list ~name ?extra_location_types ?filter ?page_size ?page_token () =
 (** {1 Subresources} *)
 
 module Secrets = Projects_locations_secrets
-(** Resource [projects.locations.secrets]. *)

@@ -150,8 +150,6 @@ let undelete ~name ~body () =
 
 module Managed_identities =
   Projects_locations_workload_identity_pools_namespaces_managed_identities
-(** Resource [projects.locations.workloadIdentityPools.namespaces.managedIdentities]. *)
 
 module Operations =
   Projects_locations_workload_identity_pools_namespaces_operations
-(** Resource [projects.locations.workloadIdentityPools.namespaces.operations]. *)

@@ -72,4 +72,3 @@ let patch ~name ?update_mask ~body () =
 (** {1 Subresources} *)
 
 module Logs = Billing_accounts_locations_buckets_views_logs
-(** Resource [billingAccounts.locations.buckets.views.logs]. *)

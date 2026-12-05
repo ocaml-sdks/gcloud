@@ -162,7 +162,4 @@ let run_query ~project_id ~body () =
 (** {1 Subresources} *)
 
 module Indexes = Projects_indexes
-(** Resource [projects.indexes]. *)
-
 module Operations = Projects_operations
-(** Resource [projects.operations]. *)

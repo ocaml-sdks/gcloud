@@ -160,4 +160,3 @@ let test_iam_permissions ~resource ~body () =
 (** {1 Subresources} *)
 
 module Tag_holds = Tag_values_tag_holds
-(** Resource [tagValues.tagHolds]. *)

@@ -229,10 +229,5 @@ let update_boundary_config ~name ?update_mask ~body () =
 (** {1 Subresources} *)
 
 module Boundaries = Folders_boundaries
-(** Resource [folders.boundaries]. *)
-
 module Capabilities = Folders_capabilities
-(** Resource [folders.capabilities]. *)
-
 module Capability_configs = Folders_capability_configs
-(** Resource [folders.capabilityConfigs]. *)

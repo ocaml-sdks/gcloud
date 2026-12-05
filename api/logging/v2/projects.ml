@@ -29,16 +29,7 @@ let get_settings ~name () =
 (** {1 Subresources} *)
 
 module Exclusions = Projects_exclusions
-(** Resource [projects.exclusions]. *)
-
 module Locations = Projects_locations
-(** Resource [projects.locations]. *)
-
 module Logs = Projects_logs
-(** Resource [projects.logs]. *)
-
 module Metrics = Projects_metrics
-(** Resource [projects.metrics]. *)
-
 module Sinks = Projects_sinks
-(** Resource [projects.sinks]. *)

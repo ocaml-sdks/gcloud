@@ -47,13 +47,6 @@ let update_settings ~name ?update_mask ~body () =
 (** {1 Subresources} *)
 
 module Exclusions = Folders_exclusions
-(** Resource [folders.exclusions]. *)
-
 module Locations = Folders_locations
-(** Resource [folders.locations]. *)
-
 module Logs = Folders_logs
-(** Resource [folders.logs]. *)
-
 module Sinks = Folders_sinks
-(** Resource [folders.sinks]. *)

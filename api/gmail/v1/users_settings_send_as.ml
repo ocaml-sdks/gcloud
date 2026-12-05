@@ -106,4 +106,3 @@ let verify ?(user_id = "me") ~send_as_email () =
 (** {1 Subresources} *)
 
 module Smime_info = Users_settings_send_as_smime_info
-(** Resource [users.settings.sendAs.smimeInfo]. *)

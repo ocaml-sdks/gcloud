@@ -51,7 +51,10 @@ The GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    to a plural `s` or a version `v` (no name of the packaged APIs
    changes; finding 4), the "do not edit" notice a plain comment out of
    the documentation, and the groups' pages without a doc comment on
-   their aliases.
+   their aliases. gcloud's own headers follow: one notice per generated
+   file (the main modules' added), none in the rendered pages; the
+   aliases to resources without a doc comment (the lists show each
+   resource's first paragraph), those without methods given one.
    When openapi-gen tags 0.1.0: move the pin to the tag
    (`dev/openapi-gen-pin.sh`), regenerate, and run 3 and 4.
 2. The open questions below are decided (license, names, OCaml bounds,

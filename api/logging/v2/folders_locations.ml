@@ -44,16 +44,7 @@ let list ~name ?extra_location_types ?filter ?page_size ?page_token () =
 (** {1 Subresources} *)
 
 module Buckets = Folders_locations_buckets
-(** Resource [folders.locations.buckets]. *)
-
 module Log_scopes = Folders_locations_log_scopes
-(** Resource [folders.locations.logScopes]. *)
-
 module Operations = Folders_locations_operations
-(** Resource [folders.locations.operations]. *)
-
 module Recent_queries = Folders_locations_recent_queries
-(** Resource [folders.locations.recentQueries]. *)
-
 module Saved_queries = Folders_locations_saved_queries
-(** Resource [folders.locations.savedQueries]. *)

@@ -40,10 +40,5 @@ let list ~name ?extra_location_types ?filter ?page_size ?page_token () =
 (** {1 Subresources} *)
 
 module Functions = Projects_locations_functions
-(** Resource [projects.locations.functions]. *)
-
 module Operations = Projects_locations_operations
-(** Resource [projects.locations.operations]. *)
-
 module Runtimes = Projects_locations_runtimes
-(** Resource [projects.locations.runtimes]. *)

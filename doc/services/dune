@@ -90,3 +90,16 @@
     datastore.md.checked
     (run ../snippets.exe %{dep:datastore.md} ../examples))
    (diff datastore.md datastore.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files ../examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    vertexai.md.checked
+    (run ../snippets.exe %{dep:vertexai.md} ../examples))
+   (diff vertexai.md vertexai.md.checked))))

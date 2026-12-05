@@ -10,9 +10,10 @@
   pagination, long-running operations, resumable uploads and streamed
   downloads, regional endpoints.
 - **Service layers** for Cloud Storage, Pub/Sub, Secret Manager, BigQuery,
-  Cloud Logging, Firestore and Datastore: streams, a batching publisher
-  and a subscriber loop, typed query rows, a `Logs` reporter, typed
-  documents and entities, and transactions.
+  Cloud Logging, Firestore, Datastore and Vertex AI: streams, a batching
+  publisher and a subscriber loop, typed query rows, a `Logs` reporter,
+  typed documents and entities, transactions, and Gemini's generation,
+  streamed answers, conversations, function calling and embeddings.
 
 ## Status
 
@@ -21,7 +22,8 @@ pinned from this repository. What works was checked against fakes with
 the three runners and live in a test project with Lwt and Eio (the
 service layers with Async too); the
 [limits](doc/limits.md) say what was not. In short: REST only (no gRPC:
-no BigQuery Storage API, no Pub/Sub StreamingPull, no streaming RPCs);
+no BigQuery Storage API, no Pub/Sub StreamingPull, no streaming RPCs;
+server-sent events in the Vertex AI layer only);
 the metadata server, workload identity federation and domain-wide
 delegation are tested offline only; no mTLS endpoints. The generator,
 runtime and runners are [openapi-gen](https://github.com/ocaml-sdks/openapi-gen),
@@ -126,7 +128,8 @@ let main () =
 - [Service layers](doc/services.md): [Cloud Storage](doc/services/storage.md),
   [Pub/Sub](doc/services/pubsub.md), [Secret Manager](doc/services/secretmanager.md),
   [BigQuery](doc/services/bigquery.md), [Cloud Logging](doc/services/logging.md),
-  [Firestore](doc/services/firestore.md), [Datastore](doc/services/datastore.md).
+  [Firestore](doc/services/firestore.md), [Datastore](doc/services/datastore.md),
+  [Vertex AI](doc/services/vertexai.md).
 - [Generating other APIs](doc/generating.md).
 - [js_of_ocaml and wasm_of_ocaml](doc/javascript.md).
 - [Limits](doc/limits.md).
@@ -147,7 +150,7 @@ included.
 | `gcloud-auth-service-account` | RS256 signing for service-account keys (mirage-crypto, x509) |
 | `gcloud-auth-consent` | A user's consent for a program with its own OAuth client (Gmail, Drive, Sheets): the loopback listener, the system's randomness, the 0600 credential file (native) |
 | `gcloud-api-<api>` | `gcloud-api-<api>.<version>` (`Gcloud_<api>_<version>`), one package per API: `artifactregistry` (v1), `bigquery` (v2), `cloudfunctions` (v2), `cloudkms` (v1), `cloudresourcemanager` (v3), `cloudscheduler` (v1), `cloudtasks` (v2), `compute` (v1), `datastore` (v1), `discovery` (v1), `drive` (v3), `firestore` (v1), `gmail` (v1), `iam` (v1), `iamcredentials` (v1), `logging` (v2), `monitoring` (v3), `pubsub` (v1), `run` (v2), `secretmanager` (v1), `sheets` (v4), `storage` (v1), `sts` (v1) |
-| `gcloud-services` | The service layers, as functors over a runner: `gcloud-services.storage`, `.pubsub`, `.secretmanager`, `.bigquery`, `.logging`, `.logging-logs`, `.firestore`, `.datastore` |
+| `gcloud-services` | The service layers, as functors over a runner: `gcloud-services.storage`, `.pubsub`, `.secretmanager`, `.bigquery`, `.logging`, `.logging-logs`, `.firestore`, `.datastore`, `.vertexai` (with `.vertexai.api`, the part of Vertex AI's API it uses) |
 | `gcloud-services-lwt`, `-eio`, `-async` | Their instances (`gcloud-services-lwt.storage`: `Gcloud_storage_lwt`, ...) |
 | `gcloud-gen` | The generator, its data, and `gcloud-gen-fetch`: bindings to any API version in your project |
 

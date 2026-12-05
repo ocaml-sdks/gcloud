@@ -13,16 +13,32 @@ their Discovery documents. What exists only over gRPC is out of reach:
 - Spanner sessions at scale, Bigtable's data API (not in the Discovery
   directory).
 
-Server-sent events over REST (`alt=sse`, e.g. Vertex AI's
-`streamGenerateContent`) are not wired either: Discovery does not mark
-which methods stream.
+Server streams over REST: the Vertex AI layer reads Gemini's
+`streamGenerateContent` with `alt=sse`, chunk by chunk as they arrive
+([Vertex AI](services/vertexai.md#streaming)), through the runners'
+`with_response_body` and `Openapi_runtime.Sse`. Elsewhere, a generated
+operation that streams (Firestore's `runQuery` and `batchGet`, the
+annotated ones) reads the whole answer, one JSON array, before returning
+it as a list; other APIs' streaming methods are not marked (Discovery
+does not say which stream), so their answer, an array, may not decode.
+Code that needs another stream incrementally can do as the Vertex AI
+layer does.
 
 ## Not tested, or not supported
 
 - **The metadata server, workload identity federation and federated
   users**: tested offline only. (Service-account keys and impersonation
   were checked live with Lwt and Eio, signed URLs with Lwt.)
-- **Async** live: through the service layers (all seven were checked
+- **Vertex AI**: Gemini on Vertex AI only (no Gemini Developer API
+  backend); generation, streaming, conversations, function calling and
+  JSON mode checked live with one model (`gemini-3.1-flash-lite`),
+  embeddings with two; thoughts, safety blocks, an error in the middle of
+  a stream and media parts against a fake only. Not covered by the layer
+  (the whole `aiplatform:v1` binding is generated on demand): tuning,
+  batch prediction, caches, files, endpoints, Imagen and Veo. 403
+  "eligible paid billing account" refusals are not retried
+  ([Errors](services/vertexai.md#errors-and-retries)).
+- **Async** live: through the service layers (all eight were checked
   live with Async, as with Lwt and Eio); the generated APIs' own live
   checks (`live_api`, Compute, media) ran with Lwt and Eio only.
 - **mTLS endpoints** (and certificate-bound tokens): not supported; the

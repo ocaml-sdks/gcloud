@@ -31,6 +31,7 @@ let pages =
     ("logging", "logging");
     ("firestore", "firestore");
     ("datastore", "datastore");
+    ("vertexai", "vertexai");
     ("generating", "generating");
     ("javascript", "javascript");
     ("limits", "limits");

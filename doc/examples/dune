@@ -34,6 +34,8 @@
   gcloud-services.logging-logs
   gcloud-services.firestore
   gcloud-services.datastore
+  gcloud-services.vertexai
+  gcloud-services.vertexai.api
   gcloud-services-lwt.storage
   gcloud-services-lwt.pubsub
   gcloud-services-lwt.secretmanager
@@ -41,6 +43,7 @@
   gcloud-services-lwt.logging
   gcloud-services-lwt.firestore
   gcloud-services-lwt.datastore
+  gcloud-services-lwt.vertexai
   gcloud-services-eio.storage
   gcloud-services-eio.pubsub
   gcloud-services-eio.secretmanager
@@ -48,6 +51,7 @@
   gcloud-services-eio.logging
   gcloud-services-eio.firestore
   gcloud-services-eio.datastore
+  gcloud-services-eio.vertexai
   gcloud-services-async.storage
   gcloud-services-async.pubsub
   gcloud-services-async.secretmanager
@@ -55,8 +59,10 @@
   gcloud-services-async.logging
   gcloud-services-async.firestore
   gcloud-services-async.datastore
+  gcloud-services-async.vertexai
   logs
   jsont
+  jsont.bytesrw
   ptime
   lwt
   lwt.unix

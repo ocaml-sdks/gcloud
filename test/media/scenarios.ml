@@ -726,7 +726,77 @@ module Memory = struct
   end)
 end
 
+(* A download whose first response is a 503 with Retry-After: the delay
+   slept is the server's (review 5: the media layer took no header). *)
+module Memory_retry = struct
+  let first = ref true
+  let slept = ref []
+
+  let e503 =
+    Gcloud_runtime.Error
+      (Gcloud_runtime.Api
+         {
+           code = 503;
+           message = "m";
+           status = Some "UNAVAILABLE";
+           details = [];
+           errors = [];
+         })
+
+  include Gcloud_media.Make (struct
+    type 'a io = 'a
+    type client = unit
+
+    let return x = x
+    let bind x f = f x
+    let fail = raise
+    let catch f h = try f () with e -> h e
+    let run ?timeout:_ ?retry:_ ?idempotent:_ () _ = failwith "run"
+    let sleep () d = slept := d :: !slept
+    let now () = 0.
+
+    let retry_policy () =
+      Openapi_runner.Retry.make ~max_retries:2 ~initial_delay:0.5 ~max_delay:0.5
+        ()
+
+    let exchange ?timeout:_ ~credentials:_ () _ = failwith "exchange"
+    let protect ~finally f = Fun.protect ~finally f
+
+    let with_response_body ?timeout:_ ?on_response () _ f =
+      if !first then (
+        first := false;
+        Option.iter
+          (fun g -> g ~status:503 ~headers:[ ("Retry-After", "0.25") ])
+          on_response;
+        raise e503)
+      else
+        let q = ref [ "data" ] in
+        f 200
+          [ ("content-length", "4") ]
+          (fun () ->
+            match !q with
+            | [] -> None
+            | c :: r ->
+                q := r;
+                Some c)
+  end)
+end
+
 let memory () =
+  pr "== a download answered 503 with Retry-After: 0.25, then 200";
+  (let b = Buffer.create 4 in
+   match
+     Memory_retry.download_to ()
+       (Gcloud_storage_v1.Objects.get_media ~bucket ~object_:"o" ())
+       (Buffer.add_string b)
+   with
+   | _ ->
+       pr "  %S; slept %s" (Buffer.contents b)
+         (String.concat ", "
+            (List.map
+               (fun d -> if d = 0.25 then "0.25" else "not 0.25")
+               !Memory_retry.slept))
+   | exception e -> pr "  %s" (describe e));
   let d = data ~seed:30 100_000 in
   let get = Gcloud_storage_v1.Objects.get_media ~bucket ~object_:"o" () in
   pr "== a gzip object as fetch gives it (review-gen 1)";

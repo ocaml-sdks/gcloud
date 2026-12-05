@@ -14,7 +14,7 @@
   gcloud-api-pubsub.v1
   gcloud-api-secretmanager.v1
   gcloud-api-storage.v1
-  gcloud-api-cloudresourcemanager.v3
+  gcloud_cloudresourcemanager_v3
   gcloud-api-logging.v2
   gcloud_run_v2
   gcloud-api-bigquery.v2

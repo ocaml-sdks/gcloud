@@ -9,3 +9,5 @@ aiplatform v1 services/vertexai/api gcloud_vertexai_api gcloud-services.vertexai
 # library and module names are those the whole API's package had.
 compute v1 test/apis/compute gcloud_compute_v1 -
 run v2 test/apis/run gcloud_run_v2 -
+cloudresourcemanager v3 test/apis/cloudresourcemanager gcloud_cloudresourcemanager_v3 -
+discovery v1 test/apis/discovery gcloud_discovery_v1 -

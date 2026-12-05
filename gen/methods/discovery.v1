@@ -1,0 +1,4 @@
+# The methods of discovery:v1 in the library gcloud_discovery_v1
+# (test/apis/discovery; gen/subsets), private: checks/live (anonymous calls).
+apis.getRest
+apis.list

@@ -1,6 +1,5 @@
 # The API versions generated into api/<name>/<version>/ (gen/gen-api.sh),
 # from gen/spec/<name>.<version>.json (gen/update-spec.sh).
-discovery v1
 storage v1
 pubsub v1
 bigquery v2
@@ -8,7 +7,6 @@ secretmanager v1
 iam v1
 iamcredentials v1
 sts v1
-cloudresourcemanager v3
 logging v2
 firestore v1
 datastore v1

@@ -12,7 +12,7 @@ type response = {
 }
 
 type gate = { opened : bool Atomic.t; passed : bool Atomic.t }
-type part = Data of string | Wait of gate
+type part = Data of string | Wait of gate | Until_closed of gate
 
 type t = {
   socket : Unix.file_descr;
@@ -100,6 +100,7 @@ let read_request fd =
 let gate () = { opened = Atomic.make false; passed = Atomic.make false }
 let open_gate g = Atomic.set g.opened true
 let passed g = Atomic.get g.passed
+let opened g = Atomic.get g.opened
 
 (* Bounded: 5 s at most. *)
 let wait_gate g =
@@ -109,6 +110,28 @@ let wait_gate g =
       go (n - 1))
   in
   go 1000;
+  Atomic.set g.passed true
+
+(* Bounded: 5 s at most. The client sends nothing more on this connection:
+   readable means closed (end of file) or reset. *)
+let wait_closed fd g =
+  let deadline = Unix.gettimeofday () +. 5. in
+  let buf = Bytes.create 1 in
+  let rec go () =
+    let left = deadline -. Unix.gettimeofday () in
+    if left > 0. then
+      match Unix.select [ fd ] [] [] left with
+      | [], _, _ -> go ()
+      | _ -> (
+          match Unix.read fd buf 0 1 with
+          | 0 -> Atomic.set g.opened true
+          | _ -> go ()
+          | exception Unix.Unix_error ((Unix.EINTR | Unix.EAGAIN), _, _) ->
+              go ()
+          | exception Unix.Unix_error _ -> Atomic.set g.opened true)
+      | exception Unix.Unix_error (Unix.EINTR, _, _) -> go ()
+  in
+  go ();
   Atomic.set g.passed true
 
 let write_string fd s = write_all fd s 0 (String.length s)
@@ -124,7 +147,8 @@ let serve_chunked fd (status, headers, parts) =
       | Data "" -> ()
       | Data s ->
           write_string fd (Printf.sprintf "%x\r\n%s\r\n" (String.length s) s)
-      | Wait g -> wait_gate g)
+      | Wait g -> wait_gate g
+      | Until_closed g -> wait_closed fd g)
     parts;
   write_string fd "0\r\n\r\n"
 

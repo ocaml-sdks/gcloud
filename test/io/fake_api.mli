@@ -46,9 +46,17 @@ val open_gate : gate -> unit
 val passed : gate -> bool
 (** Whether the server went past the gate (opened, or after 5 s). *)
 
+val opened : gate -> bool
+(** Whether the gate was opened (by {!open_gate}, or for {!Until_closed}
+    by the client closing the connection). *)
+
 type part =
   | Data of string  (** A chunk, written at once. *)
   | Wait of gate  (** Wait until the gate is opened, at most 5 s. *)
+  | Until_closed of gate
+      (** Wait until the client closes the connection (or resets it), at
+          most 5 s: the gate is then opened if it did, and passed in any
+          case. A client that releases a transfer early is seen here. *)
 
 val set_streaming :
   t -> (request -> (int * (string * string) list * part list) option) -> unit

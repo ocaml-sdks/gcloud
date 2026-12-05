@@ -1,0 +1,8 @@
+# The methods of drive:v3 in the library gcloud_drive_v3 (test/apis/drive;
+# gen/subsets), private: checks/workspace and test/workspace (files listed,
+# uploaded, downloaded, exported and deleted).
+files.create
+files.delete
+files.export
+files.get
+files.list

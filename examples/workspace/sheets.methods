@@ -1,0 +1,4 @@
+# The methods of Google Sheets (sheets:v4) sheets_values.ml calls.
+spreadsheets.values.get
+spreadsheets.values.append
+spreadsheets.batchUpdate

@@ -1,5 +1,5 @@
-; generate_api and generate_subset are projects of their own, built outside
-; this repository (they run gcloud-gen as installed, with its data, on a
-; fetched document and a pruned one).
+; generate_api, generate_subset and workspace are projects of their own,
+; built outside this repository (they run gcloud-gen as installed, with its
+; data, on a fetched document and on pruned ones).
 
-(dirs :standard \ generate_api generate_subset)
+(dirs :standard \ generate_api generate_subset workspace)

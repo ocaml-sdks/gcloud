@@ -1,9 +1,0 @@
-{0 gcloud-api-sheets}
-
-Google Sheets API ([sheets:v4]), generated from its Discovery document by [gcloud-gen]; see the guides in the documentation of [gcloud].
-
-{1 Libraries}
-
-{ul
-{- [gcloud-api-sheets.v4]: {!Gcloud_sheets_v4} (Google's documentation: {{:https://developers.google.com/workspace/sheets/}https://developers.google.com/workspace/sheets/})}
-}

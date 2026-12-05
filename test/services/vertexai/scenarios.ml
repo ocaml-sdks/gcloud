@@ -268,6 +268,20 @@ module Make (R : RUNNER) = struct
           ^ " " ^ m
       | None -> "no")
       (show r);
+    pr "-- thoughts, and a candidate stopped by the safety filters";
+    script server
+      [
+        ( 200,
+          V.response ~finish:"SAFETY"
+            ~parts:
+              [
+                {|{"text": "The user asks about...","thought": true}|};
+                V.text_part "Here is";
+              ]
+            () );
+      ];
+    let* r = R.generate c eu (Vx.prompt "...") in
+    pr "thoughts %S; %s" (Vx.Response.thoughts r) (show r);
     pr "-- errors";
     script server
       [ (400, V.error ~code:400 ~status:"INVALID_ARGUMENT" "temperature 9") ];
@@ -758,6 +772,12 @@ module Make (R : RUNNER) = struct
     in
     pr "a handler raising: %s; pending: %d" (describe r)
       (List.length (Vx.Chat.pending_calls ch));
+    (* The conversation usable again: its pending calls answered. *)
+    script server [ (200, V.response ~parts:[ V.text_part "Nice: 17" ] ()) ];
+    let* r = R.send_with_functions c ch handlers [] in
+    pr "then answered: %s; pending: %d, turns %d" (Vx.Response.text r)
+      (List.length (Vx.Chat.pending_calls ch))
+      (List.length (Vx.Chat.history ch));
     (* A handler sending on its own conversation: refused, the loop goes
        on. *)
     let ch = Vx.Chat.create ~tools eu in

@@ -19,6 +19,8 @@ call get_temperature (id call-1): city="Lyon"
 text "", finish STOP, usage 0+0=0
 -- a blocked prompt
 blocked: SAFETY blocked; text "", finish -, usage 4+0=4
+-- thoughts, and a candidate stopped by the safety filters
+thoughts "The user asks about..."; text "Here is", finish SAFETY, usage 0+0=0
 -- errors
 a 400: HTTP 400 INVALID_ARGUMENT: temperature 9 (requests 1)
 a 403: HTTP 403 PERMISSION_DENIED: Access requires an eligible paid billing account in a supported region, subject to our terms and policies (requests 1: not retried)
@@ -68,6 +70,7 @@ history: 6 turns, pending calls: 0
 max_rounds 1: 2 requests, 1 calls answered, the last response calls 1; pending: 1
 then with no parts: Nice: 17 (requests 1, calls 2)
 a handler raising: Failure("sensor broken"); pending: 1
+then answered: Nice: 17; pending: 0, turns 4
 a send from a handler: Invalid_argument: Gcloud_vertexai: a send of this chat is running; then done (requests 2, turns 4)
 an unknown function: cannot
   answered: true

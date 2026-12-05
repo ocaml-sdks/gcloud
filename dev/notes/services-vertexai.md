@@ -168,8 +168,9 @@ open decisions it settles. Each item says whether it was checked
 
 Project: the test project, application default credentials (user
 credentials with a quota project), model calls only, nothing created.
-45 model requests in all (the token's not counted), about 2,200 tokens;
-no 403 (none in any of them).
+57 model requests in all (and 7 token requests), about 3,000 tokens
+(the function loop's first round not counted: its usage is not
+returned); no 403.
 
 - Development probes (Lwt, 9 requests): `generate` on `eu` (14 tokens);
   a stream on `eu` (60 tokens: 4 chunks, the first at 0.45 to 0.50 s,
@@ -177,11 +178,12 @@ no 403 (none in any of them).
   (`gemini-embedding-001`, `europe-west1`, 8 values, 3 tokens); `predict`
   on `gemini-embedding-001` with one, then two instances (8 values each,
   3 and 2 tokens). Four of them were a mistaken rerun.
-- `checks/services/vertexai` once with each runner, all passed: 12 model
-  requests each (`aiplatform.eu.rep` 9, `aiplatform` 1,
+- `checks/services/vertexai` once with each runner, all passed (on the
+  layer's first commit), then once more with Lwt on the final code: 12
+  model requests a run (`aiplatform.eu.rep` 9, `aiplatform` 1,
   `europe-west1-aiplatform` 2) and the token's, 665 to 693 tokens, 5 to
-  11 s. The streamed turn (about 200 tokens, the second of three): 9 or
-  10 chunks, the first at 0.51 to 0.54 s, the end at 1.05 to 1.23 s
+  13 s. The streamed turn (about 200 tokens, the second of three): 9 or
+  10 chunks, the first at 0.47 to 0.54 s, the end at 1.05 to 1.30 s
   (checked: under 3/4). JSON mode gave `{"name": "Neil Armstrong",
   "year": 1969}`, pretty-printed; the function loop called `get_weather`
   for Lyon once and answered with its 21 °C; turn 3 remembered the name

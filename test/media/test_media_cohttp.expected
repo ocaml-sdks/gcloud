@@ -1,3 +1,5 @@
+== a download answered 503 with Retry-After: 0.25, then 200
+  "data"; slept 0.25
 == a gzip object as fetch gives it (review-gen 1)
   size -, 100000 bytes, equal
 == a resumable upload of a string (review-gen 3)

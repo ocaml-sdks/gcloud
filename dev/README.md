@@ -165,7 +165,7 @@ packages: `dune build --build-dir _build_414 --only-packages LIST @install
 
 ```sh
 gen/gen-api.sh            # api/, the subsets' libraries, the API packages' stanzas and opam files, from gen/spec/
-gen/update-spec.sh [REV]  # gen/spec/ at discovery-artifact-manager REV (the subsets pruned), regenerate, summarise
+gen/update-spec.sh [REV]  # gen/spec/ at discovery-artifact-manager REV (the subsets pruned) and the examples' pruned documents, regenerate, summarise
 ```
 
 `dev/subset-check.sh [DISCOVERY.json...]` generates subsets of the

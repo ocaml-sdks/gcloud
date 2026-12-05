@@ -1,5 +1,6 @@
 # Build and test the OCaml packages. Offline, but for the anonymous
-# js_of_ocaml smoke test (a public bucket) and the examples' documents.
+# js_of_ocaml smoke test (a public bucket), the examples' documents and
+# the whole APIs' (whole-apis).
 name: CI
 
 on:

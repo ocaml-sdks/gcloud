@@ -85,7 +85,8 @@ ln -s ../../openapi-gen vendor/openapi-gen
 - `checks/`: what needs the network (not run by `dune test`): `live/`
   (anonymous); with credentials, creating and deleting
   `gcloud-ocaml-check-*` resources in `GCLOUD_CHECK_PROJECT`:
-  `live_api/`, `media/`, `services/*/` (Lwt, Eio and Async), `compute/`
+  `live_api/`, `media/`, `services/*/` (Lwt, Eio and Async; Vertex AI's,
+  `services/vertexai/`, only calls models, about 2,000 tokens), `compute/`
   (Compute Engine's own operations: a network, a disk and an `e2-micro`
   instance, a cent or so); `auth/` (which credentials this machine has),
   `workspace/` (a user's consent, Gmail read only, Sheets and Drive on
@@ -122,6 +123,7 @@ GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_lwt.exe     # a bucket
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_eio.exe
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_lwt.exe  # and the other layers
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_async.exe # each layer, Async too
+GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/vertexai/live_lwt.exe # model calls, ~12 requests
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/compute/live_lwt.exe   # and live_eio.exe
 ./_build/default/checks/auth/auth_check.exe # prints the ADC source; no token
 node _build/default/checks/js/smoke.bc.js   # js_of_ocaml, network, no credentials

@@ -517,6 +517,10 @@ let () =
     (secret "projects/p/secrets/s");
   where "Secret Manager, a secret in mars-1 (no endpoint listed)"
     (secret "projects/p/locations/mars-1/secrets/s");
+  (* A region's name the document does not list: Secret Manager lists no
+     locational endpoint, so it is refused still (review 5). *)
+  where "Secret Manager, a secret in mars-north1 (no endpoint listed)"
+    (secret "projects/p/locations/mars-north1/secrets/s");
   (* Cloud Run lists regional and locational endpoints: a client's
      location goes to the regional one, as before. *)
   where ~location:"europe-west1" "Cloud Run, client in europe-west1"
@@ -563,6 +567,11 @@ let () =
       ("europe-west1", None);
       ("europe-west1", Some "eu");
       ("mars-1", None);
+      (* Review 5: a region's name not listed, at L-aiplatform (all its
+         locational endpoints have that form); not a region's name, refused. *)
+      ("mars-north1", None);
+      ("mars-north01", None);
+      ("Europe-west1", None);
     ];
   where ~location:"europe-west1"
     "Vertex AI, a publisher model (no location), client in europe-west1"

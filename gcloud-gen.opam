@@ -3,7 +3,7 @@ opam-version: "2.0"
 synopsis:
   "Generate OCaml bindings to any Google API from its Discovery document"
 description:
-  "gcloud-gen, the generator of the gcloud-api-* packages, for the APIs they do not cover: a dune rule in a project generates and builds the binding of an API version (gcloud-gen --dune-inc). Installed with it: the pagination overrides and the proto3 presence and long-running operation annotations of the preferred versions of the Discovery directory, and gcloud-gen-fetch, which fetches a Discovery document."
+  "gcloud-gen, the generator of the gcloud-api-* packages, for the APIs they do not cover: a dune rule in a project generates the methods it calls as one module, from the Discovery document pruned to them (gcloud-gen --methods, -o), or a whole API version (gcloud-gen --dune-inc). Installed with it: the pagination overrides and the proto3 presence and long-running operation annotations of the preferred versions of the Discovery directory, and gcloud-gen-fetch, which fetches a Discovery document."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"

@@ -144,7 +144,7 @@
 (package
  (name gcloud-gen)
  (synopsis "Generate OCaml bindings to any Google API from its Discovery document")
- (description "gcloud-gen, the generator of the gcloud-api-* packages, for the APIs they do not cover: a dune rule in a project generates and builds the binding of an API version (gcloud-gen --dune-inc). Installed with it: the pagination overrides and the proto3 presence and long-running operation annotations of the preferred versions of the Discovery directory, and gcloud-gen-fetch, which fetches a Discovery document.")
+ (description "gcloud-gen, the generator of the gcloud-api-* packages, for the APIs they do not cover: a dune rule in a project generates the methods it calls as one module, from the Discovery document pruned to them (gcloud-gen --methods, -o), or a whole API version (gcloud-gen --dune-inc). Installed with it: the pagination overrides and the proto3 presence and long-running operation annotations of the preferred versions of the Discovery directory, and gcloud-gen-fetch, which fetches a Discovery document.")
  (depends (ocaml (>= 4.14)) dune (yojson (>= 2.0.0)) openapi-gen
   (gcloud (and (= :version) :with-test)) (openapi-runtime :with-test)
   (jsont (and (>= 0.4.0) :with-test)) (bytesrw (and (>= 0.1.0) :with-test))

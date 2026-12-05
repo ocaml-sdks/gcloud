@@ -97,6 +97,14 @@ jobs:
           opam exec --switch="$GITHUB_WORKSPACE" -- gcloud-gen-fetch serviceusage v1
           cd ..
           opam exec --switch="$GITHUB_WORKSPACE" -- dune build @serviceusage/regen ./main.exe
+      # A subset generated as one module in a user's project from a pruned
+      # document, which the installed gcloud-gen writes again as committed.
+      - run: |
+          cp -r examples/generate_subset "$RUNNER_TEMP/generate_subset"
+          cd "$RUNNER_TEMP/generate_subset"
+          opam exec --switch="$GITHUB_WORKSPACE" -- gcloud-gen --fetch compute v1 --methods compute.methods
+          git diff --no-index --exit-code "$GITHUB_WORKSPACE/examples/generate_subset/compute.v1.json" compute.v1.json
+          opam exec --switch="$GITHUB_WORKSPACE" -- dune build ./main.exe
 
   opam-alone:
     # Each package installed alone in a switch of its own, with only what

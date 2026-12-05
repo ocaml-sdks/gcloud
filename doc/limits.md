@@ -80,6 +80,6 @@ layer does.
 ## Packages
 
 23 APIs are packaged; the others are generated in your project
-([Generating other APIs](generating.md)). Versions other than the
+([Generating the APIs you use](generating.md)). Versions other than the
 preferred one of each API are not annotated (their members are options,
 their operations' results JSON) unless their annotations are given.

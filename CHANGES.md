@@ -20,9 +20,25 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   Cloud Tasks, Compute Engine, Datastore, Discovery, Drive, Firestore,
   Gmail, IAM, IAM Credentials, Logging, Monitoring, Pub/Sub, Cloud Run,
   Secret Manager, Sheets, Cloud Storage, STS. Any other API is generated in a user's project
-  (`gcloud-gen --dune-inc`, a dune rule), with the pagination overrides
-  and annotations of the 311 preferred versions installed with
-  `gcloud-gen`, and `gcloud-gen-fetch`.
+  by a dune rule, with the pagination overrides and annotations of the 311
+  preferred versions installed with `gcloud-gen`, and `gcloud-gen-fetch`.
+- Subsets: `gcloud-gen --methods FILE` generates the methods of a file
+  (Discovery ids, with or without the API's prefix, `instances.*` for a
+  prefix; an id matching nothing is an error, with the nearest one), the
+  `operations.get` and `operations.cancel` their long-running operations
+  are polled with, and the schemas they reach, as the whole binding names
+  and generates them. `gcloud-gen --fetch API VERSION --methods FILE`
+  writes the Discovery document pruned to them (Compute's four instance
+  methods: 160 kB of 6.4 MB), which generates the same code as the whole
+  one with `--methods` and records its source and the names its schemas
+  alone would not give (member `x-gcloud-gen`); `--prune` prunes a local
+  one, `--list-methods` lists the ids. `gcloud-gen DOCUMENT -o NAME`
+  writes a binding as one module, `NAME.ml` and `NAME.mli`, for a dune
+  rule with fixed targets and a library without flags (a subset of a few
+  hundred methods compiles in seconds; whole APIs stay in several modules,
+  `--dune-inc`, which takes `--methods` too). `gcloud-gen --fetch`
+  downloads with `curl`; `gcloud-gen-fetch` is now a wrapper of it.
+  `doc/generating.md`, `examples/generate_subset`, `dev/notes/subset.md`.
 - Records follow the proto3 presence rule where the API has hand-written
   protos (plain scalars, enums, lists and maps are plain values, absent
   meaning zero); everything else is an `option`. Times are `Ptime`

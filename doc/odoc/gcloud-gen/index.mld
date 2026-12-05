@@ -1,11 +1,14 @@
 {0 gcloud-gen}
 
 [gcloud-gen] generates the binding of a Google API version from its
-Discovery document, as the [gcloud-api-*] packages are generated: in a
-dune project, [gcloud-gen --dune-inc DOCUMENT LIBRARY] writes the rules
-that generate and build it. [gcloud-gen-fetch API VERSION] fetches a
-document. Installed with them, in [share/gcloud-gen]: the pagination
-overrides and the annotations (result types of long-running operations,
-proto3 presence of members) of the preferred versions of the Discovery
-directory. The guide is "Generating other APIs", in the documentation of
-[gcloud].
+Discovery document, as the [gcloud-api-*] packages are generated, in a
+dune project: the methods of a file as one module
+([gcloud-gen --methods FILE DOCUMENT -o NAME]), from the document pruned
+to them ([gcloud-gen --fetch API VERSION --methods FILE]), or a whole API
+([gcloud-gen --dune-inc DOCUMENT LIBRARY] writes the rules that generate
+and build it). [gcloud-gen-fetch API VERSION] fetches a whole document.
+Installed with them, in [share/gcloud-gen]: the pagination overrides and
+the annotations (result types of long-running operations, proto3
+presence of members) of the preferred versions of the Discovery
+directory. The guide is "Generating the APIs you use", in the
+documentation of [gcloud].

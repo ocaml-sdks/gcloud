@@ -20,8 +20,8 @@ Pick what you need:
 - the APIs, one package each: `gcloud-api-storage` (library
   `gcloud-api-storage.v1`, module `Gcloud_storage_v1`), `gcloud-api-pubsub`,
   ... (the list is in the [README](../README.md#packages)); any other API is
-  generated in your project by `gcloud-gen` ([Generating other
-  APIs](generating.md));
+  generated in your project by `gcloud-gen`, the methods you call
+  ([Generating the APIs you use](generating.md));
 - the service layers, if they cover what you do: `gcloud-services-lwt`
   (`-eio`, `-async`), for Cloud Storage, Pub/Sub, Secret Manager, BigQuery,
   Cloud Logging, Firestore and Datastore ([Service layers](services.md));
@@ -164,7 +164,7 @@ every request (secrets in URLs redacted).
 - [Uploads and downloads](media.md).
 - [Service layers](services.md): Storage, Pub/Sub, Secret Manager,
   BigQuery, Logging, Firestore, Datastore.
-- [Generating other APIs](generating.md), [JavaScript](javascript.md),
+- [Generating the APIs you use](generating.md), [JavaScript](javascript.md),
   [Limits](limits.md).
 - The [examples](../examples/): complete programs that build outside this
   repository.

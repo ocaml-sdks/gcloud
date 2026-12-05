@@ -130,7 +130,7 @@ let main () =
   [BigQuery](doc/services/bigquery.md), [Cloud Logging](doc/services/logging.md),
   [Firestore](doc/services/firestore.md), [Datastore](doc/services/datastore.md),
   [Vertex AI](doc/services/vertexai.md).
-- [Generating other APIs](doc/generating.md).
+- [Generating the APIs you use](doc/generating.md).
 - [js_of_ocaml and wasm_of_ocaml](doc/javascript.md).
 - [Limits](doc/limits.md).
 - [Examples](examples/): complete programs, which build outside this
@@ -164,8 +164,8 @@ How the repository is organised, built, tested and regenerated:
 
 ## License
 
-ISC ([LICENSE.md](LICENSE.md)). The Discovery documents in `gen/spec` are
-Google's, from
+ISC ([LICENSE.md](LICENSE.md)). The Discovery documents in `gen/spec`, and
+the pruned one in `examples/generate_subset`, are Google's, from
 [discovery-artifact-manager](https://github.com/googleapis/discovery-artifact-manager)
 (Apache-2.0); `gen/spec/aiplatform.v1.json` is Vertex AI's, pruned to the
 methods of `gen/methods/aiplatform.v1` and the schemas they use

@@ -1,0 +1,7 @@
+# The methods of Compute Engine (compute:v1) this program calls, as their
+# Discovery ids (gcloud-gen --list-methods lists them); the API's prefix
+# (compute.) may be left out, and instances.* would take them all.
+instances.list
+instances.get
+instances.insert
+instances.delete

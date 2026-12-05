@@ -402,6 +402,11 @@ internals), which would serve openapi-gen's other users.
 
 ## For the follow-up (the packages removed)
 
+Done on 2026-12-05 (branch `trim-packages`): the 15 packages removed, the
+callers on private subsets in `test/apis/` (multi-file, through
+`gen/subsets` with public name `-`), CI's `whole-apis` job; see
+`dev/RELEASE.md`, decision 3. What follows was the plan.
+
 - In this repository, subsets go through `gen/subsets` and `gen/methods`
   (above): a line and a methods file, then `gen/update-spec.sh REV` with
   the pinned commit prunes the document and regenerates; the generated

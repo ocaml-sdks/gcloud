@@ -14,14 +14,18 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   resource (nested as the API's: `Gcloud_pubsub_v1.Projects.Topics`), the
   API's documentation converted to odoc. Every one of the 523 documents of
   the Discovery directory generates and compiles.
-- 23 API packages, `gcloud-api-<api>` with a library per version
-  (`gcloud-api-storage.v1`, `Gcloud_storage_v1`): Artifact Registry,
-  BigQuery, Cloud Functions, Cloud KMS, Resource Manager, Cloud Scheduler,
-  Cloud Tasks, Compute Engine, Datastore, Discovery, Drive, Firestore,
-  Gmail, IAM, IAM Credentials, Logging, Monitoring, Pub/Sub, Cloud Run,
-  Secret Manager, Sheets, Cloud Storage, STS. Any other API is generated in a user's project
-  by a dune rule, with the pagination overrides and annotations of the 311
-  preferred versions installed with `gcloud-gen`, and `gcloud-gen-fetch`.
+- Generation-first: Google's APIs are generated in the user's project by
+  a dune rule, normally the methods it calls (below), with the pagination
+  overrides and annotations of the 311 preferred versions installed with
+  `gcloud-gen`, and `gcloud-gen-fetch`. Packaged: the eight APIs the
+  service layers use, `gcloud-api-<api>` with a library per version
+  (`gcloud-api-storage.v1`, `Gcloud_storage_v1`): BigQuery, Datastore,
+  Firestore, IAM Credentials, Logging, Pub/Sub, Secret Manager, Cloud
+  Storage (19 packages in all). Compute Engine, Cloud Run, IAM, STS,
+  Resource Manager, Cloud KMS, Cloud Tasks, Cloud Scheduler, Cloud
+  Functions, Monitoring, Artifact Registry, Discovery, Gmail, Sheets and
+  Drive, packages during the preparation, are generated like any other
+  (`examples/workspace`: Gmail, Sheets and Drive's methods in a project).
 - Subsets: `gcloud-gen --methods FILE` generates the methods of a file
   (Discovery ids, with or without the API's prefix, `instances.*` for a
   prefix; an id matching nothing is an error, with the nearest one), the
@@ -37,7 +41,9 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   rule with fixed targets and a library without flags (a subset of a few
   hundred methods compiles in seconds; whole APIs stay in several modules,
   `--dune-inc`, which takes `--methods` too). `gcloud-gen --fetch`
-  downloads with `curl`; `gcloud-gen-fetch` is now a wrapper of it.
+  downloads with `curl`; `gcloud-gen-fetch` is now a wrapper of it. In a
+  subset, a schema has the merge-patch constructors when a kept
+  merge-patch method's body reaches it.
   `doc/generating.md`, `examples/generate_subset`, `dev/notes/subset.md`.
 - Records follow the proto3 presence rule where the API has hand-written
   protos (plain scalars, enums, lists and maps are plain values, absent
@@ -55,7 +61,8 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   variant with a constructor per member (Secret Manager's
   `Secret.expiration`: `Expire_time of Ptime.t | Ttl of Ptime.Span.t`;
   Firestore's `Value.value_type` with `Null_value` for `null`; the
-  `result` of operations), in 14 of the packaged APIs (113 groups) and
+  `result` of operations), in 14 of the 23 APIs packaged during the
+  preparation (113 groups) and
   any API generated with annotations; groups of two members or more,
   complete in the document. Decoding never fails because of a group (of
   several members, the first is kept). openapi-gen's `x-oneof`.

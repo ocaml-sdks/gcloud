@@ -3,10 +3,13 @@
 Media methods have a `_media` variant returning a `Gcloud_media.upload` or
 `Gcloud_media.download`, which each runner's `Media` module runs
 (`Gcloud_lwt.Media`, `Gcloud_eio.Media`, `Gcloud_async.Media`); the
-protocols are written once (`Gcloud_media`). In the committed APIs:
-Storage `objects.insert` and `objects.get`, BigQuery `jobs.insert`, Cloud
-Run `sourceUploads.upload`, Artifact Registry's uploads and download (not
-checked live).
+protocols are written once (`Gcloud_media`). In the packaged APIs:
+Storage `objects.insert` and `objects.get`, BigQuery `jobs.insert`; in
+generated ones, any method Discovery gives media, the library then
+needing `gcloud.media` (Drive's `files.create`, `get` and `export`, checked
+live; Gmail's `users.messages.send`, against a fake; Cloud Run's
+`sourceUploads.upload`, Artifact Registry's uploads and download, not
+checked).
 Each variant's documentation gives its protocols, media types and maximum
 size. For Cloud Storage, the [storage layer](services/storage.md) does
 the same with less code.

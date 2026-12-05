@@ -50,12 +50,14 @@ ln -s ../../openapi-gen vendor/openapi-gen
     this repository's package stanzas); `src/subset.ml`: `--methods`, the
     methods of a file and what they need, as a pruned Discovery document
     (`--prune`).
-  - `apis`: the API versions packaged. `subsets`: the API versions
-    generated in part into a layer's library (`aiplatform:v1` into
-    `services/vertexai/api`), with the methods kept in `methods/`
-    (`gcloud-gen --methods`: `gen/update-spec.sh` prunes their documents,
-    `gen/gen-api.sh` generates them). `spec/`: their
-    Discovery documents (the subsets' pruned), pinned to a commit of
+  - `apis`: the API versions packaged, those the service layers use (the
+    packaging decision of 2026-12-05: `RELEASE.md`, decision 3).
+    `subsets`: the API versions generated in part, into a layer's library
+    (`aiplatform:v1` into `services/vertexai/api`) or into a private one
+    (`test/apis/`), with the methods kept in `methods/` (`gcloud-gen
+    --methods`: `gen/update-spec.sh` prunes their documents,
+    `gen/gen-api.sh` generates them). `spec/`: their Discovery documents
+    (the subsets' pruned), pinned to a commit of
     `googleapis/discovery-artifact-manager` (`spec/VERSION`).
   - `pages.json` (the items member of the paginated methods the
     generator's rule does not resolve) and `annotations/` (the result types
@@ -67,7 +69,7 @@ ln -s ../../openapi-gen vendor/openapi-gen
     (`share/gcloud-gen`, `gen/dune`), with `fetch.sh` (`gcloud-gen-fetch`).
   - `test/`: the generator on a synthetic Discovery document; `test/subset/`
     its subsets.
-- `api/<api>/`: the generated packages (committed), `gcloud-api-<api>`,
+- `api/<api>/`: the eight generated packages (committed), `gcloud-api-<api>`,
   with a library per version (`api/<api>/<version>/`,
   `gcloud-api-<api>.<version>`) and an odoc index. Their stanzas in
   `dune-project`, between markers, are generated too.
@@ -86,6 +88,16 @@ ln -s ../../openapi-gen vendor/openapi-gen
   (pages, operations, retries against a fake API), `media/`
   (uploads and downloads against a fake of Cloud Storage, with faults),
   `services/` (the layers against fakes); with Lwt, Eio and Async.
+  `apis/`: the private libraries (no package, not installed; committed,
+  `gen/subsets`) of the APIs not packaged that the tests, checks and
+  guides' examples call, one per API with the methods they use, under the
+  names the packages had: `gcloud_compute_v1`, `gcloud_run_v2`,
+  `gcloud_cloudresourcemanager_v3`, `gcloud_discovery_v1`,
+  `gcloud_gmail_v1`, `gcloud_sheets_v4`, `gcloud_drive_v3`. A test of a
+  package reaches them under `dune build -p PACKAGE` (a stanza with no
+  package is kept) and with `opam install --with-test` (the archive is
+  the whole repository); their dependencies (`gcloud.runtime`,
+  `gcloud.media`, `jsont`, `ptime`) come with `gcloud`.
 - `checks/`: what needs the network (not run by `dune test`): `live/`
   (anonymous); with credentials, creating and deleting
   `gcloud-ocaml-check-*` resources in `GCLOUD_CHECK_PROJECT`:
@@ -102,13 +114,17 @@ ln -s ../../openapi-gen vendor/openapi-gen
   its regions into the Markdown, and `dune test` fails when they differ
   (`dune promote` updates the Markdown).
 - `examples/`: complete programs, using the packages' public names, which
-  build outside this repository; `examples/generate_api` and
-  `examples/generate_subset` are projects of their own (they run the
-  installed `gcloud-gen`), not built here.
+  build outside this repository; `examples/generate_api`,
+  `examples/generate_subset` and `examples/workspace` (Gmail, Sheets and
+  Drive) are projects of their own (they run the installed `gcloud-gen`),
+  not built here.
 - `dev/`: `doccheck/` (odoc on the descriptions of Discovery documents),
   `tools/` (annotations, names diff, studies), `genall.sh` (every
-  document generated and compiled), `subset-check.sh` (subsets of the
-  packaged APIs against their whole bindings), `openapi-gen-pin.sh`.
+  document generated and compiled), `whole-apis.sh` (the API versions of
+  `whole-apis`, those no longer packaged and AI Platform, fetched,
+  generated whole and compiled: CI's `whole-apis` job),
+  `subset-check.sh` (subsets of the packaged APIs and of those of
+  `whole-apis` against their whole bindings), `openapi-gen-pin.sh`.
 
 ## Building and testing
 
@@ -153,14 +169,22 @@ gen/update-spec.sh [REV]  # gen/spec/ at discovery-artifact-manager REV (the sub
 ```
 
 `dev/subset-check.sh [DISCOVERY.json...]` generates subsets of the
-packaged APIs (or of the documents given) and compares them with the whole
-bindings (`dev/notes/subset.md`, "Checks"; results in
-`dev/subset-check/out/`).
+packaged APIs and of those of `dev/whole-apis` (fetched), or of the
+documents given, and compares them with the whole bindings
+(`dev/notes/subset.md`, "Checks"; results in `dev/subset-check/out/`).
+`dev/whole-apis.sh OUT [API VERSION]` generates and compiles whole APIs
+in the dune workspace `OUT` (outside the repository, on disk: 330 MB), as
+CI's `whole-apis` job does (16 API versions, 90 s with 4 jobs).
 
-`gen/gen-api.sh` twice gives the same tree (CI checks it). To package an
-API version, add a line to `gen/apis`, then run `gen/update-spec.sh` with
-the pinned commit (`gen/spec/VERSION`); its annotations are in
-`gen/annotations` if it is a preferred version, else run the annotation
+`gen/gen-api.sh` twice gives the same tree (CI checks it). An API version
+is packaged only when a service layer depends on it: add a line to
+`gen/apis`, then run `gen/update-spec.sh` with the pinned commit
+(`gen/spec/VERSION`). A test, check or guide's example calling another
+API uses its private subset: a line in `gen/subsets` (`NAME VERSION
+test/apis/NAME gcloud_NAME_VERSION -`) and the methods in
+`gen/methods/NAME.VERSION` (add to them when a caller needs more), then
+`gen/update-spec.sh` with the pinned commit. The annotations are in
+`gen/annotations` for the preferred versions, else run the annotation
 tools (`dev/notes/presence-impl.md`). `python3 -I
 dev/tools/oneof_guard_test.py` tests the annotation guard for unions
 (no protoc needed). `dev/doccheck/doccheck.sh
@@ -170,7 +194,8 @@ DISCOVERY.json...` runs odoc on the descriptions of documents.
 
 `.github/workflows/`: `ci.yml` (build, tests, docs, formatting, opam
 lint, each package with opam, the OCaml 4.14 packages with 4.14, the
-regeneration check, the examples outside the repository, js_of_ocaml),
+regeneration check, the examples outside the repository, js_of_ocaml,
+whole APIs generated and compiled),
 `spec-update.yml` (weekly: the latest
 Discovery documents, a pull request with what changed), `live.yml`
 (manual, disabled until set up: the live checks with Workload Identity

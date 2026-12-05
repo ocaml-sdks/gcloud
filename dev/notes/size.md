@@ -4,6 +4,11 @@ Input to the packaging decision (PLAN 6.4). Measured in a scratch dune
 workspace (the generated code and a snapshot of the runtime), OCaml 5.4.0
 without flambda, dune 3.24.0, an i7-1165G7 (4 cores, 8 threads), 30 GB.
 
+Since 2026-12-05 (the packaging decision, `dev/RELEASE.md` decision 3)
+only the eight API packages the service layers use remain (`api/`: 94,817
+lines); the figures below for the others are of whole APIs a user may
+generate.
+
 **Load.** Other builds ran on the machine meanwhile (load average 8 to 45
 on 8 threads). Times are upper bounds, CPU (user + system) less affected
 than wall, and not comparable across rows taken at different loads: the

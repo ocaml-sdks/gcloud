@@ -21,7 +21,7 @@ This draft builds on two existing projects:
 | 2. Authentication | done; user credentials and impersonation checked live, the other sources offline (`auth.md`) |
 | 3. Runtime features | done but mTLS; server streaming: SSE in the Vertex AI layer only (3.6) (`phase3.md`, `media.md`, `generator-pass-2.md`) |
 | 4. Service layers | Storage, Pub/Sub, Secret Manager, BigQuery, Logging, Firestore (Native mode), Datastore, Vertex AI (Gemini: generation, SSE streaming, chat, functions, embeddings) done (`services-*.md`) |
-| 5. Packaging, documentation, release | prepared on branch `release-prep`, not published (`dev/RELEASE.md`) |
+| 5. Packaging, documentation, release | prepared on branch `release-prep`, not published (`dev/RELEASE.md`); generation-first since 2026-12-05 (6.4): 19 packages, the eight API packages the layers use |
 | 6. gRPC | not started |
 
 Section 6 lists the decisions to make. Four of them shape everything else: the specification source
@@ -419,6 +419,9 @@ Decided (2026-12-04): the Workspace APIs stay in this project under the
 same names (`gcloud-api-gmail`, `-sheets`, `-drive`, packaged; no rename,
 no `google-api-*`); users' consent for them is `gcloud-auth-consent`
 (`dev/notes/workspace.md`).
+Decided (2026-12-05, 6.4): generation-first; the packaged APIs are only
+those the service layers use, the Workspace APIs among the generated
+ones (`gcloud-auth-consent` stays a package).
 
 - **Versions:** preferred only, or every version (2.4 times the methods)? Recommendation: the
   preferred version of each API, plus named exceptions where a beta is what people use
@@ -449,7 +452,27 @@ about 4.1 MB installed per API version, 1.3 GB for the 311 preferred ones):
 
 Recommended, not done: AI Platform, Cloud SQL Admin, GKE, Spanner, DNS,
 Translation, Vision, Service Usage as packages once the repository's size
-is decided (`dev/RELEASE.md`).
+is decided (`dev/RELEASE.md`). Superseded on 2026-12-05 (below).
+
+Decided (2026-12-05, the maintainer), and done: **generation-first, in
+0.1.0**. Google publishes about 520 Discovery documents: there cannot be
+an opam package per API, and a list of the "widely used" ones is
+arbitrary and grows. The API packages are the eight the service layers
+depend on (`gcloud-api-storage`, `-pubsub`, `-secretmanager`,
+`-bigquery`, `-logging`, `-iamcredentials`, `-firestore`, `-datastore`;
+Vertex AI's 12 methods are a subset inside `gcloud-services`); the 15
+others packaged until then (Compute, Cloud Run, IAM, STS, Resource
+Manager, Cloud KMS, Cloud Tasks, Cloud Scheduler, Cloud Functions,
+Monitoring, Artifact Registry, Discovery, Gmail, Sheets, Drive) and every
+other API are generated in the user's project by `gcloud-gen`, normally
+the methods it calls from a pruned Discovery document, as one module
+(`doc/generating.md`, `dev/notes/subset.md`); `gcloud-gen` ships the
+annotations of all 311 preferred versions. 34 packages became 19. This
+repository's tests, checks and guides' examples that call a dropped API
+share a private library of its methods (`gen/subsets`, `test/apis/`),
+and CI's `whole-apis` job generates and compiles the dropped APIs whole
+(and AI Platform) to keep the generator tested on large APIs
+(`dev/RELEASE.md`, decision 3).
 
 ### 6.5 Typed results for long-running operations
 

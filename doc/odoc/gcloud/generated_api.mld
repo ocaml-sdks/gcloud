@@ -1,6 +1,6 @@
 {0 Calling the generated API}
 
-Each API version is a library generated from its Discovery document: [gcloud-api-storage.v1] is [Gcloud_storage_v1]. Its operations perform no I/O: they return a ['a Gcloud_runtime.op], which a runner sends ([Gcloud_lwt.run], [Gcloud_eio.run], [Gcloud_async.run]) with a client.
+Each API version is a library generated from its Discovery document, packaged ([gcloud-api-storage.v1] is [Gcloud_storage_v1]) or generated in your project by [gcloud-gen] under the name you give it ({{!page-generating} Generating the APIs you use}: [-o compute] gives [Compute]); here, Cloud Run's is generated as [gcloud_run_v2]. Both are the same code, with the same names. Its operations perform no I/O: they return a ['a Gcloud_runtime.op], which a runner sends ([Gcloud_lwt.run], [Gcloud_eio.run], [Gcloud_async.run]) with a client.
 
 {1 Names}
 
@@ -209,7 +209,7 @@ The [PATCH] methods of APIs with merge-patch semantics (Storage, Compute, BigQue
 {- A nested object takes its own patch ([Bucket_lifecycle.patch]), merged member by member; [X.patch_of v] sets what a record [v] has, [X.patch_of ~before v] replaces the object exactly.}
 {- An array is replaced whole; read-only members are not arguments.}}
 
-[patch_of ~before after] is the patch turning [before] into [after] (a copy of it, changed): equal members left out, removed ones [null]; read-only members left out, nested ones too (paths listed by the generator), and an object this leaves empty ([{"config":{}}] would create [config]). A patch is JSON ([(p :> Jsont.json)], [patch_jsont]). Records, and the [update] ([PUT]) methods replacing a resource, are unchanged; [PATCH] methods taking an [updateMask] keep their record. [Gcloud_runtime.with_nulls] adds [null]s to any request body.
+[patch_of ~before after] is the patch turning [before] into [after] (a copy of it, changed): equal members left out, removed ones [null]; read-only members left out, nested ones too (paths listed by the generator), and an object this leaves empty ([{"config":{}}] would create [config]). A patch is JSON ([(p :> Jsont.json)], [patch_jsont]). Records, and the [update] ([PUT]) methods replacing a resource, are unchanged; [PATCH] methods taking an [updateMask] keep their record. [Gcloud_runtime.with_nulls] adds [null]s to any request body. In a binding generated with only some methods ([gcloud-gen --methods]), a schema has these constructors when the body of a merge-patch method kept reaches it: keep the [patch] method you call.
 
 <!-- example: generated_api.ml patch -->
 

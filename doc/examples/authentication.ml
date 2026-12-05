@@ -82,6 +82,10 @@ module Emulator = struct
 end
 
 module Consent = struct
+  (* Gmail's methods, generated (in a user's project: gcloud-gen -o gmail;
+     here, the guides' library of them). *)
+  module Gmail = Gcloud_gmail_v1
+
   (* BEGIN consent *)
   (* The listener blocks: in a thread of its own. Cancelling the promise
      closes the listener, which ends the wait and frees the port. *)
@@ -152,8 +156,7 @@ module Consent = struct
         | Error e -> raise (Gcloud_runtime.Error (Auth e)))
 
   let unread client =
-    Gcloud_lwt.all client
-      (Gcloud_gmail_v1.Users.Messages.list ~q:"is:unread" ())
+    Gcloud_lwt.all client (Gmail.Users.Messages.list ~q:"is:unread" ())
   (* END consent-load *)
 
   (* BEGIN consent-eio *)

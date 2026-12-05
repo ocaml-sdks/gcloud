@@ -1,5 +1,6 @@
-(* Live check of the generated Compute Engine API (gcloud-api-compute.v1),
-   once for every runner, in the project GCLOUD_CHECK_PROJECT, zone
+(* Live check of the generated Compute Engine API (gcloud_compute_v1, the
+   methods test/apis/compute generates: gen/methods/compute.v1), once for
+   every runner, in the project GCLOUD_CHECK_PROJECT, zone
    GCLOUD_CHECK_COMPUTE_ZONE (default europe-west1-b):
 
    - read only: zones.list by pages (all, fold_pages, the runner's

@@ -1,9 +1,13 @@
 # Calling the generated API
 
-Each API version is a library generated from its Discovery document:
-`gcloud-api-storage.v1` is `Gcloud_storage_v1`. Its operations perform no
-I/O: they return a `'a Gcloud_runtime.op`, which a runner sends
-(`Gcloud_lwt.run`, `Gcloud_eio.run`, `Gcloud_async.run`) with a client.
+Each API version is a library generated from its Discovery document,
+packaged (`gcloud-api-storage.v1` is `Gcloud_storage_v1`) or generated in
+your project by `gcloud-gen` under the name you give it ([Generating the
+APIs you use](generating.md): `-o compute` gives `Compute`); here, Cloud
+Run's is generated as `gcloud_run_v2`. Both are the same code, with the
+same names. Its operations perform no I/O: they return a
+`'a Gcloud_runtime.op`, which a runner sends (`Gcloud_lwt.run`,
+`Gcloud_eio.run`, `Gcloud_async.run`) with a client.
 
 ## Names
 
@@ -304,7 +308,10 @@ create `config`).
 A patch is JSON (`(p :> Jsont.json)`, `patch_jsont`). Records, and the
 `update` (`PUT`) methods replacing a resource, are unchanged; `PATCH`
 methods taking an `updateMask` keep their record.
-`Gcloud_runtime.with_nulls` adds `null`s to any request body.
+`Gcloud_runtime.with_nulls` adds `null`s to any request body. In a binding
+generated with only some methods (`gcloud-gen --methods`), a schema has
+these constructors when the body of a merge-patch method kept reaches it:
+keep the `patch` method you call.
 
 <!-- example: generated_api.ml patch -->
 ```ocaml

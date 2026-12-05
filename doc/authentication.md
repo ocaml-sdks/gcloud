@@ -281,9 +281,35 @@ let client ~credentials_file =
       | Error e -> raise (Gcloud_runtime.Error (Auth e)))
 
 let unread client =
-  Gcloud_lwt.all client
-    (Gcloud_gmail_v1.Users.Messages.list ~q:"is:unread" ())
+  Gcloud_lwt.all client (Gmail.Users.Messages.list ~q:"is:unread" ())
 ```
+
+The Workspace APIs are not packaged: `Gmail` is the methods the program
+calls, generated in its project ([Generating the APIs you
+use](generating.md)), from the Discovery document pruned to them:
+
+```sh
+echo users.messages.list > gmail.methods
+gcloud-gen --fetch gmail v1 --methods gmail.methods   # gmail.v1.json
+```
+
+```dune
+(rule
+ (targets gmail.ml gmail.mli)
+ (action
+  (run gcloud-gen --methods %{dep:gmail.methods} %{dep:gmail.v1.json} -o gmail)))
+
+(library
+ (name gmail)
+ (modules gmail)
+ (libraries gcloud.runtime jsont ptime))
+```
+
+[examples/workspace](../examples/workspace/) lists and sends messages,
+reads and writes a spreadsheet and lists, uploads and downloads Drive
+files this way (Gmail's and Drive's media need `gcloud.media` too), with
+the credentials [examples/workspace_login](../examples/workspace_login/)
+saves.
 
 `load` reads a regular file of 64 KiB at most (not a directory, a FIFO
 or a device). Keep it as you would keep a password (it is written with

@@ -1,5 +1,5 @@
 (** Vertex AI: Gemini models (Google's publisher models), over a subset of
-    the generated [aiplatform:v1] binding ({!Api}).
+    the generated [aiplatform:v1] binding ({!Gcloud_vertexai_api}).
 
     Instances: [Gcloud_vertexai_lwt], [Gcloud_vertexai_eio],
     [Gcloud_vertexai_async] ({!Make} applied to a runner, with each
@@ -245,9 +245,9 @@ module type S = sig
     Response.t io
   (** [generate client model (prompt "...")]: the model's answer to the
       conversation, with a system instruction, generation settings
-      ([temperature], [maxOutputTokens], JSON mode: {!json_config}, ...),
+      ([temperature], [maxOutputTokens], JSON mode: {!Gcloud_vertexai.json_config}, ...),
       tools and safety settings. A blocked prompt is a response
-      ({!Response.blocked}), not an error. *)
+      ({!Gcloud_vertexai.Response.blocked}), not an error. *)
 
   val with_stream :
     ?system:string ->
@@ -321,7 +321,7 @@ module type S = sig
       convention, or any object), [Error] a message, which the model gets
       as [{"error": message}]. An exception it raises is not caught: it
       ends {!send_with_functions} (the history then ends with the calls
-      unanswered, {!Chat.pending_calls}). *)
+      unanswered, {!Gcloud_vertexai.Chat.pending_calls}). *)
 
   val send_with_functions :
     ?max_rounds:int ->
@@ -336,7 +336,9 @@ module type S = sig
       after [max_rounds] (default 10) rounds of answers: then the last
       response, whose calls are pending. A call of a function without
       handler is answered [{"error": "unknown function: NAME"}]. With no
-      [parts], the pending calls of the history are answered first.
+      [parts], the pending calls of the history are answered first. The
+      conversation is held throughout, handlers included: a {!send} of it
+      meanwhile fails with [Invalid_argument].
       Raises [Invalid_argument] if a function declared in the
       conversation's tools has no handler, or if there is nothing to
       send. *)
@@ -379,7 +381,7 @@ module type S = sig
   (** {1 The generated layer} *)
 
   val resolve : client -> model -> string io
-  (** The model's resource name ({!model_name} with the client's project if
+  (** The model's resource name ({!Gcloud_vertexai.model_name} with the client's project if
       it has none). Fails with [Invalid_argument] if no project is given or
       known. *)
 end

@@ -516,7 +516,58 @@ let () =
     "Secret Manager, a global secret, client in us-east1"
     (secret "projects/p/secrets/s");
   where "Secret Manager, a secret in mars-1 (no endpoint listed)"
-    (secret "projects/p/locations/mars-1/secrets/s")
+    (secret "projects/p/locations/mars-1/secrets/s");
+  (* Cloud Run lists regional and locational endpoints: a client's
+     location goes to the regional one, as before. *)
+  where ~location:"europe-west1" "Cloud Run, client in europe-west1"
+    (Gcloud_run_v2.Projects.Locations.Services.get
+       ~name:"projects/p/locations/europe-west1/services/s" ());
+  (* Vertex AI as gcloud-gen describes it (by name; regional endpoints for
+     its multi-regions only, locational ones for its regions, and the
+     -preprod hosts it also lists): the location in the path decides,
+     whatever the client's (dev/notes/services-vertexai.md). *)
+  let module G = Gcloud_runtime in
+  let e location url kind = { G.Endpoint.location; url; kind } in
+  let root = "https://aiplatform.googleapis.com/" in
+  ignore
+    (G.Endpoint.api ~root_url:root ~by_name:true
+       [
+         e "europe-west1" "https://europe-west1-aiplatform.googleapis.com/"
+           Locational;
+         e "eu" "https://eu-aiplatform.googleapis.com/" Locational;
+         e "eu" "https://aiplatform-preprod.eu.rep.googleapis.com/" Regional;
+         e "eu" "https://aiplatform.eu.rep.googleapis.com/" Regional;
+         e "us" "https://aiplatform.us.rep.googleapis.com/" Regional;
+       ]);
+  let generate l =
+    G.make ~meth:`POST ~base_url:root
+      ~path:
+        (Printf.sprintf
+           "/v1/projects/p/locations/%s/publishers/google/models/m:generateContent"
+           l)
+      ~response:G.Empty ()
+  in
+  List.iter
+    (fun (l, client) ->
+      where ?location:client
+        (Printf.sprintf "Vertex AI, a model in %s%s" l
+           (match client with Some c -> ", client in " ^ c | None -> ""))
+        (generate l))
+    [
+      ("global", None);
+      ("global", Some "eu");
+      ("global", Some "europe-west1");
+      ("eu", None);
+      ("eu", Some "europe-west1");
+      ("us", None);
+      ("europe-west1", None);
+      ("europe-west1", Some "eu");
+      ("mars-1", None);
+    ];
+  where ~location:"europe-west1"
+    "Vertex AI, a publisher model (no location), client in europe-west1"
+    (G.make ~meth:`GET ~base_url:root ~path:"/v1/publishers/google/models/m"
+       ~response:G.Empty ())
 
 (* Universe domains are host names (review 2, nit): spliced into hosts. *)
 let () =

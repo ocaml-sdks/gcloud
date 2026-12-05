@@ -120,7 +120,7 @@ a transfer broken after that fails with `Other`, the chunks delivered
 staying delivered. An error the stream ends with (an event with an
 `error` member, the HTTP status being 200 by then) is an `Api` error.
 Measured live (December 2026, `gemini-3.1-flash-lite` on `eu`, about 200
-tokens): the first chunk after 0.5 s, the end after 1.05 to 1.25 s, in
+tokens): the first chunk after 0.5 s, the end after 1.05 to 1.3 s, in
 9 or 10 chunks.
 
 ## Conversations
@@ -347,8 +347,8 @@ they change nothing, though a retried generation may be billed twice.
 account in a supported region, subject to our terms and policies"**: a
 test project whose billing account was not a paid one got it, now and
 then at first, then on every call; once the account had been made a paid
-one, on every call for a few minutes, then on 3 calls in 25, then on none
-of 45 later the same day (December 2026). It is not retried: it is a permission
+one, on two calls 5 minutes apart, then on 3 calls in 25, then on none
+of 57 later the same day (December 2026). It is not retried: it is a permission
 error, and retrying it would hide a project that cannot call models.
 Programs that see it on a project known to be set up may retry it
 themselves, after a few seconds.

@@ -86,7 +86,7 @@ ln -s ../../openapi-gen vendor/openapi-gen
   (anonymous); with credentials, creating and deleting
   `gcloud-ocaml-check-*` resources in `GCLOUD_CHECK_PROJECT`:
   `live_api/`, `media/`, `services/*/` (Lwt, Eio and Async; Vertex AI's,
-  `services/vertexai/`, only calls models, about 2,000 tokens), `compute/`
+  `services/vertexai/`, only calls models, about 700 tokens a runner), `compute/`
   (Compute Engine's own operations: a network, a disk and an `e2-micro`
   instance, a cent or so); `auth/` (which credentials this machine has),
   `workspace/` (a user's consent, Gmail read only, Sheets and Drive on

@@ -793,3 +793,93 @@ created and deleted by the check, its absence verified by name:
   with it): the demonstration of 1 had left its transaction open, its
   lock held; the check now rolls it back, and the reruns are those
   above.
+
+# Review 5, fixed (2026-12-05)
+
+The fifth review (`gcloud-scratch/review5/findings.md`, of `b443be0`:
+the Vertex AI layer; two important findings, seven minor, six nits)
+fixed on branch `review5-fixes`, from `main` at `63db1b0`, rebased onto
+`6508c7d` (the package trim). Each finding has a test in
+`test/services/vertexai` that failed before the fix: run against the
+unfixed layer (outputs in `gcloud-scratch/r5/before/`), or, for the
+tests of new arguments (`?timeout`, `chat_stream'`), against the fixed
+layer with only the finding's hunk reverted. The review's experiments
+were run again (their copies adapted where the API changed: `?timeout`
+variants, `protect` in the scripted runner, one 500 where three were
+scripted, the unlisted location sent to the fake).
+
+| # | Finding | Status | Test |
+|---|---|---|---|
+| 1 | Eio: a cancelled send left the conversation busy for good (`catch` skips its handler on `Cancelled`) | fixed: `Gcloud_runtime.RUNNER.protect` (`Lwt.finalize`, `Fun.protect`, `Monitor.protect`; the hand-written test runners too), the flag cleared there | "cancellation": a send, a function loop in its handler, a streamed send cancelled, then a send (before, Eio: "a send of this chat is running" three times) |
+| 2 | No timeout per call; a slow generation aborted by the client's 60 s and generated three times | fixed: `?timeout` on every function; 600 s by default for a generation (per attempt: the whole answer, or each read of a stream, the consumer's time included); a generation retried only on 429, a rate limit's 403, 503, 408 (and those error events before the first chunk), never after a transport error, a timeout, a 500, 502 or 504; `count_tokens` and the embeddings as idempotent requests | "timeouts and retries" (reverted hunks: the client's 0.3 s timed the generation out, a held answer was sent 5 times, a stream 3, a 500 retried); `test_vx_pure` retry table (before: transport errors and 5xx retried); experiment 1: requests 3, after 1 |
+| 3 | `events` went on after a failure; a consumer reading on recorded a partial turn | fixed: sticky failure (every later read raises it), nothing recorded once a read failed; the Lwt stream is not closed (a closed stream would read as a normal end to a consumer that catches the error) | "a failure in a stream is final" (before: "partial / 503 / after the error / end", the turn recorded) |
+| 4 | Function answers dropped when their request failed (handlers run again); an empty reply left the calls pending and the next send malformed | fixed: each answer kept in the conversation as its handler returns, re-sent on resume without running the handler; the turn of answers recorded once accepted (2xx), even with an empty reply (`pending_calls` empty, the history ending with the answers) | "function answers" (before: handlers ran 2+2, charged twice, pending 2 after the empty reply, the next send with 3 turns) |
+| 5 | A streamed turn lost when the consumer stops at the finish reason; Async's release asynchronous | fixed: recorded when the consumer's function is determined if the finish reason (or the end) was delivered and no read failed, every runner; Async's release documented, `chat_stream'` returns a deferred for it | "a streamed turn stopped at its finish reason" (before: history empty), "the instance's chat stream left" (reverted hunk: not recorded); experiment 5b with `chat_stream'`: the send after the release succeeds |
+| 6 | Eio's `Seq.t` one-shot | `Seq.memoize`: traversable again; it keeps the chunks read while reachable (bounded by the answer), documented, one fibre at a time | "the instance's stream looked at first" (before, Eio: `b|c`) |
+| 7 | 64 MiB events: about 350 MB for one; the counter reset by a read completing any event | fixed: 16 MiB, the count exact (fed line by line); measured: 15 MiB of text, 93 MiB of heap, 85 MB RSS; a 60 MiB event refused at 31 MiB of heap (before: 372 MiB) | `test_vx_pure` "an event, then 17 MiB without end in the same reads" (before: a JSON error at the end of the 17 MiB) |
+| 8 | The stream classification re-implemented `run`'s without headers; the 403 sentence | fixed: `Gcloud_runtime.failure_verdict`, the classification `run` uses, with the failed response's headers (`with_response_body`'s `?on_response`), shared with `Gcloud_media` (its download retries now read a 503's `Retry-After`); the sentence: no 403 but a rate limit's | `test_vx_pure`: a 503 with `Retry-After: 0.25` (slept 0.25), a 429 with `RetryInfo` 0.125 s, the verdict table |
+| 9 | An unlisted location failed at call time with an undocumented `Invalid_argument` | fixed: a region's name goes to `L-<root host>` when the API lists locational endpoints all of that form (`aiplatform` only among the repository's bindings: Cloud Run's document has such endpoints but is not served by name); any other location refused by `Gcloud_vertexai.model`, documented. Deviation: an unknown multi-region (`asia`) is refused rather than sent to `asia-aiplatform`, which is not how multi-regions are served (`eu-aiplatform` answers 404) | "locations" (before: `Invalid_argument` from the runtime at call time); `test_runtime` unchanged |
+| 10 | An empty `data:` event fails the stream | upstream's (`Openapi_runtime.Sse`), not patched; below | — |
+| 11 | A body ending mid-event before the first chunk | not retried (as a transport error at that point now), message "the stream ended in the middle of an event: ..." | `test_vx_pure` "the body ending in its first event" |
+| 12 | "billed twice" | the guide and the `.mli` rewritten (a generation retried only when the server did not do the work) | — |
+| 13 | The check printed Google's messages verbatim | the project id as `PROJECT`, `projects/<digits>` as `projects/NUMBER` | checked on sample messages |
+| 14 | CI and spec-update hard-coded the subset; no re-prune check; the label | the directories from `gen/subsets` and the label: done on `main` meanwhile (`6508c7d`); added: a CI step pruning each subset's document again with its methods file, which must not change | the step run on the 8 subsets (unchanged), and with a method added to `aiplatform.v1`, one removed from it and one from `drive.v3` (each fails) |
+| 15 | `c_busy` not atomic | `Atomic.compare_and_set`; a `Chat.t` documented as one domain's | — |
+
+Cancellation audit (decision 1: every `catch` used for cleanup in
+`services/` and `runtime/media`): fixed here, the conversation flag
+(`exclusive`) and the streamed turn's recording (`send_stream`). Fine:
+Datastore and Firestore transactions (`on_failure` under
+`Cancel.protect`), BigQuery, Storage, Secret Manager, `Helpers.wait`,
+the media upload sessions. Found, not fixed (outside the Vertex AI
+layer; each needs its own test): the Logging writer's `kick` (`sending`
+and `finished` not restored on an Eio cancellation: a later `flush` can
+wait for good); the Pub/Sub publisher's `send` (items never settled on
+a cancellation); Pub/Sub's `request` and `run_handler` (counters and the
+busy key left set). Each is a `protect ~finally` in place of the
+`catch`.
+
+Decisions:
+
+- The generations' retries are the layer's loop over
+  `with_response_body`: `run`'s `~idempotent` retries transport errors
+  all or none, and a Google error body turns a rate limit into `Api`,
+  which loses `Retry-After`; hence `on_response`. Side effect: these
+  retries emit no runner `Log.Retry` event.
+- The Lwt stream stays open after a failure (sticky reads instead).
+- An empty reply to function answers: the history ends with the answers
+  and the next turn follows them (Vertex accepted it live).
+- A `send` of other parts while answers are kept drops them once the
+  server has answered.
+
+## For upstream (openapi-gen): an empty `data:` event (nit 10)
+
+`Openapi_runtime.Sse` dispatches an event whose data buffer is empty:
+for the input `data:\n\n`, `Sse.feed` returns an event
+with `data = ""`. The WHATWG HTML specification, "Interpreting an event
+stream", dispatch step 2: "If the data buffer is an empty string, set
+the data buffer and the event type buffer to the empty string and
+return" (no event). A consumer decoding each event as JSON then fails on
+an event the specification never delivers (Gcloud_vertexai: "Expected
+JSON value but found end of text"). Gemini sends none; seen with a
+scripted stream only. Fix: in the dispatch, return no event when the
+data buffer is empty (resetting the event type); a test: `data:\n\n`
+between two events gives the two events only.
+
+## Checks (2026-12-05, review5-fixes on 6508c7d, openapi-gen 7668ce7)
+
+- OCaml 5.4: `dune build @install @runtest @fmt --force` (`TERM=dumb`):
+  ok; `@doc`: 0 warnings; `gen/gen-api.sh`: no change.
+- OCaml 4.14 (switch 4.14.2), CI's set (`OCAML_414` and the eight
+  `gcloud-api-*`), `dune build -p ... @install @runtest`: ok.
+- Packages alone from a `git archive` (`dune build -p P @install
+  @runtest`, a fresh `_build` each, dependencies installed in a scratch
+  prefix, openapi-gen's from an archive of `7668ce7`): `gcloud`,
+  `gcloud-services`, `gcloud-services-lwt`, `-eio`, `-async`: ok.
+- `test_vx_{pure,lwt,eio,async}` 20 times each and 10 times under CPU
+  load: identical; at most 39 MB and 3.7 s a run. Lwt and Eio give the
+  same output, Async the same but one line for the cancellation cases.
+- Live, the test project, `checks/services/vertexai` once with Lwt, Eio
+  and Async: all passed, 13 requests a run, 661 to 695 tokens; and 3
+  requests to see how Vertex takes the turns after function answers
+  (both forms answered). No token nor project id in the logs.

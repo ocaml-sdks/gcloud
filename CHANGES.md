@@ -250,19 +250,33 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   (`allow_literals` false).
 - Vertex AI (`gcloud-services.vertexai`, `Gcloud_vertexai`, and its
   instances `gcloud-services-{lwt,eio,async}.vertexai`): Gemini models in
-  a project and location (the location's endpoint), `generate` (system
+  a project and location (the location's endpoint; a region the
+  document does not list yet on `L-aiplatform`, any other location
+  refused by `model`), `generate` (system
   instruction, generation settings, JSON mode with a schema, tools and
   function declarations, safety) with accessors on the response; streams
-  over `alt=sse` read as they come (an `Lwt_stream.t`, an Eio `Seq.t`, an
-  Async pipe, a fold), retried before their first chunk only, an error
-  event an `Api` error, the transfer released on an early stop, an
-  exception or a cancellation; conversations keeping the model's turns as
+  over `alt=sse` read as they come (an `Lwt_stream.t`, an Eio `Seq.t`,
+  memoised, an Async pipe, a fold), an error event an `Api` error, a
+  failure final, an event at most 16 MiB, the transfer released on an
+  early stop, an exception or a cancellation; a generation's timeout
+  (600 s by default, per call `?timeout`: the whole answer, or each read
+  of a stream), and its retries only when the server did not do the
+  work (429, a rate limit's 403, 503, 408; not after a transport error,
+  a timeout or another 5xx: each attempt is billed), a stream's before
+  its first chunk only; conversations keeping the model's turns as
   the JSON received (thought signatures and unknown parts sent back
-  unchanged; saved and restored as JSON); a function-calling loop
+  unchanged; saved and restored as JSON), a streamed turn recorded once
+  its finish reason was read, released however an exchange ends
+  (cancellation included); a function-calling loop
   (handlers by name, a bound on rounds, a handler's `Error` sent to the
-  model); `count_tokens`; embeddings by `embedContent` and by `predict`.
-  A 403 is never retried (the "eligible paid billing account" refusal of
-  new paid accounts documented). Over the twelve methods of
+  model, answers kept and sent again on resume without running their
+  handlers again, a turn of answers recorded once accepted); `count_tokens`;
+  embeddings by `embedContent` and by `predict`. No 403 is retried but a
+  rate limit's (the "eligible paid billing account" refusal of new paid
+  accounts documented). `Gcloud_runtime.RUNNER` has `protect`, and
+  `with_response_body` an `?on_response`; `Gcloud_runtime.failure_verdict`
+  is the retry classification, shared with media (a 503's `Retry-After`
+  read there too). Over the twelve methods of
   `aiplatform:v1` it uses, generated into `gcloud-services.vertexai.api`
   (`Gcloud_vertexai.Api`) from the Discovery document pruned to them
   (`gen/subsets`, `gen/methods`; `gcloud-gen --methods`).

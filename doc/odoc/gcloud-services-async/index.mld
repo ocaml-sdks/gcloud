@@ -2,4 +2,4 @@
 
 The service layers over [gcloud-async], with Async pipes.
 
-{!modules: Gcloud_storage_async Gcloud_pubsub_async Gcloud_secretmanager_async Gcloud_bigquery_async Gcloud_logging_async Gcloud_firestore_async Gcloud_datastore_async Gcloud_services_runner_async}
+{!modules: Gcloud_storage_async Gcloud_pubsub_async Gcloud_secretmanager_async Gcloud_bigquery_async Gcloud_logging_async Gcloud_firestore_async Gcloud_datastore_async Gcloud_vertexai_async Gcloud_services_runner_async}

@@ -1,0 +1,72 @@
+; Gcloud_vertexai against Fake_api (test/io) scripted with what Vertex AI
+; answers (Fake_vertex: generation, server-sent events as recorded live),
+; with Lwt, Eio and Async: the same scenarios, the same output; and the
+; stream decoder and its retries over a scripted runner, without network
+; (test_vx_pure: every split of the bytes).
+
+(library
+ (name vx_scenarios)
+ (modules fake_vertex scenarios)
+ (libraries
+  fake_api
+  gcloud.runtime
+  gcloud-services.vertexai
+  gcloud-services.vertexai.api
+  jsont
+  jsont.bytesrw))
+
+(test
+ (name test_vx_pure)
+ (modules test_vx_pure)
+ (package gcloud-services)
+ (libraries
+  gcloud.runtime
+  gcloud-services.vertexai
+  gcloud-services.vertexai.api
+  openapi-runtime
+  openapi-runtime.runner
+  jsont))
+
+(test
+ (name test_vx_lwt)
+ (modules test_vx_lwt)
+ (package gcloud-services-lwt)
+ (libraries
+  vx_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services.vertexai
+  gcloud-services-lwt.vertexai
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(test
+ (name test_vx_eio)
+ (modules test_vx_eio)
+ (package gcloud-services-eio)
+ (libraries
+  vx_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-eio
+  gcloud-services.vertexai
+  gcloud-services-eio.vertexai
+  eio
+  eio_main))
+
+(test
+ (name test_vx_async)
+ (modules test_vx_async)
+ (package gcloud-services-async)
+ (libraries
+  vx_scenarios
+  fake_api
+  gcloud.runtime
+  gcloud-async
+  gcloud-services.vertexai
+  gcloud-services-async.vertexai
+  async_kernel
+  async_unix
+  core))

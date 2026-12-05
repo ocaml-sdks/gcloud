@@ -1,0 +1,58 @@
+(* Scenarios with Gcloud_vertexai_async. *)
+
+open Async_kernel
+module Vx = Gcloud_vertexai_async
+
+module S = Vx_scenarios.Scenarios.Make (struct
+  include Vx
+
+  let client ~base_url =
+    Gcloud_async.Client.make ~base_url ~timeout:10. ~project:"p"
+      ~retry:
+        (Gcloud_runtime.Retry.make ~initial_delay:0.01 ~max_delay:0.01
+           ~rate_limit_delay:0.01 ())
+      Gcloud_runtime.Anonymous
+
+  let return = Deferred.return
+  let bind x f = Deferred.bind x ~f
+  let catch = Gcloud_async.Io.catch
+  let sleep d = Async_unix.after (Core.Time_float.Span.of_sec d)
+  let text = Gcloud_vertexai.Response.text
+
+  let stream_texts c m p =
+    Deferred.map
+      (Pipe.to_list (Vx.stream c m p))
+      ~f:(List.map (function Ok r -> text r | Error e -> raise e))
+
+  (* The pipe closed after its first chunk. *)
+  let stream_first c m p =
+    let pipe = Vx.stream c m p in
+    Deferred.map (Pipe.read pipe) ~f:(fun r ->
+        Pipe.close_read pipe;
+        match r with
+        | `Ok (Ok r) -> text r
+        | `Ok (Error e) -> raise e
+        | `Eof -> "-")
+
+  (* No cancellation in Async: the pipe closed while its producer waits
+     for the second chunk. *)
+  let cancel_stream c m p ~on_first =
+    let pipe = Vx.stream c m p in
+    Deferred.bind (Pipe.read pipe) ~f:(fun r ->
+        (match r with
+        | `Ok (Ok r) -> on_first (text r)
+        | `Ok (Error e) -> raise e
+        | `Eof -> on_first "-");
+        Pipe.close_read pipe;
+        return "cancelled (the pipe closed)")
+
+  let chat_stream_texts c ch parts =
+    Deferred.map
+      (Pipe.to_list (Vx.chat_stream c ch parts))
+      ~f:(List.map (function Ok r -> text r | Error e -> raise e))
+end)
+
+let () =
+  let server = Fake_api.start () in
+  Async_unix.Thread_safe.block_on_async_exn (fun () -> S.main server);
+  Fake_api.stop server

@@ -1,10 +1,9 @@
 # The API versions dev/whole-apis.sh (CI's whole-apis job) generates in
 # full and compiles, fetched at the pinned snapshot (gen/spec/VERSION):
-# the generator on whole, large APIs, those the repository no longer
-# packages (the packaging decision of 2026-12-05; the packaged ones,
-# gen/apis, are generated whole by gen/gen-api.sh and built by every
-# dune build), and AI Platform, of which gcloud-services.vertexai
-# generates 12 methods.
+# the generator on whole, large APIs that the repository does not package
+# (the packaged ones, gen/apis, are generated whole by gen/gen-api.sh and
+# built by every dune build), AI Platform among them, of which
+# gcloud-services.vertexai generates 12 methods.
 compute v1
 run v2
 iam v1

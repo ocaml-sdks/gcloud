@@ -50,8 +50,7 @@ ln -s ../../openapi-gen vendor/openapi-gen
     this repository's package stanzas); `src/subset.ml`: `--methods`, the
     methods of a file and what they need, as a pruned Discovery document
     (`--prune`).
-  - `apis`: the API versions packaged, those the service layers use (the
-    packaging decision of 2026-12-05: `RELEASE.md`, decision 3).
+  - `apis`: the API versions packaged, those the service layers use.
     `subsets`: the API versions generated in part, into a layer's library
     (`aiplatform:v1` into `services/vertexai/api`) or into a private one
     (`test/apis/`), with the methods kept in `methods/` (`gcloud-gen
@@ -121,7 +120,7 @@ ln -s ../../openapi-gen vendor/openapi-gen
 - `dev/`: `doccheck/` (odoc on the descriptions of Discovery documents),
   `tools/` (annotations, names diff, studies), `genall.sh` (every
   document generated and compiled), `whole-apis.sh` (the API versions of
-  `whole-apis`, those no longer packaged and AI Platform, fetched,
+  `whole-apis`, large APIs that are not packaged, fetched,
   generated whole and compiled: CI's `whole-apis` job),
   `subset-check.sh` (subsets of the packaged APIs and of those of
   `whole-apis` against their whole bindings), `openapi-gen-pin.sh`.

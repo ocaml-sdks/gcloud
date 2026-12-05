@@ -418,9 +418,7 @@ version; `test/io/test_logs_*`, a recording reporter at `Debug`):
   `Io`, which logs every line at `Debug`, source `cohttp.lwt.io`: tokens
   and bodies). Measured over plain HTTP; its TLS (conduit-lwt-unix's
   choice of library) was not.
-- Eio: nothing from openapi-eio (before openapi-gen ec58257 it wrote and
-  read through cohttp-eio's IO, which logs every line at `Debug`, source
-  `cohttp.eio.io`); but over TLS, the `tls` library's `tls.tracing`
+- Eio: nothing from openapi-eio; but over TLS, the `tls` library's `tls.tracing`
   source hex-dumps every record at `Debug`, the decrypted application
   data included (`application-data-out`, `application-data-in`): the
   `Authorization: Bearer` header, request and response bodies, and the

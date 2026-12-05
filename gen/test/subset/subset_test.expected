@@ -51,8 +51,8 @@ $ gcloud-gen --prune TMP/x.json ../discovery.json
 gcloud-gen: --prune needs --methods
 exit code 1
 $ gcloud-gen --methods unknown.methods forms.json -o TMP/x
-gcloud-gen: unknown.methods:2: projects.items.gett matches no method of example:v1 (a pruned document: prune the whole one again) (did you mean projects.items.get?)
-unknown.methods:3: projects.items.list matches no method of example:v1 (a pruned document: prune the whole one again) (did you mean projects.items.get?)
+gcloud-gen: unknown.methods:2: projects.items.gett matches no method of example:v1 (a pruned document: prune the whole one again)
+unknown.methods:3: projects.items.list matches no method of example:v1 (a pruned document: prune the whole one again)
 exit code 1
 $ gcloud-gen ../discovery.json -o TMP/Bad
 gcloud-gen: -o Bad: a library name (a-z, 0-9, _, from a letter)

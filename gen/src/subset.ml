@@ -233,7 +233,8 @@ let select ~file doc =
                api
                (if pruned then " (a pruned document: prune the whole one again)"
                 else "")
-               (match suggestion e all with
+               (* A pruned document lacks most ids: no suggestion. *)
+               (match if pruned then None else suggestion e all with
                | Some s -> Printf.sprintf " (did you mean %s?)" s
                | None -> "")))
       entries

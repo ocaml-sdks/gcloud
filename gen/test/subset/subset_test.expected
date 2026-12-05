@@ -1,0 +1,171 @@
+== --list-methods ../discovery.json
+example.projects.items.get
+example.projects.items.list
+example.projects.items.query
+example.projects.items.create
+example.projects.items.delete
+example.projects.items.getIamPolicy
+example.projects.items.archive
+example.projects.items.purge
+example.projects.items.export
+example.projects.items.restore
+example.projects.items.aggregatedList
+example.projects.items.rows
+example.projects.items.table
+example.projects.items.keywords
+example.projects.items.notes.list
+example.projects.others.getIamPolicy
+example.projects.locations.get
+example.projects.locations.getConfig
+example.projects.locations.legacyGet
+example.projects.locations.listWidgets
+example.projects.locations.searchWidgets
+example.projects.locations.listPairs
+example.projects.locations.listOdd
+example.projects.operations.get
+example.projects.operations.cancel
+example.files.insert
+example.files.update
+example.files.attach
+example.files.stamp
+example.files.archive
+example.files.copy
+example.files.get
+example.files.export
+example.files.watch
+example.files.list
+example.files.shard
+example.files.fetch
+== errors
+$ gcloud-gen --methods unknown.methods --prune TMP/x.json ../discovery.json
+gcloud-gen: unknown.methods:2: projects.items.gett matches no method of example:v1 (did you mean projects.items.get?)
+exit code 1
+$ gcloud-gen --methods prefix.methods --prune TMP/x.json ../discovery.json
+gcloud-gen: prefix.methods:2: projects.item.* matches no method of example:v1 (did you mean projects.items.*?)
+prefix.methods:4: something.else matches no method of example:v1
+exit code 1
+$ gcloud-gen --methods empty.methods --prune TMP/x.json ../discovery.json
+gcloud-gen: empty.methods: no method selected
+exit code 1
+$ gcloud-gen --prune TMP/x.json ../discovery.json
+gcloud-gen: --prune needs --methods
+exit code 1
+$ gcloud-gen --methods unknown.methods --prune TMP/x.json forms.json
+gcloud-gen: unknown.methods:2: projects.items.gett matches no method of example:v1 (a pruned document: prune the whole one again) (did you mean projects.items.get?)
+unknown.methods:3: projects.items.list matches no method of example:v1 (a pruned document: prune the whole one again) (did you mean projects.items.get?)
+exit code 1
+$ gcloud-gen --list-methods not_json.json
+gcloud-gen: not_json.json: not a JSON document
+exit code 1
+$ gcloud-gen --list-methods missing.json
+gcloud-gen: missing.json: No such file or directory
+exit code 1
+== forms.json: its methods and schemas
+example.projects.items.get
+example.projects.items.query
+example.projects.items.archive
+example.projects.locations.listWidgets
+example.projects.locations.listPairs
+example.projects.locations.listOdd
+example.projects.operations.get
+example.projects.operations.cancel
+example.files.insert
+example.files.get
+Item File GoogleCloudExampleV1Widget GoogleCloudExampleV1beta1Widget GoogleCloudExampleV1_Nested_Thing GoogleProtobufEmpty ListWidgetsResponse ListPairsResponse ListOddResponse Tree Branch GoogleLongrunningOperation GoogleRpcStatus CancelOperationRequest
+709 lines (../discovery.json: 1751)
+== forms.json: its record
+  "x-gcloud-gen": {
+    "comment": "Pruned by gcloud-gen --methods: the methods of a methods file, those its operations are polled with, and the schemas they reach. gcloud-gen generates them from this document as from the whole one, their types named as there.",
+    "source": "gen/test/discovery.json",
+    "added": {
+      "example.projects.operations.cancel": "operations.cancel: cancels the operations of example.projects.items.archive",
+      "example.projects.operations.get": "operations.get: polls the operations of example.projects.items.archive"
+    },
+    "parameterNames": {
+      "example.projects.items.get view": "GetView"
+    }
+  }
+}
+== multi-file: ../discovery.json with --methods, forms.json
+20 files, the same bytes
+== multi-file subset of ../discovery.json (forms.methods) against the whole binding
+files: api_endpoints.ml files.ml files.mli lib.ml projects_items.ml projects_items.mli projects_locations.ml projects_locations.mli projects_operations.ml projects_operations.mli schemas_7f34caad.ml schemas_7f34caad.mli schemas_files.ml schemas_files.mli schemas_projects_items.ml schemas_projects_items.mli schemas_projects_locations.ml schemas_projects_locations.mli schemas_projects_operations.ml schemas_projects_operations.mli
+68 items identical (schema modules, and the items of 9 other files), 1 differing in their docs only, 0 without the merge-patch items of the whole binding, 0 resources with other subresources, 0 differing in their code, 0 missing
+docs schemas.mli: .mli module File
+== names.json: the pruned document's record
+{
+  "schemaNames": { "Things": "ThingsSchema" },
+  "inlineNames": { "GoogleCloudNamesV1Thing.spec": "ThingSpec2" },
+  "parameterNames": { "names.widgets.get view": "GetView" }
+}
+== names.json: multi-file subset (names.methods) against the whole binding
+files: api_endpoints.ml lib.ml schemas_widgets.ml schemas_widgets.mli widgets.ml widgets.mli
+15 items identical (schema modules, and the items of 3 other files), 0 differing in their docs only, 0 without the merge-patch items of the whole binding, 0 resources with other subresources, 0 differing in their code, 0 missing
+== names.json: the pruned document without its names, against the whole binding
+3 items identical (schema modules, and the items of 3 other files), 0 differing in their docs only, 0 without the merge-patch items of the whole binding, 0 resources with other subresources, 8 differing in their code, 4 missing
+code schemas.ml: .ml module Thing
+code schemas.ml: .ml module Thing_spec
+code schemas.mli: .mli module Thing
+code schemas.mli: .mli module Thing_spec
+code widgets.ml: let get
+code widgets.ml: let list
+code widgets.mli: val get
+code widgets.mli: val list
+missing schemas.ml: .ml module Things
+missing schemas.mli: .mli module Things
+missing widgets.ml: module View
+missing widgets.mli: module View
+== ../oneof/discovery.json: things.get and things.patch
+files: api_endpoints.ml lib.ml schemas_things.ml schemas_things.mli things.ml things.mli
+15 items identical (schema modules, and the items of 3 other files), 0 differing in their docs only, 0 without the merge-patch items of the whole binding, 0 resources with other subresources, 0 differing in their code, 0 missing
+== ../oneof/discovery.json: things.get, without the merge patch
+files: api_endpoints.ml lib.ml schemas_things.ml schemas_things.mli things.ml things.mli
+5 items identical (schema modules, and the items of 3 other files), 0 differing in their docs only, 8 without the merge-patch items of the whole binding, 0 resources with other subresources, 0 differing in their code, 0 missing
+no merge-patch items schemas.ml: .ml module Blob
+no merge-patch items schemas.ml: .ml module Node
+no merge-patch items schemas.ml: .ml module Status
+no merge-patch items schemas.ml: .ml module Thing
+no merge-patch items schemas.mli: .mli module Blob
+no merge-patch items schemas.mli: .mli module Node
+no merge-patch items schemas.mli: .mli module Status
+no merge-patch items schemas.mli: .mli module Thing
+== --dune-inc with --methods
+; Generated by gcloud-gen --dune-inc (dune build @regen --auto-promote); do not edit.
+
+(rule
+ (targets
+  api_endpoints.ml
+  files.ml
+  files.mli
+  gcloud_example_v1.ml
+  projects_items.ml
+  projects_items.mli
+  projects_locations.ml
+  projects_locations.mli
+  projects_operations.ml
+  projects_operations.mli
+  schemas_7f34caad.ml
+  schemas_7f34caad.mli
+  schemas_files.ml
+  schemas_files.mli
+  schemas_projects_items.ml
+  schemas_projects_items.mli
+  schemas_projects_locations.ml
+  schemas_projects_locations.mli
+  schemas_projects_operations.ml
+  schemas_projects_operations.mli)
+ (deps discovery.json forms.methods)
+ (action
+  (run gcloud-gen --no-dune --pages ../pages.json --annotations ../annotations --methods forms.methods discovery.json . gcloud_example_v1 gcloud_example_v1)))
+
+(library
+ (name gcloud_example_v1)
+ (libraries gcloud.runtime gcloud.media jsont ptime)
+ (flags
+  (:standard -w -a)))
+  pruned document: 10 methods, 14 schemas
+  added example.projects.operations.cancel: operations.cancel: cancels the operations of example.projects.items.archive
+  added example.projects.operations.get: operations.get: polls the operations of example.projects.items.archive
+  pages unresolved example.projects.locations.listOdd: arrays: a, b
+  server stream example.projects.items.query: a list
+example:v1: 19 schemas (6 renamed), 19 types, 4 resources, 10 methods generated, 0 skipped, media variants: 1 uploads, 1 downloads, 0 not generated, 3 paginated (2 resolved), 0 of 48 members plain, 0 merge patches (0 patch types)

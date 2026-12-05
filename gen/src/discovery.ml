@@ -146,6 +146,40 @@ type presence = {
    rather than regional. *)
 type endpoint = { location : string; url : string; locational : bool }
 
+(* The names a document's types get that depend on the whole document:
+   its schemas' (collisions, prefixes, top-level resources), those defined
+   inline ([lift]: by location) and the enums of parameters (by method id
+   and parameter: "storage.objects.list projection"). A pruned document
+   carries those of the whole one that its own would not give
+   ([x-gcloud-gen], gen/src/subset.ml), so that its types are named as in
+   the whole document's binding. *)
+type naming = {
+  schema_names : (string * string) list;  (** Discovery name, new name *)
+  inline_names : (string * string) list;  (** location, new name *)
+  param_names : (string * string) list;  (** "id parameter", module *)
+}
+
+let no_naming = { schema_names = []; inline_names = []; param_names = [] }
+
+(* The member of a pruned document recording where it comes from and its
+   names (gen/src/subset.ml). *)
+let record_member = "x-gcloud-gen"
+
+let fixed_naming (doc : json) =
+  match member record_member doc with
+  | None -> no_naming
+  | Some r ->
+      let pairs k =
+        List.filter_map
+          (function k, `String v -> Some (k, v) | _ -> None)
+          (assoc k r)
+      in
+      {
+        schema_names = pairs "schemaNames";
+        inline_names = pairs "inlineNames";
+        param_names = pairs "parameterNames";
+      }
+
 type t = {
   name : string;  (** storage *)
   version : string;  (** v1 *)
@@ -173,6 +207,7 @@ type t = {
       (** oneof groups marked as unions ([x-oneof]), and their members *)
   streams : string list;
       (** server-streaming methods (annotated) whose response is a list *)
+  naming : naming;  (** the names given, all of them *)
 }
 
 let number s =
@@ -331,9 +366,12 @@ let camel s =
    in alphabetical order; the others keep what their prefix does not share
    with the first one's (PolicyIamV1), or get a number. A schema named
    like a top-level resource's module ([resources]: Storage's Buckets, the
-   list of buckets) gets the suffix Schema (BucketsSchema). *)
-let names ~resources (schemas : string list) =
-  let split = List.map (fun n -> (n, split_name n)) schemas in
+   list of buckets) gets the suffix Schema (BucketsSchema). [fixed]: names
+   given (a pruned document's, [fixed_naming]), taken first. *)
+let names ~resources ?(fixed = []) ?(also = []) (schemas : string list) =
+  let given = List.filter (fun n -> List.mem_assoc n fixed) schemas in
+  let schemas' = List.filter (fun n -> not (List.mem_assoc n fixed)) schemas in
+  let split = List.map (fun n -> (n, split_name n)) schemas' in
   let counts = Hashtbl.create 16 in
   List.iter
     (fun (_, (p, _)) ->
@@ -362,7 +400,14 @@ let names ~resources (schemas : string list) =
     split;
   let taken = Hashtbl.create 64 in
   List.iter (fun m -> Hashtbl.replace taken m ()) (reserved @ resources);
+  List.iter (fun n -> Hashtbl.replace taken (module_name n) ()) also;
   let result = Hashtbl.create 64 in
+  List.iter
+    (fun n ->
+      let r = List.assoc n fixed in
+      Hashtbl.replace taken (module_name r) ();
+      Hashtbl.replace result n r)
+    given;
   let rec fresh base i =
     let n = if i = 1 then base else base ^ string_of_int i in
     if Hashtbl.mem taken (module_name n) then
@@ -414,9 +459,11 @@ let is_object s = member "properties" s <> None
 
 (* The schemas defined inline in a schema ([owner]), as schemas of their
    own: enums and objects, named after where they are (BucketLifecycle,
-   BucketLifecycleRuleItem, BucketCorsItem, MapValue). [add base body] adds
-   one and returns its name. *)
-let rec lift ~add owner (s : json) : json =
+   BucketLifecycleRuleItem, BucketCorsItem, MapValue). [add ~loc base body]
+   adds one and returns its name; [loc] is where it is, from the Discovery
+   schema: Bucket.lifecycle.rule[] (an array's items), Foo.labels{} (a
+   map's values), which a pruned document's names refer to. *)
+let rec lift ~add ~loc owner (s : json) : json =
   match s with
   | `Assoc kv ->
       `Assoc
@@ -427,24 +474,26 @@ let rec lift ~add owner (s : json) : json =
                  ( k,
                    `Assoc
                      (List.map
-                        (fun (p, ps) -> (p, sub ~add (owner ^ camel p) ps))
+                        (fun (p, ps) ->
+                          (p, sub ~add ~loc:(loc ^ "." ^ p) (owner ^ camel p) ps))
                         ps) )
-             | "items", (`Assoc _ as i) -> (k, sub ~add (owner ^ "Item") i)
+             | "items", (`Assoc _ as i) ->
+                 (k, sub ~add ~loc:(loc ^ "[]") (owner ^ "Item") i)
              | "additionalProperties", (`Assoc _ as a) ->
-                 (k, sub ~add (owner ^ "Value") a)
+                 (k, sub ~add ~loc:(loc ^ "{}") (owner ^ "Value") a)
              | _ -> (k, v))
            kv)
   | j -> j
 
-and sub ~add base (s : json) : json =
+and sub ~add ~loc base (s : json) : json =
   if is_enum s || is_object s then
     let body =
-      lift ~add base
+      lift ~add ~loc base
         (match s with
         | `Assoc kv -> `Assoc (List.remove_assoc "default" kv)
         | j -> j)
     in
-    let name = add base body in
+    let name = add ~loc base body in
     (* The member keeps its description (and what else documents it). *)
     `Assoc
       (("$ref", `String name)
@@ -459,7 +508,7 @@ and sub ~add base (s : json) : json =
                  "default";
                ])
            (match s with `Assoc kv -> kv | _ -> []))
-  else lift ~add base s
+  else lift ~add ~loc base s
 
 (* Markdown appended to a description: Default: [x]. Pattern: [^...$]. *)
 let with_notes ?(deprecated = false) (s : json) =
@@ -981,6 +1030,95 @@ let mark_oneofs ~presence (original : json) (lifted : json) =
              kv)
     | j -> j )
 
+(* The operations.get of an API (the shortest path when several resources
+   have one) and its operations.cancel, if the API has standard operations
+   (google.longrunning): how its operations are polled, and the ids of
+   those methods, which the generated code does not call but whose paths
+   it embeds (a pruned document keeps them, gen/src/subset.ml). *)
+let standard_poller ~operation_names ~schema_of (doc : json) =
+  let get k = Option.value ~default:"" (str k doc) in
+  let name = get "name" and version = get "version" in
+  let service_path = get "servicePath" in
+  let rec all prefix r =
+    List.map (fun (n, m) -> (prefix @ [ n ], m)) (assoc "methods" r)
+    @ List.concat_map
+        (fun (n, r) -> all (prefix @ [ n ]) r)
+        (assoc "resources" r)
+  in
+  let ms = all [] doc in
+  let id p m =
+    match str "id" m with Some i -> i | None -> String.concat "." p
+  in
+  let operation_method verb =
+    List.filter
+      (fun (p, _) ->
+        match List.rev p with v :: "operations" :: _ -> v = verb | _ -> false)
+      ms
+  in
+  let standard m =
+    match Option.bind (member "response" m) (str "$ref") with
+    | Some r ->
+        Option.fold ~none:false ~some:is_standard_operation (schema_of r)
+    | None -> false
+  in
+  let has_standard = List.exists (fun (_, m) -> standard m) ms in
+  if not has_standard then None
+  else
+    let gets =
+      List.filter_map
+        (fun (p, m) ->
+          if standard m then
+            match poll_path ~service_path ~version m with
+            | Some (path, pattern) ->
+                let pattern =
+                  match List.assoc_opt name operation_names with
+                  | Some n -> Some n
+                  | None -> pattern
+                in
+                Some (p, m, path, pattern)
+            | None -> (
+                match List.assoc_opt name operation_names with
+                | Some n ->
+                    Some
+                      ( p,
+                        m,
+                        template ~service_path
+                          (Option.value ~default:"" (str "path" m)),
+                        Some n )
+                | None -> None)
+          else None)
+        (operation_method "get")
+    in
+    match
+      List.sort
+        (fun (_, _, a, _) (_, _, b, _) ->
+          compare (String.length a, a) (String.length b, b))
+        gets
+    with
+    | [] ->
+        Some
+          ( No_poll
+              (Printf.sprintf
+                 "%s:%s has no operations.get method taking an operation's name"
+                 name version),
+            None )
+    | (p, m, get, pattern) :: _ ->
+        let resource = List.rev (List.tl (List.rev p)) in
+        let cancel =
+          List.find_map
+            (fun (p', m') ->
+              if List.rev (List.tl (List.rev p')) = resource then
+                let raw = Option.value ~default:"" (str "path" m') in
+                Some
+                  ( (template ~service_path raw, member "request" m' <> None),
+                    id p' m' )
+              else None)
+            (operation_method "cancel")
+        in
+        Some
+          ( Poll { get; name = pattern; cancel = Option.map fst cancel },
+            Some (id p m, Option.map snd cancel) )
+
 let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     ?(streaming = []) ?(status_operations = []) ?(operation_names = [])
     ?(merge_patch = false) (doc : json) : t =
@@ -995,22 +1133,37 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
         String.capitalize_ascii (Openapi_gen.Normalise.value_name r))
       (assoc "resources" doc)
   in
-  let renamed, is_taken, take = names ~resources (List.map fst originals) in
+  let fixed = fixed_naming doc in
+  let renamed, is_taken, take =
+    names ~resources ~fixed:fixed.schema_names
+      ~also:(List.map snd fixed.inline_names)
+      (List.map fst originals)
+  in
   let rename n =
     match List.assoc_opt n renamed with Some r -> r | None -> n
   in
-  (* Schemas, then the ones they define inline, in order. *)
-  let lifted = ref [] in
-  let add base body =
-    let rec fresh i =
-      let n = if i = 1 then base else base ^ string_of_int i in
-      if is_taken (module_name n) then fresh (i + 1) else n
+  (* Schemas, then the ones they define inline, in order; the names given
+     taken first. *)
+  List.iter (fun (_, n) -> take (module_name n)) fixed.inline_names;
+  let lifted = ref [] and inline_names = ref [] in
+  let add ~loc base body =
+    let n =
+      match List.assoc_opt loc fixed.inline_names with
+      | Some n -> n
+      | None ->
+          let rec fresh i =
+            let n = if i = 1 then base else base ^ string_of_int i in
+            if is_taken (module_name n) then fresh (i + 1) else n
+          in
+          let n = fresh 1 in
+          take (module_name n);
+          n
     in
-    let n = fresh 1 in
-    take (module_name n);
     lifted := (n, body) :: !lifted;
+    inline_names := (loc, n) :: !inline_names;
     n
   in
+  let param_names = ref [] in
   let ignored = ref [] and plain = ref 0 and members = ref 0 in
   let unions = ref (0, 0) in
   let schemas =
@@ -1018,7 +1171,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
       (fun (n, s) ->
         let r = rename n in
         members := !members + List.length (assoc "properties" s);
-        let lifted = lift ~add r s in
+        let lifted = lift ~add ~loc:n r s in
         match List.assoc_opt n presence with
         | Some presence ->
             let k, marked = mark_plain ~presence ~ignored n s lifted in
@@ -1062,12 +1215,27 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
             (assoc "parameters" m))
         ms
     in
+    let key p mname =
+      let id =
+        match List.assoc_opt mname ms with
+        | Some m -> Option.value ~default:mname (str "id" m)
+        | None -> mname
+      in
+      id ^ " " ^ p
+    in
+    let given p mname = List.assoc_opt (key p mname) fixed.param_names in
     (* Not a schema's name either: the resource's module refers to them.
        One module per shared parameter (all its methods agree on the
        values), else per method; names given in the order of their bases,
        not of the methods (taken: names of schemas, resources and reserved
        ones only, then). *)
-    let local_taken = ref reserved in
+    let local_taken =
+      ref
+        (List.filter_map
+           (fun (p, mname, _) -> Option.map module_name (given p mname))
+           enums
+        @ reserved)
+    in
     let taken m = List.mem m !local_taken || is_taken m in
     let base p mname ps =
       let values = member "enum" ps in
@@ -1095,14 +1263,21 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
         local_taken := module_name n :: !local_taken;
         Hashtbl.replace names base n)
       (List.sort_uniq compare
-         (List.map (fun (p, mname, ps) -> base p mname ps) enums));
+         (List.filter_map
+            (fun (p, mname, ps) ->
+              if given p mname = None then Some (base p mname ps) else None)
+            enums));
     let locals = ref [] and memo = Hashtbl.create 8 in
     let local_name p mname ps =
-      let base = base p mname ps in
-      match Hashtbl.find_opt memo base with
+      let n =
+        match given p mname with
+        | Some n -> n
+        | None -> Hashtbl.find names (base p mname ps)
+      in
+      param_names := (key p mname, n) :: !param_names;
+      match Hashtbl.find_opt memo n with
       | Some n -> n
       | None ->
-          let n = Hashtbl.find names base in
           let body =
             `Assoc
               (List.filter
@@ -1118,7 +1293,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
                  (match ps with `Assoc kv -> kv | _ -> []))
           in
           locals := (n, schema ~rename body) :: !locals;
-          Hashtbl.add memo base n;
+          Hashtbl.add memo n n;
           n
     in
     let tables = ref [] in
@@ -1424,82 +1599,8 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     }
   in
   resource [] doc;
-  (* The operations.get of the API (the shortest path when several
-     resources have one) and its operations.cancel. *)
   let poller =
-    let rec all prefix r =
-      List.map (fun (n, m) -> (prefix @ [ n ], m)) (assoc "methods" r)
-      @ List.concat_map
-          (fun (n, r) -> all (prefix @ [ n ]) r)
-          (assoc "resources" r)
-    in
-    let ms = all [] doc in
-    let operation_method verb =
-      List.filter
-        (fun (p, _) ->
-          match List.rev p with
-          | v :: "operations" :: _ -> v = verb
-          | _ -> false)
-        ms
-    in
-    let standard m =
-      match Option.bind (member "response" m) (str "$ref") with
-      | Some r ->
-          Option.fold ~none:false ~some:is_standard_operation (schema_of r)
-      | None -> false
-    in
-    let has_standard = List.exists (fun (_, m) -> standard m) ms in
-    if not has_standard then None
-    else
-      let gets =
-        List.filter_map
-          (fun (p, m) ->
-            if standard m then
-              match poll_path ~service_path ~version m with
-              | Some (path, pattern) ->
-                  let pattern =
-                    match List.assoc_opt name operation_names with
-                    | Some n -> Some n
-                    | None -> pattern
-                  in
-                  Some (p, path, pattern)
-              | None -> (
-                  match List.assoc_opt name operation_names with
-                  | Some n ->
-                      Some
-                        ( p,
-                          template ~service_path
-                            (Option.value ~default:"" (str "path" m)),
-                          Some n )
-                  | None -> None)
-            else None)
-          (operation_method "get")
-      in
-      match
-        List.sort
-          (fun (_, a, _) (_, b, _) ->
-            compare (String.length a, a) (String.length b, b))
-          gets
-      with
-      | [] ->
-          Some
-            (No_poll
-               (Printf.sprintf
-                  "%s:%s has no operations.get method taking an operation's \
-                   name"
-                  name version))
-      | (p, get, pattern) :: _ ->
-          let resource = List.rev (List.tl (List.rev p)) in
-          let cancel =
-            List.find_map
-              (fun (p', m) ->
-                if List.rev (List.tl (List.rev p')) = resource then
-                  let raw = Option.value ~default:"" (str "path" m) in
-                  Some (template ~service_path raw, member "request" m <> None)
-                else None)
-              (operation_method "cancel")
-          in
-          Some (Poll { get; name = pattern; cancel })
+    Option.map fst (standard_poller ~operation_names ~schema_of doc)
   in
   {
     name;
@@ -1538,6 +1639,12 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     presence_ignored = List.rev !ignored;
     unions = !unions;
     streams = List.rev !streams;
+    naming =
+      {
+        schema_names = renamed;
+        inline_names = List.rev !inline_names;
+        param_names = List.rev !param_names;
+      };
   }
 
 (* The OpenAPI document of a path table of a group (or, without [group],

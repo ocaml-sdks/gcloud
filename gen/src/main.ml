@@ -803,7 +803,8 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
        (match d.mtls_root_url with
        | Some u -> Printf.sprintf " ~mtls_root_url:%S" u
        | None -> "")
-       (if List.mem name Profile_google.regional_names then " ~by_name:true"
+       (if List.mem_assoc name Profile_google.regional_names then
+          " ~by_name:true"
         else "")
        (String.concat ""
           (List.map
@@ -1205,10 +1206,11 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file file outdir
            in
            Printf.sprintf "%d %s, in %d locations" (List.length l) kinds
              (List.length locs))
-       (if List.mem name Profile_google.regional_names then
-          " Requests naming a location ([projects/P/locations/L/...]) go to \
-           its regional endpoint: the global one refuses them."
-        else "")
+       (match List.assoc_opt name Profile_google.regional_names with
+       | Some where ->
+           " Requests naming a location ([projects/P/locations/L/...]) go to "
+           ^ where ^ "."
+       | None -> "")
        (String.concat ""
           (List.map
              (fun (e : N.entry) ->

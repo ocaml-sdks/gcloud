@@ -82,11 +82,13 @@ module Client : sig
 
       Endpoints ({!Gcloud_runtime.Endpoint}): an operation goes to its API's
       root URL ([https://pubsub.googleapis.com/]), but for an API that
-      serves located resources only on their location's regional endpoint
-      (Secret Manager), whose request names one
-      ([projects/P/locations/europe-west1/secrets/S]): that endpoint (and
-      the global one for its other requests, whatever [location]: such an
-      API serves each resource on one endpoint only). With [location], an
+      serves located resources on their location's endpoint (Secret
+      Manager, Vertex AI), whose request names one
+      ([projects/P/locations/europe-west1/secrets/S]): that endpoint
+      (regional, else locational: Vertex AI's
+      [europe-west1-aiplatform.googleapis.com]), and the global one for its
+      other requests, whatever [location] (such an API serves each
+      resource on one endpoint). With [location], an
       operation of any other API goes to its regional endpoint for
       [location] ([https://pubsub.europe-west1.rep.googleapis.com/]), and
       fails with [Invalid_argument] (before any request) if the API lists
@@ -158,6 +160,11 @@ module Client : sig
       {!make}'s, [GOOGLE_CLOUD_PROJECT] or [GCLOUD_PROJECT]
       ({!Gcloud_auth.env_project}), else its [quota_project]. [None]
       without any. No request but the metadata server's (once, cached). *)
+
+  val retry_policy : t -> Openapi_runner.Retry.t
+  (** The client's retry policy ([~retry]; default
+      {!Openapi_runner.Retry.default}), for code that retries on its own
+      what {!with_response_body} sends once (the service layers' streams). *)
 end
 
 val run :

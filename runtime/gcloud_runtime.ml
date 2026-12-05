@@ -357,12 +357,25 @@ module Endpoint = struct
           | Some l -> (
               (* Its regional resources are on their regional endpoint
                  only: the global one would answer an error (review 2,
-                 finding 8). *)
+                 finding 8). Else on its locational one: Vertex AI lists
+                 regional endpoints for its multi-regions only (eu, us)
+                 and L-aiplatform.googleapis.com for its regions (its
+                 eu-aiplatform.googleapis.com answers 404: the regional
+                 one first; dev/notes/services-vertexai.md). *)
               match url ~kind:Regional a l with
               | Some u -> { op with base_url = Some u }
-              | None ->
-                  no_endpoint ~what:"the resource name's location"
-                    ~kind:Regional a l)
+              | None -> (
+                  match url ~kind:Locational a l with
+                  | Some u -> { op with base_url = Some u }
+                  | None when locations ~kind:Locational a = [] ->
+                      no_endpoint ~what:"the resource name's location"
+                        ~kind:Regional a l
+                  | None ->
+                      invalid_arg
+                        (Printf.sprintf
+                           "the resource name's location: %s lists no regional \
+                            or locational endpoint for %s"
+                           a.root_url l)))
         else
           match location with
           | None -> op

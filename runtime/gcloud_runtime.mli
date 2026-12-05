@@ -152,8 +152,8 @@ module Endpoint : sig
   (** Generated code's: describes an API, and registers it (versions of an
       API sharing a root URL are merged). [by_name] (default [false]): the
       API serves resources of a location ([projects/P/locations/L/...]) on
-      that location's regional endpoint only (Secret Manager), so that
-      {!resolve} sends such requests there. *)
+      that location's endpoint (Secret Manager: only there; Vertex AI), so
+      that {!resolve} sends such requests there. *)
 
   val root_url : api -> string
 
@@ -189,11 +189,14 @@ module Endpoint : sig
   val resolve : ?location:string -> 'a op -> 'a op
   (** Where a runner sends an operation whose base URL is a registered root
       URL (others are left alone, e.g. after {!at}): for an API [by_name],
-      the regional endpoint of the location in its path, [Invalid_argument]
-      if it lists none there, or the root URL for a path without location,
+      the regional endpoint of the location in its path, else its
+      locational one, [Invalid_argument] if it lists neither there, or the
+      root URL for a path without location (or in [locations/global]),
       whatever [location] (Secret Manager serves its global secrets on the
       global endpoint only, and its regional ones on their regional
-      endpoint only: checked live); for other APIs, with [location] (a
+      endpoint only: checked live; Vertex AI's [eu] and [us] are on
+      [aiplatform.{eu,us}.rep.googleapis.com], its regions on
+      [L-aiplatform.googleapis.com]); for other APIs, with [location] (a
       client's), its API's regional endpoint there, [Invalid_argument] if
       it lists regional endpoints but not there (no silent fallback to the
       global endpoint), unchanged if it lists none at all (IAM

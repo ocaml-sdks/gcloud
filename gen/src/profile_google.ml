@@ -132,13 +132,24 @@ let merge_patch =
   ]
 
 (* APIs whose resources of a location (projects/P/locations/L/...) are
-   served on that location's regional endpoint only: their operations are
-   sent there by the runners (Gcloud_runtime.Endpoint.resolve). Checked
-   live: Secret Manager (a regional secret on the global endpoint: 400
-   INVALID_ARGUMENT; dev/notes/generator-pass-2.md). Not added without a
-   live check: Run, Logging, KMS and others serve located names on their
-   global endpoint. *)
-let regional_names = [ "secretmanager" ]
+   served on that location's endpoint: their operations are sent there by
+   the runners (Gcloud_runtime.Endpoint.resolve: the regional endpoint,
+   else the locational one), with what the main module's documentation
+   says of it. Checked live: Secret Manager (a regional secret on the
+   global endpoint: 400 INVALID_ARGUMENT; dev/notes/generator-pass-2.md);
+   Vertex AI (dev/notes/vertex.md: eu and us on their rep endpoints, the
+   regions on L-aiplatform.googleapis.com, Google's documented hosts; the
+   global one served a region's embeddings 4 times slower, 0.86 s against
+   0.22 s, and eu-aiplatform.googleapis.com, also listed for eu, answers
+   404). Not added without a live check: Run, Logging, KMS and others
+   serve located names on their global endpoint. *)
+let regional_names =
+  [
+    ("secretmanager", "its regional endpoint: the global one refuses them");
+    ( "aiplatform",
+      "its endpoint: [aiplatform.{eu,us}.rep.googleapis.com] for the \
+       multi-regions, [L-aiplatform.googleapis.com] for a region" );
+  ]
 
 (* APIs whose reserved-expansion path parameters ({+name}) keep only
    letters, digits, -._~ and slashes (Openapi_runtime.path_strict), not the

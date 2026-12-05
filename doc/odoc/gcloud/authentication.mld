@@ -305,7 +305,7 @@ gcloud's own request log ([GCLOUD_LOG], a client's [~log]) has methods, URLs (se
 {ul
 {- Lwt with curl ([openapi-lwt-curl]) and Async: nothing.}
 {- Lwt with cohttp ([openapi-lwt-cohttp]): nothing from openapi-lwt-cohttp (before openapi-gen a3214d6 it wrote and read through cohttp-lwt-unix's [Io], which logs every line at [Debug], source [cohttp.lwt.io]: tokens and bodies). Measured over plain HTTP; its TLS (conduit-lwt-unix's choice of library) was not.}
-{- Eio: nothing from openapi-eio (before openapi-gen ec58257 it wrote and read through cohttp-eio's IO, which logs every line at [Debug], source [cohttp.eio.io]); but over TLS, the [tls] library's [tls.tracing] source hex-dumps every record at [Debug], the decrypted application data included ([application-data-out], [application-data-in]): the [Authorization: Bearer] header, request and response bodies, and the session's traffic secrets. Measured live (2026-12-03): the access token and a response's body found in its hexdumps of one request.}}
+{- Eio: nothing from openapi-eio; but over TLS, the [tls] library's [tls.tracing] source hex-dumps every record at [Debug], the decrypted application data included ([application-data-out], [application-data-in]): the [Authorization: Bearer] header, request and response bodies, and the session's traffic secrets. Measured live (2026-12-03): the access token and a response's body found in its hexdumps of one request.}}
 
 With [Logs] at [Debug] ([Logs.set_level (Some Debug)] sets every source), keep [tls.tracing] (Eio) at [Info] or above ([Logs.Src.set_level]) wherever the messages go; the Cloud Logging reporter leaves the HTTP stacks' details out by default ({{!page-logging} Cloud Logging}).
 

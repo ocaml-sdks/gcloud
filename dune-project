@@ -10,7 +10,7 @@
 ; As openapi-gen's: the runtime and credentials in one package, a package
 ; per runner, and what needs more dependencies apart; one package per API
 ; a service layer uses (generated, below: gen/apis), the others generated
-; by users with gcloud-gen (the packaging decision of 2026-12-05). The openapi-* packages are not released: their
+; by users with gcloud-gen. The openapi-* packages are not released: their
 ; commit is vendor/OPENAPI_GEN_VERSION, pinned by the opam files' templates
 ; (dev/openapi-gen-pin.sh). Tests are in the most downstream package they
 ; link.

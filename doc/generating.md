@@ -198,8 +198,7 @@ per line of generated code (`dev/notes/size.md`).
 
 ## APIs in this repository
 
-An API is packaged here only when a service layer depends on it (the
-packaging decision of 2026-12-05): a line in `gen/apis` (`API VERSION`),
+An API is packaged here only when a service layer depends on it: a line in `gen/apis` (`API VERSION`),
 then `gen/update-spec.sh REV` with the pinned commit of `gen/spec/VERSION`
 fetches the document, regenerates `api/`, the package's stanza in
 `dune-project` and its opam file. The tests, checks and guides' examples

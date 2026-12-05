@@ -156,8 +156,8 @@ jobs:
           opam exec --switch="$GITHUB_WORKSPACE" -- dune build
 
   whole-apis:
-    # The generator on whole, large APIs, which the repository no longer
-    # packages (Compute among them, 193,000 lines unformatted), and AI
+    # The generator on whole, large APIs, which the repository does not
+    # package (Compute among them, 193,000 lines unformatted), and AI
     # Platform: each fetched at the pinned snapshot (gen/spec/VERSION),
     # generated in full by gcloud-gen --dune-inc and compiled
     # (dev/whole-apis.sh, its list in dev/whole-apis). About 90 s with 4

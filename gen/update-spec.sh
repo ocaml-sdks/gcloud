@@ -2,13 +2,13 @@
 # gen/update-spec.sh [REV]: update gen/spec/ to the Discovery documents of
 # googleapis/discovery-artifact-manager at REV (a commit, default: the
 # latest on master), for the API versions in gen/apis and gen/subsets (the
-# latter pruned to their methods, gcloud-gen --methods gen/methods/NAME.VERSION
-# --prune), regenerate api/ and the
-# subsets' directories, and
-# print what changed in the interfaces: per API version, the schemas whose
-# module was renamed (dev/tools/names_diff.py) and the files of api/
-# changed. Review the changes with git diff, then commit gen/spec, api/,
-# dune-project and the opam files together.
+# latter pruned to their methods, gcloud-gen --methods
+# gen/methods/NAME.VERSION --prune), and the examples' pruned documents;
+# regenerate api/ and the subsets' directories, and print what changed in
+# the interfaces: per API version, the schemas whose module was renamed
+# (dev/tools/names_diff.py) and the files of api/ changed. Review the
+# changes with git diff, then commit gen/spec, api/, the subsets'
+# directories, examples/, dune-project and the opam files together.
 set -eu
 cd "$(dirname "$0")/.."
 REV=${1:-master}
@@ -49,7 +49,21 @@ names() { # names DIR SPEC: the schema module names of SPEC into DIR
   if [ -f "$CMP/old/$name.$version.json" ]; then cp "$f" "$CMP/new/"; names "$CMP/gen_new" "$f"; fi
 done
 echo "$REPO@$SHA ($DATE)" > gen/spec/VERSION
+# The examples' pruned documents (examples/*/NAME.methods beside
+# NAME.VERSION.json) at the same snapshot: CI's opam-install job fetches
+# them again with the installed gcloud-gen and compares.
+TOP=$(pwd)
+for m in examples/*/*.methods; do
+  [ -f "$m" ] || continue
+  d=$(dirname "$m") n=$(basename "$m" .methods)
+  for f in "$d/$n".*.json; do
+    [ -f "$f" ] || continue
+    v=${f#"$d/$n."} && v=${v%.json}
+    (cd "$d" && "$TOP/$GEN" --pages "$TOP/gen/pages.json" --annotations "$TOP/gen/annotations" \
+      --fetch "$n" "$v" "$SHA" --methods "$n.methods" > /dev/null)
+  done
+done
 ./gen/gen-api.sh
 python3 -I dev/tools/names_diff.py "$CMP"
 # Interfaces (.mli) changed, added or removed, per API version.
-git status --porcelain --untracked-files=all -- api $(grep -v '^#' gen/subsets | awk 'NF { print $3 }') | awk '$2 ~ /\.mli$/ { split($2, p, "/"); n[p[2] ":" p[3]]++ } END { for (k in n) print k ": " n[k] " interfaces changed" }' | sort
+git status --porcelain --untracked-files=all -- api $(grep -v '^#' gen/subsets | awk 'NF { print $3 }') | awk '$2 ~ /\.mli$/ { k = split($2, p, "/"); if (p[1] == "api") n[p[2] ":" p[3]]++; else n[substr($2, 1, length($2) - length(p[k]) - 1)]++ } END { for (k in n) print k ": " n[k] " interfaces changed" }' | sort

@@ -120,7 +120,4 @@ let update_boundary_config ~name ?update_mask ~body () =
 (** {1 Subresources} *)
 
 module Boundaries = Organizations_boundaries
-(** Resource [organizations.boundaries]. *)
-
 module Capability_configs = Organizations_capability_configs
-(** Resource [organizations.capabilityConfigs]. *)

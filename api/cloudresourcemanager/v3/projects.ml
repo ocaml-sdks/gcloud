@@ -200,4 +200,3 @@ let undelete ~name ~body () =
 (** {1 Subresources} *)
 
 module Capability_configs = Projects_capability_configs
-(** Resource [projects.capabilityConfigs]. *)

@@ -104,4 +104,3 @@ let update_kaj_policy_config ~name ?update_mask ~body () =
 (** {1 Subresources} *)
 
 module Locations = Projects_locations
-(** Resource [projects.locations]. *)

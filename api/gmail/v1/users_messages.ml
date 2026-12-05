@@ -356,4 +356,3 @@ let send_media ?(user_id = "me") ?body () =
 (** {1 Subresources} *)
 
 module Attachments = Users_messages_attachments
-(** Resource [users.messages.attachments]. *)

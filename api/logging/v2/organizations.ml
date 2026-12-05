@@ -66,13 +66,6 @@ let update_settings ~name ?update_mask ~body () =
 (** {1 Subresources} *)
 
 module Exclusions = Organizations_exclusions
-(** Resource [organizations.exclusions]. *)
-
 module Locations = Organizations_locations
-(** Resource [organizations.locations]. *)
-
 module Logs = Organizations_logs
-(** Resource [organizations.logs]. *)
-
 module Sinks = Organizations_sinks
-(** Resource [organizations.sinks]. *)

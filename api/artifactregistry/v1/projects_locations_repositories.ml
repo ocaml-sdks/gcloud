@@ -267,46 +267,17 @@ let test_iam_permissions ~resource ~body () =
 (** {1 Subresources} *)
 
 module Apt_artifacts = Projects_locations_repositories_apt_artifacts
-(** Resource [projects.locations.repositories.aptArtifacts]. *)
-
 module Attachments = Projects_locations_repositories_attachments
-(** Resource [projects.locations.repositories.attachments]. *)
-
 module Docker_images = Projects_locations_repositories_docker_images
-(** Resource [projects.locations.repositories.dockerImages]. *)
-
 module Files = Projects_locations_repositories_files
-(** Resource [projects.locations.repositories.files]. *)
-
 module Generic_artifacts = Projects_locations_repositories_generic_artifacts
-(** Resource [projects.locations.repositories.genericArtifacts]. *)
-
 module Go_modules = Projects_locations_repositories_go_modules
-(** Resource [projects.locations.repositories.goModules]. *)
-
 module Googet_artifacts = Projects_locations_repositories_googet_artifacts
-(** Resource [projects.locations.repositories.googetArtifacts]. *)
-
 module Kfp_artifacts = Projects_locations_repositories_kfp_artifacts
-(** Resource [projects.locations.repositories.kfpArtifacts]. *)
-
 module Maven_artifacts = Projects_locations_repositories_maven_artifacts
-(** Resource [projects.locations.repositories.mavenArtifacts]. *)
-
 module Npm_packages = Projects_locations_repositories_npm_packages
-(** Resource [projects.locations.repositories.npmPackages]. *)
-
 module Packages = Projects_locations_repositories_packages
-(** Resource [projects.locations.repositories.packages]. *)
-
 module Prewarmed_artifacts = Projects_locations_repositories_prewarmed_artifacts
-(** Resource [projects.locations.repositories.prewarmedArtifacts]. *)
-
 module Python_packages = Projects_locations_repositories_python_packages
-(** Resource [projects.locations.repositories.pythonPackages]. *)
-
 module Rules = Projects_locations_repositories_rules
-(** Resource [projects.locations.repositories.rules]. *)
-
 module Yum_artifacts = Projects_locations_repositories_yum_artifacts
-(** Resource [projects.locations.repositories.yumArtifacts]. *)

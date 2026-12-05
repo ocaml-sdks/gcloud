@@ -44,7 +44,4 @@ let list ~name ?extra_location_types ?filter ?page_size ?page_token () =
 (** {1 Subresources} *)
 
 module Buckets = Locations_buckets
-(** Resource [locations.buckets]. *)
-
 module Operations = Locations_operations
-(** Resource [locations.operations]. *)

@@ -41,19 +41,8 @@ let watch ?(user_id = "me") ~body () =
 (** {1 Subresources} *)
 
 module Drafts = Users_drafts
-(** Resource [users.drafts]. *)
-
 module History = Users_history
-(** Resource [users.history]. *)
-
 module Labels = Users_labels
-(** Resource [users.labels]. *)
-
 module Messages = Users_messages
-(** Resource [users.messages]. *)
-
 module Settings = Users_settings
-(** Resource [users.settings]. *)
-
 module Threads = Users_threads
-(** Resource [users.threads]. *)

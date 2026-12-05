@@ -180,4 +180,3 @@ let test_iam_permissions ~resource ~body () =
 (** {1 Subresources} *)
 
 module Versions = Projects_locations_secrets_versions
-(** Resource [projects.locations.secrets.versions]. *)

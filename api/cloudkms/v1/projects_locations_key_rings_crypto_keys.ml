@@ -237,4 +237,3 @@ let update_primary_version ~name ~body () =
 
 module Crypto_key_versions =
   Projects_locations_key_rings_crypto_keys_crypto_key_versions
-(** Resource [projects.locations.keyRings.cryptoKeys.cryptoKeyVersions]. *)

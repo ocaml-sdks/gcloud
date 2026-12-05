@@ -29,13 +29,6 @@ let get_settings ~name () =
 (** {1 Subresources} *)
 
 module Exclusions = Billing_accounts_exclusions
-(** Resource [billingAccounts.exclusions]. *)
-
 module Locations = Billing_accounts_locations
-(** Resource [billingAccounts.locations]. *)
-
 module Logs = Billing_accounts_logs
-(** Resource [billingAccounts.logs]. *)
-
 module Sinks = Billing_accounts_sinks
-(** Resource [billingAccounts.sinks]. *)

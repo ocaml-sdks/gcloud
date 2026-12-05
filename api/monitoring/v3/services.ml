@@ -79,4 +79,3 @@ let patch ~name ?update_mask ~body () =
 (** {1 Subresources} *)
 
 module Service_level_objectives = Services_service_level_objectives
-(** Resource [services.serviceLevelObjectives]. *)

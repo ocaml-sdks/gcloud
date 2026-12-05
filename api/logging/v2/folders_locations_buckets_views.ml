@@ -116,4 +116,3 @@ let test_iam_permissions ~resource ~body () =
 (** {1 Subresources} *)
 
 module Logs = Folders_locations_buckets_views_logs
-(** Resource [folders.locations.buckets.views.logs]. *)

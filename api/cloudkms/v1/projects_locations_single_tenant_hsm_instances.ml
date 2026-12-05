@@ -90,4 +90,3 @@ let list ~parent ?filter ?order_by ?page_size ?page_token ?show_deleted () =
 (** {1 Subresources} *)
 
 module Proposals = Projects_locations_single_tenant_hsm_instances_proposals
-(** Resource [projects.locations.singleTenantHsmInstances.proposals]. *)

@@ -138,22 +138,13 @@ let update_vacation ?(user_id = "me") ~body () =
 
 (** {1 Subresources} *)
 
+(** Resource [users.settings.cse] of Gmail API (gmail:v1), without methods: its subresources. *)
 module Cse = struct
   module Identities = Users_settings_cse_identities
-  (** Resource [users.settings.cse.identities]. *)
-
   module Keypairs = Users_settings_cse_keypairs
-  (** Resource [users.settings.cse.keypairs]. *)
 end
 
 module Delegates = Users_settings_delegates
-(** Resource [users.settings.delegates]. *)
-
 module Filters = Users_settings_filters
-(** Resource [users.settings.filters]. *)
-
 module Forwarding_addresses = Users_settings_forwarding_addresses
-(** Resource [users.settings.forwardingAddresses]. *)
-
 module Send_as = Users_settings_send_as
-(** Resource [users.settings.sendAs]. *)

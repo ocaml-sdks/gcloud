@@ -102,7 +102,4 @@ let update_vpcsc_config ~name ?update_mask ~body () =
 (** {1 Subresources} *)
 
 module Operations = Projects_locations_operations
-(** Resource [projects.locations.operations]. *)
-
 module Repositories = Projects_locations_repositories
-(** Resource [projects.locations.repositories]. *)

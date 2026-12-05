@@ -104,4 +104,3 @@ let list ~parent ?page_size ?page_token ?show_deleted () =
 (** {1 Subresources} *)
 
 module Tasks = Projects_locations_jobs_executions_tasks
-(** Resource [projects.locations.jobs.executions.tasks]. *)

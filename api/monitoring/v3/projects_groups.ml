@@ -89,4 +89,3 @@ let update ~name ?validate_only ~body () =
 (** {1 Subresources} *)
 
 module Members = Projects_groups_members
-(** Resource [projects.groups.members]. *)

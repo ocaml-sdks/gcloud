@@ -88,23 +88,11 @@ let update_ekm_config ~name ?update_mask ~body () =
 (** {1 Subresources} *)
 
 module Ekm_config = Projects_locations_ekm_config
-(** Resource [projects.locations.ekmConfig]. *)
-
 module Ekm_connections = Projects_locations_ekm_connections
-(** Resource [projects.locations.ekmConnections]. *)
-
 module Key_handles = Projects_locations_key_handles
-(** Resource [projects.locations.keyHandles]. *)
-
 module Key_rings = Projects_locations_key_rings
-(** Resource [projects.locations.keyRings]. *)
-
 module Operations = Projects_locations_operations
-(** Resource [projects.locations.operations]. *)
-
 module Retired_resources = Projects_locations_retired_resources
-(** Resource [projects.locations.retiredResources]. *)
 
 module Single_tenant_hsm_instances =
   Projects_locations_single_tenant_hsm_instances
-(** Resource [projects.locations.singleTenantHsmInstances]. *)

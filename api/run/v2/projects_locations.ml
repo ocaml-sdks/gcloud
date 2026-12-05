@@ -56,22 +56,9 @@ let export_project_metadata ~name () =
 (** {1 Subresources} *)
 
 module Builds = Projects_locations_builds
-(** Resource [projects.locations.builds]. *)
-
 module Instances = Projects_locations_instances
-(** Resource [projects.locations.instances]. *)
-
 module Jobs = Projects_locations_jobs
-(** Resource [projects.locations.jobs]. *)
-
 module Operations = Projects_locations_operations
-(** Resource [projects.locations.operations]. *)
-
 module Services = Projects_locations_services
-(** Resource [projects.locations.services]. *)
-
 module Source_uploads = Projects_locations_source_uploads
-(** Resource [projects.locations.sourceUploads]. *)
-
 module Worker_pools = Projects_locations_worker_pools
-(** Resource [projects.locations.workerPools]. *)

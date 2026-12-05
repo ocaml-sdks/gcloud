@@ -81,7 +81,4 @@ let update_cmek_config ~name ?update_mask ~body () =
 (** {1 Subresources} *)
 
 module Jobs = Projects_locations_jobs
-(** Resource [projects.locations.jobs]. *)
-
 module Operations = Projects_locations_operations
-(** Resource [projects.locations.operations]. *)

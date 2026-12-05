@@ -128,7 +128,4 @@ let test_iam_permissions ~resource ~body () =
 (** {1 Subresources} *)
 
 module Snapshots = Projects_topics_snapshots
-(** Resource [projects.topics.snapshots]. *)
-
 module Subscriptions = Projects_topics_subscriptions
-(** Resource [projects.topics.subscriptions]. *)

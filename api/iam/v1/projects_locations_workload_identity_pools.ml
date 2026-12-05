@@ -286,10 +286,5 @@ let undelete ~name ~body () =
 (** {1 Subresources} *)
 
 module Namespaces = Projects_locations_workload_identity_pools_namespaces
-(** Resource [projects.locations.workloadIdentityPools.namespaces]. *)
-
 module Operations = Projects_locations_workload_identity_pools_operations
-(** Resource [projects.locations.workloadIdentityPools.operations]. *)
-
 module Providers = Projects_locations_workload_identity_pools_providers
-(** Resource [projects.locations.workloadIdentityPools.providers]. *)

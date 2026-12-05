@@ -127,4 +127,3 @@ let undelete ~name ~body () =
 (** {1 Subresources} *)
 
 module Credentials = Projects_locations_oauth_clients_credentials
-(** Resource [projects.locations.oauthClients.credentials]. *)

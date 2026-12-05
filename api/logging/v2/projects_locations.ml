@@ -44,16 +44,7 @@ let list ~name ?extra_location_types ?filter ?page_size ?page_token () =
 (** {1 Subresources} *)
 
 module Buckets = Projects_locations_buckets
-(** Resource [projects.locations.buckets]. *)
-
 module Log_scopes = Projects_locations_log_scopes
-(** Resource [projects.locations.logScopes]. *)
-
 module Operations = Projects_locations_operations
-(** Resource [projects.locations.operations]. *)
-
 module Recent_queries = Projects_locations_recent_queries
-(** Resource [projects.locations.recentQueries]. *)
-
 module Saved_queries = Projects_locations_saved_queries
-(** Resource [projects.locations.savedQueries]. *)

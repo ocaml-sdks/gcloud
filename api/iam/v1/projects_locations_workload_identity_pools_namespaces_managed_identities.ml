@@ -243,10 +243,9 @@ let undelete ~name ~body () =
 
 module Operations =
   Projects_locations_workload_identity_pools_namespaces_managed_identities_operations
-(** Resource [projects.locations.workloadIdentityPools.namespaces.managedIdentities.operations]. *)
 
+(** Resource [projects.locations.workloadIdentityPools.namespaces.managedIdentities.workloadSources] of Identity and Access Management (IAM) API (iam:v1), without methods: its subresources. *)
 module Workload_sources = struct
   module Operations =
     Projects_locations_workload_identity_pools_namespaces_managed_identities_workload_sources_operations
-  (** Resource [projects.locations.workloadIdentityPools.namespaces.managedIdentities.workloadSources.operations]. *)
 end

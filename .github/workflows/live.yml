@@ -16,8 +16,9 @@
 #   databases, datastore.databases.create and .delete, and their
 #   documents and entities; Compute Engine: create and delete
 #   gcloud-ocaml-check-* networks, firewall rules, disks and instances,
-#   roles/compute.instanceAdmin.v1, .networkAdmin and .securityAdmin),
-#   and the APIs enabled (IAM Credentials, STS, and those);
+#   roles/compute.instanceAdmin.v1, .networkAdmin and .securityAdmin;
+#   Vertex AI: model calls only, roles/aiplatform.user, its billing a paid
+#   account), and the APIs enabled (IAM Credentials, STS, and those);
 # - in the repository's Actions variables: GCLOUD_LIVE_ENABLED=true,
 #   GCLOUD_CHECK_PROJECT, GCLOUD_WIF_PROVIDER
 #   (projects/NUMBER/locations/global/workloadIdentityPools/POOL/providers/PROVIDER),
@@ -65,7 +66,7 @@ jobs:
       - run: ./_build/default/checks/compute/live_lwt.exe
       - run: ./_build/default/checks/compute/live_eio.exe
       - run: |
-          for s in storage pubsub secretmanager bigquery logging firestore datastore; do
+          for s in storage pubsub secretmanager bigquery logging firestore datastore vertexai; do
             ./_build/default/checks/services/$s/live_lwt.exe
             ./_build/default/checks/services/$s/live_eio.exe
             ./_build/default/checks/services/$s/live_async.exe

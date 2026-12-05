@@ -4,3 +4,5 @@ _build_*/
 *.install
 # A checkout of openapi-gen for development (optional, see README.md)
 /vendor/openapi-gen
+# perf recordings
+perf.data*

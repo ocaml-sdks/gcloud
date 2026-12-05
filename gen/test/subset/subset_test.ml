@@ -110,9 +110,8 @@ let () =
       ];
       [ "--prune"; in_tmp "x.json"; "../discovery.json" ];
       (* The pruned document lacks it. *)
-      [
-        "--methods"; "unknown.methods"; "--prune"; in_tmp "x.json"; "forms.json";
-      ];
+      [ "--methods"; "unknown.methods"; "forms.json"; "-o"; in_tmp "x" ];
+      [ "../discovery.json"; "-o"; in_tmp "Bad" ];
       [ "--list-methods"; "not_json.json" ];
       [ "--list-methods"; "missing.json" ];
     ];
@@ -137,6 +136,8 @@ let () =
        find 0
      in
      String.sub s i (String.length s - i));
+  section "subset_example.log (-o, the whole document with --methods)";
+  print_string (read "subset_example.log");
   section "multi-file: ../discovery.json with --methods, forms.json";
   let from_whole =
     generate
@@ -210,3 +211,69 @@ let () =
            "../discovery.json";
            "gcloud_example_v1";
          ]))
+
+(* Requests of the one-module library (-o) as a runner would send them. *)
+module Ex = Subset_example
+module Items = Ex.Projects.Items
+
+let request (op : _ Gcloud_runtime.op) =
+  let r =
+    Openapi_runner.to_http
+      ~auth:(Gcloud_runtime.runner_auth Gcloud_runtime.Anonymous)
+      ~base_url:(Option.get (Openapi_runtime.request_base_url ~default:None op))
+      op
+  in
+  Printf.printf "%s %s\n" r.meth r.url;
+  List.iter
+    (fun (k, v) -> if k <> "User-Agent" then Printf.printf "  %s: %s\n" k v)
+    r.headers;
+  Option.iter (Printf.printf "  %s\n") r.body
+
+let decode (op : 'a Gcloud_runtime.op) s =
+  match op.response with
+  | Gcloud_runtime.Json c -> (
+      match Gcloud_runtime.decode_json c s with
+      | Ok v -> v
+      | Error e -> failwith e)
+  | _ -> failwith "not JSON"
+
+let () =
+  section "requests of subset_example (-o)";
+  request
+    (Items.get ~name:"projects/p/items/i" ~view:Items.Get_view.RAW
+       ~projection:Items.Projection.ACL ());
+  let items =
+    decode
+      (Items.query ~parent:"projects/p" ~body:(Ex.Item.make ()) ())
+      {|[{"name":"a"},{"name":"b"}]|}
+  in
+  Printf.printf "a server stream: %d items\n" (List.length items);
+  let widgets =
+    Ex.Projects.Locations.list_widgets ~parent:"projects/p/locations/l" ()
+  in
+  request widgets;
+  let page =
+    decode widgets {|{"widgets":[{"name":"w"}],"nextPageToken":"t2"}|}
+  in
+  Printf.printf "page: %d items\n" (List.length page.Gcloud_runtime.Page.items);
+  Option.iter request (Gcloud_runtime.Page.next widgets page);
+  let module O = Gcloud_runtime.Operation in
+  let archive = Items.archive ~name:"projects/p/items/i" () in
+  request archive;
+  let o = decode archive {|{"name":"projects/p/operations/o1","done":false}|} in
+  request (O.get o);
+  request (Option.get (O.cancel o));
+  (match
+     O.result
+       (decode archive
+          {|{"name":"projects/p/operations/o1","done":true,"response":{"name":"projects/p/items/i"}}|})
+   with
+  | Some (Ok (i : Ex.Item.t)) ->
+      Printf.printf "archived: %s\n" (Option.get i.name)
+  | _ -> print_endline "archived?");
+  let u = Ex.Files.insert_media ~bucket:"b" ~name:"x" () in
+  Printf.printf "insert_media: resumable %b, accept %s\n"
+    (Gcloud_media.resumable u)
+    (String.concat "; " (Gcloud_media.accept u));
+  ignore (Ex.Files.get_media ~bucket:"b" ~file:"d/e" ());
+  print_endline "get_media: made"

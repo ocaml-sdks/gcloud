@@ -50,9 +50,12 @@ exit code 1
 $ gcloud-gen --prune TMP/x.json ../discovery.json
 gcloud-gen: --prune needs --methods
 exit code 1
-$ gcloud-gen --methods unknown.methods --prune TMP/x.json forms.json
+$ gcloud-gen --methods unknown.methods forms.json -o TMP/x
 gcloud-gen: unknown.methods:2: projects.items.gett matches no method of example:v1 (a pruned document: prune the whole one again) (did you mean projects.items.get?)
 unknown.methods:3: projects.items.list matches no method of example:v1 (a pruned document: prune the whole one again) (did you mean projects.items.get?)
+exit code 1
+$ gcloud-gen ../discovery.json -o TMP/Bad
+gcloud-gen: -o Bad: a library name (a-z, 0-9, _, from a letter)
 exit code 1
 $ gcloud-gen --list-methods not_json.json
 gcloud-gen: not_json.json: not a JSON document
@@ -86,6 +89,14 @@ Item File GoogleCloudExampleV1Widget GoogleCloudExampleV1beta1Widget GoogleCloud
     }
   }
 }
+== subset_example.log (-o, the whole document with --methods)
+  pruned document: 10 methods, 14 schemas
+  added example.projects.operations.cancel: operations.cancel: cancels the operations of example.projects.items.archive
+  added example.projects.operations.get: operations.get: polls the operations of example.projects.items.archive
+  pages unresolved example.projects.locations.listOdd: arrays: a, b
+  server stream example.projects.items.query: a list
+example:v1: 19 schemas (6 renamed), 19 types, 4 resources, 10 methods generated, 0 skipped, media variants: 1 uploads, 1 downloads, 0 not generated, 3 paginated (2 resolved), 0 of 48 members plain, 0 merge patches (0 patch types)
+gcloud-gen: subset_example uses Gcloud_media (media uploads or downloads): the library needs gcloud.media
 == multi-file: ../discovery.json with --methods, forms.json
 20 files, the same bytes
 == multi-file subset of ../discovery.json (forms.methods) against the whole binding
@@ -169,3 +180,21 @@ no merge-patch items schemas.mli: .mli module Thing
   pages unresolved example.projects.locations.listOdd: arrays: a, b
   server stream example.projects.items.query: a list
 example:v1: 19 schemas (6 renamed), 19 types, 4 resources, 10 methods generated, 0 skipped, media variants: 1 uploads, 1 downloads, 0 not generated, 3 paginated (2 resolved), 0 of 48 members plain, 0 merge patches (0 patch types)
+== requests of subset_example (-o)
+GET https://example.googleapis.com/v1/projects/p/items/i?view=RAW&projection=ACL
+  x-goog-api-version: 2026-11-01
+a server stream: 2 items
+GET https://example.googleapis.com/v1/projects/p/locations/l/widgets
+page: 1 items
+GET https://example.googleapis.com/v1/projects/p/locations/l/widgets?pageToken=t2
+POST https://example.googleapis.com/v1/projects/p/items/i:archive
+  x-goog-api-version: 2026-11-01
+GET https://example.googleapis.com/v1/projects/p/operations/o1
+  x-goog-api-version: 2026-11-01
+POST https://example.googleapis.com/v1/projects/p/operations/o1:cancel
+  Content-Type: application/json
+  x-goog-api-version: 2026-11-01
+  {}
+archived: projects/p/items/i
+insert_media: resumable false, accept */*
+get_media: made

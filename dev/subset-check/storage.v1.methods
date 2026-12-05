@@ -1,0 +1,9 @@
+# Storage (dev/subset-check.sh): media upload and download, pages, merge
+# patches (buckets.patch, objects.patch), a resource kept whole.
+objects.insert
+objects.get
+objects.list
+objects.patch
+buckets.patch
+buckets.list
+notifications.*

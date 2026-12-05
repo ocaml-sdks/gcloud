@@ -6,3 +6,5 @@ _build_*/
 /vendor/openapi-gen
 # perf recordings
 perf.data*
+# dev/subset-check.sh results
+/dev/subset-check/out/

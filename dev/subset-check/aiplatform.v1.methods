@@ -1,0 +1,13 @@
+# Vertex AI (dev/subset-check.sh; dev/notes/vertex.md's subset): Gemini
+# calls (unions, presence), a server stream, typed long-running
+# operations (datasets.create, endpoints.deployModel) and their poller's
+# methods.
+projects.locations.publishers.models.generateContent
+projects.locations.publishers.models.streamGenerateContent
+projects.locations.publishers.models.countTokens
+projects.locations.publishers.models.computeTokens
+projects.locations.publishers.models.embedContent
+projects.locations.publishers.models.predict
+publishers.models.get
+projects.locations.datasets.create
+projects.locations.endpoints.deployModel

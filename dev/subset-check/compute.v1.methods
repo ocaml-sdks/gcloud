@@ -1,0 +1,11 @@
+# Compute (dev/subset-check.sh): its own operations (selfLink), the
+# apiVersion header of every method, pages in a map (aggregatedList), a
+# merge patch (backendServices.patch), the operations' resources.
+instances.list
+instances.get
+instances.insert
+instances.delete
+instances.aggregatedList
+backendServices.patch
+zoneOperations.*
+globalOperations.wait

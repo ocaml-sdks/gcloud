@@ -12,7 +12,8 @@
 
    gcloud-gen [options] --dune-inc DISCOVERY.json LIBRARY: the dune stanzas
    generating and building that library in a user's project
-   (doc/generating.md). gcloud-gen --package
+   (doc/generating.md). gcloud-gen [options] DISCOVERY.json -o [DIR/]NAME:
+   the library as one module, NAME.ml and NAME.mli. gcloud-gen --package
    PACKAGE DIR DISCOVERY.json...: the dune-project stanza of an API's
    package and its odoc index (gen/gen-api.sh).
 
@@ -31,7 +32,7 @@ module E = Openapi_gen.Emit
 let env = E.env ~runtime:Profile_google.rt ()
 
 (* Where the report goes: stdout, or stderr with --dune-inc, whose output
-   is a dune file. *)
+   is a dune file, and with -o. *)
 let report = ref stdout
 
 let write_file dir f s =
@@ -40,8 +41,8 @@ let write_file dir f s =
 
 let write_path f s = Out_channel.with_open_bin f (fun oc -> output_string oc s)
 
-(* The files of a library, generated in memory, then written to a
-   directory. *)
+(* The files of a library, generated in memory: written to a directory, or
+   made one module (-o). *)
 let files : (string, string) Hashtbl.t = Hashtbl.create 64
 let write f s = Hashtbl.replace files f s
 let append f s = write f (Hashtbl.find files f ^ s)
@@ -762,8 +763,20 @@ let media ~env ~entries (g : Discovery.group) (ops : N.op list) =
     not_generated = List.rev !not_generated;
   }
 
-let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file json lib
-    public_name =
+(* What the one-module form (-o) needs besides the files: the modules of
+   the endpoints, of the schemas' units (in Shared's order) and of the
+   resources (with their paths), and the main module's contents. *)
+type generated = {
+  endpoints_module : string;
+  units : string list;
+  groups : (string list * string) list;
+  main_doc : string;
+  main_items : sig_:bool -> string;
+  media : bool;
+}
+
+let generate ?(single = false) ~merge_patch ~dune ~pages ~annotations_dir
+    ~names_file json lib public_name =
   Hashtbl.reset files;
   let api = Option.value ~default:"" (Discovery.str "id" json) in
   let name = Option.value ~default:"" (Discovery.str "name" json)
@@ -799,12 +812,16 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file json lib
   let profile = Profile_google.for_api ~lib:(String.capitalize_ascii lib) d in
   let code = Openapi_gen.Markdown_odoc.code_span in
   let libmod = String.capitalize_ascii lib in
-  (* Each group (dotted resource path) as a flat module. *)
+  (* Each group (dotted resource path) as a flat module; in one module
+     (-o), named Lib__Group, which odoc hides behind the aliases. *)
   let used = ref [ libmod ] in
   let flat =
     List.map
       (fun (g : Discovery.group) ->
-        let m = N.uniq !used (N.module_name g.group) in
+        let m =
+          N.uniq !used
+            ((if single then libmod ^ "__" else "") ^ N.module_name g.group)
+        in
         used := m :: !used;
         (g, m))
       d.groups
@@ -1225,23 +1242,34 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file json lib
           ^ where ^ "."
       | None -> "")
   in
-  (* The main module's items: its resources, endpoints and schemas. *)
-  let main_items =
-    Printf.sprintf
-      "%s(** {1 Endpoints} *)\n\n\
-       let endpoints = %s.api\n\
-       (** %s *)\n\n\
-       let endpoint ?kind location = Gcloud_runtime.Endpoint.url ?kind \
-       endpoints location\n\
-       (** The endpoint of [kind] (default [Regional]) for a location, if \
-       listed. *)\n\n\
-       let locations = Gcloud_runtime.Endpoint.locations endpoints\n\
-       (** The locations with an endpoint. *)\n\n\
-       (** {1 Schemas} *)\n\n\
-       %s"
-      (aliases ~sig_:false "" []
+  (* The main module's items: its resources, endpoints and schemas (as an
+     implementation, or an interface for -o's .mli). *)
+  let main_items ~sig_ =
+    Printf.sprintf "%s(** {1 Endpoints} *)\n\n%s(** {1 Schemas} *)\n\n%s"
+      (aliases ~sig_ "" []
          (List.map (fun (e : N.entry) -> shared.top e.mname) shared.entries))
-      endpoints_module endpoints_doc
+      (if sig_ then
+         Printf.sprintf
+           "val endpoints : Gcloud_runtime.Endpoint.api\n\
+            (** %s *)\n\n\
+            val endpoint :\n\
+           \  ?kind:Gcloud_runtime.Endpoint.kind -> string -> string option\n\
+            (** The endpoint of [kind] (default [Regional]) for a location, if \
+            listed. *)\n\n\
+            val locations : string list\n\
+            (** The locations with an endpoint. *)\n\n"
+           endpoints_doc
+       else
+         Printf.sprintf
+           "let endpoints = %s.api\n\
+            (** %s *)\n\n\
+            let endpoint ?kind location = Gcloud_runtime.Endpoint.url ?kind \
+            endpoints location\n\
+            (** The endpoint of [kind] (default [Regional]) for a location, if \
+            listed. *)\n\n\
+            let locations = Gcloud_runtime.Endpoint.locations endpoints\n\
+            (** The locations with an endpoint. *)\n\n"
+           endpoints_module endpoints_doc)
       (String.concat ""
          (List.map
             (fun (e : N.entry) ->
@@ -1250,7 +1278,8 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file json lib
             shared.entries))
   in
   write (lib ^ ".ml")
-    ("(* Generated by gcloud-gen; do not edit. *)\n\n" ^ main_doc ^ main_items);
+    ("(* Generated by gcloud-gen; do not edit. *)\n\n" ^ main_doc
+   ^ main_items ~sig_:false);
   if dune then
     write "dune"
       (Printf.sprintf
@@ -1310,7 +1339,14 @@ let generate ~merge_patch ~dune ~pages ~annotations_dir ~names_file json lib
      else
        Printf.sprintf " (%d groups of %d members marked)" (fst d.unions)
          (snd d.unions));
-  !variants <> []
+  {
+    endpoints_module;
+    units = List.map fst shared.units;
+    groups = List.map (fun (path, (_, m, _)) -> (path, m)) modules;
+    main_doc;
+    main_items;
+    media = !variants <> [];
+  }
 
 (* The data installed with gcloud-gen (share/gcloud-gen: pages.json and
    annotations/ for the preferred versions of the Discovery directory),
@@ -1347,7 +1383,7 @@ let quote s =
    a dependency too. *)
 let dune_inc ~generate ~methods ~flags file lib =
   report := stderr;
-  let media = generate ~dune:true lib lib in
+  let g = generate ~dune:true lib lib in
   let files =
     List.sort compare
       (List.filter
@@ -1380,7 +1416,118 @@ let dune_inc ~generate ~methods ~flags file lib =
        | None -> []))
     (if methods = None then "%{deps}" else Filename.basename file)
     lib lib lib
-    (if media then " gcloud.media" else "")
+    (if g.media then " gcloud.media" else "")
+
+(* -o NAME: the library as one module, NAME.ml and NAME.mli: the schemas'
+   units in dependency order, then the resources' modules (subresources
+   first, Lib__Group), as submodules, hidden from odoc ((**/**)) behind the
+   main module's aliases; warnings off (dune's development profile makes
+   some errors). *)
+let single_module (g : generated) =
+  let strip s =
+    (* The notice, once at the top of the file. *)
+    let notice = "(* Generated by gcloud-gen; do not edit. *)\n\n" in
+    if String.starts_with ~prefix:notice s then
+      String.sub s (String.length notice)
+        (String.length s - String.length notice)
+    else s
+  in
+  let get f = strip (Hashtbl.find files f) in
+  let file m ext = String.lowercase_ascii m ^ ext in
+  (* The units a unit refers to (U.M), in dependency order, as Shared cuts
+     them (no cycle). *)
+  let is_id c =
+    (c >= 'a' && c <= 'z')
+    || (c >= 'A' && c <= 'Z')
+    || (c >= '0' && c <= '9')
+    || c = '_' || c = '\''
+  in
+  let refs u =
+    let text = get (file u ".ml") ^ get (file u ".mli") in
+    let n = String.length text in
+    let found = ref [] in
+    let i = ref 0 in
+    while !i < n do
+      if
+        text.[!i] >= 'A'
+        && text.[!i] <= 'Z'
+        && (!i = 0 || not (is_id text.[!i - 1]))
+      then (
+        let j = ref !i in
+        while !j < n && is_id text.[!j] do
+          incr j
+        done;
+        let w = String.sub text !i (!j - !i) in
+        if !j < n && text.[!j] = '.' && w <> u && List.mem w g.units then
+          found := w :: !found;
+        i := !j)
+      else incr i
+    done;
+    List.sort_uniq compare !found
+  in
+  let deps = List.map (fun u -> (u, refs u)) g.units in
+  let rec order done_ = function
+    | [] -> List.rev done_
+    | todo -> (
+        match
+          List.find_opt
+            (fun u ->
+              List.for_all (fun v -> List.mem v done_) (List.assoc u deps))
+            todo
+        with
+        | Some u -> order (u :: done_) (List.filter (( <> ) u) todo)
+        | None ->
+            failwith
+              ("-o: the schemas' units refer to each other: "
+             ^ String.concat ", " todo))
+  in
+  let units = order [] g.units in
+  let groups =
+    List.map snd
+      (List.stable_sort
+         (fun (a, _) (b, _) -> compare (List.length b) (List.length a))
+         g.groups)
+  in
+  let names =
+    (g.endpoints_module :: units)
+    @ groups
+    @ List.map (fun m -> m ^ "__make") (units @ groups)
+  in
+  (match
+     List.find_opt
+       (fun m -> List.length (List.filter (( = ) m) names) > 1)
+       names
+   with
+  | Some m -> failwith ("-o: two modules named " ^ m)
+  | None -> ());
+  let ml = Buffer.create 1_000_000 and mli = Buffer.create 1_000_000 in
+  let notice = "(* Generated by gcloud-gen; do not edit. *)\n\n" in
+  let warnings = "[@@@ocaml.warning \"-a\"]\n\n" in
+  Buffer.add_string ml (notice ^ warnings);
+  Buffer.add_string mli (notice ^ g.main_doc ^ warnings ^ "(**/**)\n\n");
+  Printf.bprintf ml "module %s = struct\n%send\n\n" g.endpoints_module
+    (get (file g.endpoints_module ".ml"));
+  (* Each module made by a functor of its own, applied once: its
+     initialisation, a function of its own rather than part of the whole
+     module's, which the register allocator of ocamlopt (graph colouring)
+     takes a time superlinear in (Compute, 500 methods: 48 s and 3 GB as
+     modules, 9 s and 0.9 GB so). Not inlined back (flambda). *)
+  List.iter
+    (fun m ->
+      Printf.bprintf ml
+        "module %s__make () = struct\n\
+         %send\n\
+         [@@inline never]\n\n\
+         module %s = %s__make ()\n\n"
+        m
+        (get (file m ".ml"))
+        m m;
+      Printf.bprintf mli "module %s : sig\n%send\n\n" m (get (file m ".mli")))
+    (units @ groups);
+  Buffer.add_string mli "(**/**)\n\n";
+  Buffer.add_string ml (g.main_items ~sig_:false);
+  Buffer.add_string mli (g.main_items ~sig_:true);
+  (Buffer.contents ml, Buffer.contents mli)
 
 (* --package: the dune-project stanza of an API's package (printed), and
    DIR/index.mld, its odoc page, from the documents of its versions. *)
@@ -1519,6 +1666,7 @@ let read_json ?(name = "") file =
 let usage () =
   prerr_endline
     "usage: gcloud-gen [options] DISCOVERY.json OUTDIR LIBRARY PUBLIC_NAME\n\
+    \       gcloud-gen [options] DISCOVERY.json -o NAME\n\
     \       gcloud-gen [options] --dune-inc DISCOVERY.json LIBRARY\n\
     \       gcloud-gen --list-methods DISCOVERY.json\n\
     \       gcloud-gen --methods FILE [--source TEXT] --prune OUT.json \
@@ -1537,7 +1685,7 @@ let () =
   let merge_patch = ref false and dune = ref true in
   let explicit = ref [] in
   let methods = ref None and prune = ref None and source = ref None in
-  let list = ref false and fetch = ref false in
+  let single = ref None and list = ref false and fetch = ref false in
   let dune_inc_mode = ref false in
   let positional = ref [] in
   let rec args = function
@@ -1571,6 +1719,9 @@ let () =
         args rest
     | "--source" :: s :: rest ->
         source := Some s;
+        args rest
+    | "-o" :: n :: rest ->
+        single := Some n;
         args rest
     | "--list-methods" :: rest ->
         list := true;
@@ -1624,14 +1775,14 @@ let () =
              ~selected json)
   in
   let load file = pruned (read_json file) in
-  let generate ~dune lib public json =
-    generate ~merge_patch:!merge_patch ~dune ~pages ~annotations_dir
+  let generate ?single ~dune lib public json =
+    generate ?single ~merge_patch:!merge_patch ~dune ~pages ~annotations_dir
       ~names_file:!names_file json lib public
   in
   try
-    match (!positional, !fetch, !list, !prune, !dune_inc_mode) with
-    | [ api; version ], true, _, None, false
-    | [ api; version; _ ], true, _, None, false ->
+    match (!positional, !fetch, !list, !prune, !single, !dune_inc_mode) with
+    | [ api; version ], true, _, None, None, false
+    | [ api; version; _ ], true, _, None, None, false ->
         let rev =
           match !positional with [ _; _; r ] -> r | _ -> default_rev ()
         in
@@ -1655,18 +1806,41 @@ let () =
                     url
                     (List.length (Subset.ids d))
                     (List.length (Discovery.assoc "schemas" d)))
-    | [ file ], false, true, None, false ->
+    | [ file ], false, true, None, None, false ->
         List.iter print_endline (Subset.ids (read_json file))
-    | [ file ], false, false, Some out, false ->
+    | [ file ], false, false, Some out, None, false ->
         if !methods = None then raise (Subset.Error "--prune needs --methods");
         let d = pruned ?source:!source (read_json file) in
         write_path out (Subset.to_string d)
-    | [ file; lib ], false, false, None, true ->
+    | [ file ], false, false, None, Some path, false ->
+        let dir = Filename.dirname path and name = Filename.basename path in
+        let ok =
+          name <> ""
+          && (match name.[0] with 'a' .. 'z' -> true | _ -> false)
+          && String.for_all
+               (function 'a' .. 'z' | '0' .. '9' | '_' -> true | _ -> false)
+               name
+        in
+        if not ok then
+          raise
+            (Subset.Error
+               ("-o " ^ name ^ ": a library name (a-z, 0-9, _, from a letter)"));
+        report := stderr;
+        let g = generate ~single:true ~dune:false name name (load file) in
+        let ml, mli = single_module g in
+        write_file dir (name ^ ".ml") ml;
+        write_file dir (name ^ ".mli") mli;
+        if g.media then
+          Printf.eprintf
+            "gcloud-gen: %s uses Gcloud_media (media uploads or downloads): \
+             the library needs gcloud.media\n"
+            name
+    | [ file; lib ], false, false, None, None, true ->
         dune_inc
           ~generate:(fun ~dune lib public ->
             generate ~dune lib public (load file))
           ~methods:!methods ~flags:!explicit file lib
-    | [ file; outdir; lib; public_name ], false, false, None, false ->
+    | [ file; outdir; lib; public_name ], false, false, None, None, false ->
         ignore (generate ~dune:!dune lib public_name (load file));
         Hashtbl.iter (fun f s -> write_file outdir f s) files
     | _ -> usage ()

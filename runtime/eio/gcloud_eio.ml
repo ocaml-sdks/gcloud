@@ -174,6 +174,26 @@ let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
       R.Client.run ?timeout ?retry ?idempotent ?headers ?on_response
         client.runner op)
 
+let read_flow flow =
+  let buf = Cstruct.create 65536 in
+  fun () ->
+    match Eio.Flow.single_read flow buf with
+    | n -> Some (Cstruct.to_string ~len:n buf)
+    | exception End_of_file -> None
+
+(* The runner's download: one attempt (a 401 renews a provider's token),
+   then the callback with a 2xx response, the transfer released when it
+   returns. *)
+let with_response_body ?timeout (client : Client.t) op f =
+  let op = prepare client op in
+  runner_errors (fun () ->
+      R.Client.download ?timeout ~retry:R.no_retry client.runner op
+        (fun (d : R.download) ->
+          let read = read_flow d.body in
+          f d.status
+            (List.map (fun (k, v) -> (String.lowercase_ascii k, v)) d.headers)
+            (fun () -> runner_errors read)))
+
 module Runner = struct
   type 'a io = 'a
   type client = Client.t
@@ -188,6 +208,7 @@ module Runner = struct
 
   let sleep (c : client) d = R.sleep c.conn d
   let now (c : client) = R.now c.conn
+  let with_response_body = with_response_body
 end
 
 module H = Gcloud_runtime.Helpers (Runner)
@@ -258,25 +279,10 @@ let chunk_source =
        ({ Chunk_source.stream; chunk = ""; off = 0; ended = false }, ops)
       :> Eio.Flow.source_ty Eio.Resource.t)
 
-let read_flow flow =
-  let buf = Cstruct.create 65536 in
-  fun () ->
-    match Eio.Flow.single_read flow buf with
-    | n -> Some (Cstruct.to_string ~len:n buf)
-    | exception End_of_file -> None
-
 module Media = struct
   module M = Gcloud_media.Make (struct
-    type 'a io = 'a
-    type client = Client.t
+    include Runner
 
-    let return x = x
-    let bind x f = f x
-    let fail = raise
-    let catch = Io.catch
-    let run ?timeout ?idempotent c op = run ?timeout ?idempotent c op
-    let sleep (c : client) d = R.sleep c.conn d
-    let now (c : client) = R.now c.conn
     let retry_policy (c : Client.t) = (R.Client.config c.runner).retry
 
     (* To the session URI as given (the client without base URL: its
@@ -294,18 +300,6 @@ module Media = struct
           R.Client.exchange ?timeout ~retry:R.no_retry ~credentials
             (R.Client.with_base_url client.runner None)
             op)
-
-    let with_body ?timeout (client : Client.t) op f =
-      let op = prepare client op in
-      runner_errors (fun () ->
-          R.Client.download ?timeout ~retry:R.no_retry client.runner op
-            (fun (d : R.download) ->
-              let read = read_flow d.body in
-              f d.status
-                (List.map
-                   (fun (k, v) -> (String.lowercase_ascii k, v))
-                   d.headers)
-                (fun () -> runner_errors read)))
   end)
 
   include M

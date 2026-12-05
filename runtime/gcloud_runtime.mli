@@ -781,6 +781,38 @@ module type RUNNER = sig
 
   val sleep : client -> float -> unit io
   val now : client -> float
+
+  val with_response_body :
+    ?timeout:float ->
+    client ->
+    'a op ->
+    (int -> (string * string) list -> (unit -> string option io) -> 'b io) ->
+    'b io
+  (** [with_response_body client op f]: the request of [op], sent as [run]
+      sends it (endpoint, universe domain, the client's credentials,
+      quota project and headers, plain [http] refused), and
+      [f status headers read] with its response once its status and
+      headers have arrived: [read ()] gives the body's next bytes as they
+      come ([None] at its end), for responses read incrementally (a
+      server-sent event stream). The operation's [response] is ignored.
+
+      - Only a 2xx response reaches [f] (header names in lowercase);
+        another fails with {!Gcloud_runtime.exception-Error} before [f],
+        built from the first 64 KiB of its body, as [run]'s errors.
+        Redirects are followed.
+      - One attempt: no retry, whatever the status or failure (the caller
+        retries, with {!Gcloud_runtime.classify} for instance). With credentials (a
+        provider), a 401 before [f] is called renews the token and sends
+        the request once more (not with static credentials, nor once [f]
+        has been called).
+      - [timeout] (default: the client's) bounds the wait for the status
+        and headers, then each wait for body bytes: the transfer fails
+        when nothing has arrived for that long, also while [f] does not
+        read.
+      - [read] fails with {!Gcloud_runtime.exception-Error} if the transfer
+        breaks off or times out; a body that ends is whole.
+      - The transfer is released when [f]'s result is determined (also if
+        [f] fails), read to the end or not. *)
 end
 
 module Helpers (R : RUNNER) : sig

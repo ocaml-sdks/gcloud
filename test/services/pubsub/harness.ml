@@ -139,4 +139,7 @@ module Runner (B : BASE) = struct
   let sleep () d = B.sleep d
   let now () = B.now ()
   let default_project () = B.return (Some "p")
+
+  let with_response_body ?timeout:_ () _ _ =
+    B.fail (Failure "with_response_body")
 end

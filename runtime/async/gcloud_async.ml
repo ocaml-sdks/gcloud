@@ -172,6 +172,39 @@ let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
           R.Client.run ?timeout ?retry ?idempotent ?headers ?on_response
             client.runner op)
 
+(* The runner's download: one attempt (a 401 renews a provider's token),
+   then the callback with a 2xx response; the pipe closed (the transfer
+   aborted if not over) once the callback's deferred is determined. *)
+let with_response_body ?timeout (client : Client.t) op f =
+  match prepare client op with
+  | exception e -> Io.fail e
+  | op ->
+      Deferred.bind
+        (runner_errors (fun () ->
+             R.Client.download ?timeout ~retry:R.no_retry client.runner op))
+        ~f:(fun (d : R.download) ->
+          let read () =
+            Deferred.bind (Pipe.read d.body) ~f:(function
+              | `Ok s -> return (Some s)
+              | `Eof ->
+                  Deferred.map d.transfer ~f:(function
+                    | Ok () -> None
+                    | Error e ->
+                        raise
+                          (Gcloud_runtime.Error
+                             (Gcloud_runtime.of_runner_error e))))
+          in
+          Monitor.protect
+            ~finally:(fun () ->
+              Pipe.close_read d.body;
+              return ())
+            (fun () ->
+              f d.status
+                (List.map
+                   (fun (k, v) -> (String.lowercase_ascii k, v))
+                   d.headers)
+                read))
+
 module Runner = struct
   type 'a io = 'a Deferred.t
   type client = Client.t
@@ -186,6 +219,7 @@ module Runner = struct
 
   let sleep _ d = R.sleep d
   let now _ = R.now ()
+  let with_response_body = with_response_body
 end
 
 module H = Gcloud_runtime.Helpers (Runner)
@@ -235,16 +269,8 @@ end
 
 module Media = struct
   module M = Gcloud_media.Make (struct
-    type 'a io = 'a Deferred.t
-    type client = Client.t
+    include Runner
 
-    let return = Deferred.return
-    let bind x f = Deferred.bind x ~f
-    let fail = Io.fail
-    let catch = Io.catch
-    let run ?timeout ?idempotent c op = run ?timeout ?idempotent c op
-    let sleep _ d = R.sleep d
-    let now _ = R.now ()
     let retry_policy (c : Client.t) = (R.Client.config c.runner).retry
 
     (* To the session URI as given (the client without base URL: its
@@ -267,36 +293,6 @@ module Media = struct
               R.Client.exchange ?timeout ~retry:R.no_retry ~credentials
                 (R.Client.with_base_url client.runner None)
                 op)
-
-    let with_body ?timeout (client : Client.t) op f =
-      match prepare client op with
-      | exception e -> Io.fail e
-      | op ->
-          Deferred.bind
-            (runner_errors (fun () ->
-                 R.Client.download ?timeout ~retry:R.no_retry client.runner op))
-            ~f:(fun (d : R.download) ->
-              let read () =
-                Deferred.bind (Pipe.read d.body) ~f:(function
-                  | `Ok s -> return (Some s)
-                  | `Eof ->
-                      Deferred.map d.transfer ~f:(function
-                        | Ok () -> None
-                        | Error e ->
-                            raise
-                              (Gcloud_runtime.Error
-                                 (Gcloud_runtime.of_runner_error e))))
-              in
-              Monitor.protect
-                ~finally:(fun () ->
-                  Pipe.close_read d.body;
-                  return ())
-                (fun () ->
-                  f d.status
-                    (List.map
-                       (fun (k, v) -> (String.lowercase_ascii k, v))
-                       d.headers)
-                    read))
   end)
 
   include M

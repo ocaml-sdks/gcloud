@@ -35,6 +35,7 @@ let () =
             conn
 
         let default_with ~headers () = Gcloud_eio.Client.default ~headers conn
+        let with_response_body c op f = Gcloud_eio.with_response_body c op f
         let return x = x
         let bind x f = f x
         let catch = Gcloud_eio.Io.catch

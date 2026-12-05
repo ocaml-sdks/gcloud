@@ -1546,6 +1546,13 @@ module type RUNNER = sig
 
   val sleep : client -> float -> unit io
   val now : client -> float
+
+  val with_response_body :
+    ?timeout:float ->
+    client ->
+    'a op ->
+    (int -> (string * string) list -> (unit -> string option io) -> 'b io) ->
+    'b io
 end
 
 module Helpers (R : RUNNER) = struct

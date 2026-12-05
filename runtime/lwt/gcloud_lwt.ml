@@ -172,6 +172,26 @@ let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
           R.Client.run ?timeout ?retry ?idempotent ?headers ?on_response
             client.runner op)
 
+let lowercase = List.map (fun (k, v) -> (String.lowercase_ascii k, v))
+
+(* The runner's download: one attempt (a 401 renews a provider's token),
+   then the callback with a 2xx response; the transfer closed once the
+   callback's promise is determined. *)
+let with_response_body ?timeout (client : Client.t) op f =
+  match prepare client op with
+  | exception e -> Lwt.fail e
+  | op ->
+      Lwt.bind
+        (runner_errors (fun () ->
+             R.Client.download ?timeout ~retry:R.no_retry client.runner op))
+        (fun (d : R.download) ->
+          let read () = runner_errors (fun () -> Lwt_stream.get d.body) in
+          Lwt.finalize
+            (fun () -> f d.status (lowercase d.headers) read)
+            (fun () ->
+              d.close ();
+              Lwt.return ()))
+
 module Runner = struct
   type 'a io = 'a Lwt.t
   type client = Client.t
@@ -186,6 +206,7 @@ module Runner = struct
 
   let sleep _ d = R.sleep d
   let now _ = R.now ()
+  let with_response_body = with_response_body
 end
 
 module H = Gcloud_runtime.Helpers (Runner)
@@ -219,20 +240,10 @@ end
 
 (* Media *)
 
-let lowercase = List.map (fun (k, v) -> (String.lowercase_ascii k, v))
-
 module Media = struct
   module M = Gcloud_media.Make (struct
-    type 'a io = 'a Lwt.t
-    type client = Client.t
+    include Runner
 
-    let return = Lwt.return
-    let bind = Lwt.bind
-    let fail = Lwt.fail
-    let catch = Lwt.catch
-    let run ?timeout ?idempotent c op = run ?timeout ?idempotent c op
-    let sleep _ d = R.sleep d
-    let now _ = R.now ()
     let retry_policy (c : Client.t) = (R.Client.config c.runner).retry
 
     (* To the session URI as given (the client without base URL: its
@@ -255,21 +266,6 @@ module Media = struct
               R.Client.exchange ?timeout ~retry:R.no_retry ~credentials
                 (R.Client.with_base_url client.runner None)
                 op)
-
-    let with_body ?timeout (client : Client.t) op f =
-      match prepare client op with
-      | exception e -> Lwt.fail e
-      | op ->
-          Lwt.bind
-            (runner_errors (fun () ->
-                 R.Client.download ?timeout ~retry:R.no_retry client.runner op))
-            (fun (d : R.download) ->
-              let read () = runner_errors (fun () -> Lwt_stream.get d.body) in
-              Lwt.finalize
-                (fun () -> f d.status (lowercase d.headers) read)
-                (fun () ->
-                  d.close ();
-                  Lwt.return ()))
   end)
 
   include M

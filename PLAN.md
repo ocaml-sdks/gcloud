@@ -262,8 +262,9 @@ In this order, each usable on its own:
    (`batchGet`, `runQuery`, `runAggregationQuery`, `executePipeline`) are annotated
    (`gen/annotations`, `streaming`) and return lists (2026-12-04, `services-firestore.md`), and
    so are AI Platform's four `streamGenerateContent` (`vertex.md`); the other 23 candidates of 9
-   APIs are not annotated yet. Incremental reading needs the runners' body hook (`with_body`,
-   media's) exposed (`vertex.md`, 3b).
+   APIs are not annotated yet. Incremental reading: the runners' body hook (media's) is
+   exported as `with_response_body`, in `Gcloud_runtime.RUNNER` too (`port.md`, "Client
+   headers and the body reader"); no SSE helper yet (`vertex.md`, 3b).
 
 **Acceptance:** each feature has an offline test against a local fake, and one live check
 (read-only where possible): list all pages of something, create and wait for an operation,

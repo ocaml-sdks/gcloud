@@ -182,6 +182,15 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   (`Gcloud_runtime.client_headers`), since client headers also go to
   session URIs on other hosts, with `~credentials:false`, and unchecked
   over plain `http`; not sent to token endpoints.
+- A response body read as it comes: `with_response_body` in the three
+  runners and in `Gcloud_runtime.RUNNER` (so in their `Runner` and the
+  service layers' runner signatures), the request sent as `run` sends it
+  (endpoint, universe domain, credentials, a 401 renewing a provider's
+  token), one attempt, a 2xx response's status, headers and a reader of
+  its body given to a callback (other statuses fail before it), for
+  server-sent events and the like. Media's downloads use it:
+  `Gcloud_media.RUNNER` is `Gcloud_runtime.RUNNER` with `retry_policy`
+  and `exchange` (its `with_body` is gone).
 
 ### Service layers
 

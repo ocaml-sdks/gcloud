@@ -183,8 +183,26 @@ val run :
     status and headers of every response (each attempt, each
     redirect). *)
 
-(** {!run}, the backend's [sleep] and clock: what code written once over
-    the runners ({!Gcloud_runtime.Helpers}, the service layers) takes. *)
+val with_response_body :
+  ?timeout:float ->
+  Client.t ->
+  'a Gcloud_runtime.op ->
+  (int -> (string * string) list -> (unit -> string option Lwt.t) -> 'b Lwt.t) ->
+  'b Lwt.t
+(** [with_response_body client op f]: the request of [op], as {!run} sends
+    it, and [f status headers read] once a 2xx response's status and
+    headers have arrived, [read ()] giving the body's next bytes as they
+    come ([None] at the end): for bodies read incrementally, such as
+    server-sent events. One attempt (a 401 renews a provider's token
+    first); another status fails with {!Gcloud_runtime.Error} before
+    [f]; [timeout] (default: the client's) bounds the wait for the
+    headers, then each wait for body bytes. The transfer is closed when
+    [f]'s promise is determined. In full:
+    {!Gcloud_runtime.RUNNER.with_response_body}. *)
+
+(** {!run}, the backend's [sleep] and clock, {!with_response_body}: what
+    code written once over the runners ({!Gcloud_runtime.Helpers}, the
+    service layers, {!Gcloud_media}) takes. *)
 module Runner :
   Gcloud_runtime.RUNNER with type 'a io = 'a Lwt.t and type client = Client.t
 

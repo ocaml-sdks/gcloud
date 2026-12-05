@@ -681,7 +681,7 @@ module Memory = struct
     let bind x f = f x
     let fail = raise
     let catch f h = try f () with e -> h e
-    let run ?timeout:_ ?idempotent:_ () _ = failwith "run"
+    let run ?timeout:_ ?retry:_ ?idempotent:_ () _ = failwith "run"
     let sleep () _ = ()
     let now () = 0.
     let retry_policy () = Openapi_runner.Retry.none
@@ -712,7 +712,7 @@ module Memory = struct
           body = "";
         }
 
-    let with_body ?timeout:_ () _ f =
+    let with_response_body ?timeout:_ () _ f =
       let status, headers, chunks = !response in
       let q = ref chunks in
       f status headers (fun () ->

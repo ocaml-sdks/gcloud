@@ -33,6 +33,13 @@ module type RUNNER = sig
   val default_with : headers:(string * string) list -> unit -> client io
   (** [Client.default ~headers]. *)
 
+  val with_response_body :
+    client ->
+    'a Gcloud_runtime.op ->
+    (int -> (string * string) list -> (unit -> string option io) -> 'b io) ->
+    'b io
+  (** The runner's [with_response_body]. *)
+
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
@@ -1137,12 +1144,105 @@ module Make (R : RUNNER) = struct
     shown ();
     R.return ()
 
+  (* with_response_body: a body read as it comes (the server writes its
+     last chunk once the client has read the first), a non-2xx answer, a
+     401 renewed before the first byte; the client's headers. *)
+  let response_body server =
+    pr "== with_response_body";
+    let op = P.Projects.Topics.get ~topic:"projects/p/topics/t" () in
+    let base_url = F.base_url server in
+    let rec drain read acc =
+      let* c = read () in
+      match c with None -> R.return acc | Some s -> drain read (acc ^ s)
+    in
+    let rec until n read acc =
+      if String.length acc >= n then R.return acc
+      else
+        let* c = read () in
+        match c with None -> R.return acc | Some s -> until n read (acc ^ s)
+    in
+    let g = F.gate () in
+    let first = "data: {\"n\":1}\n\n" in
+    F.set_streaming server (fun _ ->
+        Some
+          ( 200,
+            [ ("Content-Type", "text/event-stream") ],
+            [
+              F.Data first;
+              F.Wait g;
+              F.Data "data: {\"n\":2}\n\n";
+              F.Data "data: {\"n\":3}\n\n";
+            ] ));
+    let client =
+      R.client_with ~headers:[ ("X-Client", "c") ] ~base_url (G.Bearer "tok")
+    in
+    let* () =
+      R.with_response_body client op (fun status headers read ->
+          let* got = until (String.length first) read "" in
+          pr "status %d, %s; first: %S, the server past its gate: %b" status
+            (Option.value ~default:"-" (List.assoc_opt "content-type" headers))
+            got (F.passed g);
+          F.open_gate g;
+          let* rest = drain read "" in
+          pr "then: %S" rest;
+          R.return ())
+    in
+    List.iter
+      (fun (r : F.request) ->
+        pr "  > %s %s: x-client [%s], authorization %b" r.meth
+          (path_of r.target)
+          (Option.value ~default:"" (List.assoc_opt "x-client" r.headers))
+          (List.assoc_opt "authorization" r.headers = Some "Bearer tok"))
+      (F.requests server);
+    F.clear server;
+    F.set_streaming server (fun _ -> None);
+    F.set_handler server (fun _ ->
+        F.json ~status:403
+          {|{"error":{"code":403,"message":"denied","status":"PERMISSION_DENIED"}}|});
+    let called = ref false in
+    let* r =
+      result (fun () ->
+          R.with_response_body client op (fun _ _ _ ->
+              called := true;
+              R.return ()))
+    in
+    pr "a 403: %s, f called: %b"
+      (match r with Ok () -> "ok" | Error e -> e)
+      !called;
+    F.clear server;
+    let tokens = counter () in
+    F.set_handler server (fun _ ->
+        F.json ~status:401
+          {|{"error":{"code":401,"message":"expired","status":"UNAUTHENTICATED"}}|});
+    F.set_streaming server (fun (r : F.request) ->
+        if List.assoc_opt "authorization" r.headers = Some "Bearer t1" then None
+        else Some (200, [], [ F.Data "renewed" ]));
+    let provided =
+      R.provided ~base_url (fun () -> Printf.sprintf "t%d" (1 + next tokens))
+    in
+    let* r =
+      result (fun () ->
+          R.with_response_body provided op (fun status _ read ->
+              let* body = drain read "" in
+              R.return (Printf.sprintf "%d %S" status body)))
+    in
+    pr "a 401, then: %s" (match r with Ok s -> s | Error e -> "error: " ^ e);
+    List.iter
+      (fun (r : F.request) ->
+        pr "  > %s %s: authorization %s" r.meth (path_of r.target)
+          (Option.value ~default:"-" (List.assoc_opt "authorization" r.headers)))
+      (F.requests server);
+    F.clear server;
+    F.set_streaming server (fun _ -> None);
+    R.return ()
+
   let main server =
     let client = R.client ~base_url:(F.base_url server) in
     let* () = projects () in
     let* () = per_call server in
     let* () = api_versions server client in
     let* () = client_headers server in
+    let* () = response_body server in
     let* () = secrets server in
     let* () = plain_http server in
     let* () = pages server client in

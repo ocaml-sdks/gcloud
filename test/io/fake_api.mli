@@ -32,3 +32,27 @@ val requests : t -> request list
 
 val clear : t -> unit
 val json : ?status:int -> ?headers:(string * string) list -> string -> response
+
+(** {1 Bodies sent in pieces} *)
+
+type gate
+(** Where a chunked body stops until the client says so. *)
+
+val gate : unit -> gate
+
+val open_gate : gate -> unit
+(** Let the server go on. *)
+
+val passed : gate -> bool
+(** Whether the server went past the gate (opened, or after 5 s). *)
+
+type part =
+  | Data of string  (** A chunk, written at once. *)
+  | Wait of gate  (** Wait until the gate is opened, at most 5 s. *)
+
+val set_streaming :
+  t -> (request -> (int * (string * string) list * part list) option) -> unit
+(** Consulted before the handler, in the server's thread: [Some (status,
+    headers, parts)] answers with a chunked body ([Transfer-Encoding:
+    chunked]), each [Data] as a chunk, written as the parts come (default:
+    [None], the handler's answer). *)

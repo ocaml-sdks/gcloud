@@ -176,26 +176,11 @@ type 'a progress =
 
 (** {1 Runners} *)
 
-(** What the protocols need from a runner. *)
+(** What the protocols need from a runner: its [Runner]
+    ({!Gcloud_runtime.RUNNER}: [run], and [with_response_body] for
+    downloads), and the two below. *)
 module type RUNNER = sig
-  type 'a io
-  type client
-
-  val return : 'a -> 'a io
-  val bind : 'a io -> ('a -> 'b io) -> 'b io
-  val fail : exn -> 'a io
-  val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
-
-  val run :
-    ?timeout:float ->
-    ?idempotent:bool ->
-    client ->
-    'a Gcloud_runtime.op ->
-    'a io
-  (** The runner's [run]: fails with {!Gcloud_runtime.Error}. *)
-
-  val sleep : client -> float -> unit io
-  val now : client -> float
+  include Gcloud_runtime.RUNNER
 
   val retry_policy : client -> Openapi_runner.Retry.t
   (** The client's retry policy (backoff, attempts); which statuses are
@@ -214,19 +199,6 @@ module type RUNNER = sig
       its credentials provider); without, neither. The client's headers
       ([Client.make ~headers]) in any case. Fails with
       {!Gcloud_runtime.Error} without a response. *)
-
-  val with_body :
-    ?timeout:float ->
-    client ->
-    'a Gcloud_runtime.op ->
-    (int -> (string * string) list -> (unit -> string option io) -> 'b io) ->
-    'b io
-  (** [with_body client op f]: one attempt (no retry), authorised as
-      [run]; [f status headers read] with a 2xx response (header names in
-      lowercase), [read ()] giving the body's next bytes ([None] at its
-      end, failing with {!Gcloud_runtime.Error} if the transfer breaks
-      off). The transfer is released when [f]'s result is determined.
-      Other statuses fail with {!Gcloud_runtime.Error}. *)
 end
 
 (** The protocols over a runner. *)

@@ -386,7 +386,10 @@ HTTP requests in all, more than planned: model `get`s,
   prepared as `run` does it (endpoint, universe, credentials, quota
   project, a 401 renewing the token once), one attempt, and `f status
   headers read`. It is the `Gcloud_media.IO` argument of
-  `Gcloud_media.Make` and is not exported. What a layer needs:
+  `Gcloud_media.Make` and is not exported. (Since exported, as
+  `with_response_body`, from the three runners and in
+  `Gcloud_runtime.RUNNER`: `port.md`, "Client headers and the body
+  reader".) What a layer needs:
   - `with_body` exported from `Gcloud_lwt`, `Gcloud_eio` and
     `Gcloud_async`, with the type it has there:
 
@@ -554,7 +557,8 @@ as Firestore's instances add `documents`.
 
 **What it needs below it:**
 
-1. The body hook in the runners (3b): export gcloud's `with_body` (or a
+1. The body hook in the runners (3b; done: `with_response_body`, in
+   `Gcloud_runtime.RUNNER`): export gcloud's `with_body` (or a
    `stream` on it) from `Gcloud_lwt`, `Gcloud_eio`, `Gcloud_async`, and
    in the runner signature the layers take; openapi-gen already has
    what it needs (`Client.download`). Then an SSE or array decoder in
@@ -613,7 +617,8 @@ About 6 to 8 days.
    after the upgrade and report it, not retry it.
 2. **Streaming:** SSE (recommended, with the live evidence) or the JSON
    array for the incremental path. Whether the body hook becomes part of `Gcloud_runtime.RUNNER`,
-   which changes every layer's functor argument, or a separate signature.
+   which changes every layer's functor argument, or a separate signature
+   (decided: `Gcloud_runtime.RUNNER`, `port.md`).
 3. **Packaging:** a subset inside the layer, or a full
    `gcloud-api-aiplatform`.
 4. **Endpoints:** Vertex's location-to-host rule (`global` on the root,

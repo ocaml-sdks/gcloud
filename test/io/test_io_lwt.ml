@@ -24,6 +24,7 @@ module S = Scenarios.Make (struct
            Lwt.return (Ok { Gcloud_auth.token = token (); expiry = None })))
 
   let default_with ~headers () = Gcloud_lwt.Client.default ~headers ()
+  let with_response_body c op f = Gcloud_lwt.with_response_body c op f
   let return = Lwt.return
   let bind = Lwt.bind
   let catch = Lwt.catch

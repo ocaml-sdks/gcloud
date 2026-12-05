@@ -43,7 +43,11 @@ What a runner supplies to `Make`:
 - `run`, `sleep`, `now`, and its retry policy;
 - `exchange`: one attempt whose response is returned whatever its status,
   sent to the operation's own URL;
-- `with_body`: one streamed 2xx response.
+- `with_response_body` (its `Runner`'s, `Gcloud_runtime.RUNNER`, also
+  exported since 2026-12-05; `with_body` before): one streamed 2xx
+  response. `Gcloud_media.RUNNER` is `Gcloud_runtime.RUNNER` with
+  `retry_policy` and `exchange`; each runner gives `include Runner` and
+  those two.
 
 Credentials go through the same paths as `run`: a provider's token is
 renewed, a 401 is retried once, and the quota project is sent.

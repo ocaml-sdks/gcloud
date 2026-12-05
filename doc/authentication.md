@@ -377,7 +377,7 @@ refused (`Unsupported`), as is delegation in another universe.
 gcloud's own request log (`GCLOUD_LOG`, a client's `~log`) has methods,
 URLs (secret query parameters redacted: `Gcloud_runtime.log_redact`),
 statuses and errors, never headers or bodies. What reaches `Logs`
-depends on the runner's HTTP stack (openapi-gen f1b292b, the pinned
+depends on the runner's HTTP stack (openapi-gen 7668ce7, the pinned
 version; `test/io/test_logs_*`, a recording reporter at `Debug`):
 
 - Lwt with curl (`openapi-lwt-curl`) and Async: nothing.

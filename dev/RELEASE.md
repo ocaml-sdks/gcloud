@@ -46,7 +46,12 @@ The GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    one-letter suffix stays one word in snake-cased names, which renames
    six members of Compute (`i_pv4_range` to `ipv4_range`, `external_i_ps`
    to `external_ips`: `dev/notes/compute.md`, finding 4), nothing else of
-   the packaged APIs.
+   the packaged APIs. Then openapi-gen `7668ce7` (upstream `main`;
+   `dev/openapi-gen-pin.sh`, branch `pin-766`): the acronym rule narrowed
+   to a plural `s` or a version `v` (no name of the packaged APIs
+   changes; finding 4), the "do not edit" notice a plain comment out of
+   the documentation, and the groups' pages without a doc comment on
+   their aliases.
    When openapi-gen tags 0.1.0: move the pin to the tag
    (`dev/openapi-gen-pin.sh`), regenerate, and run 3 and 4.
 2. The open questions below are decided (license, names, OCaml bounds,

@@ -106,22 +106,38 @@ below from the last two runs unless said, the project as `PROJECT`.
    labels), accepted every time. The check's shape comparison
    reports these as "the same bytes, in the standard alphabet", not as a
    mismatch.
-4. **Names** (fixed in openapi-gen `f1b292b`, pinned since): the
-   generator's `snake` split an acronym before its last capital when a
-   lowercase letter followed, so Compute's `IPv4Range`, `gatewayIPv4`,
-   `externalIPs`, `internalIPs` were `i_pv4_range`, `gateway_i_pv4`,
-   `external_i_ps`, `internal_i_ps`. An acronym followed by a one-letter
-   suffix now stays one word: `ipv4_range`, `gateway_ipv4`, `external_ips`,
+4. **Names** (fixed in openapi-gen `f1b292b`, the rule narrowed in
+   `7668ce7`, pinned since): the generator's `snake` split an acronym
+   before its last capital when a lowercase letter followed, so Compute's
+   `IPv4Range`, `gatewayIPv4`, `externalIPs`, `internalIPs` were
+   `i_pv4_range`, `gateway_i_pv4`, `external_i_ps`, `internal_i_ps`.
+   Since `f1b292b` they are `ipv4_range`, `gateway_ipv4`, `external_ips`,
    `internal_ips` (`Network`, `PreservedState`,
    `StatefulPolicyPreservedState`), the only names of the packaged APIs
    that changed (`gen/gen-api.sh`: 6 files of `api/compute`; enum
-   constructors keep the API's spelling). Over the 523 Discovery documents
-   of 2026-12-01, 54 schema, member and parameter names change, among
-   them `URIs` (`uris`), `CVSSv3` (`cvssv3`), `IaC` (`iac`), `A2ASkill`
-   (`a2a_skill`), and three that read worse (for upstream): `LfA2aV1*`
-   (`lfa2a_v1_*`, was `lf_a2a_v1_*`), `XPSTf*Format` (`xpstf_*`, was
-   `xps_tf_*`), `sKAdNetwork...` (`s_kad_network`, was `s_k_ad_network`);
-   no two names of an object, a method or a schema list became one.
+   constructors keep the API's spelling). `f1b292b` kept an acronym in
+   one word before any one-letter suffix; `7668ce7` only before a plural
+   `s` (`IPs`, `URIs`) or a version `v` followed by a digit or a capital
+   (`IPv4`, `CVSSv3`), with `DoS` and `DDoS` by name. Over the 523
+   Discovery documents of 2026-12-01 (105,386 distinct names, enum
+   values included): 54 names in mixed case changed from the earlier
+   rule to `f1b292b` (51 schema, member and parameter names, a resource,
+   two enum values); 9 of them stay changed in `7668ce7` (`CVSSv3`, `CascadeLogicalDBsRule`,
+   `IPs`, `IPv4Range`, `ServiceExternalIPsConfig`, `URIs`, `externalIPs`,
+   `gatewayIPv4`, `internalIPs`: `cvssv3`, `cascade_logical_dbs_rule`,
+   `ips`, ...), and the other 45 are back to their earlier form, among
+   them the three that read worse under `f1b292b` (`LfA2aV1*`:
+   `lf_a2a_v1_*`; `XPSTf*Format`: `xps_tf_*`; `sKAdNetwork...`:
+   `s_k_ad_network`) but also `IaC` (`ia_c`, `iac` in `f1b292b`) and
+   `A2ASkill` (`a2_a_skill`, was `a2a_skill`), `mcstGPg` and
+   `providerEOn`. Of the 245 enum values in capitals that `f1b292b`
+   changed (`A2A_AGENT`: `a2a_agent`), all are back (`a2_a_agent`);
+   gcloud's constructors keep the API's spelling either way. No name
+   differs from both earlier rules. Of the packaged APIs' 23 documents,
+   only the four Compute members differ from the earlier rule, none from
+   `f1b292b` (the regeneration changes no `.ml`). Two names of an object,
+   a method or a schema list that give one: 18 cases under each rule,
+   none new.
 5. **A failed operation's details** are Compute's own shape: each item
    of `error.errors[].errorDetails` is an object of one member,
    `errorInfo`, `quotaInfo`, `help` or `localizedMessage` (live:

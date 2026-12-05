@@ -1,0 +1,8 @@
+# The methods of sheets:v4 in the library gcloud_sheets_v4 (test/apis/sheets;
+# gen/subsets), private: checks/workspace and test/workspace (a spreadsheet
+# created, its values read, written and appended, batch updates).
+spreadsheets.batchUpdate
+spreadsheets.create
+spreadsheets.values.append
+spreadsheets.values.get
+spreadsheets.values.update

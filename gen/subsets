@@ -11,3 +11,6 @@ compute v1 test/apis/compute gcloud_compute_v1 -
 run v2 test/apis/run gcloud_run_v2 -
 cloudresourcemanager v3 test/apis/cloudresourcemanager gcloud_cloudresourcemanager_v3 -
 discovery v1 test/apis/discovery gcloud_discovery_v1 -
+gmail v1 test/apis/gmail gcloud_gmail_v1 -
+sheets v4 test/apis/sheets gcloud_sheets_v4 -
+drive v3 test/apis/drive gcloud_drive_v3 -

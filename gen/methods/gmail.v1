@@ -1,0 +1,8 @@
+# The methods of gmail:v1 in the library gcloud_gmail_v1 (test/apis/gmail;
+# gen/subsets), private: checks/workspace (read only), test/workspace (also
+# a message sent, as JSON and as media) and the guides' examples
+# (doc/examples).
+users.getProfile
+users.messages.get
+users.messages.list
+users.messages.send

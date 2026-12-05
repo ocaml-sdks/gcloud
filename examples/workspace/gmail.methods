@@ -1,0 +1,5 @@
+# The methods of Gmail (gmail:v1) gmail_messages.ml calls, as their
+# Discovery ids (gcloud-gen --list-methods --fetch gmail v1 lists them).
+users.messages.list
+users.messages.get
+users.messages.send

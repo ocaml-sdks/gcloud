@@ -10,9 +10,9 @@
   gcloud.auth
   gcloud.media
   gcloud-lwt
-  gcloud-api-gmail.v1
-  gcloud-api-sheets.v4
-  gcloud-api-drive.v3
+  gcloud_gmail_v1
+  gcloud_sheets_v4
+  gcloud_drive_v3
   openapi-runtime.runner
   openapi-lwt-curl
   jsont

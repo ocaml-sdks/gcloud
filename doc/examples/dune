@@ -17,7 +17,7 @@
   gcloud-async
   gcloud-auth-service-account
   gcloud-auth-consent
-  gcloud-api-gmail.v1
+  gcloud_gmail_v1
   gcloud-api-storage.v1
   gcloud-api-pubsub.v1
   gcloud_run_v2

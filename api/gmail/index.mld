@@ -1,9 +1,0 @@
-{0 gcloud-api-gmail}
-
-Gmail API ([gmail:v1]), generated from its Discovery document by [gcloud-gen]; see the guides in the documentation of [gcloud].
-
-{1 Libraries}
-
-{ul
-{- [gcloud-api-gmail.v1]: {!Gcloud_gmail_v1} (Google's documentation: {{:https://developers.google.com/workspace/gmail/api/}https://developers.google.com/workspace/gmail/api/})}
-}

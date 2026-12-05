@@ -123,6 +123,7 @@ val run :
 
 val with_response_body :
   ?timeout:float ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   Client.t ->
   'a Gcloud_runtime.op ->
   (int -> (string * string) list -> (unit -> string option) -> 'b) ->
@@ -135,7 +136,7 @@ val with_response_body :
     [timeout] (default: the client's) bounds the wait for the headers,
     then each wait for body bytes: when nothing has moved for that long,
     [f] is cancelled and the call raises the timeout. The connection is
-    closed when [f] returns. In full:
+    closed when [f] returns; [on_response] as {!run}'s. In full:
     {!Gcloud_runtime.RUNNER.with_response_body}. *)
 
 (** {!run}, [sleep] and the clock of the client's connection context,

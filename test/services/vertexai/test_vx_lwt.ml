@@ -7,8 +7,8 @@ let ( let* ) = Lwt.bind
 module S = Vx_scenarios.Scenarios.Make (struct
   include Vx
 
-  let client ~base_url =
-    Gcloud_lwt.Client.make ~base_url ~timeout:10. ~project:"p"
+  let client ?(timeout = 10.) base_url =
+    Gcloud_lwt.Client.make ~base_url ~timeout ~project:"p"
       ~retry:
         (Gcloud_runtime.Retry.make ~initial_delay:0.01 ~max_delay:0.01
            ~rate_limit_delay:0.01 ())
@@ -18,6 +18,11 @@ module S = Vx_scenarios.Scenarios.Make (struct
   let bind = Lwt.bind
   let catch = Lwt.catch
   let sleep = Lwt_unix.sleep
+
+  let both f g =
+    let* (), v = Lwt.both (f ()) (g ()) in
+    Lwt.return v
+
   let text = Gcloud_vertexai.Response.text
 
   let stream_texts c m p =
@@ -55,6 +60,38 @@ module S = Vx_scenarios.Scenarios.Make (struct
   let chat_stream_texts c ch parts =
     Vx.chat_stream c ch parts (fun s ->
         Lwt.map (List.map text) (Lwt_stream.to_list s))
+
+  let stream_peek c m p =
+    Vx.stream c m p (fun s ->
+        let* empty = Lwt_stream.is_empty s in
+        let* l = Lwt_stream.to_list s in
+        Lwt.return (empty, List.map text l))
+
+  (* f's promise determined after n chunks. *)
+  let chat_stream_leave c ch parts n =
+    Vx.chat_stream c ch parts (fun s ->
+        let rec go k acc =
+          if k = 0 then Lwt.return (List.rev acc)
+          else
+            let* r = Lwt_stream.get s in
+            match r with
+            | Some r -> go (k - 1) (text r :: acc)
+            | None -> Lwt.return (List.rev acc)
+        in
+        go n [])
+
+  (* Lwt.cancel on f's promise. *)
+  let cancel =
+    Some
+      (fun f ~after ->
+        let p = f () in
+        let* () = after () in
+        Lwt.cancel p;
+        Lwt.catch
+          (fun () -> Lwt.map (fun s -> "not cancelled: " ^ s) p)
+          (function
+            | Lwt.Canceled -> Lwt.return "cancelled"
+            | e -> Lwt.return (Printexc.to_string e)))
 end)
 
 let () =

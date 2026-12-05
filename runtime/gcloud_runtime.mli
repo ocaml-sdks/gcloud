@@ -190,7 +190,12 @@ module Endpoint : sig
   (** Where a runner sends an operation whose base URL is a registered root
       URL (others are left alone, e.g. after {!at}): for an API [by_name],
       the regional endpoint of the location in its path, else its
-      locational one, [Invalid_argument] if it lists neither there, or the
+      locational one; for a region it does not list (a name of the form
+      [europe-west1]: letters, [-], letters, a number), [L-S.googleapis.com]
+      if every locational endpoint it lists has that form (Vertex AI's:
+      Google opens regions between two updates of the documents; Secret
+      Manager lists no locational endpoint, so not it);
+      [Invalid_argument] for any other location it lists nothing for; the
       root URL for a path without location (or in [locations/global]),
       whatever [location] (Secret Manager serves its global secrets on the
       global endpoint only, and its regional ones on their regional
@@ -520,6 +525,25 @@ val retry_rules : Openapi_runner.Retry.rules
     [:testIamPermissions]), and Storage's [PATCH] with
     [ifMetagenerationMatch] is idempotent. *)
 
+val failure_verdict :
+  now:float ->
+  ?headers:(string * string) list ->
+  exn ->
+  Openapi_runner.Retry.verdict
+(** {!classify}'s verdict on what a runner raised, for code that sends
+    once and retries by itself ([RUNNER.with_response_body]'s callers:
+    [Gcloud_media]'s downloads, the Vertex AI layer's generations): an
+    HTTP error ({!exception-Error} with [Api], or [Other] with an error
+    status) from its status, its body's details ([RetryInfo], a rate
+    limit's reason) and [headers], the failed response's (default none;
+    [RUNNER.with_response_body]'s [on_response] gives them: its
+    [Retry-After]); a [Rate_limited] error as a rate limit, with its
+    delay; a transport error (no response, a transfer broken off, a
+    timeout) as [Retry { safe = false }], as the runners take one;
+    anything else (an undecodable 2xx response, [Invalid_argument])
+    [Fail]. A verdict's delay goes to {!Openapi_runner.Retry.delay} as
+    [retry_after]. *)
+
 val log_redact : string list
 (** The query parameters whose values are secrets, replaced in logged URLs
     and in this library's messages:
@@ -785,8 +809,18 @@ module type RUNNER = sig
   val sleep : client -> float -> unit io
   val now : client -> float
 
+  val protect : finally:(unit -> unit) -> (unit -> 'a io) -> 'a io
+  (** [protect ~finally f]: [f ()], then [finally ()] however it ends:
+      with a result, a failure, or a cancellation (Lwt: the promise
+      cancelled; Eio: the fibre cancelled; Async has none) —
+      [Lwt.finalize], [Fun.protect], [Monitor.protect]. [catch] does not
+      see an Eio cancellation: state to restore whatever happens (a lock,
+      a counter, a flag) is restored here. [finally] runs at once, does no
+      I/O, and must not raise. *)
+
   val with_response_body :
     ?timeout:float ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     client ->
     'a op ->
     (int -> (string * string) list -> (unit -> string option io) -> 'b io) ->
@@ -815,7 +849,11 @@ module type RUNNER = sig
       - [read] fails with {!Gcloud_runtime.exception-Error} if the transfer
         breaks off or times out; a body that ends is whole.
       - The transfer is released when [f]'s result is determined (also if
-        [f] fails), read to the end or not. *)
+        [f] fails), read to the end or not.
+      - [on_response] is called with the status and headers of every
+        response (a redirect, a 401 renewed, the answer), before [f] or
+        the error: a caller that retries takes a failed response's
+        [Retry-After] from them ({!Gcloud_runtime.failure_verdict}). *)
 end
 
 module Helpers (R : RUNNER) : sig

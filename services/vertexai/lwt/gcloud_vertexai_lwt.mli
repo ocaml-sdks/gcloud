@@ -20,6 +20,7 @@ val stream :
   ?tools:Gcloud_vertexai.Api.Tool.t list ->
   ?tool_config:Gcloud_vertexai.Api.Tool_config.t ->
   ?safety:Gcloud_vertexai.Api.Safety_setting.t list ->
+  ?timeout:float ->
   client ->
   Gcloud_vertexai.model ->
   Gcloud_vertexai.Api.Content.t list ->
@@ -27,15 +28,20 @@ val stream :
   'a Lwt.t
 (** [stream client model contents f]: {!with_stream}, the chunks as a
     stream, each read from the transfer when [f] asks for it; reading it
-    fails with the error that ends the transfer. The transfer is released
-    when [f]'s promise is determined (or cancelled): read the stream in
-    [f]. *)
+    fails with the error that ends the transfer, and every read after it
+    fails with the same error (the stream is not closed: a consumer that
+    catches the failure does not take what follows for the end). The
+    transfer is released when [f]'s promise is determined (or cancelled):
+    read the stream in [f]. A read must come within [timeout] of the
+    previous one ({!with_stream}). *)
 
 val chat_stream :
+  ?timeout:float ->
   client ->
   Gcloud_vertexai.Chat.t ->
   Gcloud_vertexai.Api.Part.t list ->
   (Gcloud_vertexai.Response.t Lwt_stream.t -> 'a Lwt.t) ->
   'a Lwt.t
-(** {!send_stream} as {!stream}: the turns are added once the stream has
-    been read to its end. *)
+(** {!send_stream} as {!stream}: the turns are added when [f]'s promise is
+    determined (or cancelled) if the chunk with the finish reason, or the
+    stream's end, was read, and no read failed. *)

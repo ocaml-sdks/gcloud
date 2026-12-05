@@ -712,7 +712,9 @@ module Memory = struct
           body = "";
         }
 
-    let with_response_body ?timeout:_ () _ f =
+    let protect ~finally f = Fun.protect ~finally f
+
+    let with_response_body ?timeout:_ ?on_response:_ () _ f =
       let status, headers, chunks = !response in
       let q = ref chunks in
       f status headers (fun () ->

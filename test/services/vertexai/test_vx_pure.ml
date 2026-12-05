@@ -17,6 +17,9 @@ let attempts = ref 0
 let released = ref 0
 let slept = ref []
 
+(* The headers of the response an [Error] stands for, if any. *)
+let headers_of : (exn * (string * string) list) list ref = ref []
+
 module Scripted = struct
   type 'a io = 'a
   type client = unit
@@ -28,15 +31,21 @@ module Scripted = struct
   let run ?timeout:_ ?retry:_ ?idempotent:_ () _ = failwith "run: not scripted"
   let sleep () d = slept := d :: !slept
   let now () = 0.
+  let protect ~finally f = Fun.protect ~finally f
 
-  let with_response_body ?timeout:_ () _op f =
+  let with_response_body ?timeout:_ ?on_response () _op f =
     incr attempts;
     match !script with
     | [] -> failwith "with_response_body: not scripted"
     | answer :: rest -> (
         script := rest;
         match answer with
-        | Error e -> raise e
+        | Error e ->
+            (match (List.assq_opt e !headers_of, on_response, e) with
+            | Some headers, Some on_response, G.Error (G.Api { code; _ }) ->
+                on_response ~status:code ~headers
+            | _ -> ());
+            raise e
         | Ok pieces ->
             let q = ref pieces in
             let read () =
@@ -166,13 +175,37 @@ let show what f =
 
 let () =
   print_endline "== retries and release";
-  reset [ Error transport; Error (api 503 "UNAVAILABLE"); Ok [ Bytes body ] ];
-  show "transport, 503, then the stream" chunks;
+  (* Sent again only when the server did not do the work (429, 503,
+     408); never after a transport error, a timeout, or another 5xx. *)
+  reset
+    [
+      Error (api 429 "RESOURCE_EXHAUSTED");
+      Error (api 503 "UNAVAILABLE");
+      Ok [ Bytes body ];
+    ];
+  show "429, 503, then the stream" chunks;
+  reset [ Error (api 408 "DEADLINE_EXCEEDED"); Ok [ Bytes body ] ];
+  show "a 408, then the stream" chunks;
   reset [ Error (api 403 "PERMISSION_DENIED"); Ok [ Bytes body ] ];
   show "a 403" chunks;
-  reset [ Error transport; Error transport; Error transport; Ok [ Bytes body ] ];
-  show "three transport errors (2 retries)" chunks;
-  (* The body breaks before its first event: nothing delivered, retried. *)
+  reset
+    [
+      Error (api 503 "UNAVAILABLE");
+      Error (api 503 "UNAVAILABLE");
+      Error (api 503 "UNAVAILABLE");
+      Ok [ Bytes body ];
+    ];
+  show "three 503s (2 retries)" chunks;
+  reset [ Error transport; Ok [ Bytes body ] ];
+  show "a transport error" chunks;
+  let timed_out = G.Error (G.Other (Openapi_runner.Retry.timed_out 0.5)) in
+  reset [ Error timed_out; Ok [ Bytes body ] ];
+  show "a timeout" chunks;
+  reset [ Error (api 500 "INTERNAL"); Ok [ Bytes body ] ];
+  show "a 500" chunks;
+  reset [ Error (api 504 "DEADLINE_EXCEEDED"); Ok [ Bytes body ] ];
+  show "a 504" chunks;
+  (* The body breaks before its first event: not retried either. *)
   reset [ Ok [ Bytes "data: {\"cand"; Fail transport ]; Ok [ Bytes body ] ];
   show "broken before the first chunk" chunks;
   (* After the first event: not retried. *)
@@ -205,3 +238,145 @@ let () =
   let mib = String.make (1024 * 1024) 'x' in
   reset [ Ok (Bytes "data: " :: List.init 70 (fun _ -> Bytes mib)) ];
   show "refused" chunks
+
+(* Review 5 (dev/notes/review.md): what failed before its fix. *)
+
+let () =
+  print_endline "== review 5";
+  (* 3: after an error event, every next () fails with it. *)
+  let error_event =
+    {|data: {"error": {"code": 503, "message": "overloaded", "status": "UNAVAILABLE"}}|}
+  in
+  reset
+    [
+      Ok
+        [
+          Bytes
+            (event_of (chunk "a")
+            ^ "\n\n" ^ error_event ^ "\n\n"
+            ^ event_of (chunk "after")
+            ^ "\n\n");
+        ];
+    ];
+  let r =
+    S.with_stream () model prompt (fun next ->
+        List.init 4 (fun _ ->
+            match next () with
+            | Some r -> Vx.Response.text r
+            | None -> "end"
+            | exception e -> error_name e))
+  in
+  Printf.printf "reading on after an error event: %s\n" (String.concat " / " r);
+  (* 11: the body ending in the middle of its first event. *)
+  reset [ Ok [ Bytes "data: {\"cand" ]; Ok [ Bytes body ] ];
+  show "the body ending in its first event" chunks;
+  (* 7: a read completing an event and starting another counts that
+     other's bytes: 17 MiB after the first event's end, in reads of 1 MiB,
+     refused. *)
+  let mib = String.make (1024 * 1024) 'x' in
+  let first = event_of (chunk "a") ^ "\n\ndata: " in
+  reset
+    [
+      Ok
+        (Bytes
+           (first ^ String.sub mib 0 (String.length mib - String.length first))
+        :: List.init 16 (fun _ -> Bytes mib));
+    ];
+  show "an event, then 17 MiB without end in the same reads" chunks
+
+let () =
+  (* 8: the server's delay, from the failed response's headers (as run
+     takes it), else its RetryInfo, else backoff. *)
+  let e = api 503 "UNAVAILABLE" in
+  headers_of := [ (e, [ ("Retry-After", "0.25") ]) ];
+  reset [ Error e; Ok [ Bytes body ] ];
+  show "a 503 with Retry-After: 0.25" chunks;
+  Printf.printf "  slept %s\n"
+    (String.concat ", " (List.map (Printf.sprintf "%g") !slept));
+  let retry_info =
+    G.Error
+      (G.Api
+         {
+           code = 429;
+           message = "m";
+           status = Some "RESOURCE_EXHAUSTED";
+           details =
+             [
+               Jsont.Json.object'
+                 [
+                   Jsont.Json.mem (Jsont.Json.name "@type")
+                     (Jsont.Json.string
+                        "type.googleapis.com/google.rpc.RetryInfo");
+                   Jsont.Json.mem
+                     (Jsont.Json.name "retryDelay")
+                     (Jsont.Json.string "0.125s");
+                 ];
+             ];
+           errors = [];
+         })
+  in
+  reset [ Error retry_info; Ok [ Bytes body ] ];
+  show "a 429 with RetryInfo 0.125s" chunks;
+  Printf.printf "  slept %s\n"
+    (String.concat ", " (List.map (Printf.sprintf "%g") !slept));
+  (* An error event before the first chunk: retried by the same rule. *)
+  let event code status =
+    Printf.sprintf
+      {|data: {"error": {"code": %d, "message": "m", "status": "%s"}}|} code
+      status
+    ^ "\n\n"
+  in
+  reset [ Ok [ Bytes (event 503 "UNAVAILABLE") ]; Ok [ Bytes body ] ];
+  show "a 503 event first" chunks;
+  reset [ Ok [ Bytes (event 500 "INTERNAL") ]; Ok [ Bytes body ] ];
+  show "a 500 event first" chunks;
+  (* The shared classification (Gcloud_runtime.failure_verdict), which
+     Gcloud_media's downloads use too. *)
+  let verdict ?headers e =
+    match G.failure_verdict ~now:0. ?headers e with
+    | Fail -> "fail"
+    | Retry { delay; safe } ->
+        Printf.sprintf "retry (safe %b, delay %s)" safe
+          (match delay with Some d -> Printf.sprintf "%g" d | None -> "-")
+    | Rate_limit { delay; _ } ->
+        Printf.sprintf "rate limit (delay %s)"
+          (match delay with Some d -> Printf.sprintf "%g" d | None -> "-")
+  in
+  let rate_403 =
+    G.Error
+      (G.Api
+         {
+           code = 403;
+           message = "m";
+           status = None;
+           details = [];
+           errors =
+             [
+               {
+                 domain = None;
+                 reason = Some "rateLimitExceeded";
+                 message = None;
+                 location = None;
+                 location_type = None;
+               };
+             ];
+         })
+  in
+  List.iter
+    (fun (what, v) -> Printf.printf "  %s: %s\n" what v)
+    [
+      ("503, Retry-After 2", verdict ~headers:[ ("Retry-After", "2") ] e);
+      ("503", verdict e);
+      ("429, RetryInfo", verdict retry_info);
+      ("403", verdict (api 403 "PERMISSION_DENIED"));
+      ("403, rateLimitExceeded", verdict rate_403);
+      ("400", verdict (api 400 "INVALID_ARGUMENT"));
+      ("transport", verdict transport);
+      ( "a 2xx not decoded",
+        verdict
+          (G.Error
+             (G.Other
+                (Openapi_runner.Unexpected
+                   { status = 200; reason = "r"; body = "" }))) );
+      ("Invalid_argument", verdict (Invalid_argument "x"));
+    ]

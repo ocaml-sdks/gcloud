@@ -96,6 +96,7 @@ val run :
 
 val with_response_body :
   ?timeout:float ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   Client.t ->
   'a Gcloud_runtime.op ->
   (int ->
@@ -107,7 +108,8 @@ val with_response_body :
     response, [read ()] giving the body's next bytes as they come ([None]
     at the end, raising {!Gcloud_runtime.Error} if the transfer did not
     complete). The body's pipe is closed, aborting the transfer if it is
-    not over, when [f]'s deferred is determined. In full:
+    not over, when [f]'s deferred is determined; [on_response] as
+    {!run}'s. In full:
     {!Gcloud_runtime.RUNNER.with_response_body}. *)
 
 (** As [Gcloud_lwt.Runner]: {!run}, [sleep], the clock,

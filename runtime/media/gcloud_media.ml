@@ -231,11 +231,6 @@ let http_error (r : G.raw) =
           (C.Retry.failure ~rules:G.retry_rules ~now:0. ~headers:r.headers
              ~status:r.status r.body)))
 
-(* Whether the API's rules retry a status ([G.classify]: 408, 429, 5xx;
-   the protocols' requests are idempotent). *)
-let retryable_status status =
-  G.classify ~now:0. ~status ~headers:[] "" <> C.Retry.Fail
-
 (* Sessions *)
 
 type 'a session = {
@@ -403,18 +398,16 @@ module Make (R : RUNNER) = struct
   let ( let* ) = R.bind
   let return = R.return
 
-  (* A failure worth retrying: no response, or a retryable status. *)
-  let retryable = function
-    | G.Error (G.Other (C.Transport _ | C.Rate_limited _)) -> true
-    | G.Error (G.Api ({ code; _ } as a)) ->
-        retryable_status code || G.rate_limited_403 a
-    | G.Error
-        (G.Other
-           ( C.Status { status; _ }
-           | C.Unexpected { status; _ }
-           | C.Api { status; _ } )) ->
-        status >= 400 && retryable_status status
-    | _ -> false
+  (* A failure worth retrying (the protocols' requests are idempotent): no
+     response, or what the API's rules retry (G.failure_verdict: 408, 429,
+     5xx, a rate limit's 403). *)
+  let retryable e = G.failure_verdict ~now:0. e <> C.Retry.Fail
+
+  (* The delay a failed response asks for (its Retry-After, its RetryInfo). *)
+  let retry_after client ~headers e =
+    match G.failure_verdict ~now:(R.now client) ~headers e with
+    | Retry { delay; _ } | Rate_limit { delay; _ } -> delay
+    | Fail -> None
 
   let error_status = function
     | G.Error (G.Api { code; _ }) -> Some code
@@ -987,8 +980,12 @@ module Make (R : RUNNER) = struct
     in
     let rec attempt n =
       let before = !pos in
+      let headers = ref [] in
       let* r =
-        try_ (fun () -> R.with_response_body ?timeout client (request ()) body)
+        try_ (fun () ->
+            R.with_response_body ?timeout
+              ~on_response:(fun ~status:_ ~headers:h -> headers := h)
+              client (request ()) body)
       in
       match r with
       | Ok () when done_ () || not (known_end ()) -> return ()
@@ -1006,7 +1003,10 @@ module Make (R : RUNNER) = struct
           | Some _ -> R.fail e)
       | Error e when retryable e -> (
           let n = if !pos > before then 1 else n in
-          match C.Retry.delay policy ~attempt:n ~retry_after:None with
+          match
+            C.Retry.delay policy ~attempt:n
+              ~retry_after:(retry_after client ~headers:!headers e)
+          with
           | Some delay ->
               let* () = R.sleep client delay in
               attempt (n + 1)

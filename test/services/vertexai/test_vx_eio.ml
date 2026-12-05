@@ -10,8 +10,8 @@ let () =
       let module S = Vx_scenarios.Scenarios.Make (struct
         include Vx
 
-        let client ~base_url =
-          Gcloud_eio.Client.make ~base_url ~timeout:10. ~project:"p"
+        let client ?(timeout = 10.) base_url =
+          Gcloud_eio.Client.make ~base_url ~timeout ~project:"p"
             ~retry:
               (Gcloud_runtime.Retry.make ~initial_delay:0.01 ~max_delay:0.01
                  ~rate_limit_delay:0.01 ())
@@ -21,6 +21,7 @@ let () =
         let bind x f = f x
         let catch = Gcloud_eio.Io.catch
         let sleep d = Eio.Time.sleep clock d
+        let both f g = snd (Eio.Fiber.pair f g)
         let text = Gcloud_vertexai.Response.text
 
         let stream_texts c m p =
@@ -56,6 +57,28 @@ let () =
 
         let chat_stream_texts c ch parts =
           Vx.chat_stream c ch parts (fun s -> List.of_seq (Seq.map text s))
+
+        let stream_peek c m p =
+          Vx.stream c m p (fun s ->
+              let empty = Seq.is_empty s in
+              (empty, List.of_seq (Seq.map text s)))
+
+        let chat_stream_leave c ch parts n =
+          Vx.chat_stream c ch parts (fun s ->
+              List.of_seq (Seq.map text (Seq.take n s)))
+
+        (* The fibre running f cancelled by Fiber.first. *)
+        let cancel =
+          Some
+            (fun f ~after ->
+              Eio.Fiber.first
+                (fun () ->
+                  match f () with
+                  | s -> "not cancelled: " ^ s
+                  | exception e -> Printexc.to_string e)
+                (fun () ->
+                  after ();
+                  "cancelled"))
       end) in
       S.main server);
   Fake_api.stop server

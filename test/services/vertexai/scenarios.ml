@@ -17,13 +17,17 @@ module V = Fake_vertex
 module type RUNNER = sig
   include Vx.S
 
-  val client : base_url:string -> client
-  (** Its project is [p]; retries after 10 ms. *)
+  val client : ?timeout:float -> string -> client
+  (** At a base URL; its project is [p]; retries after 10 ms; [timeout]
+      (default 10 s). *)
 
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
   val sleep : float -> unit io
+
+  val both : (unit -> unit io) -> (unit -> 'a io) -> 'a io
+  (** Both at once ([Lwt.both], [Fiber.pair], [Deferred.both]). *)
 
   val stream_texts : client -> Vx.model -> Api.Content.t list -> string list io
   (** The chunks' texts, through the instance's stream, read to its end. *)
@@ -45,6 +49,24 @@ module type RUNNER = sig
   val chat_stream_texts :
     client -> Vx.Chat.t -> Api.Part.t list -> string list io
   (** {!send_stream} through the instance's stream, read to its end. *)
+
+  val stream_peek :
+    client -> Vx.model -> Api.Content.t list -> (bool * string list) io
+  (** Whether the instance's stream is empty (looked at without taking a
+      chunk: [Lwt_stream.is_empty], [Seq.is_empty], [Pipe.values_available]),
+      then its chunks' texts, read to its end. *)
+
+  val chat_stream_leave :
+    client -> Vx.Chat.t -> Api.Part.t list -> int -> string list io
+  (** {!send_stream} through the instance's stream: its first [n] chunks'
+      texts, then the stream left (Lwt, Eio: [f] returns; Async: the pipe
+      closed, then the conversation's release awaited). *)
+
+  val cancel :
+    ((unit -> string io) -> after:(unit -> unit io) -> string io) option
+  (** [f ()] cancelled once [after ()] is determined ([Lwt.cancel],
+      [Fiber.first]): ["cancelled"], or how it ended; [None] without
+      cancellation (Async). *)
 end
 
 module Make (R : RUNNER) = struct
@@ -891,14 +913,549 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
+  (* Review 5's findings, each a scenario that failed before its fix
+     (dev/notes/review.md, "Review 5"). *)
+
+  let hist ch =
+    String.concat " / "
+      (List.map
+         (fun t ->
+           let c = Vx.Turn.content t in
+           Vx.Turn.role t ^ ": "
+           ^ String.concat "+"
+               (List.map
+                  (fun (p : Api.Part.t) ->
+                    match p.data with
+                    | Some (Text s) -> Printf.sprintf "%S" s
+                    | Some (Function_call f) -> "call " ^ f.name
+                    | Some (Function_response f) -> "answer " ^ f.name
+                    | Some _ -> "data"
+                    | None -> "?")
+                  c.parts))
+         (Vx.Chat.history ch))
+
+  (* The last turn of a request's contents, compact. *)
+  let last_turn (r : F.request) =
+    match G.decode_json Jsont.json r.body with
+    | Ok (Jsont.Object (m, _)) -> (
+        match Jsont.Json.find_mem "contents" m with
+        | Some (_, Jsont.Array (l, _)) ->
+            Printf.sprintf "%d turns, the last %s" (List.length l)
+              (compact (List.nth l (List.length l - 1)))
+        | _ -> "no contents")
+    | _ -> "not an object"
+
+  let rec wait_until p n =
+    if p () || n = 0 then R.return ()
+    else
+      let* () = R.sleep 0.01 in
+      wait_until p (n - 1)
+
+  let ok_body = V.response ~finish:"STOP" ~parts:[ V.text_part "ok" ] ()
+
+  (* 1. A send cancelled (its fibre, its promise) leaves the conversation
+     usable. *)
+  let cancellation server c =
+    pr "== review 5: cancellation";
+    match R.cancel with
+    | None ->
+        pr "(no cancellation with this runner)";
+        R.return ()
+    | Some cancel ->
+        let ch = Vx.Chat.create eu in
+        let held = F.gate () in
+        script server
+          ~streams:
+            [
+              Some
+                ( 200,
+                  [ ("Content-Type", "application/json") ],
+                  [ F.Until_closed held; F.Data ok_body ] );
+            ]
+          [ (200, ok_body) ];
+        let* how =
+          cancel
+            (fun () ->
+              let* _ = Vx.(R.send c ch [ text "x" ]) in
+              R.return "answered")
+            ~after:(fun () -> wait_until (fun () -> count server >= 1) 500)
+        in
+        let* r = attempt (fun () -> Vx.(R.send c ch [ text "y" ])) in
+        pr "a send cancelled (%s), then a send: %s; history: %s" how
+          (describe r) (hist ch);
+        (* Cancelled in a handler: the conversation free, the calls
+           pending; resumed. *)
+        let decl = Api.Function_declaration.make ~name:"f" () in
+        let ch = Vx.Chat.create ~tools:[ Vx.function_tool [ decl ] ] eu in
+        script server
+          [
+            (200, V.response ~parts:[ V.call_part ~id:"1" "f" "{}" ] ());
+            (200, ok_body);
+          ];
+        let entered = ref false and ran = ref 0 in
+        let* how =
+          cancel
+            (fun () ->
+              let* _ =
+                R.send_with_functions c ch
+                  [
+                    ( "f",
+                      fun _ ->
+                        incr ran;
+                        entered := true;
+                        (* Held until cancelled (at most 5 s). *)
+                        let* () = R.sleep 5. in
+                        R.return (Ok G.String_map.empty) );
+                  ]
+                  [ Vx.text "go" ]
+              in
+              R.return "answered")
+            ~after:(fun () -> wait_until (fun () -> !entered) 500)
+        in
+        pr "send_with_functions cancelled in its handler (%s): pending %d" how
+          (List.length (Vx.Chat.pending_calls ch));
+        let* r =
+          attempt (fun () ->
+              R.send_with_functions c ch
+                [
+                  ( "f",
+                    fun _ ->
+                      incr ran;
+                      R.return (Ok G.String_map.empty) );
+                ]
+                [])
+        in
+        pr "  resumed: %s; the handler ran %d times; history: %s" (describe r)
+          !ran (hist ch);
+        (* A streamed send cancelled while it waits for its second chunk. *)
+        let ch = Vx.Chat.create eu in
+        let held = F.gate () in
+        script server
+          ~streams:
+            [
+              Some
+                ( 200,
+                  V.sse,
+                  [
+                    F.Data (V.event (V.chunk "a"));
+                    F.Until_closed held;
+                    F.Data (V.event (V.last "b"));
+                  ] );
+            ]
+          [ (200, ok_body) ];
+        let first = ref false in
+        let* how =
+          cancel
+            (fun () ->
+              Vx.(
+                R.send_stream c ch
+                  [ text "x" ]
+                  (fun next ->
+                    let* _ = next () in
+                    first := true;
+                    let* _ = next () in
+                    R.return "read on")))
+            ~after:(fun () -> wait_until (fun () -> !first) 500)
+        in
+        let* r = attempt (fun () -> Vx.(R.send c ch [ text "y" ])) in
+        pr "a streamed send cancelled (%s), then a send: %s; history: %s" how
+          (describe r) (hist ch);
+        F.clear server;
+        R.return ()
+
+  (* 3. A failure in a stream is sticky, and nothing is recorded once one
+     was seen. *)
+  let sticky server c =
+    pr "== review 5: a failure in a stream is final";
+    let events =
+      [
+        F.Data (V.event (V.chunk "partial"));
+        F.Data (V.event (V.error ~code:503 ~status:"UNAVAILABLE" "overloaded"));
+        F.Data (V.event (V.last "after the error"));
+      ]
+    in
+    let read_on next =
+      let rec go n acc =
+        if n = 0 then R.return (List.rev acc)
+        else
+          let* r = attempt next in
+          match r with
+          | Ok None -> R.return (List.rev ("end" :: acc))
+          | Ok (Some r) -> go (n - 1) (Vx.Response.text r :: acc)
+          | Error _ as e -> go (n - 1) (describe e :: acc)
+      in
+      go 4 []
+    in
+    script server ~streams:[ Some (200, V.sse, events) ] [];
+    let* l = R.with_stream c eu (Vx.prompt "x") read_on in
+    pr "with_stream, reading on after the error: %s" (String.concat " / " l);
+    let ch = Vx.Chat.create eu in
+    script server ~streams:[ Some (200, V.sse, events) ] [];
+    let* l = Vx.(R.send_stream c ch [ text "x" ] read_on) in
+    pr "send_stream, reading on: %s; history: [%s]" (String.concat " / " l)
+      (hist ch);
+    F.clear server;
+    R.return ()
+
+  (* 4. The function loop's answers kept in the conversation. *)
+  let answers server c =
+    pr "== review 5: function answers";
+    let decl n = Api.Function_declaration.make ~name:n () in
+    let tools = [ Vx.function_tool [ decl "charge"; decl "ship" ] ] in
+    let charged = ref 0 and shipped = ref 0 in
+    let handlers =
+      [
+        ( "charge",
+          fun _ ->
+            incr charged;
+            R.return
+              (Ok
+                 (G.String_map.singleton "output" (Jsont.Json.string "charged")))
+        );
+        ( "ship",
+          fun _ ->
+            incr shipped;
+            R.return (Ok G.String_map.empty) );
+      ]
+    in
+    let calls =
+      V.response
+        ~parts:[ V.call_part ~id:"1" "charge" "{}"; V.call_part "ship" "{}" ]
+        ()
+    in
+    (* The request carrying the answers fails: resumed, the same answers,
+       no handler run again. *)
+    let ch = Vx.Chat.create ~tools eu in
+    script server
+      [
+        (200, calls);
+        (400, V.error ~code:400 ~status:"INVALID_ARGUMENT" "bad answer");
+        (200, ok_body);
+      ];
+    let* r =
+      attempt (fun () -> R.send_with_functions c ch handlers [ Vx.text "buy" ])
+    in
+    let sent = List.length (F.requests server) in
+    let answers_sent =
+      match F.requests server with _ :: r :: _ -> last_turn r | _ -> "-"
+    in
+    pr "the answers' request failing: %s; handlers ran %d+%d; pending %d"
+      (describe r) !charged !shipped
+      (List.length (Vx.Chat.pending_calls ch));
+    let* r = attempt (fun () -> R.send_with_functions c ch handlers []) in
+    let resent =
+      match List.rev (F.requests server) with
+      | r :: _ -> last_turn r
+      | [] -> "-"
+    in
+    pr "  resumed: %s; handlers ran %d+%d; the same answers: %b; history: %s"
+      (describe r) !charged !shipped
+      (List.length (F.requests server) > sent && resent = answers_sent)
+      (hist ch);
+    (* A handler raising after the first answered: only the second runs on
+       resumption. *)
+    charged := 0;
+    shipped := 0;
+    let ch = Vx.Chat.create ~tools eu in
+    script server [ (200, calls); (200, ok_body) ];
+    let* r =
+      attempt (fun () ->
+          R.send_with_functions c ch
+            [ List.hd handlers; ("ship", fun _ -> failwith "no truck") ]
+            [ Vx.text "buy" ])
+    in
+    pr "the second handler raising: %s; charged %d" (describe r) !charged;
+    let* r = attempt (fun () -> R.send_with_functions c ch handlers []) in
+    pr "  resumed: %s; charged %d, shipped %d; history: %s" (describe r)
+      !charged !shipped (hist ch);
+    (* The model's reply to the answers has no parts: the answers recorded,
+       nothing pending; the next send follows them. *)
+    let ch = Vx.Chat.create ~tools eu in
+    let empty =
+      {|{"candidates": [{"content": {"role": "model"},"finishReason": "MAX_TOKENS"}],"usageMetadata": {"promptTokenCount": 5,"totalTokenCount": 25,"thoughtsTokenCount": 20}}|}
+    in
+    script server [ (200, calls); (200, empty); (200, ok_body) ];
+    let* r =
+      attempt (fun () -> R.send_with_functions c ch handlers [ Vx.text "buy" ])
+    in
+    pr "an empty reply to the answers: %s; pending %d; history: %s"
+      (match r with Ok r -> show r | Error _ as e -> describe e)
+      (List.length (Vx.Chat.pending_calls ch))
+      (hist ch);
+    F.clear server;
+    let* _ = attempt (fun () -> Vx.(R.send c ch [ text "and now?" ])) in
+    (match F.requests server with
+    | [ r ] -> pr "  the next send: %s" (last_turn r)
+    | l -> pr "  %d requests?" (List.length l));
+    pr "  history: %s" (hist ch);
+    (* A send of other parts while answers are pending: they are dropped
+       once it is answered. *)
+    let ch = Vx.Chat.create ~tools eu in
+    script server
+      [
+        (200, calls);
+        (400, V.error ~code:400 ~status:"INVALID_ARGUMENT" "bad answer");
+        (200, ok_body);
+      ];
+    let* _ =
+      attempt (fun () -> R.send_with_functions c ch handlers [ Vx.text "buy" ])
+    in
+    let* r = attempt (fun () -> Vx.(R.send c ch [ text "never mind" ])) in
+    let* r' = attempt (fun () -> R.send_with_functions c ch handlers []) in
+    pr "a send while answers are pending: %s; then send_with_functions: %s"
+      (describe r) (describe r');
+    F.clear server;
+    R.return ()
+
+  (* 5. A streamed turn recorded once its finish reason was delivered. *)
+  let stopped_at_finish server c =
+    pr "== review 5: a streamed turn stopped at its finish reason";
+    let stream () =
+      script server
+        ~streams:
+          [
+            Some
+              ( 200,
+                V.sse,
+                [
+                  F.Data (V.event (V.chunk "a")); F.Data (V.event (V.last "b"));
+                ] );
+          ]
+        []
+    in
+    let ch = Vx.Chat.create eu in
+    stream ();
+    let* n =
+      Vx.(
+        R.send_stream c ch
+          [ text "x" ]
+          (fun next ->
+            let* a = next () in
+            let* b = next () in
+            R.return (List.length (List.filter Option.is_some [ a; b ]))))
+    in
+    pr
+      "%d chunks read, the last with its finish reason, then stopped: history: \
+       %s"
+      n (hist ch);
+    let ch = Vx.Chat.create eu in
+    stream ();
+    let* r =
+      attempt (fun () ->
+          Vx.(
+            R.send_stream c ch
+              [ text "x" ]
+              (fun next ->
+                let* _ = next () in
+                let* _ = next () in
+                failwith "the consumer fails")))
+    in
+    pr "the consumer failing after the finish reason: %s; history: %s"
+      (describe r) (hist ch);
+    let ch = Vx.Chat.create eu in
+    stream ();
+    let* _ =
+      Vx.(
+        R.send_stream c ch
+          [ text "x" ]
+          (fun next ->
+            let* _ = next () in
+            R.return ()))
+    in
+    pr "stopped before the finish reason: history: [%s]" (hist ch);
+    F.clear server;
+    R.return ()
+
+  (* 6. The instance's stream looked at, then read: every chunk. *)
+  let peek server c =
+    pr "== review 5: the instance's stream looked at first";
+    script server
+      ~streams:
+        [
+          Some
+            ( 200,
+              V.sse,
+              [
+                F.Data (V.event (V.chunk "a"));
+                F.Data (V.event (V.chunk "b"));
+                F.Data (V.event (V.last "c"));
+              ] );
+        ]
+      [];
+    let* empty, l = R.stream_peek c eu (Vx.prompt "x") in
+    pr "empty: %b, then: %s" empty (String.concat "|" l);
+    F.clear server;
+    R.return ()
+
+  (* 9. Locations: a region the snapshot lacks, names that are not
+     locations. *)
+  let locations () =
+    pr "== review 5: locations";
+    List.iter
+      (fun l ->
+        pr "%s: %s" l
+          (match Vx.endpoint (Vx.model ~location:l "m") with
+          | e -> e
+          | exception Invalid_argument m -> "Invalid_argument: " ^ m))
+      [ "europe-west99"; "us-east42"; "asia"; "Europe-west1"; "eu-"; "a:b" ]
+
+  (* 2. Timeouts: the layer's default for generations, [?timeout] per
+     call; a generation that timed out (or failed in transport, or a 500)
+     is not sent again; count_tokens is, as an idempotent request. Gates,
+     opened by the client closing the connection, or after 1 s. *)
+  let timeouts server =
+    pr "== review 5: timeouts and retries";
+    let json = [ ("Content-Type", "application/json") ] in
+    let c' = R.client (F.base_url server) in
+    let short = R.client ~timeout:0.3 (F.base_url server) in
+    let g = F.gate () in
+    script server ~streams:[ Some (200, json, [ F.Wait g; F.Data ok_body ]) ] [];
+    let* r =
+      R.both
+        (fun () ->
+          let* () = R.sleep 1. in
+          F.open_gate g;
+          R.return ())
+        (fun () -> attempt (fun () -> R.generate short eu (Vx.prompt "x")))
+    in
+    pr
+      "a generation answered after 1 s, the client's timeout 0.3 s: %s \
+       (requests %d: the layer's default)"
+      (describe r) (count server);
+    let gs = List.init 3 (fun _ -> F.gate ()) in
+    let held body =
+      List.map (fun g -> Some (200, json, [ F.Until_closed g; F.Data body ])) gs
+    in
+    script server ~streams:(held ok_body) [];
+    let* r =
+      attempt (fun () -> R.generate ~timeout:0.3 c' eu (Vx.prompt "x"))
+    in
+    pr "generate ~timeout:0.3, the answer held: %s (requests %d: not retried)"
+      (describe r) (count server);
+    let gs = List.init 3 (fun _ -> F.gate ()) in
+    script server
+      ~streams:
+        (List.map
+           (fun g ->
+             Some
+               (200, V.sse, [ F.Until_closed g; F.Data (V.event (V.last "x")) ]))
+           gs)
+      [];
+    let* r =
+      attempt (fun () ->
+          R.fold_stream ~timeout:0.3 c' eu (Vx.prompt "x")
+            (fun n _ -> R.return (n + 1))
+            0)
+    in
+    pr "a stream ~timeout:0.3, its first chunk held: %s (requests %d)"
+      (describe r) (count server);
+    let g = F.gate () in
+    script server
+      ~streams:
+        [
+          Some
+            ( 200,
+              V.sse,
+              [
+                F.Data (V.event (V.chunk "a"));
+                F.Until_closed g;
+                F.Data (V.event (V.last "c"));
+              ] );
+        ]
+      [];
+    let got = ref [] in
+    let* r =
+      attempt (fun () ->
+          R.with_stream ~timeout:0.3 c' eu (Vx.prompt "x") (fun next ->
+              let rec go () =
+                let* r = next () in
+                match r with
+                | None -> R.return ()
+                | Some r ->
+                    got := Vx.Response.text r :: !got;
+                    let* () = R.sleep 1. in
+                    go ()
+              in
+              go ()))
+    in
+    pr "a consumer waiting 1 s, ~timeout:0.3: got %s, then %s"
+      (String.concat "|" (List.rev !got))
+      (describe r);
+    script server ~streams:(held {|{"totalTokens": 7}|}) [];
+    let* r =
+      attempt (fun () -> R.count_tokens ~timeout:0.3 c' eu (Vx.prompt "x"))
+    in
+    pr "count_tokens ~timeout:0.3, the answer held: %s (requests %d: retried)"
+      (describe r) (count server);
+    (* Answers that say the work was not done, and others. *)
+    script server [ (500, V.error "boom"); (200, ok_body) ];
+    let* r = attempt (fun () -> R.generate c' eu (Vx.prompt "x")) in
+    pr "generate, a 500: %s (requests %d: not retried)" (describe r)
+      (count server);
+    script server
+      [
+        (429, V.error ~code:429 ~status:"RESOURCE_EXHAUSTED" "quota");
+        (408, V.error ~code:408 ~status:"DEADLINE_EXCEEDED" "slow");
+        (200, ok_body);
+      ];
+    let* r = attempt (fun () -> R.generate c' eu (Vx.prompt "x")) in
+    pr "generate, a 429 then a 408: %s (requests %d: retried)" (describe r)
+      (count server);
+    script server [ (500, V.error "boom"); (200, {|{"totalTokens": 7}|}) ];
+    let* r = attempt (fun () -> R.count_tokens c' eu (Vx.prompt "x")) in
+    pr "count_tokens, a 500: %s (requests %d: retried)" (describe r)
+      (count server);
+    F.clear server;
+    R.return ()
+
+  (* 5. The instance's chat stream left at its finish reason, or before:
+     recorded or not, the conversation free at once. *)
+  let leave server c =
+    pr "== review 5: the instance's chat stream left";
+    let streams () =
+      [
+        Some
+          ( 200,
+            V.sse,
+            [ F.Data (V.event (V.chunk "a")); F.Data (V.event (V.last "b")) ] );
+      ]
+    in
+    let ch = Vx.Chat.create eu in
+    script server ~streams:(streams ()) [ (200, ok_body) ];
+    let* l = Vx.(R.chat_stream_leave c ch [ text "x" ] 2) in
+    let* r = attempt (fun () -> Vx.(R.send c ch [ text "y" ])) in
+    pr "left after %s (the finish reason): history then: %s"
+      (String.concat "|" l) (hist ch);
+    pr "  a send at once: %s" (describe r);
+    let ch = Vx.Chat.create eu in
+    script server ~streams:(streams ()) [ (200, ok_body) ];
+    let* l = Vx.(R.chat_stream_leave c ch [ text "x" ] 1) in
+    let h = hist ch in
+    let* r = attempt (fun () -> Vx.(R.send c ch [ text "y" ])) in
+    pr "left after %s: history then: [%s]; a send at once: %s"
+      (String.concat "|" l) h (describe r);
+    F.clear server;
+    R.return ()
+
+  let review5 server c =
+    locations ();
+    let* () = cancellation server c in
+    let* () = sticky server c in
+    let* () = answers server c in
+    let* () = stopped_at_finish server c in
+    let* () = peek server c in
+    let* () = timeouts server in
+    leave server c
+
   let main server =
-    let c = R.client ~base_url:(F.base_url server) in
+    let c = R.client (F.base_url server) in
     models ();
     let* () = generate server c in
     let* () = stream server c in
     let* () = chat server c in
     let* () = functions server c in
     let* () = tokens_and_embeddings server c in
+    let* () = review5 server c in
     ignore iter;
     R.return ()
 end

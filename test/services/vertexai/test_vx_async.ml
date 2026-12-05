@@ -6,8 +6,8 @@ module Vx = Gcloud_vertexai_async
 module S = Vx_scenarios.Scenarios.Make (struct
   include Vx
 
-  let client ~base_url =
-    Gcloud_async.Client.make ~base_url ~timeout:10. ~project:"p"
+  let client ?(timeout = 10.) base_url =
+    Gcloud_async.Client.make ~base_url ~timeout ~project:"p"
       ~retry:
         (Gcloud_runtime.Retry.make ~initial_delay:0.01 ~max_delay:0.01
            ~rate_limit_delay:0.01 ())
@@ -17,6 +17,10 @@ module S = Vx_scenarios.Scenarios.Make (struct
   let bind x f = Deferred.bind x ~f
   let catch = Gcloud_async.Io.catch
   let sleep d = Async_unix.after (Core.Time_float.Span.of_sec d)
+
+  let both f g =
+    Deferred.map (Deferred.both (f ()) (g ())) ~f:(fun ((), v) -> v)
+
   let text = Gcloud_vertexai.Response.text
 
   let stream_texts c m p =
@@ -50,6 +54,31 @@ module S = Vx_scenarios.Scenarios.Make (struct
     Deferred.map
       (Pipe.to_list (Vx.chat_stream c ch parts))
       ~f:(List.map (function Ok r -> text r | Error e -> raise e))
+
+  let stream_peek c m p =
+    let pipe = Vx.stream c m p in
+    Deferred.bind (Pipe.values_available pipe) ~f:(fun v ->
+        Deferred.map (Pipe.to_list pipe) ~f:(fun l ->
+            ( v = `Eof,
+              List.map (function Ok r -> text r | Error e -> raise e) l )))
+
+  (* The pipe closed after n chunks, then the release awaited. *)
+  let chat_stream_leave c ch parts n =
+    let pipe, released = Vx.chat_stream' c ch parts in
+    let rec go k acc =
+      if k = 0 then return (List.rev acc)
+      else
+        Deferred.bind (Pipe.read pipe) ~f:(function
+          | `Ok (Ok r) -> go (k - 1) (text r :: acc)
+          | `Ok (Error e) -> raise e
+          | `Eof -> return (List.rev acc))
+    in
+    Deferred.bind (go n []) ~f:(fun l ->
+        Pipe.close_read pipe;
+        Deferred.map released ~f:(fun () -> l))
+
+  (* Async has no cancellation. *)
+  let cancel = None
 end)
 
 let () =

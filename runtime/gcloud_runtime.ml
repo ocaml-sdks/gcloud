@@ -345,6 +345,42 @@ module Endpoint = struct
     in
     go (String.split_on_char '/' path)
 
+  (* A region's name (europe-west1, us-central1, northamerica-northeast2):
+     letters, a hyphen, letters, a number. Not a zone (us-central1-a), a
+     multi-region (eu) or anything else. *)
+  let region_name l =
+    let n = String.length l in
+    let is_letter c = c >= 'a' && c <= 'z'
+    and is_digit c = c >= '0' && c <= '9' in
+    let rec span p j = if j < n && p l.[j] then span p (j + 1) else j in
+    let a = span is_letter 0 in
+    a > 0 && a < n
+    && l.[a] = '-'
+    &&
+    let b = span is_letter (a + 1) in
+    b > a + 1 && b < n && l.[b] <> '0' && span is_digit b = n
+
+  (* L-S.googleapis.com for a region the API does not list, if every
+     locational endpoint it lists has that form (Vertex AI: Google opens
+     regions more often than the snapshot is updated). *)
+  let locational_pattern a l =
+    match parse_url a.root_url with
+    | None -> None
+    | Some root ->
+        let follows e =
+          e.kind <> Locational
+          ||
+          match parse_url e.url with
+          | Some u -> u.host = e.location ^ "-" ^ root.host
+          | None -> false
+        in
+        if
+          region_name l
+          && List.exists (fun e -> e.kind = Locational) a.endpoints
+          && List.for_all follows a.endpoints
+        then Some (url_origin { root with host = l ^ "-" ^ root.host } ^ "/")
+        else None
+
   let resolve ?location (op : _ op) =
     match Option.bind op.base_url find with
     | None -> op (* not an API's root: another endpoint, a session URI *)
@@ -370,6 +406,8 @@ module Endpoint = struct
                   | None when locations ~kind:Locational a = [] ->
                       no_endpoint ~what:"the resource name's location"
                         ~kind:Regional a l
+                  | None when locational_pattern a l <> None ->
+                      { op with base_url = locational_pattern a l }
                   | None ->
                       invalid_arg
                         (Printf.sprintf
@@ -1115,11 +1153,6 @@ let of_status j =
    detail when there is no Retry-After; a 403 is Google's
    PERMISSION_DENIED, but for the rate limits of the older form. *)
 
-let retry_info_delay body =
-  match decode_error_body body with
-  | Ok e -> Details.retry_delay e
-  | Error _ -> None
-
 (* The reasons google-api-python-client retries a 403 for (http.py,
    _should_retry_response), as Drive's and BigQuery's error docs say to,
    and BigQuery's apiLimitExceeded ("Retry failed requests with truncated
@@ -1137,24 +1170,48 @@ let rate_limited_403 (e : api_error) =
          | None -> false)
        e.errors
 
-let classify ~now ~status ~headers body : Openapi_runner.Retry.verdict =
+(* The verdict on a failed response whose error, if Google's, is [error]
+   (decoded once by the caller). *)
+let classify_error ~now ~status ~headers ~error body :
+    Openapi_runner.Retry.verdict =
   (* Openapi_runner.Retry.classify takes no 403 for a rate limit: ours, as a 429
      (Retry-After if any, else backoff). *)
   let status =
-    if status <> 403 then status
-    else
-      match decode_error_body body with
-      | Ok e when rate_limited_403 { e with code = 403 } -> 429
-      | _ -> status
+    match error with
+    | Some e when status = 403 && rate_limited_403 { e with code = 403 } -> 429
+    | _ -> status
   in
+  let retry_info () = Option.bind error Details.retry_delay in
   match Openapi_runner.Retry.classify ~now ~status ~headers body with
-  | Retry ({ delay = None; _ } as r) ->
-      Retry { r with delay = retry_info_delay body }
+  | Retry ({ delay = None; _ } as r) -> Retry { r with delay = retry_info () }
   | Rate_limit ({ delay = None; _ } as r) ->
-      Rate_limit { r with delay = retry_info_delay body }
+      Rate_limit { r with delay = retry_info () }
   | v -> v
 
+let classify ~now ~status ~headers body =
+  classify_error ~now ~status ~headers
+    ~error:(Result.to_option (decode_error_body body))
+    body
+
 let retry_rules = { Openapi_runner.Retry.default_rules with classify }
+
+(* What a runner raised, as classify sees the response. *)
+let failure_verdict ~now ?(headers = []) : exn -> Openapi_runner.Retry.verdict =
+  function
+  | Error (Api a) ->
+      classify_error ~now ~status:a.code ~headers ~error:(Some a) ""
+  | Error (Other (Openapi_runner.Rate_limited { retry_after; reset; _ })) ->
+      Rate_limit { delay = retry_after; reset; minimum = None }
+  | Error
+      (Other
+         ( Openapi_runner.Status { status; body; _ }
+         | Openapi_runner.Unexpected { status; body; _ } ))
+    when status >= 400 ->
+      classify ~now ~status ~headers body
+  | Error (Other (Openapi_runner.Api { status; _ })) when status >= 400 ->
+      classify ~now ~status ~headers ""
+  | Error (Other (Openapi_runner.Transport _)) -> Openapi_runner.Retry.transport
+  | _ -> Fail
 
 module Api = struct
   let google_user_agent = user_agent
@@ -1559,9 +1616,11 @@ module type RUNNER = sig
 
   val sleep : client -> float -> unit io
   val now : client -> float
+  val protect : finally:(unit -> unit) -> (unit -> 'a io) -> 'a io
 
   val with_response_body :
     ?timeout:float ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     client ->
     'a op ->
     (int -> (string * string) list -> (unit -> string option io) -> 'b io) ->

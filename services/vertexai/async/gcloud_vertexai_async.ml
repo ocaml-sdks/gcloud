@@ -38,9 +38,24 @@ let pipe start =
                  loop ())))
         ~f:(function Ok () -> return () | Error e -> fail e))
 
-let stream ?system ?config ?tools ?tool_config ?safety client model contents =
+let stream ?system ?config ?tools ?tool_config ?safety ?timeout client model
+    contents =
   pipe
-    (with_stream ?system ?config ?tools ?tool_config ?safety client model
-       contents)
+    (with_stream ?system ?config ?tools ?tool_config ?safety ?timeout client
+       model contents)
 
-let chat_stream client chat parts = pipe (send_stream client chat parts)
+let chat_stream ?timeout client chat parts =
+  pipe (send_stream ?timeout client chat parts)
+
+(* The deferred determined once send_stream's is (the turn recorded or not,
+   the conversation released), whatever ends it. *)
+let chat_stream' ?timeout client chat parts =
+  let released = Ivar.create () in
+  let start f =
+    Monitor.protect ~extract_exn:true
+      ~finally:(fun () ->
+        Ivar.fill_if_empty released ();
+        return ())
+      (fun () -> send_stream ?timeout client chat parts f)
+  in
+  (pipe start, Ivar.read released)

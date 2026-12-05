@@ -523,7 +523,10 @@ module Virtual = struct
   let sleep c d = c.now <- c.now +. d
   let now c = c.now
   let default_project _ = Some "p"
-  let with_response_body ?timeout:_ _ _ _ = failwith "with_response_body"
+  let protect ~finally f = Fun.protect ~finally f
+
+  let with_response_body ?timeout:_ ?on_response:_ _ _ _ =
+    failwith "with_response_body"
 
   let on_failure f cleanup =
     match f () with

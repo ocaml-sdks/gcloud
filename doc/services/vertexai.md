@@ -78,7 +78,10 @@ Gcloud_vertexai_lwt.stream client model
 ```
 
 Eio: a `Seq.t`, forced in the fiber reading it; the transfer is released
-when the function returns or raises (or the fiber is cancelled).
+when the function returns or raises (or the fiber is cancelled). The
+sequence is memoised: it can be traversed again (`Seq.is_empty`, then
+`Seq.iter`), and keeps the chunks it has read while it is reachable;
+one fiber at a time forces it.
 
 <!-- example: vertexai.ml eio-stream -->
 ```ocaml
@@ -114,11 +117,17 @@ Gcloud_vertexai_lwt.fold_stream client model
   0
 ```
 
-A stream is retried as `generate` is (408, 429, 5xx, transport errors,
-with the client's policy) until its first chunk has arrived, never after:
-a transfer broken after that fails with `Other`, the chunks delivered
-staying delivered. An error the stream ends with (an event with an
-`error` member, the HTTP status being 200 by then) is an `Api` error.
+A stream is retried as `generate` is (below, "Errors and retries"), also
+for an error event of the same codes, until its first chunk has arrived,
+never after: a transfer broken after that fails with `Other`, the chunks
+delivered staying delivered. An error the stream ends with (an event with
+an `error` member, the HTTP status being 200 by then) is an `Api` error.
+A failure is final: every later read fails the same way (the Lwt stream
+is not closed, so that a reader who catches the error does not take the
+end of the stream for the answer's). Each read waits at most the
+generation's timeout (600 s by default, `?timeout`), the time the
+program takes between two reads included: a reader slower than that
+loses the transfer.
 Measured live (December 2026, `gemini-3.1-flash-lite` on `eu`, about 200
 tokens): the first chunk after 0.5 s, the end after 1.05 to 1.3 s, in
 9 or 10 chunks.
@@ -129,7 +138,10 @@ tokens): the first chunk after 0.5 s, the end after 1.05 to 1.3 s, in
 which `send` extends with the user's turn and the model's once the answer
 has come (not after a failure, nor for a blocked prompt). `send_stream`
 (the instances' `chat_stream`) streams the answer and adds the two turns
-once the stream has been read to its end.
+once the reader has had the chunk with the finish reason (or the end of
+the stream) and stops, whatever stops it (its function returning or
+raising, a cancellation, the Async pipe closed); a reader stopping
+before, or reading past a failure, adds nothing.
 
 <!-- example: vertexai.ml chat -->
 ```ocaml
@@ -176,7 +188,11 @@ let chat = Gcloud_vertexai.Chat.create ~system:"Be brief." ~history model in
 
 One exchange at a time per conversation: a second `send` while one is in
 flight (a `send_stream`, or a whole `send_with_functions`, handlers
-included) fails with `Invalid_argument`.
+included) fails with `Invalid_argument`. The conversation is released
+however the exchange ends, cancellation included; with Async, closing
+`chat_stream`'s pipe releases it a little later (the transfer is closed
+first): `chat_stream'` also returns a deferred determined once it is
+released. A `Chat.t` is mutable: use it from one domain at a time.
 
 ## Function calling
 
@@ -231,9 +247,20 @@ print_endline (Gcloud_vertexai.Response.text r);
 - A call of a function without a handler is answered `{"error":
   "unknown function: NAME"}`; a function declared in the conversation's
   tools without a handler is an `Invalid_argument` before any request.
-- An exception a handler raises (or a failed request) ends the call: the
-  history then ends with the model's calls, unanswered.
-  `send_with_functions client chat handlers []` answers them and goes on.
+- An exception a handler raises (or a failed request, or a cancellation)
+  ends the call: the history then ends with the model's calls,
+  unanswered, and the answers already computed are kept in the
+  conversation (not in its history). `send_with_functions client chat
+  handlers []` sends the answers kept, runs the handlers of the calls
+  without one, and goes on. A handler runs twice for the same call only
+  if it did not return the first time (it raised, or was cancelled), or
+  if the conversation was restored from its saved history; a `send` of
+  other parts drops the answers kept.
+- The turn of answers is added to the history once the server has
+  accepted it, even if the model's reply has no parts (a safety stop,
+  `MAX_TOKENS` spent thinking): the response then has no text and no
+  calls (`Response.finish_reason` says why), `Chat.pending_calls` is
+  empty, and the next turn follows the answers.
 - Handlers run one after the other, not concurrently; a call's `id`, when
   the model gives one, is repeated in its answer.
 
@@ -314,7 +341,11 @@ Requests go to the model's location's endpoint: `global` to
 `L-aiplatform.googleapis.com`. The runners do it for every request of
 `Api` naming a location, whatever the client's `~location`
 (`Gcloud_runtime.Endpoint.resolve`); a client's `~base_url` still
-replaces it.
+replaces it. A region the API's document does not list yet (a name of
+the form `europe-west12`) goes to `L-aiplatform.googleapis.com` too;
+any other location (an unknown multi-region such as `asia`, a typo such
+as `Europe-west1`) is refused by `Gcloud_vertexai.model` with
+`Invalid_argument`, before any request.
 
 Which models a project may call where depends on Google and on the
 project. What a test project in the EEA, with an individual paid billing
@@ -339,16 +370,33 @@ the model is overloaded), `Other` for transport and decoding. A blocked
 prompt is not an error: the response says so (`Response.blocked`), and a
 candidate stopped by the safety filters has `finish_reason` `SAFETY`.
 
-`generate`, `count_tokens` and the embeddings are retried as idempotent
-requests (408, 429, 5xx, transport errors, with the client's policy):
-they change nothing, though a retried generation may be billed twice.
+A generation (`generate`, the streams, the conversations' sends) is
+billed once the model has run, and may have run when the request fails
+on the way back. It is sent again (with the client's policy: its delays,
+the server's `Retry-After` or `RetryInfo`, at most `max_retries` times)
+only when the server answered that it did not do the work: 429
+`RESOURCE_EXHAUSTED`, a 403 whose reason is a rate limit's, 503
+`UNAVAILABLE`, 408. It is not sent again after a transport error, a
+timeout, nor a 500, 502 or 504: the program decides (and may be billed
+for each attempt). `count_tokens` and the embeddings change nothing and
+are retried as idempotent requests (408, 429, 5xx, transport errors,
+timeouts).
+
+Timeouts: a generation waits at most 600 s (`?timeout`, whatever the
+client's timeout) for its whole answer (`generate`, `send`: Gemini
+answers once it has generated it), or for a stream's headers, then for
+each chunk (above); nothing bounds a whole stream that keeps moving.
+`count_tokens` and the embeddings take the client's timeout (60 s by
+default), or `?timeout`. A timeout is `Other (Transport "timed out after
+...")`.
 
 **403 `PERMISSION_DENIED`, "Access requires an eligible paid billing
 account in a supported region, subject to our terms and policies"**: a
 test project whose billing account was not a paid one got it, now and
 then at first, then on every call; once the account had been made a paid
 one, on two calls 5 minutes apart, then on 3 calls in 25, then on none
-of 57 later the same day (December 2026). It is not retried: it is a permission
+of 57 later the same day (December 2026). It is not retried (no 403
+is, but a rate limit's): it is a permission
 error, and retrying it would hide a project that cannot call models.
 Programs that see it on a project known to be set up may retry it
 themselves, after a few seconds.
@@ -368,7 +416,10 @@ themselves, after a few seconds.
   (`candidateCount` above 1: the response's `candidates`).
 - Numbers in a model's turn are kept as `float`s: an integer beyond 2^53
   in a function call's arguments would not come back exact.
-- An event of a stream is at most 64 MiB.
+- An event of a stream is at most 16 MiB (a longer one fails the stream
+  with `Other`); Gemini's are a few KiB, an image's some MiB. Decoding
+  one takes about six times its size at its peak: 93 MiB of heap for an
+  event of 15 MiB of text (OCaml 5.4, measured December 2026).
 - Checked live: `gemini-3.1-flash-lite` (generation, streaming, chat,
   function calling, JSON mode, token counts), `gemini-embedding-001` and
   `text-embedding-005`, with Lwt, Eio and Async. Thoughts

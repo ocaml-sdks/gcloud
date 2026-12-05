@@ -90,13 +90,48 @@ let billing = function
   | G.Error (Api { code = 403; message; _ }) -> contains ~sub:"billing" message
   | _ -> false
 
-let describe = function
-  | G.Error e -> Format.asprintf "%a" G.pp_error e
-  | e -> Printexc.to_string e
+(* An error as printed: the project id as PROJECT, a project number
+   ([projects/123...]) as [projects/NUMBER] (Google's messages name them;
+   the logs of CI are public). *)
+let scrub ~project s =
+  let b = Buffer.create (String.length s) in
+  let n = String.length project and prefix = "projects/" in
+  let at i sub =
+    i + String.length sub <= String.length s
+    && String.sub s i (String.length sub) = sub
+  in
+  let is_digit c = c >= '0' && c <= '9' in
+  let rec go i =
+    if i >= String.length s then ()
+    else if n > 0 && at i project then (
+      Buffer.add_string b "PROJECT";
+      go (i + n))
+    else if
+      at i prefix
+      && i + String.length prefix < String.length s
+      && is_digit s.[i + String.length prefix]
+    then (
+      Buffer.add_string b "projects/NUMBER";
+      let j = ref (i + String.length prefix) in
+      while !j < String.length s && is_digit s.[!j] do
+        incr j
+      done;
+      go !j)
+    else (
+      Buffer.add_char b s.[i];
+      go (i + 1))
+  in
+  go 0;
+  Buffer.contents b
+
+let describe ~project = function
+  | G.Error e -> scrub ~project (Format.asprintf "%a" G.pp_error e)
+  | e -> scrub ~project (Printexc.to_string e)
 
 module Make (R : RUNNER) = struct
   let ( let* ) = R.bind
   let project = project ()
+  let describe = describe ~project
   let pr fmt = Printf.printf (fmt ^^ "\n%!")
   let failures = ref 0
   let tokens = ref 0

@@ -52,9 +52,9 @@ ln -s ../../openapi-gen vendor/openapi-gen
     (`--prune`).
   - `apis`: the API versions packaged. `subsets`: the API versions
     generated in part into a layer's library (`aiplatform:v1` into
-    `services/vertexai/api`), with the methods kept in `methods/` and
-    `prune.py`, which prunes their documents (interim, until `gcloud-gen`
-    generates subsets: `dev/notes/services-vertexai.md`). `spec/`: their
+    `services/vertexai/api`), with the methods kept in `methods/`
+    (`gcloud-gen --methods`: `gen/update-spec.sh` prunes their documents,
+    `gen/gen-api.sh` generates them). `spec/`: their
     Discovery documents (the subsets' pruned), pinned to a commit of
     `googleapis/discovery-artifact-manager` (`spec/VERSION`).
   - `pages.json` (the items member of the paginated methods the

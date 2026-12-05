@@ -2,10 +2,10 @@
 # Regenerate api/ (one library per API version listed in gen/apis, one
 # package per API) from the Discovery documents in gen/spec/, and format it;
 # the API versions generated in part into a layer's directory (gen/subsets:
-# from their pruned documents, gen/prune.py); and the API packages' stanzas
-# in dune-project (between the markers) and their opam files. The output is
-# committed, so that building the packages needs neither the specs nor the
-# generator.
+# their methods, gen/methods, from their pruned documents); and the API
+# packages' stanzas in dune-project (between the markers) and their opam
+# files. The output is committed, so that building the packages needs
+# neither the specs nor the generator.
 set -eu
 cd "$(dirname "$0")/.."
 dune build ./gen/src/main.exe
@@ -25,7 +25,7 @@ done
 grep -v '^#' gen/subsets | while read -r name version dir lib public; do
   [ -n "$name" ] || continue
   mkdir -p "_subsets.new/$name.$version"
-  "$GEN" --pages gen/pages.json --annotations gen/annotations "gen/spec/$name.$version.json" "_subsets.new/$name.$version" "$lib" "$public"
+  "$GEN" --pages gen/pages.json --annotations gen/annotations --methods "gen/methods/$name.$version" "gen/spec/$name.$version.json" "_subsets.new/$name.$version" "$lib" "$public"
 done
 # One package per API (gcloud-api-<api>), with its versions as libraries.
 for name in $(grep -v '^#' gen/apis | awk 'NF { print $1 }' | sort -u); do

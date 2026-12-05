@@ -242,6 +242,14 @@ returned); no 403.
   given in turn 1 across the streamed turn (so the streamed turn,
   recorded from its chunks' parts, was accepted back).
 
+Review 5 (2026-12-05): 3 requests to see how Vertex takes the turns
+after function answers: `[user, model (call), user (answer), user
+(text)]` and `[user, model (call), user (answer and text)]` both
+answered 200. `checks/services/vertexai` once with each runner on the
+fixed code: all passed, 13 requests a run (`aiplatform.eu.rep` 9,
+`aiplatform` 1, `europe-west1-aiplatform` 2, the token's 1), 661 to 695
+tokens, 5.9 to 6.7 s; no 403.
+
 Offline only: thoughts, safety blocks, a blocked prompt, an error event
 in the middle of a stream, an error before the first chunk then a retry,
 cancellation and early stops (the fake sees the connection closed),
@@ -264,6 +272,20 @@ scripted runner): a recorded stream cut at every position and in three
 pieces at a stride (5,899 ways, the same chunks), the retry and release
 rules, an event without end refused. Bounded: scripts are finite, the
 fake answers a fixed number of requests, waits are at most 5 s.
+
+Review 5 added, with every runner (`review5` in `scenarios.ml`; Async
+prints one line instead of the cancellation cases): locations; a send,
+a function loop in its handler and a streamed send cancelled, then a
+send; reading on after an error event; the function answers' request
+failing, a handler raising, an empty reply, a send while answers are
+pending; a streamed turn stopped at its finish reason; the Eio sequence
+looked at first; timeouts (gates, a timeout of 0.3 s against 1 s
+waits) and the retry rule; the Async pipe closed after the finish
+reason and before it. `test_vx_pure`: the retry table (429, 503, 408,
+403, 500, 504, a transport error, a timeout, a body broken before its
+first event), `Retry-After` and `RetryInfo` delays, sticky reads, the
+event cap after an event in the same reads, `failure_verdict`. 20 runs
+of each, and 10 under CPU load (a niced busy loop per core): identical.
 
 ## Switching to `gcloud-gen --methods`
 

@@ -15,6 +15,11 @@
    3). *)
 
 module G = Gcloud_runtime
+
+(* String_map.of_list is OCaml 5.1's. *)
+let smap l =
+  List.fold_left (fun m (k, v) -> G.String_map.add k v m) G.String_map.empty l
+
 module Vx = Gcloud_vertexai
 module Api = Vx.Api
 
@@ -150,7 +155,7 @@ module Make (R : RUNNER) = struct
     Api.Generation_config.make ~temperature:t ~max_output_tokens:n ()
 
   let obj l =
-    Api.Schema.make ~type_:OBJECT ~properties:(G.String_map.of_list l)
+    Api.Schema.make ~type_:OBJECT ~properties:(smap l)
       ~required:(List.map fst l) ()
 
   let generate () =

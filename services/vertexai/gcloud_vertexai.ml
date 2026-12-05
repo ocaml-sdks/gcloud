@@ -665,18 +665,19 @@ module Make (R : RUNNER) = struct
                ("parts", Jsont.Json.list parts);
              ])
 
-  let send client (c : Chat.t) parts =
-    exclusive c (fun () ->
-        let* u = guard (fun () -> Turn.user parts) in
-        let* j, r =
-          generate_raw client c.c_settings c.c_model
-            (List.rev (u :: c.c_history))
-        in
-        let content, parts = raw_parts j in
-        (match model_turn content parts with
-        | Some t -> c.c_history <- t :: u :: c.c_history
-        | None -> ());
-        R.return r)
+  (* A send, the chat's mark already taken. *)
+  let send_held client (c : Chat.t) parts =
+    let* u = guard (fun () -> Turn.user parts) in
+    let* j, r =
+      generate_raw client c.c_settings c.c_model (List.rev (u :: c.c_history))
+    in
+    let content, parts = raw_parts j in
+    (match model_turn content parts with
+    | Some t -> c.c_history <- t :: u :: c.c_history
+    | None -> ());
+    R.return r
+
+  let send client c parts = exclusive c (fun () -> send_held client c parts)
 
   let send_stream client (c : Chat.t) parts f =
     exclusive c (fun () ->
@@ -739,29 +740,32 @@ module Make (R : RUNNER) = struct
         R.fail
           (Invalid_argument
              ("Gcloud_vertexai.send_with_functions: no handler for " ^ n))
-    | [] -> (
-        let rec rounds n (r : Response.t) =
-          match Response.function_calls r with
-          | [] -> R.return r
-          | _ when n >= max_rounds -> R.return r
-          | calls ->
-              let* parts = answer handlers calls in
-              let* r = send client c parts in
-              rounds (n + 1) r
-        in
-        if parts <> [] then
-          let* r = send client c parts in
-          rounds 0 r
-        else
-          match Chat.pending_calls c with
-          | [] ->
-              R.fail
-                (Invalid_argument
-                   "Gcloud_vertexai.send_with_functions: nothing to send")
-          | calls ->
-              let* parts = answer handlers calls in
-              let* r = send client c parts in
-              rounds 1 r)
+    | [] ->
+        (* The chat's mark held throughout, handlers included: no other
+           turn between the calls and their answers. *)
+        exclusive c (fun () ->
+            let rec rounds n (r : Response.t) =
+              match Response.function_calls r with
+              | [] -> R.return r
+              | _ when n >= max_rounds -> R.return r
+              | calls ->
+                  let* parts = answer handlers calls in
+                  let* r = send_held client c parts in
+                  rounds (n + 1) r
+            in
+            if parts <> [] then
+              let* r = send_held client c parts in
+              rounds 0 r
+            else
+              match Chat.pending_calls c with
+              | [] ->
+                  R.fail
+                    (Invalid_argument
+                       "Gcloud_vertexai.send_with_functions: nothing to send")
+              | calls ->
+                  let* parts = answer handlers calls in
+                  let* r = send_held client c parts in
+                  rounds 1 r)
 
   (* Embeddings *)
 

@@ -4,6 +4,11 @@
    bounded wait (7 s) only where the fake reports what it saw. *)
 
 module G = Gcloud_runtime
+
+(* String_map.of_list is OCaml 5.1's. *)
+let smap l =
+  List.fold_left (fun m (k, v) -> G.String_map.add k v m) G.String_map.empty l
+
 module Vx = Gcloud_vertexai
 module Api = Vx.Api
 module F = Fake_api
@@ -178,7 +183,7 @@ module Make (R : RUNNER) = struct
     let schema =
       Api.Schema.make ~type_:OBJECT
         ~properties:
-          (G.String_map.of_list
+          (smap
              [
                ("name", Api.Schema.make ~type_:STRING ());
                ("legs", Api.Schema.make ~type_:INTEGER ());
@@ -197,9 +202,7 @@ module Make (R : RUNNER) = struct
         ~description:"The temperature in a city."
         ~parameters:
           (Api.Schema.make ~type_:OBJECT
-             ~properties:
-               (G.String_map.of_list
-                  [ ("city", Api.Schema.make ~type_:STRING ()) ])
+             ~properties:(smap [ ("city", Api.Schema.make ~type_:STRING ()) ])
              ~required:[ "city" ] ())
         ()
     in
@@ -646,9 +649,7 @@ module Make (R : RUNNER) = struct
       Api.Function_declaration.make ~name
         ~parameters:
           (Api.Schema.make ~type_:OBJECT
-             ~properties:
-               (G.String_map.of_list
-                  [ ("city", Api.Schema.make ~type_:STRING ()) ])
+             ~properties:(smap [ ("city", Api.Schema.make ~type_:STRING ()) ])
              ())
         ()
     in
@@ -757,6 +758,27 @@ module Make (R : RUNNER) = struct
     in
     pr "a handler raising: %s; pending: %d" (describe r)
       (List.length (Vx.Chat.pending_calls ch));
+    (* A handler sending on its own conversation: refused, the loop goes
+       on. *)
+    let ch = Vx.Chat.create ~tools eu in
+    F.clear server;
+    script server
+      [ (200, again); (200, V.response ~parts:[ V.text_part "done" ] ()) ];
+    let inner = ref "not tried" in
+    let handler _ =
+      let* r = attempt (fun () -> Vx.(R.send c ch [ text "meanwhile" ])) in
+      inner := describe r;
+      R.return (Ok G.String_map.empty)
+    in
+    let* r =
+      Vx.(
+        R.send_with_functions c ch
+          [ ("get_temperature", handler); ("get_wind", handler) ]
+          [ text "Nice?" ])
+    in
+    pr "a send from a handler: %s; then %s (requests %d, turns %d)" !inner
+      (Vx.Response.text r) (count server)
+      (List.length (Vx.Chat.history ch));
     (* A call of a function without handler, and handlers missing. *)
     let ch = Vx.Chat.create eu in
     script server

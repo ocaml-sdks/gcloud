@@ -129,6 +129,8 @@ module Client = struct
         match Gcloud_auth.env_project () with
         | Some p -> Some p
         | None -> c.quota_project)
+
+  let retry_policy c = (R.Client.config c.runner).retry
 end
 
 (* The operation's endpoint (Gcloud_runtime.Endpoint.resolve: by its
@@ -283,7 +285,7 @@ module Media = struct
   module M = Gcloud_media.Make (struct
     include Runner
 
-    let retry_policy (c : Client.t) = (R.Client.config c.runner).retry
+    let retry_policy = Client.retry_policy
 
     (* To the session URI as given (the client without base URL: its
        credentials, provider, headers, pacing and cache), without API key;

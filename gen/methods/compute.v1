@@ -1,0 +1,29 @@
+# The methods of compute:v1 in the library gcloud_compute_v1 (test/apis/compute;
+# gen/subsets), private: checks/compute (Compute Engine's own operations, a
+# network, a disk and an instance, read-only calls, errors) and test/io (the
+# apiVersion header, operations polled at their selfLink, merge patches).
+disks.aggregatedList
+disks.delete
+disks.get
+disks.insert
+disks.setLabels
+firewalls.delete
+firewalls.insert
+firewalls.list
+firewalls.patch
+instances.aggregatedList
+instances.delete
+instances.get
+instances.insert
+machineTypes.aggregatedList
+machineTypes.get
+networks.delete
+networks.get
+networks.insert
+networks.list
+projects.get
+regions.get
+securityPolicies.patch
+sslPolicies.getIamPolicy
+zones.get
+zones.list

@@ -1,6 +1,10 @@
-# API versions generated in part, into a service layer's library
-# (gen/gen-api.sh): NAME VERSION DIR LIBRARY PUBLIC_NAME. gen/spec/NAME.VERSION.json
-# is the Discovery document pruned to the methods gen/methods/NAME.VERSION
-# lists, and what they need (gen/update-spec.sh: gcloud-gen --methods
-# --prune; dev/notes/subset.md).
+# API versions generated in part (gen/gen-api.sh): NAME VERSION DIR LIBRARY
+# PUBLIC_NAME. gen/spec/NAME.VERSION.json is the Discovery document pruned
+# to the methods gen/methods/NAME.VERSION lists, and what they need
+# (gen/update-spec.sh: gcloud-gen --methods --prune; dev/notes/subset.md).
+# Into a service layer's library:
 aiplatform v1 services/vertexai/api gcloud_vertexai_api gcloud-services.vertexai.api
+# Private libraries (PUBLIC_NAME -: in no package, not installed), one per
+# API, shared by the tests, checks and guides' examples that call it; the
+# library and module names are those the whole API's package had.
+compute v1 test/apis/compute gcloud_compute_v1 -

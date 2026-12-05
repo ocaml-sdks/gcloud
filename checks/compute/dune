@@ -9,7 +9,7 @@
  (modules scenario)
  (libraries
   gcloud.runtime
-  gcloud-api-compute.v1
+  gcloud_compute_v1
   openapi-runtime.runner
   jsont
   jsont.bytesrw))

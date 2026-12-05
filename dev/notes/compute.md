@@ -136,8 +136,10 @@ below from the last two runs unless said, the project as `PROJECT`.
    differs from both earlier rules. Of the packaged APIs' 23 documents,
    only the four Compute members differ from the earlier rule, none from
    `f1b292b` (the regeneration changes no `.ml`). Two names of an object,
-   a method or a schema list that give one: 18 cases under each rule,
-   none new.
+   a method or a schema list that give one: none new; under each rule the
+   same 18, Compute's schemas `HTTPHealthCheck` and `HttpHealthCheck`
+   (and `HTTPS...`, `Https...`) in its 9 documents, which differ only in
+   case (`Http_health_check` and `Http_health_check2` in `compute:v1`).
 5. **A failed operation's details** are Compute's own shape: each item
    of `error.errors[].errorDetails` is an object of one member,
    `errorInfo`, `quotaInfo`, `help` or `localizedMessage` (live:

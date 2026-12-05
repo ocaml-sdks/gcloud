@@ -58,3 +58,6 @@
   Cloud Run, metadata unreadable   cloud_run_revision {project_id=p, service_name=svc, revision_name=r, configuration_name=, location=}
 == Eio: an on_error that yields
   2 requests; the other fibre's entry sent: true
+== Eio: the writer's switch failed during a write
+  the write sent: true
+  then a flush: returned; dropped 1

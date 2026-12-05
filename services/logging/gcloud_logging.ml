@@ -756,30 +756,46 @@ module Make (R : RUNNER) = struct
       | None -> arm w
       | Some batch ->
           w.sending <- true;
+          let settled = ref false in
+          let settle () =
+            settled := true;
+            Batch.sent w.batch batch;
+            w.finished <- w.finished + List.length batch;
+            w.sending <- false
+          in
           if
             not
             @@ spawn w (fun () ->
                 R.own @@ fun () ->
-                let* r =
-                  R.catch
-                    (fun () ->
-                      R.bind
-                        (write_entries ~log_name:w.log_name
-                           ?resource:w.w_resource ~labels:w.w_labels w.t batch)
-                        (fun () -> return None))
-                    (fun e -> return (Some e))
-                in
-                (match r with
-                | Some error ->
-                    report w
-                      (Write_failed { error; entries = List.length batch })
-                | None -> ());
-                Batch.sent w.batch batch;
-                w.finished <- w.finished + List.length batch;
-                w.sending <- false;
-                wake w;
-                kick w;
-                return ())
+                (* Cancelled (Eio: the switch failed or finished) before the
+                   batch is settled: the batch dropped, the writer dead,
+                   rather than [sending] left set and every flush waiting
+                   (review 5). *)
+                R.protect
+                  ~finally:(fun () ->
+                    if not !settled then (
+                      settle ();
+                      report w (Dropped { entries = List.length batch });
+                      dead w))
+                  (fun () ->
+                    let* r =
+                      R.catch
+                        (fun () ->
+                          R.bind
+                            (write_entries ~log_name:w.log_name
+                               ?resource:w.w_resource ~labels:w.w_labels w.t
+                               batch) (fun () -> return None))
+                        (fun e -> return (Some e))
+                    in
+                    (match r with
+                    | Some error ->
+                        report w
+                          (Write_failed { error; entries = List.length batch })
+                    | None -> ());
+                    settle ();
+                    wake w;
+                    kick w;
+                    return ()))
           then (
             Batch.sent w.batch batch;
             w.finished <- w.finished + List.length batch;

@@ -36,7 +36,8 @@ jobs:
         run: |
           opam exec -- ./gen/update-spec.sh > summary.txt 2>&1 || { cat summary.txt; exit 1; }
           cat summary.txt
-          if git diff --quiet && test -z "$(git status --porcelain -- api services/vertexai/api gen)"; then
+          subsets=$(grep -v '^#' gen/subsets | awk 'NF { print $3 }')
+          if git diff --quiet && test -z "$(git status --porcelain -- api $subsets gen)"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -49,7 +50,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b spec-update
-          git add gen/spec api services/vertexai/api dune-project ./*.opam
+          git add gen/spec api $(grep -v '^#' gen/subsets | awk 'NF { print $3 }') dune-project ./*.opam
           git commit -q -m "Spec: $version" -m "$(tail -1 summary.txt)"
           git push --force origin spec-update
           grep -v '^[a-z0-9]*:v[0-9a-z]*: [0-9]* schemas' summary.txt | head -c 60000 > changes.txt

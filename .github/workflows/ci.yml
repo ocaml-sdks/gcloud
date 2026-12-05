@@ -48,13 +48,14 @@ jobs:
       # against doc/examples.
       - run: opam exec -- dune test
       - run: opam exec -- dune build @fmt
-      # api/, the subsets' libraries (gen/subsets), the API packages'
-      # stanzas and opam files must be what gen/gen-api.sh produces from
-      # gen/spec/ and gen/annotations/.
+      # api/, the subsets' libraries (gen/subsets: their directories), the
+      # API packages' stanzas and opam files must be what gen/gen-api.sh
+      # produces from gen/spec/ and gen/annotations/.
       - run: |
           opam exec -- ./gen/gen-api.sh
-          git diff --stat --exit-code -- api services/vertexai/api dune-project '*.opam'
-          test -z "$(git status --porcelain -- api services/vertexai/api dune-project '*.opam')"
+          subsets=$(grep -v '^#' gen/subsets | awk 'NF { print $3 }')
+          git diff --stat --exit-code -- api $subsets dune-project '*.opam'
+          test -z "$(git status --porcelain -- api $subsets dune-project '*.opam')"
       # The API documentation, with no odoc warning. With openapi-gen as a
       # vendored checkout (at the same commit): references to Openapi_runtime
       # do not resolve against the installed package, which has no odoc
@@ -105,6 +106,35 @@ jobs:
           opam exec --switch="$GITHUB_WORKSPACE" -- gcloud-gen --fetch compute v1 --methods compute.methods
           git diff --no-index --exit-code "$GITHUB_WORKSPACE/examples/generate_subset/compute.v1.json" compute.v1.json
           opam exec --switch="$GITHUB_WORKSPACE" -- dune build ./main.exe
+      # Gmail, Sheets and Drive's methods generated likewise, three
+      # one-module libraries in one project.
+      - run: |
+          cp -r examples/workspace "$RUNNER_TEMP/workspace"
+          cd "$RUNNER_TEMP/workspace"
+          for d in "gmail v1" "sheets v4" "drive v3"; do
+            set -- $d
+            opam exec --switch="$GITHUB_WORKSPACE" -- gcloud-gen --fetch "$1" "$2" --methods "$1.methods"
+            git diff --no-index --exit-code "$GITHUB_WORKSPACE/examples/workspace/$1.$2.json" "$1.$2.json"
+          done
+          opam exec --switch="$GITHUB_WORKSPACE" -- dune build
+
+  whole-apis:
+    # The generator on whole, large APIs, which the repository no longer
+    # packages (Compute among them, 193,000 lines unformatted), and AI
+    # Platform: each fetched at the pinned snapshot (gen/spec/VERSION),
+    # generated in full by gcloud-gen --dune-inc and compiled
+    # (dev/whole-apis.sh, its list in dev/whole-apis). About 90 s with 4
+    # jobs (200 s of CPU, 140 MB per compiler) after the dependencies: a job
+    # of ci.yml, run in parallel with the others.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam install --deps-only ./gcloud.opam ./gcloud-gen.opam
+      - run: opam exec -- ./dev/whole-apis.sh "$RUNNER_TEMP/whole"
 
   opam-alone:
     # Each package installed alone in a switch of its own, with only what

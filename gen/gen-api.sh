@@ -1,8 +1,9 @@
 #!/bin/sh
 # Regenerate api/ (one library per API version listed in gen/apis, one
 # package per API) from the Discovery documents in gen/spec/, and format it;
-# the API versions generated in part into a layer's directory (gen/subsets:
-# their methods, gen/methods, from their pruned documents); and the API
+# the API versions generated in part, into a layer's directory or a private
+# library's (gen/subsets: their methods, gen/methods, from their pruned
+# documents); and the API
 # packages' stanzas in dune-project (between the markers) and their opam
 # files. The output is committed, so that building the packages needs
 # neither the specs nor the generator.

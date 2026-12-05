@@ -1,7 +1,8 @@
 #!/bin/sh
 # dev/subset-check.sh [DISCOVERY.json...]: subsets (gcloud-gen --methods,
 # dev/notes/subset.md) of each document (by default the packaged ones,
-# gen/apis), checked against its whole binding. For each document, ten
+# gen/apis, and those of dev/whole-apis, fetched at the pinned snapshot,
+# gen/spec/VERSION, into out/docs), checked against its whole binding. For each document, ten
 # methods evenly spaced in its list (--list-methods), and the methods of
 # dev/subset-check/API.VERSION.methods if there:
 # - the multi-file subset's definitions against the whole binding's
@@ -17,6 +18,7 @@
 # comparison in full.
 set -eu
 cd "$(dirname "$0")/.."
+TOP=$(pwd)
 dune build ./gen/src/main.exe ./gen/test/subset/compare.exe
 B=${DUNE_BUILD_DIR:-_build}/default
 GEN=./$B/gen/src/main.exe
@@ -26,7 +28,13 @@ rm -rf "$OUT"
 mkdir -p "$OUT/build"
 OPTS="--pages gen/pages.json --annotations gen/annotations"
 if [ $# -eq 0 ]; then
-  set -- $(grep -v '^#' gen/apis | awk 'NF { printf "gen/spec/%s.%s.json ", $1, $2 }')
+  REV=$(sed -n 's/^[^@]*@\([0-9a-f]*\) .*/\1/p' gen/spec/VERSION)
+  mkdir -p "$OUT/docs"
+  grep -v '^#' dev/whole-apis | awk 'NF { print $1, $2 }' | while read -r name version; do
+    (cd "$OUT/docs" && "$TOP/$GEN" --fetch "$name" "$version" "$REV" > /dev/null)
+  done
+  set -- $(grep -v '^#' gen/apis | awk 'NF { printf "gen/spec/%s.%s.json ", $1, $2 }') \
+    $(grep -v '^#' dev/whole-apis | awk 'NF { printf "'"$OUT"'/docs/%s.%s.json ", $1, $2 }')
 fi
 : > "$OUT/summary.txt"
 for doc in "$@"; do

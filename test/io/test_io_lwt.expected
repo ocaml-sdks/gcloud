@@ -47,6 +47,14 @@ Client.make ~headers x-goog-api-key: Invalid_argument: x-goog-api-key is not a c
 Client.make ~headers X-Goog-User-Project: Invalid_argument: x-goog-user-project is not a client header (credentials and quota project are the client's own)
 Client.of_credentials ~headers authorization: Invalid_argument: authorization is not a client header (credentials and quota project are the client's own)
 Client.default ~headers authorization (before credentials): Invalid_argument: authorization is not a client header (credentials and quota project are the client's own)
+== with_response_body
+status 200, text/event-stream; first: "data: {\"n\":1}\n\n", the server past its gate: false
+then: "data: {\"n\":2}\n\ndata: {\"n\":3}\n\n"
+  > GET /v1/projects/p/topics/t: x-client [c], authorization true
+a 403: HTTP 403 PERMISSION_DENIED: denied, f called: false
+a 401, then: 200 "renewed"
+  > GET /v1/projects/p/topics/t: authorization Bearer t1
+  > GET /v1/projects/p/topics/t: authorization Bearer t2
 == credentials in logs and errors
 a token, 200: 2 events, the secret in: logs false, the error false
 a token, 401: 3 events, the secret in: logs false, the error false

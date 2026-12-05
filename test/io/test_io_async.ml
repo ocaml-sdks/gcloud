@@ -27,6 +27,7 @@ module S = Scenarios.Make (struct
            Deferred.return (Ok { Gcloud_auth.token = token (); expiry = None })))
 
   let default_with ~headers () = Gcloud_async.Client.default ~headers ()
+  let with_response_body c op f = Gcloud_async.with_response_body c op f
   let return = Deferred.return
   let bind x f = Deferred.bind x ~f
   let catch = Gcloud_async.Io.catch

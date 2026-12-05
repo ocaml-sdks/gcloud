@@ -930,3 +930,63 @@ Eio and Async):
 - The response cache keys include them (all request headers).
 - The guide's "API versions": a version per client is now possible
   (and `doc/limits.md`); `Client.default ~headers` is its example.
+
+### `with_response_body`
+
+Each runner's media module built `with_body` on upstream's
+`Client.download` (no retry) and did not export it. It is now
+`with_response_body` at each runner's top level (`Gcloud_lwt`,
+`Gcloud_eio`, `Gcloud_async`), and in `Gcloud_runtime.RUNNER`, so in each
+`Runner`, in `Gcloud_services_runner.RUNNER` and the layers' signatures
+that include it, and in their instances. `Gcloud_media.RUNNER` is now
+`include Gcloud_runtime.RUNNER` with `retry_policy` and `exchange`; each
+runner's media argument is `include Runner` and those two: one
+definition, one name. Same semantics as before (documented in
+`Gcloud_runtime.RUNNER`): the request prepared as `run`'s (endpoint,
+universe, plain-`http` check, API key, the client's credentials, quota
+project and headers), one attempt, redirects followed, a non-2xx turned
+into `Gcloud_runtime.Error` (from the first 64 KiB of its body) before
+the callback, a 401 before the headers renewing a provider's token once,
+`timeout` for the headers then for each wait on the body (Eio: the
+callback is cancelled then; Async: the pipe ends and `read` raises), the
+transfer released when the callback's result is determined. Upstream's
+`download` could retry until the headers arrive; not exposed (no
+`?retry`): media retries itself, and a layer can, with
+`Gcloud_runtime.classify`.
+
+Putting it in `Gcloud_runtime.RUNNER` (rather than a signature beside
+it, `vertex.md`'s open decision 2) changes every hand-written
+implementation of that signature: in this repository the test runners
+of `test/services/{datastore,firestore}` (`Virtual`), `test/services/pubsub`
+(`Harness.Runner`) and `test/media` (`Memory`, now with `run ?retry`),
+and `gen/test` (`Sync`), each given a stub or a rename. A downstream
+runner breaks the same way (the package is unreleased).
+
+Tests (`test/io`, "with_response_body", the same output for the three
+runners): `Fake_api.set_streaming` answers with a chunked body whose
+parts are written as they come, `Wait g` holding the rest until the
+client opens the gate (at most 5 s); the callback reads the first event,
+prints that the server has not gone past its gate, opens it and reads the
+rest. Also a 403 (the callback not called, the error Google's) and a 401
+renewed (a provider whose token is `t1` then `t2`: two requests, the
+body read after the second). `test/io` "client headers" and
+`test/media` "client headers on media requests" for the headers.
+`test_io_{lwt,eio,async}` 20 times each: Eio and Async 20 of 20; Lwt 19 of
+20, the failure in the older "a wait cancelled" (`after: 1`, a poll in
+flight when the wait was cancelled), not in these sections.
+
+### Checks
+
+- 5.4: `dune build @install @runtest @fmt`, then again with `--force` and
+  `TERM=dumb` (60 test outputs); `@doc`: no warning; `@check` (the
+  checks and examples compile; `checks/js` needs `openapi-lwt-js`, not
+  installed here, as before).
+- 4.14.2: the CI set (`OCAML_414` and the 23 API packages, `dune build
+  -p`, `@install @runtest`, a fresh build directory, cache disabled,
+  `TERM=dumb`): 33 test outputs, all passing.
+- `gen/gen-api.sh`: `git status --porcelain -- api dune-project '*.opam'`
+  empty.
+- Live, the check project: `checks/media` with Lwt and Eio (downloads go
+  through `with_response_body`): all checks passed; `checks/compute`
+  with Lwt, whole (`compute.md`, "Per client"): 0 failures. Nothing left
+  (the checks' listings, `leftovers.sh`); no token in the logs.

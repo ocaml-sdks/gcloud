@@ -293,27 +293,12 @@ let session_of_uri ?(content_type = default_content_type) ?length upload uri =
 type 'a progress = Committed of int64 | Done of 'a
 
 module type RUNNER = sig
-  type 'a io
-  type client
+  include G.RUNNER
 
-  val return : 'a -> 'a io
-  val bind : 'a io -> ('a -> 'b io) -> 'b io
-  val fail : exn -> 'a io
-  val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
-  val run : ?timeout:float -> ?idempotent:bool -> client -> 'a G.op -> 'a io
-  val sleep : client -> float -> unit io
-  val now : client -> float
   val retry_policy : client -> C.Retry.t
 
   val exchange :
     ?timeout:float -> credentials:bool -> client -> 'a G.op -> G.raw io
-
-  val with_body :
-    ?timeout:float ->
-    client ->
-    'a G.op ->
-    (int -> (string * string) list -> (unit -> string option io) -> 'b io) ->
-    'b io
 end
 
 module type S = sig
@@ -1002,7 +987,9 @@ module Make (R : RUNNER) = struct
     in
     let rec attempt n =
       let before = !pos in
-      let* r = try_ (fun () -> R.with_body ?timeout client (request ()) body) in
+      let* r =
+        try_ (fun () -> R.with_response_body ?timeout client (request ()) body)
+      in
       match r with
       | Ok () when done_ () || not (known_end ()) -> return ()
       | Ok () when !pos > before -> attempt 1

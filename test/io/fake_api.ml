@@ -11,10 +11,15 @@ type response = {
   body : string;
 }
 
+type gate = { opened : bool Atomic.t; passed : bool Atomic.t }
+type part = Data of string | Wait of gate
+
 type t = {
   socket : Unix.file_descr;
   port : int;
   handler : (request -> response) Atomic.t;
+  streaming :
+    (request -> (int * (string * string) list * part list) option) Atomic.t;
   log : request list Atomic.t;
   stopping : bool Atomic.t;
   mutable thread : Thread.t option;
@@ -92,26 +97,63 @@ let read_request fd =
             body = Buffer.sub buf start (min length (Buffer.length buf - start));
           }
 
+let gate () = { opened = Atomic.make false; passed = Atomic.make false }
+let open_gate g = Atomic.set g.opened true
+let passed g = Atomic.get g.passed
+
+(* Bounded: 5 s at most. *)
+let wait_gate g =
+  let rec go n =
+    if n > 0 && not (Atomic.get g.opened) then (
+      Thread.delay 0.005;
+      go (n - 1))
+  in
+  go 1000;
+  Atomic.set g.passed true
+
+let write_string fd s = write_all fd s 0 (String.length s)
+
+let serve_chunked fd (status, headers, parts) =
+  let b = Buffer.create 256 in
+  Printf.bprintf b "HTTP/1.1 %d Status\r\n" status;
+  List.iter (fun (k, v) -> Printf.bprintf b "%s: %s\r\n" k v) headers;
+  Buffer.add_string b "Transfer-Encoding: chunked\r\nConnection: close\r\n\r\n";
+  write_string fd (Buffer.contents b);
+  List.iter
+    (function
+      | Data "" -> ()
+      | Data s ->
+          write_string fd (Printf.sprintf "%x\r\n%s\r\n" (String.length s) s)
+      | Wait g -> wait_gate g)
+    parts;
+  write_string fd "0\r\n\r\n"
+
 let serve t fd =
   match read_request fd with
   | None -> ()
-  | Some r ->
+  | Some r -> (
       let rec push () =
         let l = Atomic.get t.log in
         if not (Atomic.compare_and_set t.log l (r :: l)) then push ()
       in
       push ();
-      let resp =
-        try (Atomic.get t.handler) r
-        with e -> { status = 500; headers = []; body = Printexc.to_string e }
-      in
-      let b = Buffer.create 256 in
-      Printf.bprintf b "HTTP/1.1 %d Status\r\n" resp.status;
-      List.iter (fun (k, v) -> Printf.bprintf b "%s: %s\r\n" k v) resp.headers;
-      Printf.bprintf b "Content-Length: %d\r\nConnection: close\r\n\r\n%s"
-        (String.length resp.body) resp.body;
-      let s = Buffer.contents b in
-      write_all fd s 0 (String.length s)
+      match try (Atomic.get t.streaming) r with _ -> None with
+      | Some s -> serve_chunked fd s
+      | None ->
+          let resp =
+            try (Atomic.get t.handler) r
+            with e ->
+              { status = 500; headers = []; body = Printexc.to_string e }
+          in
+          let b = Buffer.create 256 in
+          Printf.bprintf b "HTTP/1.1 %d Status\r\n" resp.status;
+          List.iter
+            (fun (k, v) -> Printf.bprintf b "%s: %s\r\n" k v)
+            resp.headers;
+          Printf.bprintf b "Content-Length: %d\r\nConnection: close\r\n\r\n%s"
+            (String.length resp.body) resp.body;
+          let s = Buffer.contents b in
+          write_all fd s 0 (String.length s))
 
 let start () =
   (* A client may close its connection before the answer is written (a
@@ -130,6 +172,7 @@ let start () =
       socket;
       port;
       handler = Atomic.make (fun _ -> { status = 404; headers = []; body = "" });
+      streaming = Atomic.make (fun _ -> None);
       log = Atomic.make [];
       stopping = Atomic.make false;
       thread = None;
@@ -151,6 +194,7 @@ let start () =
 
 let base_url t = Printf.sprintf "http://127.0.0.1:%d" t.port
 let set_handler t h = Atomic.set t.handler h
+let set_streaming t h = Atomic.set t.streaming h
 let requests t = List.rev (Atomic.get t.log)
 let clear t = Atomic.set t.log []
 

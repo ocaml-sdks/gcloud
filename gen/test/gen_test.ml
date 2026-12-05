@@ -447,7 +447,7 @@ module Sync = struct
         "" )
     else (200, [], !answer)
 
-  let run ?timeout:_ ?idempotent:_ () op =
+  let run ?timeout:_ ?retry:_ ?idempotent:_ () op =
     let status, headers, body = send op in
     match Openapi_runner.of_http ~headers op ~status body with
     | Ok v -> v
@@ -461,7 +461,7 @@ module Sync = struct
     let status, headers, body = send op in
     { Gcloud_runtime.status; headers; body }
 
-  let with_body ?timeout:_ () op f =
+  let with_response_body ?timeout:_ () op f =
     let status, headers, body = send op in
     let left = ref (Some body) in
     f status headers (fun () ->

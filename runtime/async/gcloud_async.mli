@@ -91,7 +91,24 @@ val run :
   'a Async_kernel.Deferred.t
 (** As [Gcloud_lwt.run]. *)
 
-(** As [Gcloud_lwt.Runner]. *)
+val with_response_body :
+  ?timeout:float ->
+  Client.t ->
+  'a Gcloud_runtime.op ->
+  (int ->
+  (string * string) list ->
+  (unit -> string option Async_kernel.Deferred.t) ->
+  'b Async_kernel.Deferred.t) ->
+  'b Async_kernel.Deferred.t
+(** As [Gcloud_lwt.with_response_body]: [f status headers read] with a 2xx
+    response, [read ()] giving the body's next bytes as they come ([None]
+    at the end, raising {!Gcloud_runtime.Error} if the transfer did not
+    complete). The body's pipe is closed, aborting the transfer if it is
+    not over, when [f]'s deferred is determined. In full:
+    {!Gcloud_runtime.RUNNER.with_response_body}. *)
+
+(** As [Gcloud_lwt.Runner]: {!run}, [sleep], the clock,
+    {!with_response_body}. *)
 module Runner :
   Gcloud_runtime.RUNNER
     with type 'a io = 'a Async_kernel.Deferred.t

@@ -118,9 +118,27 @@ val run :
     {!Gcloud_runtime.Error}. Retries, [headers] and [on_response] as
     [Gcloud_lwt.run]. *)
 
-(** {!run}, and [sleep] and the clock of the client's connection context:
-    what code written once over the runners ({!Gcloud_runtime.Helpers},
-    the service layers) takes. *)
+val with_response_body :
+  ?timeout:float ->
+  Client.t ->
+  'a Gcloud_runtime.op ->
+  (int -> (string * string) list -> (unit -> string option) -> 'b) ->
+  'b
+(** [with_response_body client op f]: the request of [op], as {!run} sends
+    it, and [f status headers read] once a 2xx response's status and
+    headers have arrived, [read ()] giving the body's next bytes as they
+    come ([None] at the end). One attempt (a 401 renews a provider's token
+    first); another status raises {!Gcloud_runtime.Error} before [f];
+    [timeout] (default: the client's) bounds the wait for the headers,
+    then each wait for body bytes: when nothing has moved for that long,
+    [f] is cancelled and the call raises the timeout. The connection is
+    closed when [f] returns. In full:
+    {!Gcloud_runtime.RUNNER.with_response_body}. *)
+
+(** {!run}, [sleep] and the clock of the client's connection context,
+    {!with_response_body}: what code written once over the runners
+    ({!Gcloud_runtime.Helpers}, the service layers, {!Gcloud_media})
+    takes. *)
 module Runner :
   Gcloud_runtime.RUNNER with type 'a io = 'a and type client = Client.t
 

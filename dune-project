@@ -84,7 +84,7 @@
 (package
  (name gcloud-services)
  (synopsis "Hand-written layers over Google APIs for the common tasks")
- (description "One library per service, as a functor over a runner: gcloud-services.storage (Cloud Storage), gcloud-services.pubsub, gcloud-services.secretmanager, gcloud-services.bigquery, gcloud-services.logging, gcloud-services.firestore, gcloud-services.datastore, and gcloud-services.logging-logs (a Logs reporter, where logs is installed). Instances: gcloud-services-lwt, gcloud-services-eio, gcloud-services-async.")
+ (description "One library per service, as a functor over a runner: gcloud-services.storage (Cloud Storage), gcloud-services.pubsub, gcloud-services.secretmanager, gcloud-services.bigquery, gcloud-services.logging, gcloud-services.firestore, gcloud-services.datastore, gcloud-services.vertexai (Gemini on Vertex AI, with its subset binding gcloud-services.vertexai.api), and gcloud-services.logging-logs (a Logs reporter, where logs is installed). Instances: gcloud-services-lwt, gcloud-services-eio, gcloud-services-async.")
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version))
   (gcloud-api-bigquery (= :version)) (gcloud-api-datastore (= :version))
   (gcloud-api-firestore (= :version))

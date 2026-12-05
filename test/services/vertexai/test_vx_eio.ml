@@ -1,0 +1,61 @@
+(* Scenarios with Gcloud_vertexai_eio. *)
+
+module Vx = Gcloud_vertexai_eio
+
+let () =
+  let server = Fake_api.start () in
+  Eio_main.run (fun env ->
+      let clock = Eio.Stdenv.clock env in
+      let conn = Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock () in
+      let module S = Vx_scenarios.Scenarios.Make (struct
+        include Vx
+
+        let client ~base_url =
+          Gcloud_eio.Client.make ~base_url ~timeout:10. ~project:"p"
+            ~retry:
+              (Gcloud_runtime.Retry.make ~initial_delay:0.01 ~max_delay:0.01
+                 ~rate_limit_delay:0.01 ())
+            Gcloud_runtime.Anonymous conn
+
+        let return x = x
+        let bind x f = f x
+        let catch = Gcloud_eio.Io.catch
+        let sleep d = Eio.Time.sleep clock d
+        let text = Gcloud_vertexai.Response.text
+
+        let stream_texts c m p =
+          Vx.stream c m p (fun s -> List.of_seq (Seq.map text s))
+
+        let stream_first c m p =
+          Vx.stream c m p (fun s ->
+              match s () with Seq.Cons (r, _) -> text r | Seq.Nil -> "-")
+
+        (* The reading fiber cancelled by Fiber.first while it waits for
+           the second chunk. Bounded: 5 s. *)
+        let cancel_stream c m p ~on_first =
+          let started, resolve = Eio.Promise.create () in
+          match
+            Eio.Time.with_timeout clock 5. (fun () ->
+                Ok
+                  (Eio.Fiber.first
+                     (fun () ->
+                       Vx.stream c m p (fun s ->
+                           match s () with
+                           | Seq.Cons (r, rest) ->
+                               on_first (text r);
+                               Eio.Promise.resolve resolve ();
+                               ignore (rest ());
+                               "not cancelled"
+                           | Seq.Nil -> "empty"))
+                     (fun () ->
+                       Eio.Promise.await started;
+                       "cancelled (Fiber.first)")))
+          with
+          | Ok s -> s
+          | Error `Timeout -> "not cancelled after 5 s"
+
+        let chat_stream_texts c ch parts =
+          Vx.chat_stream c ch parts (fun s -> List.of_seq (Seq.map text s))
+      end) in
+      S.main server);
+  Fake_api.stop server

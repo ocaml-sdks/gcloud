@@ -1,0 +1,89 @@
+== models and endpoints
+projects/p/locations/global/publishers/google/models/gemini-3.1-flash-lite (gemini-3.1-flash-lite, global): https://aiplatform.googleapis.com/
+projects/p/locations/eu/publishers/google/models/gemini-3.1-flash-lite (gemini-3.1-flash-lite, eu): https://aiplatform.eu.rep.googleapis.com/
+projects/p/locations/us/publishers/google/models/gemini-3.1-flash-lite (gemini-3.1-flash-lite, us): https://aiplatform.us.rep.googleapis.com/
+projects/q/locations/europe-west1/publishers/google/models/gemini-embedding-001 (gemini-embedding-001, europe-west1): https://europe-west1-aiplatform.googleapis.com/
+projects/q/locations/us-central1/publishers/google/models/m (m, us-central1): https://us-central1-aiplatform.googleapis.com/
+projects/p/locations/eu/publishers/acme/models/m (m, eu): https://aiplatform.eu.rep.googleapis.com/
+an id with a slash: Invalid_argument: Gcloud_vertexai: model "a/b" is not an id
+a dot location: Invalid_argument: Gcloud_vertexai: location ".." is not an id
+an empty id: Invalid_argument: Gcloud_vertexai: model "" is not an id
+== generate
+text "Red, yellow, blue", finish STOP, usage 26+240=266
+  > POST /v1/projects/p/locations/eu/publishers/google/models/gemini-3.1-flash-lite:generateContent
+    {"contents":[{"parts":[{"text":"Name the primary colours."}],"role":"user"}]}
+  > POST /v1/projects/p/locations/eu/publishers/google/models/gemini-3.1-flash-lite:generateContent
+    {"contents":[{"parts":[{"text":"Describe this animal."},{"inlineData":{"data":"iVBORw0K","mimeType":"image/png"}},{"fileData":{"fileUri":"gs://b/o.pdf","mimeType":"application/pdf"}}],"role":"user"}],"generationConfig":{"candidateCount":1,"maxOutputTokens":50,"responseMimeType":"application/json","responseSchema":{"properties":{"legs":{"type":"INTEGER"},"name":{"type":"STRING"}},"required":["name","legs"],"type":"OBJECT"},"temperature":0},"safetySettings":[{"category":"HARM_CATEGORY_HARASSMENT","threshold":"BLOCK_ONLY_HIGH"}],"systemInstruction":{"parts":[{"text":"Answer in French."}]},"toolConfig":{"functionCallingConfig":{"mode":"AUTO"}},"tools":[{"functionDeclarations":[{"description":"The temperature in a city.","name":"get_temperature","parameters":{"properties":{"city":{"type":"STRING"}},"required":["city"],"type":"OBJECT"}}]}]}
+-- a function call
+call get_temperature (id call-1): city="Lyon"
+text "", finish STOP, usage 0+0=0
+-- a blocked prompt
+blocked: SAFETY blocked; text "", finish -, usage 4+0=4
+-- errors
+a 400: HTTP 400 INVALID_ARGUMENT: temperature 9 (requests 1)
+a 403: HTTP 403 PERMISSION_DENIED: Access requires an eligible paid billing account in a supported region, subject to our terms and policies (requests 1: not retried)
+a 503, then: ok (requests 2: retried)
+== stream
+first chunk: text "Elias lived", finish -, usage 0+0=0; before the fake sent the rest: true
+then 3 chunks:  in the stone throat| of the lighthouse|.
+the last: text ".", finish STOP, usage 26+240=266
+  > POST /v1/projects/p/locations/eu/publishers/google/models/gemini-3.1-flash-lite:streamGenerateContent?alt=sse
+    {"contents":[{"parts":[{"text":"Write a story of about 200 words."}],"role":"user"}]}
+cut anywhere (fold_stream): 3 chunks: one| two| three; the last: text " three", finish MAX_TOKENS, usage 26+240=266
+the instance's stream: a|b|c
+an error event after a|b: HTTP 503 UNAVAILABLE: The model is overloaded. (requests 1: not retried after a chunk)
+an error event first, then: fine (requests 2: retried)
+a 403: HTTP 403 PERMISSION_DENIED: Access requires an eligible paid billing account in a supported region, subject to our terms and policies, f called: false (requests 1: not retried)
+a 503, then: after a 503 (requests 2: retried)
+an empty stream: 0 chunks
+an event not JSON: HTTP 200, unexpected response: an event of the stream: Expected: object member or } but found n
+stopped after "first"; the fake saw the connection closed: true
+the instance's stream left after "first"; the fake saw the connection closed: true
+cancelled after "first": cancelled; the fake saw the connection closed: true
+== chat
+turn 1: text "7", finish STOP, usage 26+240=266
+decoded, the unknown part reads as "7", no data, ""
+turn 2: text "14", finish STOP, usage 0+0=0
+turn 2 sent the unknown part: true, the signature as received: true
+  > POST /v1/projects/p/locations/eu/publishers/google/models/gemini-3.1-flash-lite:generateContent
+    {"contents":[{"parts":[{"text":"3 + 4?"}],"role":"user"}],"systemInstruction":{"parts":[{"text":"Be brief."}]}}
+  > POST /v1/projects/p/locations/eu/publishers/google/models/gemini-3.1-flash-lite:generateContent
+    {"contents":[{"parts":[{"text":"3 + 4?"}],"role":"user"},{"role":"model","parts":[{"text":"7"},{"newKindOfPart":{"score":0.5,"label":"x"}},{"text":"","thoughtSignature":"AuIM/rgic3s2r9y/LaWopukIOx+T4/+JH4C/7B+qEg=="}]},{"parts":[{"text":"Twice that?"}],"role":"user"}],"systemInstruction":{"parts":[{"text":"Be brief."}]}}
+history: user: 3 + 4? / model: 7 / user: Twice that? / model: 14
+turn 3, streamed: 2|8|
+turn 4 sent turn 3 as one turn of {"role":"model","parts":[{"text":"2"},{"text":"8"},{"text":""},{"text":"","thoughtSignature":"AuIM/rgic3s2r9y/LaWopukIOx+T4/+JH4C/7B+qEg=="}]}
+history: 8 turns
+restored: 8 turns, the same JSON: true
+not a turn: a turn is an object with parts
+a failure: HTTP 500 INTERNAL: boom; history: 8 turns
+a blocked prompt: history: 8 turns
+a stream stopped early: history: 8 turns
+== functions
+answer: text "17 in Lyon, windy?", finish STOP, usage 0+0=0
+calls: get_temperature Lyon, get_wind Lyon, get_temperature Paris
+  request 1 (1 turns), its last: {"parts":[{"text":"Weather in Lyon and Paris?"}],"role":"user"}
+  request 2 (3 turns), its last: {"parts":[{"functionResponse":{"id":"c1","name":"get_temperature","response":{"celsius":17}}}],"role":"user"}
+  request 3 (5 turns), its last: {"parts":[{"functionResponse":{"id":"c2","name":"get_wind","response":{"error":"the wind service is down"}}},{"functionResponse":{"name":"get_temperature","response":{"celsius":17}}}],"role":"user"}
+history: 6 turns, pending calls: 0
+max_rounds 1: 2 requests, 1 calls answered, the last response calls 1; pending: 1
+then with no parts: Nice: 17 (requests 1, calls 2)
+a handler raising: Failure("sensor broken"); pending: 1
+an unknown function: cannot
+  answered: true
+no handler for a declared function: Invalid_argument: Gcloud_vertexai.send_with_functions: no handler for get_temperature
+nothing to send: Invalid_argument: Gcloud_vertexai.send_with_functions: nothing to send (requests 0)
+== count_tokens
+total 7, billable characters 28
+  > POST /v1/projects/p/locations/eu/publishers/google/models/gemini-3.1-flash-lite:countTokens
+    {"contents":[{"parts":[{"text":"Hello there"}],"role":"user"}],"systemInstruction":{"parts":[{"text":"Be brief."}]}}
+== embeddings
+endpoint: https://europe-west1-aiplatform.googleapis.com/
+embed: [0.25; -0.5; 1.], truncated false, tokens 4
+  > POST /v1/projects/p/locations/europe-west1/publishers/google/models/gemini-embedding-001:embedContent
+    {"content":{"parts":[{"text":"a short sentence"}],"role":"user"},"embedContentConfig":{"outputDimensionality":3,"taskType":"RETRIEVAL_DOCUMENT","title":"Doc"}}
+embed_texts: [0.5; 0.25], truncated false, tokens 4
+embed_texts: [1.; 2.], truncated true, tokens 2048
+  > POST /v1/projects/p/locations/europe-west1/publishers/google/models/text-embedding-005:predict
+    {"instances":[{"content":"a","task_type":"SEMANTIC_SIMILARITY"},{"content":"b","task_type":"SEMANTIC_SIMILARITY"}],"parameters":{"outputDimensionality":2}}
+a prediction of another shape: HTTP 200, unexpected response: an embedding prediction: Missing member embeddings in object
+no prediction: HTTP 200, unexpected response: 0 predictions for 1 texts

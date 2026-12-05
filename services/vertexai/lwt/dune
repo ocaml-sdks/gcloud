@@ -1,0 +1,9 @@
+(library
+ (name gcloud_vertexai_lwt)
+ (public_name gcloud-services-lwt.vertexai)
+ (libraries
+  gcloud-services.vertexai
+  gcloud-services.vertexai.api
+  gcloud.runtime
+  gcloud-lwt
+  lwt))

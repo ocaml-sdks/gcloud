@@ -160,7 +160,7 @@ None before openapi-gen: every package depends on `openapi-runtime`
    documents in `gen/spec` are Google's (discovery-artifact-manager is
    Apache-2.0, assumed from its repository, not re-read), one of them
    pruned (`aiplatform.v1.json`, for the Vertex AI layer; the README says
-   so); the conformance
+   so), and so is the pruned one of `examples/generate_subset`; the conformance
    vectors in `test/services/storage` are Apache-2.0 (their dune file says
    so). Recommendation: keep ISC; say in the opam descriptions nothing
    more than the README does.

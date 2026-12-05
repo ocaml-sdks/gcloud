@@ -32,4 +32,4 @@ Server streams over REST: the Vertex AI layer reads Gemini's [streamGenerateCont
 
 {1 Packages}
 
-23 APIs are packaged; the others are generated in your project ({{!page-generating} Generating other APIs}). Versions other than the preferred one of each API are not annotated (their members are options, their operations' results JSON) unless their annotations are given.
+23 APIs are packaged; the others are generated in your project ({{!page-generating} Generating the APIs you use}). Versions other than the preferred one of each API are not annotated (their members are options, their operations' results JSON) unless their annotations are given.

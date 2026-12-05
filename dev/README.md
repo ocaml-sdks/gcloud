@@ -9,7 +9,8 @@ Sheets, Drive: the consent flow, delegation, batch requests' design),
 `ocaml-414.md`, `review.md` (the reviews' findings and their fixes),
 `services-*.md` (`services-datastore.md`: a design, not implemented), `vertex.md`
 (Vertex AI's feasibility: the binding, Gemini calls, streaming, a layer's
-sketch); sizes: `size.md`); releasing in [RELEASE.md](RELEASE.md).
+sketch), `subset.md` (generating the methods a project calls: selection,
+pruned documents, one module); sizes: `size.md`); releasing in [RELEASE.md](RELEASE.md).
 
 ## openapi-gen
 
@@ -45,8 +46,10 @@ ln -s ../../openapi-gen vendor/openapi-gen
     the generator reads, with `x-google-*` extensions;
     `src/profile_google.ml`: the generator profile for Google APIs;
     `src/main.ml`: `gcloud-gen` (one library per API version; `--dune-inc`
-    for users' projects; `--package` for this repository's package
-    stanzas).
+    and `-o` (one module) for users' projects; `--fetch`; `--package` for
+    this repository's package stanzas); `src/subset.ml`: `--methods`, the
+    methods of a file and what they need, as a pruned Discovery document
+    (`--prune`).
   - `apis`: the API versions packaged. `subsets`: the API versions
     generated in part into a layer's library (`aiplatform:v1` into
     `services/vertexai/api`), with the methods kept in `methods/` and
@@ -62,7 +65,8 @@ ln -s ../../openapi-gen vendor/openapi-gen
     changes of the generated types, `oneof_guard.py` for unions): for
     the 311 preferred versions, installed with `gcloud-gen`
     (`share/gcloud-gen`, `gen/dune`), with `fetch.sh` (`gcloud-gen-fetch`).
-  - `test/`: the generator on a synthetic Discovery document.
+  - `test/`: the generator on a synthetic Discovery document; `test/subset/`
+    its subsets.
 - `api/<api>/`: the generated packages (committed), `gcloud-api-<api>`,
   with a library per version (`api/<api>/<version>/`,
   `gcloud-api-<api>.<version>`) and an odoc index. Their stanzas in
@@ -98,11 +102,13 @@ ln -s ../../openapi-gen vendor/openapi-gen
   its regions into the Markdown, and `dune test` fails when they differ
   (`dune promote` updates the Markdown).
 - `examples/`: complete programs, using the packages' public names, which
-  build outside this repository; `examples/generate_api` is a project of
-  its own (it runs the installed `gcloud-gen`), not built here.
+  build outside this repository; `examples/generate_api` and
+  `examples/generate_subset` are projects of their own (they run the
+  installed `gcloud-gen`), not built here.
 - `dev/`: `doccheck/` (odoc on the descriptions of Discovery documents),
   `tools/` (annotations, names diff, studies), `genall.sh` (every
-  document generated and compiled), `openapi-gen-pin.sh`.
+  document generated and compiled), `subset-check.sh` (subsets of the
+  packaged APIs against their whole bindings), `openapi-gen-pin.sh`.
 
 ## Building and testing
 
@@ -145,6 +151,11 @@ packages: `dune build --build-dir _build_414 --only-packages LIST @install
 gen/gen-api.sh            # api/, the subsets' libraries, the API packages' stanzas and opam files, from gen/spec/
 gen/update-spec.sh [REV]  # gen/spec/ at discovery-artifact-manager REV (the subsets pruned), regenerate, summarise
 ```
+
+`dev/subset-check.sh [DISCOVERY.json...]` generates subsets of the
+packaged APIs (or of the documents given) and compares them with the whole
+bindings (`dev/notes/subset.md`, "Checks"; results in
+`dev/subset-check/out/`).
 
 `gen/gen-api.sh` twice gives the same tree (CI checks it). To package an
 API version, add a line to `gen/apis`, then run `gen/update-spec.sh` with

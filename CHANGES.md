@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `f1b292b` (pinned).
+`gcloud-services-async`. On openapi-gen `7668ce7` (pinned).
 
 ### The generated APIs
 
@@ -64,13 +64,13 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   (strict; the APIs without any regional endpoint, such as IAM
   Credentials, stay global), or per operation; universe domains (host
   names only).
-- Member and parameter names in snake case, an acronym with a one-letter
-  suffix kept as one word (openapi-gen `f1b292b`): Compute's
-  `Network.ipv4_range` and `gateway_ipv4`, `PreservedState` and
-  `StatefulPolicyPreservedState`'s `external_ips` and `internal_ips`
-  (were `i_pv4_range`, `gateway_i_pv4`, `external_i_ps`,
-  `internal_i_ps`); no other name of the packaged APIs changed. Enum
-  constructors keep the API's spelling.
+- Member and parameter names in snake case, an acronym followed by a
+  plural `s` or a version `v` kept as one word (openapi-gen `f1b292b`,
+  the rule narrowed in `7668ce7`): Compute's `Network.ipv4_range` and
+  `gateway_ipv4`, `PreservedState` and `StatefulPolicyPreservedState`'s
+  `external_ips` and `internal_ips` (were `i_pv4_range`,
+  `gateway_i_pv4`, `external_i_ps`, `internal_i_ps`); no other name of
+  the packaged APIs changed. Enum constructors keep the API's spelling.
 - Path parameters `.` or `..` are refused (openapi-runtime's
   `path_segment`, `path_reserved`): curl and fetch would resolve them.
 - Firestore's resource names in paths (`{+name}`, `{+parent}`,

@@ -140,6 +140,16 @@ module Runner (B : BASE) = struct
   let now () = B.now ()
   let default_project () = B.return (Some "p")
 
-  let with_response_body ?timeout:_ () _ _ =
+  let protect ~finally f =
+    B.catch
+      (fun () ->
+        let* v = f () in
+        finally ();
+        B.return v)
+      (fun e ->
+        finally ();
+        B.fail e)
+
+  let with_response_body ?timeout:_ ?on_response:_ () _ _ =
     B.fail (Failure "with_response_body")
 end

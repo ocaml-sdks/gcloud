@@ -186,10 +186,10 @@ let read_flow flow =
 (* The runner's download: one attempt (a 401 renews a provider's token),
    then the callback with a 2xx response, the transfer released when it
    returns. *)
-let with_response_body ?timeout (client : Client.t) op f =
+let with_response_body ?timeout ?on_response (client : Client.t) op f =
   let op = prepare client op in
   runner_errors (fun () ->
-      R.Client.download ?timeout ~retry:R.no_retry client.runner op
+      R.Client.download ?timeout ~retry:R.no_retry ?on_response client.runner op
         (fun (d : R.download) ->
           let read = read_flow d.body in
           f d.status
@@ -210,6 +210,10 @@ module Runner = struct
 
   let sleep (c : client) d = R.sleep c.conn d
   let now (c : client) = R.now c.conn
+
+  (* Fun.protect: finally also runs when the fibre is cancelled (the
+     Cancelled exception), which catch lets through. *)
+  let protect ~finally f = Fun.protect ~finally f
   let with_response_body = with_response_body
 end
 

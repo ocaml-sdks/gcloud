@@ -72,33 +72,65 @@ open decisions it settles. Each item says whether it was checked
    in `europe-west1` to its host. In the runtime, the generated layer's
    requests (`Api`, run directly) get the same rule. Tested offline
    (`test_runtime`: the matrix of locations and client locations), live
-   for `eu`, `global` and `europe-west1`.
+   for `eu`, `global` and `europe-west1`. Review 5: a location the
+   document does not list fell through to an `Invalid_argument` at call
+   time; now a region's name (letters, `-`, letters, a number not starting
+   with 0) goes to `L-<root host>` when the API lists locational endpoints
+   and all of them have that form (`aiplatform` only, among the packaged
+   APIs: the others' requests are unchanged, `test_runtime`), and
+   `Gcloud_vertexai.model` refuses any other location (an unknown
+   multi-region: `eu-aiplatform` answers 404, so `L-` would be wrong for
+   one).
 4. **Streaming: SSE.** `streamGenerateContent?alt=sse`, read through the
    runners' `with_response_body` and `Openapi_runtime.Sse`: each event
    one chunk, decoded as `Jsont.json` then as the generated response.
    Rather than the JSON array (the default framing): events delimit
    themselves (no splitter to write and test), the body is a quarter
    smaller, and the timing is the same (`vertex.md`, 3). An event is at
-   most 64 MiB (an event growing without end fails with `Other`): memory
-   is bounded by construction.
-5. **Retries of a stream: before its first chunk only.**
-   `with_response_body` sends once; the layer retries a failure that
-   comes before the first event has been delivered to the consumer, with
-   the client's policy (`Client.retry_policy`, added to the three runners)
-   and `Openapi_runner.Retry.delay` (the server's `Retry-After` when the
-   error carries one), on what `run` retries for an idempotent request:
-   transport errors, 408, 429, 5xx (and the rate-limit 403 whose reason
-   says so, as media does: not the billing 403). After a chunk has been
-   delivered, never: the consumer has acted on it, and a new attempt
-   would generate (and bill) another answer. A transfer broken after it
+   most 16 MiB (an event growing without end fails with `Other`): memory
+   is bounded by construction, about six times an event's size at the
+   peak (a 15 MiB event: 93 MiB of heap; review 5 measured 372 MiB for a
+   60 MiB one under the former 64 MiB cap). The count is exact: the body
+   is fed line by line, and the bytes since the last event counted
+   whatever a read completes. A failure is sticky: every later `next`
+   raises it again (before review 5, the events after an error event
+   were delivered, then `None`, and a conversation recorded them).
+5. **Retries of a generation: only what the server did not do.** Every
+   generation (non-streamed too, since review 5) is sent once by
+   `with_response_body` and retried by the layer, with the client's
+   policy (`Client.retry_policy`) and `Openapi_runner.Retry.delay`, on a
+   failure before the first event has been delivered whose verdict
+   (`Gcloud_runtime.failure_verdict`, the classification `run` and
+   `Gcloud_media` use, with the failed response's headers, captured by
+   `with_response_body`'s `on_response`: `Retry-After` on a 503 counts)
+   says the work was not done: a rate limit (429, the rate-limit 403),
+   503, 408, as an HTTP answer or an error event first. Not a transport
+   error, a timeout, a 500, 502 or 504, nor a body broken before its
+   first event: the model may have run, and each attempt is billed
+   (review 5: a slow generation was aborted by the client's 60 s and
+   generated three times). `run`'s `~idempotent` cannot say this (a
+   transport error is retried or not as a whole), hence the layer's loop;
+   the runner's `Log.Retry` events are not emitted for these retries.
+   After a chunk has been delivered, never. A transfer broken after it
    fails with `Other`; an event with an `error` member (or an array of
    one) fails with `Api` (offline: the live stream never ended with one).
+   `count_tokens` and the embeddings change nothing: `run ~idempotent`.
+   Timeouts: 600 s by default for a generation (`?timeout`, per attempt:
+   the whole answer, or a stream's headers then each read, the consumer's
+   time between reads included); the client's for the others.
 6. **The release of a transfer** follows `with_response_body`: when the
    consumer's function is determined, whatever ends it (end of stream,
    early return, exception; Lwt cancellation; Eio cancellation; closing
    the Async pipe). Offline, the fake server sees the connection closed
    (`Fake_api.Until_closed`) for an early stop, an exception, a
-   cancellation and a closed pipe, with each runner.
+   cancellation and a closed pipe, with each runner. Cleanup that must
+   run on a cancellation uses `RUNNER.protect` (`Lwt.finalize`,
+   `Fun.protect`, `Monitor.protect`), not `catch`: Eio's `catch`
+   re-raises `Cancelled` without calling the handler, which left a
+   cancelled conversation busy for good (review 5). The Eio instance's
+   sequence is memoised (`Seq.memoize`): it can be traversed again, and
+   keeps the chunks read while reachable (bounded by the answer); one
+   fibre at a time.
 7. **The functor's stream is scoped** (`with_stream client model contents
    (fun next -> ...)`): a `next` that cannot outlive the transfer is what
    all three runners can release reliably; the instances build their own
@@ -115,11 +147,19 @@ open decisions it settles. Each item says whether it was checked
    Numbers in a saved turn are `float`s (Jsont's), documented.
 9. **History changes only on success.** `send` adds the user's turn and
    the model's once the answer has come (a blocked prompt, without
-   content, adds nothing); `send_stream` once the stream has been read to
-   its end (the model's turn: every chunk's parts, in order), so an early
-   stop, a failure or a cancellation leaves the history as it was. One
-   exchange at a time (`Invalid_argument` otherwise), the function loop
-   included: no turn can come between calls and their answers.
+   content, adds nothing); `send_stream` once the consumer's function is
+   determined (a result, an exception, a cancellation, the Async pipe
+   closed), if the chunk with the finish reason or the end had been
+   delivered and no read failed (the model's turn: every chunk's parts,
+   in order), so a stop before the finish reason, a failure or a
+   cancellation before it leaves the history as it was. Review 5: a
+   consumer stopping at the finish reason lost the turn. With Async the
+   release follows the pipe's closing asynchronously (the transfer closes
+   first); `chat_stream'` returns a deferred for it. One exchange at a
+   time (`Invalid_argument` otherwise; an `Atomic` flag, so two domains
+   cannot both pass, though a `Chat.t` is documented as one domain's),
+   the function loop included: no turn can come between calls and their
+   answers.
 10. **The function-calling loop's policy**: handlers by name, run in the
     order of the calls, one after the other (concurrency is the caller's
     to add inside a handler); their answers sent back in one turn, each
@@ -129,10 +169,20 @@ open decisions it settles. Each item says whether it was checked
     declared function without a handler is a programming error
     (`Invalid_argument` before any request). An exception, a failed
     request or a cancellation ends the loop with the history ending with
-    the model's calls (they were recorded with its turn; answers are
-    recorded only with the model's next turn): the history is consistent
-    at every point, and `send_with_functions client chat handlers []`
-    answers the pending calls and goes on. `max_rounds` (10) bounds the
+    the model's calls (recorded with its turn); the answers computed so
+    far are kept in the conversation (`Chat.t`, not its history), each
+    as soon as its handler returns, and `send_with_functions client chat
+    handlers []` sends them again and runs only the missing handlers
+    (review 5: every handler ran again, a side effect twice). The turn of
+    answers is recorded once the server accepts it (2xx), the model's
+    turn with it if it has parts: an empty reply (a safety stop,
+    `MAX_TOKENS` spent thinking) leaves the history ending with the
+    answers, no call pending, and the next turn follows them (Vertex
+    accepted a user turn after the answers, live, 2026-12-05). A handler
+    runs again for a call only if it did not return, or if the
+    conversation was restored from its history (the answers kept are not
+    in it). A `send` of other parts drops them once answered.
+    `max_rounds` (10) bounds the
     rounds of answers; the last response is then returned, its calls
     pending, rather than an exception: the caller sees what the model
     wanted.
@@ -151,7 +201,8 @@ open decisions it settles. Each item says whether it was checked
     two texts, and `gemini-embedding-001` with two texts too, though
     Google documents one instance per request for it: the layer does not
     enforce a model's limit.
-12. **A 403 is never retried by the layer**, including the "eligible paid
+12. **A 403 is not retried by the layer** (but a rate limit's, as `run`
+    and media do), including the "eligible paid
     billing account" refusal: it is a permission error, and a project
     that cannot call models should fail fast. The guide documents its
     history (`vertex.md`: 3 refusals in 25 calls just after the account
@@ -255,10 +306,12 @@ branch), the interim pruning goes:
 - `Response.text` and the conversations read the first candidate only.
 - A model's turn with no parts (seen offline: a stream ending without
   content) is not recorded, and neither is the user's turn: the next
-  `send` repeats the question rather than leaving a user turn without an
-  answer, which Gemini refuses.
-- The stream retry rule reimplements `run`'s classification for the
-  statuses that matter; a change in `Gcloud_runtime.retry_rules` would
-  not reach it.
+  `send` repeats the question. This note said Gemini refuses a user turn
+  without an answer: wrong, Vertex accepted two user turns in a row live
+  (review 5's probe, and this layer's, 2026-12-05); the rule is kept for
+  text turns (repeating the question is what a caller expects), not for
+  a turn of function answers, recorded once accepted.
+- The generations' retry rule is the layer's (decision 5), over the
+  shared classification (`Gcloud_runtime.failure_verdict`).
 - Numbers as `float`s in saved turns: an integer argument above 2^53 in
   a function call would change.

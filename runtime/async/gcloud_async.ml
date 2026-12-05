@@ -177,13 +177,14 @@ let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
 (* The runner's download: one attempt (a 401 renews a provider's token),
    then the callback with a 2xx response; the pipe closed (the transfer
    aborted if not over) once the callback's deferred is determined. *)
-let with_response_body ?timeout (client : Client.t) op f =
+let with_response_body ?timeout ?on_response (client : Client.t) op f =
   match prepare client op with
   | exception e -> Io.fail e
   | op ->
       Deferred.bind
         (runner_errors (fun () ->
-             R.Client.download ?timeout ~retry:R.no_retry client.runner op))
+             R.Client.download ?timeout ~retry:R.no_retry ?on_response
+               client.runner op))
         ~f:(fun (d : R.download) ->
           let read () =
             Deferred.bind (Pipe.read d.body) ~f:(function
@@ -221,6 +222,14 @@ module Runner = struct
 
   let sleep _ d = R.sleep d
   let now _ = R.now ()
+
+  let protect ~finally f =
+    Monitor.protect ~extract_exn:true
+      ~finally:(fun () ->
+        finally ();
+        return ())
+      f
+
   let with_response_body = with_response_body
 end
 

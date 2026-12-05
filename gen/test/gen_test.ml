@@ -461,7 +461,9 @@ module Sync = struct
     let status, headers, body = send op in
     { Gcloud_runtime.status; headers; body }
 
-  let with_response_body ?timeout:_ () op f =
+  let protect ~finally f = Fun.protect ~finally f
+
+  let with_response_body ?timeout:_ ?on_response:_ () op f =
     let status, headers, body = send op in
     let left = ref (Some body) in
     f status headers (fun () ->

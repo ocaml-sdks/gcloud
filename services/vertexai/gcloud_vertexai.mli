@@ -11,20 +11,42 @@
     a project and a location. Its requests go to the location's endpoint:
     [global] to [aiplatform.googleapis.com], the multi-regions [eu] and
     [us] to [aiplatform.{eu,us}.rep.googleapis.com], a region [L] to
-    [L-aiplatform.googleapis.com] (the runners do it for every request of
-    {!Api} naming a location: {!Gcloud_runtime.Endpoint.resolve}). Which
-    models a project may use where varies: in December 2026, the newest
-    Gemini models were served on [global], [eu] and [us] only, and the
-    embedding models on regions only (the guide's table).
+    [L-aiplatform.googleapis.com], also for a region the API's document
+    does not list yet (the runners do it for every request of {!Api}
+    naming a location: {!Gcloud_runtime.Endpoint.resolve}). Which models a
+    project may use where varies: in December 2026, the newest Gemini
+    models were served on [global], [eu] and [us] only, and the embedding
+    models on regions only (the guide's table).
 
-    {b Retries.} {!S.generate}, {!S.count_tokens} and the embeddings are
-    retried as idempotent requests (408, 429, 5xx, transport errors: with
-    the client's policy): they change nothing, and Gemini's [503
-    UNAVAILABLE] (overloaded) passes; a retried generation may be billed
-    twice. A stream is retried likewise until its first chunk has been
-    delivered, never after. A [403 PERMISSION_DENIED] is never retried
-    (projects whose billing account was just made a paid one get "Access
-    requires an eligible paid billing account" on some calls for a while).
+    {b Timeouts.} A generation ({!S.generate}, the streams, the
+    conversations' sends) waits at most [timeout] seconds (default 600,
+    whatever the client's timeout; [?timeout] on each function) for its
+    response: for {!S.generate} and a {!S.send}, the whole answer (Gemini
+    answers once it has generated it); for a stream, the response's
+    headers, then each read: the first chunk, then each next one, the
+    transfer failing when nothing has arrived for [timeout] seconds, also
+    while the consumer does not read (a consumer must ask for the next
+    chunk within [timeout]). There is no bound on a whole stream that
+    keeps moving. {!S.count_tokens} and the embeddings take the client's
+    timeout, or [?timeout]. A timeout fails with
+    [Other (Transport "timed out after ...")].
+
+    {b Retries.} A generation is sent again, with the client's policy
+    (its delays, the server's [Retry-After] or [RetryInfo], at most
+    [max_retries] times), only when the server answered that it did not do
+    the work: a rate limit ([429], a [403] whose reason is a rate limit's),
+    [503 UNAVAILABLE] (Gemini overloaded), [408]; for a stream, also an
+    error event of these codes before its first chunk. Never after a
+    transport error or a timeout, nor another [5xx] ([500], [502], [504]
+    [DEADLINE_EXCEEDED]): the request may have reached the model, and a
+    generation retried then could be generated, and billed, twice. A
+    stream is never retried once its first chunk has been delivered.
+    {!S.count_tokens} and the embeddings change nothing and are retried as
+    idempotent requests: transport errors, timeouts, [408], [429],
+    [5xx]. A [403 PERMISSION_DENIED] other than a rate limit is never
+    retried (projects whose billing account was just made a paid one get
+    "Access requires an eligible paid billing account" on some calls for a
+    while).
 
     {b History.} The generated decoder drops what it does not know (a new
     kind of part), and Gemini wants some parts sent back unchanged (a
@@ -57,7 +79,12 @@ val model :
     ([projects/P/locations/L/publishers/G/models/M]) gives all four (the
     optional arguments are then ignored), and [publishers/G/models/M] the
     publisher and the id. Raises [Invalid_argument] if an id is empty, has
-    a [/] or is [.] or [..]. *)
+    a [/] or is [.] or [..], or if the location is not [global], one of
+    the locations the API's document lists ([eu], [us], [europe-west1],
+    ...) or a region's name (letters, [-], letters, a number:
+    [L-aiplatform.googleapis.com], for regions opened since the document;
+    an unknown multi-region, [asia], is refused: its host would not follow
+    that pattern). *)
 
 val model_id : model -> string
 val location : model -> string
@@ -166,7 +193,9 @@ module Turn : sig
 end
 
 (** A conversation: a model, its settings, and the history, which a
-    {!S.send} extends. *)
+    {!S.send} extends. A [Chat.t] is mutable: use it from one domain at a
+    time (two sends at once are refused, from any fibre or domain; reading
+    the history while another domain sends is not safe). *)
 module Chat : sig
   type t
 
@@ -190,7 +219,10 @@ module Chat : sig
   val pending_calls : t -> Api.Function_call.t list
   (** The function calls of the last turn, if it is the model's: they
       await answers ({!S.send_with_functions} with no parts, or
-      {!S.send} of {!function_response}s). *)
+      {!S.send} of {!function_response}s). Answers computed by
+      {!S.send_with_functions} but not yet accepted by the server are kept
+      in the conversation, not in its {!history}: a conversation restored
+      from its history runs the handlers again. *)
 end
 
 (** {1 Embeddings} *)
@@ -224,7 +256,8 @@ module type RUNNER = sig
 
   val retry_policy : client -> Openapi_runner.Retry.t
   (** The client's ([Gcloud_lwt.Client.retry_policy] and the like), for
-      the streams' retries before their first chunk. *)
+      the generations' retries (sent once by
+      [Gcloud_runtime.RUNNER.with_response_body], retried by the layer). *)
 end
 
 module type S = sig
@@ -239,6 +272,7 @@ module type S = sig
     ?tools:Api.Tool.t list ->
     ?tool_config:Api.Tool_config.t ->
     ?safety:Api.Safety_setting.t list ->
+    ?timeout:float ->
     client ->
     model ->
     Api.Content.t list ->
@@ -247,7 +281,8 @@ module type S = sig
       conversation, with a system instruction, generation settings
       ([temperature], [maxOutputTokens], JSON mode: {!Gcloud_vertexai.json_config}, ...),
       tools and safety settings. A blocked prompt is a response
-      ({!Gcloud_vertexai.Response.blocked}), not an error. *)
+      ({!Gcloud_vertexai.Response.blocked}), not an error. [timeout]
+      (default 600 s) and retries: {!Gcloud_vertexai}'s introduction. *)
 
   val with_stream :
     ?system:string ->
@@ -255,6 +290,7 @@ module type S = sig
     ?tools:Api.Tool.t list ->
     ?tool_config:Api.Tool_config.t ->
     ?safety:Api.Safety_setting.t list ->
+    ?timeout:float ->
     client ->
     model ->
     Api.Content.t list ->
@@ -268,9 +304,13 @@ module type S = sig
       return), and if [f] fails or is cancelled. [next] fails with
       {!Gcloud_runtime.exception-Error}: [Api] for an error the stream
       ends with (an event with an [error] member, answered 200), [Other]
-      for a transfer broken off or an undecodable event; it must not be
-      called after [f]'s result is determined. Retried before the first
-      chunk ([f] is called once it has arrived), never after. *)
+      for a transfer broken off or timed out, an undecodable event, or an
+      event longer than 16 MiB; after a failure, every [next ()] fails
+      with the same exception. [next] must not be called after [f]'s
+      result is determined. [timeout] (default 600 s) bounds the wait for
+      each chunk, the consumer's time between two reads included. Retried
+      as {!generate} before the first chunk ([f] is called once it has
+      arrived), never after. *)
 
   val fold_stream :
     ?system:string ->
@@ -278,6 +318,7 @@ module type S = sig
     ?tools:Api.Tool.t list ->
     ?tool_config:Api.Tool_config.t ->
     ?safety:Api.Safety_setting.t list ->
+    ?timeout:float ->
     client ->
     model ->
     Api.Content.t list ->
@@ -289,30 +330,43 @@ module type S = sig
   val count_tokens :
     ?system:string ->
     ?tools:Api.Tool.t list ->
+    ?timeout:float ->
     client ->
     model ->
     Api.Content.t list ->
     Api.Count_tokens_response.t io
-  (** The tokens of a request ([total_tokens]; free, not billed). *)
+  (** The tokens of a request ([total_tokens]; free, not billed). Retried
+      as an idempotent request; [timeout]: the client's by default. *)
 
   (** {1 Conversations} *)
 
-  val send : client -> Chat.t -> Api.Part.t list -> Response.t io
+  val send :
+    ?timeout:float -> client -> Chat.t -> Api.Part.t list -> Response.t io
   (** [send client chat parts]: a user turn of [parts] and the model's
       answer, both added to the history once the answer has come, if it
-      has a content (not after a failure, nor for a blocked prompt). The
+      has a content (not after a failure, nor for a blocked prompt). A
+      turn of function answers ({!Gcloud_vertexai.function_response}) is added once the
+      server has accepted it, even if the model's reply has no content
+      (then the history ends with it, and the next turn follows it). The
       model's turn is kept as received. One send at a time per
-      conversation: another fails with [Invalid_argument]. *)
+      conversation: another fails with [Invalid_argument]; the
+      conversation is released however a send ends, failure or
+      cancellation. [timeout] and retries as {!generate}'s. *)
 
   val send_stream :
+    ?timeout:float ->
     client ->
     Chat.t ->
     Api.Part.t list ->
     ((unit -> Response.t option io) -> 'a io) ->
     'a io
-  (** {!send}, streamed as {!with_stream}: the turns are added once the
-      stream has been read to its end (the model's turn: the parts of
-      every chunk, as received, in order). *)
+  (** {!send}, streamed as {!with_stream}: the turns are added when [f]'s
+      result is determined (whatever ends [f]: a result, a failure, a
+      cancellation) if the answer was complete by then — a chunk with a
+      finish reason, or the stream's end, delivered — and [next] never
+      failed (the model's turn: the parts of every chunk received, as
+      received, in order). A consumer may stop at the finish reason; one
+      that stops before, or reads past a failure, adds nothing. *)
 
   type handler =
     Api.Function_call.t ->
@@ -325,6 +379,7 @@ module type S = sig
 
   val send_with_functions :
     ?max_rounds:int ->
+    ?timeout:float ->
     client ->
     Chat.t ->
     (string * handler) list ->
@@ -339,6 +394,22 @@ module type S = sig
       [parts], the pending calls of the history are answered first. The
       conversation is held throughout, handlers included: a {!send} of it
       meanwhile fails with [Invalid_argument].
+
+      Each answer is kept in the conversation as soon as its handler has
+      returned, until the server accepts the turn of answers (a 2xx
+      response): if the handler of a later call raises, or the request
+      carrying them fails (or either is cancelled), [send_with_functions
+      client chat handlers []] sends the answers kept and runs only the
+      handlers of the calls without one. A handler runs again for the same
+      call only if it did not return (it raised, or was cancelled while it
+      ran), or if the conversation was restored from its history; a
+      {!send} of other parts answered by the server drops the answers kept
+      (the calls then stay unanswered in the history). The turn of answers
+      is recorded once accepted, even if the model's reply has no parts (a
+      safety stop, [MAX_TOKENS] spent thinking): the response returned
+      then has no content and no calls ({!Gcloud_vertexai.Response.finish_reason}
+      says why), {!Gcloud_vertexai.Chat.pending_calls} is empty, and the
+      history ends with the answers. [timeout] applies to each request.
       Raises [Invalid_argument] if a function declared in the
       conversation's tools has no handler, or if there is nothing to
       send. *)
@@ -350,6 +421,7 @@ module type S = sig
     ?title:string ->
     ?dimensions:int ->
     ?auto_truncate:bool ->
+    ?timeout:float ->
     client ->
     model ->
     string ->
@@ -358,13 +430,15 @@ module type S = sig
       [gemini-embedding-001]; several texts: {!embed_texts}). [title]: a document's
       ([Retrieval_document]); [dimensions]: fewer values than the model's
       (truncated); [auto_truncate] (the model's default: [true]): [false]
-      makes a text too long an error. *)
+      makes a text too long an error. Retried as an idempotent request;
+      [timeout]: the client's by default. *)
 
   val embed_texts :
     ?task:task ->
     ?title:string ->
     ?dimensions:int ->
     ?auto_truncate:bool ->
+    ?timeout:float ->
     client ->
     model ->
     string list ->
@@ -376,7 +450,7 @@ module type S = sig
       two texts in one request too (December 2026), though Google
       documents one per request for it: how many a request may carry is
       the model's limit, not checked here. A prediction of another shape fails with
-      [Other (Unexpected _)]. *)
+      [Other (Unexpected _)]. Retried and timed as {!embed}. *)
 
   (** {1 The generated layer} *)
 

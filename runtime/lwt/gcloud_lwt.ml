@@ -179,13 +179,14 @@ let lowercase = List.map (fun (k, v) -> (String.lowercase_ascii k, v))
 (* The runner's download: one attempt (a 401 renews a provider's token),
    then the callback with a 2xx response; the transfer closed once the
    callback's promise is determined. *)
-let with_response_body ?timeout (client : Client.t) op f =
+let with_response_body ?timeout ?on_response (client : Client.t) op f =
   match prepare client op with
   | exception e -> Lwt.fail e
   | op ->
       Lwt.bind
         (runner_errors (fun () ->
-             R.Client.download ?timeout ~retry:R.no_retry client.runner op))
+             R.Client.download ?timeout ~retry:R.no_retry ?on_response
+               client.runner op))
         (fun (d : R.download) ->
           let read () = runner_errors (fun () -> Lwt_stream.get d.body) in
           Lwt.finalize
@@ -208,6 +209,12 @@ module Runner = struct
 
   let sleep _ d = R.sleep d
   let now _ = R.now ()
+
+  let protect ~finally f =
+    Lwt.finalize f (fun () ->
+        finally ();
+        Lwt.return_unit)
+
   let with_response_body = with_response_body
 end
 

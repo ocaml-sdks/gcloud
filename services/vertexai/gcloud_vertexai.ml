@@ -20,6 +20,20 @@ let check_id what s =
   if s = "" || String.contains s '/' || s = "." || s = ".." then
     invalid "%s %S is not an id" what s
 
+let empty_request = Api.Generate_content_request.make ()
+
+let model_name ~project m =
+  let project = Option.value ~default:project m.m_project in
+  check_id "project" project;
+  Printf.sprintf "projects/%s/locations/%s/publishers/%s/models/%s" project
+    m.m_location m.m_publisher m.m_id
+
+let endpoint m =
+  let op =
+    M.generate_content ~model:(model_name ~project:"p" m) ~body:empty_request ()
+  in
+  Option.value ~default:"" (G.Endpoint.resolve op).base_url
+
 let model ?project ?(location = "global") ?(publisher = "google") id =
   let m =
     match String.split_on_char '/' id with
@@ -44,24 +58,19 @@ let model ?project ?(location = "global") ?(publisher = "google") id =
   check_id "location" m.m_location;
   check_id "publisher" m.m_publisher;
   check_id "model" m.m_id;
+  (* A location with an endpoint (Gcloud_runtime.Endpoint.resolve: listed,
+     or a region's name), refused here rather than at the first call. *)
+  (match endpoint m with
+  | _ -> ()
+  | exception Invalid_argument _ ->
+      invalid
+        "location %S: not global, a location the API lists (eu, us, \
+         europe-west1, ...), nor a region's name (L-aiplatform.googleapis.com)"
+        m.m_location);
   m
 
 let model_id m = m.m_id
 let location m = m.m_location
-
-let model_name ~project m =
-  let project = Option.value ~default:project m.m_project in
-  check_id "project" project;
-  Printf.sprintf "projects/%s/locations/%s/publishers/%s/models/%s" project
-    m.m_location m.m_publisher m.m_id
-
-let empty_request = Api.Generate_content_request.make ()
-
-let endpoint m =
-  let op =
-    M.generate_content ~model:(model_name ~project:"p" m) ~body:empty_request ()
-  in
-  Option.value ~default:"" (G.Endpoint.resolve op).base_url
 
 (* Requests *)
 
@@ -229,7 +238,10 @@ module Chat = struct
     c_model : model;
     c_settings : settings;
     mutable c_history : Turn.t list;  (** Newest first. *)
-    mutable c_busy : bool;
+    c_busy : bool Atomic.t;
+    mutable c_answers : (Turn.t * Api.Part.t list) option;
+        (** The answers computed for the first calls of a model's turn (the
+            history's head, physically), not yet accepted by the server. *)
   }
 
   let create ?system ?config ?tools ?tool_config ?safety ?(history = []) m =
@@ -237,7 +249,8 @@ module Chat = struct
       c_model = m;
       c_settings = settings ?system ?config ?tools ?tool_config ?safety ();
       c_history = List.rev history;
-      c_busy = false;
+      c_busy = Atomic.make false;
+      c_answers = None;
     }
 
   let history c = List.rev c.c_history
@@ -329,6 +342,7 @@ module type S = sig
     ?tools:Api.Tool.t list ->
     ?tool_config:Api.Tool_config.t ->
     ?safety:Api.Safety_setting.t list ->
+    ?timeout:float ->
     client ->
     model ->
     Api.Content.t list ->
@@ -340,6 +354,7 @@ module type S = sig
     ?tools:Api.Tool.t list ->
     ?tool_config:Api.Tool_config.t ->
     ?safety:Api.Safety_setting.t list ->
+    ?timeout:float ->
     client ->
     model ->
     Api.Content.t list ->
@@ -352,6 +367,7 @@ module type S = sig
     ?tools:Api.Tool.t list ->
     ?tool_config:Api.Tool_config.t ->
     ?safety:Api.Safety_setting.t list ->
+    ?timeout:float ->
     client ->
     model ->
     Api.Content.t list ->
@@ -362,14 +378,17 @@ module type S = sig
   val count_tokens :
     ?system:string ->
     ?tools:Api.Tool.t list ->
+    ?timeout:float ->
     client ->
     model ->
     Api.Content.t list ->
     Api.Count_tokens_response.t io
 
-  val send : client -> Chat.t -> Api.Part.t list -> Response.t io
+  val send :
+    ?timeout:float -> client -> Chat.t -> Api.Part.t list -> Response.t io
 
   val send_stream :
+    ?timeout:float ->
     client ->
     Chat.t ->
     Api.Part.t list ->
@@ -380,6 +399,7 @@ module type S = sig
 
   val send_with_functions :
     ?max_rounds:int ->
+    ?timeout:float ->
     client ->
     Chat.t ->
     (string * handler) list ->
@@ -391,6 +411,7 @@ module type S = sig
     ?title:string ->
     ?dimensions:int ->
     ?auto_truncate:bool ->
+    ?timeout:float ->
     client ->
     model ->
     string ->
@@ -401,6 +422,7 @@ module type S = sig
     ?title:string ->
     ?dimensions:int ->
     ?auto_truncate:bool ->
+    ?timeout:float ->
     client ->
     model ->
     string list ->
@@ -448,35 +470,46 @@ let raw_parts j =
       | None -> (None, []))
   | _ -> (None, [])
 
-(* Bytes of a stream without the end of an event before it fails: no event
-   of Gemini's comes near (a chunk is a few KiB; an image's, some MiB). *)
-let max_event_bytes = 64 * 1024 * 1024
+(* Bytes of a stream after the end of its last event (what the parser
+   holds) before it fails: no event of Gemini's comes near (a chunk is a few
+   KiB; an image's, some MiB). *)
+let max_event_bytes = 16 * 1024 * 1024
 
-(* Whether a failure is retried (as Gcloud_media's: the API's rules, for an
-   idempotent request): no response, or 408, 429, 5xx; never a 403 but a
-   rate limit's. *)
-let retryable_status status =
-  G.classify ~now:0. ~status ~headers:[] "" <> Openapi_runner.Retry.Fail
+exception Event_too_long
 
-let retryable = function
-  | G.Error
-      (G.Other (Openapi_runner.Transport _ | Openapi_runner.Rate_limited _)) ->
-      true
-  | G.Error (G.Api ({ code; _ } as a)) ->
-      retryable_status code || G.rate_limited_403 a
+(* A generation's default timeout, per attempt: the wait for the response
+   (a non-streamed generation's whole), then for each read of a stream. *)
+let generation_timeout = 600.
+
+let has_function_responses parts =
+  List.exists
+    (fun (p : Api.Part.t) ->
+      match p.data with Some (Function_response _) -> true | _ -> false)
+    parts
+
+(* The HTTP status of a failure, if it is one. *)
+let status_of = function
+  | G.Error (G.Api { code; _ }) -> Some code
   | G.Error
       (G.Other
          ( Openapi_runner.Status { status; _ }
          | Openapi_runner.Unexpected { status; _ }
          | Openapi_runner.Api { status; _ } )) ->
-      status >= 400 && retryable_status status
-  | _ -> false
-
-let retry_after = function
-  | G.Error (G.Api a) -> G.Details.retry_delay a
-  | G.Error (G.Other (Openapi_runner.Rate_limited { retry_after; _ })) ->
-      retry_after
+      Some status
   | _ -> None
+
+(* Whether a generation that failed before anything was delivered is sent
+   again, and after what delay: only when the server said it did not do
+   the work (a rate limit: 429, a rate limit's 403; 503 UNAVAILABLE; 408),
+   never after a transport error or a timeout, nor another 5xx: the
+   request may have reached the model, and a generation is billed. The
+   delay as the client's rules give it (Retry-After, RetryInfo). *)
+let not_performed ~now ~headers e =
+  match G.failure_verdict ~now ~headers e with
+  | Rate_limit { delay; _ } | Retry { delay; safe = true } -> Some delay
+  | Retry { delay; safe = false } -> (
+      match status_of e with Some (408 | 503) -> Some delay | _ -> None)
+  | Fail -> None
 
 module Make (R : RUNNER) = struct
   type 'a io = 'a R.io
@@ -500,35 +533,119 @@ module Make (R : RUNNER) = struct
   let with_json body (op : _ G.op) =
     { op with G.body = Some (G.Json_body (Jsont.json, body)) }
 
+  (* A generation's request: [f delivered status headers read] with its
+     response, sent again (not_performed) while it fails before [f] sets
+     [delivered]. *)
+  let generation ?(timeout = generation_timeout) client op f =
+    let policy = R.retry_policy client in
+    let rec attempt n =
+      let delivered = ref false and failed = ref [] in
+      let on_response ~status ~headers =
+        failed := if status >= 400 then headers else []
+      in
+      R.catch
+        (fun () ->
+          R.with_response_body ~timeout ~on_response client op (f delivered))
+        (fun e ->
+          if !delivered then R.fail e
+          else
+            match not_performed ~now:(R.now client) ~headers:!failed e with
+            | None -> R.fail e
+            | Some retry_after -> (
+                match
+                  Openapi_runner.Retry.delay policy ~attempt:n ~retry_after
+                with
+                | Some d ->
+                    let* () = R.sleep client d in
+                    attempt (n + 1)
+                | None -> R.fail e))
+    in
+    attempt 1
+
   (* Generation, the turns as JSON: the response as received and decoded. *)
-  let generate_raw client s m turns =
+  let generate_raw ?timeout client s m turns =
     let* name = resolve client m in
     let* body = guard (fun () -> request_json s turns) in
     let op =
       with_json body (M.generate_content ~model:name ~body:empty_request ())
     in
-    let* j =
-      R.run ~idempotent:true client { op with G.response = G.Json Jsont.json }
+    let* text =
+      generation ?timeout client op (fun _ _ _ read ->
+          let b = Buffer.create 4096 in
+          let rec loop () =
+            let* c = read () in
+            match c with
+            | None -> R.return (Buffer.contents b)
+            | Some c ->
+                Buffer.add_string b c;
+                loop ()
+          in
+          loop ())
     in
-    match decode_response j with Ok r -> R.return r | Error e -> R.fail e
+    match G.decode_json Jsont.json text with
+    | Error m -> R.fail (unexpected m)
+    | Ok j -> (
+        match decode_response j with Ok r -> R.return r | Error e -> R.fail e)
 
-  let generate ?system ?config ?tools ?tool_config ?safety client m contents =
+  let generate ?system ?config ?tools ?tool_config ?safety ?timeout client m
+      contents =
     let s = settings ?system ?config ?tools ?tool_config ?safety () in
     let* turns = guard (fun () -> List.map Turn.of_content contents) in
-    let* _, r = generate_raw client s m turns in
+    let* _, r = generate_raw ?timeout client s m turns in
     R.return r
 
   (* The events of an SSE body, as received and decoded: [next ()], [None]
-     at its end. *)
+     at its end; after a failure, every [next ()] fails with it. *)
   let events read =
-    let p = Openapi_runtime.Sse.parser () in
+    let module Sse = Openapi_runtime.Sse in
+    let p = Sse.parser () in
+    (* Each event, and whether the body ended in it (no blank line). *)
     let queue = Queue.create () in
-    let finished = ref false and since_event = ref 0 in
+    let finished = ref false and failure = ref None in
+    (* The bytes fed since the end of the last event: fed a line at a time,
+       an event ends with a part, so that this is what the parser holds,
+       and the cap is checked before it grows. *)
+    let pending = ref 0 in
+    let feed_part s a b =
+      if !pending + (b - a) > max_event_bytes then raise Event_too_long;
+      match
+        Sse.feed p
+          (if a = 0 && b = String.length s then s else String.sub s a (b - a))
+      with
+      | [] -> pending := !pending + (b - a)
+      | l ->
+          pending := 0;
+          List.iter (fun e -> Queue.add (e, false) queue) l
+    in
+    let feed s =
+      let n = String.length s in
+      let rec go start i =
+        if i >= n then (if start < n then feed_part s start n)
+        else
+          match s.[i] with
+          | '\n' ->
+              feed_part s start (i + 1);
+              go (i + 1) (i + 1)
+          | '\r' when i + 1 < n && s.[i + 1] = '\n' ->
+              feed_part s start (i + 2);
+              go (i + 2) (i + 2)
+          | '\r' ->
+              feed_part s start (i + 1);
+              go (i + 1) (i + 1)
+          | _ -> go start (i + 1)
+      in
+      go 0 0
+    in
     let rec next () =
       match Queue.take_opt queue with
-      | Some (e : Openapi_runtime.Sse.event) -> (
+      | Some ((e : Sse.event), unterminated) -> (
           match G.decode_json Jsont.json e.data with
-          | Error m -> R.fail (unexpected ("an event of the stream: " ^ m))
+          | Error m ->
+              R.fail
+                (unexpected
+                   (if unterminated then
+                      "the stream ended in the middle of an event: " ^ m
+                    else "an event of the stream: " ^ m))
           | Ok j -> (
               match decode_response j with
               | Ok r -> R.return (Some r)
@@ -539,31 +656,29 @@ module Make (R : RUNNER) = struct
           match chunk with
           | None ->
               finished := true;
-              List.iter
-                (fun e -> Queue.add e queue)
-                (Openapi_runtime.Sse.finish p);
+              List.iter (fun e -> Queue.add (e, true) queue) (Sse.finish p);
               next ()
           | Some s -> (
-              match Openapi_runtime.Sse.feed p s with
-              | [] ->
-                  since_event := !since_event + String.length s;
-                  if !since_event > max_event_bytes then
-                    R.fail
-                      (unexpected
-                         (Printf.sprintf
-                            "an event of the stream longer than %d bytes"
-                            max_event_bytes))
-                  else next ()
-              | l ->
-                  since_event := 0;
-                  List.iter (fun e -> Queue.add e queue) l;
-                  next ()))
+              match feed s with
+              | () -> next ()
+              | exception Event_too_long ->
+                  R.fail
+                    (unexpected
+                       (Printf.sprintf
+                          "an event of the stream longer than %d bytes"
+                          max_event_bytes))))
     in
-    next
+    fun () ->
+      match !failure with
+      | Some e -> R.fail e
+      | None ->
+          R.catch next (fun e ->
+              failure := Some e;
+              R.fail e)
 
   (* A stream: [f next] once its first event has arrived, after retries
      before it (none once [f] is called). *)
-  let stream_raw client s m turns f =
+  let stream_raw ?timeout client s m turns f =
     let* name = resolve client m in
     let* body = guard (fun () -> request_json s turns) in
     let op =
@@ -571,50 +686,32 @@ module Make (R : RUNNER) = struct
         (M.stream_generate_content ~model:name ~body:empty_request ())
     in
     let op = { op with G.query = op.G.query @ [ ("alt", "sse") ] } in
-    let policy = R.retry_policy client in
-    let rec attempt n =
-      let delivered = ref false in
-      R.catch
-        (fun () ->
-          R.with_response_body client op (fun _status _headers read ->
-              let next = events read in
-              let* first = next () in
-              delivered := true;
-              let first = ref (Some first) in
-              f (fun () ->
-                  match !first with
-                  | Some e ->
-                      first := None;
-                      R.return e
-                  | None -> next ())))
-        (fun e ->
-          if (not !delivered) && retryable e then
-            match
-              Openapi_runner.Retry.delay policy ~attempt:n
-                ~retry_after:(retry_after e)
-            with
-            | Some d ->
-                let* () = R.sleep client d in
-                attempt (n + 1)
-            | None -> R.fail e
-          else R.fail e)
-    in
-    attempt 1
+    generation ?timeout client op (fun delivered _status _headers read ->
+        let next = events read in
+        let* first = next () in
+        delivered := true;
+        let first = ref (Some first) in
+        f (fun () ->
+            match !first with
+            | Some e ->
+                first := None;
+                R.return e
+            | None -> next ()))
 
   let decoded next () =
     let* e = next () in
     R.return (Option.map snd e)
 
-  let with_stream ?system ?config ?tools ?tool_config ?safety client m contents
-      f =
+  let with_stream ?system ?config ?tools ?tool_config ?safety ?timeout client m
+      contents f =
     let s = settings ?system ?config ?tools ?tool_config ?safety () in
     let* turns = guard (fun () -> List.map Turn.of_content contents) in
-    stream_raw client s m turns (fun next -> f (decoded next))
+    stream_raw ?timeout client s m turns (fun next -> f (decoded next))
 
-  let fold_stream ?system ?config ?tools ?tool_config ?safety client m contents
-      f acc =
-    with_stream ?system ?config ?tools ?tool_config ?safety client m contents
-      (fun next ->
+  let fold_stream ?system ?config ?tools ?tool_config ?safety ?timeout client m
+      contents f acc =
+    with_stream ?system ?config ?tools ?tool_config ?safety ?timeout client m
+      contents (fun next ->
         let rec go acc =
           let* e = next () in
           match e with
@@ -625,7 +722,7 @@ module Make (R : RUNNER) = struct
         in
         go acc)
 
-  let count_tokens ?system ?(tools = []) client m contents =
+  let count_tokens ?system ?(tools = []) ?timeout client m contents =
     let* name = resolve client m in
     let body =
       Api.Count_tokens_request.make ~contents
@@ -633,25 +730,18 @@ module Make (R : RUNNER) = struct
           (Option.map (fun t -> Api.Content.make ~parts:[ text t ] ()) system)
         ~tools ()
     in
-    R.run ~idempotent:true client (M.count_tokens ~endpoint:name ~body ())
+    R.run ?timeout ~idempotent:true client
+      (M.count_tokens ~endpoint:name ~body ())
 
   (* Conversations *)
 
-  (* One send at a time; the busy mark cleared whatever happens. *)
+  (* One send at a time (the mark taken atomically); the mark released
+     however the send ends, cancellation included. *)
   let exclusive (c : Chat.t) f =
-    if c.c_busy then
+    if not (Atomic.compare_and_set c.c_busy false true) then
       R.fail
         (Invalid_argument "Gcloud_vertexai: a send of this chat is running")
-    else (
-      c.c_busy <- true;
-      R.catch
-        (fun () ->
-          let* v = f () in
-          c.c_busy <- false;
-          R.return v)
-        (fun e ->
-          c.c_busy <- false;
-          R.fail e))
+    else R.protect ~finally:(fun () -> Atomic.set c.c_busy false) f
 
   let model_turn content parts =
     match (content, parts) with
@@ -665,41 +755,65 @@ module Make (R : RUNNER) = struct
                ("parts", Jsont.Json.list parts);
              ])
 
+  (* An exchange the server answered: the user's turn and the model's, or
+     the user's alone if it carries function answers (they were accepted:
+     sending them again would answer the calls twice); else nothing. *)
+  let record (c : Chat.t) parts u model =
+    match model with
+    | Some t ->
+        c.c_history <- t :: u :: c.c_history;
+        c.c_answers <- None
+    | None when has_function_responses parts ->
+        c.c_history <- u :: c.c_history;
+        c.c_answers <- None
+    | None -> ()
+
   (* A send, the chat's mark already taken. *)
-  let send_held client (c : Chat.t) parts =
+  let send_held ?timeout client (c : Chat.t) parts =
     let* u = guard (fun () -> Turn.user parts) in
     let* j, r =
-      generate_raw client c.c_settings c.c_model (List.rev (u :: c.c_history))
+      generate_raw ?timeout client c.c_settings c.c_model
+        (List.rev (u :: c.c_history))
     in
-    let content, parts = raw_parts j in
-    (match model_turn content parts with
-    | Some t -> c.c_history <- t :: u :: c.c_history
-    | None -> ());
+    let content, raw = raw_parts j in
+    record c parts u (model_turn content raw);
     R.return r
 
-  let send client c parts = exclusive c (fun () -> send_held client c parts)
+  let send ?timeout client c parts =
+    exclusive c (fun () -> send_held ?timeout client c parts)
 
-  let send_stream client (c : Chat.t) parts f =
+  (* The turns are recorded when [f]'s result is determined (however: a
+     result, a failure, a cancellation), if the stream was complete (a
+     chunk with a finish reason, or the end, delivered) and no failure was
+     seen. *)
+  let send_stream ?timeout client (c : Chat.t) parts f =
     exclusive c (fun () ->
         let* u = guard (fun () -> Turn.user parts) in
-        let received = ref [] and recorded = ref false in
-        stream_raw client c.c_settings c.c_model
+        let received = ref [] and complete = ref false and failed = ref false in
+        let finally () =
+          if !complete && not !failed then
+            record c parts u (model_turn None (List.rev !received))
+        in
+        stream_raw ?timeout client c.c_settings c.c_model
           (List.rev (u :: c.c_history))
           (fun next ->
-            f (fun () ->
-                let* e = next () in
-                match e with
-                | Some (j, r) ->
-                    received := List.rev_append (snd (raw_parts j)) !received;
-                    R.return (Some r)
-                | None ->
-                    (* The end: the turn is complete. *)
-                    if not !recorded then (
-                      recorded := true;
-                      match model_turn None (List.rev !received) with
-                      | Some t -> c.c_history <- t :: u :: c.c_history
-                      | None -> ());
-                    R.return None)))
+            R.protect ~finally (fun () ->
+                f (fun () ->
+                    let* e =
+                      R.catch next (fun e ->
+                          failed := true;
+                          R.fail e)
+                    in
+                    match e with
+                    | Some (j, r) ->
+                        received :=
+                          List.rev_append (snd (raw_parts j)) !received;
+                        if Response.finish_reason r <> None then
+                          complete := true;
+                        R.return (Some r)
+                    | None ->
+                        complete := true;
+                        R.return None))))
 
   type handler = Api.Function_call.t -> (Jsont.json SMap.t, string) result io
 
@@ -711,28 +825,44 @@ module Make (R : RUNNER) = struct
           t.function_declarations)
       c.c_settings.tools
 
-  let answer handlers calls =
+  let answer_one handlers (call : Api.Function_call.t) =
+    let* result =
+      match List.assoc_opt call.name handlers with
+      | Some h -> h call
+      | None -> R.return (Error ("unknown function: " ^ call.name))
+    in
+    let response =
+      match result with
+      | Ok r -> r
+      | Error m -> SMap.singleton "error" (Jsont.Json.string m)
+    in
+    R.return (function_response ?id:call.id ~name:call.name response)
+
+  let rec drop n l =
+    match l with _ :: rest when n > 0 -> drop (n - 1) rest | _ -> l
+
+  (* The answers to the calls of the history's last turn, in order: those
+     an earlier attempt computed (kept in the chat), then the handlers' of
+     the others, each kept as soon as it is computed; sent in one turn. *)
+  let answer_pending ?timeout client (c : Chat.t) handlers =
+    let head = List.hd c.c_history in
+    let calls = Chat.pending_calls c in
+    let kept =
+      match c.c_answers with Some (t, l) when t == head -> l | _ -> []
+    in
     let rec go acc = function
       | [] -> R.return (List.rev acc)
-      | (call : Api.Function_call.t) :: rest ->
-          let* result =
-            match List.assoc_opt call.name handlers with
-            | Some h -> h call
-            | None -> R.return (Error ("unknown function: " ^ call.name))
-          in
-          let response =
-            match result with
-            | Ok r -> r
-            | Error m -> SMap.singleton "error" (Jsont.Json.string m)
-          in
-          go
-            (function_response ?id:call.id ~name:call.name response :: acc)
-            rest
+      | call :: rest ->
+          let* a = answer_one handlers call in
+          let acc = a :: acc in
+          c.c_answers <- Some (head, List.rev acc);
+          go acc rest
     in
-    go [] calls
+    let* answers = go (List.rev kept) (drop (List.length kept) calls) in
+    send_held ?timeout client c answers
 
-  let send_with_functions ?(max_rounds = 10) client (c : Chat.t) handlers parts
-      =
+  let send_with_functions ?(max_rounds = 10) ?timeout client (c : Chat.t)
+      handlers parts =
     match
       List.filter (fun n -> not (List.mem_assoc n handlers)) (declared c)
     with
@@ -747,14 +877,14 @@ module Make (R : RUNNER) = struct
             let rec rounds n (r : Response.t) =
               match Response.function_calls r with
               | [] -> R.return r
-              | _ when n >= max_rounds -> R.return r
-              | calls ->
-                  let* parts = answer handlers calls in
-                  let* r = send_held client c parts in
+              | _ when n >= max_rounds || Chat.pending_calls c = [] ->
+                  R.return r
+              | _ ->
+                  let* r = answer_pending ?timeout client c handlers in
                   rounds (n + 1) r
             in
             if parts <> [] then
-              let* r = send_held client c parts in
+              let* r = send_held ?timeout client c parts in
               rounds 0 r
             else
               match Chat.pending_calls c with
@@ -762,14 +892,13 @@ module Make (R : RUNNER) = struct
                   R.fail
                     (Invalid_argument
                        "Gcloud_vertexai.send_with_functions: nothing to send")
-              | calls ->
-                  let* parts = answer handlers calls in
-                  let* r = send_held client c parts in
+              | _ ->
+                  let* r = answer_pending ?timeout client c handlers in
                   rounds 1 r)
 
   (* Embeddings *)
 
-  let embed ?task ?title ?dimensions ?auto_truncate client m s =
+  let embed ?task ?title ?dimensions ?auto_truncate ?timeout client m s =
     let* name = resolve client m in
     let body =
       Api.Embed_content_request.make
@@ -786,7 +915,8 @@ module Make (R : RUNNER) = struct
         ()
     in
     let* (r : Api.Embed_content_response.t) =
-      R.run ~idempotent:true client (M.embed_content ~model:name ~body ())
+      R.run ?timeout ~idempotent:true client
+        (M.embed_content ~model:name ~body ())
     in
     R.return
       {
@@ -801,7 +931,8 @@ module Make (R : RUNNER) = struct
             r.usage_metadata;
       }
 
-  let embed_texts ?task ?title ?dimensions ?auto_truncate client m texts =
+  let embed_texts ?task ?title ?dimensions ?auto_truncate ?timeout client m
+      texts =
     let* name = resolve client m in
     let opt n f = function None -> [] | Some v -> [ (n, f v) ] in
     let instance s =
@@ -823,7 +954,7 @@ module Make (R : RUNNER) = struct
         ()
     in
     let* (r : Api.Predict_response.t) =
-      R.run ~idempotent:true client (M.predict ~endpoint:name ~body ())
+      R.run ?timeout ~idempotent:true client (M.predict ~endpoint:name ~body ())
     in
     let rec decode acc = function
       | [] -> R.return (List.rev acc)

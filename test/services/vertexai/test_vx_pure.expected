@@ -4,13 +4,37 @@ whole: Hello|, world|!
 == the last chunk
 finish STOP, usage 8
 == retries and release
-transport, 503, then the stream: Hello|, world|!; attempts 3, released 1, slept 2 times
+429, 503, then the stream: Hello|, world|!; attempts 3, released 1, slept 2 times
+a 408, then the stream: Hello|, world|!; attempts 2, released 1, slept 1 times
 a 403: HTTP 403 PERMISSION_DENIED: m; attempts 1, released 0, slept 0 times
-three transport errors (2 retries): transport error: reset by peer; attempts 3, released 0, slept 2 times
-broken before the first chunk: Hello|, world|!; attempts 2, released 2, slept 1 times
+three 503s (2 retries): HTTP 503 UNAVAILABLE: m; attempts 3, released 0, slept 2 times
+a transport error: transport error: reset by peer; attempts 1, released 0, slept 0 times
+a timeout: transport error: timed out after 0.5s; attempts 1, released 0, slept 0 times
+a 500: HTTP 500 INTERNAL: m; attempts 1, released 0, slept 0 times
+a 504: HTTP 504 DEADLINE_EXCEEDED: m; attempts 1, released 0, slept 0 times
+broken before the first chunk: transport error: reset by peer; attempts 1, released 1, slept 0 times
 broken after a chunk: transport error: reset by peer; attempts 1, released 1, slept 0 times
   delivered before: a
 the consumer raising: Stdlib.Exit; attempts 1, released 1, slept 0 times
 the consumer stopping: Hello; attempts 1, released 1, slept 0 times
 == an event without end
-refused: HTTP 200, unexpected response: an event of the stream longer than 67108864 bytes; attempts 1, released 1, slept 0 times
+refused: HTTP 200, unexpected response: an event of the stream longer than 16777216 bytes; attempts 1, released 1, slept 0 times
+== review 5
+reading on after an error event: a / HTTP 503 UNAVAILABLE: overloaded / HTTP 503 UNAVAILABLE: overloaded / HTTP 503 UNAVAILABLE: overloaded
+the body ending in its first event: HTTP 200, unexpected response: the stream ended in the middle of an event: Unclosed string; attempts 1, released 1, slept 0 times
+an event, then 17 MiB without end in the same reads: HTTP 200, unexpected response: an event of the stream longer than 16777216 bytes; attempts 1, released 1, slept 0 times
+a 503 with Retry-After: 0.25: Hello|, world|!; attempts 2, released 1, slept 1 times
+  slept 0.25
+a 429 with RetryInfo 0.125s: Hello|, world|!; attempts 2, released 1, slept 1 times
+  slept 0.125
+a 503 event first: Hello|, world|!; attempts 2, released 2, slept 1 times
+a 500 event first: HTTP 500 INTERNAL: m; attempts 1, released 1, slept 0 times
+  503, Retry-After 2: retry (safe false, delay 2)
+  503: retry (safe false, delay -)
+  429, RetryInfo: rate limit (delay 0.125)
+  403: fail
+  403, rateLimitExceeded: rate limit (delay -)
+  400: fail
+  transport: retry (safe false, delay -)
+  a 2xx not decoded: fail
+  Invalid_argument: fail

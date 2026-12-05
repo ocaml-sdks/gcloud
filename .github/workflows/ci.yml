@@ -48,12 +48,13 @@ jobs:
       # against doc/examples.
       - run: opam exec -- dune test
       - run: opam exec -- dune build @fmt
-      # api/, the API packages' stanzas and opam files must be what
-      # gen/gen-api.sh produces from gen/spec/ and gen/annotations/.
+      # api/, the subsets' libraries (gen/subsets), the API packages'
+      # stanzas and opam files must be what gen/gen-api.sh produces from
+      # gen/spec/ and gen/annotations/.
       - run: |
           opam exec -- ./gen/gen-api.sh
-          git diff --stat --exit-code -- api dune-project '*.opam'
-          test -z "$(git status --porcelain -- api dune-project '*.opam')"
+          git diff --stat --exit-code -- api services/vertexai/api dune-project '*.opam'
+          test -z "$(git status --porcelain -- api services/vertexai/api dune-project '*.opam')"
       # The API documentation, with no odoc warning. With openapi-gen as a
       # vendored checkout (at the same commit): references to Openapi_runtime
       # do not resolve against the installed package, which has no odoc

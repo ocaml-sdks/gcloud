@@ -1,7 +1,9 @@
 #!/bin/sh
 # gen/update-spec.sh [REV]: update gen/spec/ to the Discovery documents of
 # googleapis/discovery-artifact-manager at REV (a commit, default: the
-# latest on master), for the API versions in gen/apis, regenerate api/, and
+# latest on master), for the API versions in gen/apis and gen/subsets (the
+# latter pruned to their methods, gen/prune.py), regenerate api/ and the
+# subsets' directories, and
 # print what changed in the interfaces: per API version, the schemas whose
 # module was renamed (dev/tools/names_diff.py) and the files of api/
 # changed. Review the changes with git diff, then commit gen/spec, api/,
@@ -25,12 +27,20 @@ names() { # names DIR SPEC: the schema module names of SPEC into DIR
   "$GEN" --pages gen/pages.json --annotations gen/annotations --names "$1/$b.names" "$2" "$CMP/out" x x > /dev/null
   rm -rf "$CMP/out" && mkdir "$CMP/out"
 }
-grep -v '^#' gen/apis | while read -r name version; do
+# gen/apis, then gen/subsets (NAME VERSION ... and a mark).
+{ grep -v '^#' gen/apis; grep -v '^#' gen/subsets | awk 'NF { print $1, $2, "subset" }'; } | while read -r name version subset; do
   [ -n "$name" ] || continue
   f="gen/spec/$name.$version.json"
   if [ -f "$f" ]; then cp "$f" "$CMP/old/"; names "$CMP/gen_old" "$f"; fi
   curl -sfL "https://raw.githubusercontent.com/$REPO/$SHA/discoveries/$name.$version.json" -o "$f.new" \
     || { echo "cannot fetch $name.$version" >&2; rm -f "$f.new"; exit 1; }
+  if [ -n "$subset" ]; then
+    # INTERIM, until gcloud-gen generates subsets (--methods): the one
+    # place to switch (dev/notes/services-vertexai.md).
+    python3 -I gen/prune.py "$f.new" "gen/methods/$name.$version" > "$f.pruned" \
+      || { rm -f "$f.new" "$f.pruned"; exit 1; }
+    mv "$f.pruned" "$f.new"
+  fi
   mv "$f.new" "$f"
   if [ -f "$CMP/old/$name.$version.json" ]; then cp "$f" "$CMP/new/"; names "$CMP/gen_new" "$f"; fi
 done
@@ -38,4 +48,4 @@ echo "$REPO@$SHA ($DATE)" > gen/spec/VERSION
 ./gen/gen-api.sh
 python3 -I dev/tools/names_diff.py "$CMP"
 # Interfaces (.mli) changed, added or removed, per API version.
-git status --porcelain --untracked-files=all -- api | awk '$2 ~ /\.mli$/ { split($2, p, "/"); n[p[2] ":" p[3]]++ } END { for (k in n) print k ": " n[k] " interfaces changed" }' | sort
+git status --porcelain --untracked-files=all -- api $(grep -v '^#' gen/subsets | awk 'NF { print $3 }') | awk '$2 ~ /\.mli$/ { split($2, p, "/"); n[p[2] ":" p[3]]++ } END { for (k in n) print k ": " n[k] " interfaces changed" }' | sort

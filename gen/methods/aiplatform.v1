@@ -1,0 +1,15 @@
+# The methods of aiplatform:v1 generated for gcloud-services.vertexai
+# (Gcloud_vertexai.Api; gen/subsets): publisher models (Gemini), with and
+# without a project (Vertex AI's API keys), and the model's description.
+aiplatform.projects.locations.publishers.models.generateContent
+aiplatform.projects.locations.publishers.models.streamGenerateContent
+aiplatform.projects.locations.publishers.models.countTokens
+aiplatform.projects.locations.publishers.models.computeTokens
+aiplatform.projects.locations.publishers.models.embedContent
+aiplatform.projects.locations.publishers.models.predict
+aiplatform.publishers.models.generateContent
+aiplatform.publishers.models.streamGenerateContent
+aiplatform.publishers.models.countTokens
+aiplatform.publishers.models.computeTokens
+aiplatform.publishers.models.predict
+aiplatform.publishers.models.get

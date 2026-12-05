@@ -80,5 +80,54 @@ let () =
         (List.length reqs)
         (List.exists
            (fun (r : Fake_api.request) -> has r.body "from another fibre")
-           reqs));
+           reqs);
+      (* Review 5, cancellation audit: the writer's switch failed while a
+         write is in flight; a flush from outside then returns (the
+         write's fibre settled its batch when cancelled) instead of waiting
+         for good. Bounded: the answer held until the client closes the
+         connection (at most 5 s), the flush given 1 s. *)
+      print_endline "== Eio: the writer's switch failed during a write";
+      Fake_api.clear server;
+      Fake_api.set_streaming server (fun _ ->
+          Some
+            ( 200,
+              [ ("Content-Type", "application/json") ],
+              [ Fake_api.Until_closed (Fake_api.gate ()); Fake_api.Data "{}" ]
+            ));
+      let dropped = ref 0 in
+      let on_error = function
+        | Gcloud_logging.Dropped { entries } -> dropped := !dropped + entries
+        | _ -> ()
+      in
+      let w = ref None in
+      (try
+         Eio.Switch.run (fun sw ->
+             let wr =
+               Gcloud_logging_eio.writer
+                 ~config:{ Gcloud_logging.Batch.default with delay = 0. }
+                 ~on_error
+                 (Gcloud_logging_eio.v ~project:"p" c)
+                 sw
+             in
+             w := Some wr;
+             Gcloud_logging_eio.add wr (Gcloud_logging.Entry.text "held");
+             let rec wait n =
+               if Fake_api.requests server = [] && n > 0 then (
+                 Eio.Time.sleep clock 0.01;
+                 wait (n - 1))
+             in
+             wait 200;
+             Printf.printf "  the write sent: %b\n"
+               (Fake_api.requests server <> []);
+             Eio.Switch.fail sw Exit)
+       with Exit -> ());
+      Fake_api.set_streaming server (fun _ -> None);
+      match
+        Eio.Time.with_timeout clock 1. (fun () ->
+            Gcloud_logging_eio.flush (Option.get !w);
+            Ok ())
+      with
+      | Ok () -> Printf.printf "  then a flush: returned; dropped %d\n" !dropped
+      | Error `Timeout ->
+          Printf.printf "  then a flush: still waiting after 1 s\n");
   Fake_api.stop server

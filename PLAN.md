@@ -12,15 +12,15 @@ This draft builds on two existing projects:
   runner, cached, one refresh in flight), retries, waiters, and the packaging analysis
   (`DECISIONS.md` §4).
 
-## Status (2026-12-03)
+## Status (2026-12-05)
 
 | Phase | State |
 |---|---|
 | 0. Thin slice | done (`dev/notes/phase0.md`) |
 | 1. Generator on every document | done: 523 of 523 documents generate and compile (`phase1.md`, `size.md`) |
 | 2. Authentication | done; user credentials and impersonation checked live, the other sources offline (`auth.md`) |
-| 3. Runtime features | done but server streaming (3.6) and mTLS (`phase3.md`, `media.md`, `generator-pass-2.md`) |
-| 4. Service layers | Storage, Pub/Sub, Secret Manager, BigQuery, Logging, Firestore (Native mode), Datastore done (`services-*.md`); Vertex AI: feasibility only (`vertex.md`) |
+| 3. Runtime features | done but mTLS; server streaming: SSE in the Vertex AI layer only (3.6) (`phase3.md`, `media.md`, `generator-pass-2.md`) |
+| 4. Service layers | Storage, Pub/Sub, Secret Manager, BigQuery, Logging, Firestore (Native mode), Datastore, Vertex AI (Gemini: generation, SSE streaming, chat, functions, embeddings) done (`services-*.md`) |
 | 5. Packaging, documentation, release | prepared on branch `release-prep`, not published (`dev/RELEASE.md`) |
 | 6. gRPC | not started |
 
@@ -264,7 +264,9 @@ In this order, each usable on its own:
    so are AI Platform's four `streamGenerateContent` (`vertex.md`); the other 23 candidates of 9
    APIs are not annotated yet. Incremental reading: the runners' body hook (media's) is
    exported as `with_response_body`, in `Gcloud_runtime.RUNNER` too (`port.md`, "Client
-   headers and the body reader"); no SSE helper yet (`vertex.md`, 3b).
+   headers and the body reader"). The Vertex AI layer reads `streamGenerateContent` with
+   `alt=sse` through it and `Openapi_runtime.Sse` (`services-vertexai.md`); the generated
+   operations still read a stream whole.
 
 **Acceptance:** each feature has an offline test against a local fake, and one live check
 (read-only where possible): list all pages of something, create and wait for an operation,

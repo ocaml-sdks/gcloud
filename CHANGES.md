@@ -60,7 +60,9 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   (`Profile.merge_patch`; `Gcloud_runtime.Patch` is `Openapi_runtime.Patch`),
   gcloud's rule choosing the methods.
 - Endpoints: regional endpoints by the resource's location (Secret
-  Manager; a location without one refused), by the client's `~location`
+  Manager, a location without one refused; Vertex AI, `eu` and `us` on
+  `aiplatform.{eu,us}.rep`, a region `L` on `L-aiplatform`, `global` on
+  the root, whatever the client's `~location`), by the client's `~location`
   (strict; the APIs without any regional endpoint, such as IAM
   Credentials, stay global), or per operation; universe domains (host
   names only).
@@ -191,6 +193,8 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   server-sent events and the like. Media's downloads use it:
   `Gcloud_media.RUNNER` is `Gcloud_runtime.RUNNER` with `retry_policy`
   and `exchange` (its `with_body` is gone).
+- `Client.retry_policy` in the three runners: the client's `~retry`, for
+  code that retries what `with_response_body` sends once.
 
 ### Service layers
 
@@ -221,6 +225,25 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   paging and document cursors follow the server's order; project ids
   are checked. Datastore's `run_gql` binds values by default
   (`allow_literals` false).
+- Vertex AI (`gcloud-services.vertexai`, `Gcloud_vertexai`, and its
+  instances `gcloud-services-{lwt,eio,async}.vertexai`): Gemini models in
+  a project and location (the location's endpoint), `generate` (system
+  instruction, generation settings, JSON mode with a schema, tools and
+  function declarations, safety) with accessors on the response; streams
+  over `alt=sse` read as they come (an `Lwt_stream.t`, an Eio `Seq.t`, an
+  Async pipe, a fold), retried before their first chunk only, an error
+  event an `Api` error, the transfer released on an early stop, an
+  exception or a cancellation; conversations keeping the model's turns as
+  the JSON received (thought signatures and unknown parts sent back
+  unchanged; saved and restored as JSON); a function-calling loop
+  (handlers by name, a bound on rounds, a handler's `Error` sent to the
+  model); `count_tokens`; embeddings by `embedContent` and by `predict`.
+  A 403 is never retried (the "eligible paid billing account" refusal of
+  new paid accounts documented). Over the twelve methods of
+  `aiplatform:v1` it uses, generated into `gcloud-services.vertexai.api`
+  (`Gcloud_vertexai.Api`) from the Discovery document pruned to them
+  (`gen/subsets`, `gen/methods`; `gen/prune.py` until `gcloud-gen` makes
+  subsets).
 - Ids and names checked before any request: no `/` in an id, no `.` or
   `..` segment in a name (Pub/Sub, Secret Manager, Logging), object names
   by Storage's rules.

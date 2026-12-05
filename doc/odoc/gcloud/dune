@@ -19,6 +19,7 @@
   logging
   firestore
   datastore
+  vertexai
   generating
   javascript
   limits))
@@ -187,3 +188,14 @@
   (with-stdout-to
    %{target}
    (run %{exe:../../md2mld.exe} doc/services ../../services/datastore.md))))
+
+(rule
+ (target vertexai.mld)
+ (deps ../../services/vertexai.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} doc/services ../../services/vertexai.md))))

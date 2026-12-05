@@ -1,5 +1,10 @@
 # Vertex AI (Gemini): feasibility (2026-12-04, live part 2026-12-05)
 
+**Superseded in part (2026-12-05)**: the layer exists
+(`services-vertexai.md`, `doc/services/vertexai.md`). Section 5 (the
+sketch), the open decisions and "Committed here" describe the state
+before it; the measurements and findings stay valid.
+
 PLAN Phase 4 lists Vertex AI (generation, streaming) as the last service
 layer not started. This note is the experiment before one: the generated
 `aiplatform:v1` binding, Gemini calls through it with the Lwt and Eio
@@ -471,6 +476,12 @@ HTTP requests in all, more than planned: model `get`s,
 
 ## 5. Sketch: `Gcloud_vertexai`
 
+**Superseded** by the layer (`services/vertexai/`,
+`services-vertexai.md`): its interface differs (a scoped `with_stream`
+and the runners' stream types instead of `generate_stream`, raw JSON
+turns, `embed` and `embed_texts`), and the endpoint rule went into the
+runtime.
+
 The layer follows the pattern of the others: a library without I/O, a
 functor over the runner, and instances for Lwt, Eio and Async
 (`gcloud-services-{lwt,eio,async}`).
@@ -612,6 +623,13 @@ About 6 to 8 days.
 
 ## Open decisions for the maintainer
 
+**Decided (2026-12-05, `services-vertexai.md`):** 2. SSE, the body hook
+in `Gcloud_runtime.RUNNER`; 3. a subset inside `gcloud-services`
+(`gcloud-services.vertexai.api`), pruned by an interim script until
+`gcloud-gen --methods`; 4. the endpoint rule in the runtime (`by_name`,
+regional else locational); 5. raw JSON in the layer; 6. Vertex only, the
+Developer API not precluded.
+
 1. **Billing:** settled (2026-12-05: the test project's account is a paid
    one). Live checks of a layer should expect the occasional 403 seen
    after the upgrade and report it, not retry it.
@@ -632,6 +650,9 @@ About 6 to 8 days.
    directory) and annotations.
 
 ## Committed here
+
+(At the time of this note; since then the layer, its subset of the
+binding and `checks/services/vertexai` were committed.)
 
 - `gen/annotations/aiplatform.v1.json` (its own commit, which can be
   dropped): a `"streaming"` section with the four `streamGenerateContent`

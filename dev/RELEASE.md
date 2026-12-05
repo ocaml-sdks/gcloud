@@ -158,7 +158,9 @@ None before openapi-gen: every package depends on `openapi-runtime`
    REV`.
 4. **License.** Decided (2026-12-04): ISC, as the sibling projects (`LICENSE.md`). The Discovery
    documents in `gen/spec` are Google's (discovery-artifact-manager is
-   Apache-2.0, assumed from its repository, not re-read); the conformance
+   Apache-2.0, assumed from its repository, not re-read), one of them
+   pruned (`aiplatform.v1.json`, for the Vertex AI layer; the README says
+   so); the conformance
    vectors in `test/services/storage` are Apache-2.0 (their dune file says
    so). Recommendation: keep ISC; say in the opam descriptions nothing
    more than the README does.
@@ -169,11 +171,16 @@ None before openapi-gen: every package depends on `openapi-runtime`
    (`gcloud-gen-data`, updated with the specs), or a download at
    generation time. Recommendation: ship them, as now (5.7 MB is less
    than one API package).
-6. **Services packaging.** `gcloud-services` holds the seven layers and
+6. **Services packaging.** `gcloud-services` holds the eight layers and
    depends on eight API packages (about 42 MB installed: Firestore's,
-   6.2 MB, and Datastore's, 3.3 MB, added on 2026-12-04). Recommendation:
-   keep it for 0.1.0; split per service (`gcloud-services-storage`, ...)
-   only if users ask.
+   6.2 MB, and Datastore's, 3.3 MB, added on 2026-12-04). The Vertex AI
+   layer (2026-12-05) brings no API package: it holds its own subset of
+   `aiplatform:v1` (`gcloud-services.vertexai.api`, the twelve methods it
+   uses, 14,858 lines generated from a pruned Discovery document), which
+   installs as 6.2 MB, the layer 0.7 MB (`gcloud-services` itself: 7.5 MB,
+   `lib`, release profile), against 170,000 lines and 75 MB of build
+   artifacts for the whole API. Recommendation: keep it for 0.1.0; split
+   per service (`gcloud-services-storage`, ...) only if users ask.
 
 ## Sizes
 
@@ -205,7 +212,7 @@ Packaged (installed with `dune install`, release profile, `lib` and
 | `gcloud-api-sheets` | 23,564 | 10.9 MB (estimate) |
 | `gcloud-api-storage` | 11,233 | 5.0 MB |
 | `gcloud-api-sts` | 1,463 | 0.9 MB |
-| `gcloud`, runners, auth, services, gen | | 12 MB (`gcloud-gen`: 6.6 MB binary, 5.7 MB data) |
+| `gcloud`, runners, auth, services, gen | | 12 MB (`gcloud-gen`: 6.6 MB binary, 5.7 MB data), before the Vertex AI layer, which adds 6.9 MB (6.2 MB its subset of `aiplatform:v1`, 14,858 lines) |
 
 Candidates not packaged (generated from the Discovery directory of
 2026-12-01 with the current generator and formatted; installed size

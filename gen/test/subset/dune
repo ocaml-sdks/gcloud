@@ -6,12 +6,16 @@
 ; document), ../oneof/discovery.json (unions, presence, a merge patch kept
 ; or not); methods files and documents in error (not_json.json: an HTML
 ; page, as a fetch can give). The pruned document forms.json, pruned
-; again (forms_again.json: the same). subset_test prints methods listed,
-; errors, the pruned documents' records, the multi-file form from the
-; whole document with --methods and from forms.json (the same bytes),
-; compare's verdicts on multi-file subsets against the whole bindings,
-; and a --dune-inc with --methods. compare (compare.ml) also serves
-; dev/subset-check.sh.
+; again (forms_again.json: the same), and the one-module form
+; (subset_example.ml, -o) generated from the whole document with
+; --methods, from forms.json (pruned/) and from forms.json with --methods
+; (again/): the same bytes. subset_example is compiled with the
+; development profile's flags (no -w -a: the file turns warnings off).
+; subset_test prints methods listed, errors, the pruned documents' records,
+; the generator's reports, the multi-file form from the whole document
+; with --methods and from forms.json (the same bytes), compare's verdicts
+; on multi-file subsets against the whole bindings, a --dune-inc with
+; --methods, and requests of subset_example. compare (compare.ml) also serves dev/subset-check.sh.
 
 (executable
  (name compare)
@@ -49,9 +53,41 @@
    forms.json)))
 
 (rule
+ (targets subset_example.ml subset_example.mli subset_example.log)
+ (deps
+  ../discovery.json
+  forms.methods
+  ../pages.json
+  ../annotations/example.v1.json)
+ (action
+  (with-stderr-to
+   subset_example.log
+   (run
+    %{exe:../../src/main.exe}
+    --methods
+    forms.methods
+    --pages
+    ../pages.json
+    --annotations
+    ../annotations
+    ../discovery.json
+    -o
+    subset_example))))
+
+(rule
  (alias runtest)
  (action
-  (diff forms.json forms_again.json)))
+  (progn
+   (diff forms.json forms_again.json)
+   (diff subset_example.ml pruned/subset_example.ml)
+   (diff subset_example.mli pruned/subset_example.mli)
+   (diff subset_example.ml again/subset_example.ml)
+   (diff subset_example.mli again/subset_example.mli))))
+
+(library
+ (name subset_example)
+ (modules subset_example)
+ (libraries gcloud.runtime gcloud.media jsont ptime))
 
 (test
  (name subset_test)
@@ -62,6 +98,7 @@
   names.json
   not_json.json
   forms.json
+  subset_example.log
   ../discovery.json
   ../pages.json
   ../annotations/example.v1.json
@@ -69,4 +106,10 @@
   ../oneof/annotations/oneoftest.v1.json)
  (action
   (run %{test} %{exe:../../src/main.exe} %{exe:compare.exe}))
- (libraries yojson))
+ (libraries
+  subset_example
+  gcloud.runtime
+  gcloud.media
+  jsont
+  jsont.bytesrw
+  yojson))

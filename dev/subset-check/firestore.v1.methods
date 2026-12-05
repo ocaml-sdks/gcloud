@@ -1,0 +1,10 @@
+# Firestore (dev/subset-check.sh): presence and unions (Value), server
+# streams (runQuery, batchGet), a typed long-running operation
+# (exportDocuments) and its poller's methods, pages.
+projects.databases.documents.get
+projects.databases.documents.patch
+projects.databases.documents.runQuery
+projects.databases.documents.batchGet
+projects.databases.documents.listDocuments
+projects.databases.exportDocuments
+projects.databases.collectionGroups.indexes.*

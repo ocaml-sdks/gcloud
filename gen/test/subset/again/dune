@@ -1,0 +1,25 @@
+; The one-module form generated from the pruned document ../forms.json
+; with --methods ../forms.methods: the same bytes as
+; ../subset_example.ml(i) (../dune).
+
+(rule
+ (targets subset_example.ml subset_example.mli subset_example.log)
+ (deps
+  ../forms.json
+  ../forms.methods
+  ../../pages.json
+  ../../annotations/example.v1.json)
+ (action
+  (with-stderr-to
+   subset_example.log
+   (run
+    %{exe:../../../src/main.exe}
+    --methods
+    ../forms.methods
+    --pages
+    ../../pages.json
+    --annotations
+    ../../annotations
+    ../forms.json
+    -o
+    subset_example))))

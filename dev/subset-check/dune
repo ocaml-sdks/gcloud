@@ -1,0 +1,5 @@
+; out/: the results of dev/subset-check.sh (git-ignored), with its
+; libraries; vendored, so that dune builds them only when asked
+; (./dev/subset-check/out/build) and neither formats nor tests them.
+
+(vendored_dirs out)

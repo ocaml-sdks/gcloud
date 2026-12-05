@@ -4,15 +4,7 @@ storage v1
 pubsub v1
 bigquery v2
 secretmanager v1
-iam v1
 iamcredentials v1
-sts v1
 logging v2
 firestore v1
 datastore v1
-cloudkms v1
-cloudtasks v2
-cloudscheduler v1
-cloudfunctions v2
-monitoring v3
-artifactregistry v1

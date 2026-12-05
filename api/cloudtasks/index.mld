@@ -1,9 +1,0 @@
-{0 gcloud-api-cloudtasks}
-
-Cloud Tasks API ([cloudtasks:v2]), generated from its Discovery document by [gcloud-gen]; see the guides in the documentation of [gcloud].
-
-{1 Libraries}
-
-{ul
-{- [gcloud-api-cloudtasks.v2]: {!Gcloud_cloudtasks_v2} (Google's documentation: {{:https://cloud.google.com/tasks/}https://cloud.google.com/tasks/})}
-}

@@ -260,6 +260,31 @@ the largest, as measured above; not built):
 | billingbudgets v1 | 1,602 | 1 MB |
 | apikeys v2 | 1,330 | 1 MB |
 
+## Checked after the packaging decision (2026-12-05, branch `trim-packages`)
+
+- 5.4: `dune build @install @runtest @fmt` (fresh build directory, cache
+  off, `TERM=dumb`, `--force`), `@doc` with 0 warnings (openapi-gen
+  vendored), `gen/gen-api.sh` (no change; the eight packages' `api/` and
+  documents byte-identical to before), `opam lint` (19 files pass).
+- Each of the 19 packages alone (`dune build -p PACKAGE @install
+  @runtest`) from a `git archive` of the branch, dependencies from a
+  prefix (openapi-gen cloned at the pin, then the packages in order): all
+  pass; the tests of `gcloud-lwt` (`test_io_lwt`, `test_workspace_lwt`),
+  `gcloud-eio`, `gcloud-async` (`test_io_*`) and `gcloud-services`
+  (`test_runtime`) ran, with the private subsets of `test/apis/` compiled
+  in that build.
+- 4.14.2: `OCAML_414` and the eight API packages, `dune build -p`,
+  `@install @runtest` (openapi-gen vendored): pass.
+- The examples outside the repository against the prefix: `examples/`,
+  `generate_api`, `generate_subset` and `workspace` (the pruned documents
+  fetched again by the installed `gcloud-gen`: the same bytes).
+- `dev/whole-apis.sh`: the 16 API versions generate and compile (88 s,
+  4 jobs); `dev/subset-check.sh`: 28 subsets, nothing differing in code
+  or missing, all compiled.
+- Live, in the check project: `checks/compute` (Lwt), `checks/live_api`
+  (Lwt and Eio), `checks/live` (Eio): 0 failures, nothing left. Not run:
+  `checks/workspace` (needs the owner's consent; built only).
+
 ## Checked for this release (2026-12-03)
 
 - Each package built alone (`dune build -p PACKAGE @install @runtest`,

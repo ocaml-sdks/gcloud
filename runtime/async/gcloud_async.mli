@@ -78,6 +78,9 @@ module Client : sig
 
   val project : t -> string option Async_kernel.Deferred.t
   (** As [Gcloud_lwt.Client.project]. *)
+
+  val retry_policy : t -> Openapi_runner.Retry.t
+  (** As [Gcloud_lwt.Client.retry_policy]. *)
 end
 
 val run :

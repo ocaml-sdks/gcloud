@@ -17,7 +17,7 @@
   gcloud-api-logging.v2
   gcloud-api-run.v2
   gcloud-api-storage.v1
-  gcloud-api-compute.v1
+  gcloud_compute_v1
   jsont
   jsont.bytesrw
   unix))

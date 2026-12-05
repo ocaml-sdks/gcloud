@@ -3,7 +3,6 @@
 discovery v1
 storage v1
 pubsub v1
-compute v1
 bigquery v2
 secretmanager v1
 run v2

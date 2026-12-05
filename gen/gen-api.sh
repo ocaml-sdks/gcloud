@@ -21,11 +21,16 @@ grep -v '^#' gen/apis | while read -r name version; do
   "$GEN" --pages gen/pages.json --annotations gen/annotations "gen/spec/$name.$version.json" "$dir" "$lib" "gcloud-api-$name.$version"
 done
 # The subsets: one library each, in its layer's package (no package of
-# their own).
+# their own), or private (public name -: the tests', checks' and guides'
+# subsets, in no package, not installed).
 grep -v '^#' gen/subsets | while read -r name version dir lib public; do
   [ -n "$name" ] || continue
   mkdir -p "_subsets.new/$name.$version"
   "$GEN" --pages gen/pages.json --annotations gen/annotations --methods "gen/methods/$name.$version" "gen/spec/$name.$version.json" "_subsets.new/$name.$version" "$lib" "$public"
+  if [ "$public" = - ]; then
+    sed '/^ (public_name -)$/d' "_subsets.new/$name.$version/dune" > "_subsets.new/$name.$version/dune.new"
+    mv "_subsets.new/$name.$version/dune.new" "_subsets.new/$name.$version/dune"
+  fi
 done
 # One package per API (gcloud-api-<api>), with its versions as libraries.
 for name in $(grep -v '^#' gen/apis | awk 'NF { print $1 }' | sort -u); do

@@ -2,6 +2,38 @@
 
 [@@@warning "-30"]
 
+module Status = struct
+  type t = {
+    code : int;
+    details : Jsont.json Gcloud_runtime.String_map.t list;
+    message : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Status" (fun code details message ->
+        { code; details; message })
+    |> Jsont.Object.mem "code"
+         (Gcloud_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
+         ~enc:(fun (r : t) -> r.code)
+    |> Jsont.Object.mem "details"
+         (Gcloud_runtime.lenient []
+            (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+         ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
+         ~enc:(fun (r : t) -> r.details)
+    |> Jsont.Object.mem "message"
+         (Gcloud_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(code = 0) ?(details = []) ?(message = "") () =
+    { code; details; message }
+end
+
 module Operation = struct
   type t = {
     done_ : bool;
@@ -11,7 +43,7 @@ module Operation = struct
   }
 
   and result_ =
-    | Error of Schemas_a3b7ffec.Status.t
+    | Error of Status.t
     | Response of Jsont.json Gcloud_runtime.String_map.t
 
   let jsont =
@@ -33,7 +65,7 @@ module Operation = struct
          ~dec_absent:false
          ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.done_)
-    |> Jsont.Object.mem "error" (Jsont.option Schemas_a3b7ffec.Status.jsont)
+    |> Jsont.Object.mem "error" (Jsont.option Status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) ->
            match r.result with

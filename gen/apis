@@ -5,7 +5,6 @@ storage v1
 pubsub v1
 bigquery v2
 secretmanager v1
-run v2
 iam v1
 iamcredentials v1
 sts v1

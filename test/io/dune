@@ -15,7 +15,7 @@
   gcloud.runtime
   gcloud-api-pubsub.v1
   gcloud-api-logging.v2
-  gcloud-api-run.v2
+  gcloud_run_v2
   gcloud-api-storage.v1
   gcloud_compute_v1
   jsont
@@ -33,7 +33,7 @@
   gcloud.runtime
   unix
   gcloud-lwt
-  gcloud-api-run.v2
+  gcloud_run_v2
   openapi-lwt-curl
   lwt
   lwt.unix))
@@ -49,7 +49,7 @@
   gcloud.runtime
   unix
   gcloud-eio
-  gcloud-api-run.v2
+  gcloud_run_v2
   eio
   eio_main))
 

@@ -45,10 +45,14 @@ module Client = struct
     conn : conn;
   }
 
-  let make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?quota_project
-      ?project ?location ?universe_domain ?(allow_http = false) auth conn =
+  let what = "Gcloud_eio.Client"
+
+  let make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
+      ?quota_project ?project ?location ?universe_domain ?(allow_http = false)
+      auth conn =
+    Option.iter (Gcloud_runtime.client_headers ~what) headers;
     let runner =
-      R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
+      R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
         (Gcloud_runtime.runner_auth ?quota_project auth)
         conn
     in
@@ -70,12 +74,13 @@ module Client = struct
       conn;
     }
 
-  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache ?project
-      ?location ?(allow_http = false) c conn =
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
+      ?project ?location ?(allow_http = false) c conn =
+    Option.iter (Gcloud_runtime.client_headers ~what) headers;
     let runner =
       (* Auth.static credentials too: their provider gives the rejected
          headers back after a 401, which the runner takes as final. *)
-      R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
+      R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
         ~credentials:(Auth.credentials_provider c)
         (Openapi_runner.Headers []) conn
     in
@@ -90,9 +95,12 @@ module Client = struct
       conn;
     }
 
-  let default ?base_url ?timeout ?retry ?log ?user_agent ?cache ?allow_http
-      ?trust_urls ?universe_domain ?scopes ?quota_project ?project ?location
-      ?signer_of_pem ?subject conn =
+  (* The headers checked before the credentials are looked for; not sent
+     to token endpoints (http). *)
+  let default ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
+      ?allow_http ?trust_urls ?universe_domain ?scopes ?quota_project ?project
+      ?location ?signer_of_pem ?subject conn =
+    Option.iter (Gcloud_runtime.client_headers ~what) headers;
     match
       Auth.default
         (http ?log ?user_agent conn)
@@ -101,7 +109,7 @@ module Client = struct
     with
     | Ok c ->
         of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
-          ?project ?location ?allow_http c conn
+          ?headers ?project ?location ?allow_http c conn
     | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.Auth e))
 
   let credentials c =

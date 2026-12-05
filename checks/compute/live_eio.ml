@@ -19,6 +19,15 @@ let () =
       let catch = Gcloud_eio.Io.catch
       let fail = raise
       let run op = Gcloud_eio.run client op
+
+      let v1 =
+        Gcloud_eio.Client.of_credentials
+          ~log:(fun e -> events := e :: !events)
+          ~headers:[ ("x-goog-api-version", "v1") ]
+          (Option.get (Gcloud_eio.Client.credentials client))
+          conn
+
+      let run_v1 op = Gcloud_eio.run v1 op
       let all op = Gcloud_eio.all client op
       let fold_pages f acc op = Gcloud_eio.fold_pages client f acc op
 

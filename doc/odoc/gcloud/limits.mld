@@ -19,7 +19,7 @@ Server-sent events over REST ([alt=sse], e.g. Vertex AI's [streamGenerateContent
 {- {b Async} live: through the service layers (all seven were checked live with Async, as with Lwt and Eio); the generated APIs' own live checks ([live_api], Compute, media) ran with Lwt and Eio only.}
 {- {b mTLS endpoints} (and certificate-bound tokens): not supported; the endpoints are listed ([mtls_root_url]), not used.}
 {- {b Universe domains} other than [googleapis.com]: offline only.}
-{- {b API versions} (Compute's dated interfaces, [x-goog-api-version]): chosen per call only, not per client; an operation's polls keep the version of the method that started it ({{!page-generated_api} API versions}).}
+{- {b API versions} (Compute's dated interfaces, [x-goog-api-version]): chosen per call (an operation's polls then keep the version of the method that started it) or per client (a client header, which reaches every request, polls included); a client's version replaces [with_headers]' too, only a call's [run ~headers] replaces it ({{!page-generated_api} API versions}).}
 {- {b Batch requests} ([batchPath]): not supported (concurrency does the same job; a design: [dev/notes/workspace.md]).}
 {- {b Domain-wide delegation} ([~subject]): offline only (a fake token endpoint); never run against Google. (A user's consent, [gcloud-auth-consent], was checked live once with Lwt on Linux: Gmail, Sheets and Drive.)}
 {- {b Executable and AWS subject tokens} of [external_account] files: refused ([Unsupported]).}

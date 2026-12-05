@@ -15,10 +15,23 @@ module type RUNNER = sig
     ?allow_http:bool ->
     ?log:(Openapi_runner.Log.event -> unit) ->
     ?retries:bool ->
+    ?headers:(string * string) list ->
     base_url:string ->
     Gcloud_runtime.auth ->
     client
-  (** With these credentials, no retry (with [retries], after 10 ms). *)
+  (** With these credentials, no retry (with [retries], after 10 ms), these
+      client headers ([Client.make ~headers]). *)
+
+  val provided :
+    ?headers:(string * string) list ->
+    base_url:string ->
+    (unit -> string) ->
+    client
+  (** [Client.of_credentials] of credentials ([Auth.credentials]) whose
+      token, fetched again after a 401, is [token ()] each time; no retry. *)
+
+  val default_with : headers:(string * string) list -> unit -> client io
+  (** [Client.default ~headers]. *)
 
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
@@ -163,6 +176,10 @@ module Make (R : RUNNER) = struct
     R.return ()
 
   let names l = String.concat " " l
+
+  let rec iter_s f = function
+    | [] -> R.return ()
+    | x :: l -> R.bind (f x) (fun () -> iter_s f l)
 
   (* Pages *)
 
@@ -989,11 +1006,143 @@ module Make (R : RUNNER) = struct
     let* r = R.project_of () in
     show "nothing" r
 
+  (* Client headers (Client.make ~headers): on every request, pages and
+     polls included, replacing the operation's (its generated version and
+     with_headers'), replaced by a call's ?headers; a User-Agent ignored;
+     credentials and the quota project refused. *)
+  let client_headers server =
+    pr "== client headers";
+    let all k (r : F.request) =
+      String.concat "; "
+        (List.filter_map
+           (fun (n, v) -> if n = k then Some v else None)
+           r.headers)
+    in
+    let shown () =
+      List.iter
+        (fun (r : F.request) ->
+          pr "  > %s %s: x-client [%s], x-goog-api-version [%s]%s" r.meth
+            (pct_decode (path_of r.target))
+            (all "x-client" r)
+            (all "x-goog-api-version" r)
+            (if List.mem_assoc "authorization" r.headers then ", authorization"
+             else ""))
+        (F.requests server);
+      F.clear server
+    in
+    F.set_handler server (fun (r : F.request) ->
+        let path = path_of r.target in
+        match List.assoc_opt "pageToken" (query_of r.target) with
+        | Some _ -> F.json {|{"items":[{"name":"b"}]}|}
+        | None when String.ends_with ~suffix:"/zones" path ->
+            F.json {|{"items":[{"name":"a"}],"nextPageToken":"t"}|}
+        | None when String.ends_with ~suffix:"/topics/t" path ->
+            F.json {|{"name":"projects/p/topics/t"}|}
+        | None -> F.json {|{"name":"z"}|});
+    let client =
+      R.client_with
+        ~headers:
+          [
+            ("X-Client", "c");
+            ("X-Goog-Api-Version", "v1");
+            ("User-Agent", "replaced");
+          ]
+        ~base_url:(F.base_url server) G.Anonymous
+    in
+    let* _ =
+      R.run client (P.Projects.Topics.get ~topic:"projects/p/topics/t" ())
+    in
+    pr "topics.get (no version of its own), user agent gcloud's: %b"
+      (List.exists
+         (fun (r : F.request) ->
+           match List.assoc_opt "user-agent" r.headers with
+           | Some ua -> String.starts_with ~prefix:"gcloud-ocaml/" ua
+           | None -> false)
+         (F.requests server));
+    shown ();
+    let* l = R.all client (C.Zones.list ~project:"p" ()) in
+    pr "zones.list, two pages: %d zones" (List.length l);
+    shown ();
+    let get = C.Zones.get ~project:"p" ~zone:"z" () in
+    let* _ =
+      R.run client (G.with_headers [ ("x-goog-api-version", "2026-09-01") ] get)
+    in
+    pr "zones.get with_headers 2026-09-01: the client's replace it";
+    shown ();
+    let* _ =
+      R.run_with
+        ~headers:[ ("X-GOOG-API-VERSION", "2026-09-01"); ("x-client", "call") ]
+        client get
+    in
+    pr "zones.get, a call's ?headers: they replace the client's";
+    shown ();
+    let n = counter () in
+    let self =
+      "https://www.googleapis.com/compute/v1/projects/p/zones/z/operations/op-5"
+    in
+    F.set_handler server (fun _ ->
+        F.json
+          (Printf.sprintf
+             {|{"kind":"compute#operation","name":"op-5","status":"%s","selfLink":"%s"}|}
+             (match next n with 0 -> "PENDING" | 1 -> "RUNNING" | _ -> "DONE")
+             self));
+    let* o =
+      R.run client
+        (C.Instances.insert ~project:"p" ~zone:"z"
+           ~body:(C.Instance.make ~name:"i" ())
+           ())
+    in
+    let* (o : C.Operation.t) = R.wait ~backoff:fast client o in
+    pr "instances.insert, wait: %s"
+      (Option.fold ~none:"?" ~some:C.Operation_status.to_string o.status);
+    shown ();
+    (* The message without the runner's name. *)
+    let message m =
+      match String.index_opt m ':' with
+      | Some i -> String.trim (String.sub m (i + 1) (String.length m - i - 1))
+      | None -> m
+    in
+    let refused what f =
+      let* r =
+        R.catch
+          (fun () -> R.bind (f ()) (fun _ -> R.return "accepted"))
+          (function
+            | Invalid_argument m -> R.return ("Invalid_argument: " ^ message m)
+            | e -> R.return (Printexc.to_string e))
+      in
+      pr "%s: %s" what r;
+      R.return ()
+    in
+    let base_url = F.base_url server in
+    let* () =
+      iter_s
+        (fun name ->
+          refused ("Client.make ~headers " ^ name) (fun () ->
+              R.return
+                (R.client_with ~headers:[ (name, "v") ] ~base_url G.Anonymous)))
+        [ "Authorization"; "x-goog-api-key"; "X-Goog-User-Project" ]
+    in
+    let* () =
+      refused "Client.of_credentials ~headers authorization" (fun () ->
+          R.return
+            (R.provided
+               ~headers:[ ("authorization", "Bearer x") ]
+               ~base_url
+               (fun () -> "t")))
+    in
+    let* () =
+      refused "Client.default ~headers authorization (before credentials)"
+        (R.default_with ~headers:[ ("authorization", "Bearer x") ])
+    in
+    shown ();
+    R.return ()
+
   let main server =
     let client = R.client ~base_url:(F.base_url server) in
     let* () = projects () in
     let* () = per_call server in
     let* () = api_versions server client in
+    let* () = client_headers server in
     let* () = secrets server in
     let* () = plain_http server in
     let* () = pages server client in

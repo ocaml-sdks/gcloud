@@ -30,6 +30,22 @@ let runner_auth ?quota_project auth =
   | Bearer t, q -> Openapi_runner.Headers (("Authorization", "Bearer " ^ t) :: q)
   | (Anonymous | Api_key _), q -> Openapi_runner.Headers q
 
+(* Credentials and the quota project: sent to session URIs and with
+   ~credentials:false if they were client headers, unchecked for plain http,
+   and replaced by a provider's but not by static credentials. *)
+let client_headers ~what headers =
+  List.iter
+    (fun (k, _) ->
+      match String.lowercase_ascii k with
+      | ("authorization" | "x-goog-api-key" | "x-goog-user-project") as k ->
+          invalid_arg
+            (Printf.sprintf
+               "%s: %s is not a client header (credentials and quota project \
+                are the client's own)"
+               what k)
+      | _ -> ())
+    headers
+
 let with_headers headers (op : _ op) =
   let names = List.map (fun (k, _) -> String.lowercase_ascii k) headers in
   {

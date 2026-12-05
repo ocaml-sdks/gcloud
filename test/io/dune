@@ -29,7 +29,9 @@
  (libraries
   io_scenarios
   fake_api
+  gcloud.auth
   gcloud.runtime
+  unix
   gcloud-lwt
   gcloud-api-run.v2
   openapi-lwt-curl
@@ -43,7 +45,9 @@
  (libraries
   io_scenarios
   fake_api
+  gcloud.auth
   gcloud.runtime
+  unix
   gcloud-eio
   gcloud-api-run.v2
   eio
@@ -56,7 +60,9 @@
  (libraries
   io_scenarios
   fake_api
+  gcloud.auth
   gcloud.runtime
+  unix
   gcloud-async
   gcloud-api-pubsub.v1
   async_kernel

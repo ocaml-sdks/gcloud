@@ -48,6 +48,7 @@ module Client : sig
     ?log:(Openapi_runner.Log.event -> unit) ->
     ?user_agent:string ->
     ?cache:Openapi_runner.Cache.t ->
+    ?headers:(string * string) list ->
     ?quota_project:string ->
     ?project:string ->
     ?location:string ->
@@ -56,7 +57,9 @@ module Client : sig
     Gcloud_runtime.auth ->
     conn ->
     t
-  (** As [Gcloud_lwt.Client.make], with a connection context. *)
+  (** As [Gcloud_lwt.Client.make], with a connection context ([headers]:
+      sent with every request; [Authorization], [x-goog-api-key] and
+      [x-goog-user-project] raise [Invalid_argument]). *)
 
   val of_credentials :
     ?base_url:string ->
@@ -65,6 +68,7 @@ module Client : sig
     ?log:(Openapi_runner.Log.event -> unit) ->
     ?user_agent:string ->
     ?cache:Openapi_runner.Cache.t ->
+    ?headers:(string * string) list ->
     ?project:string ->
     ?location:string ->
     ?allow_http:bool ->
@@ -80,6 +84,7 @@ module Client : sig
     ?log:(Openapi_runner.Log.event -> unit) ->
     ?user_agent:string ->
     ?cache:Openapi_runner.Cache.t ->
+    ?headers:(string * string) list ->
     ?allow_http:bool ->
     ?trust_urls:bool ->
     ?universe_domain:string ->

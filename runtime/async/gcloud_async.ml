@@ -44,10 +44,14 @@ module Client = struct
     allow_http : bool;
   }
 
-  let make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?quota_project
-      ?project ?location ?universe_domain ?(allow_http = false) auth =
+  let what = "Gcloud_async.Client"
+
+  let make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
+      ?quota_project ?project ?location ?universe_domain ?(allow_http = false)
+      auth =
+    Option.iter (Gcloud_runtime.client_headers ~what) headers;
     let runner =
-      R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
+      R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
         (Gcloud_runtime.runner_auth ?quota_project auth)
     in
     {
@@ -67,12 +71,13 @@ module Client = struct
               | _ -> Gcloud_runtime.Endpoint.default_universe));
     }
 
-  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache ?project
-      ?location ?(allow_http = false) c =
+  let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
+      ?project ?location ?(allow_http = false) c =
+    Option.iter (Gcloud_runtime.client_headers ~what) headers;
     let runner =
       (* Auth.static credentials too: their provider gives the rejected
          headers back after a 401, which the runner takes as final. *)
-      R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache
+      R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
         ~credentials:(Auth.credentials_provider c)
         (Openapi_runner.Headers [])
     in
@@ -86,17 +91,22 @@ module Client = struct
       universe_domain = Auth.universe_domain c;
     }
 
-  let default ?base_url ?timeout ?retry ?log ?user_agent ?cache ?allow_http
-      ?trust_urls ?universe_domain ?scopes ?quota_project ?project ?location
-      ?signer_of_pem ?subject () =
-    Deferred.map
-      (Auth.default (http ?log ?user_agent ()) ?trust_urls ?universe_domain
-         ?scopes ?quota_project ?signer_of_pem ?subject ())
-      ~f:(function
-        | Ok c ->
-            of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
-              ?project ?location ?allow_http c
-        | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.Auth e)))
+  (* The headers checked before the credentials are looked for; not sent
+     to token endpoints (http). *)
+  let default ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
+      ?allow_http ?trust_urls ?universe_domain ?scopes ?quota_project ?project
+      ?location ?signer_of_pem ?subject () =
+    match Option.iter (Gcloud_runtime.client_headers ~what) headers with
+    | exception e -> Io.fail e
+    | () ->
+        Deferred.map
+          (Auth.default (http ?log ?user_agent ()) ?trust_urls ?universe_domain
+             ?scopes ?quota_project ?signer_of_pem ?subject ())
+          ~f:(function
+            | Ok c ->
+                of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache
+                  ?headers ?project ?location ?allow_http c
+            | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.Auth e)))
 
   let credentials c =
     match c.credentials with Provider p -> Some p | Static _ -> None

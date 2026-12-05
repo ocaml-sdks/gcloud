@@ -10,7 +10,8 @@
      (x-goog-api-version, the methods' apiVersion), that aggregated list
      with and without returnPartialSuccess, with other versions
      (2026-09-01, 2026-11-01, the legacy v1, none), and a method of the
-     dated version only; each operation's version and its polls';
+     dated version only, also through a client whose headers choose v1;
+     each operation's version and its polls';
    - responses decoded with the generated codecs and encoded back,
      compared with the raw JSON (members the schema lacks, values written
      otherwise: int64 as strings, enums);
@@ -46,6 +47,11 @@ module type RUNNER = sig
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
   val fail : exn -> 'a io
   val run : 'a G.op -> 'a io
+
+  val run_v1 : 'a G.op -> 'a io
+  (** Through a client of the same credentials made with
+      [~headers:[ ("x-goog-api-version", "v1") ]]. *)
+
   val all : ('r, 'i) G.Page.t G.op -> 'i list io
 
   val fold_pages :
@@ -681,6 +687,22 @@ module Make (R : RUNNER) = struct
     let* _ =
       iam ~version:"" "sslPolicies.getIamPolicy (a missing policy), no version"
     in
+    (* A client header replaces the generated one. *)
+    let* r =
+      attempt (fun () ->
+          R.run_v1
+            (C.Ssl_policies.get_iam_policy ~project
+               ~resource:(prefix ^ "-missing") ()))
+    in
+    let legacy, r =
+      match r with
+      | Ok _ -> (false, "answered")
+      | Error e ->
+          let m = show_error e in
+          (is_not_found e && contains m "not found for api_version: v1", m)
+    in
+    pr "sslPolicies.getIamPolicy (a missing policy), a client with v1: %s" r;
+    check "a client's x-goog-api-version v1: the legacy 404" legacy;
     R.return ()
 
   let network () =

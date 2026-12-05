@@ -14,11 +14,19 @@ module S = Scenarios.Make (struct
     Gcloud_async.Client.make ~base_url ~timeout:10. ~retry
       Gcloud_runtime.Anonymous
 
-  let client_with ?allow_http ?log ?(retries = false) ~base_url auth =
-    Gcloud_async.Client.make ?allow_http ?log ~base_url ~timeout:10.
+  let client_with ?allow_http ?log ?(retries = false) ?headers ~base_url auth =
+    Gcloud_async.Client.make ?allow_http ?log ?headers ~base_url ~timeout:10.
       ~retry:(if retries then retry else Openapi_runner.Retry.none)
       auth
 
+  let provided ?headers ~base_url token =
+    Gcloud_async.Client.of_credentials ?headers ~base_url ~timeout:10.
+      ~retry:Openapi_runner.Retry.none
+      (Gcloud_async.Auth.credentials ~now:Unix.gettimeofday ~describe:"test"
+         (fun () ->
+           Deferred.return (Ok { Gcloud_auth.token = token (); expiry = None })))
+
+  let default_with ~headers () = Gcloud_async.Client.default ~headers ()
   let return = Deferred.return
   let bind x f = Deferred.bind x ~f
   let catch = Gcloud_async.Io.catch

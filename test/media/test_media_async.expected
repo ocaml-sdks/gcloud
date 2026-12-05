@@ -196,3 +196,8 @@ hello\r\n
   session on the API's host: POST:[Bearer provided-token][quota-p] PUT:[Bearer provided-token][quota-p]
   a static token, base URL overridden: POST:[Bearer static-token][quota-s] PUT:[-][-]
   a static token, session on the API's host: POST:[Bearer static-token][quota-s] PUT:[Bearer static-token][quota-s]
+== client headers on media requests
+  POST resumable start: x-client [c], x-goog-api-version [v9], authorization true
+  PUT session: x-client [c], x-goog-api-version [v9], authorization false
+  POST multipart: x-client [c], x-goog-api-version [v9], authorization true
+  GET media: x-client [c], x-goog-api-version [v9], authorization true

@@ -38,6 +38,7 @@ module Client : sig
     ?log:(Openapi_runner.Log.event -> unit) ->
     ?user_agent:string ->
     ?cache:Openapi_runner.Cache.t ->
+    ?headers:(string * string) list ->
     ?quota_project:string ->
     ?project:string ->
     ?location:string ->
@@ -66,6 +67,19 @@ module Client : sig
       afresh), never other credentials. An API key is in the URL, so in the
       keys, in clear: give such a client a store you would give the key.
 
+      [headers] (none by default) are sent with every request of the
+      client: {!run}, pages, the polls of long-running operations, media
+      requests, those to an upload's session URI included (on any host,
+      also those sent without credentials). They replace the headers of
+      the same names (in any case) that the operation sends, its
+      generated [x-goog-api-version] (polls included) and
+      {!Gcloud_runtime.with_headers}' included; a call's [run ~headers]
+      replace them. Credentials and the quota project are not client
+      headers: [Authorization], [x-goog-api-key] and [x-goog-user-project]
+      fail with [Invalid_argument] ({!Gcloud_runtime.client_headers}). A
+      [User-Agent] or [Content-Type] among them is ignored (see
+      [user_agent]). Not sent to token endpoints. Put no secret in them.
+
       Endpoints ({!Gcloud_runtime.Endpoint}): an operation goes to its API's
       root URL ([https://pubsub.googleapis.com/]), but for an API that
       serves located resources only on their location's regional endpoint
@@ -90,6 +104,7 @@ module Client : sig
     ?log:(Openapi_runner.Log.event -> unit) ->
     ?user_agent:string ->
     ?cache:Openapi_runner.Cache.t ->
+    ?headers:(string * string) list ->
     ?project:string ->
     ?location:string ->
     ?allow_http:bool ->
@@ -102,7 +117,8 @@ module Client : sig
       with a new token (one renewal however many requests were refused
       with the same token), whatever its method, and without counting as a
       retry; not with {!Auth.static} credentials, which are not renewed.
-      [allow_http] as in {!make}: a request it refuses fetches no token. *)
+      [allow_http] and [headers] as in {!make}: a request [allow_http]
+      refuses fetches no token. *)
 
   val default :
     ?base_url:string ->
@@ -111,6 +127,7 @@ module Client : sig
     ?log:(Openapi_runner.Log.event -> unit) ->
     ?user_agent:string ->
     ?cache:Openapi_runner.Cache.t ->
+    ?headers:(string * string) list ->
     ?allow_http:bool ->
     ?trust_urls:bool ->
     ?universe_domain:string ->
@@ -125,7 +142,8 @@ module Client : sig
   (** A client with application default credentials ({!Auth.default}). Fails
       with [Gcloud_runtime.Error (Auth _)] if there are none. Service-account
       keys need [signer_of_pem] ([Gcloud_auth_service_account.signer]).
-      [subject]: domain-wide delegation ({!Auth.default}). *)
+      [subject]: domain-wide delegation ({!Auth.default}). [headers] as in
+      {!make}, checked before the credentials are looked for. *)
 
   val credentials : t -> Auth.credentials option
   (** The credentials of {!of_credentials} and {!default}. *)
@@ -158,10 +176,12 @@ val run :
     whatever the method, other failures only if the request is idempotent
     ([idempotent]; default: the operation's, else by method, see
     {!Gcloud_runtime.retry_rules}). [headers] are added to the request,
-    replacing the operation's of the same names
-    ({!Openapi_runtime.add_headers}, which does the same for an operation
-    given to any other function); [on_response] is called with the status
-    and headers of every response (each attempt, each redirect). *)
+    replacing the operation's and the client's of the same names
+    ({!Openapi_runtime.add_headers} and {!Gcloud_runtime.with_headers} do
+    the same for an operation given to any other function, but a
+    client's headers replace theirs); [on_response] is called with the
+    status and headers of every response (each attempt, each
+    redirect). *)
 
 (** {!run}, the backend's [sleep] and clock: what code written once over
     the runners ({!Gcloud_runtime.Helpers}, the service layers) takes. *)

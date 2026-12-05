@@ -10,6 +10,7 @@ module type RUNNER = sig
     ?quota_project:string ->
     ?base_url:string ->
     ?log:(Openapi_runner.Log.event -> unit) ->
+    ?headers:(string * string) list ->
     unit ->
     client
 
@@ -602,13 +603,68 @@ module Make (R : RUNNER) = struct
     pr "  a static token, session on the API's host: %s" (credentials ());
     return ()
 
+  (* Client headers (Client.make ~headers) go with every media request:
+     metadata, uploads, a session URI's (sent without credentials, the
+     session being on another origin than the operation's), downloads;
+     an x-goog-api-version among them too. *)
+  let client_header_tests server =
+    section "client headers on media requests";
+    let c =
+      R.client ~auth:(Gcloud_runtime.Bearer "test-token")
+        ~base_url:(Fake_gcs.base_url server)
+        ~headers:[ ("X-Client", "c"); ("x-goog-api-version", "v9") ]
+        ()
+    in
+    let kind target =
+      let has s =
+        let n = String.length s in
+        let rec at i =
+          i + n <= String.length target
+          && (String.sub target i n = s || at (i + 1))
+        in
+        at 0
+      in
+      if has "upload_id=" then "session"
+      else if has "uploadType=resumable" then "resumable start"
+      else if has "uploadType=multipart" then "multipart"
+      else if has "alt=media" then "media"
+      else "metadata"
+    in
+    let shown () =
+      List.iter
+        (fun (r : Fake_gcs.request) ->
+          let all k =
+            String.concat "; "
+              (List.filter_map
+                 (fun (n, v) -> if n = k then Some v else None)
+                 r.headers)
+          in
+          pr "  %s %s: x-client [%s], x-goog-api-version [%s], authorization %b"
+            r.meth (kind r.target) (all "x-client") (all "x-goog-api-version")
+            (List.mem_assoc "authorization" r.headers))
+        (Fake_gcs.requests server);
+      Fake_gcs.clear server
+    in
+    let* _ =
+      M.upload ~protocol:`Resumable c (insert ~name:"hdr1" ()) (String "abc")
+    in
+    let* _ =
+      M.upload ~protocol:`Multipart c
+        (insert ~body:(Gcloud_storage_v1.Object.make ~name:"hdr2" ()) ())
+        (String "abc")
+    in
+    let* _ = M.download_to c (get "hdr1") (fun _ -> return ()) in
+    shown ();
+    return ()
+
   let main server =
     let c = R.client ~base_url:(Fake_gcs.base_url server) () in
     let* () = session_logs server in
     let* () = upload_tests server c in
     let* () = credential_tests server in
     let* () = download_tests server c in
-    provider_credential_tests server
+    let* () = provider_credential_tests server in
+    client_header_tests server
 end
 
 (* Gcloud_media over a runner in memory: a download's response as a

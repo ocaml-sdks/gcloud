@@ -29,8 +29,10 @@ which methods stream.
   endpoints are listed (`mtls_root_url`), not used.
 - **Universe domains** other than `googleapis.com`: offline only.
 - **API versions** (Compute's dated interfaces, `x-goog-api-version`):
-  chosen per call only, not per client; an operation's polls keep the
-  version of the method that started it
+  chosen per call (an operation's polls then keep the version of the
+  method that started it) or per client (a client header, which reaches
+  every request, polls included); a client's version replaces
+  `with_headers`' too, only a call's `run ~headers` replaces it
   ([API versions](generated-api.md#api-versions)).
 - **Batch requests** (`batchPath`): not supported (concurrency does the
   same job; a design: `dev/notes/workspace.md`).

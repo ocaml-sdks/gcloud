@@ -211,3 +211,14 @@ module Per_call = struct
       (Gcloud_storage_v1.Buckets.get ~bucket ())
   (* END per-call *)
 end
+
+module Client_headers = struct
+  (* BEGIN client-headers *)
+  (* Every request of this client, and the polls of its operations, under
+     Compute's version 2026-09-01. *)
+  let client () =
+    Gcloud_lwt.Client.default
+      ~headers:[ ("x-goog-api-version", "2026-09-01") ]
+      ()
+  (* END client-headers *)
+end

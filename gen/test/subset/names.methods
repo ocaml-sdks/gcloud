@@ -1,0 +1,4 @@
+# A subset of names.json whose names its own schemas would not give
+# (gen/test/subset).
+widgets.get
+widgets.list

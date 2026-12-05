@@ -1,0 +1,72 @@
+; Subsets (gcloud-gen --methods, dev/notes/subset.md) of the synthetic
+; documents: ../discovery.json through forms.methods (each form of entry,
+; a long-running operation and its poller's methods, a server stream,
+; pages, media, apiVersion headers, parameter enums), names.json (names
+; its subset's own schemas would not give: recorded in the pruned
+; document), ../oneof/discovery.json (unions, presence, a merge patch kept
+; or not); methods files and documents in error (not_json.json: an HTML
+; page, as a fetch can give). The pruned document forms.json, pruned
+; again (forms_again.json: the same). subset_test prints methods listed,
+; errors, the pruned documents' records, the multi-file form from the
+; whole document with --methods and from forms.json (the same bytes),
+; compare's verdicts on multi-file subsets against the whole bindings,
+; and a --dune-inc with --methods. compare (compare.ml) also serves
+; dev/subset-check.sh.
+
+(executable
+ (name compare)
+ (modules compare)
+ (libraries compiler-libs.common str))
+
+(rule
+ (targets forms.json)
+ (deps ../discovery.json forms.methods ../annotations/example.v1.json)
+ (action
+  (run
+   %{exe:../../src/main.exe}
+   --methods
+   forms.methods
+   --annotations
+   ../annotations
+   --source
+   gen/test/discovery.json
+   --prune
+   forms.json
+   ../discovery.json)))
+
+(rule
+ (targets forms_again.json)
+ (deps forms.json forms.methods ../annotations/example.v1.json)
+ (action
+  (run
+   %{exe:../../src/main.exe}
+   --methods
+   forms.methods
+   --annotations
+   ../annotations
+   --prune
+   forms_again.json
+   forms.json)))
+
+(rule
+ (alias runtest)
+ (action
+  (diff forms.json forms_again.json)))
+
+(test
+ (name subset_test)
+ (modules subset_test)
+ (package gcloud-gen)
+ (deps
+  (glob_files *.methods)
+  names.json
+  not_json.json
+  forms.json
+  ../discovery.json
+  ../pages.json
+  ../annotations/example.v1.json
+  ../oneof/discovery.json
+  ../oneof/annotations/oneoftest.v1.json)
+ (action
+  (run %{test} %{exe:../../src/main.exe} %{exe:compare.exe}))
+ (libraries yojson))

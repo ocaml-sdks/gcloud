@@ -1,0 +1,181 @@
+{
+  "basePath": "",
+  "description": "Names that depend on the whole document (gen/test/subset): a schema named like a top-level resource, an inline object named like a schema, parameter enums on which a resource's methods disagree.",
+  "discoveryVersion": "v1",
+  "id": "names:v1",
+  "kind": "discovery#restDescription",
+  "name": "names",
+  "protocol": "rest",
+  "resources": {
+    "things": {
+      "methods": {
+        "legacyGet": {
+          "description": "Gets a thing, as v1beta1 did.",
+          "httpMethod": "GET",
+          "id": "names.things.legacyGet",
+          "parameterOrder": [
+            "name"
+          ],
+          "parameters": {
+            "name": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "v1/{+name}:legacy",
+          "response": {
+            "$ref": "GoogleCloudNamesV1beta1Thing"
+          }
+        },
+        "spec": {
+          "description": "Gets a thing's specification.",
+          "httpMethod": "GET",
+          "id": "names.things.spec",
+          "parameterOrder": [
+            "name"
+          ],
+          "parameters": {
+            "name": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "v1/{+name}:spec",
+          "response": {
+            "$ref": "ThingSpec"
+          }
+        }
+      }
+    },
+    "widgets": {
+      "methods": {
+        "find": {
+          "description": "Finds a thing.",
+          "httpMethod": "GET",
+          "id": "names.widgets.find",
+          "parameterOrder": [
+            "name"
+          ],
+          "parameters": {
+            "name": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "view": {
+              "enum": [
+                "BASIC",
+                "FULL",
+                "LEGACY"
+              ],
+              "location": "query",
+              "type": "string"
+            }
+          },
+          "path": "v1/{+name}:find",
+          "response": {
+            "$ref": "GoogleCloudNamesV1Thing"
+          }
+        },
+        "get": {
+          "description": "Gets a thing.",
+          "httpMethod": "GET",
+          "id": "names.widgets.get",
+          "parameterOrder": [
+            "name"
+          ],
+          "parameters": {
+            "name": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "view": {
+              "enum": [
+                "BASIC",
+                "FULL"
+              ],
+              "location": "query",
+              "type": "string"
+            }
+          },
+          "path": "v1/{+name}",
+          "response": {
+            "$ref": "GoogleCloudNamesV1Thing"
+          }
+        },
+        "list": {
+          "description": "Lists widgets: a list of things.",
+          "httpMethod": "GET",
+          "id": "names.widgets.list",
+          "path": "v1/widgets",
+          "response": {
+            "$ref": "Things"
+          }
+        }
+      }
+    }
+  },
+  "revision": "20261201",
+  "rootUrl": "https://names.example.com/",
+  "schemas": {
+    "GoogleCloudNamesV1Thing": {
+      "description": "A thing.",
+      "id": "GoogleCloudNamesV1Thing",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "spec": {
+          "description": "Its specification, inline: ThingSpec2 in the whole document.",
+          "properties": {
+            "size": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudNamesV1beta1Thing": {
+      "description": "A thing of v1beta1: Thing_v1beta1 in the whole document.",
+      "id": "GoogleCloudNamesV1beta1Thing",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ThingSpec": {
+      "description": "A thing's specification.",
+      "id": "ThingSpec",
+      "properties": {
+        "color": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Things": {
+      "description": "Things, named like the resource: ThingsSchema in the whole document.",
+      "id": "Things",
+      "properties": {
+        "things": {
+          "items": {
+            "$ref": "GoogleCloudNamesV1beta1Thing"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "servicePath": "",
+  "title": "Names Test API",
+  "version": "v1"
+}

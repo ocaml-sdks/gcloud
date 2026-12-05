@@ -1,0 +1,4 @@
+# ../oneof/discovery.json (--merge-patch): a merge patch kept, its
+# unions and presence (annotations).
+things.get
+things.patch

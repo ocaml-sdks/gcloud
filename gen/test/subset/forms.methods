@@ -1,0 +1,14 @@
+# The methods of ../discovery.json kept (gen/test/subset): each form of
+# entry. A whole id: a typed long-running operation, which brings the
+# methods its poller embeds (operations.get and operations.cancel).
+example.projects.items.archive
+# Without the API's prefix: an apiVersion header and parameter enums,
+# one shared with a method left out, one not.
+projects.items.get
+projects.items.query  # a server stream (annotations)
+
+# A prefix: listWidgets, listPairs (pages) and listOdd (pages unresolved).
+projects.locations.list*
+files.insert  # media upload, with an apiVersion
+files.get     # media download
+projects.items.get  # twice: kept once

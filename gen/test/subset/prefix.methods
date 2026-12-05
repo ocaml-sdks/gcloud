@@ -1,0 +1,4 @@
+# A prefix matching no method, near a resource.
+projects.item.*
+# An id near no id.
+something.else

@@ -12,3 +12,13 @@ ack: [], again: [invalid], modack: [invalid]
 get: NOT_FOUND, publish: NOT_FOUND
 subscriber on a missing subscription: NOT_FOUND
 deleted: true
+== Eio: a switch failed during a publish
+  the publish sent: true
+  the message's promise: failed: Gcloud_pubsub.Closed: the publisher is closed
+  a flush: returned
+== Eio: a switch failed during a handler
+  handlers running: 1
+  after the switch failed: 0
+== Eio: a switch failed during an ack request
+  the ack sent: true
+  then stop: returned

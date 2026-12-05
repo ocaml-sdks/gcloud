@@ -890,6 +890,20 @@ module Make (R : RUNNER) = struct
           pump t
 
     and send t (b : item Batching.batch) =
+      (* Cancelled before its answer (Eio: the scope's switch failed or
+         finished): the batch's messages fail with Closed, and so does the
+         publisher (its scope can run nothing more), rather than their
+         promises and flush waiting for good (review 5). *)
+      let settled = ref false in
+      R.protect ~finally:(fun () ->
+          if not !settled then (
+            settled := true;
+            t.closed <- true;
+            List.iter (fun i -> settle t i (Error Closed)) b.items;
+            let dropped = Batching.finished t.batches b ~ok:false in
+            List.iter (fun i -> settle t i (Error Closed)) dropped;
+            broadcast t.idle))
+      @@ fun () ->
       let* r =
         R.catch
           (fun () ->
@@ -900,6 +914,7 @@ module Make (R : RUNNER) = struct
             R.return (Ok ids))
           (fun e -> R.return (Error e))
       in
+      settled := true;
       let ok =
         match r with
         | Ok ids when List.length ids = List.length b.items ->
@@ -1145,17 +1160,20 @@ module Make (R : RUNNER) = struct
             (List.find_opt (fun h -> h.m.ack_id = id) hs))
         failures
 
+    (* The count kept by RUNNER.protect: a request cancelled (Eio: the
+       scope's switch failed) no longer makes stop wait for good (review
+       5). *)
     let request t f =
       t.requests <- t.requests + 1;
       R.spawn t.scope (fun () ->
-          let* () =
-            R.catch f (fun e ->
-                report t (Ack_request_failed e);
-                R.return ())
-          in
-          t.requests <- t.requests - 1;
-          broadcast t.changed;
-          R.return ())
+          R.protect
+            ~finally:(fun () ->
+              t.requests <- t.requests - 1;
+              broadcast t.changed)
+            (fun () ->
+              R.catch f (fun e ->
+                  report t (Ack_request_failed e);
+                  R.return ())))
 
     (* Acks with exactly-once delivery: transient refusals sent again. *)
     let rec send_acks t attempt hs =
@@ -1229,7 +1247,22 @@ module Make (R : RUNNER) = struct
       t.running <- t.running + 1;
       if t.running > t.st.max_running then
         t.st <- { t.st with max_running = t.running };
+      (* A handler cancelled (Eio: the scope's switch failed): not
+         counted as running any more, its ordering key free, its message
+         released (neither acked nor nacked: its lease ends), by
+         RUNNER.protect (review 5). *)
+      let settled = ref false in
+      let settle () =
+        settled := true;
+        t.running <- t.running - 1;
+        if key <> "" then Hashtbl.remove t.busy key
+      in
       R.spawn t.scope (fun () ->
+          R.protect ~finally:(fun () ->
+              if not !settled then (
+                settle ();
+                release t h))
+          @@ fun () ->
           let* r =
             R.catch
               (fun () ->
@@ -1237,8 +1270,7 @@ module Make (R : RUNNER) = struct
                 R.return None)
               (fun e -> R.return (Some e))
           in
-          t.running <- t.running - 1;
-          if key <> "" then Hashtbl.remove t.busy key;
+          settle ();
           (match r with
           | None ->
               t.st <- { t.st with handled = t.st.handled + 1 };

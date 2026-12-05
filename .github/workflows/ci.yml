@@ -57,6 +57,14 @@ jobs:
           subsets=$(grep -v '^#' gen/subsets | awk 'NF { print $3 }')
           git diff --stat --exit-code -- api $subsets dune-project '*.opam'
           test -z "$(git status --porcelain -- api $subsets dune-project '*.opam')"
+      # A subset's document must be its methods file's pruning: pruned again
+      # with it, unchanged (a method added fails, one removed differs).
+      - run: |
+          grep -v '^#' gen/subsets | awk 'NF { print $1 "." $2 }' | while read -r api; do
+            ./_build/default/gen/src/main.exe --pages gen/pages.json --annotations gen/annotations \
+              --methods "gen/methods/$api" --prune "$RUNNER_TEMP/$api.json" "gen/spec/$api.json"
+            cmp "$RUNNER_TEMP/$api.json" "gen/spec/$api.json"
+          done
       # The API documentation, with no odoc warning. With openapi-gen as a
       # vendored checkout (at the same commit): references to Openapi_runtime
       # do not resolve against the installed package, which has no odoc

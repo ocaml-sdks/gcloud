@@ -1,6 +1,6 @@
 {0 Generating other APIs}
 
-The Discovery directory has 311 APIs (preferred versions); this repository packages 20 of them ([gcloud-api-*]). Any other API version is generated in your own dune project by [gcloud-gen], the generator of the packaged ones, with the same runtime and runners.
+The Discovery directory has 311 APIs (preferred versions); this repository packages 23 of them ([gcloud-api-*]). Any other API version is generated in your own dune project by [gcloud-gen], the generator of the packaged ones, with the same runtime and runners.
 
 {[
 opam install gcloud-gen gcloud-lwt openapi-lwt-curl

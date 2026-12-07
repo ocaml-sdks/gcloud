@@ -301,6 +301,13 @@ module type S = sig
       [overflow] (default [Drop]): when [max_buffered_bytes] are waiting.
       {!flush} or {!close} before exiting.
 
+      With Eio, close the writer before its switch ends. If the fibre
+      sending a batch is cancelled (the switch fails or finishes), or the
+      switch cannot run one any more, the batch is dropped and reported
+      ({!Gcloud_logging.constructor-Dropped}), and the writer is dead: closed, the
+      entries it holds dropped and reported, those written later too;
+      {!flush} returns.
+
       Entries written while the writer sends a batch, from its own work
       (the transport's and the client's log messages about its requests,
       an [on_error] logging a failed batch), and entries written from

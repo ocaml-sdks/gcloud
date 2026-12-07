@@ -120,7 +120,11 @@ let () =
 ```
 
 With Async, the writer's switch is `()` as with Lwt; with Eio it is the
-`Eio.Switch.t` whose fibers send the batches.
+`Eio.Switch.t` whose fibers send the batches: close the writer before
+the switch ends. If the switch fails or finishes while a batch is being
+sent, that batch is dropped and reported to `on_error` (`Dropped`), and
+the writer is dead: closed, the entries it holds dropped and reported,
+those written later too; `flush` returns.
 
 ## The generated API with the same client
 
@@ -142,7 +146,7 @@ Sinks, exclusions, metrics, buckets, views and `entries.copy` are in
   `on_error`; with `partial_success` (on `write_entries`) the valid
   entries of a request are written.
 - js_of_ocaml: the pure part (entries, the stdout format, the batching
-  policy) gives the same results under node (checked 2026-12-03); the
+  policy) gives the same results under node (checked); the
   writer needs only the runner's sleep and a background task;
   `detect_resource`'s default `read_file` (the GKE namespace file) uses
   `In_channel`.

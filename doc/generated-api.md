@@ -458,8 +458,8 @@ The polls of an operation keep the version of the method that started
 it, whatever its call sent; to poll under another, run
 `Gcloud_runtime.Operation.get o` with `with_headers`.
 
-To choose a version for every call of a client, give it as a client
-header ([Per-call settings](#per-call-settings)): it replaces the
+To choose a version for every call of a client that calls Compute only,
+give it as a client header ([Per-call settings](#per-call-settings)): it replaces the
 operation's on every request of the client, the polls of its operations
 included, and so does it replace `with_headers`' (a call's `run ~headers`
 still replaces it):
@@ -473,6 +473,12 @@ let client () =
     ~headers:[ ("x-goog-api-version", "2026-09-01") ]
     ()
 ```
+
+A client header goes to every API called with that client (one client
+serves every API): this client sends Compute's version to Cloud Storage,
+Pub/Sub or any other API it calls as well. To give a version to Compute
+only, give it per call (`run ~headers`, `Gcloud_runtime.with_headers`),
+or keep a client for Compute alone.
 
 Compute lists the versions it accepts when given one it does not know
 (400 `INVALID_ARGUMENT`); `v1` is its legacy one.

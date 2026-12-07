@@ -8,7 +8,7 @@
     runner ({!Make}); [Gcloud_lwt.Media], [Gcloud_eio.Media] and
     [Gcloud_async.Media] give them in each runner's idiom.
 
-    Uploads ([dev/notes/media.md] has the sources):
+    Uploads:
     - {b simple} ([uploadType=media]): the bytes alone, metadata in the
       query only;
     - {b multipart} ([uploadType=multipart]): a [multipart/related] body,

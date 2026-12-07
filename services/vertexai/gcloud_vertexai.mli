@@ -58,7 +58,9 @@
     with the same client and the runner's [run]; {!S.resolve} gives a
     model's resource name. Other parts of Vertex AI (tuning, batch
     prediction, endpoints, caches) are not covered: generate the whole
-    [aiplatform:v1] binding ([doc/generating.md]). *)
+    [aiplatform:v1] binding
+    ({{:https://ocaml-sdks.github.io/gcloud/gcloud/generating.html}Generating
+    the APIs you use}). *)
 
 module Api = Gcloud_vertexai_api
 (** The generated subset: [publishers.models.{generateContent,
@@ -447,7 +449,7 @@ module type S = sig
       the instances and predictions Google documents for its text
       embedding models: [text-embedding-005],
       [text-multilingual-embedding-002]). [gemini-embedding-001] answered
-      two texts in one request too (December 2026), though Google
+      two texts in one request too (seen live), though Google
       documents one per request for it: how many a request may carry is
       the model's limit, not checked here. A prediction of another shape fails with
       [Other (Unexpected _)]. Retried and timed as {!embed}. *)

@@ -21,7 +21,7 @@ Server streams over REST: the Vertex AI layer reads Gemini's [streamGenerateCont
 {- {b mTLS endpoints} (and certificate-bound tokens): not supported; the endpoints are listed ([mtls_root_url]), not used.}
 {- {b Universe domains} other than [googleapis.com]: offline only.}
 {- {b API versions} (Compute's dated interfaces, [x-goog-api-version]): chosen per call (an operation's polls then keep the version of the method that started it) or per client (a client header, which reaches every request, polls included); a client's version replaces [with_headers]' too, only a call's [run ~headers] replaces it ({{!page-generated_api} API versions}).}
-{- {b Batch requests} ([batchPath]): not supported (concurrency does the same job; a design: [dev/notes/workspace.md]).}
+{- {b Batch requests} ([batchPath]): not supported (concurrency does the same job).}
 {- {b Domain-wide delegation} ([~subject]): offline only (a fake token endpoint); never run against Google. (A user's consent, [gcloud-auth-consent], was checked live once with Lwt on Linux: Gmail, Sheets and Drive.)}
 {- {b Executable and AWS subject tokens} of [external_account] files: refused ([Unsupported]).}
 {- {b Emulators}: the Pub/Sub and Datastore emulators were not tried.}

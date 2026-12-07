@@ -92,7 +92,7 @@ Gcloud_vertexai_lwt.fold_stream client model
   0
 ]}
 
-A stream is retried as [generate] is (below, "Errors and retries"), also for an error event of the same codes, until its first chunk has arrived, never after: a transfer broken after that fails with [Other], the chunks delivered staying delivered. An error the stream ends with (an event with an [error] member, the HTTP status being 200 by then) is an [Api] error. A failure is final: every later read fails the same way (the Lwt stream is not closed, so that a reader who catches the error does not take the end of the stream for the answer's). Each read waits at most the generation's timeout (600 s by default, [?timeout]), the time the program takes between two reads included: a reader slower than that loses the transfer. Measured live (December 2026, [gemini-3.1-flash-lite] on [eu], about 200 tokens): the first chunk after 0.5 s, the end after 1.05 to 1.3 s, in 9 or 10 chunks.
+A stream is retried as [generate] is (below, "Errors and retries"), also for an error event of the same codes, until its first chunk has arrived, never after: a transfer broken after that fails with [Other], the chunks delivered staying delivered. An error the stream ends with (an event with an [error] member, the HTTP status being 200 by then) is an [Api] error. A failure is final: every later read fails the same way (the Lwt stream is not closed, so that a reader who catches the error does not take the end of the stream for the answer's). Each read waits at most the generation's timeout (600 s by default, [?timeout]), the time the program takes between two reads included: a reader slower than that loses the transfer. Measured live ([gemini-3.1-flash-lite] on [eu], about 200 tokens): the first chunk after 0.5 s, the end after 1.05 to 1.3 s, in 9 or 10 chunks.
 
 {1 Conversations}
 
@@ -277,7 +277,7 @@ A generation ([generate], the streams, the conversations' sends) is billed once 
 
 Timeouts: a generation waits at most 600 s ([?timeout], whatever the client's timeout) for its whole answer ([generate], [send]: Gemini answers once it has generated it), or for a stream's headers, then for each chunk (above); nothing bounds a whole stream that keeps moving. [count_tokens] and the embeddings take the client's timeout (60 s by default), or [?timeout]. A timeout is [Other (Transport "timed out after ...")].
 
-{b 403 [PERMISSION_DENIED], "Access requires an eligible paid billing account in a supported region, subject to our terms and policies"}: a test project whose billing account was not a paid one got it, now and then at first, then on every call; once the account had been made a paid one, on two calls 5 minutes apart, then on 3 calls in 25, then on none of 57 later the same day (December 2026). It is not retried (no 403 is, but a rate limit's): it is a permission error, and retrying it would hide a project that cannot call models. Programs that see it on a project known to be set up may retry it themselves, after a few seconds.
+{b 403 [PERMISSION_DENIED], "Access requires an eligible paid billing account in a supported region, subject to our terms and policies"}: a project whose billing account was not a paid one got it, now and then, then on every call; once the account was a paid one, it still came for a while (on two calls 5 minutes apart, then on 3 calls in 25), then on none of 57 calls the next day. It is not retried (no 403 is, but a rate limit's): it is a permission error, and retrying it would hide a project that cannot call models. Programs that see it on a project known to be set up may retry it themselves, after a few seconds.
 
 {1 Limits}
 
@@ -286,7 +286,7 @@ Timeouts: a generation waits at most 600 s ([?timeout], whatever the client's ti
 {- Not covered: tuning, batch prediction, context caches, files, endpoints and deployed models, Imagen and Veo, the Live API. [computeTokens], [publishers.models.get] and the request members the layer does not take (labels, cached contents) are in [Api] (below); the rest of Vertex AI needs the whole [aiplatform:v1] binding ({{!page-generating} Generating other APIs}).}
 {- [Response.text] and the conversations read the first candidate ([candidateCount] above 1: the response's [candidates]).}
 {- Numbers in a model's turn are kept as [float]s: an integer beyond 2^53 in a function call's arguments would not come back exact.}
-{- An event of a stream is at most 16 MiB (a longer one fails the stream with [Other]); Gemini's are a few KiB, an image's some MiB. Decoding one takes about six times its size at its peak: 93 MiB of heap for an event of 15 MiB of text (OCaml 5.4, measured December 2026).}
+{- An event of a stream is at most 16 MiB (a longer one fails the stream with [Other]); Gemini's are a few KiB, an image's some MiB. Decoding one takes about six times its size at its peak: 93 MiB of heap for an event of 15 MiB of text (OCaml 5.4).}
 {- Checked live: [gemini-3.1-flash-lite] (generation, streaming, chat, function calling, JSON mode, token counts), [gemini-embedding-001] and [text-embedding-005], with Lwt, Eio and Async. Thoughts ([thinkingConfig.includeThoughts]), safety blocks, an error in the middle of a stream and media parts were checked against a fake only.}}
 
 {1 The generated layer}

@@ -51,7 +51,7 @@ layer does.
   `with_headers`' too, only a call's `run ~headers` replaces it
   ([API versions](generated-api.md#api-versions)).
 - **Batch requests** (`batchPath`): not supported (concurrency does the
-  same job; a design: `dev/notes/workspace.md`).
+  same job).
 - **Domain-wide delegation** (`~subject`): offline only (a fake token
   endpoint); never run against Google. (A user's consent,
   `gcloud-auth-consent`, was checked live once with Lwt on Linux: Gmail,

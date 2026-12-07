@@ -12,7 +12,7 @@
     gRPC). What it costs, compared with the official clients: one request
     per batch of messages pulled (up to {!S.Subscriber.settings} [pull_max]
     at a time) rather than a stream; when there are no messages, a pull
-    waits on the server (about 20 s, measured 2026-12-03) and answers
+    waits on the server (about 20 s, measured) and answers
     empty; lease extensions, acks and nacks are separate requests (batched
     here); and exactly-once delivery confirms acks through error details
     rather than stream responses. Throughput per subscriber loop is bounded

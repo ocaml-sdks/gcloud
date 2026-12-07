@@ -183,6 +183,6 @@ ones; `Bq.Runner` is what the instance was made from.
 - `list_rows ~selected_fields`: top-level columns, returned in the
   table's order whatever the order given.
 - js_of_ocaml: the pure part (values, rows, parameters, schemas) gives the
-  same results under node as natively (checked 2026-12-03); the
+  same results under node as natively (checked); the
   operations work wherever `Gcloud_lwt` does (with `openapi-lwt-js`); not
   run live in JavaScript.

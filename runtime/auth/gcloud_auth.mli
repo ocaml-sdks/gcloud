@@ -234,7 +234,7 @@ val check_urls : ?universe_domain:string -> File.t -> (unit, error) result
       IPv6), or a loopback address or name.
     A refused file is {!Invalid_credentials} naming the field (the URL
     redacted, {!Gcloud_runtime.redact_url}). AWS sources (not implemented)
-    are not checked. Sources: [dev/notes/review.md]. *)
+    are not checked. *)
 
 (** {1 Where ADC looks} *)
 

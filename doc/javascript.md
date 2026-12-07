@@ -25,11 +25,9 @@ The program is the same as natively, e.g. the anonymous listing of
 ## What was run
 
 - Under node: an anonymous listing of a public bucket and an error decoded
-  (`checks/js/smoke.bc.js`, built by CI); a gzip object downloaded with
-  `fetch` (`checks/js/gzip.bc.js`, live); the storage layer's scenario
-  (buckets, strings, a resumable stream, ranges, an update, a 412,
-  compose, a listing, a resumed session; `checks/services/storage/js`,
-  live); application default credentials from the well-known file and a
+  (built by CI); a gzip object downloaded with `fetch` (live); the
+  storage layer's scenario (buckets, strings, a resumable stream, ranges,
+  an update, a 412, compose, a listing, a resumed session; live); application default credentials from the well-known file and a
   Pub/Sub call, in `js` and `wasm` modes (a throwaway program).
 - The pure parts of the BigQuery and Logging layers (values, rows,
   parameters, the stdout format, batching) give the same results under

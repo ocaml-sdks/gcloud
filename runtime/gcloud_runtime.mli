@@ -1,4 +1,4 @@
-(** Runtime of the Google API bindings ([gcloud-api]).
+(** Runtime of the generated Google API bindings (library [gcloud.runtime]).
 
     Generated operations perform no I/O: they return an {!op}, which a
     runner executes ([Gcloud_lwt], [Gcloud_eio]). Each operation carries
@@ -18,7 +18,7 @@ type auth =
       (** No credentials: public data (public buckets, the Discovery API). *)
   | Api_key of string
       (** An API key, sent as the [key] query parameter. (Storage ignores
-          the [x-goog-api-key] header, checked 2026-12-01.) Logged URLs
+          the [x-goog-api-key] header, checked live.) Logged URLs
           show it redacted ({!log_redact}). *)
   | Bearer of string
       (** An OAuth 2.0 access token (e.g. from [gcloud auth print-access-token]).
@@ -46,7 +46,7 @@ val with_headers : (string * string) list -> 'a op -> 'a op
 (** The operation with these headers added, replacing any of the same name
     (case-insensitively): per-request credentials, or another API version
     than the one a generated operation sends ([x-goog-api-version]:
-    [doc/generated-api.md], "API versions"). A client's [~headers] replace
+    {{!page-generated_api}Calling the generated API}, "API versions"). A client's [~headers] replace
     them in turn, as they replace the operation's own; a runner's
     [run ~headers] replace both. *)
 
@@ -62,7 +62,8 @@ val with_fields : string -> 'a op -> 'a op
 (** {1 Merge patches}
 
     The [PATCH] methods of APIs with merge-patch semantics (Storage,
-    Compute, BigQuery: [doc/generated-api.md]) take a patch built by the
+    Compute, BigQuery: {{!page-generated_api}Calling the generated API},
+    "Patches") take a patch built by the
     generated [patch] and [patch_of] of their body's schema
     ([Gcloud_storage_v1.Bucket.patch]), which call {!Patch} (openapi-gen's,
     included above). Bodies that stay records: {!with_nulls}. *)
@@ -226,7 +227,7 @@ end
 
 (** {1 Formats}
 
-    Google's string formats, as the generated types have them (PLAN 6.7):
+    Google's string formats, as the generated types have them:
     [google-datetime] and [date-time] are [Ptime.t] ({!date_time}), [date]
     [Ptime.date] ({!date}), [int64] and [uint64] [int64]
     ({!int64_string}, {!uint64_string}), [byte] decoded bytes
@@ -294,7 +295,7 @@ val double : float Jsont.t
     protobuf-java's parser refuses it; one below it reads as [0.] or a
     subnormal, as there and in protobuf-python. Firestore and Datastore
     store NaN and the infinities; the other APIs' acceptance of the strings
-    is not verified (dev/notes/review.md, review 4). *)
+    is not verified. *)
 
 val double_to_string : float -> string
 (** A double's text as {!double} writes it in a string (for parameters):
@@ -564,8 +565,7 @@ module Api : Openapi_runner.API
 
 (** {1 The runners' settings}
 
-    {!Openapi_runner}'s modules, types and values, by the names this module
-    gave them before openapi-gen moved them out of [Openapi_runtime]: a
+    {!Openapi_runner}'s modules, types and values, also available here: a
     client's retry policy ([Gcloud_lwt.Client.make ~retry:(Retry.make
     ...)]), log events and their function ([~log]), response cache
     ([~cache]), redirects, pacing, settings. [Openapi_runner]'s [error],

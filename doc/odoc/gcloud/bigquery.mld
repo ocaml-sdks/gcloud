@@ -122,4 +122,4 @@ let* _ = Bq.wait_job bq (Bq.job_ref job) in
 {- Streaming inserts are billed by the byte (not in the free tier) and may answer 404 for a while after a table is created; rows streamed recently are in the streaming buffer ([tabledata.list]'s [totalRows] does not count them yet).}
 {- [insert_all] without insert ids is not retried after a failure that may have been performed (a duplicate would be inserted).}
 {- [list_rows ~selected_fields]: top-level columns, returned in the table's order whatever the order given.}
-{- js_of_ocaml: the pure part (values, rows, parameters, schemas) gives the same results under node as natively (checked 2026-12-03); the operations work wherever [Gcloud_lwt] does (with [openapi-lwt-js]); not run live in JavaScript.}}
+{- js_of_ocaml: the pure part (values, rows, parameters, schemas) gives the same results under node as natively (checked); the operations work wherever [Gcloud_lwt] does (with [openapi-lwt-js]); not run live in JavaScript.}}

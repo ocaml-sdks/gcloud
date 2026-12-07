@@ -128,8 +128,7 @@ end of the stream for the answer's). Each read waits at most the
 generation's timeout (600 s by default, `?timeout`), the time the
 program takes between two reads included: a reader slower than that
 loses the transfer.
-Measured live (December 2026, `gemini-3.1-flash-lite` on `eu`, about 200
-tokens): the first chunk after 0.5 s, the end after 1.05 to 1.3 s, in
+Measured live (`gemini-3.1-flash-lite` on `eu`, about 200 tokens): the first chunk after 0.5 s, the end after 1.05 to 1.3 s, in
 9 or 10 chunks.
 
 ## Conversations
@@ -392,10 +391,10 @@ default), or `?timeout`. A timeout is `Other (Transport "timed out after
 
 **403 `PERMISSION_DENIED`, "Access requires an eligible paid billing
 account in a supported region, subject to our terms and policies"**: a
-test project whose billing account was not a paid one got it, now and
-then at first, then on every call; once the account had been made a paid
-one, on two calls 5 minutes apart, then on 3 calls in 25, then on none
-of 57 later the same day (December 2026). It is not retried (no 403
+project whose billing account was not a paid one got it, now and then,
+then on every call; once the account was a paid one, it still came for
+a while (on two calls 5 minutes apart, then on 3 calls in 25), then on
+none of 57 calls the next day. It is not retried (no 403
 is, but a rate limit's): it is a permission
 error, and retrying it would hide a project that cannot call models.
 Programs that see it on a project known to be set up may retry it
@@ -419,7 +418,7 @@ themselves, after a few seconds.
 - An event of a stream is at most 16 MiB (a longer one fails the stream
   with `Other`); Gemini's are a few KiB, an image's some MiB. Decoding
   one takes about six times its size at its peak: 93 MiB of heap for an
-  event of 15 MiB of text (OCaml 5.4, measured December 2026).
+  event of 15 MiB of text (OCaml 5.4).
 - Checked live: `gemini-3.1-flash-lite` (generation, streaming, chat,
   function calling, JSON mode, token counts), `gemini-embedding-001` and
   `text-embedding-005`, with Lwt, Eio and Async. Thoughts

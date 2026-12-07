@@ -38,11 +38,11 @@ refused with the same token). Scopes default to
 | User credentials (refresh token) | `authorized_user` | checked live: tokens, renewal, a single refresh for 10 concurrent calls, a real 401, scopes, the quota project, ID tokens |
 | Impersonation (IAM Credentials `generateAccessToken`, `generateIdToken`) | `impersonated_service_account`, or `Auth.impersonated` | checked live twice, with temporary service accounts (since removed) |
 | Metadata server (token, project id, ID tokens, universe) | none | offline only (a fake server); not run on Google Cloud |
-| Service-account key (JWT grant, self-signed JWT) | `service_account` | checked live with Lwt and Eio (2026-12-04, a temporary key, since deleted): the JWT grant and self-signed JWTs; needs `gcloud-auth-service-account` (mirage-crypto, x509) |
+| Service-account key (JWT grant, self-signed JWT) | `service_account` | checked live with Lwt and Eio: the JWT grant and self-signed JWTs; needs `gcloud-auth-service-account` (mirage-crypto, x509) |
 | Workload identity federation: file and URL subject tokens, STS, then impersonation | `external_account` | offline only |
 | Federated user (refresh through STS) | `external_account_authorized_user` | offline only |
 | Executable and AWS subject tokens | `external_account` | read, refused with `Unsupported` |
-| A user's consent with the program's own OAuth client (Gmail, Drive, Sheets) | saved as `authorized_user` | checked live once (2026-12-04, Lwt, Linux, a real browser): the flow, then Gmail, Sheets and Drive calls; otherwise offline (a fake token endpoint, a simulated browser) |
+| A user's consent with the program's own OAuth client (Gmail, Drive, Sheets) | saved as `authorized_user` | checked live once (Lwt, Linux, a real browser): the flow, then Gmail, Sheets and Drive calls; otherwise offline (a fake token endpoint, a simulated browser) |
 | Domain-wide delegation (`~subject`), with a key or keyless (`signJwt`) | `service_account`, `impersonated_service_account` | offline only |
 
 The quota project (billed, and whose quotas apply) is sent as
@@ -409,20 +409,17 @@ refused (`Unsupported`), as is delegation in another universe.
 gcloud's own request log (`GCLOUD_LOG`, a client's `~log`) has methods,
 URLs (secret query parameters redacted: `Gcloud_runtime.log_redact`),
 statuses and errors, never headers or bodies. What reaches `Logs`
-depends on the runner's HTTP stack (openapi-gen 7668ce7, the pinned
-version; `test/io/test_logs_*`, a recording reporter at `Debug`):
+depends on the runner's HTTP stack (measured with a reporter recording
+every message at `Debug`):
 
 - Lwt with curl (`openapi-lwt-curl`) and Async: nothing.
-- Lwt with cohttp (`openapi-lwt-cohttp`): nothing from openapi-lwt-cohttp
-  (before openapi-gen a3214d6 it wrote and read through cohttp-lwt-unix's
-  `Io`, which logs every line at `Debug`, source `cohttp.lwt.io`: tokens
-  and bodies). Measured over plain HTTP; its TLS (conduit-lwt-unix's
-  choice of library) was not.
+- Lwt with cohttp (`openapi-lwt-cohttp`): nothing. Measured over plain
+  HTTP; its TLS (conduit-lwt-unix's choice of library) was not.
 - Eio: nothing from openapi-eio; but over TLS, the `tls` library's `tls.tracing`
   source hex-dumps every record at `Debug`, the decrypted application
   data included (`application-data-out`, `application-data-in`): the
   `Authorization: Bearer` header, request and response bodies, and the
-  session's traffic secrets. Measured live (2026-12-03): the access token
+  session's traffic secrets. Measured live: the access token
   and a response's body found in its hexdumps of one request.
 
 With `Logs` at `Debug` (`Logs.set_level (Some Debug)` sets every source),

@@ -131,7 +131,7 @@ let copy client fs ~bucket ~name =
   and a session's start too), whose JSON is decoded, not in downloads nor
   a session's chunks, so that a download's ranges and checksums are those of the
   bytes stored.
-- Checked live on Cloud Storage (`checks/media`): simple, multipart and
+- Checked live on Cloud Storage: simple, multipart and
   resumable uploads (interrupted and resumed, unknown length), whole,
   ranged, interrupted and transcoded downloads, with Lwt and Eio, and a
   gzip object downloaded with `fetch` under node.

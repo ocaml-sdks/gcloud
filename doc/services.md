@@ -26,4 +26,4 @@ sequences, Async pipes). `gcloud-services.logging-logs` is built where
 
 Every layer was checked live with Lwt, Eio and Async in a test project
 (Vertex AI's by calling models only), and offline against fakes with the
-three runners (`checks/services/`, `test/services/`).
+three runners.

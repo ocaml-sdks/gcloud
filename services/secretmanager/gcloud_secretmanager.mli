@@ -15,7 +15,7 @@
     ([https://secretmanager.L.rep.googleapis.com/]), as every request of
     {!Gcloud_secretmanager_v1} naming a location: the runners send them
     there ({!Gcloud_runtime.Endpoint.resolve}; the global endpoint refuses
-    them, checked 2026-12-03); a client's [base_url] (an emulator, a fake)
+    them); a client's [base_url] (an emulator, a fake)
     still takes precedence. A version is a number, [latest], an
     alias, or a full version name.
 

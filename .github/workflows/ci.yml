@@ -79,9 +79,12 @@ jobs:
           ! grep -q -i warning doc.log
       # The documentation site (GitHub Pages, deployed by the pages job on
       # pushes to main): odoc's pages, opening on the gcloud package's page,
-      # which lists the guides and the other packages.
+      # which lists the guides and the other packages; with openapi-runtime's
+      # pages (vendored, at the pinned commit), which gcloud's link to and
+      # @doc does not build.
       - if: matrix.ocaml-compiler == '5.4'
         run: |
+          opam exec -- dune build _build/default/_doc/_html/openapi-runtime/index.html _build/default/_doc/_html/openapi-runtime/Openapi_runtime/index.html _build/default/_doc/_html/openapi-runtime/Openapi_runner/index.html
           cp -r _build/default/_doc/_html site
           chmod -R u+w site
           printf '%s\n' '<!DOCTYPE html>' '<meta charset="utf-8">' '<title>gcloud</title>' '<meta http-equiv="refresh" content="0; url=gcloud/index.html">' '<a href="gcloud/index.html">gcloud</a>' > site/index.html

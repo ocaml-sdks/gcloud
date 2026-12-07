@@ -819,7 +819,7 @@ scripted, the unlisted location sent to the fake).
 | 7 | 64 MiB events: about 350 MB for one; the counter reset by a read completing any event | fixed: 16 MiB, the count exact (fed line by line); measured: 15 MiB of text, 93 MiB of heap, 85 MB RSS; a 60 MiB event refused at 31 MiB of heap (before: 372 MiB) | `test_vx_pure` "an event, then 17 MiB without end in the same reads" (before: a JSON error at the end of the 17 MiB) |
 | 8 | The stream classification re-implemented `run`'s without headers; the 403 sentence | fixed: `Gcloud_runtime.failure_verdict`, the classification `run` uses, with the failed response's headers (`with_response_body`'s `?on_response`), shared with `Gcloud_media` (its download retries now read a 503's `Retry-After`); the sentence: no 403 but a rate limit's | `test_vx_pure`: a 503 with `Retry-After: 0.25` (slept 0.25), a 429 with `RetryInfo` 0.125 s, the verdict table; `test/media`: a download's 503 with `Retry-After: 0.25` |
 | 9 | An unlisted location failed at call time with an undocumented `Invalid_argument` | fixed: a region's name goes to `L-<root host>` when the API lists locational endpoints all of that form (`aiplatform` only among the repository's bindings: Cloud Run's document has such endpoints but is not served by name); any other location refused by `Gcloud_vertexai.model`, documented. Deviation: an unknown multi-region (`asia`) is refused rather than sent to `asia-aiplatform`, which is not how multi-regions are served (`eu-aiplatform` answers 404) | "locations" (before: `Invalid_argument` from the runtime at call time); `test_runtime`, the new cases |
-| 10 | An empty `data:` event fails the stream | upstream's (`Openapi_runtime.Sse`), not patched; below | — |
+| 10 | An empty `data:` event fails the stream | fixed in the layer: an event whose data is empty or blanks (a keep-alive) is skipped before decoding; not an upstream bug (below) | `test_vx_pure` "empty and blank events between two chunks" (before: "Expected JSON value but found end of text") |
 | 11 | A body ending mid-event before the first chunk | not retried (as a transport error at that point now), message "the stream ended in the middle of an event: ..." | `test_vx_pure` "the body ending in its first event" |
 | 12 | "billed twice" | the guide and the `.mli` rewritten (a generation retried only when the server did not do the work) | — |
 | 13 | The check printed Google's messages verbatim | the project id as `PROJECT`, `projects/<digits>` as `projects/NUMBER` | checked on sample messages |
@@ -866,19 +866,22 @@ Decisions:
 - A `send` of other parts while answers are kept drops them once the
   server has answered.
 
-## For upstream (openapi-gen): an empty `data:` event (nit 10)
+## An empty `data:` event (nit 10)
 
-`Openapi_runtime.Sse` dispatches an event whose data buffer is empty:
-for the input `data:\n\n`, `Sse.feed` returns an event
-with `data = ""`. The WHATWG HTML specification, "Interpreting an event
-stream", dispatch step 2: "If the data buffer is an empty string, set
-the data buffer and the event type buffer to the empty string and
-return" (no event). A consumer decoding each event as JSON then fails on
-an event the specification never delivers (Gcloud_vertexai: "Expected
-JSON value but found end of text"). Gemini sends none; seen with a
-scripted stream only. Fix: in the dispatch, return no event when the
-data buffer is empty (resetting the event type); a test: `data:\n\n`
-between two events gives the two events only.
+For the input `data:\n\n`, `Openapi_runtime.Sse.feed` returns an event
+with `data = ""`, as the WHATWG HTML specification has it ("Interpreting
+an event stream"): a `data` field appends its value and a line feed to
+the data buffer, so the buffer holds `"\n"`; dispatch step 2 drops an
+event only when the buffer is empty (a block with no `data` line), and
+step 3 removes the trailing line feed: the event is dispatched with the
+empty string. The review's note took it for an upstream bug; it is not.
+The consumer must skip it: `Gcloud_vertexai`'s `events` decoded each
+event as JSON and failed the stream ("Expected JSON value but found end
+of text"). Fixed (on `docs-pass`, after `6655770`): an event whose data
+is empty or only blanks (space, tab, CR, LF) is skipped before decoding;
+`test_vx_pure`, "empty and blank events between two chunks" (`data:`,
+`data:  ` and two empty `data:` lines between two chunks: both chunks,
+no error). Gemini sends none; seen with a scripted stream only.
 
 ## Checks (2026-12-05, review5-fixes on 6508c7d, openapi-gen 7668ce7)
 

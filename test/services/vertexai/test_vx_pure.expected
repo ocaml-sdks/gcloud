@@ -23,6 +23,7 @@ refused: HTTP 200, unexpected response: an event of the stream longer than 16777
 reading on after an error event: a / HTTP 503 UNAVAILABLE: overloaded / HTTP 503 UNAVAILABLE: overloaded / HTTP 503 UNAVAILABLE: overloaded
 the body ending in its first event: HTTP 200, unexpected response: the stream ended in the middle of an event: Unclosed string; attempts 1, released 1, slept 0 times
 an event, then 17 MiB without end in the same reads: HTTP 200, unexpected response: an event of the stream longer than 16777216 bytes; attempts 1, released 1, slept 0 times
+empty and blank events between two chunks: a|b; attempts 1, released 1, slept 0 times
 a 503 with Retry-After: 0.25: Hello|, world|!; attempts 2, released 1, slept 1 times
   slept 0.25
 a 429 with RetryInfo 0.125s: Hello|, world|!; attempts 2, released 1, slept 1 times

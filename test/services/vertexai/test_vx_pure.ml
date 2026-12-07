@@ -282,7 +282,22 @@ let () =
            (first ^ String.sub mib 0 (String.length mib - String.length first))
         :: List.init 16 (fun _ -> Bytes mib));
     ];
-  show "an event, then 17 MiB without end in the same reads" chunks
+  show "an event, then 17 MiB without end in the same reads" chunks;
+  (* 10: events whose data is empty ("data:" and a blank line, a
+     keep-alive), a space, or a line feed (two empty data lines), between
+     two chunks: skipped. *)
+  reset
+    [
+      Ok
+        [
+          Bytes
+            (event_of (chunk "a")
+            ^ "\n\ndata:\n\ndata:  \n\ndata:\ndata:\n\n"
+            ^ event_of (chunk "b")
+            ^ "\n\n");
+        ];
+    ];
+  show "empty and blank events between two chunks" chunks
 
 let () =
   (* 8: the server's delay, from the failed response's headers (as run

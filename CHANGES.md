@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `7668ce7` (pinned).
+`gcloud-services-async`. On openapi-gen `d9b396e` (pinned).
 
 ### The generated APIs
 
@@ -256,8 +256,8 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   instruction, generation settings, JSON mode with a schema, tools and
   function declarations, safety) with accessors on the response; streams
   over `alt=sse` read as they come (an `Lwt_stream.t`, an Eio `Seq.t`,
-  memoised, an Async pipe, a fold), an error event an `Api` error, a
-  failure final, an event at most 16 MiB, the transfer released on an
+  memoised, an Async pipe, a fold), an event with empty or blank data
+  (a keep-alive) skipped, an error event an `Api` error, a failure final, an event at most 16 MiB, the transfer released on an
   early stop, an exception or a cancellation; a generation's timeout
   (600 s by default, per call `?timeout`: the whole answer, or each read
   of a stream), and its retries only when the server did not do the

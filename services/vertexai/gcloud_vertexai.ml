@@ -636,8 +636,14 @@ module Make (R : RUNNER) = struct
       in
       go 0 0
     in
+    (* An event whose data is empty or blanks ([data:] and a blank line, a
+       keep-alive) carries no response: skipped. *)
+    let blank =
+      String.for_all (function ' ' | '\t' | '\n' | '\r' -> true | _ -> false)
+    in
     let rec next () =
       match Queue.take_opt queue with
+      | Some ((e : Sse.event), _) when blank e.data -> next ()
       | Some ((e : Sse.event), unterminated) -> (
           match G.decode_json Jsont.json e.data with
           | Error m ->

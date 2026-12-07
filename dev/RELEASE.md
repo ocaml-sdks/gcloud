@@ -282,8 +282,9 @@ the largest, as measured above; not built):
   4 jobs); `dev/subset-check.sh`: 28 subsets, nothing differing in code
   or missing, all compiled.
 - Live, in the check project: `checks/compute` (Lwt), `checks/live_api`
-  (Lwt and Eio), `checks/live` (Eio): 0 failures, nothing left. Not run:
-  `checks/workspace` (needs the owner's consent; built only).
+  (Lwt and Eio), `checks/live` (Eio): 0 failures, nothing left. `checks/workspace`
+  (Lwt, run by the owner with a new consent on 2026-12-08, Sheets and
+  Drive included): all passed, its two files deleted.
 
 ## Checked for this release (2026-12-03)
 

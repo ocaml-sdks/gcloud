@@ -5,10 +5,9 @@ the consent flow of installed applications, domain-wide delegation,
 three API packages, their bindings checked against a fake server,
 examples, a live check (built, not run), the guide's section "User
 credentials and Workspace APIs" (`doc/authentication.md`), and a design
-for batch requests (not implemented). Nothing here was run against
-Google: no consent, no token request, no API call. The only network
-access was unauthenticated: Discovery documents (`gen/update-spec.sh`)
-and documentation pages.
+for batch requests (not implemented). The branch's own work ran nothing against Google (the only network
+access was unauthenticated: Discovery documents and documentation
+pages); the owner then ran the live check, twice (below).
 
 Since 2026-12-05 (the packaging decision, `dev/RELEASE.md` decision 3),
 Gmail, Sheets and Drive are no longer packages: users generate the
@@ -34,6 +33,14 @@ bytes, equal), `delete`. The check's two files were deleted, the saved
 credentials too. Not run live: domain-wide delegation (needs a Workspace
 domain and its administrator), the Eio and Async examples, a refresh
 after the first token's expiry.
+
+Run again by the owner on 2026-12-08 (main at 04ff93d, the bindings now
+the private subsets `test/apis/gmail`, `sheets`, `drive`; a new consent,
+`GCLOUD_CHECK_WORKSPACE_WRITE=1`): all passed, the same 15 lines (the
+three scopes granted, the file saved with mode 600, Gmail's profile and
+a message, the spreadsheet created, renamed, written and read, the CSV
+export, the multipart create, the list, the download of 1020 bytes
+equal, both files deleted).
 
 ## Decisions
 
@@ -406,7 +413,8 @@ gives most of the gain where the runner has it.
 
 ## Assumptions, not tested live
 
-Nothing in this branch ran against Google. In particular, unverified:
+Unverified when the branch was written (the live check above has since
+covered the consent flow and the three APIs with Lwt):
 
 - the consent flow with a real browser and Google's consent screen; that
   Google accepts `http://127.0.0.1:PORT/` for a Desktop app client without

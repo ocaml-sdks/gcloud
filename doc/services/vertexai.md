@@ -390,15 +390,12 @@ default), or `?timeout`. A timeout is `Other (Transport "timed out after
 ...")`.
 
 **403 `PERMISSION_DENIED`, "Access requires an eligible paid billing
-account in a supported region, subject to our terms and policies"**: a
-project whose billing account was not a paid one got it, now and then,
-then on every call; once the account was a paid one, it still came for
-a while (on two calls 5 minutes apart, then on 3 calls in 25), then on
-none of 57 calls the next day. It is not retried (no 403
-is, but a rate limit's): it is a permission
-error, and retrying it would hide a project that cannot call models.
-Programs that see it on a project known to be set up may retry it
-themselves, after a few seconds.
+account in a supported region, subject to our terms and policies"**: it
+is not retried (no 403 is, but a rate limit's): it is a permission
+error, and retrying it would hide a project that cannot call models. A
+project whose billing account has just become a paid one may get it on
+some calls for a while; a program that sees it on a project known to be
+set up may retry it itself, after a few seconds.
 
 ## Limits
 

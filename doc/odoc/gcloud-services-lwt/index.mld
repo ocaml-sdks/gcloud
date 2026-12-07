@@ -1,5 +1,26 @@
 {0 gcloud-services-lwt}
 
-The service layers over [gcloud-lwt], with Lwt streams.
+The service layers of {{:https://ocaml-sdks.github.io/gcloud/gcloud-services/index.html}gcloud-services} instantiated over {{:https://ocaml-sdks.github.io/gcloud/gcloud-lwt/index.html}gcloud-lwt}, with Lwt: results are promises, streams are Lwt streams, failures are Lwt failures with {!Gcloud_runtime.Error}. They take the runner's client: the same client serves the layers and the generated APIs.
+
+{[
+let main () =
+  let open Lwt.Syntax in
+  let* client = Gcloud_lwt.Client.default () in
+  let* key = Gcloud_secretmanager_lwt.get client "signing-key" in
+  let* _ =
+    Gcloud_storage_lwt.Objects.put_string client ~bucket:"my-bucket"
+      ~name:"notes/a.txt" "hello"
+  in
+  let* id =
+    Gcloud_pubsub_lwt.publish_one client "events"
+      ~attributes:[ ("key-length", string_of_int (String.length key)) ]
+      "uploaded"
+  in
+  Lwt_io.printl id
+]}
+
+{1 Where to start}
+
+The guide {{:https://ocaml-sdks.github.io/gcloud/gcloud/services.html}Service layers}, in the documentation of {{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}, and one guide per service ({{:https://ocaml-sdks.github.io/gcloud/gcloud/storage.html}Cloud Storage}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/pubsub.html}Pub/Sub}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/secretmanager.html}Secret Manager}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/bigquery.html}BigQuery}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/logging.html}Cloud Logging}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/firestore.html}Firestore}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/datastore.html}Datastore}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/vertexai.html}Vertex AI}) show their use with each runner. A module here includes its layer's signature, [Gcloud_<service>.S], where the functions are documented, with the types of [Gcloud_lwt].
 
 {!modules: Gcloud_storage_lwt Gcloud_pubsub_lwt Gcloud_secretmanager_lwt Gcloud_bigquery_lwt Gcloud_logging_lwt Gcloud_firestore_lwt Gcloud_datastore_lwt Gcloud_vertexai_lwt Gcloud_services_runner_lwt}

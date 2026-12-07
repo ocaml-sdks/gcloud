@@ -1,5 +1,6 @@
-(** Datastore with Lwt ({!Gcloud_datastore}): e.g.
-    [Gcloud_datastore_lwt.get client (Gcloud_datastore.key p ["Task", Name "t1"])].
+(** Datastore with Lwt ({!Gcloud_datastore}).
+
+    For example, [Gcloud_datastore_lwt.get client (Gcloud_datastore.key p ["Task", Name "t1"])].
     Failures are Lwt failures with {!Gcloud_runtime.exception-Error}.
     Cancelling the promise of {!Gcloud_datastore.S.run_transaction} rolls the
     transaction back (a rollback request, which the cancellation does not

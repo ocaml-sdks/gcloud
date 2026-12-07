@@ -1,5 +1,37 @@
 {0 gcloud-async}
 
-Run Google API operations with Async: {!Gcloud_async}, over openapi-async (libcurl in Async's thread pool). The guides are in the documentation of [gcloud].
+Sends the operations of Google's generated APIs with Async:
+{!Gcloud_async}, openapi-async's runner (libcurl in Async's thread pool)
+with Google's credentials, errors and retries. This prints the Pub/Sub
+topics of the credentials' project, with the packaged Pub/Sub API
+([gcloud-api-pubsub.v1]):
+
+{[
+open Async
+
+let main () =
+  Gcloud_async.Client.default () >>= fun client ->
+  Gcloud_async.Client.project client >>= fun project ->
+  Gcloud_async.all client
+    (Gcloud_pubsub_v1.Projects.Topics.list
+       ~project:("projects/" ^ Option.get project)
+       ())
+  >>| List.iter (fun (t : Gcloud_pubsub_v1.Topic.t) -> print_endline t.name)
+]}
+
+{1 Where to start}
+
+{!Gcloud_async.Client} holds the credentials
+({!Gcloud_async.Client.default}: application default credentials),
+{!Gcloud_async.run} sends an operation, {!Gcloud_async.all} and
+{!Gcloud_async.items} go through pages. Failures raise
+{!Gcloud_runtime.Error} to the current monitor. The guides are in the
+documentation of
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}:
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/getting_started.html}Getting
+started} and
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/generated_api.html}Calling
+the generated API}; the service layers over this runner are
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-services-async/index.html}gcloud-services-async}.
 
 {!modules: Gcloud_async}

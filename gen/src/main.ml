@@ -1529,6 +1529,10 @@ let single_module (g : generated) =
   Buffer.add_string mli (g.main_items ~sig_:true);
   (Buffer.contents ml, Buffer.contents mli)
 
+(* The documentation site, where the API packages' pages link to the
+   others. *)
+let site = "https://ocaml-sdks.github.io/gcloud/"
+
 (* --package: the dune-project stanza of an API's package (printed), and
    DIR/index.mld, its odoc page, from the documents of its versions. *)
 let package name dir files =
@@ -1586,12 +1590,21 @@ let package name dir files =
   Out_channel.with_open_bin (Filename.concat dir "index.mld") (fun oc ->
       Printf.fprintf oc
         "{0 %s}\n\n\
-         %s ([%s]), generated from its Discovery document by [gcloud-gen]; see \
-         the guides in the documentation of [gcloud].\n\n\
+         %s ([%s]), generated from its Discovery document by \
+         {{:%sgcloud-gen/index.html}gcloud-gen}. A function of the binding \
+         sends nothing: it returns an operation, which a runner sends: \
+         {{:%sgcloud-lwt/index.html}gcloud-lwt}, \
+         {{:%sgcloud-eio/index.html}gcloud-eio} or \
+         {{:%sgcloud-async/index.html}gcloud-async}.\n\n\
+         {1 Where to start}\n\n\
+         The guide {{:%sgcloud/generated_api.html}Calling the generated API}, \
+         in the documentation of {{:%sgcloud/index.html}gcloud}, explains the \
+         names, types, pages, long-running operations and errors of the \
+         generated modules.\n\n\
          {1 Libraries}\n\n\
          {ul\n\
          %s}\n"
-        name title api
+        name title api site site site site site site
         (String.concat ""
            (List.map
               (fun (pub, m, _, link, _) ->

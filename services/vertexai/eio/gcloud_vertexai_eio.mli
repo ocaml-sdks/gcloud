@@ -1,5 +1,6 @@
-(** Vertex AI with Eio ({!Gcloud_vertexai}), in direct style: e.g.
-    [Gcloud_vertexai_eio.generate client model (Gcloud_vertexai.prompt "...")].
+(** Vertex AI with Eio ({!Gcloud_vertexai}), in direct style.
+
+    For example, [Gcloud_vertexai_eio.generate client model (Gcloud_vertexai.prompt "...")].
     Failures raise {!Gcloud_runtime.exception-Error}. Cancelling the fiber
     reading a stream releases its transfer. *)
 

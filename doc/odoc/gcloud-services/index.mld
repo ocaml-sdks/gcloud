@@ -1,5 +1,46 @@
 {0 gcloud-services}
 
-The service layers, each a functor over a runner: Cloud Storage, Pub/Sub, Secret Manager, BigQuery, Cloud Logging, Firestore, Datastore, Gemini on Vertex AI (with the subset of its API it uses, [Gcloud_vertexai_api]), and a [Logs] reporter. Instances: [gcloud-services-lwt], [gcloud-services-eio], [gcloud-services-async]. The guides (one per service) are in the documentation of [gcloud].
+Service layers: hand-written modules over the generated APIs, for the
+common tasks of the most used services, each a functor over a runner.
+Programs use their instances, in
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-services-lwt/index.html}gcloud-services-lwt},
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-services-eio/index.html}gcloud-services-eio}
+or
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-services-async/index.html}gcloud-services-async}
+([Gcloud_storage_lwt], [Gcloud_storage_eio]...), with the same client
+as the generated API.
+
+{1 Where to start}
+
+The guide
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/services.html}Service
+layers}, in the documentation of
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}, then
+one per service:
+
+{ul
+{- {{:https://ocaml-sdks.github.io/gcloud/gcloud/storage.html}Cloud Storage}:
+   {!Gcloud_storage}, buckets, objects, resumable uploads, signed URLs.}
+{- {{:https://ocaml-sdks.github.io/gcloud/gcloud/pubsub.html}Pub/Sub}:
+   {!Gcloud_pubsub}, a batching publisher and a subscriber loop.}
+{- {{:https://ocaml-sdks.github.io/gcloud/gcloud/secretmanager.html}Secret Manager}:
+   {!Gcloud_secretmanager}.}
+{- {{:https://ocaml-sdks.github.io/gcloud/gcloud/bigquery.html}BigQuery}:
+   {!Gcloud_bigquery}, queries with typed rows, loading data, jobs.}
+{- {{:https://ocaml-sdks.github.io/gcloud/gcloud/logging.html}Cloud Logging}:
+   {!Gcloud_logging}, a batching writer, and {!Gcloud_logging_logs}, a
+   [Logs] reporter.}
+{- {{:https://ocaml-sdks.github.io/gcloud/gcloud/firestore.html}Firestore}:
+   {!Gcloud_firestore}, documents, queries, transactions.}
+{- {{:https://ocaml-sdks.github.io/gcloud/gcloud/datastore.html}Datastore}:
+   {!Gcloud_datastore}, entities, queries, transactions.}
+{- {{:https://ocaml-sdks.github.io/gcloud/gcloud/vertexai.html}Vertex AI}:
+   {!Gcloud_vertexai}, Gemini's generation, streams, conversations,
+   function calling and embeddings, over {!Gcloud_vertexai_api}, the
+   part of [aiplatform:v1] it uses (titled "Agent Platform API" in its
+   Discovery document).}}
+
+{!Gcloud_services_runner} is what the layers with transactions need
+from a runner.
 
 {!modules: Gcloud_storage Gcloud_pubsub Gcloud_secretmanager Gcloud_bigquery Gcloud_logging Gcloud_firestore Gcloud_datastore Gcloud_vertexai Gcloud_vertexai_api Gcloud_logging_logs Gcloud_services_runner}

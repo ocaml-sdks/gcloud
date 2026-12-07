@@ -1,5 +1,6 @@
-(** Firestore with Lwt ({!Gcloud_firestore}): e.g.
-    [Gcloud_firestore_lwt.get client (Gcloud_firestore.doc users "alice")].
+(** Firestore with Lwt ({!Gcloud_firestore}).
+
+    For example, [Gcloud_firestore_lwt.get client (Gcloud_firestore.doc users "alice")].
     Failures are Lwt failures with {!Gcloud_runtime.exception-Error}.
     Cancelling the promise of {!Gcloud_firestore.S.run_transaction} rolls the transaction back
     (a rollback request, which the cancellation does not stop). *)

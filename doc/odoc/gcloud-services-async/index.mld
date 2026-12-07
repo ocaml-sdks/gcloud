@@ -1,5 +1,9 @@
 {0 gcloud-services-async}
 
-The service layers over [gcloud-async], with Async pipes.
+The service layers of {{:https://ocaml-sdks.github.io/gcloud/gcloud-services/index.html}gcloud-services} instantiated over {{:https://ocaml-sdks.github.io/gcloud/gcloud-async/index.html}gcloud-async}, with Async: results are deferreds, streams are pipes (carrying a failure as their last element), failures raise {!Gcloud_runtime.Error} to the current monitor. They take the runner's client: the same client serves the layers and the generated APIs.
+
+{1 Where to start}
+
+The guide {{:https://ocaml-sdks.github.io/gcloud/gcloud/services.html}Service layers}, in the documentation of {{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}, and one guide per service ({{:https://ocaml-sdks.github.io/gcloud/gcloud/storage.html}Cloud Storage}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/pubsub.html}Pub/Sub}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/secretmanager.html}Secret Manager}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/bigquery.html}BigQuery}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/logging.html}Cloud Logging}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/firestore.html}Firestore}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/datastore.html}Datastore}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/vertexai.html}Vertex AI}) show their use with each runner. A module here includes its layer's signature, [Gcloud_<service>.S], where the functions are documented, with the types of [Gcloud_async].
 
 {!modules: Gcloud_storage_async Gcloud_pubsub_async Gcloud_secretmanager_async Gcloud_bigquery_async Gcloud_logging_async Gcloud_firestore_async Gcloud_datastore_async Gcloud_vertexai_async Gcloud_services_runner_async}

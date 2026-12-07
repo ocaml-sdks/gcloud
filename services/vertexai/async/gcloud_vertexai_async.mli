@@ -1,5 +1,6 @@
-(** Vertex AI with Async ({!Gcloud_vertexai}): e.g.
-    [Gcloud_vertexai_async.generate client model (Gcloud_vertexai.prompt "...")].
+(** Vertex AI with Async ({!Gcloud_vertexai}).
+
+    For example, [Gcloud_vertexai_async.generate client model (Gcloud_vertexai.prompt "...")].
     Failures raise {!Gcloud_runtime.exception-Error} to the current
     monitor; pipes carry them as their last element. Async has no
     cancellation: closing a stream's pipe releases its transfer. *)

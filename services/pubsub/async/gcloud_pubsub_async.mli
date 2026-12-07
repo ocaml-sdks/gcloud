@@ -1,4 +1,6 @@
-(** Pub/Sub with Async ({!Gcloud_pubsub}). Failures raise
+(** Pub/Sub with Async ({!Gcloud_pubsub}).
+
+    Failures raise
     {!Gcloud_runtime.exception-Error} to the current monitor; a publisher's promises
     are deferred results ([Ok id] or [Error e]); publishers and subscribers
     need no scope; pipes carry errors as their last element. *)

@@ -1,14 +1,38 @@
 {0 gcloud-gen}
 
-[gcloud-gen] generates the binding of a Google API version from its
-Discovery document (it generated the [gcloud-api-*] packages), in a
-dune project: the methods of a file as one module
-([gcloud-gen --methods FILE DOCUMENT -o NAME]), from the document pruned
-to them ([gcloud-gen --fetch API VERSION --methods FILE]), or a whole API
-([gcloud-gen --dune-inc DOCUMENT LIBRARY] writes the rules that generate
-and build it). [gcloud-gen-fetch API VERSION] fetches a whole document.
-Installed with them, in [share/gcloud-gen]: the pagination overrides and
-the annotations (result types of long-running operations, proto3
+[gcloud-gen] generates the OCaml binding of a Google API version from
+its Discovery document, in your dune project: a module per schema and
+per resource, a function per method, the API's documentation converted
+to odoc. It generated the [gcloud-api-*] packages, and generates any
+other API with a Discovery document: Compute Engine, Cloud Run, Gmail,
+Drive, Sheets...
+
+{ul
+{- [gcloud-gen --fetch API VERSION --methods FILE] writes the
+   Discovery document pruned to the methods listed in [FILE];}
+{- [gcloud-gen --methods FILE DOCUMENT -o NAME] generates those methods
+   as one module, [NAME.ml] and [NAME.mli], for a dune rule;}
+{- [gcloud-gen --dune-inc DOCUMENT LIBRARY] writes the rules that
+   generate and build a whole API as a library;}
+{- [gcloud-gen-fetch API VERSION] fetches a whole document.}}
+
+Installed with them, in [share/gcloud-gen]: the pagination overrides
+and the annotations (result types of long-running operations, proto3
 presence of members) of the preferred versions of the Discovery
-directory. The guide is "Generating the APIs you use", in the
-documentation of [gcloud].
+directory.
+
+{1 Where to start}
+
+The guide
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/generating.html}Generating
+the APIs you use}, in the documentation of
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}, goes
+from a methods file to a call; the generated code is run with
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-lwt/index.html}gcloud-lwt},
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-eio/index.html}gcloud-eio}
+or
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-async/index.html}gcloud-async}.
+{{:https://github.com/ocaml-sdks/gcloud/tree/main/examples/generate_subset}examples/generate_subset}
+and
+{{:https://github.com/ocaml-sdks/gcloud/tree/main/examples/generate_api}examples/generate_api}
+are complete projects.

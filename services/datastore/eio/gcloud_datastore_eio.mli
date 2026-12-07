@@ -1,5 +1,6 @@
-(** Datastore with Eio ({!Gcloud_datastore}): e.g.
-    [Gcloud_datastore_eio.get client (Gcloud_datastore.key p ["Task", Name "t1"])].
+(** Datastore with Eio ({!Gcloud_datastore}).
+
+    For example, [Gcloud_datastore_eio.get client (Gcloud_datastore.key p ["Task", Name "t1"])].
     Failures are exceptions ({!Gcloud_runtime.exception-Error}). Cancelling
     the fiber running {!Gcloud_datastore.S.run_transaction} rolls the
     transaction back (a rollback request, protected from the

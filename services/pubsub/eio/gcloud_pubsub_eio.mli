@@ -1,4 +1,6 @@
-(** Pub/Sub with Eio ({!Gcloud_pubsub}), in direct style. Failures raise
+(** Pub/Sub with Eio ({!Gcloud_pubsub}), in direct style.
+
+    Failures raise
     {!Gcloud_runtime.exception-Error}; a publisher's promises are
     [Eio.Promise.or_exn]; publishers and subscribers run their fibers in a
     switch ([~sw]): close a publisher, stop a subscriber, before it ends.

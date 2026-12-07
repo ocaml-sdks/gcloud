@@ -1,5 +1,37 @@
 {0 gcloud-eio}
 
-Run Google API operations with Eio: {!Gcloud_eio}, over openapi-eio (cohttp-eio, tls-eio). The guides are in the documentation of [gcloud].
+Sends the operations of Google's generated APIs with Eio, natively, in
+direct style: {!Gcloud_eio}, openapi-eio's runner (cohttp-eio, TLS from
+tls-eio) with Google's credentials, errors and retries. This prints the
+buckets of the credentials' project, with the packaged Cloud Storage API
+([gcloud-api-storage.v1]):
+
+{[
+let () =
+  Eio_main.run @@ fun env ->
+  let conn =
+    Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+  in
+  let client = Gcloud_eio.Client.default conn in
+  let project = Option.get (Gcloud_eio.Client.project client) in
+  Seq.iter
+    (fun (b : Gcloud_storage_v1.Bucket.t) ->
+      print_endline (Option.value b.name ~default:"?"))
+    (Gcloud_eio.items client (Gcloud_storage_v1.Buckets.list ~project ()))
+]}
+
+{1 Where to start}
+
+{!Gcloud_eio.val-conn} holds the network, clock and TLS configuration,
+{!Gcloud_eio.Client} the credentials ({!Gcloud_eio.Client.default}:
+application default credentials), {!Gcloud_eio.run} sends an operation,
+{!Gcloud_eio.all} and {!Gcloud_eio.items} go through pages. Failures
+raise {!Gcloud_runtime.Error}. The guides are in the documentation of
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}:
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/getting_started.html}Getting
+started} and
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/generated_api.html}Calling
+the generated API}; the service layers over this runner are
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-services-eio/index.html}gcloud-services-eio}.
 
 {!modules: Gcloud_eio}

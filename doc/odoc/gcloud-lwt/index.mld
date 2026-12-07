@@ -1,5 +1,46 @@
 {0 gcloud-lwt}
 
-Run Google API operations with Lwt: {!Gcloud_lwt}, a thin layer over openapi-lwt's runner (link a backend: [openapi-lwt-curl], [openapi-lwt-cohttp] natively, [openapi-lwt-js] under js_of_ocaml and wasm_of_ocaml). The guides are in the documentation of [gcloud].
+Sends the operations of Google's generated APIs with Lwt, natively or
+under js_of_ocaml and wasm_of_ocaml: {!Gcloud_lwt}, openapi-lwt's runner
+with Google's credentials, errors and retries. This lists the buckets
+of the credentials' project, with the packaged Cloud Storage API
+([gcloud-api-storage.v1]):
+
+{[
+let main () =
+  let open Lwt.Syntax in
+  let* client = Gcloud_lwt.Client.default () in
+  let* project = Gcloud_lwt.Client.project client in
+  let project = Option.get project in
+  let* buckets =
+    Gcloud_lwt.all client (Gcloud_storage_v1.Buckets.list ~project ())
+  in
+  List.iter
+    (fun (b : Gcloud_storage_v1.Bucket.t) ->
+      print_endline (Option.value b.name ~default:"?"))
+    buckets;
+  Lwt.return ()
+]}
+
+A program links one of openapi-lwt's backends too:
+{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-curl/index.html}openapi-lwt-curl}
+or
+{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-cohttp/index.html}openapi-lwt-cohttp}
+natively,
+{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-js/index.html}openapi-lwt-js}
+under js_of_ocaml and wasm_of_ocaml.
+
+{1 Where to start}
+
+{!Gcloud_lwt.Client} holds the credentials ({!Gcloud_lwt.Client.default}:
+application default credentials), {!Gcloud_lwt.run} sends an operation,
+{!Gcloud_lwt.all} and {!Gcloud_lwt.items} go through pages. The guides
+are in the documentation of
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}:
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/getting_started.html}Getting
+started} and
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/generated_api.html}Calling
+the generated API}; the service layers over this runner are
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-services-lwt/index.html}gcloud-services-lwt}.
 
 {!modules: Gcloud_lwt}

@@ -1,5 +1,6 @@
-(** Vertex AI with Lwt ({!Gcloud_vertexai}): e.g.
-    [Gcloud_vertexai_lwt.generate client model (Gcloud_vertexai.prompt "...")].
+(** Vertex AI with Lwt ({!Gcloud_vertexai}).
+
+    For example, [Gcloud_vertexai_lwt.generate client model (Gcloud_vertexai.prompt "...")].
     Failures are Lwt failures with {!Gcloud_runtime.exception-Error}.
     Cancelling the promise of a stream releases its transfer. *)
 

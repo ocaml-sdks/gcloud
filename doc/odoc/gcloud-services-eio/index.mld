@@ -1,5 +1,18 @@
 {0 gcloud-services-eio}
 
-The service layers over [gcloud-eio], with Eio flows and sequences.
+The service layers of {{:https://ocaml-sdks.github.io/gcloud/gcloud-services/index.html}gcloud-services} instantiated over {{:https://ocaml-sdks.github.io/gcloud/gcloud-eio/index.html}gcloud-eio}, with Eio, in direct style: streams are Eio flows and sequences, background work (a publisher, a subscriber, a log writer) runs in a switch given, failures raise {!Gcloud_runtime.Error}. They take the runner's client: the same client serves the layers and the generated APIs.
+
+{[
+let password env =
+  let conn =
+    Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+  in
+  let client = Gcloud_eio.Client.default conn in
+  Gcloud_secretmanager_eio.get client "db-password"
+]}
+
+{1 Where to start}
+
+The guide {{:https://ocaml-sdks.github.io/gcloud/gcloud/services.html}Service layers}, in the documentation of {{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}, and one guide per service ({{:https://ocaml-sdks.github.io/gcloud/gcloud/storage.html}Cloud Storage}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/pubsub.html}Pub/Sub}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/secretmanager.html}Secret Manager}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/bigquery.html}BigQuery}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/logging.html}Cloud Logging}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/firestore.html}Firestore}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/datastore.html}Datastore}, {{:https://ocaml-sdks.github.io/gcloud/gcloud/vertexai.html}Vertex AI}) show their use with each runner. A module here includes its layer's signature, [Gcloud_<service>.S], where the functions are documented, with the types of [Gcloud_eio].
 
 {!modules: Gcloud_storage_eio Gcloud_pubsub_eio Gcloud_secretmanager_eio Gcloud_bigquery_eio Gcloud_logging_eio Gcloud_firestore_eio Gcloud_datastore_eio Gcloud_vertexai_eio Gcloud_services_runner_eio}

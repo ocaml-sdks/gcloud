@@ -1,29 +1,84 @@
 {0 gcloud}
 
-Google Cloud APIs from OCaml: the runtime of the generated APIs, credentials
-and media. The APIs are generated in your project by [gcloud-gen], the
-methods you call ({!page-generating}); the eight the service layers use
-are also packages, [gcloud-api-*] (one library per API version, such as
-[gcloud-api-storage.v1], module [Gcloud_storage_v1]). Run their
-operations with [gcloud-lwt] ([Gcloud_lwt]), [gcloud-eio] ([Gcloud_eio])
-or [gcloud-async] ([Gcloud_async]).
+Google Cloud APIs from OCaml. Google's REST APIs are generated from
+their Discovery documents by
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-gen/index.html}gcloud-gen},
+in your project (normally only the methods you call); the eight that the
+service layers use are also packages, [gcloud-api-*] (one library per
+API version, such as [gcloud-api-storage.v1], module
+[Gcloud_storage_v1]). A generated function sends nothing: it returns an
+operation, which a runner sends, with Lwt, Eio or Async. This package is
+what the others build on: the runtime of the generated code,
+credentials, and uploads and downloads.
+
+{1 Where to start}
+
+{{!page-getting_started}Getting started} installs the packages, sets up
+credentials and makes a first call. {{!page-coverage}Coverage} says
+which Google APIs are supported and how far each was checked;
+{{!page-generated_api}Calling the generated API} how any of them is
+called; {{!page-services}Service layers} what the hand-written modules
+for the most used services add.
 
 {1 Guides}
 
 {ul
-{- {!page-getting_started}: installing, credentials, a first call.}
-{- {!page-authentication}: credential sources, checks on credential
-   files, impersonation, ID tokens, emulators.}
-{- {!page-generated_api}: names, records, types, pages, long-running
-   operations, errors and retries, patches, endpoints, per-call settings.}
-{- {!page-media}: uploads and downloads.}
-{- {!page-services}: the service layers: {!page-storage},
-   {!page-pubsub}, {!page-secretmanager}, {!page-bigquery},
-   {!page-logging}, {!page-firestore}, {!page-datastore},
-   {!page-vertexai}.}
-{- {!page-generating}: generating other APIs with [gcloud-gen].}
-{- {!page-javascript}: js_of_ocaml and wasm_of_ocaml.}
-{- {!page-limits}: what is not done or not tested.}}
+{- {{!page-getting_started}Getting started}: installing, credentials, a
+   first call.}
+{- {{!page-coverage}Coverage}: the APIs supported, by tier.}
+{- {{!page-authentication}Authentication}: credential sources, checks on
+   credential files, impersonation, ID tokens, emulators.}
+{- {{!page-generated_api}Calling the generated API}: names, records,
+   types, pages, long-running operations, errors and retries, patches,
+   endpoints, per-call settings.}
+{- {{!page-media}Uploads and downloads}.}
+{- {{!page-services}Service layers}: {{!page-storage}Cloud Storage},
+   {{!page-pubsub}Pub/Sub}, {{!page-secretmanager}Secret Manager},
+   {{!page-bigquery}BigQuery}, {{!page-logging}Cloud Logging},
+   {{!page-firestore}Firestore}, {{!page-datastore}Datastore},
+   {{!page-vertexai}Vertex AI}.}
+{- {{!page-generating}Generating the APIs you use}: [gcloud-gen] in a
+   dune project.}
+{- {{!page-javascript}js_of_ocaml and wasm_of_ocaml}.}
+{- {{!page-limits}Limits}: what is not done or not tested.}}
+
+{1 Packages}
+
+{ul
+{- [gcloud] (this package): {!Gcloud_runtime}, {!Gcloud_auth},
+   {!Gcloud_media}.}
+{- The runners:
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-lwt/index.html}gcloud-lwt}
+   (natively with a backend, and under js_of_ocaml and wasm_of_ocaml),
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-eio/index.html}gcloud-eio},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-async/index.html}gcloud-async}.}
+{- Credentials that need more dependencies:
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-auth-service-account/index.html}gcloud-auth-service-account}
+   (service-account keys),
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-auth-consent/index.html}gcloud-auth-consent}
+   (a user's consent, for Gmail, Drive, Sheets...).}
+{- The generator:
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-gen/index.html}gcloud-gen}.}
+{- The packaged APIs:
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-api-bigquery/index.html}gcloud-api-bigquery},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-api-datastore/index.html}gcloud-api-datastore},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-api-firestore/index.html}gcloud-api-firestore},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-api-iamcredentials/index.html}gcloud-api-iamcredentials},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-api-logging/index.html}gcloud-api-logging},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-api-pubsub/index.html}gcloud-api-pubsub},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-api-secretmanager/index.html}gcloud-api-secretmanager},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-api-storage/index.html}gcloud-api-storage}.}
+{- The service layers:
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-services/index.html}gcloud-services}
+   (functors over a runner) and their instances,
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-services-lwt/index.html}gcloud-services-lwt},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-services-eio/index.html}gcloud-services-eio},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-services-async/index.html}gcloud-services-async}.}}
+
+The generator library, the runtime and the runners underneath are
+{{:https://ocaml-sdks.github.io/openapi-gen/}openapi-gen}'s. The
+{{:https://github.com/ocaml-sdks/gcloud}repository} has the README, the
+examples and the sources.
 
 {1 Modules}
 

@@ -1,5 +1,6 @@
-(** Datastore with Async ({!Gcloud_datastore}): e.g.
-    [Gcloud_datastore_async.get client (Gcloud_datastore.key p ["Task", Name "t1"])].
+(** Datastore with Async ({!Gcloud_datastore}).
+
+    For example, [Gcloud_datastore_async.get client (Gcloud_datastore.key p ["Task", Name "t1"])].
     Failures are exceptions in the deferred ({!Gcloud_runtime.exception-Error});
     Async has no cancellation. *)
 

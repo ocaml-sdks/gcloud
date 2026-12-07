@@ -1,5 +1,6 @@
-(** Secret Manager with Lwt ({!Gcloud_secretmanager}): e.g.
-    [Gcloud_secretmanager_lwt.get client "db-password"]. Failures are Lwt
+(** Secret Manager with Lwt ({!Gcloud_secretmanager}).
+
+    For example, [Gcloud_secretmanager_lwt.get client "db-password"]. Failures are Lwt
     failures with {!Gcloud_runtime.exception-Error}. *)
 
 include

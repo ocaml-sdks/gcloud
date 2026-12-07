@@ -1,5 +1,6 @@
-(** Firestore with Async ({!Gcloud_firestore}): e.g.
-    [Gcloud_firestore_async.get client (Gcloud_firestore.doc users "alice")].
+(** Firestore with Async ({!Gcloud_firestore}).
+
+    For example, [Gcloud_firestore_async.get client (Gcloud_firestore.doc users "alice")].
     Failures raise {!Gcloud_runtime.exception-Error} to the current
     monitor; pipes carry them as their last element. Async has no
     cancellation: a transaction is rolled back after a failure only. *)

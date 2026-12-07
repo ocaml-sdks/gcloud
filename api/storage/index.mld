@@ -1,6 +1,10 @@
 {0 gcloud-api-storage}
 
-Cloud Storage JSON API ([storage:v1]), generated from its Discovery document by [gcloud-gen]; see the guides in the documentation of [gcloud].
+Cloud Storage JSON API ([storage:v1]), generated from its Discovery document by {{:https://ocaml-sdks.github.io/gcloud/gcloud-gen/index.html}gcloud-gen}. A function of the binding sends nothing: it returns an operation, which a runner sends: {{:https://ocaml-sdks.github.io/gcloud/gcloud-lwt/index.html}gcloud-lwt}, {{:https://ocaml-sdks.github.io/gcloud/gcloud-eio/index.html}gcloud-eio} or {{:https://ocaml-sdks.github.io/gcloud/gcloud-async/index.html}gcloud-async}.
+
+{1 Where to start}
+
+The guide {{:https://ocaml-sdks.github.io/gcloud/gcloud/generated_api.html}Calling the generated API}, in the documentation of {{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}, explains the names, types, pages, long-running operations and errors of the generated modules.
 
 {1 Libraries}
 

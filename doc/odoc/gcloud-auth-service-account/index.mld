@@ -1,5 +1,19 @@
 {0 gcloud-auth-service-account}
 
-RS256 signing of service-account keys, for [~signer_of_pem]: {!Gcloud_auth_service_account}. Apart so that programs without keys do not link mirage-crypto and x509.
+RS256 signing with service-account keys: {!Gcloud_auth_service_account}.
+Application default credentials accept a [service_account] key file
+only with a signer, which this package provides; it is apart so that
+programs without keys do not link mirage-crypto and x509. Natively only.
+
+{1 Where to start}
+
+Give {!Gcloud_auth_service_account.signer} as [~signer_of_pem] where
+credentials are made, such as
+[Gcloud_lwt.Client.default ~signer_of_pem:Gcloud_auth_service_account.signer ()].
+The guide
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/authentication.html}Authentication},
+in the documentation of
+{{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}, covers
+the credential sources.
 
 {!modules: Gcloud_auth_service_account}

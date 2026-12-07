@@ -314,6 +314,21 @@ JSON) and the annotations of the 311 (`gcloud-scratch/presence/ann311`):
   `ANNOTATIONS=ann311`): 3 generated, 0 failed, with `Schemas_<name>`
   units (the new layout).
 
+Again for the documentation pass (2026-12-05, for `doc/coverage.md`):
+no sweep was recorded since `89d89d3` (2026-12-04), and the generator
+changed after it (API versions, endpoints by name, `-o`, `--methods`,
+the stream codec, Firestore's strict paths, the pins up to openapi-gen
+`d9b396e`). `dev/genall.sh` at `6655770` (`main`; openapi-gen `d9b396e`;
+`gen/annotations`), in a clean worktree, on the Discovery directory
+fetched 2026-12-01 (`gcloud-scratch/disc/docs`: 528 files, the five not
+JSON skipped; the set of the earlier sweeps, not the
+discovery-artifact-manager snapshot of `gen/spec/VERSION`, whose
+revisions differ for some documents), `-j 4`, dune cache disabled, under
+`MemoryMax=6G`: **523 of 523 generated** (31,176 methods, 0 skipped),
+**523 of 523 compiled** (`.cma` and `.cmxa`), 0 failed; 18 min 38 s
+wall, largest process 3.6 GB. Tree deleted (4.5 GB). The later change of
+`gen/src/main.ml` on `docs-pass` touches only `--package`'s index page.
+
 ## Compute (`compute:v1`, against `size.md`)
 
 Cold builds, `DUNE_CACHE=disabled`, fresh build directory, runtime built

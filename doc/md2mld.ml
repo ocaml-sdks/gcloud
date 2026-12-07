@@ -20,6 +20,7 @@ let resolve dir dest =
 let pages =
   [
     ("getting-started", "getting_started");
+    ("coverage", "coverage");
     ("authentication", "authentication");
     ("generated-api", "generated_api");
     ("media", "media");

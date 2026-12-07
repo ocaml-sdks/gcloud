@@ -16,8 +16,9 @@ opam install gcloud-gen gcloud-lwt openapi-lwt-curl
 
 `gcloud-gen` is installed with its data (`share/gcloud-gen`): the
 pagination overrides and the annotations (the result types of long-running
-operations, the proto3 presence of members) of the 311 preferred versions,
-5.7 MB, made from the Discovery documents of December 2026 and
+operations, the proto3 presence of members) made for the 311 preferred
+versions (201 files: the 200 with something to annotate, and `iam` v1),
+5.7 MB, from the Discovery documents of December 2026 and
 googleapis's protos. A document of another version or date still
 generates: where an annotation does not match, the member is an option or
 the operation's result is JSON. `--pages FILE` and `--annotations DIR`
@@ -130,8 +131,8 @@ fetches the whole document (as `gcloud-gen-fetch API VERSION` does).
 
 A generated binding takes time and memory to compile, which grow with its
 methods and the schemas they reach. One module of Compute's methods, built
-by dune as a library (bytecode and native, development profile, one job;
-`dev/notes/subset.md`):
+by dune as a library (bytecode and native, development profile, one
+job):
 
 | Methods | Lines | Build | Peak memory |
 | --- | ---: | ---: | ---: |
@@ -194,18 +195,4 @@ used like a packaged one:
 
 [examples/generate_api](../examples/generate_api/) is this, complete: the
 services enabled in a project. Installed, a binding takes about 0.45 kB
-per line of generated code (`dev/notes/size.md`).
-
-## APIs in this repository
-
-An API is packaged here only when a service layer depends on it: a line in `gen/apis` (`API VERSION`),
-then `gen/update-spec.sh REV` with the pinned commit of `gen/spec/VERSION`
-fetches the document, regenerates `api/`, the package's stanza in
-`dune-project` and its opam file. The tests, checks and guides' examples
-that call another API share a private library of the methods they call,
-generated with `--methods` (in several modules) and committed: a line in `gen/subsets` (`API VERSION
-DIR LIBRARY -`), the methods in `gen/methods/API.VERSION`, then
-`gen/update-spec.sh REV` prunes the document and generates the library
-(Compute Engine, Cloud Run, Resource Manager, Discovery, Gmail, Sheets
-and Drive, in `test/apis/`). The annotations are already in
-`gen/annotations` for the preferred versions.
+per line of generated code.

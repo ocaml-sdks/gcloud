@@ -21,8 +21,9 @@
 First release in preparation (0.1.0, not published): the packages are
 pinned from this repository. What works was checked against fakes with
 the three runners and live in a test project with Lwt and Eio (the
-service layers with Async too); the
-[limits](doc/limits.md) say what was not. In short: REST only (no gRPC:
+service layers with Async too); [Coverage](doc/coverage.md) says
+which APIs are supported and how far each was checked, the
+[limits](doc/limits.md) what was not. In short: REST only (no gRPC:
 no BigQuery Storage API, no Pub/Sub StreamingPull, no streaming RPCs;
 server-sent events in the Vertex AI layer only);
 the metadata server, workload identity federation and domain-wide
@@ -123,6 +124,8 @@ let main () =
 ## Documentation
 
 - [Getting started](doc/getting-started.md)
+- [Coverage](doc/coverage.md): which Google APIs are supported, by tier,
+  and what was checked for each.
 - [Authentication](doc/authentication.md): credential sources and what
   was checked live, the checks on credential files, impersonation, ID
   tokens, emulators.
@@ -141,8 +144,9 @@ let main () =
 - [Examples](examples/): complete programs, which build outside this
   repository.
 
-The API documentation is in the code (`dune build @doc`), the guides
-included.
+The documentation site, <https://ocaml-sdks.github.io/gcloud/>, has the
+guides and the API documentation of every package (`dune build @doc`
+builds it locally).
 
 ## Packages
 
@@ -157,7 +161,7 @@ included.
 | `gcloud-api-<api>` | `gcloud-api-<api>.<version>` (`Gcloud_<api>_<version>`), the APIs the service layers use, one package each: `bigquery` (v2), `datastore` (v1), `firestore` (v1), `iamcredentials` (v1), `logging` (v2), `pubsub` (v1), `secretmanager` (v1), `storage` (v1) |
 | `gcloud-services` | The service layers, as functors over a runner: `gcloud-services.storage`, `.pubsub`, `.secretmanager`, `.bigquery`, `.logging`, `.logging-logs`, `.firestore`, `.datastore`, `.vertexai` (with `.vertexai.api`, the part of Vertex AI's API it uses) |
 | `gcloud-services-lwt`, `-eio`, `-async` | Their instances (`gcloud-services-lwt.storage`: `Gcloud_storage_lwt`, ...) |
-| `gcloud-gen` | The generator and its data (the annotations of the 311 preferred API versions): in your project, the methods you call of any API version, or a whole one |
+| `gcloud-gen` | The generator and its data (the pagination overrides and the annotations made for the 311 preferred API versions: 201 files, for the 200 with long-running operations or proto3 presence to annotate, and `iam` v1): in your project, the methods you call of any API version, or a whole one |
 
 All are released together, with one version.
 

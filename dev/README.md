@@ -64,7 +64,8 @@ ln -s ../../openapi-gen vendor/openapi-gen
     proto3 presence of members and the alternatives of their `oneof`
     groups, `dev/tools/presence_annotations.py`, its guard keeping back
     changes of the generated types, `oneof_guard.py` for unions): for
-    the 311 preferred versions, installed with `gcloud-gen`
+    the 311 preferred versions (201 files: those with something to
+    annotate, and `iam` v1), installed with `gcloud-gen`
     (`share/gcloud-gen`, `gen/dune`), with `fetch.sh` (`gcloud-gen-fetch`).
   - `test/`: the generator on a synthetic Discovery document; `test/subset/`
     its subsets.

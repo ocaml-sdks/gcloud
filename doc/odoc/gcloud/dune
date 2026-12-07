@@ -8,6 +8,7 @@
  (mld_files
   index
   getting_started
+  coverage
   authentication
   generated_api
   media
@@ -34,6 +35,17 @@
   (with-stdout-to
    %{target}
    (run %{exe:../../md2mld.exe} doc ../../getting-started.md))))
+
+(rule
+ (target coverage.mld)
+ (deps ../../coverage.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} doc ../../coverage.md))))
 
 (rule
  (target authentication.mld)

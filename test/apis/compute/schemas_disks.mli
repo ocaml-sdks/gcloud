@@ -404,14 +404,10 @@ global/images/family/my-image-family *)
         (** The machine image to create the disk from. You can provide this as a partial or full URL to the resource. For example, the following are valid values:
 
 {[
- - https://www.googleapis.com/compute/v1/projects/project/global/machineImages/machineImage 
-]}
-
-{ul
-{- projects/project/global/machineImages/machineImage
-
-{ul
-{- global/machineImages/machineImage}}}} *)
+ - `https://www.googleapis.com/compute/v1/projects/{project}/global/machineImages/{machineImage}`
+ - `projects/{project}/global/machineImages/{machineImage}`
+ - `global/machineImages/{machineImage}`
+]} *)
     source_machine_image_disk_device_name : string option;
         (** The device name of a disk within a given machine image. The source_machine_image must be specified. *)
     source_machine_image_encryption_key :

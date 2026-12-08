@@ -53,4 +53,6 @@ val list :
 
 (** {1 Subresources} *)
 
+module Backups = Projects_locations_backups
+module Operations = Projects_locations_operations
 module Secrets = Projects_locations_secrets

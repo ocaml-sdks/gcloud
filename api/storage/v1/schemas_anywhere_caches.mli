@@ -16,7 +16,7 @@ module Anywhere_cache : sig
     create_time : Ptime.t option;
         (** The creation time of the cache instance in RFC 3339 format. *)
     id : string option;
-        (** The ID of the resource, including the project number, bucket name and anywhere cache ID. *)
+        (** The ID of the resource, including the bucket name and Anywhere Cache ID, in the format \{bucket\}/\{anywhereCacheId\}. For example, example-bucket/us-east1-b. *)
     ingest_on_write : bool option;
         (** Specifies whether objects are ingested into the cache upon write. *)
     kind : string option;

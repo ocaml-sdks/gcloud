@@ -5,11 +5,6 @@ let api =
     ~mtls_root_url:"https://secretmanager.mtls.googleapis.com/" ~by_name:true
     [
       {
-        Gcloud_runtime.Endpoint.location = "me-central2";
-        url = "https://secretmanager.me-central2.rep.googleapis.com/";
-        kind = Regional;
-      };
-      {
         Gcloud_runtime.Endpoint.location = "africa-south1";
         url = "https://secretmanager.africa-south1.rep.googleapis.com/";
         kind = Regional;
@@ -150,6 +145,11 @@ let api =
         kind = Regional;
       };
       {
+        Gcloud_runtime.Endpoint.location = "me-central2";
+        url = "https://secretmanager.me-central2.rep.googleapis.com/";
+        kind = Regional;
+      };
+      {
         Gcloud_runtime.Endpoint.location = "me-west1";
         url = "https://secretmanager.me-west1.rep.googleapis.com/";
         kind = Regional;
@@ -234,6 +234,11 @@ let api =
       {
         Gcloud_runtime.Endpoint.location = "us-west4";
         url = "https://secretmanager.us-west4.rep.googleapis.com/";
+        kind = Regional;
+      };
+      {
+        Gcloud_runtime.Endpoint.location = "us-west8";
+        url = "https://secretmanager.us-west8.rep.googleapis.com/";
         kind = Regional;
       };
       {

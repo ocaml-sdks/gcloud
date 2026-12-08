@@ -183,17 +183,6 @@ module Cloud_sql_single_user_credentials : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo \{ rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); \}
-
-@canonical Gcloud_secretmanager_v1.Empty *)
-module Empty : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Request message for SecretManagerService.EnableManagedRotation.
 
 @canonical Gcloud_secretmanager_v1.Enable_managed_rotation_request *)
@@ -296,31 +285,6 @@ module Replication : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The [Status] type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by {{:https://github.com/grpc} gRPC}. Each [Status] message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the {{:https://cloud.google.com/apis/design/errors} API Design Guide}.
-
-@canonical Gcloud_secretmanager_v1.Status *)
-module Status : sig
-  type t = {
-    code : int;
-        (** The status code, which should be an enum value of google.rpc.Code. *)
-    details : Jsont.json Gcloud_runtime.String_map.t list;
-        (** A list of messages that carry the error details. There is a common set of message types for APIs to use. *)
-    message : string;
-        (** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. Absent or null in a response: [""], as an empty value. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?code:int ->
-    ?details:Jsont.json Gcloud_runtime.String_map.t list ->
-    ?message:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Output only. Indicates whether the Managed Rotation is active or not.
 
 @canonical Gcloud_secretmanager_v1.Managed_rotation_status_state *)
@@ -346,7 +310,7 @@ end
 @canonical Gcloud_secretmanager_v1.Managed_rotation_status *)
 module Managed_rotation_status : sig
   type t = {
-    error : Status.t option;
+    error : Schemas_8d560a32.Status.t option;
         (** Output only. Displays customer-facing issues that occurred during an asynchronous managed rotation. For example, if there are some permission errors. *)
     state : Managed_rotation_status_state.t;
         (** Output only. Indicates whether the Managed Rotation is active or not. *)
@@ -356,7 +320,10 @@ module Managed_rotation_status : sig
   (** JSON codec. *)
 
   val make :
-    ?error:Status.t -> ?state:Managed_rotation_status_state.t -> unit -> t
+    ?error:Schemas_8d560a32.Status.t ->
+    ?state:Managed_rotation_status_state.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -414,6 +381,27 @@ module Secret_secret_type : sig
   (** JSON codec. *)
 end
 
+(** Output only. The current state of the Secret.
+
+@canonical Gcloud_secretmanager_v1.Secret_state *)
+module Secret_state : sig
+  type t =
+    | STATE_UNSPECIFIED  (** Not specified. *)
+    | STATE_ACTIVE  (** Secret is in active state, usage is allowed. *)
+    | STATE_RESTORING
+        (** Secret is being restored from a backup. Operations on the secret and its versions are restricted. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** A Pub/Sub topic which Secret Manager will publish to when control plane events occur on this secret.
 
 @canonical Gcloud_secretmanager_v1.Topic *)
@@ -457,6 +445,8 @@ module Secret : sig
         (** Optional. Rotation policy attached to the Secret. May be excluded if there is no rotation policy. *)
     secret_type : Secret_secret_type.t;
         (** Optional. Immutable. This defines the type of the secret. Enforces certain structural requirements on the SecretVersions. For secret of type UNSPECIFIED, the SecretVersions can be of any type. *)
+    state : Secret_state.t option;
+        (** Output only. The current state of the Secret. *)
     tags : string Gcloud_runtime.String_map.t;
         (** Optional. Input only. Immutable. Mapping of Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" Tags are used to organize and group resources. Tags can be used to control policy evaluation for the resource. *)
     topics : Topic.t list;
@@ -487,6 +477,7 @@ module Secret : sig
     ?replication:Replication.t ->
     ?rotation:Rotation.t ->
     ?secret_type:Secret_secret_type.t ->
+    ?state:Secret_state.t ->
     ?tags:string Gcloud_runtime.String_map.t ->
     ?topics:Topic.t list ->
     ?version_aliases:int64 Gcloud_runtime.String_map.t ->

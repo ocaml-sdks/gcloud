@@ -1,6 +1,6 @@
 pin-depends: [
-  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#d9b396ee50a7b2f7b3df02a1d1bf5f73953b1b43"]
-  ["openapi-lwt.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#d9b396ee50a7b2f7b3df02a1d1bf5f73953b1b43"]
-  ["openapi-lwt-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#d9b396ee50a7b2f7b3df02a1d1bf5f73953b1b43"]
-  ["openapi-lwt-cohttp.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#d9b396ee50a7b2f7b3df02a1d1bf5f73953b1b43"]
+  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#681f594e4cb301b4e2f2043c89bf37beeda863ed"]
+  ["openapi-lwt.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#681f594e4cb301b4e2f2043c89bf37beeda863ed"]
+  ["openapi-lwt-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#681f594e4cb301b4e2f2043c89bf37beeda863ed"]
+  ["openapi-lwt-cohttp.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#681f594e4cb301b4e2f2043c89bf37beeda863ed"]
 ]

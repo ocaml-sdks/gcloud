@@ -7,6 +7,13 @@ What is open. The release steps themselves are in
 
 - Review and merge the spec update's pull request (branch `spec-update`),
   then run the live checks of the bindings it changes.
+- The same calling conventions as the other SDKs built on openapi-gen:
+  once openapi-gen has its `CALLS` and `PAGES` signatures (one calling
+  form, the client first; `items`), `run`'s missing per-call options
+  (`?base_url`, `?follow_redirects`, `?on_retry`, `?log`), the Eio
+  connection made by `Gcloud_eio.make` (now `conn`), and a test that each
+  runner module satisfies the two signatures with its own client and
+  page types. The runner packages keep their names (`gcloud-lwt`, ...).
 - When openapi-gen tags its 0.1.0: `dev/openapi-gen-pin.sh` with the tag,
   `gen/gen-api.sh`, the builds and tests of `dev/RELEASE.md` (OCaml 5.4,
   5.1 and 4.14, each package alone, the examples outside the repository,

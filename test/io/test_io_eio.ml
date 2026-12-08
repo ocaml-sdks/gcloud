@@ -1,5 +1,16 @@
 (* Scenarios with Gcloud_eio, and cancelling a wait. *)
 
+(* The calling conventions of the SDKs built on openapi-gen, with
+   Gcloud_eio's client and pages: checked by the compiler. *)
+module _ : Openapi_eio.CALLS with type client := Gcloud_eio.Client.t =
+  Gcloud_eio
+
+module _ :
+  Openapi_eio.PAGES
+    with type client := Gcloud_eio.Client.t
+     and type ('r, 'i) page := ('r, 'i) Gcloud_runtime.Page.t =
+  Gcloud_eio
+
 let retry =
   { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
@@ -20,10 +31,10 @@ let () =
 
         let client = client
 
-        let client_with ?allow_http ?log ?(retries = false) ?headers ~base_url
-            auth =
-          Gcloud_eio.Client.make ?allow_http ?log ?headers ~base_url
-            ~timeout:10.
+        let client_with ?allow_http ?log ?(retries = false) ?headers
+            ?quota_project ~base_url auth =
+          Gcloud_eio.Client.make ?allow_http ?log ?headers ?quota_project
+            ~base_url ~timeout:10.
             ~retry:(if retries then retry else Openapi_runner.Retry.none)
             auth conn
 
@@ -40,9 +51,7 @@ let () =
         let bind x f = f x
         let catch = Gcloud_eio.Io.catch
         let run ?idempotent c op = Gcloud_eio.run ?idempotent c op
-
-        let run_with ?headers ?on_response c op =
-          Gcloud_eio.run ?headers ?on_response c op
+        let run_with = Gcloud_eio.run
 
         let project_of ?project ?quota_project () =
           Gcloud_eio.Client.project
@@ -58,8 +67,12 @@ let () =
         let fold_pages = Gcloud_eio.fold_pages
         let all = Gcloud_eio.all
 
-        let first_items client n op =
-          List.of_seq (Seq.take n (Gcloud_eio.items client op))
+        let first_items ?timeout ?retry ?idempotent ?follow_redirects ?headers
+            ?on_response ?on_retry ?credentials client n op =
+          List.of_seq
+            (Seq.take n
+               (Gcloud_eio.items ?timeout ?retry ?idempotent ?follow_redirects
+                  ?headers ?on_response ?on_retry ?credentials client op))
 
         let wait = Gcloud_eio.Operation.wait
         let cancel = Gcloud_eio.Operation.cancel

@@ -89,12 +89,17 @@ val run :
   ?timeout:float ->
   ?retry:Openapi_runner.Retry.t ->
   ?idempotent:bool ->
+  ?follow_redirects:bool ->
   ?headers:(string * string) list ->
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
   Client.t ->
   'a Gcloud_runtime.op ->
   'a Async_kernel.Deferred.t
-(** As [Gcloud_lwt.run]. *)
+(** As [Gcloud_lwt.run]: the names, the order of the arguments and the
+    options are those of every SDK built on openapi-gen
+    ({!Openapi_async.CALLS}). *)
 
 val with_response_body :
   ?timeout:float ->
@@ -122,24 +127,52 @@ module Runner :
      and type client = Client.t
 
 val fold_pages :
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
   Client.t ->
   ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc Async_kernel.Deferred.t) ->
   'acc ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   'acc Async_kernel.Deferred.t
+(** As [Gcloud_lwt.fold_pages]: the options are {!run}'s, for each page,
+    and [idempotent] defaults to [true]. *)
 
 val all :
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
   Client.t ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   'i list Async_kernel.Deferred.t
+(** All the items of a paginated list, as {!fold_pages} gets them. *)
 
 val items :
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
   Client.t ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   ('i, exn) result Async_kernel.Pipe.Reader.t
 (** The items, fetching pages as the pipe is read: [Ok] items, then, if a
     page cannot be fetched, [Error e] ([e] as {!run} raises it) as the last
-    element. Closing the pipe stops the fetching. *)
+    element. Closing the pipe stops the fetching. The options as
+    {!fold_pages}'s. *)
 
 module Operation : sig
   val wait :

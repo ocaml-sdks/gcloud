@@ -10,6 +10,63 @@ cache: statuses 200 304, the stored response decoded: true
   > GET x-check: -, if-none-match: -, authorization: yes
   > GET x-check: -, if-none-match: "e1", authorization: yes
   > GET x-check: -, if-none-match: -, authorization: yes
+== calls without credentials
+a token and a quota project: t
+  > GET authorization: yes, x-goog-user-project: yes, key: no
+a token and a quota project, ~credentials:false: t
+  > GET authorization: no, x-goog-user-project: no, key: no
+an API key: t
+  > GET authorization: no, x-goog-user-project: no, key: yes
+an API key, ~credentials:false: t
+  > GET authorization: no, x-goog-user-project: no, key: no
+credentials, ~credentials:false: t
+  > GET authorization: no, x-goog-user-project: no, key: no
+tokens fetched: 0
+credentials: t
+  > GET authorization: yes, x-goog-user-project: no, key: no
+tokens fetched: 1
+a token, remote http: refused
+a token, remote http, ~credentials:false: sent (no such host)
+== redirects
+a 302: projects/p/topics/moved
+  statuses: 302 200
+  > GET /v1/projects/p/topics/t
+  > GET /v1/projects/p/topics/moved
+a 302, ~follow_redirects:false: error: HTTP 302, unexpected response: Expected JSON value but found end of text
+  statuses: 302
+  > GET /v1/projects/p/topics/t
+== on_retry
+a GET, 503 twice: t
+  on_retry: attempt 1, delay > 0, HTTP 503 UNAVAILABLE: later
+  on_retry: attempt 2, delay > 0, HTTP 503 UNAVAILABLE: later
+a 401, the token renewed: t
+  on_retry: attempt 1, delay 0, HTTP 401 UNAUTHENTICATED: expired
+== pages: the call's options on each page
+all ~headers: 5
+  > GET page first, x-check: 1, authorization: yes
+  > GET page A, x-check: 1, authorization: yes
+  > GET page B, x-check: 1, authorization: yes
+fold_pages ~headers: 3
+  > GET page first, x-check: 1, authorization: yes
+  > GET page A, x-check: 1, authorization: yes
+  > GET page B, x-check: 1, authorization: yes
+items ~headers: 5
+  > GET page first, x-check: 1, authorization: yes
+  > GET page A, x-check: 1, authorization: yes
+  > GET page B, x-check: 1, authorization: yes
+all ~credentials:false: 5
+  > GET page first, x-check: -, authorization: no
+  > GET page A, x-check: -, authorization: no
+  > GET page B, x-check: -, authorization: no
+all ~timeout: a transport error (the timeout)
+  > GET page first, x-check: -, authorization: yes
+  > GET page A, x-check: -, authorization: yes
+fold_pages ~timeout: a transport error (the timeout)
+  > GET page first, x-check: -, authorization: yes
+  > GET page A, x-check: -, authorization: yes
+items ~timeout: a transport error (the timeout)
+  > GET page first, x-check: -, authorization: yes
+  > GET page A, x-check: -, authorization: yes
 == api versions (Compute: x-goog-api-version)
 zones.get: as generated, with_headers, ?headers, both
   > GET /compute/v1/projects/p/zones/z: x-goog-api-version [2026-11-01]

@@ -171,24 +171,49 @@ val run :
   ?timeout:float ->
   ?retry:Openapi_runner.Retry.t ->
   ?idempotent:bool ->
+  ?follow_redirects:bool ->
   ?headers:(string * string) list ->
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
   Client.t ->
   'a Gcloud_runtime.op ->
   'a Lwt.t
-(** Send the request and decode the response; fails with
-    {!Gcloud_runtime.Error}. [timeout]: per attempt (default: the
-    client's). Requests are retried with [retry] (default: the client's
-    policy): rate limits
-    whatever the method, other failures only if the request is idempotent
-    ([idempotent]; default: the operation's, else by method, see
-    {!Gcloud_runtime.retry_rules}). [headers] are added to the request,
-    replacing the operation's and the client's of the same names
-    ({!Openapi_runtime.add_headers} and {!Gcloud_runtime.with_headers} do
-    the same for an operation given to any other function, but a
-    client's headers replace theirs); [on_response] is called with the
-    status and headers of every response (each attempt, each
-    redirect). *)
+(** [run client op] sends the request of [op] with the client's credentials
+    and settings, and decodes the response; fails with
+    {!Gcloud_runtime.Error}. The names, the order of the arguments and the
+    options are those of every SDK built on openapi-gen
+    ({!Openapi_lwt.CALLS}); {!fold_pages}, {!all} and {!items} take the
+    same options, for each page.
+
+    - [timeout]: per attempt, in seconds (default: the client's).
+    - [retry]: the retry policy (default: the client's). Rate limits are
+      retried whatever the method, other failures only if the request is
+      idempotent ({!Gcloud_runtime.retry_rules}).
+    - [idempotent]: whether the request may be sent again after a failure
+      (default: the operation's, else by method).
+    - [follow_redirects]: whether redirects are followed (default: yes,
+      unless the operation's response is raw). The credentials are not
+      sent after a redirect to another origin.
+    - [headers] are added to the request, replacing the operation's and
+      the client's of the same names ({!Openapi_runtime.add_headers} and
+      {!Gcloud_runtime.with_headers} do the same for an operation given to
+      any other function, but a client's headers replace theirs).
+    - [on_response] is called with the status and headers of every
+      response (each attempt, each redirect).
+    - [on_retry] is called before each retry with the number of the
+      attempt that failed (from 1), the delay before the next one, in
+      seconds, and the error as the runner has it
+      ({!Gcloud_runtime.of_runner_error} gives the one the call fails
+      with). A 401 that renews a provider's token is such a retry, with a
+      delay of 0.
+    - With [~credentials:false] (default [true]), the request carries
+      none of the client's credentials: no [Authorization], no API key,
+      no [x-goog-user-project], and no token is fetched. Such a request
+      may go over plain [http] ({!Client.make}'s [allow_http] is about
+      credentials). It is for a URL that carries its own authorization,
+      such as a signed URL. The client's headers, the operation's and
+      the call's [headers] are sent as they are. *)
 
 val with_response_body :
   ?timeout:float ->
@@ -217,25 +242,55 @@ module Runner :
 (** {1 Pages} *)
 
 val fold_pages :
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
   Client.t ->
   ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc Lwt.t) ->
   'acc ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   'acc Lwt.t
-(** Fetch the pages of a paginated list one after the other, from the one
-    the operation asks for, following [nextPageToken]: until a page has
-    none or an empty one; fails with [Page_cycle] if a page gives back a
-    token already sent.
-    Page requests are retried as idempotent. *)
+(** [fold_pages client f acc op] fetches the pages of a paginated list one
+    after the other, from the one the operation asks for, following
+    [nextPageToken]: until a page has none or an empty one; fails with
+    [Page_cycle] if a page gives back a token already sent. The options
+    are {!run}'s, for each page; [idempotent] defaults to [true]: page
+    requests are reads, retried as idempotent. *)
 
 val all :
-  Client.t -> ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op -> 'i list Lwt.t
-(** All the items of a paginated list, e.g. [all client
-    (Gcloud_pubsub_v1.Projects.Topics.list ~project ())]. *)
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
+  Client.t ->
+  ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+  'i list Lwt.t
+(** All the items of a paginated list, as {!fold_pages} gets them, e.g.
+    [all client (Gcloud_pubsub_v1.Projects.Topics.list ~project ())]. *)
 
 val items :
-  Client.t -> ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op -> 'i Lwt_seq.t
-(** The items, fetching each page when the previous one is consumed. *)
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
+  Client.t ->
+  ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+  'i Lwt_seq.t
+(** The items, fetching each page when the previous one is consumed, and
+    the first one when the first item is; the options as {!fold_pages}'s. *)
 
 (** {1 Long-running operations} *)
 

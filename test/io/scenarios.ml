@@ -16,11 +16,12 @@ module type RUNNER = sig
     ?log:(Openapi_runner.Log.event -> unit) ->
     ?retries:bool ->
     ?headers:(string * string) list ->
+    ?quota_project:string ->
     base_url:string ->
     Gcloud_runtime.auth ->
     client
   (** With these credentials, no retry (with [retries], after 10 ms), these
-      client headers ([Client.make ~headers]). *)
+      client headers ([Client.make ~headers]), this quota project. *)
 
   val provided :
     ?headers:(string * string) list ->
@@ -46,12 +47,18 @@ module type RUNNER = sig
   val run : ?idempotent:bool -> client -> 'a Gcloud_runtime.op -> 'a io
 
   val run_with :
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
     client ->
     'a Gcloud_runtime.op ->
     'a io
-  (** The runner's [run] with per-call headers and response hook. *)
+  (** The runner's [run], with its options. *)
 
   val cached_client : base_url:string -> Gcloud_runtime.auth -> client
   (** As [client_with], with an in-memory cache ([Client.make ~cache]). *)
@@ -61,6 +68,14 @@ module type RUNNER = sig
   (** [Client.project] of an anonymous client made with these. *)
 
   val fold_pages :
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
     client ->
     ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc io) ->
     'acc ->
@@ -68,14 +83,32 @@ module type RUNNER = sig
     'acc io
 
   val all :
-    client -> ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op -> 'i list io
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    client ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    'i list io
 
   val first_items :
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
     client ->
     int ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i list io
-  (** Through the runner's iterator. *)
+  (** Through the runner's iterator ([items]), with its options. *)
 
   val wait :
     ?deadline:float ->
@@ -921,6 +954,234 @@ module Make (R : RUNNER) = struct
     shown ();
     R.return ()
 
+  (* The options of every SDK built on openapi-gen (Openapi_*.CALLS and
+     PAGES): a call without credentials, redirects, the retries seen, and
+     the options of each page's request. *)
+  let calls server =
+    pr "== calls without credentials";
+    let get = P.Projects.Topics.get ~topic:"projects/p/topics/t" () in
+    let base_url = F.base_url server in
+    F.set_handler server (fun _ -> F.json {|{"name":"t"}|});
+    let yes_no b = if b then "yes" else "no" in
+    let sent () =
+      List.iter
+        (fun (r : F.request) ->
+          let has h = yes_no (List.mem_assoc h r.headers) in
+          pr "  > %s authorization: %s, x-goog-user-project: %s, key: %s" r.meth
+            (has "authorization")
+            (has "x-goog-user-project")
+            (yes_no (List.mem_assoc "key" (query_of r.target))))
+        (F.requests server);
+      F.clear server
+    in
+    let case what ?credentials client =
+      let* () =
+        show what
+          (fun (t : P.Topic.t) -> t.name)
+          (fun () -> R.run_with ?credentials client get)
+      in
+      sent ();
+      R.return ()
+    in
+    let token =
+      R.client_with ~quota_project:"quota-p" ~base_url (G.Bearer "secret-token")
+    in
+    let key = R.client_with ~base_url (G.Api_key "secret-key") in
+    let fetched = counter () in
+    let provided =
+      R.provided ~base_url (fun () ->
+          ignore (next fetched);
+          "provided-token")
+    in
+    let* () = case "a token and a quota project" token in
+    let* () =
+      case "a token and a quota project, ~credentials:false" ~credentials:false
+        token
+    in
+    let* () = case "an API key" key in
+    let* () = case "an API key, ~credentials:false" ~credentials:false key in
+    let* () =
+      case "credentials, ~credentials:false" ~credentials:false provided
+    in
+    pr "tokens fetched: %d" (Atomic.get fetched);
+    let* () = case "credentials" provided in
+    pr "tokens fetched: %d" (Atomic.get fetched);
+    (* Nothing to refuse over plain http to another machine. *)
+    let remote ?credentials what =
+      let* r =
+        R.catch
+          (fun () ->
+            R.bind
+              (R.run_with ?credentials
+                 (R.client_with ~base_url:"http://emulator.invalid:8085"
+                    (G.Bearer "secret-token"))
+                 get)
+              (fun _ -> R.return "sent"))
+          (function
+            | Invalid_argument _ -> R.return "refused"
+            | G.Error (G.Other (Openapi_runner.Transport _)) ->
+                R.return "sent (no such host)"
+            | e -> R.return (Printexc.to_string e))
+      in
+      pr "%s: %s" what r;
+      R.return ()
+    in
+    let* () = remote "a token, remote http" in
+    let* () =
+      remote ~credentials:false "a token, remote http, ~credentials:false"
+    in
+    pr "== redirects";
+    F.set_handler server (fun r ->
+        if path_of r.target = "/v1/projects/p/topics/t" then
+          {
+            F.status = 302;
+            headers = [ ("location", base_url ^ "/v1/projects/p/topics/moved") ];
+            body = "";
+          }
+        else F.json {|{"name":"projects/p/topics/moved"}|});
+    let client = R.client_with ~base_url G.Anonymous in
+    let statuses = ref [] in
+    let on_response ~status ~headers:_ = statuses := status :: !statuses in
+    let redirect what ?follow_redirects () =
+      statuses := [];
+      let* () =
+        show what
+          (fun (t : P.Topic.t) -> t.name)
+          (fun () -> R.run_with ?follow_redirects ~on_response client get)
+      in
+      pr "  statuses: %s"
+        (String.concat " " (List.rev_map string_of_int !statuses));
+      show_requests server;
+      R.return ()
+    in
+    let* () = redirect "a 302" () in
+    let* () =
+      redirect "a 302, ~follow_redirects:false" ~follow_redirects:false ()
+    in
+    pr "== on_retry";
+    let n = counter () in
+    F.set_handler server (fun _ ->
+        if next n < 2 then
+          F.json ~status:503
+            {|{"error":{"code":503,"message":"later","status":"UNAVAILABLE"}}|}
+        else F.json {|{"name":"t"}|});
+    let seen = ref [] in
+    let on_retry ~attempt ~delay e = seen := (attempt, delay, e) :: !seen in
+    let retried what ~zero client =
+      seen := [];
+      let* () =
+        show what
+          (fun (t : P.Topic.t) -> t.name)
+          (fun () -> R.run_with ~on_retry client get)
+      in
+      List.iter
+        (fun (attempt, delay, e) ->
+          pr "  on_retry: attempt %d, delay %s, %s" attempt
+            (if zero then if delay = 0. then "0" else "not 0"
+             else if delay > 0. && delay < 1. then "> 0"
+             else string_of_float delay)
+            (Format.asprintf "%a" G.pp_error (G.of_runner_error e)))
+        (List.rev !seen);
+      F.clear server;
+      R.return ()
+    in
+    let* () =
+      retried "a GET, 503 twice" ~zero:false
+        (R.client_with ~retries:true ~base_url G.Anonymous)
+    in
+    F.set_handler server (fun r ->
+        match List.assoc_opt "authorization" r.headers with
+        | Some "Bearer old" ->
+            F.json ~status:401
+              {|{"error":{"code":401,"message":"expired","status":"UNAUTHENTICATED"}}|}
+        | _ -> F.json {|{"name":"t"}|});
+    let tokens = counter () in
+    let* () =
+      retried "a 401, the token renewed" ~zero:true
+        (R.provided ~base_url (fun () ->
+             if next tokens = 0 then "old" else "new"))
+    in
+    pr "== pages: the call's options on each page";
+    F.set_handler server (fun r ->
+        F.json (topics_page (List.assoc_opt "pageToken" (query_of r.target))));
+    let list = P.Projects.Topics.list ~project:"projects/p" ~page_size:2 () in
+    let client = R.client_with ~base_url (G.Bearer "secret-token") in
+    let headers = [ ("X-Check", "1") ] in
+    let pages_sent () =
+      List.iter
+        (fun (r : F.request) ->
+          pr "  > %s page %s, x-check: %s, authorization: %s" r.meth
+            (Option.value ~default:"first"
+               (List.assoc_opt "pageToken" (query_of r.target)))
+            (Option.value ~default:"-" (List.assoc_opt "x-check" r.headers))
+            (yes_no (List.mem_assoc "authorization" r.headers)))
+        (F.requests server);
+      F.clear server
+    in
+    let count l = string_of_int (List.length l) in
+    let* () =
+      show "all ~headers" count (fun () -> R.all ~headers client list)
+    in
+    pages_sent ();
+    let* () =
+      show "fold_pages ~headers" string_of_int (fun () ->
+          R.fold_pages ~headers client
+            (fun n (_ : _ G.Page.t) -> R.return (n + 1))
+            0 list)
+    in
+    pages_sent ();
+    let* () =
+      show "items ~headers" count (fun () ->
+          R.first_items ~headers client 10 list)
+    in
+    pages_sent ();
+    let* () =
+      show "all ~credentials:false" count (fun () ->
+          R.all ~credentials:false client list)
+    in
+    pages_sent ();
+    (* The second page answers after its call's timeout (released then,
+       1 s at most): the timeout applies to each page. *)
+    let current = Atomic.make (Atomic.make true) in
+    F.set_handler server (fun r ->
+        let token = List.assoc_opt "pageToken" (query_of r.target) in
+        (if token = Some "A" then
+           let released = Atomic.get current in
+           let rec wait n =
+             if n > 0 && not (Atomic.get released) then (
+               Unix.sleepf 0.005;
+               wait (n - 1))
+           in
+           wait 200);
+        F.json (topics_page token));
+    let timeout = 0.3 and retry = Openapi_runner.Retry.none in
+    let timed what f =
+      Atomic.set current (Atomic.make false);
+      let* r =
+        R.catch
+          (fun () -> R.bind (f ()) (fun _ -> R.return "no timeout"))
+          (function
+            | G.Error (G.Other (Openapi_runner.Transport _)) ->
+                R.return "a transport error (the timeout)"
+            | e -> R.return (Printexc.to_string e))
+      in
+      Atomic.set (Atomic.get current) true;
+      pr "%s: %s" what r;
+      pages_sent ();
+      R.return ()
+    in
+    let* () =
+      timed "all ~timeout" (fun () -> R.all ~timeout ~retry client list)
+    in
+    let* () =
+      timed "fold_pages ~timeout" (fun () ->
+          R.fold_pages ~timeout ~retry client
+            (fun n (_ : _ G.Page.t) -> R.return (n + 1))
+            0 list)
+    in
+    timed "items ~timeout" (fun () ->
+        R.first_items ~timeout ~retry client 10 list)
+
   (* A method's apiVersion (Compute's 2026-11-01): x-goog-api-version on
      its request, its next pages and its operation's polls, once; a call's
      header of that name (with_headers, the runner's ?headers), in any case,
@@ -1240,6 +1501,7 @@ module Make (R : RUNNER) = struct
     let client = R.client ~base_url:(F.base_url server) in
     let* () = projects () in
     let* () = per_call server in
+    let* () = calls server in
     let* () = api_versions server client in
     let* () = client_headers server in
     let* () = response_body server in

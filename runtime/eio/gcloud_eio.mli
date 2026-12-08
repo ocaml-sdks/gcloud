@@ -113,14 +113,24 @@ val run :
   ?timeout:float ->
   ?retry:Openapi_runner.Retry.t ->
   ?idempotent:bool ->
+  ?follow_redirects:bool ->
   ?headers:(string * string) list ->
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
   Client.t ->
   'a Gcloud_runtime.op ->
   'a
-(** Send the request and decode the response; raises
-    {!Gcloud_runtime.Error}. Retries, [headers] and [on_response] as
-    [Gcloud_lwt.run]. *)
+(** [run client op] sends the request of [op] and decodes the response;
+    raises {!Gcloud_runtime.Error}. The names, the order of the arguments
+    and the options are those of every SDK built on openapi-gen
+    ({!Openapi_eio.CALLS}); the options as [Gcloud_lwt.run]'s: [timeout]
+    (per attempt), [retry], [idempotent], [follow_redirects], [headers]
+    (replacing the operation's and the client's), [on_response] (every
+    response), [on_retry] (before each retry: the attempt that failed, from
+    1, the delay and the runner's error), and [~credentials:false] (none of
+    the client's credentials: no [Authorization], API key or
+    [x-goog-user-project], no token fetched, plain [http] not refused). *)
 
 val with_response_body :
   ?timeout:float ->
@@ -150,21 +160,51 @@ module Runner :
 (** {1 Pages} *)
 
 val fold_pages :
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
   Client.t ->
   ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc) ->
   'acc ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   'acc
-(** As [Gcloud_lwt.fold_pages]. *)
+(** As [Gcloud_lwt.fold_pages]: the options are {!run}'s, for each page,
+    and [idempotent] defaults to [true]. *)
 
 val all :
-  Client.t -> ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op -> 'i list
-(** All the items of a paginated list. *)
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
+  Client.t ->
+  ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+  'i list
+(** All the items of a paginated list, as {!fold_pages} gets them. *)
 
 val items :
-  Client.t -> ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op -> 'i Seq.t
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
+  Client.t ->
+  ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+  'i Seq.t
 (** The items, fetching each page when the previous one is consumed (in
-    the fiber consuming them, which gets the exceptions). *)
+    the fiber consuming them, which gets the exceptions); the options as
+    {!fold_pages}'s. *)
 
 (** {1 Long-running operations} *)
 

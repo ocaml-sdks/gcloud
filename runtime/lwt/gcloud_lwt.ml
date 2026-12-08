@@ -137,9 +137,11 @@ let locate (client : Client.t) op =
     Gcloud_runtime.Endpoint.universe client.universe_domain
       (Gcloud_runtime.Endpoint.resolve ?location:client.location op)
 
-(* No credentials over plain http to another machine, unless allowed. *)
-let check_http (client : Client.t) op =
+(* No credentials over plain http to another machine, unless allowed;
+   nothing to check for a call sending none. *)
+let check_http ~credentials (client : Client.t) op =
   match client.credentials with
+  | _ when not credentials -> ()
   | Static Gcloud_runtime.Anonymous -> ()
   | Static _ | Provider _ ->
       Gcloud_runtime.check_plain_http ~what:"Gcloud_lwt"
@@ -149,13 +151,15 @@ let check_http (client : Client.t) op =
 (* What [run] and media requests send: located, checked (before any token
    is fetched), with the API key if any. The token and the quota project
    are the runner client's: its static credentials, or its provider's
-   (Auth.credentials_provider), asked before each attempt and again after a 401. *)
-let prepare (client : Client.t) op =
+   (Auth.credentials_provider), asked before each attempt and again after a 401.
+   With [~credentials:false], none of them: no API key here, and the
+   runner sends neither the client's auth nor its provider's headers. *)
+let prepare ?(credentials = true) (client : Client.t) op =
   let op = locate client op in
-  check_http client op;
+  check_http ~credentials client op;
   match client.credentials with
-  | Static auth -> Gcloud_runtime.authorize auth op
-  | Provider _ -> op
+  | Static auth when credentials -> Gcloud_runtime.authorize auth op
+  | Static _ | Provider _ -> op
 
 (* The runner's errors as Gcloud_runtime's; the provider's
    (Gcloud_runtime.Error (Auth _)) pass as they are. *)
@@ -165,14 +169,14 @@ let runner_errors f =
         Lwt.fail (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e))
     | e -> Lwt.fail e)
 
-let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
-    =
-  match prepare client op with
+let run ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
+    ?on_retry ?credentials (client : Client.t) op =
+  match prepare ?credentials client op with
   | exception e -> Lwt.fail e
   | op ->
       runner_errors (fun () ->
-          R.run ?timeout ?retry ?idempotent ?headers ?on_response client.runner
-            op)
+          R.run ?timeout ?retry ?idempotent ?follow_redirects ?headers
+            ?on_response ?on_retry ?credentials client.runner op)
 
 let lowercase = List.map (fun (k, v) -> (String.lowercase_ascii k, v))
 
@@ -219,13 +223,41 @@ end
 
 module H = Gcloud_runtime.Helpers (Runner)
 
-let fold_pages = H.fold_pages
-let all = H.all
+(* Pages are reads: requested as idempotent unless the call says. Each
+   page's request with the call's options. *)
+let fold_pages ?timeout ?retry ?(idempotent = true) ?follow_redirects ?headers
+    ?on_response ?on_retry ?credentials client f acc op =
+  let run op =
+    run ?timeout ?retry ~idempotent ?follow_redirects ?headers ?on_response
+      ?on_retry ?credentials client op
+  in
+  let rec loop sent acc op =
+    Lwt.bind (run op) (fun page ->
+        Lwt.bind (f acc page) (fun acc ->
+            match Gcloud_runtime.Page.follow sent op page with
+            | Some (op, sent) -> loop sent acc op
+            | None -> Lwt.return acc
+            | exception e -> Lwt.fail e))
+  in
+  loop Gcloud_runtime.Page.none_sent acc op
 
-let items client op =
+let all ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
+    ?on_retry ?credentials client op =
+  Lwt.map List.rev
+    (fold_pages ?timeout ?retry ?idempotent ?follow_redirects ?headers
+       ?on_response ?on_retry ?credentials client
+       (fun acc (p : _ Gcloud_runtime.Page.t) ->
+         Lwt.return (List.rev_append p.items acc))
+       [] op)
+
+let items ?timeout ?retry ?(idempotent = true) ?follow_redirects ?headers
+    ?on_response ?on_retry ?credentials client op =
+  let run op =
+    run ?timeout ?retry ~idempotent ?follow_redirects ?headers ?on_response
+      ?on_retry ?credentials client op
+  in
   let rec from sent op () =
-    Lwt.bind (run ~idempotent:true client op)
-      (fun (p : _ Gcloud_runtime.Page.t) ->
+    Lwt.bind (run op) (fun (p : _ Gcloud_runtime.Page.t) ->
         let rest =
           match Gcloud_runtime.Page.follow sent op p with
           | Some (op, sent) -> from sent op

@@ -3,6 +3,17 @@
 
 open Async_kernel
 
+(* The calling conventions of the SDKs built on openapi-gen, with
+   Gcloud_async's client and pages: checked by the compiler. *)
+module _ : Openapi_async.CALLS with type client := Gcloud_async.Client.t =
+  Gcloud_async
+
+module _ :
+  Openapi_async.PAGES
+    with type client := Gcloud_async.Client.t
+     and type ('r, 'i) page := ('r, 'i) Gcloud_runtime.Page.t =
+  Gcloud_async
+
 let retry =
   { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
@@ -14,8 +25,10 @@ module S = Scenarios.Make (struct
     Gcloud_async.Client.make ~base_url ~timeout:10. ~retry
       Gcloud_runtime.Anonymous
 
-  let client_with ?allow_http ?log ?(retries = false) ?headers ~base_url auth =
-    Gcloud_async.Client.make ?allow_http ?log ?headers ~base_url ~timeout:10.
+  let client_with ?allow_http ?log ?(retries = false) ?headers ?quota_project
+      ~base_url auth =
+    Gcloud_async.Client.make ?allow_http ?log ?headers ?quota_project ~base_url
+      ~timeout:10.
       ~retry:(if retries then retry else Openapi_runner.Retry.none)
       auth
 
@@ -32,9 +45,7 @@ module S = Scenarios.Make (struct
   let bind x f = Deferred.bind x ~f
   let catch = Gcloud_async.Io.catch
   let run ?idempotent c op = Gcloud_async.run ?idempotent c op
-
-  let run_with ?headers ?on_response c op =
-    Gcloud_async.run ?headers ?on_response c op
+  let run_with = Gcloud_async.run
 
   let project_of ?project ?quota_project () =
     Gcloud_async.Client.project
@@ -49,8 +60,12 @@ module S = Scenarios.Make (struct
   let fold_pages = Gcloud_async.fold_pages
   let all = Gcloud_async.all
 
-  let first_items client n op =
-    let p = Gcloud_async.items client op in
+  let first_items ?timeout ?retry ?idempotent ?follow_redirects ?headers
+      ?on_response ?on_retry ?credentials client n op =
+    let p =
+      Gcloud_async.items ?timeout ?retry ?idempotent ?follow_redirects ?headers
+        ?on_response ?on_retry ?credentials client op
+    in
     let rec take n acc =
       if n = 0 then (
         Pipe.close_read p;

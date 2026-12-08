@@ -1,5 +1,16 @@
 (* Scenarios with Gcloud_lwt (curl backend), and cancelling a wait. *)
 
+(* The calling conventions of the SDKs built on openapi-gen, with
+   Gcloud_lwt's client and pages: checked by the compiler. *)
+module _ : Openapi_lwt.CALLS with type client := Gcloud_lwt.Client.t =
+  Gcloud_lwt
+
+module _ :
+  Openapi_lwt.PAGES
+    with type client := Gcloud_lwt.Client.t
+     and type ('r, 'i) page := ('r, 'i) Gcloud_runtime.Page.t =
+  Gcloud_lwt
+
 let retry =
   { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
@@ -11,8 +22,10 @@ module S = Scenarios.Make (struct
     Gcloud_lwt.Client.make ~base_url ~timeout:10. ~retry
       Gcloud_runtime.Anonymous
 
-  let client_with ?allow_http ?log ?(retries = false) ?headers ~base_url auth =
-    Gcloud_lwt.Client.make ?allow_http ?log ?headers ~base_url ~timeout:10.
+  let client_with ?allow_http ?log ?(retries = false) ?headers ?quota_project
+      ~base_url auth =
+    Gcloud_lwt.Client.make ?allow_http ?log ?headers ?quota_project ~base_url
+      ~timeout:10.
       ~retry:(if retries then retry else Openapi_runner.Retry.none)
       auth
 
@@ -29,9 +42,7 @@ module S = Scenarios.Make (struct
   let bind = Lwt.bind
   let catch = Lwt.catch
   let run ?idempotent c op = Gcloud_lwt.run ?idempotent c op
-
-  let run_with ?headers ?on_response c op =
-    Gcloud_lwt.run ?headers ?on_response c op
+  let run_with = Gcloud_lwt.run
 
   let project_of ?project ?quota_project () =
     Gcloud_lwt.Client.project
@@ -46,7 +57,8 @@ module S = Scenarios.Make (struct
   let fold_pages = Gcloud_lwt.fold_pages
   let all = Gcloud_lwt.all
 
-  let first_items client n op =
+  let first_items ?timeout ?retry ?idempotent ?follow_redirects ?headers
+      ?on_response ?on_retry ?credentials client n op =
     let rec take n s acc =
       if n = 0 then Lwt.return (List.rev acc)
       else
@@ -54,7 +66,10 @@ module S = Scenarios.Make (struct
           | Lwt_seq.Nil -> Lwt.return (List.rev acc)
           | Lwt_seq.Cons (x, s) -> take (n - 1) s (x :: acc))
     in
-    take n (Gcloud_lwt.items client op) []
+    take n
+      (Gcloud_lwt.items ?timeout ?retry ?idempotent ?follow_redirects ?headers
+         ?on_response ?on_retry ?credentials client op)
+      []
 
   let wait = Gcloud_lwt.Operation.wait
   let cancel = Gcloud_lwt.Operation.cancel

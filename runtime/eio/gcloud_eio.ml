@@ -2,7 +2,7 @@ module R = Openapi_eio.Make (Gcloud_runtime.Api)
 
 type conn = Openapi_eio.t
 
-let conn = R.make
+let make = R.make
 
 module Io = struct
   include R.Io

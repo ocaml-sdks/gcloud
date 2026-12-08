@@ -114,7 +114,7 @@ module St = Gcloud_storage_eio
 
 let main env ~project ~bucket =
   let conn =
-    Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+    Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
   in
   let c = Gcloud_eio.Client.default conn in
   ignore (St.Buckets.create ~project c bucket);

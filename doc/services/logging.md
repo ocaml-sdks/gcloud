@@ -97,7 +97,7 @@ Eio, reading the last hour's errors:
 let () =
   Eio_main.run @@ fun env ->
   let clock = Eio.Stdenv.clock env in
-  let conn = Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock () in
+  let conn = Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock () in
   let lg = Gcloud_logging_eio.v (Gcloud_eio.Client.default conn) in
   let since = Option.get (Ptime.of_float_s (Eio.Time.now clock -. 3600.)) in
   Seq.iter

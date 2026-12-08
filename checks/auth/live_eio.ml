@@ -21,6 +21,6 @@ let () =
     (Eio_main.run (fun env ->
          conn :=
            Some
-             (Gcloud_eio.conn ~net:(Eio.Stdenv.net env)
+             (Gcloud_eio.make ~net:(Eio.Stdenv.net env)
                 ~clock:(Eio.Stdenv.clock env) ());
          S.main ~signer_of_pem:Gcloud_auth_service_account.signer ()))

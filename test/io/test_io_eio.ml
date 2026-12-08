@@ -7,7 +7,7 @@ let () =
   let server = Fake_api.start () in
   Eio_main.run (fun env ->
       let conn =
-        Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+        Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
           ()
       in
       let client ~base_url =

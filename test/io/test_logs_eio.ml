@@ -5,7 +5,7 @@ let () =
   Fake_api.set_handler server Logs_check.handler;
   Eio_main.run (fun env ->
       let conn =
-        Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+        Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
           ()
       in
       let c =
@@ -27,7 +27,7 @@ let () =
   let base = Fake_api.base_url server in
   Eio_main.run (fun env ->
       let conn =
-        Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+        Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
           ()
       in
       let h = Gcloud_eio.http ~timeout:10. ~log:Logs_check.event conn in
@@ -70,7 +70,7 @@ let () =
   let tokens = Logs_check.provider_token () in
   Eio_main.run (fun env ->
       let conn =
-        Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+        Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
           ()
       in
       let c =

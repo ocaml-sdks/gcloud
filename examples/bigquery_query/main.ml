@@ -18,7 +18,7 @@ let () =
   let play = if Array.length Sys.argv > 1 then Sys.argv.(1) else "hamlet" in
   Eio_main.run @@ fun env ->
   let conn =
-    Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+    Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
   in
   let bq = Bq.v (Gcloud_eio.Client.default conn) in
   try

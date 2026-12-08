@@ -3,7 +3,7 @@
 let () =
   Eio_main.run @@ fun env ->
   let clock = Eio.Stdenv.clock env in
-  let conn = Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock () in
+  let conn = Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock () in
   let client = Gcloud_eio.Client.default conn in
   let module S =
     Logging_live_scenarios.Scenarios.Make

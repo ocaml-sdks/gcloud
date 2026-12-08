@@ -10,7 +10,7 @@ buckets of the credentials' project, with the packaged Cloud Storage API
 let () =
   Eio_main.run @@ fun env ->
   let conn =
-    Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+    Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
   in
   let client = Gcloud_eio.Client.default conn in
   let project = Option.get (Gcloud_eio.Client.project client) in
@@ -22,7 +22,8 @@ let () =
 
 {1 Where to start}
 
-{!Gcloud_eio.val-conn} holds the network, clock and TLS configuration,
+{!Gcloud_eio.make} makes the connection context ({!Gcloud_eio.type-conn}:
+the network, clock and TLS configuration),
 {!Gcloud_eio.Client} the credentials ({!Gcloud_eio.Client.default}:
 application default credentials), {!Gcloud_eio.run} sends an operation,
 {!Gcloud_eio.all} and {!Gcloud_eio.items} go through pages. Failures

@@ -6,7 +6,7 @@ let () =
   let server = Fake_api.start () in
   Eio_main.run (fun env ->
       let clock = Eio.Stdenv.clock env in
-      let conn = Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock () in
+      let conn = Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock () in
       let module S = Vx_scenarios.Scenarios.Make (struct
         include Vx
 

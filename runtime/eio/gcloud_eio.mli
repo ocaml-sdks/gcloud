@@ -8,14 +8,15 @@
 type conn = Openapi_eio.t
 (** The network, clock and TLS configuration. *)
 
-val conn :
+val make :
   ?authenticator:X509.Authenticator.t ->
   net:_ Eio.Net.t ->
   clock:_ Eio.Time.clock ->
   unit ->
   conn
-(** [Openapi_eio.make]: [authenticator] defaults to the system's CA
-    certificates. *)
+(** [make ~net ~clock ()] is a connection context ([Openapi_eio.make]), such
+    as [make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()]:
+    [authenticator] defaults to the system's CA certificates. *)
 
 (** {1 Credentials} *)
 

@@ -102,7 +102,7 @@ Eio (direct style; failures raise):
 let () =
   Eio_main.run @@ fun env ->
   let conn =
-    Gcloud_eio.conn ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+    Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
   in
   let bq = Gcloud_bigquery_eio.v (Gcloud_eio.Client.default conn) in
   let schema =

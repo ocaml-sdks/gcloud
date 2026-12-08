@@ -42,7 +42,7 @@ module Eio_example = struct
   module Ps = Gcloud_pubsub_eio
 
   let main env =
-    let conn = Gcloud_eio.conn ~net:env#net ~clock:env#clock () in
+    let conn = Gcloud_eio.make ~net:env#net ~clock:env#clock () in
     let client = Gcloud_eio.Client.default conn in
     Eio.Switch.run @@ fun sw ->
     let p = Ps.Publisher.create client "orders" ~sw in

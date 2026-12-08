@@ -48,6 +48,9 @@ module S = Scenarios.Make (struct
     Gcloud_lwt.Client.project
       (Gcloud_lwt.Client.make ?project ?quota_project Gcloud_runtime.Anonymous)
 
+  let bound_run ?headers c op = (Gcloud_lwt.bound c).run ?headers op
+  let bound_all ?headers c op = (Gcloud_lwt.bound c).all ?headers op
+
   let cached_client ~base_url auth =
     Gcloud_lwt.Client.make ~base_url ~timeout:10.
       ~retry:Openapi_runner.Retry.none

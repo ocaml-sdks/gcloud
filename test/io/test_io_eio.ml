@@ -58,6 +58,9 @@ let () =
             (Gcloud_eio.Client.make ?project ?quota_project
                Gcloud_runtime.Anonymous conn)
 
+        let bound_run ?headers c op = (Gcloud_eio.bound c).run ?headers op
+        let bound_all ?headers c op = (Gcloud_eio.bound c).all ?headers op
+
         let cached_client ~base_url auth =
           Gcloud_eio.Client.make ~base_url ~timeout:10.
             ~retry:Openapi_runner.Retry.none

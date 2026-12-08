@@ -268,6 +268,83 @@ let items ?timeout ?retry ?(idempotent = true) ?follow_redirects ?headers
   in
   from Gcloud_runtime.Page.none_sent op
 
+type bound = {
+  client : Client.t;
+  run :
+    'a.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    'a Gcloud_runtime.op ->
+    'a Lwt.t;
+  fold_pages :
+    'r 'i 'acc.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc Lwt.t) ->
+    'acc ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    'acc Lwt.t;
+  all :
+    'r 'i.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    'i list Lwt.t;
+  items :
+    'r 'i.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    'i Lwt_seq.t;
+}
+
+let bound client =
+  let run ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
+      ?on_retry ?credentials op =
+    run ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
+      ?on_retry ?credentials client op
+  in
+  let fold_pages ?timeout ?retry ?idempotent ?follow_redirects ?headers
+      ?on_response ?on_retry ?credentials f acc op =
+    fold_pages ?timeout ?retry ?idempotent ?follow_redirects ?headers
+      ?on_response ?on_retry ?credentials client f acc op
+  in
+  let all ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
+      ?on_retry ?credentials op =
+    all ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
+      ?on_retry ?credentials client op
+  in
+  let items ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
+      ?on_retry ?credentials op =
+    items ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
+      ?on_retry ?credentials client op
+  in
+  { client; run; fold_pages; all; items }
+
 module Operation = struct
   let poll = H.poll
   let cancel = H.cancel

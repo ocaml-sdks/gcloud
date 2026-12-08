@@ -206,6 +206,76 @@ val items :
     the fiber consuming them, which gets the exceptions); the options as
     {!fold_pages}'s. *)
 
+(** {1 Bound clients} *)
+
+type bound = {
+  client : Client.t;  (** The client. *)
+  run :
+    'a.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    'a Gcloud_runtime.op ->
+    'a;
+      (** {!run} *)
+  fold_pages :
+    'r 'i 'acc.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc) ->
+    'acc ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    'acc;
+      (** {!fold_pages} *)
+  all :
+    'r 'i.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    'i list;
+      (** {!all} *)
+  items :
+    'r 'i.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    'i Seq.t;
+      (** {!items} *)
+}
+(** The functions above bound to a client, with the field names of
+    openapi-gen's runners ([Openapi_eio.S.bound]): [let g = bound client in
+    g.all op]. A field keeps the options and works at any type, which
+    [let run = run client] would not; it is not a function name, though:
+    [List.map g.run ops] is refused, [List.map (fun op -> g.run op) ops]
+    is not. *)
+
+val bound : Client.t -> bound
+(** [bound client] is {!run}, {!fold_pages}, {!all} and {!items},
+    bound to [client]. *)
+
 (** {1 Long-running operations} *)
 
 module Operation : sig

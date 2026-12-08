@@ -60,6 +60,16 @@ module type RUNNER = sig
     'a io
   (** The runner's [run], with its options. *)
 
+  val bound_run :
+    ?headers:(string * string) list -> client -> 'a Gcloud_runtime.op -> 'a io
+  (** Through the runner's [bound]. *)
+
+  val bound_all :
+    ?headers:(string * string) list ->
+    client ->
+    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
+    'i list io
+
   val cached_client : base_url:string -> Gcloud_runtime.auth -> client
   (** As [client_with], with an in-memory cache ([Client.make ~cache]). *)
 
@@ -1138,6 +1148,17 @@ module Make (R : RUNNER) = struct
     let* () =
       show "all ~credentials:false" count (fun () ->
           R.all ~credentials:false client list)
+    in
+    pages_sent ();
+    let* () =
+      show "bound: all ~headers" count (fun () ->
+          R.bound_all ~headers client list)
+    in
+    pages_sent ();
+    let* () =
+      show "bound: run ~headers"
+        (fun (p : _ G.Page.t) -> count p.items)
+        (fun () -> R.bound_run ~headers client list)
     in
     pages_sent ();
     (* The second page answers after its call's timeout (released then,

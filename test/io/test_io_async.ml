@@ -51,6 +51,9 @@ module S = Scenarios.Make (struct
     Gcloud_async.Client.project
       (Gcloud_async.Client.make ?project ?quota_project Gcloud_runtime.Anonymous)
 
+  let bound_run ?headers c op = (Gcloud_async.bound c).run ?headers op
+  let bound_all ?headers c op = (Gcloud_async.bound c).all ?headers op
+
   let cached_client ~base_url auth =
     Gcloud_async.Client.make ~base_url ~timeout:10.
       ~retry:Openapi_runner.Retry.none

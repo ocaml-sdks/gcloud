@@ -58,6 +58,12 @@ all ~credentials:false: 5
   > GET page first, x-check: -, authorization: no
   > GET page A, x-check: -, authorization: no
   > GET page B, x-check: -, authorization: no
+bound: all ~headers: 5
+  > GET page first, x-check: 1, authorization: yes
+  > GET page A, x-check: 1, authorization: yes
+  > GET page B, x-check: 1, authorization: yes
+bound: run ~headers: 2
+  > GET page first, x-check: 1, authorization: yes
 all ~timeout: a transport error (the timeout)
   > GET page first, x-check: -, authorization: yes
   > GET page A, x-check: -, authorization: yes

@@ -333,6 +333,7 @@ let custom_responses ~(d : Discovery.t) ~(shared : Openapi_gen.Shared.t)
     if
       List.exists (fun (p : N.param) -> p.loc = Header) op.params
       || op.json_content_type <> None
+      || op.accept <> None
     then fail "headers of its own";
     match op.response with
     | Custom_response c -> custom c

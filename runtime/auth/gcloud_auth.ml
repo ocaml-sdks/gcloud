@@ -805,7 +805,10 @@ let refused ~url (r : Gcloud_runtime.raw) =
   Refused { url; status = r.status; error; message }
 
 let rec status_of_error : Openapi_runner.error -> int option = function
-  | Api { status; _ } | Status { status; _ } | Unexpected { status; _ } ->
+  | Api { status; _ }
+  | Status { status; _ }
+  | Unexpected { status; _ }
+  | Redirected { status; _ } ->
       Some status
   | Rate_limited { error; _ } -> status_of_error error
   | Transport _ | Runtime _ -> None
@@ -1704,6 +1707,13 @@ module Make (Io : IO) = struct
                 Ok { Gcloud_runtime.status; headers = []; body }
             | Api { status; _ } ->
                 Ok { Gcloud_runtime.status; headers = []; body = "" }
+            | Redirected { status; location; body } ->
+                Ok
+                  {
+                    Gcloud_runtime.status;
+                    headers = [ ("location", location) ];
+                    body;
+                  }
             | Rate_limited { error; _ } -> response error
             | Transport m | Runtime m -> Error m
           in

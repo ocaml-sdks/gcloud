@@ -1045,7 +1045,7 @@ module Make (R : RUNNER) = struct
         if path_of r.target = "/v1/projects/p/topics/t" then
           {
             F.status = 302;
-            headers = [ ("location", base_url ^ "/v1/projects/p/topics/moved") ];
+            headers = [ ("location", "/v1/projects/p/topics/moved") ];
             body = "";
           }
         else F.json {|{"name":"projects/p/topics/moved"}|});

@@ -106,7 +106,8 @@ let public_url ?(host = "storage.googleapis.com") ~bucket name =
 (* Errors *)
 
 let rec runner_status : Openapi_runner.error -> int option = function
-  | Api { status; _ } | Status { status; _ } -> Some status
+  | Api { status; _ } | Status { status; _ } | Redirected { status; _ } ->
+      Some status
   | Unexpected { status; _ } when status >= 300 -> Some status
   | Rate_limited { error; _ } -> runner_status error
   | Unexpected _ | Transport _ | Runtime _ -> None

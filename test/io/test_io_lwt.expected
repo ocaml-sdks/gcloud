@@ -32,7 +32,7 @@ a 302: projects/p/topics/moved
   statuses: 302 200
   > GET /v1/projects/p/topics/t
   > GET /v1/projects/p/topics/moved
-a 302, ~follow_redirects:false: error: HTTP 302, unexpected response: Expected JSON value but found end of text
+a 302, ~follow_redirects:false: error: HTTP 302, redirect to /v1/projects/p/topics/moved not followed
   statuses: 302
   > GET /v1/projects/p/topics/t
 == on_retry

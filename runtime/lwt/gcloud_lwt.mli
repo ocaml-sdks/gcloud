@@ -58,7 +58,7 @@ module Client : sig
       is {!Gcloud_runtime.retry_rules}'s. Logs ([log], or
       [GCLOUD_LOG=debug|info] by default) report URLs, API key included.
 
-      [cache] (none by default; e.g. [Openapi_runner.Cache.lru ()]): {!run}
+      [cache] (none by default; e.g. [Openapi_runner.Cache.lru ()]): {!val-run}
       and the page functions send a [GET] answered before with an [ETag]
       again with [If-None-Match], and decode the stored response on a
       [304] ({!Openapi_runner.Cache}; not media). Entries are keyed by the
@@ -68,7 +68,7 @@ module Client : sig
       keys, in clear: give such a client a store you would give the key.
 
       [headers] (none by default) are sent with every request of the
-      client: {!run}, pages, the polls of long-running operations, media
+      client: {!val-run}, pages, the polls of long-running operations, media
       requests, those to an upload's session URI included (on any host,
       also those sent without credentials). They replace the headers of
       the same names (in any case) that the operation sends, its
@@ -183,7 +183,7 @@ val run :
     and settings, and decodes the response; fails with
     {!Gcloud_runtime.Error}. The names, the order of the arguments and the
     options are those of every SDK built on openapi-gen
-    ({!Openapi_lwt.CALLS}); {!fold_pages}, {!all} and {!items} take the
+    ({!Openapi_lwt.CALLS}); {!val-fold_pages}, {!val-all} and {!val-items} take the
     same options, for each page.
 
     - [timeout]: per attempt, in seconds (default: the client's).
@@ -222,7 +222,7 @@ val with_response_body :
   'a Gcloud_runtime.op ->
   (int -> (string * string) list -> (unit -> string option Lwt.t) -> 'b Lwt.t) ->
   'b Lwt.t
-(** [with_response_body client op f]: the request of [op], as {!run} sends
+(** [with_response_body client op f]: the request of [op], as {!val-run} sends
     it, and [f status headers read] once a 2xx response's status and
     headers have arrived, [read ()] giving the body's next bytes as they
     come ([None] at the end): for bodies read incrementally, such as
@@ -230,10 +230,10 @@ val with_response_body :
     first); another status fails with {!Gcloud_runtime.Error} before
     [f]; [timeout] (default: the client's) bounds the wait for the
     headers, then each wait for body bytes. The transfer is closed when
-    [f]'s promise is determined; [on_response] as {!run}'s. In full:
+    [f]'s promise is determined; [on_response] as {!val-run}'s. In full:
     {!Gcloud_runtime.RUNNER.with_response_body}. *)
 
-(** {!run}, the backend's [sleep] and clock, {!with_response_body}: what
+(** {!val-run}, the backend's [sleep] and clock, {!with_response_body}: what
     code written once over the runners ({!Gcloud_runtime.Helpers}, the
     service layers, {!Gcloud_media}) takes. *)
 module Runner :
@@ -259,7 +259,7 @@ val fold_pages :
     after the other, from the one the operation asks for, following
     [nextPageToken]: until a page has none or an empty one; fails with
     [Page_cycle] if a page gives back a token already sent. The options
-    are {!run}'s, for each page; [idempotent] defaults to [true]: page
+    are {!val-run}'s, for each page; [idempotent] defaults to [true]: page
     requests are reads, retried as idempotent. *)
 
 val all :
@@ -274,7 +274,7 @@ val all :
   Client.t ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   'i list Lwt.t
-(** All the items of a paginated list, as {!fold_pages} gets them, e.g.
+(** All the items of a paginated list, as {!val-fold_pages} gets them, e.g.
     [all client (Gcloud_pubsub_v1.Projects.Topics.list ~project ())]. *)
 
 val items :
@@ -290,7 +290,7 @@ val items :
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   'i Lwt_seq.t
 (** The items, fetching each page when the previous one is consumed, and
-    the first one when the first item is; the options as {!fold_pages}'s. *)
+    the first one when the first item is; the options as {!val-fold_pages}'s. *)
 
 (** {1 Bound clients} *)
 
@@ -308,7 +308,7 @@ type bound = {
     ?credentials:bool ->
     'a Gcloud_runtime.op ->
     'a Lwt.t;
-      (** {!run} *)
+      (** {!val-run} *)
   fold_pages :
     'r 'i 'acc.
     ?timeout:float ->
@@ -323,7 +323,7 @@ type bound = {
     'acc ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'acc Lwt.t;
-      (** {!fold_pages} *)
+      (** {!val-fold_pages} *)
   all :
     'r 'i.
     ?timeout:float ->
@@ -336,7 +336,7 @@ type bound = {
     ?credentials:bool ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i list Lwt.t;
-      (** {!all} *)
+      (** {!val-all} *)
   items :
     'r 'i.
     ?timeout:float ->
@@ -349,7 +349,7 @@ type bound = {
     ?credentials:bool ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i Lwt_seq.t;
-      (** {!items} *)
+      (** {!val-items} *)
 }
 (** The functions above bound to a client, with the field names of
     openapi-gen's runners ([Openapi_lwt.S.bound]): [let g = bound client in
@@ -359,7 +359,7 @@ type bound = {
     is not. *)
 
 val bound : Client.t -> bound
-(** [bound client] is {!run}, {!fold_pages}, {!all} and {!items},
+(** [bound client] is {!val-run}, {!val-fold_pages}, {!val-all} and {!val-items},
     bound to [client]. *)
 
 (** {1 Long-running operations} *)
@@ -404,7 +404,7 @@ module Operation : sig
     Client.t ->
     'a Gcloud_runtime.Operation.t Gcloud_runtime.op ->
     'a Lwt.t
-  (** {!run}, then {!wait}. *)
+  (** {!val-run}, then {!wait}. *)
 end
 
 (** {1 Media}

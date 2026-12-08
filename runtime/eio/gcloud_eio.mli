@@ -139,7 +139,7 @@ val with_response_body :
   'a Gcloud_runtime.op ->
   (int -> (string * string) list -> (unit -> string option) -> 'b) ->
   'b
-(** [with_response_body client op f]: the request of [op], as {!run} sends
+(** [with_response_body client op f]: the request of [op], as {!val-run} sends
     it, and [f status headers read] once a 2xx response's status and
     headers have arrived, [read ()] giving the body's next bytes as they
     come ([None] at the end). One attempt (a 401 renews a provider's token
@@ -147,10 +147,10 @@ val with_response_body :
     [timeout] (default: the client's) bounds the wait for the headers,
     then each wait for body bytes: when nothing has moved for that long,
     [f] is cancelled and the call raises the timeout. The connection is
-    closed when [f] returns; [on_response] as {!run}'s. In full:
+    closed when [f] returns; [on_response] as {!val-run}'s. In full:
     {!Gcloud_runtime.RUNNER.with_response_body}. *)
 
-(** {!run}, [sleep] and the clock of the client's connection context,
+(** {!val-run}, [sleep] and the clock of the client's connection context,
     {!with_response_body}: what code written once over the runners
     ({!Gcloud_runtime.Helpers}, the service layers, {!Gcloud_media})
     takes. *)
@@ -173,7 +173,7 @@ val fold_pages :
   'acc ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   'acc
-(** As [Gcloud_lwt.fold_pages]: the options are {!run}'s, for each page,
+(** As [Gcloud_lwt.fold_pages]: the options are {!val-run}'s, for each page,
     and [idempotent] defaults to [true]. *)
 
 val all :
@@ -188,7 +188,7 @@ val all :
   Client.t ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   'i list
-(** All the items of a paginated list, as {!fold_pages} gets them. *)
+(** All the items of a paginated list, as {!val-fold_pages} gets them. *)
 
 val items :
   ?timeout:float ->
@@ -204,7 +204,7 @@ val items :
   'i Seq.t
 (** The items, fetching each page when the previous one is consumed (in
     the fiber consuming them, which gets the exceptions); the options as
-    {!fold_pages}'s. *)
+    {!val-fold_pages}'s. *)
 
 (** {1 Bound clients} *)
 
@@ -222,7 +222,7 @@ type bound = {
     ?credentials:bool ->
     'a Gcloud_runtime.op ->
     'a;
-      (** {!run} *)
+      (** {!val-run} *)
   fold_pages :
     'r 'i 'acc.
     ?timeout:float ->
@@ -237,7 +237,7 @@ type bound = {
     'acc ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'acc;
-      (** {!fold_pages} *)
+      (** {!val-fold_pages} *)
   all :
     'r 'i.
     ?timeout:float ->
@@ -250,7 +250,7 @@ type bound = {
     ?credentials:bool ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i list;
-      (** {!all} *)
+      (** {!val-all} *)
   items :
     'r 'i.
     ?timeout:float ->
@@ -263,7 +263,7 @@ type bound = {
     ?credentials:bool ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i Seq.t;
-      (** {!items} *)
+      (** {!val-items} *)
 }
 (** The functions above bound to a client, with the field names of
     openapi-gen's runners ([Openapi_eio.S.bound]): [let g = bound client in
@@ -273,7 +273,7 @@ type bound = {
     is not. *)
 
 val bound : Client.t -> bound
-(** [bound client] is {!run}, {!fold_pages}, {!all} and {!items},
+(** [bound client] is {!val-run}, {!val-fold_pages}, {!val-all} and {!val-items},
     bound to [client]. *)
 
 (** {1 Long-running operations} *)

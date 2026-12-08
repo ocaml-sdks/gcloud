@@ -23,8 +23,8 @@ let main () =
 
 {!Gcloud_async.Client} holds the credentials
 ({!Gcloud_async.Client.default}: application default credentials),
-{!Gcloud_async.run} sends an operation, {!Gcloud_async.all} and
-{!Gcloud_async.items} go through pages. Failures raise
+{!Gcloud_async.val-run} sends an operation, {!Gcloud_async.val-all} and
+{!Gcloud_async.val-items} go through pages. Failures raise
 {!Gcloud_runtime.Error} to the current monitor. The guides are in the
 documentation of
 {{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}:

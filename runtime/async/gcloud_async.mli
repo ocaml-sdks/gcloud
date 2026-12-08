@@ -116,10 +116,10 @@ val with_response_body :
     at the end, raising {!Gcloud_runtime.Error} if the transfer did not
     complete). The body's pipe is closed, aborting the transfer if it is
     not over, when [f]'s deferred is determined; [on_response] as
-    {!run}'s. In full:
+    {!val-run}'s. In full:
     {!Gcloud_runtime.RUNNER.with_response_body}. *)
 
-(** As [Gcloud_lwt.Runner]: {!run}, [sleep], the clock,
+(** As [Gcloud_lwt.Runner]: {!val-run}, [sleep], the clock,
     {!with_response_body}. *)
 module Runner :
   Gcloud_runtime.RUNNER
@@ -140,7 +140,7 @@ val fold_pages :
   'acc ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   'acc Async_kernel.Deferred.t
-(** As [Gcloud_lwt.fold_pages]: the options are {!run}'s, for each page,
+(** As [Gcloud_lwt.fold_pages]: the options are {!val-run}'s, for each page,
     and [idempotent] defaults to [true]. *)
 
 val all :
@@ -155,7 +155,7 @@ val all :
   Client.t ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   'i list Async_kernel.Deferred.t
-(** All the items of a paginated list, as {!fold_pages} gets them. *)
+(** All the items of a paginated list, as {!val-fold_pages} gets them. *)
 
 val items :
   ?timeout:float ->
@@ -170,9 +170,9 @@ val items :
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
   ('i, exn) result Async_kernel.Pipe.Reader.t
 (** The items, fetching pages as the pipe is read: [Ok] items, then, if a
-    page cannot be fetched, [Error e] ([e] as {!run} raises it) as the last
+    page cannot be fetched, [Error e] ([e] as {!val-run} raises it) as the last
     element. Closing the pipe stops the fetching. The options as
-    {!fold_pages}'s. *)
+    {!val-fold_pages}'s. *)
 
 (** {1 Bound clients} *)
 
@@ -190,7 +190,7 @@ type bound = {
     ?credentials:bool ->
     'a Gcloud_runtime.op ->
     'a Async_kernel.Deferred.t;
-      (** {!run} *)
+      (** {!val-run} *)
   fold_pages :
     'r 'i 'acc.
     ?timeout:float ->
@@ -205,7 +205,7 @@ type bound = {
     'acc ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'acc Async_kernel.Deferred.t;
-      (** {!fold_pages} *)
+      (** {!val-fold_pages} *)
   all :
     'r 'i.
     ?timeout:float ->
@@ -218,7 +218,7 @@ type bound = {
     ?credentials:bool ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i list Async_kernel.Deferred.t;
-      (** {!all} *)
+      (** {!val-all} *)
   items :
     'r 'i.
     ?timeout:float ->
@@ -231,7 +231,7 @@ type bound = {
     ?credentials:bool ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     ('i, exn) result Async_kernel.Pipe.Reader.t;
-      (** {!items} *)
+      (** {!val-items} *)
 }
 (** The functions above bound to a client, with the field names of
     openapi-gen's runners ([Openapi_async.S.bound]): [let g = bound client in
@@ -241,7 +241,7 @@ type bound = {
     is not. *)
 
 val bound : Client.t -> bound
-(** [bound client] is {!run}, {!fold_pages}, {!all} and {!items},
+(** [bound client] is {!val-run}, {!val-fold_pages}, {!val-all} and {!val-items},
     bound to [client]. *)
 
 module Operation : sig

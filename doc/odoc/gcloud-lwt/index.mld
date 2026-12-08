@@ -33,8 +33,8 @@ under js_of_ocaml and wasm_of_ocaml.
 {1 Where to start}
 
 {!Gcloud_lwt.Client} holds the credentials ({!Gcloud_lwt.Client.default}:
-application default credentials), {!Gcloud_lwt.run} sends an operation,
-{!Gcloud_lwt.all} and {!Gcloud_lwt.items} go through pages. The guides
+application default credentials), {!Gcloud_lwt.val-run} sends an operation,
+{!Gcloud_lwt.val-all} and {!Gcloud_lwt.val-items} go through pages. The guides
 are in the documentation of
 {{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}:
 {{:https://ocaml-sdks.github.io/gcloud/gcloud/getting_started.html}Getting

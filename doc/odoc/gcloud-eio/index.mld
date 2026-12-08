@@ -25,8 +25,8 @@ let () =
 {!Gcloud_eio.make} makes the connection context ({!Gcloud_eio.type-conn}:
 the network, clock and TLS configuration),
 {!Gcloud_eio.Client} the credentials ({!Gcloud_eio.Client.default}:
-application default credentials), {!Gcloud_eio.run} sends an operation,
-{!Gcloud_eio.all} and {!Gcloud_eio.items} go through pages. Failures
+application default credentials), {!Gcloud_eio.val-run} sends an operation,
+{!Gcloud_eio.val-all} and {!Gcloud_eio.val-items} go through pages. Failures
 raise {!Gcloud_runtime.Error}. The guides are in the documentation of
 {{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}:
 {{:https://ocaml-sdks.github.io/gcloud/gcloud/getting_started.html}Getting

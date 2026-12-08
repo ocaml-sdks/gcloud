@@ -5,12 +5,6 @@ What is open. The release steps themselves are in
 
 ## Before 0.1.0
 
-- Review and merge the spec update's pull request (branch `spec-update`),
-  then run the live checks of the bindings it changes.
-- The openapi-gen pin, to move once openapi-gen's commit with the
-  `CALLS` and `PAGES` signatures (c709bf8) is on GitHub:
-  `dev/openapi-gen-pin.sh` with it, then `gen/gen-api.sh` and the builds
-  (`CHANGES.md` names the pinned commit).
 - When openapi-gen tags its 0.1.0: `dev/openapi-gen-pin.sh` with the tag,
   `gen/gen-api.sh`, the builds and tests of `dev/RELEASE.md` (OCaml 5.4,
   5.1 and 4.14, each package alone, the examples outside the repository,

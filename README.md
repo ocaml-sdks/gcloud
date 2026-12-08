@@ -169,7 +169,8 @@ All are released together, with one version.
 
 How the repository is organised, built, tested and regenerated:
 [dev/README.md](dev/README.md); the plan and the decisions:
-[PLAN.md](PLAN.md); releasing: [dev/RELEASE.md](dev/RELEASE.md).
+[PLAN.md](PLAN.md); releasing: [dev/RELEASE.md](dev/RELEASE.md); what is
+open: [TODO.md](TODO.md).
 
 ## License
 

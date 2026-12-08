@@ -302,8 +302,8 @@ the largest, as measured above; not built):
   setting), dune's cache off.
 - Not verified then, covered since by CI on GitHub (2026-12-04): opam
   installs through the pins (`opam-install`, `opam-alone`), OCaml 5.1 and
-  4.14, the lower bounds, `ci.yml` itself. Still not run: `spec-update.yml`
-  and `live.yml`.
+  4.14, the lower bounds, `ci.yml` itself. `spec-update.yml` has run
+  since (2026-12-07, its pull request opened); `live.yml` has not.
 - The examples built outside the repository against that prefix, and
   `examples/generate_api` generated its binding with the installed
   `gcloud-gen` (its data found in `share/gcloud-gen`).

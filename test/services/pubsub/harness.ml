@@ -81,7 +81,7 @@ let decode : type a. a G.response -> string -> a =
   | Json c -> Fake_pubsub.decode c s
   | Empty -> ()
   | Text -> s
-  | Raw | Link_page _ -> failwith "harness: response"
+  | Raw | Link_page _ | Exists -> failwith "harness: response"
 
 let publish_key (op : _ G.op) =
   if String.ends_with ~suffix:":publish" op.path then

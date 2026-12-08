@@ -101,7 +101,8 @@ gcloud-gen: subset_example uses Gcloud_media (media uploads or downloads): the l
 20 files, the same bytes
 == multi-file subset of ../discovery.json (forms.methods) against the whole binding
 files: api_endpoints.ml files.ml files.mli lib.ml projects_items.ml projects_items.mli projects_locations.ml projects_locations.mli projects_operations.ml projects_operations.mli schemas_7f34caad.ml schemas_7f34caad.mli schemas_files.ml schemas_files.mli schemas_projects_items.ml schemas_projects_items.mli schemas_projects_locations.ml schemas_projects_locations.mli schemas_projects_operations.ml schemas_projects_operations.mli
-68 items identical (schema modules, and the items of 9 other files), 1 differing in their docs only, 0 without the merge-patch items of the whole binding, 0 resources with other subresources, 0 differing in their code, 0 missing
+67 items identical (schema modules, and the items of 9 other files), 2 differing in their docs only, 0 without the merge-patch items of the whole binding, 0 resources with other subresources, 0 differing in their code, 0 missing
+docs projects_items.mli: module Projection
 docs schemas.mli: .mli module File
 == names.json: the pruned document's record
 {

@@ -20,12 +20,12 @@ let result p =
     (function
       | Openapi_runner.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
 
+(* Token endpoints: a client of its own, without credentials. *)
 let http ?timeout ?log ?user_agent ?(now = R.now) () =
+  let client = R.Client.make ?log ?user_agent (Openapi_runner.Headers []) in
   Auth.make_http ~now ~run:(fun ~timeout:t ~retry op ->
       let timeout = match t with Some _ -> t | None -> timeout in
-      result
-        (R.run ?timeout ~retry ?log ?user_agent
-           ~auth:(Openapi_runner.Headers []) op))
+      result (R.run ?timeout ~retry client op))
 
 module Client = struct
   type credentials =
@@ -171,8 +171,8 @@ let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
   | exception e -> Lwt.fail e
   | op ->
       runner_errors (fun () ->
-          R.Client.run ?timeout ?retry ?idempotent ?headers ?on_response
-            client.runner op)
+          R.run ?timeout ?retry ?idempotent ?headers ?on_response client.runner
+            op)
 
 let lowercase = List.map (fun (k, v) -> (String.lowercase_ascii k, v))
 
@@ -185,8 +185,7 @@ let with_response_body ?timeout ?on_response (client : Client.t) op f =
   | op ->
       Lwt.bind
         (runner_errors (fun () ->
-             R.Client.download ?timeout ~retry:R.no_retry ?on_response
-               client.runner op))
+             R.download ?timeout ~retry:R.no_retry ?on_response client.runner op))
         (fun (d : R.download) ->
           let read () = runner_errors (fun () -> Lwt_stream.get d.body) in
           Lwt.finalize
@@ -272,7 +271,7 @@ module Media = struct
       | exception e -> Lwt.fail e
       | op ->
           runner_errors (fun () ->
-              R.Client.exchange ?timeout ~retry:R.no_retry ~credentials
+              R.exchange ?timeout ~retry:R.no_retry ~credentials
                 (R.Client.with_base_url client.runner None)
                 op)
   end)

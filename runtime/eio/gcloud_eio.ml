@@ -21,13 +21,15 @@ module Auth = Gcloud_auth.Make (Io)
 
 let result f = try Ok (f ()) with Openapi_runner.Error e -> Error e
 
+(* Token endpoints: a client of its own, without credentials. *)
 let http ?timeout ?log ?user_agent ?now conn =
   let now = match now with Some f -> f | None -> fun () -> R.now conn in
+  let client =
+    R.Client.make ?log ?user_agent (Openapi_runner.Headers []) conn
+  in
   Auth.make_http ~now ~run:(fun ~timeout:t ~retry op ->
       let timeout = match t with Some _ -> t | None -> timeout in
-      result (fun () ->
-          R.run ?timeout ~retry ?log ?user_agent
-            ~auth:(Openapi_runner.Headers []) conn op))
+      result (fun () -> R.run ?timeout ~retry client op))
 
 module Client = struct
   type credentials =
@@ -173,8 +175,7 @@ let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
     =
   let op = prepare client op in
   runner_errors (fun () ->
-      R.Client.run ?timeout ?retry ?idempotent ?headers ?on_response
-        client.runner op)
+      R.run ?timeout ?retry ?idempotent ?headers ?on_response client.runner op)
 
 let read_flow flow =
   let buf = Cstruct.create 65536 in
@@ -189,7 +190,7 @@ let read_flow flow =
 let with_response_body ?timeout ?on_response (client : Client.t) op f =
   let op = prepare client op in
   runner_errors (fun () ->
-      R.Client.download ?timeout ~retry:R.no_retry ?on_response client.runner op
+      R.download ?timeout ~retry:R.no_retry ?on_response client.runner op
         (fun (d : R.download) ->
           let read = read_flow d.body in
           f d.status
@@ -303,7 +304,7 @@ module Media = struct
         Gcloud_runtime.check_plain_http ~what:"Gcloud_eio"
           ~allow:client.allow_http op;
       runner_errors (fun () ->
-          R.Client.exchange ?timeout ~retry:R.no_retry ~credentials
+          R.exchange ?timeout ~retry:R.no_retry ~credentials
             (R.Client.with_base_url client.runner None)
             op)
   end)

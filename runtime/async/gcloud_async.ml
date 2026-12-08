@@ -22,12 +22,12 @@ let result f =
     | Error (Openapi_runner.Error e) -> Error e
     | Error e -> raise e)
 
+(* Token endpoints: a client of its own, without credentials. *)
 let http ?timeout ?log ?user_agent ?(now = R.now) () =
+  let client = R.Client.make ?log ?user_agent (Openapi_runner.Headers []) in
   Auth.make_http ~now ~run:(fun ~timeout:t ~retry op ->
       let timeout = match t with Some _ -> t | None -> timeout in
-      result (fun () ->
-          R.run ?timeout ~retry ?log ?user_agent
-            ~auth:(Openapi_runner.Headers []) op))
+      result (fun () -> R.run ?timeout ~retry client op))
 
 module Client = struct
   type credentials =
@@ -171,8 +171,8 @@ let run ?timeout ?retry ?idempotent ?headers ?on_response (client : Client.t) op
   | exception e -> Io.fail e
   | op ->
       runner_errors (fun () ->
-          R.Client.run ?timeout ?retry ?idempotent ?headers ?on_response
-            client.runner op)
+          R.run ?timeout ?retry ?idempotent ?headers ?on_response client.runner
+            op)
 
 (* The runner's download: one attempt (a 401 renews a provider's token),
    then the callback with a 2xx response; the pipe closed (the transfer
@@ -183,8 +183,7 @@ let with_response_body ?timeout ?on_response (client : Client.t) op f =
   | op ->
       Deferred.bind
         (runner_errors (fun () ->
-             R.Client.download ?timeout ~retry:R.no_retry ?on_response
-               client.runner op))
+             R.download ?timeout ~retry:R.no_retry ?on_response client.runner op))
         ~f:(fun (d : R.download) ->
           let read () =
             Deferred.bind (Pipe.read d.body) ~f:(function
@@ -301,7 +300,7 @@ module Media = struct
       | exception e -> Io.fail e
       | op ->
           runner_errors (fun () ->
-              R.Client.exchange ?timeout ~retry:R.no_retry ~credentials
+              R.exchange ?timeout ~retry:R.no_retry ~credentials
                 (R.Client.with_base_url client.runner None)
                 op)
   end)

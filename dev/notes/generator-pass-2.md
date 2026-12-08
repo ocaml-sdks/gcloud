@@ -1,7 +1,7 @@
 # Generator pass 2 (2026-12-03)
 
-Branch `generator-pass-2`, from `main` at `4a6ff4e`, `main` merged again
-at `0c81512` (the BigQuery and Logging layers). The problems the three
+Branch `generator-pass-2`, from `main` at `368cc73`, `main` merged again
+at `00b5897` (the BigQuery and Logging layers). The problems the three
 first service layers found (`services-{storage,pubsub,secretmanager}.md`,
 "Problems found") and the move to `openapi-gen` `f7cace6`. Run unless it
 says otherwise; live checks in project `<test-project>`,
@@ -22,7 +22,7 @@ changed). `Profile.t.libraries` comes from `Profile.default`; `Log.Response`'s
 `cached` is not matched by gcloud; the Loop's `once ~received` and `L.run`
 are only used inside the runners.
 
-Workarounds removed (commit `5da678f`), each against its test:
+Workarounds removed (commit `8db6f15`), each against its test:
 
 - **`Gcloud_runtime.path_reserved`**: upstream's keeps the same characters
   (`A-Za-z0-9`, `-._~`, `!$&'()*+,;=`, `:`, `@`, `/`) and encodes the rest,
@@ -95,7 +95,7 @@ Datastore and Firestore, 4 `S-preprod.L.rep...` for Vertex AI) and 282
 A location can have several (Run: one of each kind; Datastore: two
 regional). Locations include multi-regions (`us`, `eu`) and `in`.
 
-Design (`a60b924`):
+Design (`bbb748d`):
 
 - `Gcloud_runtime.Endpoint`: `kind` (`Regional`, `Locational`, from the
   description), `t`, `api` (root URL, mTLS root, endpoints, `by_name`),
@@ -188,7 +188,7 @@ roots. Making it apply would change shared records (Storage's `Bucket` is
 the response of `get` and the body of `patch`) for every reader, and it
 cannot say "remove this map entry" anyway.
 
-Chosen (`d777134`): `Gcloud_runtime.with_nulls : string list list -> 'a op
+Chosen (`a4b77d8`): `Gcloud_runtime.with_nulls : string list list -> 'a op
 -> 'a op`, an operation transformer: the typed body is encoded, each path
 (JSON member names, a map key being a name: `[ ["labels"; "env"];
 ["defaultEventBasedHold"] ]`) set to `null`, objects on the way created or
@@ -287,7 +287,7 @@ without credentials.
   twice: identical (md5 of every file), `git status api` clean.
 - All documents (`gcloud-scratch/gen2/scripts/genall_par.sh`, a copy of
   `port/scripts/genall_par.sh` pointed at this tree; generator of
-  `3323230`, annotations `presence/ann311`): 523 of 523 generated (31,176
+  `c362406`, annotations `presence/ann311`): 523 of 523 generated (31,176
   methods, 0 skipped, 71 uploads, 36 downloads), 322 of 322 compiled (the
   311 preferred and the 11 others with media methods), 0 failed; 13 min
   wall. Build tree deleted.

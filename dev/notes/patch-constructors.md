@@ -157,7 +157,7 @@ the methods a `Profile.scalar` body type `M.patch` (codec
 
 Differences from gcloud's former output, measured on `api/`
 (`gen/gen-api.sh`, the `.mli` and `.ml` files parsed and printed without
-docs, compared with `main` at `c3ab2b8`):
+docs, compared with `main` at `c3329f0`):
 
 - Signatures: each of the 227 patch modules (Storage 37, BigQuery 40,
   Compute 150) has `val patch_read_only : string list list`; nothing else

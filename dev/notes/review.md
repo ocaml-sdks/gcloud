@@ -1,10 +1,10 @@
 # The two reviews, fixed (2026-12-02)
 
-Two independent reviews of the pre-port tree (`a6c0dd2`):
+Two independent reviews of the pre-port tree (`9e0300f`):
 `gcloud-scratch/review-auth/findings.md` (authentication and runtime
 core, with experiments e1 to e9) and `gcloud-scratch/review-gen/findings.md`
 (media and generator front end). Fixed on `openapi-gen-port` from
-`8ccffee`, one commit per finding or small group, each with a test that
+`d785d96`, one commit per finding or small group, each with a test that
 failed first (but where said). Deferred then, done since on upstream's
 `main` (review-gen 2, 8, 9; below, "On openapi-gen's main"), with two
 hardening points of review-auth 1, Google's 403s and reserved
@@ -14,18 +14,18 @@ expansion.
 
 | # | Finding | Status | Test |
 |---|---|---|---|
-| 1 | An `external_account` file's URLs used as given (a local file's contents POSTed to the file's host) | fixed, `a9c69ec`: checked by default, `~trust_urls:true` to skip | `test/auth` "untrusted files": the stealing file refused with 0 requests (sent with `~trust_urls`), 34 URLs and files loaded |
-| 2 | Eio: a failing refresh re-run by each queued caller | fixed, `5f8e506` (callers waiting during a refresh take its result: a generation counter) | `test/auth` concurrency: 20 callers, the refresh failing, 1 token request (Eio was 20) |
-| 3 | Async `items`: a failing page blocks the reader | fixed, `382063e` (a pipe of results) | `test/io/test_io_async`: a 403 page, `Ok t1` then `Error` |
-| 4 | A selfLink without `://` changed the host | fixed, `24e5d72` (`parse_url`: an absolute URL's path, or an absolute path; anything else `Invalid_argument`) | `test/test_runtime` "Compute-style operations" |
-| 5 | Token URLs lost a final `/` | fixed, `24e5d72` (origin and target sent apart) | `test/auth` "URLs ending in /" |
-| 6 | Invalidated during a failing refresh, the token handed back | fixed, `5f8e506` | `test/auth` "token cache" |
-| 7 | Expired-on-arrival tokens refreshed on every call; `nan`, `inf`, `1e400`, `0x10`, `-5` taken as `expires_in` | fixed, `5f8e506` (both errors) | `test/auth` "odd expires_in", "expired on arrival" |
-| 8 | Blocking polls ignore the wait's deadline | fixed, `f254695` (a last poll cut at the deadline, one attempt; the cancel one attempt of 10 s; the runners' `run ?retry`) | `test/io` "operations, deadlines" (and `waited`) |
-| 9 | Page cycles A, B, A loop | fixed, `0cf6b6c` (`Page.follow`, the tokens sent) | `test/io` "a cycle of tokens" (query, body, iterators) |
-| 10 | A real token sent to an emulator's `http://` base URL | fixed, `99ca058` (refused to a non-loopback host unless `~allow_http:true`; API keys too) | `test/io` "credentials over plain http" (written with the fix: the runners had no check to fail) |
-| 11 | API design | Cloudflare types: fixed by the port (`Openapi_runtime`'s, `GCLOUD_LOG`); Async client aligned, `382063e`; `Page_cycle` error, `0cf6b6c` | `test/io`, `test/auth` with Async |
-| 12 | Nits | fixed, `c30138e` (project id asked again while not found; the IAM source token renewed after a 401; `[x]` headers only; no-op let, redundant match) | `test/auth` (project id after a 404, source token refused), `test_auth` (a line that is not a header) |
+| 1 | An `external_account` file's URLs used as given (a local file's contents POSTed to the file's host) | fixed, `5de37bc`: checked by default, `~trust_urls:true` to skip | `test/auth` "untrusted files": the stealing file refused with 0 requests (sent with `~trust_urls`), 34 URLs and files loaded |
+| 2 | Eio: a failing refresh re-run by each queued caller | fixed, `332aec6` (callers waiting during a refresh take its result: a generation counter) | `test/auth` concurrency: 20 callers, the refresh failing, 1 token request (Eio was 20) |
+| 3 | Async `items`: a failing page blocks the reader | fixed, `7a15080` (a pipe of results) | `test/io/test_io_async`: a 403 page, `Ok t1` then `Error` |
+| 4 | A selfLink without `://` changed the host | fixed, `e4ce634` (`parse_url`: an absolute URL's path, or an absolute path; anything else `Invalid_argument`) | `test/test_runtime` "Compute-style operations" |
+| 5 | Token URLs lost a final `/` | fixed, `e4ce634` (origin and target sent apart) | `test/auth` "URLs ending in /" |
+| 6 | Invalidated during a failing refresh, the token handed back | fixed, `332aec6` | `test/auth` "token cache" |
+| 7 | Expired-on-arrival tokens refreshed on every call; `nan`, `inf`, `1e400`, `0x10`, `-5` taken as `expires_in` | fixed, `332aec6` (both errors) | `test/auth` "odd expires_in", "expired on arrival" |
+| 8 | Blocking polls ignore the wait's deadline | fixed, `a4b5d62` (a last poll cut at the deadline, one attempt; the cancel one attempt of 10 s; the runners' `run ?retry`) | `test/io` "operations, deadlines" (and `waited`) |
+| 9 | Page cycles A, B, A loop | fixed, `22c4b44` (`Page.follow`, the tokens sent) | `test/io` "a cycle of tokens" (query, body, iterators) |
+| 10 | A real token sent to an emulator's `http://` base URL | fixed, `5cbe7ac` (refused to a non-loopback host unless `~allow_http:true`; API keys too) | `test/io` "credentials over plain http" (written with the fix: the runners had no check to fail) |
+| 11 | API design | Cloudflare types: fixed by the port (`Openapi_runtime`'s, `GCLOUD_LOG`); Async client aligned, `7a15080`; `Page_cycle` error, `22c4b44` | `test/io`, `test/auth` with Async |
+| 12 | Nits | fixed, `b168080` (project id asked again while not found; the IAM source token renewed after a 401; `[x]` headers only; no-op let, redundant match) | `test/auth` (project id after a 404, source token refused), `test_auth` (a line that is not a header) |
 
 Missing tests, now there: concurrent callers when the refresh fails;
 Eio cancellation mid-refresh (passed before the fix: Eio's `catch` lets
@@ -35,12 +35,12 @@ the token cache, a media download; same output as Lwt); invalidation
 during a refresh; odd `expires_in`; blocking wait with a deadline;
 `Retry-After` as an HTTP date; page cycles; a 401 on a `POST` (sent again
 with its body); tokens in no log event or error message (an API key is in
-logged URLs, as documented: redacted since `59e5222`); URLs ending
+logged URLs, as documented: redacted since `2686a66`); URLs ending
 in `/`; `Operation_timeout`'s `waited`. Found by the new tests: closing
 Async `items`' pipe early made the next page raise "write to closed pipe"
-to the monitor (fixed in `382063e`).
+to the monitor (fixed in `7a15080`).
 
-Item 1 details (as fixed in `a9c69ec`; hardened since, see "On
+Item 1 details (as fixed in `5de37bc`; hardened since, see "On
 openapi-gen's main"). The host patterns are google-auth-library-python's
 (v2.7.0 to v2.16.0; `google/auth/external_account.py` at `7ca711f`,
 lines 439-445 `_TOKEN_URL_PATTERNS`, also for `token_info_url`, and
@@ -80,20 +80,20 @@ give `(_, exn) result` pipes.
 
 | # | Finding | Status | Test |
 |---|---|---|---|
-| 1 | fetch + a gzip object served as stored: the download stopped at the compressed size | fixed, `03c9cac` (no size from `Content-Length` when encoded); live check `6e1885c` | `test/media` (an in-memory runner giving a decoded body); `checks/js/gzip.bc.js` under node: before, 52,475 of 740,000 bytes; after, all checks passed |
-| 2 | A transcoded download cut without its last chunk taken as complete (cohttp, Eio) | fixed: `Fake_gcs` combines an encoding fault and a body fault (`03c9cac`); upstream's cohttp and Eio backends read bodies themselves and fail a cut one (`27422d6`, pinned in `75343c2`); test made real in `59e5222` | `test/media` "transcoded and cut": all four backends resume (a `Range` request from byte 50,000, 307,200 bytes equal; was 50,000 bytes, DIFFERENT with cohttp and Eio), and without retries fail with a transport error (new) |
-| 3 | Resumable `send` of a string quadratic | fixed, `03c9cac` (slices; pending bytes compacted once half is behind) | `test/media`: 16 MiB in 256 KiB chunks, allocation under 8 times the data |
-| 4 | One enum module per method for shared parameters | fixed, `6bfcb9d`; names in the order of their bases | `gen/test` (the modules of `projects_items.mli`) |
-| 5 | Async streaming download failures invisible | fixed, `5e49008` (a pipe of results) | `test/media/test_media_async` (the corrupt download's error) |
-| 6 | A 206 shorter than the range accepted | fixed, `03c9cac` (the rest asked for) | `test/media` "a 206 shorter" |
-| 7 | CR/LF in a multipart content type | fixed, `03c9cac` | `test/media` "header values" |
-| 8 | Session URIs in logs and in an `Invalid_argument` | the message: fixed, `03c9cac`; logs: fixed, `59e5222` (`Api.log_redact` = `Gcloud_runtime.log_redact`: upstream's `Log.default_redact` and Discovery's `oauth_token`; URLs redacted in `pp_auth_error`, `check_urls`' messages and the
-other `Invalid_credentials` naming a URL, `5a4d51c` and after) | `test/media` "session URIs in logs": the session id in 0 of 4 events, `upload_id=REDACTED` in 2 (was the id in 2; the pending test looked for `upload_id=`, which redaction keeps); "a relative session URI"; `test/io`: the API key in no log event (was in all); `test_runtime`: `redact_url`, `pp_auth_error`; `test/auth`: a subject token URL's key redacted in an error |
-| 9 | `uint32` as `int` | fixed, `f8183e7`: `Gcloud_runtime.Uint32.t` (openapi-runtime's, range-checked) through `Profile_google.formats` | `gen/test`: a member at 2^32-1 and 3,000,000,000, a list, a plain (`x-zero-default`) member, out of range, negative and malformed values refused, a query parameter at 2^32-1 |
-| 10 | Operation results typed from another API | fixed, `fd4a5d6`: untyped unless `Empty` or checked live | `test/io` (rename untyped); `checks/live_api` |
-| 11 | API design | docs runner-neutral and `aggregatedList` paginated, `bb5d740`; `?projection` kept on `*_media`; unit names: see below | `gen/test` (an aggregated page and its next) |
-| 12 | CRC skipped for gzip served as stored by non-decoding backends | fixed, `03c9cac` (checked when the bytes received are as many as `x-goog-stored-content-length`) | `test/media` "gzip served as stored": another hash is a mismatch |
-| 13 | Annotation tools fail quietly | fixed, `fd4a5d6` | the tools on fixtures (below) |
+| 1 | fetch + a gzip object served as stored: the download stopped at the compressed size | fixed, `12e1034` (no size from `Content-Length` when encoded); live check `86b75a8` | `test/media` (an in-memory runner giving a decoded body); `checks/js/gzip.bc.js` under node: before, 52,475 of 740,000 bytes; after, all checks passed |
+| 2 | A transcoded download cut without its last chunk taken as complete (cohttp, Eio) | fixed: `Fake_gcs` combines an encoding fault and a body fault (`12e1034`); upstream's cohttp and Eio backends read bodies themselves and fail a cut one (`27422d6`, pinned in `01a8511`); test made real in `2686a66` | `test/media` "transcoded and cut": all four backends resume (a `Range` request from byte 50,000, 307,200 bytes equal; was 50,000 bytes, DIFFERENT with cohttp and Eio), and without retries fail with a transport error (new) |
+| 3 | Resumable `send` of a string quadratic | fixed, `12e1034` (slices; pending bytes compacted once half is behind) | `test/media`: 16 MiB in 256 KiB chunks, allocation under 8 times the data |
+| 4 | One enum module per method for shared parameters | fixed, `7f56dd1`; names in the order of their bases | `gen/test` (the modules of `projects_items.mli`) |
+| 5 | Async streaming download failures invisible | fixed, `d16366c` (a pipe of results) | `test/media/test_media_async` (the corrupt download's error) |
+| 6 | A 206 shorter than the range accepted | fixed, `12e1034` (the rest asked for) | `test/media` "a 206 shorter" |
+| 7 | CR/LF in a multipart content type | fixed, `12e1034` | `test/media` "header values" |
+| 8 | Session URIs in logs and in an `Invalid_argument` | the message: fixed, `12e1034`; logs: fixed, `2686a66` (`Api.log_redact` = `Gcloud_runtime.log_redact`: upstream's `Log.default_redact` and Discovery's `oauth_token`; URLs redacted in `pp_auth_error`, `check_urls`' messages and the
+other `Invalid_credentials` naming a URL, `99d53ef` and after) | `test/media` "session URIs in logs": the session id in 0 of 4 events, `upload_id=REDACTED` in 2 (was the id in 2; the pending test looked for `upload_id=`, which redaction keeps); "a relative session URI"; `test/io`: the API key in no log event (was in all); `test_runtime`: `redact_url`, `pp_auth_error`; `test/auth`: a subject token URL's key redacted in an error |
+| 9 | `uint32` as `int` | fixed, `4e9188e`: `Gcloud_runtime.Uint32.t` (openapi-runtime's, range-checked) through `Profile_google.formats` | `gen/test`: a member at 2^32-1 and 3,000,000,000, a list, a plain (`x-zero-default`) member, out of range, negative and malformed values refused, a query parameter at 2^32-1 |
+| 10 | Operation results typed from another API | fixed, `eef297b`: untyped unless `Empty` or checked live | `test/io` (rename untyped); `checks/live_api` |
+| 11 | API design | docs runner-neutral and `aggregatedList` paginated, `e1c69ae`; `?projection` kept on `*_media`; unit names: see below | `gen/test` (an aggregated page and its next) |
+| 12 | CRC skipped for gzip served as stored by non-decoding backends | fixed, `12e1034` (checked when the bytes received are as many as `x-goog-stored-content-length`) | `test/media` "gzip served as stored": another hash is a mismatch |
+| 13 | Annotation tools fail quietly | fixed, `eef297b` | the tools on fixtures (below) |
 
 Item 4: over the 523 documents, 1,286 parameter enum modules before and
 958 after (331 removed in 103 documents, 3 added: contactcenterinsights
@@ -146,11 +146,11 @@ annotations; not in `dune test` (the tools need googleapis and
 grpcio-tools).
 
 Found while checking the fixes, fixed: a range ending past the data's
-end failed with a 416 after `03c9cac` (it gave the bytes there were);
+end failed with a 416 after `12e1034` (it gave the bytes there were);
 a gzip object served as stored and cut short was taken for complete with
 cohttp and Eio once `Content-Length` no longer bounded encoded bodies
-(it does again on native backends, which do not decode: `dc20695`);
-Async `items` fetched a page after the reader closed the pipe (`cdeefc9`).
+(it does again on native backends, which do not decode: `0c80819`);
+Async `items` fetched a page after the reader closed the pipe (`9bab8e1`).
 Item 11's map rule picks, over the 523 documents, only `items` of
 `aggregatedList` (493 methods, all Compute versions).
 
@@ -164,16 +164,16 @@ Compute's 53 `aggregated_list` return `(R.t, string * Scoped.t) Page.t`
 
 `dune build`, `dune test --force` (Lwt, Eio and Async suites), `dune build
 @doc` (0 warnings), `gen/gen-api.sh` twice (identical, and as
-committed). All documents with the generator of `bb5d740`
+committed). All documents with the generator of `e1c69ae`
 (`port/scripts/genall_par.sh`, annotations `presence/ann311`): 523 of 523
 generated, the 322 (311 preferred, 11 others with media methods)
 compiled, 0 failed (38 min wall, load from other sessions; the runtime
-copied at `6e1885c`: later commits change no signature it uses). Live,
+copied at `86b75a8`: later commits change no signature it uses). Live,
 project of the brief: `checks/live`, `checks/auth/live_{lwt,eio}`
 (impersonation and key sections skipped: not set), `checks/live_api` (0
 failures, leftovers 0), `checks/media` (all checks passed, run again
-after `dc20695`), `checks/js/smoke`, `checks/js/gzip` (all checks
-passed; before `03c9cac`, 52,475 of 740,000 bytes). No
+after `0c80819`), `checks/js/smoke`, `checks/js/gzip` (all checks
+passed; before `12e1034`, 52,475 of 740,000 bytes). No
 `gcloud-ocaml-check-` topic, subscription, secret, bucket (live or
 soft-deleted) or Run service (europe-west1) left.
 
@@ -181,10 +181,10 @@ soft-deleted) or Run service (europe-west1) left.
 
 `vendor/openapi-gen` is upstream `main` at `92e35c2` (pushed, CI green),
 first `0630c70`; no fork any more (`dev/notes/port.md`). Commits
-`75343c2` to `842348e`.
+`01a8511` to `27cf394`.
 
 **review-gen 2, 8, 9**: table above. uint32 in the 12 committed versions
-(`f8183e7`): 269 types change, in 3 versions. 215 query parameters
+(`4e9188e`): 269 types change, in 3 versions. 215 query parameters
 become `?..:Gcloud_runtime.Uint32.t`: `?max_results` of every Compute
 `list`, `aggregated_list` and the like (203), Storage `buckets.list`,
 `objects.list`, `projects.hmacKeys.list`, BigQuery `datasets`, `jobs`,
@@ -221,7 +221,7 @@ Storage none. In each `make` too. Literals: `Gcloud_runtime.Uint32.of_int_exn
 3`. List: `gcloud-scratch/main/uint32/api-uint32-changes.txt`. Over the
 523 documents, 592 members are `Uint32.t` (142 in the 322 compiled).
 
-**Credential files** (review-auth 1, `5a4d51c`):
+**Credential files** (review-auth 1, `99d53ef`):
 
 - Universe: a file's `universe_domain` (absent: `googleapis.com`; an
   impersonation's, its source's) must be the caller's: `~universe_domain`
@@ -274,7 +274,7 @@ Storage none. In each `make` too. Literals: `Gcloud_runtime.Uint32.of_int_exn
   `[fd00:ec2::255]`, `ftp:`.
 - Tests: `test/auth` "untrusted files": the cases above.
 
-**403** (`cac014a`): upstream's `Retry.classify` takes a 403 with
+**403** (`54c795f`): upstream's `Retry.classify` takes a 403 with
 `Retry-After`, `x-ratelimit-remaining: 0` or GitHub's abuse message for a
 rate limit. `Gcloud_runtime.classify`: a 403 is not retried unless an
 item of the older `errors` list has reason `rateLimitExceeded` or
@@ -289,7 +289,7 @@ same rule. Tests: `test_runtime` (15 cases), `test/io` (PERMISSION_DENIED
 with `Retry-After`, and on an idempotent `POST`: 1 request; a
 `rateLimitExceeded` `POST`: 2).
 
-**Reserved expansion** (`842348e`): upstream's `path_reserved` keeps only
+**Reserved expansion** (`27cf394`): upstream's `path_reserved` keeps only
 `/`. Live (Pub/Sub, `checks/live_api` "names"), topic ID
 `PREFIX-r+s~t%41`: sent as upstream writes it (`r%2Bs~t%2541`), the topic
 created is `r%2Bs~t%41` (Pub/Sub decodes `%25` but not `%2B` in a
@@ -350,12 +350,12 @@ IAM name allows them (not checked elsewhere).
    events is printed as is (no upstream error carries a URL today:
    checked by grep).
 
-## Checks (2026-12-02, code of 842348e, openapi-gen 92e35c2)
+## Checks (2026-12-02, code of 27cf394, openapi-gen 92e35c2)
 
 `dune build`; `dune test --force` (Lwt, Eio, Async suites, cohttp media);
 `dune build @doc` (0 warnings); `gen/gen-api.sh` twice (identical, and as
 committed). All documents (`port/scripts/genall_par.sh` with the
-generator of `f8183e7`, annotations `presence/ann311`): 523 of 523
+generator of `4e9188e`, annotations `presence/ann311`): 523 of 523
 generated, 322 of 322 compiled (6 min wall). Live, project of the
 brief: `checks/live` (both runners), `checks/auth/live_{lwt,eio}`
 (impersonation and key sections skipped: not set), `checks/live_api`
@@ -366,9 +366,9 @@ subscription, secret, bucket (live or soft-deleted) or Run service
 
 # Review 2, fixed (2026-12-03)
 
-The second review (`gcloud-scratch/review2/findings.md`, of `da0c824`,
+The second review (`gcloud-scratch/review2/findings.md`, of `e80587c`,
 with experiments) fixed on branch `split-and-fixes`, from `main` at
-`8f7138d`, first moved to openapi-gen `8c9140e` (the runtime split, below),
+`1536b35`, first moved to openapi-gen `8c9140e` (the runtime split, below),
 then to `07887a9` (green on CI, run 47143062920: `ec58257`'s fixes for
 findings 1 and 3, `c7d22a4`'s docs, the `ocaml-sdks` URLs; `4bf4c75` and
 later, merge-patch constructors upstream, are another task). Each
@@ -381,17 +381,17 @@ request, escaped again at each round).
 
 | # | Finding | Status | Commit | Test |
 |---|---|---|---|---|
-| 1 | Eio: tokens and bodies in `Logs` at Debug; the reporter over a writer feeds on its own requests | fixed: the writer drops the entries of its own work (`RUNNER.own`/`in_own`: an Eio fibre binding, an Lwt key, an Async execution-context local, around each send) and those written from `on_error` (run under the same mark; a flag only outside the runner's context); `Gcloud_logging_logs.reporter ?filter`, by default no `Info`/`Debug` of the HTTP stacks' sources (`is_transport`); upstream `ec58257` (openapi-eio's own IO), pinned | `6000155`, `3b0a64f`, `63b40e6`, `99178ec`, `697fe8d` | `test/io/test_logs_{lwt,cohttp,eio,async}` (plain HTTP: Eio over TLS still logs through `tls.tracing`, measured live, documented; below) (a recording reporter at Debug, counts only); `test/services/logging/test_loop_{lwt,eio,async,cohttp}` (four vectors: the transport, a client `~log` forwarded to Logs, `on_error` on failed writes, `on_error` after close; before: more than 5 requests in 1.5 s with each runner for the last three, Eio for all four, the token in 6; after: 1 request, `on_error` once; with cohttp every source kept, the mark alone); `test_logging_logs` (the filter) |
-| 2 | BigQuery `load`: any 409 taken for its own job | fixed: read back only with the call's own random job id, and only a load into the call's table; a job id given that is taken fails with the 409 (as google-cloud-python's `query_jobs_insert`) | `fd9307b` | `test/services/bigquery`: yesterday's id (another table: was returned as success; the same table), a lost answer (503) then 409 (read back), a 409 whose job loads another table |
-| 3 | Dot segments in ids and names | fixed: Pub/Sub and Secret Manager ids (no `/`, not `.`/`..`; full names without such segments), Storage object names (`check_object_name`, every object operation, `public_url`, signed URLs, with bucket names there), Logging log ids; the generated API: `Gcloud_runtime.path_segment`/`path_reserved` refused them until upstream's `ec58257` (pinned: removed) | `8227cb7`, `63b40e6`, `0ce0360` | `test/services/names` (Lwt with curl, Eio, against the fake): the review's examples, refused with `Invalid_argument` and no request (before: `GET .../tenant-b/secrets/db-password/...`, `DELETE /storage/v1/b/my-bucket/`, raw `..` with Eio) |
-| 4 | Invalid UTF-8 in entries | fixed: U+FFFD for each invalid sequence, `Entry.to_raw` (all strings, payloads, HTTP request, resource) and `Structured.to_json` | `c89574d` | `test_logging_pure` "invalid UTF-8" |
-| 5 | `Publisher.flush` waits for idle | fixed: epochs (messages per flush call); the Logging writer's `flush` had the same flaw (fixed: entries accepted and finished; `close` refuses new entries first) | `2c2b84a` | pubsub virtual: flush at 0.1 s while publishing for 5 s (returned after 5 s, now at once); logging: while another fibre adds |
-| 6 | Ordering key after a handler failure | documented (mli, guide): the key's later messages are handled before the failed one comes again | `7937cd7` | pubsub virtual: `m000 m001 m002 m000 m001 m002` |
-| 7 | A located client and APIs without regional endpoints | fixed in `Endpoint.resolve`: an API listing no regional endpoint at all stays global (IAM Credentials, IAM, Resource Manager, Cloud Tasks, Cloud Functions, Monitoring among the packaged); one listing some but not this location: `Invalid_argument` as before | `9273ca9` | `test_runtime` "Endpoint.resolve", `gen_test` |
-| 8 | Unknown location, routing by name | fixed: `Invalid_argument` (the global endpoint would answer an error for a regional resource: checked live earlier for Secret Manager) | `9273ca9` | `test_runtime`, `gen_test` |
-| 9 | `patch_of` without `~before`: read-only members | fixed: `Patch.diff ?omit` with the schema's read-only paths (nested too), given by the generator, with or without `~before` | `0b73637` | `gen/test/patch` (`id`, a nested `updateTime`) |
-| 10 | Nits | Eio `add` after the switch finished: the writer closes, drops and reports (`373fbd2`); universe domains must be host names (`6bd646f`); `list_entries` filters must balance their parentheses outside strings (`3a8fb14`); `destroy_version` returns a version found destroyed or scheduled after `FAILED_PRECONDITION` (`82b6a33`); Pub/Sub `max_bytes` capped at 10 MB (`b31ecd3`); CI `opam-alone` (each package alone) and the spec-update PR fence (`0df0fa6`) | see commits | `test_logging_*` "add once the writer's switch has finished", `test_runtime` "universe domains", `test_logging_*` "filters with ~since", `test_sm_*` (a lost answer), `test_batching`; CI: written, not run |
-| — | `test_media_lwt` killed by SIGPIPE | already fixed on main (`09ad323`: the fakes ignore it) | — | — |
+| 1 | Eio: tokens and bodies in `Logs` at Debug; the reporter over a writer feeds on its own requests | fixed: the writer drops the entries of its own work (`RUNNER.own`/`in_own`: an Eio fibre binding, an Lwt key, an Async execution-context local, around each send) and those written from `on_error` (run under the same mark; a flag only outside the runner's context); `Gcloud_logging_logs.reporter ?filter`, by default no `Info`/`Debug` of the HTTP stacks' sources (`is_transport`); upstream `ec58257` (openapi-eio's own IO), pinned | `6d8609d`, `8909fd3`, `05fcd6e`, `a1adf9a`, `797dd10` | `test/io/test_logs_{lwt,cohttp,eio,async}` (plain HTTP: Eio over TLS still logs through `tls.tracing`, measured live, documented; below) (a recording reporter at Debug, counts only); `test/services/logging/test_loop_{lwt,eio,async,cohttp}` (four vectors: the transport, a client `~log` forwarded to Logs, `on_error` on failed writes, `on_error` after close; before: more than 5 requests in 1.5 s with each runner for the last three, Eio for all four, the token in 6; after: 1 request, `on_error` once; with cohttp every source kept, the mark alone); `test_logging_logs` (the filter) |
+| 2 | BigQuery `load`: any 409 taken for its own job | fixed: read back only with the call's own random job id, and only a load into the call's table; a job id given that is taken fails with the 409 (as google-cloud-python's `query_jobs_insert`) | `2ea304c` | `test/services/bigquery`: yesterday's id (another table: was returned as success; the same table), a lost answer (503) then 409 (read back), a 409 whose job loads another table |
+| 3 | Dot segments in ids and names | fixed: Pub/Sub and Secret Manager ids (no `/`, not `.`/`..`; full names without such segments), Storage object names (`check_object_name`, every object operation, `public_url`, signed URLs, with bucket names there), Logging log ids; the generated API: `Gcloud_runtime.path_segment`/`path_reserved` refused them until upstream's `ec58257` (pinned: removed) | `207150b`, `05fcd6e`, `fe1c855` | `test/services/names` (Lwt with curl, Eio, against the fake): the review's examples, refused with `Invalid_argument` and no request (before: `GET .../tenant-b/secrets/db-password/...`, `DELETE /storage/v1/b/my-bucket/`, raw `..` with Eio) |
+| 4 | Invalid UTF-8 in entries | fixed: U+FFFD for each invalid sequence, `Entry.to_raw` (all strings, payloads, HTTP request, resource) and `Structured.to_json` | `1a153ae` | `test_logging_pure` "invalid UTF-8" |
+| 5 | `Publisher.flush` waits for idle | fixed: epochs (messages per flush call); the Logging writer's `flush` had the same flaw (fixed: entries accepted and finished; `close` refuses new entries first) | `2032824` | pubsub virtual: flush at 0.1 s while publishing for 5 s (returned after 5 s, now at once); logging: while another fibre adds |
+| 6 | Ordering key after a handler failure | documented (mli, guide): the key's later messages are handled before the failed one comes again | `efd8e1a` | pubsub virtual: `m000 m001 m002 m000 m001 m002` |
+| 7 | A located client and APIs without regional endpoints | fixed in `Endpoint.resolve`: an API listing no regional endpoint at all stays global (IAM Credentials, IAM, Resource Manager, Cloud Tasks, Cloud Functions, Monitoring among the packaged); one listing some but not this location: `Invalid_argument` as before | `3dbedae` | `test_runtime` "Endpoint.resolve", `gen_test` |
+| 8 | Unknown location, routing by name | fixed: `Invalid_argument` (the global endpoint would answer an error for a regional resource: checked live earlier for Secret Manager) | `3dbedae` | `test_runtime`, `gen_test` |
+| 9 | `patch_of` without `~before`: read-only members | fixed: `Patch.diff ?omit` with the schema's read-only paths (nested too), given by the generator, with or without `~before` | `e5ff9ad` | `gen/test/patch` (`id`, a nested `updateTime`) |
+| 10 | Nits | Eio `add` after the switch finished: the writer closes, drops and reports (`ba9f47d`); universe domains must be host names (`8029b3b`); `list_entries` filters must balance their parentheses outside strings (`c630a30`); `destroy_version` returns a version found destroyed or scheduled after `FAILED_PRECONDITION` (`5ce47d0`); Pub/Sub `max_bytes` capped at 10 MB (`6d0ed37`); CI `opam-alone` (each package alone) and the spec-update PR fence (`c9c8a4a`) | see commits | `test_logging_*` "add once the writer's switch has finished", `test_runtime` "universe domains", `test_logging_*` "filters with ~since", `test_sm_*` (a lost answer), `test_batching`; CI: written, not run |
+| — | `test_media_lwt` killed by SIGPIPE | already fixed on main (`526eaf5`: the fakes ignore it) | — | — |
 
 Memory (rule since 2026-12-03: every build, test and check under a
 cgroup limit, `systemd-run --user --scope -p MemoryMax=6G -p
@@ -400,7 +400,7 @@ RSS (`/usr/bin/time -v`) of the loop tests: broken (the guard removed or
 before the fix) 17 MB Lwt, 19 MB Eio, 37 MB Async, 19 MB Lwt cohttp, each
 under 4 s; fixed 17, 18, 37, 19 MB, 6 s (four scenarios of 1.5 s). The
 `test/io` Logs tests 15 to 35 MB; the names tests 18 and 20 MB. The 46 test
-programs of the suite run one by one from their directories (28f22df):
+programs of the suite run one by one from their directories (d89a826):
 the largest `test_media_async` at 107 MB, then `test_media_eio` and
 `test_media_lwt` at 74 MB.
 
@@ -507,7 +507,7 @@ unit removed; 4.14 set and js links checked).
    it (`dev/notes/patch-constructors.md`). Since `534cb70` the generator
    computes the paths (a literal `~omit`; no public `patch_read_only`).
 
-## Checks (2026-12-03, code of 7c677ea, then 28f22df; openapi-gen 07887a9)
+## Checks (2026-12-03, code of d04735b, then d89a826; openapi-gen 07887a9)
 
 Every command under a cgroup limit (6G builds, 2G programs, 8G the
 all-documents run, no swap) and a timeout.
@@ -520,9 +520,9 @@ files, as committed); `opam lint` (30 files). Each package alone (`dune
 build -p P @install @runtest`, release profile) in a clean clone, against
 openapi-gen cloned at `07887a9` and the packages before it installed in a
 prefix: 30 of 30. All documents (`gcloud-scratch/fix2/scripts/genall_par.sh`,
-the generator of 7c677ea, `gen/annotations`): 523 of 523 generated, the
+the generator of d04735b, `gen/annotations`): 523 of 523 generated, the
 usual 322 compiled, 0 failed (8.5 min; tree deleted). The 45 test programs
-one by one (7c5f326): the largest at 107 MB.
+one by one (9284463): the largest at 107 MB.
 
 OCaml 4.14 (`4.14.2` switch, dune 3.25; nothing installed there): the 4.14
 set in the workspace (`--build-dir _build_414 --only-packages`, cache
@@ -538,9 +538,9 @@ Live, project of the brief, user credentials, both runners on 5.4:
 `checks/live_api` (0 failures), js_of_ocaml under node (`smoke`, `gzip`,
 `storage_js`, `signing_js`: 28 vectors). These binaries were rebuilt
 while the run went on: the first ones (auth, live, storage, Pub/Sub with
-Lwt) are of `7c5f326`, the rest of `7c677ea` (in between: the project
+Lwt) are of `9284463`, the rest of `d04735b` (in between: the project
 check of Pub/Sub's listings and Logging's `list_logs`, tests, docs). On
-4.14, Lwt, code of 7c677ea: `auth_check`, `checks/live`,
+4.14, Lwt, code of d04735b: `auth_check`, `checks/live`,
 `checks/auth/live_lwt`, `checks/services/*` (0 failures each),
 `checks/media` (all passed). No `gcloud-ocaml-check-*` resource left
 (topics, subscriptions, snapshots, secrets global and regional, buckets
@@ -548,7 +548,7 @@ live and soft-deleted, Run services, datasets, logs).
 Eio over TLS with `Logs` at Debug, one request: the token and the body in
 `tls.tracing`'s hexdumps (counts only).
 
-After `697fe8d` (`on_error` under the mark), again on `28f22df`: the
+After `797dd10` (`on_error` under the mark), again on `d89a826`: the
 clean 5.4 build and tests (46 outputs), `@doc` (0 warnings), `@fmt`; the
 46 test programs one by one (the largest `test_media_async`, 107 MB);
 the wall-clock tests (`test_loop_*`, `test_logging_*`) 10 times each, 4 at
@@ -560,16 +560,16 @@ runners on 5.4 and Lwt on 4.14 (0 failures each). On 4.14 neither
 `Thread` or `Condition` (`ocamlobjinfo`): the lock change links without
 threads (js_of_ocaml was not run on 4.14). `gen/gen-api.sh` and the
 all-documents run: unaffected by the later commits (no generator change
-after 7c677ea).
+after d04735b).
 
 Not run: the workflows on GitHub (`opam-alone` and the fence written, not
 run); OCaml 5.1; the cohttp backend live; `live.yml`.
 
 # Review 3, fixed (2026-12-04)
 
-The third review (`gcloud-scratch/review3/findings.md`, of `8ef2257`:
+The third review (`gcloud-scratch/review3/findings.md`, of `0634f5f`:
 the consent flow, delegation, `with_fields`, base64url; ten items, none
-important) fixed on branch `review3-fixes`, from `main` at `8ef2257`.
+important) fixed on branch `review3-fixes`, from `main` at `0634f5f`.
 Each finding reproduced as a failing test first (the outputs before the
 fix in `gcloud-scratch/fix3/before-*.txt`), then fixed; except 3, whose
 fix is new functions (tested after), and 9, left to upstream. Every test is
@@ -578,16 +578,16 @@ cgroup memory limit.
 
 | # | Finding | Status | Commit | Test |
 |---|---|---|---|---|
-| 1 | Listener: a peer's reset raised (ECONNRESET from the page's write, outside the loop's handler), leaked the accepted sockets, lost a valid code | fixed: any error writing but EAGAIN and EINTR means the peer is gone; the outcome computed is kept; every accepted socket closed on every path (`Fun.protect`) | `d974b13` | `test/consent` "peers resetting their connection" (RST by `SO_LINGER 0`, descriptors counted; before: raised, 2 and 1 descriptors left, the code lost) |
-| 2 | `select` and descriptors >= 1024: EINVAL | fixed: no `select`; nonblocking sockets polled with a pause of 1 to 50 ms; the same limits and deadlines | `59f6584` | `test/consent/test_consent_fds` (1100 descriptors, a soft limit of 2048 raised by the rule if the hard limit allows, else skipped with a message on stderr; before: EINVAL) |
-| 3 | Account substitution on shared machines | documented (notes, guide: what another user and a web page can do) and checkable: `Consent.grant.identity` (the ID token's claims, signature not checked: OpenID Connect Core 3.1.3.7, item 6), `Consent.check_login_hint` (fails closed) | `43dbb5e`, `2789b5b` | `test/auth` "the account that consented" (seven ID tokens, checks by e-mail and by `sub`) |
-| 4 | A bare `GET /` (a web page's image) ended the flow | fixed: ignored; a `code` or `error` without `state` still ends it | `7aced51` | `test/consent` "requests to the listener" (before: failed, 400) |
-| 5 | `load`: a directory raised, a FIFO blocked, any size read | fixed: a regular file of 64 KiB at most, opened without waiting, every failure an `Error` | `1b90022` | `test/consent` "the credential file" (before: `Sys_error` raised for a directory and a FIFO, 100 kB loaded) |
-| 6 | An `impersonated_service_account` file's scopes overrode the caller's | fixed as google-auth 2.62.0: `of_file`, the caller's first (`load_credentials_from_file`); `default`, the file's first (`default()`); with `~subject`, the caller's | `a2b02ec` | `test/auth` "scopes of an impersonated file" (before: the file's everywhere) |
-| 7 | `~subject` without `~scopes` delegated `cloud-platform`; `~subject:""` sent | fixed: refused before any request (`Invalid_argument` from the providers, `Invalid_credentials` from `of_file` and `default`) | `a2b02ec` | the same section (before: `cloud-platform` and `sub ""` sent) |
-| 8 | `open_browser`: a non-executable `xdg-open` chosen; zombies | fixed: the first executable regular file of `PATH`; a thread reaps a command still running | `6948d72` | `test/consent` "open_browser" (before: EACCES twice, one zombie) |
+| 1 | Listener: a peer's reset raised (ECONNRESET from the page's write, outside the loop's handler), leaked the accepted sockets, lost a valid code | fixed: any error writing but EAGAIN and EINTR means the peer is gone; the outcome computed is kept; every accepted socket closed on every path (`Fun.protect`) | `0c5bac3` | `test/consent` "peers resetting their connection" (RST by `SO_LINGER 0`, descriptors counted; before: raised, 2 and 1 descriptors left, the code lost) |
+| 2 | `select` and descriptors >= 1024: EINVAL | fixed: no `select`; nonblocking sockets polled with a pause of 1 to 50 ms; the same limits and deadlines | `4f2770f` | `test/consent/test_consent_fds` (1100 descriptors, a soft limit of 2048 raised by the rule if the hard limit allows, else skipped with a message on stderr; before: EINVAL) |
+| 3 | Account substitution on shared machines | documented (notes, guide: what another user and a web page can do) and checkable: `Consent.grant.identity` (the ID token's claims, signature not checked: OpenID Connect Core 3.1.3.7, item 6), `Consent.check_login_hint` (fails closed) | `a9df4eb`, `6e14f09` | `test/auth` "the account that consented" (seven ID tokens, checks by e-mail and by `sub`) |
+| 4 | A bare `GET /` (a web page's image) ended the flow | fixed: ignored; a `code` or `error` without `state` still ends it | `f69178d` | `test/consent` "requests to the listener" (before: failed, 400) |
+| 5 | `load`: a directory raised, a FIFO blocked, any size read | fixed: a regular file of 64 KiB at most, opened without waiting, every failure an `Error` | `d676b09` | `test/consent` "the credential file" (before: `Sys_error` raised for a directory and a FIFO, 100 kB loaded) |
+| 6 | An `impersonated_service_account` file's scopes overrode the caller's | fixed as google-auth 2.62.0: `of_file`, the caller's first (`load_credentials_from_file`); `default`, the file's first (`default()`); with `~subject`, the caller's | `c8d3f4a` | `test/auth` "scopes of an impersonated file" (before: the file's everywhere) |
+| 7 | `~subject` without `~scopes` delegated `cloud-platform`; `~subject:""` sent | fixed: refused before any request (`Invalid_argument` from the providers, `Invalid_credentials` from `of_file` and `default`) | `c8d3f4a` | the same section (before: `cloud-platform` and `sub ""` sent) |
+| 8 | `open_browser`: a non-executable `xdg-open` chosen; zombies | fixed: the first executable regular file of `PATH`; a thread reaps a command still running | `c399179` | `test/consent` "open_browser" (before: EACCES twice, one zombie) |
 | 9 | `Openapi_runtime.base64_decode` lenient | fixed upstream (openapi-gen `a5a8022`, pinned with `78bc31d`): a last group of one character, `=` before the end or more than two, padding not completing the group refused; CR and LF still skipped, bits left over not checked (the request's optional parts not taken) | — | openapi-gen's `test/test_runtime` (the request's vectors) |
-| 10 | Nits | the `refresh_token` error's hint, reserved `~params`, `of_grant` with an expired first token (`d23e526`); cancellation of `wait` by closing the listener, `authorize ?listener`, the guide's runner examples (`6745713`, `2789b5b`); SIGPIPE blocked in the wait's own thread instead of ignored for the process (`88e91c7`) | see commits | `test/consent` (params; "SIGPIPE": the disposition read from `/proc` by another thread, a counting handler; "cancelling a wait"), `test/auth` (`of_grant` used late) |
+| 10 | Nits | the `refresh_token` error's hint, reserved `~params`, `of_grant` with an expired first token (`63e3e81`); cancellation of `wait` by closing the listener, `authorize ?listener`, the guide's runner examples (`9c8de44`, `6e14f09`); SIGPIPE blocked in the wait's own thread instead of ignored for the process (`6e7acb4`) | see commits | `test/consent` (params; "SIGPIPE": the disposition read from `/proc` by another thread, a counting handler; "cancelling a wait"), `test/auth` (`of_grant` used late) |
 
 Decisions, and the alternatives rejected (details in
 `dev/notes/workspace.md`):
@@ -633,7 +633,7 @@ stops it; `Consent.start` refuses more `~params`;
 `~scopes` or empty; `of_file`'s `~scopes` before an impersonated file's;
 `gcloud-auth-consent` links `threads.posix`.
 
-Checks, at `6d8c227`:
+Checks, at `f985f59`:
 
 - OCaml 5.4, a fresh build directory, cache disabled: `@default
   @runtest` (50 test outputs, 1:42, 409 MB peak), `@doc` (0 warnings),
@@ -687,34 +687,34 @@ decoded, and none is sent: gcloud encodes).
 
 # Review 4, fixed (2026-12-04)
 
-The fourth review (`gcloud-scratch/review4/findings.md`, of `f9df174`:
+The fourth review (`gcloud-scratch/review4/findings.md`, of `97c7d59`:
 the Firestore and Datastore layers; two important findings, four minor,
-six nits) fixed on branch `review4-fixes`, from `main` at `d9cc8bf`,
-then rebased onto `ba6d0fe` (openapi-gen `78bc31d`; `api/` regenerated
+six nits) fixed on branch `review4-fixes`, from `main` at `a35b6cf`,
+then rebased onto `a8f6afe` (openapi-gen `78bc31d`; `api/` regenerated
 after the rebase, not merged). Each finding reproduced as a failing test
 first (outputs before the fix in `gcloud-scratch/fix4/before-*.txt`),
 then fixed; 10 and 12 partly documentation.
 
 | # | Finding | Status | Commit | Test |
 |---|---|---|---|---|
-| 1 | Datastore: a read-write transaction whose body makes no mutation never ended (its read locks held until it expired) | fixed: the commit is always sent, read-only transactions included, as Google's clients do (google-cloud-go `datastore/transaction.go:432-456`, python-datastore `transaction.py:308-345`); a rollback instead was rejected (not what the clients do) | `f06c6f7`, `da02539` | `test/services/datastore` "a body without mutation, then a write outside" (before: the fake's lock, ABORTED); live, PESSIMISTIC database: a transaction left open after a read (through the generated layer), then a plain write: ABORTED "too much contention" after 19.6 s (both runners); a body without mutation, then a write: ok in 0.1 s; a read-only transaction's commit: accepted |
-| 2 | Firestore: explicit orders not completed with inequality fields; `fold_query` and document cursors skipped or repeated documents | fixed: completion as the StructuredQuery reference's `orderBy` says (the missing inequality fields by path, then `__name__`, in the last order's direction); `fold_query` sends the completed orders from page 1 | `3670441`, `382b716` | `test/services/firestore` "orders completed with inequality fields" (four cases, run_query, pages of 1 and 2, `start_after_document`, `end_before_document`, `limit_to_last`; before: d1 lost by pages of 1, d4 twice descending); live (opt-in, four composite indexes, ready in 393 to 403 s): the four cases' results as documented and identical through run_query, pages of 1 and 2, both document cursors and `limit_to_last` |
-| 3 | Firestore: the project id raw in hand-built paths | fixed both ways: checked (Resource Manager's syntax: lowercase letters, digits, hyphens not at either end; a `domain:` prefix; length and first letter not checked, for older ids and project numbers) and encoded as the generated operations encode it | `629a353` | `test/services/firestore` "project ..." (14 ids; before: `a?b`, `a#b`, a newline, `a%2Fb` raw in the path) |
-| 4 | The generated stream operations dropped a mid-stream `{"error"}` element; `run_stream` skipped one not read strictly | fixed: `Gcloud_runtime.stream` (runtime), the generator's codec of streaming methods (`gen/`), `api/` regenerated (Firestore's four streams), an error answered 200 mapped to `Api`; `run_stream` tests for the member | `cc77515` (runtime), `658b423` (gen), `a19ed0a` (api), `2248332` | `gen/test` "an error after an item"; `test/test_runtime` "stream:"; `test/services/firestore` "the generated run_query, an error after the first result" (before: 2 elements, no error) and "an error not read strictly" (before: skipped) |
-| 5 | `batch_write`: writes without an answer read as successes | fixed: one status and one result per write, or an unexpected response | `df9b2fa` | `test/services/firestore` "batch_write, ..." (three short answers; before: 2 answers each) |
-| 6 | A `Tx` handle used after its transaction ended: writes dropped | fixed, both layers: a flag set when the body returns or fails, before the commit or rollback; `Invalid_argument` for any use after; use from other fibres during the body allowed and documented; nested transactions documented (independent, may wait on the outer one's locks), not refused | `31938c6` | both scenarios "after the end" (before: `Tx.set` ok and dropped; reads sent with an ended transaction); live (Datastore): `Invalid_argument` |
-| 7 | The protected rollback bounded by retries, not 10 s | fixed, both layers: `~retry:Retry.none`, one attempt of at most 10 s (a token refresh aside); documented | `b22a90e` | both pure tests, "the protected rollback, on a virtual clock" (a runner whose server answers each attempt at its timeout with a 429 and Retry-After 60; before: 3 attempts, 150 s; after: 1, 10 s) |
-| 8 | `Gcloud_runtime.double`: "1e400" read as infinity | fixed: a decimal beyond the range refused (number or string), as protobuf-java's `JsonFormat.parseDouble` (BigDecimal range check); below the range, 0 or a subnormal, as there and in Python's `json_format._ConvertFloat` (which, for a string, takes Python's `float`, so accepts `"1e400"` as infinity: the two references differ, Java's taken) | `50e5ab0` | `test/test_runtime` "== doubles" |
-| 9 | `run_gql`: literals allowed by default; a name bound twice overwrote | fixed: `allow_literals` false (the API's default), duplicates `Invalid_argument` | `3b546ff` | `test/services/datastore` (the fake refuses literals unless allowed); live: `LIMIT 2` refused by default, "Disallowed literal: 2." |
-| 10 | Datastore `meaning` dropped; one mixed-flag array failed a whole lookup or query | `meaning` still dropped, documented from the sources (NDB `model.py`: compressed `BlobProperty` 22 with zlib, `UserProperty` 20; python-datastore `helpers.py`: meanings written back for values unchanged), the mask as the way to keep it (live: a masked upsert kept meaning 22, a whole one dropped it); a mixed array reads as indexed | `120fb82` | `test/services/datastore` pure "an array of indexed and unindexed elements" (before: an error) |
-| 11 | The jitter's lazy shared `Random.State` | fixed: `Gcloud_runtime.rng ()`, the domain's own | `84b0984` | `test/services/runner` (4 domains, 10,000 delays each; the race did not show before in 20 runs: fixed by construction) |
-| 12 | Guides silent on billing | the free tier (one database per project, from the quotas page) in both guides | `de0d192` | — |
+| 1 | Datastore: a read-write transaction whose body makes no mutation never ended (its read locks held until it expired) | fixed: the commit is always sent, read-only transactions included, as Google's clients do (google-cloud-go `datastore/transaction.go:432-456`, python-datastore `transaction.py:308-345`); a rollback instead was rejected (not what the clients do) | `7762815`, `fcfae1a` | `test/services/datastore` "a body without mutation, then a write outside" (before: the fake's lock, ABORTED); live, PESSIMISTIC database: a transaction left open after a read (through the generated layer), then a plain write: ABORTED "too much contention" after 19.6 s (both runners); a body without mutation, then a write: ok in 0.1 s; a read-only transaction's commit: accepted |
+| 2 | Firestore: explicit orders not completed with inequality fields; `fold_query` and document cursors skipped or repeated documents | fixed: completion as the StructuredQuery reference's `orderBy` says (the missing inequality fields by path, then `__name__`, in the last order's direction); `fold_query` sends the completed orders from page 1 | `c0282c0`, `da0d7f7` | `test/services/firestore` "orders completed with inequality fields" (four cases, run_query, pages of 1 and 2, `start_after_document`, `end_before_document`, `limit_to_last`; before: d1 lost by pages of 1, d4 twice descending); live (opt-in, four composite indexes, ready in 393 to 403 s): the four cases' results as documented and identical through run_query, pages of 1 and 2, both document cursors and `limit_to_last` |
+| 3 | Firestore: the project id raw in hand-built paths | fixed both ways: checked (Resource Manager's syntax: lowercase letters, digits, hyphens not at either end; a `domain:` prefix; length and first letter not checked, for older ids and project numbers) and encoded as the generated operations encode it | `45a7ae1` | `test/services/firestore` "project ..." (14 ids; before: `a?b`, `a#b`, a newline, `a%2Fb` raw in the path) |
+| 4 | The generated stream operations dropped a mid-stream `{"error"}` element; `run_stream` skipped one not read strictly | fixed: `Gcloud_runtime.stream` (runtime), the generator's codec of streaming methods (`gen/`), `api/` regenerated (Firestore's four streams), an error answered 200 mapped to `Api`; `run_stream` tests for the member | `e444e64` (runtime), `a884975` (gen), `f02d9a3` (api), `18fca72` | `gen/test` "an error after an item"; `test/test_runtime` "stream:"; `test/services/firestore` "the generated run_query, an error after the first result" (before: 2 elements, no error) and "an error not read strictly" (before: skipped) |
+| 5 | `batch_write`: writes without an answer read as successes | fixed: one status and one result per write, or an unexpected response | `f994988` | `test/services/firestore` "batch_write, ..." (three short answers; before: 2 answers each) |
+| 6 | A `Tx` handle used after its transaction ended: writes dropped | fixed, both layers: a flag set when the body returns or fails, before the commit or rollback; `Invalid_argument` for any use after; use from other fibres during the body allowed and documented; nested transactions documented (independent, may wait on the outer one's locks), not refused | `f8955ca` | both scenarios "after the end" (before: `Tx.set` ok and dropped; reads sent with an ended transaction); live (Datastore): `Invalid_argument` |
+| 7 | The protected rollback bounded by retries, not 10 s | fixed, both layers: `~retry:Retry.none`, one attempt of at most 10 s (a token refresh aside); documented | `28a1fb7` | both pure tests, "the protected rollback, on a virtual clock" (a runner whose server answers each attempt at its timeout with a 429 and Retry-After 60; before: 3 attempts, 150 s; after: 1, 10 s) |
+| 8 | `Gcloud_runtime.double`: "1e400" read as infinity | fixed: a decimal beyond the range refused (number or string), as protobuf-java's `JsonFormat.parseDouble` (BigDecimal range check); below the range, 0 or a subnormal, as there and in Python's `json_format._ConvertFloat` (which, for a string, takes Python's `float`, so accepts `"1e400"` as infinity: the two references differ, Java's taken) | `356edfc` | `test/test_runtime` "== doubles" |
+| 9 | `run_gql`: literals allowed by default; a name bound twice overwrote | fixed: `allow_literals` false (the API's default), duplicates `Invalid_argument` | `d1e19c0` | `test/services/datastore` (the fake refuses literals unless allowed); live: `LIMIT 2` refused by default, "Disallowed literal: 2." |
+| 10 | Datastore `meaning` dropped; one mixed-flag array failed a whole lookup or query | `meaning` still dropped, documented from the sources (NDB `model.py`: compressed `BlobProperty` 22 with zlib, `UserProperty` 20; python-datastore `helpers.py`: meanings written back for values unchanged), the mask as the way to keep it (live: a masked upsert kept meaning 22, a whole one dropped it); a mixed array reads as indexed | `2e8e340` | `test/services/datastore` pure "an array of indexed and unindexed elements" (before: an error) |
+| 11 | The jitter's lazy shared `Random.State` | fixed: `Gcloud_runtime.rng ()`, the domain's own | `435ffeb` | `test/services/runner` (4 domains, 10,000 delays each; the race did not show before in 20 runs: fixed by construction) |
+| 12 | Guides silent on billing | the free tier (one database per project, from the quotas page) in both guides | `8364208` | — |
 
 Not reviewed, checked now:
 
 - A caller's headers cannot displace Datastore's routing header: the
   layer's functions take no headers and its runner signature has none;
-  every request of the fake scenario carries it exactly once (`695ecd8`).
+  every request of the fake scenario carries it exactly once (`bb65da7`).
   With openapi-gen `78bc31d`, client headers would replace an
   operation's (`dev/notes/port.md`); gcloud's clients set none.
 - Commit limits: Firestore's quotas page gives no maximum number of
@@ -761,9 +761,9 @@ Decisions:
   an index fails loudly, where unindexed would silently remove the index
   entries of the others.
 
-## Checks (2026-12-04, review4-fixes on ba6d0fe, openapi-gen 78bc31d)
+## Checks (2026-12-04, review4-fixes on a8f6afe, openapi-gen 78bc31d)
 
-Gates, on a fresh clone of `144e4a2` (OCaml 5.4, `DUNE_CACHE=disabled`,
+Gates, on a fresh clone of `5489f47` (OCaml 5.4, `DUNE_CACHE=disabled`,
 openapi-gen `78bc31d` from a clone of its own):
 
 - `dune build @default @runtest`: ok; `@doc`: 0 warnings, 0 errors;
@@ -796,10 +796,10 @@ created and deleted by the check, its absence verified by name:
 
 # Review 5, fixed (2026-12-05)
 
-The fifth review (`gcloud-scratch/review5/findings.md`, of `b443be0`:
+The fifth review (`gcloud-scratch/review5/findings.md`, of `c08cd33`:
 the Vertex AI layer; two important findings, seven minor, six nits)
-fixed on branch `review5-fixes`, from `main` at `63db1b0`, rebased onto
-`6508c7d` (the package trim). Each finding has a test in
+fixed on branch `review5-fixes`, from `main` at `53c2429`, rebased onto
+`01e608a` (the package trim). Each finding has a test in
 `test/services/vertexai` that failed before the fix: run against the
 unfixed layer (outputs in `gcloud-scratch/r5/before/`), or, for the
 tests of new arguments (`?timeout`, `chat_stream'`), against the fixed
@@ -823,7 +823,7 @@ scripted, the unlisted location sent to the fake).
 | 11 | A body ending mid-event before the first chunk | not retried (as a transport error at that point now), message "the stream ended in the middle of an event: ..." | `test_vx_pure` "the body ending in its first event" |
 | 12 | "billed twice" | the guide and the `.mli` rewritten (a generation retried only when the server did not do the work) | — |
 | 13 | The check printed Google's messages verbatim | the project id as `PROJECT`, `projects/<digits>` as `projects/NUMBER` | checked on sample messages |
-| 14 | CI and spec-update hard-coded the subset; no re-prune check; the label | the directories from `gen/subsets` and the label: done on `main` meanwhile (`6508c7d`: a subset's interfaces counted under its directory, `services/vertexai/api`, checked on sample status lines); added: a CI step pruning each subset's document again with its methods file, which must not change | the step run on the 8 subsets (unchanged), and with a method added to `aiplatform.v1`, one removed from it and one from `drive.v3` (each fails) |
+| 14 | CI and spec-update hard-coded the subset; no re-prune check; the label | the directories from `gen/subsets` and the label: done on `main` meanwhile (`01e608a`: a subset's interfaces counted under its directory, `services/vertexai/api`, checked on sample status lines); added: a CI step pruning each subset's document again with its methods file, which must not change | the step run on the 8 subsets (unchanged), and with a method added to `aiplatform.v1`, one removed from it and one from `drive.v3` (each fails) |
 | 15 | `c_busy` not atomic | `Atomic.compare_and_set`; a `Chat.t` documented as one domain's | — |
 
 Cancellation audit (decision 1: every `catch` used for cleanup in
@@ -877,13 +877,13 @@ step 3 removes the trailing line feed: the event is dispatched with the
 empty string. The review's note took it for an upstream bug; it is not.
 The consumer must skip it: `Gcloud_vertexai`'s `events` decoded each
 event as JSON and failed the stream ("Expected JSON value but found end
-of text"). Fixed (on `docs-pass`, after `6655770`): an event whose data
+of text"). Fixed (on `docs-pass`, after `42b51f1`): an event whose data
 is empty or only blanks (space, tab, CR, LF) is skipped before decoding;
 `test_vx_pure`, "empty and blank events between two chunks" (`data:`,
 `data:  ` and two empty `data:` lines between two chunks: both chunks,
 no error). Gemini sends none; seen with a scripted stream only.
 
-## Checks (2026-12-05, review5-fixes on 6508c7d, openapi-gen 7668ce7)
+## Checks (2026-12-05, review5-fixes on 01e608a, openapi-gen 7668ce7)
 
 - OCaml 5.4: `dune build @install @runtest @fmt --force` (`TERM=dumb`):
   ok; `@doc`: 0 warnings; `gen/gen-api.sh`: no change.

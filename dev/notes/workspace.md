@@ -18,7 +18,7 @@ own, `examples/workspace`. `gcloud-auth-consent` stays a package.
 
 ## Live check (2026-12-04)
 
-`checks/workspace/live_lwt.exe` (built at d96115a, before the path
+`checks/workspace/live_lwt.exe` (built at 5ca9295, before the path
 parameter defaults: `~user_id:"me"` given), run by the owner with a
 Desktop app client of the test project (consent screen External, in
 Testing, the owner as test user), `GCLOUD_CHECK_WORKSPACE_WRITE=1`: all
@@ -34,7 +34,7 @@ credentials too. Not run live: domain-wide delegation (needs a Workspace
 domain and its administrator), the Eio and Async examples, a refresh
 after the first token's expiry.
 
-Run again by the owner on 2026-12-08 (main at 04ff93d, the bindings now
+Run again by the owner on 2026-12-08 (main at 0898d3e, the bindings now
 the private subsets `test/apis/gmail`, `sheets`, `drive`; a new consent,
 `GCLOUD_CHECK_WORKSPACE_WRITE=1`): all passed, the same 15 lines (the
 three scopes granted, the file saved with mode 600, Gmail's profile and

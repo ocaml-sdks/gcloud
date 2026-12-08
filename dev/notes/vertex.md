@@ -13,7 +13,7 @@ sketch of the layer. Each item says whether it was **run** (live or
 against a local fake) or **read** (code, documents).
 
 Setup: a scratch dune workspace (the binding generated there, never
-committed), this repository at `main` (10953ed) with openapi-gen a8b2fe4,
+committed), this repository at `main` (8b8822b) with openapi-gen a8b2fe4,
 OCaml 5.4.0, dune 3.24.0. Live calls: the test project (`<test-project>`)
 with application default credentials (user credentials with a quota
 project), model calls only. The live part was completed on 2026-12-05

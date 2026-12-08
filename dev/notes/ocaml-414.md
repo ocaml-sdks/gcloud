@@ -1,6 +1,6 @@
 # openapi-gen 2f40a4f and OCaml 4.14 (2026-12-03)
 
-Branch `ocaml-414`, from `main` at `da0c824`. PLAN 6.10's decision of
+Branch `ocaml-414`, from `main` at `e80587c`. PLAN 6.10's decision of
 2026-12-03, as upstream: OCaml 4.14 for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, the `gcloud-api-*` packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; 5.1 for `gcloud-eio`,
@@ -62,7 +62,7 @@ changed; same 1,698 files). With the docs kept (their text trimmed): no
 difference either. What changed is the form: doc comments instead of
 `[@@ocaml.doc "..."]` where the quotes balance, 2,548 attribute lines to
 61. The same on all 523 documents of the Discovery directory, generated
-with the old (`da0c824` + `f7cace6`) and the new generator: same files,
+with the old (`e80587c` + `f7cace6`) and the new generator: same files,
 same normalised code and docs, same generator reports (580 merge-patch
 methods, 1,761 patch types, 24 documents): the generator's other changes
 (`""` enum values, unions of one `$ref`, `""`-only alternatives) do not

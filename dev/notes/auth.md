@@ -300,7 +300,7 @@ keys; other universes.
 js_of_ocaml 6.5.0+41 and wasm_of_ocaml are in the switch. A program
 linking `gcloud.runtime`, `gcloud.auth`, `gcloud.lwt` and
 `cloudflare-api-lwt-js` builds in `js` and `wasm` modes, and runs under
-node (above; with the runners as at commit 7d1e01d): `unix` is only used for `Unix.gettimeofday`, which both
+node (above; with the runners as at commit f9ad553): `unix` is only used for `Unix.gettimeofday`, which both
 runtimes provide; files and the environment go through their node
 support. In a browser or a Worker, `Sys.getenv` and files are absent, so
 `default` should end at the metadata probe (a failing `fetch`) and answer

@@ -312,7 +312,7 @@ It's fine for it to be public." 28 of the 29 signing cases run:
 
 ## Runtime change
 
-`c570f8f`: `Gcloud_lwt.Runner`, `Gcloud_eio.Runner`,
+`eea388b`: `Gcloud_lwt.Runner`, `Gcloud_eio.Runner`,
 `Gcloud_async.Runner : Gcloud_runtime.RUNNER` (run, sleep, the clock), the
 module each runner already built for `Gcloud_runtime.Helpers`, now named
 in the interface. Additive.
@@ -322,7 +322,7 @@ in the interface. Additive.
 - `test_storage_pure`: SHA-256 (NIST, block boundaries against Python's
   hashlib), the vectors, names, URIs, error recognisers.
 - `test_storage_{lwt,eio,async}`: `storage_scenarios.ml` against
-  `Fake_gcs`, extended (`test/media/fake_gcs.ml`, `facaeb6`: buckets,
+  `Fake_gcs`, extended (`test/media/fake_gcs.ml`, `4f437d7`: buckets,
   object metadata routes, copy, rewrite by steps, compose, listings,
   versions, preconditions, a metadata `crc32c` checked, `signBlob`,
   `Api_fail`); `test/media`'s expected outputs are unchanged. The three

@@ -413,7 +413,7 @@ maintainer (2026-12-04), and what is assumed:
 
 ## 5. Rollout (phase B, 2026-12-04, branch `oneof-unions`)
 
-Commits, from `main` (`5f99b5d`):
+Commits, from `main` (`7cba47f`):
 
 1. `050631b`, `3b1a57d`: openapi-gen `236c149` pinned, adopting `534cb70`
    (read-only paths computed by the generator: `main.ml` passes

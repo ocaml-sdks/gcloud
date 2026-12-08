@@ -4,7 +4,8 @@
    generation, a system instruction, JSON mode with a schema, a token
    count, a conversation of three turns whose second is streamed through
    the runner's stream (about 200 tokens: the time to the first chunk is
-   printed, and checked to be well before the end), a function called and
+   printed, and checked to be at least 0.2 s before the end, however long
+   the model takes to start), a function called and
    answered; one generation on global; embeddings on europe-west1
    (gemini-embedding-001 by embedContent, text-embedding-005 by predict).
    12 requests a runner, small prompts, outputs capped. Printed: the
@@ -305,7 +306,7 @@ module Make (R : RUNNER) = struct
            at %.2f s"
           !n !len toks f total;
         check "several chunks" (!n >= 3);
-        check "the first chunk well before the end" (f <= 0.75 *. total)
+        check "the first chunk before the end" (total -. f >= 0.2)
     | Some (), None -> check "a chunk" false
     | None, _ -> ());
     let* r =

@@ -30,6 +30,10 @@ per operation; a word list or an `x-ocaml-name` extension for names.
 
 Then, here:
 
+- The consent flow and the refreshing user credentials on openapi-gen's
+  `openapi-oauth2` package (the device flow, the browser flow with a
+  loopback listener, a credentials provider), or kept as they are
+  (`Gcloud_auth.Consent`, `gcloud-auth-consent`): to decide.
 - The Vertex AI layer's streams on openapi-gen's function for events (it
   reads the body through `with_response_body` and `Openapi_runtime.Sse`).
 - Compute's `x-goog-api-version`: a constant header of the operation,

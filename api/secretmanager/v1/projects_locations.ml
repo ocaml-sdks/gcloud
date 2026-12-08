@@ -47,4 +47,6 @@ let list ~name ?extra_location_types ?filter ?page_size ?page_token () =
 
 (** {1 Subresources} *)
 
+module Backups = Projects_locations_backups
+module Operations = Projects_locations_operations
 module Secrets = Projects_locations_secrets

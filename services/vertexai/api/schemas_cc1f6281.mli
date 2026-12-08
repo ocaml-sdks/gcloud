@@ -36,6 +36,24 @@ module Api_auth : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Metadata describes the input audio content. Set this in [Part.audio_metadata] or [FunctionResponsePart.audio_metadata] when [inline_data] or [file_data] contains audio to configure static audio preprocessing.
+
+@canonical Gcloud_vertexai_api.Audio_metadata *)
+module Audio_metadata : sig
+  type t = {
+    end_offset : Ptime.Span.t option;
+        (** Optional. The end offset of the audio, relative to the start of the audio stream. *)
+    start_offset : Ptime.Span.t option;
+        (** Optional. The start offset of the audio, relative to the start of the audio stream. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?end_offset:Ptime.Span.t -> ?start_offset:Ptime.Span.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Optional. Delivery mode for the generated content.
 
 @canonical Gcloud_vertexai_api.Audio_response_format_delivery *)
@@ -573,6 +591,49 @@ module Code_execution_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [contentLayers] member of {!Gcloud_vertexai_api.Document_media_metadata.t}.
+
+@canonical Gcloud_vertexai_api.Document_media_metadata_content_layers_item *)
+module Document_media_metadata_content_layers_item : sig
+  type t =
+    | CONTENT_LAYER_UNSPECIFIED  (** Default value. *)
+    | PAGE_IMAGE  (** Rendered page images. *)
+    | PAGE_TEXT  (** Extracted page text. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Metadata describes the input document content. Set this in [Part.document_metadata] or [FunctionResponsePart.document_metadata] when [inline_data] or [file_data] contains a document to configure static document preprocessing.
+
+@canonical Gcloud_vertexai_api.Document_media_metadata *)
+module Document_media_metadata : sig
+  type t = {
+    content_layers : Document_media_metadata_content_layers_item.t list option;
+        (** Optional. Content layers to return. If empty, defaults to \[PAGE_IMAGE\] when DocumentMediaMetadata is set. When DocumentMediaMetadata is not set, default document processing is used (for example, page images for PDFs). *)
+    end_page : int option;  (** Optional. 1-indexed inclusive end page. *)
+    start_page : int option;  (** Optional. 1-indexed inclusive start page. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?content_layers:Document_media_metadata_content_layers_item.t list ->
+    ?end_page:int ->
+    ?start_page:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Required. Programming language of the [code].
 
 @canonical Gcloud_vertexai_api.Executable_code_language *)
@@ -742,13 +803,183 @@ module Function_response_blob : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts ([inline_data] or [file_data] with a video MIME type). Non-video parts ignore this field.
+
+@canonical Gcloud_vertexai_api.Function_response_part_media_processing *)
+module Function_response_part_media_processing : sig
+  type t =
+    | MEDIA_PROCESSING_UNSPECIFIED
+        (** Default value. The model uses its specific default processing strategy. *)
+    | STATIC
+        (** Fixed-rate frame extraction. The model extracts frames at a fixed rate and places all of them into the context. *)
+    | AGENTIC
+        (** Model-driven dynamic navigation. The model dynamically navigates the media. This is recommended for most use cases. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The tokenization quality used for given media.
+
+@canonical Gcloud_vertexai_api.Function_response_media_resolution_level *)
+module Function_response_media_resolution_level : sig
+  type t =
+    | MEDIA_RESOLUTION_UNSPECIFIED  (** Media resolution has not been set. *)
+    | MEDIA_RESOLUTION_LOW  (** Media resolution set to low. *)
+    | MEDIA_RESOLUTION_MEDIUM  (** Media resolution set to medium. *)
+    | MEDIA_RESOLUTION_HIGH  (** Media resolution set to high. *)
+    | MEDIA_RESOLUTION_ULTRA_HIGH
+        (** Media resolution set to ultra high. This is for image only. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Media resolution for the input media of a [FunctionResponsePart].
+
+@canonical Gcloud_vertexai_api.Function_response_media_resolution *)
+module Function_response_media_resolution : sig
+  type t = {
+    level : Function_response_media_resolution_level.t option;
+        (** The tokenization quality used for given media. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?level:Function_response_media_resolution_level.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [contentLayers] member of {!Gcloud_vertexai_api.Spreadsheet_metadata.t}.
+
+@canonical Gcloud_vertexai_api.Spreadsheet_metadata_content_layers_item *)
+module Spreadsheet_metadata_content_layers_item : sig
+  type t =
+    | CONTENT_LAYER_UNSPECIFIED  (** Default value. *)
+    | DATA  (** Cell values, merges, and formats. *)
+    | FORMULAS  (** Formula expressions and their computed results. *)
+    | VISUAL  (** A rendered image of the sheet. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Metadata describes the input spreadsheet content. Set this in [Part.spreadsheet_metadata] or [FunctionResponsePart.spreadsheet_metadata] when [inline_data] or [file_data] contains a spreadsheet to configure static spreadsheet preprocessing.
+
+@canonical Gcloud_vertexai_api.Spreadsheet_metadata *)
+module Spreadsheet_metadata : sig
+  type t = {
+    content_layers : Spreadsheet_metadata_content_layers_item.t list option;
+        (** Optional. Content layers to return. If empty, defaults to \[DATA, FORMULAS\] when SpreadsheetMetadata is set. *)
+    sheet_index : int option;
+        (** Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted. *)
+    visible_cells : string option;
+        (** Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?content_layers:Spreadsheet_metadata_content_layers_item.t list ->
+    ?sheet_index:int ->
+    ?visible_cells:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [contentLayers] member of {!Gcloud_vertexai_api.Function_response_video_metadata.t}.
+
+@canonical Gcloud_vertexai_api.Function_response_video_metadata_content_layers_item *)
+module Function_response_video_metadata_content_layers_item : sig
+  type t =
+    | CONTENT_LAYER_UNSPECIFIED  (** Default value. *)
+    | FRAMES  (** Extract video frames. *)
+    | AUDIO  (** Extract audio track. *)
+    | TRANSCRIPT  (** Extract audio transcript. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Metadata describes the input video content of a [FunctionResponsePart]. Set this in [FunctionResponsePart.video_metadata] when [inline_data] or [file_data] contains video to configure static video preprocessing.
+
+@canonical Gcloud_vertexai_api.Function_response_video_metadata *)
+module Function_response_video_metadata : sig
+  type t = {
+    content_layers :
+      Function_response_video_metadata_content_layers_item.t list option;
+        (** Optional. Content layers to return. If empty, defaults to \[FRAMES, AUDIO\]. *)
+    end_offset : Ptime.Span.t option;
+        (** Optional. The end offset of the video. *)
+    fps : float option;
+        (** Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0\]. *)
+    start_offset : Ptime.Span.t option;
+        (** Optional. The start offset of the video. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?content_layers:Function_response_video_metadata_content_layers_item.t list ->
+    ?end_offset:Ptime.Span.t ->
+    ?fps:float ->
+    ?start_offset:Ptime.Span.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** A datatype containing media that is part of a [FunctionResponse] message. A [FunctionResponsePart] consists of data which has an associated datatype. A [FunctionResponsePart] can only contain one of the accepted types in [FunctionResponsePart.data]. A [FunctionResponsePart] must have a fixed IANA MIME type identifying the type and subtype of the media if the [inline_data] field is filled with raw bytes.
 
 @canonical Gcloud_vertexai_api.Function_response_part *)
 module Function_response_part : sig
   type t = {
+    audio_metadata : Audio_metadata.t option;
+        (** Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inline_data or file_data. *)
+    document_metadata : Document_media_metadata.t option;
+        (** Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data. *)
     data : data option;
         (** At most one of [fileData], [inlineData] (group [data]): see {!type-data}. *)
+    media_processing : Function_response_part_media_processing.t option;
+        (** Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts ([inline_data] or [file_data] with a video MIME type). Non-video parts ignore this field. *)
+    media_resolution : Function_response_media_resolution.t option;
+        (** Optional. Media resolution for the input media. *)
+    spreadsheet_metadata : Spreadsheet_metadata.t option;
+        (** Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inline_data or file_data. *)
+    video_metadata : Function_response_video_metadata.t option;
+        (** Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data. *)
   }
 
   and data =
@@ -760,7 +991,16 @@ module Function_response_part : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?data:data -> unit -> t
+  val make :
+    ?audio_metadata:Audio_metadata.t ->
+    ?document_metadata:Document_media_metadata.t ->
+    ?data:data ->
+    ?media_processing:Function_response_part_media_processing.t ->
+    ?media_resolution:Function_response_media_resolution.t ->
+    ?spreadsheet_metadata:Spreadsheet_metadata.t ->
+    ?video_metadata:Function_response_video_metadata.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -817,6 +1057,29 @@ module Function_response : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts ([inline_data] or [file_data] with a video MIME type). Non-video parts ignore this field.
+
+@canonical Gcloud_vertexai_api.Part_media_processing *)
+module Part_media_processing : sig
+  type t =
+    | MEDIA_PROCESSING_UNSPECIFIED
+        (** Default value. The model uses its specific default processing strategy. *)
+    | STATIC
+        (** Fixed-rate frame extraction. The model extracts frames at a fixed rate and places all of them into the context. *)
+    | AGENTIC
+        (** Model-driven dynamic navigation. The model dynamically navigates the media. This is recommended for most use cases. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** The tokenization quality used for given media.
@@ -978,11 +1241,34 @@ module Part_tool_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [contentLayers] member of {!Gcloud_vertexai_api.Video_metadata.t}.
+
+@canonical Gcloud_vertexai_api.Video_metadata_content_layers_item *)
+module Video_metadata_content_layers_item : sig
+  type t =
+    | CONTENT_LAYER_UNSPECIFIED  (** Default value. *)
+    | FRAMES  (** Extract video frames. *)
+    | AUDIO  (** Extract audio track. *)
+    | TRANSCRIPT  (** Extract audio transcript. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Provides metadata for a video, including the start and end offsets for clipping and the frame rate.
 
 @canonical Gcloud_vertexai_api.Video_metadata *)
 module Video_metadata : sig
   type t = {
+    content_layers : Video_metadata_content_layers_item.t list option;
+        (** Optional. Content layers to return. If empty, defaults to \[FRAMES, AUDIO\]. *)
     end_offset : Ptime.Span.t option;
         (** Optional. The end offset of the video. *)
     fps : float;
@@ -995,6 +1281,7 @@ module Video_metadata : sig
   (** JSON codec. *)
 
   val make :
+    ?content_layers:Video_metadata_content_layers_item.t list ->
     ?end_offset:Ptime.Span.t ->
     ?fps:float ->
     ?start_offset:Ptime.Span.t ->
@@ -1008,14 +1295,22 @@ end
 @canonical Gcloud_vertexai_api.Part *)
 module Part : sig
   type t = {
+    audio_metadata : Audio_metadata.t option;
+        (** Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inline_data or file_data. *)
     audio_transcription : Audio_transcription.t option;
         (** Optional. Audio (input or output) transcription. This is only set when this [Part] contains audio data. *)
     data : data option;
         (** At most one of [codeExecutionResult], [executableCode], [fileData], [functionCall], [functionResponse], [inlineData], [text] (group [data]): see {!type-data}. *)
+    document_metadata : Document_media_metadata.t option;
+        (** Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data. *)
+    media_processing : Part_media_processing.t option;
+        (** Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts ([inline_data] or [file_data] with a video MIME type). Non-video parts ignore this field. *)
     media_resolution : Part_media_resolution.t option;
         (** per part media resolution. Media resolution for the input media. *)
     speech_metadata : Speech_metadata.t option;
         (** Optional. Turn-level metadata for speech generation (e.g. Daikon speaker/style). May be set alongside [text] to attach speaker and style information to a text part. *)
+    spreadsheet_metadata : Spreadsheet_metadata.t option;
+        (** Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inline_data or file_data. *)
     thought : bool;
         (** Optional. Indicates whether the [part] represents the model's thought process or reasoning. *)
     thought_signature : string;
@@ -1048,10 +1343,14 @@ module Part : sig
   (** JSON codec. *)
 
   val make :
+    ?audio_metadata:Audio_metadata.t ->
     ?audio_transcription:Audio_transcription.t ->
     ?data:data ->
+    ?document_metadata:Document_media_metadata.t ->
+    ?media_processing:Part_media_processing.t ->
     ?media_resolution:Part_media_resolution.t ->
     ?speech_metadata:Speech_metadata.t ->
+    ?spreadsheet_metadata:Spreadsheet_metadata.t ->
     ?thought:bool ->
     ?thought_signature:string ->
     ?tool_call:Part_tool_call.t ->
@@ -2154,345 +2453,4 @@ module Text_response_format_mime_type : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-end
-
-(** Configuration for text-specific output formatting.
-
-@canonical Gcloud_vertexai_api.Text_response_format *)
-module Text_response_format : sig
-  type t = {
-    mime_type : Text_response_format_mime_type.t option;
-        (** Optional. The IANA standard MIME type of the response. *)
-    schema : Jsont.json option;
-        (** Optional. The JSON schema that the output should conform to. Only applicable when mime_type is APPLICATION_JSON. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?mime_type:Text_response_format_mime_type.t ->
-    ?schema:Jsont.json ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The aspect ratio for the video output.
-
-@canonical Gcloud_vertexai_api.Video_response_format_aspect_ratio *)
-module Video_response_format_aspect_ratio : sig
-  type t =
-    | ASPECT_RATIO_UNSPECIFIED  (** Default value. This value is unused. *)
-    | ASPECT_RATIO_SIXTEEN_BY_NINE  (** 16:9 aspect ratio. *)
-    | ASPECT_RATIO_NINE_BY_SIXTEEN  (** 9:16 aspect ratio. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Optional. Delivery mode for the generated content.
-
-@canonical Gcloud_vertexai_api.Video_response_format_delivery *)
-module Video_response_format_delivery : sig
-  type t =
-    | DELIVERY_UNSPECIFIED  (** Default value. This value is unused. *)
-    | INLINE  (** Generated bytes are returned inline in the response. *)
-    | URI  (** Generated content is stored and a URI is returned. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Configuration for video-specific output formatting.
-
-@canonical Gcloud_vertexai_api.Video_response_format *)
-module Video_response_format : sig
-  type t = {
-    aspect_ratio : Video_response_format_aspect_ratio.t option;
-        (** The aspect ratio for the video output. *)
-    delivery : Video_response_format_delivery.t option;
-        (** Optional. Delivery mode for the generated content. *)
-    duration : Ptime.Span.t option;
-        (** Optional. The duration for the video output. *)
-    gcs_uri : string option;
-        (** Optional. The Google Cloud Storage URI to store the video output. Required for Vertex if delivery is URI. *)
-    resolution : string option;
-        (** Optional. The video output resolution. Supported values: "360p", "720p", "1080p", "4k". *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?aspect_ratio:Video_response_format_aspect_ratio.t ->
-    ?delivery:Video_response_format_delivery.t ->
-    ?duration:Ptime.Span.t ->
-    ?gcs_uri:string ->
-    ?resolution:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Configuration for the model to configure output formatting and delivery.
-
-@canonical Gcloud_vertexai_api.Response_format *)
-module Response_format : sig
-  type t = {
-    audio : Audio_response_format.t option;  (** Audio output format. *)
-    image : Image_response_format.t option;  (** Image output format. *)
-    text : Text_response_format.t option;  (** Text output format. *)
-    video : Video_response_format.t option;  (** Video output format. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?audio:Audio_response_format.t ->
-    ?image:Image_response_format.t ->
-    ?text:Text_response_format.t ->
-    ?video:Video_response_format.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [responseModalities] member of {!Gcloud_vertexai_api.Generation_config.t}.
-
-@canonical Gcloud_vertexai_api.Generation_config_response_modalities_item *)
-module Generation_config_response_modalities_item : sig
-  type t =
-    | MODALITY_UNSPECIFIED
-        (** Unspecified modality. Will be processed as text. *)
-    | TEXT  (** Text modality. *)
-    | IMAGE  (** Image modality. *)
-    | AUDIO  (** Audio modality. *)
-    | VIDEO  (** Video modality. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Optional. Data type of the schema field.
-
-@canonical Gcloud_vertexai_api.Schema_type *)
-module Schema_type : sig
-  type t =
-    | TYPE_UNSPECIFIED  (** Not specified, should not be used. *)
-    | STRING  (** OpenAPI string type *)
-    | NUMBER  (** OpenAPI number type *)
-    | INTEGER  (** OpenAPI integer type *)
-    | BOOLEAN  (** OpenAPI boolean type *)
-    | ARRAY  (** OpenAPI array type *)
-    | OBJECT  (** OpenAPI object type *)
-    | NULL  (** Null type *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Defines the schema of input and output data. This is a subset of the {{:https://spec.openapis.org/oas/v3.0.3#schema-object} OpenAPI 3.0 Schema Object}.
-
-@canonical Gcloud_vertexai_api.Schema *)
-module Schema : sig
-  type t = {
-    additional_properties : Jsont.json option;
-        (** Optional. If [type] is [OBJECT], specifies how to handle properties not defined in [properties]. If it is a boolean [false], no additional properties are allowed. If it is a schema, additional properties are allowed if they conform to the schema. *)
-    any_of : t list;
-        (** Optional. The instance must be valid against any (one or more) of the subschemas listed in [any_of]. *)
-    default : Jsont.json option;
-        (** Optional. Default value to use if the field is not specified. *)
-    defs : t Gcloud_runtime.String_map.t;
-        (** Optional. [defs] provides a map of schema definitions that can be reused by [ref] elsewhere in the schema. Only allowed at root level of the schema. *)
-    description : string;
-        (** Optional. Describes the data. The model uses this field to understand the purpose of the schema and how to use it. It is a best practice to provide a clear and descriptive explanation for the schema and its properties here, rather than in the prompt. Absent or null in a response: [""], as an empty value. *)
-    enum : string list;
-        (** Optional. Possible values of the field. This field can be used to restrict a value to a fixed set of values. To mark a field as an enum, set [format] to [enum] and provide the list of possible values in [enum]. For example: 1. To define directions: [{type:STRING, format:enum, enum:["EAST", "NORTH", "SOUTH", "WEST"]}] 2. To define apartment numbers: [{type:INTEGER, format:enum, enum:["101", "201", "301"]}] *)
-    example : Jsont.json option;
-        (** Optional. Example of an instance of this schema. *)
-    format : string;
-        (** Optional. The format of the data. For [NUMBER] type, format can be [float] or [double]. For [INTEGER] type, format can be [int32] or [int64]. For [STRING] type, format can be [email], [byte], [date], [date-time], [password], and other formats to further refine the data type. Absent or null in a response: [""], as an empty value. *)
-    items : t option;
-        (** Optional. If type is [ARRAY], [items] specifies the schema of elements in the array. *)
-    max_items : int64;
-        (** Optional. If type is [ARRAY], [max_items] specifies the maximum number of items in an array. *)
-    max_length : int64;
-        (** Optional. If type is [STRING], [max_length] specifies the maximum length of the string. *)
-    max_properties : int64;
-        (** Optional. If type is [OBJECT], [max_properties] specifies the maximum number of properties that can be provided. *)
-    maximum : float;
-        (** Optional. If type is [INTEGER] or [NUMBER], [maximum] specifies the maximum allowed value. *)
-    min_items : int64;
-        (** Optional. If type is [ARRAY], [min_items] specifies the minimum number of items in an array. *)
-    min_length : int64;
-        (** Optional. If type is [STRING], [min_length] specifies the minimum length of the string. *)
-    min_properties : int64;
-        (** Optional. If type is [OBJECT], [min_properties] specifies the minimum number of properties that can be provided. *)
-    minimum : float;
-        (** Optional. If type is [INTEGER] or [NUMBER], [minimum] specifies the minimum allowed value. *)
-    nullable : bool;
-        (** Optional. Indicates if the value of this field can be null. *)
-    pattern : string;
-        (** Optional. If type is [STRING], [pattern] specifies a regular expression that the string must match. Absent or null in a response: [""], as an empty value. *)
-    properties : t Gcloud_runtime.String_map.t;
-        (** Optional. If type is [OBJECT], [properties] is a map of property names to schema definitions for each property of the object. *)
-    property_ordering : string list;
-        (** Optional. Order of properties displayed or used where order matters. This is not a standard field in OpenAPI specification, but can be used to control the order of properties. *)
-    ref : string;
-        (** Optional. Allows referencing another schema definition to use in place of this schema. The value must be a valid reference to a schema in [defs]. For example, the following schema defines a reference to a schema node named "Pet": type: object properties: pet: ref: #/defs/Pet defs: Pet: type: object properties: name: type: string The value of the "pet" property is a reference to the schema node named "Pet". See details in https://json-schema.org/understanding-json-schema/structuring Absent or null in a response: [""], as an empty value. *)
-    required : string list;
-        (** Optional. If type is [OBJECT], [required] lists the names of properties that must be present. *)
-    title : string;
-        (** Optional. Title for the schema. Absent or null in a response: [""], as an empty value. *)
-    type_ : Schema_type.t;  (** Optional. Data type of the schema field. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?additional_properties:Jsont.json ->
-    ?any_of:t list ->
-    ?default:Jsont.json ->
-    ?defs:t Gcloud_runtime.String_map.t ->
-    ?description:string ->
-    ?enum:string list ->
-    ?example:Jsont.json ->
-    ?format:string ->
-    ?items:t ->
-    ?max_items:int64 ->
-    ?max_length:int64 ->
-    ?max_properties:int64 ->
-    ?maximum:float ->
-    ?min_items:int64 ->
-    ?min_length:int64 ->
-    ?min_properties:int64 ->
-    ?minimum:float ->
-    ?nullable:bool ->
-    ?pattern:string ->
-    ?properties:t Gcloud_runtime.String_map.t ->
-    ?property_ordering:string list ->
-    ?ref:string ->
-    ?required:string list ->
-    ?title:string ->
-    ?type_:Schema_type.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The model routing preference.
-
-@canonical Gcloud_vertexai_api.Generation_config_routing_config_auto_routing_mode_model_routing_preference *)
-module
-  Generation_config_routing_config_auto_routing_mode_model_routing_preference : sig
-  type t =
-    | UNKNOWN  (** Unspecified model routing preference. *)
-    | PRIORITIZE_QUALITY
-        (** The model will be selected to prioritize the quality of the response. *)
-    | BALANCED  (** The model will be selected to balance quality and cost. *)
-    | PRIORITIZE_COST
-        (** The model will be selected to prioritize the cost of the request. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The configuration for automated routing. When automated routing is specified, the routing will be determined by the pretrained routing model and customer provided model routing preference.
-
-@canonical Gcloud_vertexai_api.Generation_config_routing_config_auto_routing_mode *)
-module Generation_config_routing_config_auto_routing_mode : sig
-  type t = {
-    model_routing_preference :
-      Generation_config_routing_config_auto_routing_mode_model_routing_preference
-      .t
-      option;
-        (** The model routing preference. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?model_routing_preference:
-      Generation_config_routing_config_auto_routing_mode_model_routing_preference
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The configuration for manual routing. When manual routing is specified, the model will be selected based on the model name provided.
-
-@canonical Gcloud_vertexai_api.Generation_config_routing_config_manual_routing_mode *)
-module Generation_config_routing_config_manual_routing_mode : sig
-  type t = {
-    model_name : string option;
-        (** The name of the model to use. Only public LLM models are accepted. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?model_name:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The configuration for routing the request to a specific model. This can be used to control which model is used for the generation, either automatically or by specifying a model name.
-
-@canonical Gcloud_vertexai_api.Generation_config_routing_config *)
-module Generation_config_routing_config : sig
-  type t = {
-    routing_config : routing_config option;
-        (** At most one of [autoMode], [manualMode] (group [routing_config]): see {!type-routing_config}. *)
-  }
-
-  and routing_config =
-    | Auto_mode of Generation_config_routing_config_auto_routing_mode.t
-        (** [autoMode]: In this mode, the model is selected automatically based on the content of the request. *)
-    | Manual_mode of Generation_config_routing_config_manual_routing_mode.t
-        (** [manualMode]: In this mode, the model is specified manually. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?routing_config:routing_config -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end

@@ -216,12 +216,6 @@ module Cloud_sql_single_user_credentials = struct
     { instance_id; password; username }
 end
 
-module Empty = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Enable_managed_rotation_request = struct
   type t = {
     cloud_sql_single_user_credentials :
@@ -340,38 +334,6 @@ module Replication = struct
   let make ?replication () = { replication }
 end
 
-module Status = struct
-  type t = {
-    code : int;
-    details : Jsont.json Gcloud_runtime.String_map.t list;
-    message : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Status" (fun code details message ->
-        { code; details; message })
-    |> Jsont.Object.mem "code"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "details"
-         (Gcloud_runtime.lenient []
-            (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.details)
-    |> Jsont.Object.mem "message"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?(code = 0) ?(details = []) ?(message = "") () =
-    { code; details; message }
-end
-
 module Managed_rotation_status_state = struct
   type t = STATE_UNSPECIFIED | ACTIVE | INACTIVE | Other of string
 
@@ -393,12 +355,15 @@ module Managed_rotation_status_state = struct
 end
 
 module Managed_rotation_status = struct
-  type t = { error : Status.t option; state : Managed_rotation_status_state.t }
+  type t = {
+    error : Schemas_8d560a32.Status.t option;
+    state : Managed_rotation_status_state.t;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Managed_rotation_status" (fun error state ->
         { error; state })
-    |> Jsont.Object.mem "error" (Jsont.option Status.jsont)
+    |> Jsont.Object.mem "error" (Jsont.option Schemas_8d560a32.Status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "state"
@@ -477,6 +442,29 @@ module Secret_secret_type = struct
       Jsont.string
 end
 
+module Secret_state = struct
+  type t =
+    | STATE_UNSPECIFIED
+    | STATE_ACTIVE
+    | STATE_RESTORING
+    | Other of string
+
+  let of_string = function
+    | "STATE_UNSPECIFIED" -> STATE_UNSPECIFIED
+    | "STATE_ACTIVE" -> STATE_ACTIVE
+    | "STATE_RESTORING" -> STATE_RESTORING
+    | s -> Other s
+
+  let to_string = function
+    | STATE_UNSPECIFIED -> "STATE_UNSPECIFIED"
+    | STATE_ACTIVE -> "STATE_ACTIVE"
+    | STATE_RESTORING -> "STATE_RESTORING"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Secret_state" ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Topic = struct
   type t = { name : string }
 
@@ -505,6 +493,7 @@ module Secret = struct
     replication : Replication.t option;
     rotation : Rotation.t option;
     secret_type : Secret_secret_type.t;
+    state : Secret_state.t option;
     tags : string Gcloud_runtime.String_map.t;
     topics : Topic.t list;
     version_aliases : int64 Gcloud_runtime.String_map.t;
@@ -527,6 +516,7 @@ module Secret = struct
         replication
         rotation
         secret_type
+        state
         tags
         topics
         ttl
@@ -550,6 +540,7 @@ module Secret = struct
           replication;
           rotation;
           secret_type;
+          state;
           tags;
           topics;
           version_aliases;
@@ -608,6 +599,9 @@ module Secret = struct
          ~dec_absent:Secret_secret_type.SECRET_TYPE_UNSPECIFIED
          ~enc_omit:(fun v -> v = Secret_secret_type.SECRET_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.secret_type)
+    |> Jsont.Object.mem "state" (Jsont.option Secret_state.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "tags"
          (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
             (Jsont.Object.as_string_map Jsont.string))
@@ -641,7 +635,7 @@ module Secret = struct
       ?customer_managed_encryption ?(etag = "") ?expiration
       ?(labels = Gcloud_runtime.String_map.empty) ?(name = "") ?policy_member
       ?replication ?rotation
-      ?(secret_type = Secret_secret_type.SECRET_TYPE_UNSPECIFIED)
+      ?(secret_type = Secret_secret_type.SECRET_TYPE_UNSPECIFIED) ?state
       ?(tags = Gcloud_runtime.String_map.empty) ?(topics = [])
       ?(version_aliases = Gcloud_runtime.String_map.empty) ?version_destroy_ttl
       () =
@@ -657,6 +651,7 @@ module Secret = struct
       replication;
       rotation;
       secret_type;
+      state;
       tags;
       topics;
       version_aliases;

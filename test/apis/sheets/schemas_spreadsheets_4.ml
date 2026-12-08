@@ -804,6 +804,48 @@ module Grid_data = struct
     { column_metadata; row_data; row_metadata; start_column; start_row }
 end
 
+module Drawing = struct
+  type t = {
+    drawing_id : int option;
+    position : Schemas_spreadsheets.Embedded_object_position.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Drawing" (fun drawing_id position ->
+        { drawing_id; position })
+    |> Jsont.Object.mem "drawingId" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.drawing_id)
+    |> Jsont.Object.mem "position"
+         (Jsont.option Schemas_spreadsheets.Embedded_object_position.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.position)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?drawing_id ?position () = { drawing_id; position }
+end
+
+module Embedded_image = struct
+  type t = {
+    embedded_image_id : int option;
+    position : Schemas_spreadsheets.Embedded_object_position.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Embedded_image" (fun embedded_image_id position ->
+        { embedded_image_id; position })
+    |> Jsont.Object.mem "embeddedImageId" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.embedded_image_id)
+    |> Jsont.Object.mem "position"
+         (Jsont.option Schemas_spreadsheets.Embedded_object_position.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.position)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?embedded_image_id ?position () = { embedded_image_id; position }
+end
+
 module Sheet = struct
   type t = {
     banded_ranges : Schemas_spreadsheets.Banded_range.t list option;
@@ -816,6 +858,8 @@ module Sheet = struct
     data : Grid_data.t list option;
     developer_metadata :
       Schemas_spreadsheets_3.Developer_metadata.t list option;
+    drawings : Drawing.t list option;
+    embedded_images : Embedded_image.t list option;
     filter_views : Schemas_spreadsheets_2.Filter_view.t list option;
     merges : Schemas_spreadsheets.Grid_range.t list option;
     properties : Schemas_spreadsheets_2.Sheet_properties.t option;
@@ -836,6 +880,8 @@ module Sheet = struct
         conditional_formats
         data
         developer_metadata
+        drawings
+        embedded_images
         filter_views
         merges
         properties
@@ -853,6 +899,8 @@ module Sheet = struct
           conditional_formats;
           data;
           developer_metadata;
+          drawings;
+          embedded_images;
           filter_views;
           merges;
           properties;
@@ -896,6 +944,14 @@ module Sheet = struct
             (Jsont.list Schemas_spreadsheets_3.Developer_metadata.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.developer_metadata)
+    |> Jsont.Object.mem "drawings"
+         (Jsont.option (Jsont.list Drawing.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.drawings)
+    |> Jsont.Object.mem "embeddedImages"
+         (Jsont.option (Jsont.list Embedded_image.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.embedded_images)
     |> Jsont.Object.mem "filterViews"
          (Jsont.option (Jsont.list Schemas_spreadsheets_2.Filter_view.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -929,8 +985,9 @@ module Sheet = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?banded_ranges ?basic_filter ?charts ?column_groups ?comment_anchors
-      ?conditional_formats ?data ?developer_metadata ?filter_views ?merges
-      ?properties ?protected_ranges ?row_groups ?slicers ?tables () =
+      ?conditional_formats ?data ?developer_metadata ?drawings ?embedded_images
+      ?filter_views ?merges ?properties ?protected_ranges ?row_groups ?slicers
+      ?tables () =
     {
       banded_ranges;
       basic_filter;
@@ -940,6 +997,8 @@ module Sheet = struct
       conditional_formats;
       data;
       developer_metadata;
+      drawings;
+      embedded_images;
       filter_views;
       merges;
       properties;

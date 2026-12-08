@@ -253,6 +253,6 @@
   "version_module": true,
   "x-gcloud-gen": {
     "comment": "Pruned by gcloud-gen --methods: the methods of a methods file, those its operations are polled with, and the schemas they reach. gcloud-gen generates them from this document as from the whole one, their types named as there.",
-    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/57da9a3e09644814cb844f249f00235f18af2c71/discoveries/cloudresourcemanager.v3.json"
+    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/7b6ed4b7751689c2a324d73787362611215c884d/discoveries/cloudresourcemanager.v3.json"
   }
 }

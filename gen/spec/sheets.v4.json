@@ -436,7 +436,7 @@
       }
     }
   },
-  "revision": "20261109",
+  "revision": "20261202",
   "rootUrl": "https://sheets.googleapis.com/",
   "schemas": {
     "AddBandingRequest": {
@@ -3680,6 +3680,22 @@
       },
       "type": "object"
     },
+    "Drawing": {
+      "description": "A drawing in a sheet.",
+      "id": "Drawing",
+      "properties": {
+        "drawingId": {
+          "description": "The ID of the drawing.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "position": {
+          "$ref": "EmbeddedObjectPosition",
+          "description": "The position of the drawing. Note that drawing can be positioned only on existing sheet. Also, width and height of drawing can be automatically adjusted to keep it within permitted limits."
+        }
+      },
+      "type": "object"
+    },
     "DuplicateFilterViewRequest": {
       "description": "Duplicates a particular filter view.",
       "id": "DuplicateFilterViewRequest",
@@ -3785,6 +3801,22 @@
         "spec": {
           "$ref": "ChartSpec",
           "description": "The specification of the chart."
+        }
+      },
+      "type": "object"
+    },
+    "EmbeddedImage": {
+      "description": "An image embedded in a sheet. Embedded images appear over the sheet's grid.",
+      "id": "EmbeddedImage",
+      "properties": {
+        "embeddedImageId": {
+          "description": "The ID of the embedded image.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "position": {
+          "$ref": "EmbeddedObjectPosition",
+          "description": "The position of the embedded image."
         }
       },
       "type": "object"
@@ -3914,7 +3946,7 @@
         },
         "visibleBackgroundColorStyle": {
           "$ref": "ColorStyle",
-          "description": "The background fill color to filter by; only cells with this fill color are shown. This field is mutually exclusive with visible_foreground_color, and must be set to an RGB-type color. If visible_background_color is also set, this field takes precedence."
+          "description": "The background fill color to filter by; only cells with this fill color are shown. This field is mutually exclusive with visible_foreground_color, and must be set to an RGB-type color. If visible_background_color is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before setting based on SpreadsheetTheme."
         },
         "visibleForegroundColor": {
           "$ref": "Color",
@@ -3923,7 +3955,7 @@
         },
         "visibleForegroundColorStyle": {
           "$ref": "ColorStyle",
-          "description": "The foreground color to filter by; only cells with this foreground color are shown. This field is mutually exclusive with visible_background_color, and must be set to an RGB-type color. If visible_foreground_color is also set, this field takes precedence."
+          "description": "The foreground color to filter by; only cells with this foreground color are shown. This field is mutually exclusive with visible_background_color, and must be set to an RGB-type color. If visible_foreground_color is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before setting based on SpreadsheetTheme."
         }
       },
       "type": "object"
@@ -6122,6 +6154,20 @@
           },
           "type": "array"
         },
+        "drawings": {
+          "description": "The drawings on this sheet. This field is read-only.",
+          "items": {
+            "$ref": "Drawing"
+          },
+          "type": "array"
+        },
+        "embeddedImages": {
+          "description": "The embedded images on this sheet. This field is read-only.",
+          "items": {
+            "$ref": "EmbeddedImage"
+          },
+          "type": "array"
+        },
         "filterViews": {
           "description": "The filter views in this sheet.",
           "items": {
@@ -6340,7 +6386,7 @@
         },
         "backgroundColorStyle": {
           "$ref": "ColorStyle",
-          "description": "The background fill color to sort by; cells with this fill color are sorted to the top. Mutually exclusive with foreground_color, and must be an RGB-type color. If background_color is also set, this field takes precedence."
+          "description": "The background fill color to sort by; cells with this fill color are sorted to the top. Mutually exclusive with foreground_color, and must be an RGB-type color. If background_color is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before setting based on SpreadsheetTheme."
         },
         "dataSourceColumnReference": {
           "$ref": "DataSourceColumnReference",
@@ -6358,7 +6404,7 @@
         },
         "foregroundColorStyle": {
           "$ref": "ColorStyle",
-          "description": "The foreground color to sort by; cells with this foreground color are sorted to the top. Mutually exclusive with background_color, and must be an RGB-type color. If foreground_color is also set, this field takes precedence."
+          "description": "The foreground color to sort by; cells with this foreground color are sorted to the top. Mutually exclusive with background_color, and must be an RGB-type color. If foreground_color is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before setting based on SpreadsheetTheme."
         },
         "sortOrder": {
           "description": "The order data should be sorted.",
@@ -7679,6 +7725,6 @@
   "version_module": true,
   "x-gcloud-gen": {
     "comment": "Pruned by gcloud-gen --methods: the methods of a methods file, those its operations are polled with, and the schemas they reach. gcloud-gen generates them from this document as from the whole one, their types named as there.",
-    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/57da9a3e09644814cb844f249f00235f18af2c71/discoveries/sheets.v4.json"
+    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/7b6ed4b7751689c2a324d73787362611215c884d/discoveries/sheets.v4.json"
   }
 }

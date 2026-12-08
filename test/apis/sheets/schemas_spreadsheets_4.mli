@@ -578,6 +578,48 @@ module Grid_data : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** A drawing in a sheet.
+
+@canonical Gcloud_sheets_v4.Drawing *)
+module Drawing : sig
+  type t = {
+    drawing_id : int option;  (** The ID of the drawing. *)
+    position : Schemas_spreadsheets.Embedded_object_position.t option;
+        (** The position of the drawing. Note that drawing can be positioned only on existing sheet. Also, width and height of drawing can be automatically adjusted to keep it within permitted limits. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?drawing_id:int ->
+    ?position:Schemas_spreadsheets.Embedded_object_position.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An image embedded in a sheet. Embedded images appear over the sheet's grid.
+
+@canonical Gcloud_sheets_v4.Embedded_image *)
+module Embedded_image : sig
+  type t = {
+    embedded_image_id : int option;  (** The ID of the embedded image. *)
+    position : Schemas_spreadsheets.Embedded_object_position.t option;
+        (** The position of the embedded image. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?embedded_image_id:int ->
+    ?position:Schemas_spreadsheets.Embedded_object_position.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** A sheet in a spreadsheet.
 
 @canonical Gcloud_sheets_v4.Sheet *)
@@ -601,6 +643,10 @@ module Sheet : sig
     developer_metadata :
       Schemas_spreadsheets_3.Developer_metadata.t list option;
         (** The developer metadata associated with a sheet. *)
+    drawings : Drawing.t list option;
+        (** The drawings on this sheet. This field is read-only. *)
+    embedded_images : Embedded_image.t list option;
+        (** The embedded images on this sheet. This field is read-only. *)
     filter_views : Schemas_spreadsheets_2.Filter_view.t list option;
         (** The filter views in this sheet. *)
     merges : Schemas_spreadsheets.Grid_range.t list option;
@@ -629,6 +675,8 @@ module Sheet : sig
     ?conditional_formats:Schemas_spreadsheets_2.Conditional_format_rule.t list ->
     ?data:Grid_data.t list ->
     ?developer_metadata:Schemas_spreadsheets_3.Developer_metadata.t list ->
+    ?drawings:Drawing.t list ->
+    ?embedded_images:Embedded_image.t list ->
     ?filter_views:Schemas_spreadsheets_2.Filter_view.t list ->
     ?merges:Schemas_spreadsheets.Grid_range.t list ->
     ?properties:Schemas_spreadsheets_2.Sheet_properties.t ->

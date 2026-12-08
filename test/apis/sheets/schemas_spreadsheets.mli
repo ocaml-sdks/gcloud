@@ -1582,13 +1582,13 @@ module Filter_criteria : sig
 
 {b Deprecated.} *)
     visible_background_color_style : Color_style.t option;
-        (** The background fill color to filter by; only cells with this fill color are shown. This field is mutually exclusive with visible_foreground_color, and must be set to an RGB-type color. If visible_background_color is also set, this field takes precedence. *)
+        (** The background fill color to filter by; only cells with this fill color are shown. This field is mutually exclusive with visible_foreground_color, and must be set to an RGB-type color. If visible_background_color is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before setting based on SpreadsheetTheme. *)
     visible_foreground_color : Color.t option;
         (** The foreground color to filter by; only cells with this foreground color are shown. Mutually exclusive with visible_background_color. Deprecated: Use visible_foreground_color_style.
 
 {b Deprecated.} *)
     visible_foreground_color_style : Color_style.t option;
-        (** The foreground color to filter by; only cells with this foreground color are shown. This field is mutually exclusive with visible_background_color, and must be set to an RGB-type color. If visible_foreground_color is also set, this field takes precedence. *)
+        (** The foreground color to filter by; only cells with this foreground color are shown. This field is mutually exclusive with visible_background_color, and must be set to an RGB-type color. If visible_foreground_color is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before setting based on SpreadsheetTheme. *)
   }
 
   val jsont : t Jsont.t
@@ -2073,7 +2073,7 @@ module Sort_spec : sig
 
 {b Deprecated.} *)
     background_color_style : Color_style.t option;
-        (** The background fill color to sort by; cells with this fill color are sorted to the top. Mutually exclusive with foreground_color, and must be an RGB-type color. If background_color is also set, this field takes precedence. *)
+        (** The background fill color to sort by; cells with this fill color are sorted to the top. Mutually exclusive with foreground_color, and must be an RGB-type color. If background_color is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before setting based on SpreadsheetTheme. *)
     data_source_column_reference : Data_source_column_reference.t option;
         (** Reference to a data source column. *)
     dimension_index : int option;
@@ -2083,7 +2083,7 @@ module Sort_spec : sig
 
 {b Deprecated.} *)
     foreground_color_style : Color_style.t option;
-        (** The foreground color to sort by; cells with this foreground color are sorted to the top. Mutually exclusive with background_color, and must be an RGB-type color. If foreground_color is also set, this field takes precedence. *)
+        (** The foreground color to sort by; cells with this foreground color are sorted to the top. Mutually exclusive with background_color, and must be an RGB-type color. If foreground_color is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before setting based on SpreadsheetTheme. *)
     sort_order : Sort_spec_sort_order.t option;
         (** The order data should be sorted. *)
   }

@@ -14,6 +14,9 @@
         "https://www.googleapis.com/auth/discoveryengine.assist.readwrite": {
           "description": "View your Agentspace chat history, including uploaded files and generated reports and visualizations, and interact with the Agentspace assistant on your behalf. Also view the artifacts you access through NotebookLM Enterprise."
         },
+        "https://www.googleapis.com/auth/discoveryengine.readwrite": {
+          "description": "View, edit, create, and delete all your data associated with any Discovery Engine API product, such as Agentspace, Vertex AI Search, or NotebookLM Enterprise, including both end user data and administration or configuration data."
+        },
         "https://www.googleapis.com/auth/discoveryengine.serving.readwrite": {
           "description": "Interact with Discovery Engine API products, such as Agentspace, Vertex AI Search, or NotebookLM Enterprise, on your behalf. It will also allow the app to view all data that you have access to when you use or interact with a Discovery Engine API product."
         }
@@ -784,7 +787,7 @@
       }
     }
   },
-  "revision": "20261114",
+  "revision": "20261201",
   "rootUrl": "https://aiplatform.googleapis.com/",
   "schemas": {
     "GoogleCloudAiplatformV1ApiAuth": {
@@ -808,6 +811,23 @@
         },
         "apiKeyString": {
           "description": "The API key string. Either this or `api_key_secret_version` must be set.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudAiplatformV1AudioMetadata": {
+      "description": "Metadata describes the input audio content. Set this in `Part.audio_metadata` or `FunctionResponsePart.audio_metadata` when `inline_data` or `file_data` contains audio to configure static audio preprocessing.",
+      "id": "GoogleCloudAiplatformV1AudioMetadata",
+      "properties": {
+        "endOffset": {
+          "description": "Optional. The end offset of the audio, relative to the start of the audio stream.",
+          "format": "google-duration",
+          "type": "string"
+        },
+        "startOffset": {
+          "description": "Optional. The start offset of the audio, relative to the start of the audio stream.",
+          "format": "google-duration",
           "type": "string"
         }
       },
@@ -1546,6 +1566,40 @@
       },
       "type": "object"
     },
+    "GoogleCloudAiplatformV1DocumentMediaMetadata": {
+      "description": "Metadata describes the input document content. Set this in `Part.document_metadata` or `FunctionResponsePart.document_metadata` when `inline_data` or `file_data` contains a document to configure static document preprocessing.",
+      "id": "GoogleCloudAiplatformV1DocumentMediaMetadata",
+      "properties": {
+        "contentLayers": {
+          "description": "Optional. Content layers to return. If empty, defaults to [PAGE_IMAGE] when DocumentMediaMetadata is set. When DocumentMediaMetadata is not set, default document processing is used (for example, page images for PDFs).",
+          "items": {
+            "enum": [
+              "CONTENT_LAYER_UNSPECIFIED",
+              "PAGE_IMAGE",
+              "PAGE_TEXT"
+            ],
+            "enumDescriptions": [
+              "Default value.",
+              "Rendered page images.",
+              "Extracted page text."
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "endPage": {
+          "description": "Optional. 1-indexed inclusive end page.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "startPage": {
+          "description": "Optional. 1-indexed inclusive start page.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudAiplatformV1DynamicRetrievalConfig": {
       "description": "Describes the options to customize dynamic retrieval.",
       "id": "GoogleCloudAiplatformV1DynamicRetrievalConfig",
@@ -2085,10 +2139,43 @@
       },
       "type": "object"
     },
+    "GoogleCloudAiplatformV1FunctionResponseMediaResolution": {
+      "description": "Media resolution for the input media of a `FunctionResponsePart`.",
+      "id": "GoogleCloudAiplatformV1FunctionResponseMediaResolution",
+      "properties": {
+        "level": {
+          "description": "The tokenization quality used for given media.",
+          "enum": [
+            "MEDIA_RESOLUTION_UNSPECIFIED",
+            "MEDIA_RESOLUTION_LOW",
+            "MEDIA_RESOLUTION_MEDIUM",
+            "MEDIA_RESOLUTION_HIGH",
+            "MEDIA_RESOLUTION_ULTRA_HIGH"
+          ],
+          "enumDescriptions": [
+            "Media resolution has not been set.",
+            "Media resolution set to low.",
+            "Media resolution set to medium.",
+            "Media resolution set to high.",
+            "Media resolution set to ultra high. This is for image only."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudAiplatformV1FunctionResponsePart": {
       "description": "A datatype containing media that is part of a `FunctionResponse` message. A `FunctionResponsePart` consists of data which has an associated datatype. A `FunctionResponsePart` can only contain one of the accepted types in `FunctionResponsePart.data`. A `FunctionResponsePart` must have a fixed IANA MIME type identifying the type and subtype of the media if the `inline_data` field is filled with raw bytes.",
       "id": "GoogleCloudAiplatformV1FunctionResponsePart",
       "properties": {
+        "audioMetadata": {
+          "$ref": "GoogleCloudAiplatformV1AudioMetadata",
+          "description": "Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inline_data or file_data."
+        },
+        "documentMetadata": {
+          "$ref": "GoogleCloudAiplatformV1DocumentMediaMetadata",
+          "description": "Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data."
+        },
         "fileData": {
           "$ref": "GoogleCloudAiplatformV1FunctionResponseFileData",
           "description": "URI based data."
@@ -2096,6 +2183,73 @@
         "inlineData": {
           "$ref": "GoogleCloudAiplatformV1FunctionResponseBlob",
           "description": "Inline media bytes."
+        },
+        "mediaProcessing": {
+          "description": "Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts (`inline_data` or `file_data` with a video MIME type). Non-video parts ignore this field.",
+          "enum": [
+            "MEDIA_PROCESSING_UNSPECIFIED",
+            "STATIC",
+            "AGENTIC"
+          ],
+          "enumDescriptions": [
+            "Default value. The model uses its specific default processing strategy.",
+            "Fixed-rate frame extraction. The model extracts frames at a fixed rate and places all of them into the context.",
+            "Model-driven dynamic navigation. The model dynamically navigates the media. This is recommended for most use cases."
+          ],
+          "type": "string"
+        },
+        "mediaResolution": {
+          "$ref": "GoogleCloudAiplatformV1FunctionResponseMediaResolution",
+          "description": "Optional. Media resolution for the input media."
+        },
+        "spreadsheetMetadata": {
+          "$ref": "GoogleCloudAiplatformV1SpreadsheetMetadata",
+          "description": "Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inline_data or file_data."
+        },
+        "videoMetadata": {
+          "$ref": "GoogleCloudAiplatformV1FunctionResponseVideoMetadata",
+          "description": "Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data."
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudAiplatformV1FunctionResponseVideoMetadata": {
+      "description": "Metadata describes the input video content of a `FunctionResponsePart`. Set this in `FunctionResponsePart.video_metadata` when `inline_data` or `file_data` contains video to configure static video preprocessing.",
+      "id": "GoogleCloudAiplatformV1FunctionResponseVideoMetadata",
+      "properties": {
+        "contentLayers": {
+          "description": "Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].",
+          "items": {
+            "enum": [
+              "CONTENT_LAYER_UNSPECIFIED",
+              "FRAMES",
+              "AUDIO",
+              "TRANSCRIPT"
+            ],
+            "enumDescriptions": [
+              "Default value.",
+              "Extract video frames.",
+              "Extract audio track.",
+              "Extract audio transcript."
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "endOffset": {
+          "description": "Optional. The end offset of the video.",
+          "format": "google-duration",
+          "type": "string"
+        },
+        "fps": {
+          "description": "Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0].",
+          "format": "double",
+          "type": "number"
+        },
+        "startOffset": {
+          "description": "Optional. The start offset of the video.",
+          "format": "google-duration",
+          "type": "string"
         }
       },
       "type": "object"
@@ -3402,6 +3556,10 @@
       "description": "A datatype containing media that is part of a multi-part Content message. A `Part` consists of data which has an associated datatype. A `Part` must contain one of the accepted types in `Part.data`. For media types that are not text, `Part` must have a fixed IANA MIME type identifying the type and subtype of the media if `inline_data` or `file_data` field is filled with raw bytes.",
       "id": "GoogleCloudAiplatformV1Part",
       "properties": {
+        "audioMetadata": {
+          "$ref": "GoogleCloudAiplatformV1AudioMetadata",
+          "description": "Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inline_data or file_data."
+        },
         "audioTranscription": {
           "$ref": "GoogleCloudAiplatformV1AudioTranscription",
           "description": "Optional. Audio (input or output) transcription. This is only set when this `Part` contains audio data."
@@ -3409,6 +3567,10 @@
         "codeExecutionResult": {
           "$ref": "GoogleCloudAiplatformV1CodeExecutionResult",
           "description": "Optional. The result of executing the ExecutableCode."
+        },
+        "documentMetadata": {
+          "$ref": "GoogleCloudAiplatformV1DocumentMediaMetadata",
+          "description": "Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data."
         },
         "executableCode": {
           "$ref": "GoogleCloudAiplatformV1ExecutableCode",
@@ -3430,6 +3592,20 @@
           "$ref": "GoogleCloudAiplatformV1Blob",
           "description": "Optional. The inline data content of the part. This can be used to include images, audio, or video in a request."
         },
+        "mediaProcessing": {
+          "description": "Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts (`inline_data` or `file_data` with a video MIME type). Non-video parts ignore this field.",
+          "enum": [
+            "MEDIA_PROCESSING_UNSPECIFIED",
+            "STATIC",
+            "AGENTIC"
+          ],
+          "enumDescriptions": [
+            "Default value. The model uses its specific default processing strategy.",
+            "Fixed-rate frame extraction. The model extracts frames at a fixed rate and places all of them into the context.",
+            "Model-driven dynamic navigation. The model dynamically navigates the media. This is recommended for most use cases."
+          ],
+          "type": "string"
+        },
         "mediaResolution": {
           "$ref": "GoogleCloudAiplatformV1PartMediaResolution",
           "description": "per part media resolution. Media resolution for the input media."
@@ -3437,6 +3613,10 @@
         "speechMetadata": {
           "$ref": "GoogleCloudAiplatformV1SpeechMetadata",
           "description": "Optional. Turn-level metadata for speech generation (e.g. Daikon speaker/style). May be set alongside `text` to attach speaker and style information to a text part."
+        },
+        "spreadsheetMetadata": {
+          "$ref": "GoogleCloudAiplatformV1SpreadsheetMetadata",
+          "description": "Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inline_data or file_data."
         },
         "text": {
           "description": "Optional. The text content of the part. When sent from the VSCode Gemini Code Assist extension, references to @mentioned items will be converted to markdown boldface text. For example `@my-repo` will be converted to and sent as `**my-repo**` by the IDE agent.",
@@ -4942,6 +5122,41 @@
       },
       "type": "object"
     },
+    "GoogleCloudAiplatformV1SpreadsheetMetadata": {
+      "description": "Metadata describes the input spreadsheet content. Set this in `Part.spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when `inline_data` or `file_data` contains a spreadsheet to configure static spreadsheet preprocessing.",
+      "id": "GoogleCloudAiplatformV1SpreadsheetMetadata",
+      "properties": {
+        "contentLayers": {
+          "description": "Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS] when SpreadsheetMetadata is set.",
+          "items": {
+            "enum": [
+              "CONTENT_LAYER_UNSPECIFIED",
+              "DATA",
+              "FORMULAS",
+              "VISUAL"
+            ],
+            "enumDescriptions": [
+              "Default value.",
+              "Cell values, merges, and formats.",
+              "Formula expressions and their computed results.",
+              "A rendered image of the sheet."
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sheetIndex": {
+          "description": "Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "visibleCells": {
+          "description": "Optional. The range of cells to extract, in A1 notation (e.g. \"A1:D10\"). If not set, the full occupied area of the sheet is used.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudAiplatformV1TextResponseFormat": {
       "description": "Configuration for text-specific output formatting.",
       "id": "GoogleCloudAiplatformV1TextResponseFormat",
@@ -5501,6 +5716,25 @@
       "description": "Provides metadata for a video, including the start and end offsets for clipping and the frame rate.",
       "id": "GoogleCloudAiplatformV1VideoMetadata",
       "properties": {
+        "contentLayers": {
+          "description": "Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].",
+          "items": {
+            "enum": [
+              "CONTENT_LAYER_UNSPECIFIED",
+              "FRAMES",
+              "AUDIO",
+              "TRANSCRIPT"
+            ],
+            "enumDescriptions": [
+              "Default value.",
+              "Extract video frames.",
+              "Extract audio track.",
+              "Extract audio transcript."
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
         "endOffset": {
           "description": "Optional. The end offset of the video.",
           "format": "google-duration",
@@ -5632,6 +5866,6 @@
   "version_module": true,
   "x-gcloud-gen": {
     "comment": "Pruned by gcloud-gen --methods: the methods of a methods file, those its operations are polled with, and the schemas they reach. gcloud-gen generates them from this document as from the whole one, their types named as there.",
-    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/57da9a3e09644814cb844f249f00235f18af2c71/discoveries/aiplatform.v1.json"
+    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/7b6ed4b7751689c2a324d73787362611215c884d/discoveries/aiplatform.v1.json"
   }
 }

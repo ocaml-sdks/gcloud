@@ -37,6 +37,28 @@ module Api_auth = struct
   let make ?api_key_config () = { api_key_config }
 end
 
+module Audio_metadata = struct
+  type t = {
+    end_offset : Ptime.Span.t option;
+    start_offset : Ptime.Span.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Audio_metadata" (fun end_offset start_offset ->
+        { end_offset; start_offset })
+    |> Jsont.Object.mem "endOffset"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_offset)
+    |> Jsont.Object.mem "startOffset"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_offset)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?end_offset ?start_offset () = { end_offset; start_offset }
+end
+
 module Audio_response_format_delivery = struct
   type t = DELIVERY_UNSPECIFIED | INLINE | URI | Other of string
 
@@ -708,6 +730,58 @@ module Code_execution_result = struct
     { id; outcome; output }
 end
 
+module Document_media_metadata_content_layers_item = struct
+  type t =
+    | CONTENT_LAYER_UNSPECIFIED
+    | PAGE_IMAGE
+    | PAGE_TEXT
+    | Other of string
+
+  let of_string = function
+    | "CONTENT_LAYER_UNSPECIFIED" -> CONTENT_LAYER_UNSPECIFIED
+    | "PAGE_IMAGE" -> PAGE_IMAGE
+    | "PAGE_TEXT" -> PAGE_TEXT
+    | s -> Other s
+
+  let to_string = function
+    | CONTENT_LAYER_UNSPECIFIED -> "CONTENT_LAYER_UNSPECIFIED"
+    | PAGE_IMAGE -> "PAGE_IMAGE"
+    | PAGE_TEXT -> "PAGE_TEXT"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Document_media_metadata_content_layers_item" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Document_media_metadata = struct
+  type t = {
+    content_layers : Document_media_metadata_content_layers_item.t list option;
+    end_page : int option;
+    start_page : int option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Document_media_metadata"
+      (fun content_layers end_page start_page ->
+        { content_layers; end_page; start_page })
+    |> Jsont.Object.mem "contentLayers"
+         (Jsont.option
+            (Jsont.list Document_media_metadata_content_layers_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content_layers)
+    |> Jsont.Object.mem "endPage" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_page)
+    |> Jsont.Object.mem "startPage" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_page)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content_layers ?end_page ?start_page () =
+    { content_layers; end_page; start_page }
+end
+
 module Executable_code_language = struct
   type t = LANGUAGE_UNSPECIFIED | PYTHON | Other of string
 
@@ -960,8 +1034,199 @@ module Function_response_blob = struct
     { data; display_name; mime_type }
 end
 
+module Function_response_part_media_processing = struct
+  type t = MEDIA_PROCESSING_UNSPECIFIED | STATIC | AGENTIC | Other of string
+
+  let of_string = function
+    | "MEDIA_PROCESSING_UNSPECIFIED" -> MEDIA_PROCESSING_UNSPECIFIED
+    | "STATIC" -> STATIC
+    | "AGENTIC" -> AGENTIC
+    | s -> Other s
+
+  let to_string = function
+    | MEDIA_PROCESSING_UNSPECIFIED -> "MEDIA_PROCESSING_UNSPECIFIED"
+    | STATIC -> "STATIC"
+    | AGENTIC -> "AGENTIC"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Function_response_part_media_processing" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Function_response_media_resolution_level = struct
+  type t =
+    | MEDIA_RESOLUTION_UNSPECIFIED
+    | MEDIA_RESOLUTION_LOW
+    | MEDIA_RESOLUTION_MEDIUM
+    | MEDIA_RESOLUTION_HIGH
+    | MEDIA_RESOLUTION_ULTRA_HIGH
+    | Other of string
+
+  let of_string = function
+    | "MEDIA_RESOLUTION_UNSPECIFIED" -> MEDIA_RESOLUTION_UNSPECIFIED
+    | "MEDIA_RESOLUTION_LOW" -> MEDIA_RESOLUTION_LOW
+    | "MEDIA_RESOLUTION_MEDIUM" -> MEDIA_RESOLUTION_MEDIUM
+    | "MEDIA_RESOLUTION_HIGH" -> MEDIA_RESOLUTION_HIGH
+    | "MEDIA_RESOLUTION_ULTRA_HIGH" -> MEDIA_RESOLUTION_ULTRA_HIGH
+    | s -> Other s
+
+  let to_string = function
+    | MEDIA_RESOLUTION_UNSPECIFIED -> "MEDIA_RESOLUTION_UNSPECIFIED"
+    | MEDIA_RESOLUTION_LOW -> "MEDIA_RESOLUTION_LOW"
+    | MEDIA_RESOLUTION_MEDIUM -> "MEDIA_RESOLUTION_MEDIUM"
+    | MEDIA_RESOLUTION_HIGH -> "MEDIA_RESOLUTION_HIGH"
+    | MEDIA_RESOLUTION_ULTRA_HIGH -> "MEDIA_RESOLUTION_ULTRA_HIGH"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Function_response_media_resolution_level" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Function_response_media_resolution = struct
+  type t = { level : Function_response_media_resolution_level.t option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Function_response_media_resolution" (fun level ->
+        { level })
+    |> Jsont.Object.mem "level"
+         (Jsont.option Function_response_media_resolution_level.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.level)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?level () = { level }
+end
+
+module Spreadsheet_metadata_content_layers_item = struct
+  type t =
+    | CONTENT_LAYER_UNSPECIFIED
+    | DATA
+    | FORMULAS
+    | VISUAL
+    | Other of string
+
+  let of_string = function
+    | "CONTENT_LAYER_UNSPECIFIED" -> CONTENT_LAYER_UNSPECIFIED
+    | "DATA" -> DATA
+    | "FORMULAS" -> FORMULAS
+    | "VISUAL" -> VISUAL
+    | s -> Other s
+
+  let to_string = function
+    | CONTENT_LAYER_UNSPECIFIED -> "CONTENT_LAYER_UNSPECIFIED"
+    | DATA -> "DATA"
+    | FORMULAS -> "FORMULAS"
+    | VISUAL -> "VISUAL"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Spreadsheet_metadata_content_layers_item" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Spreadsheet_metadata = struct
+  type t = {
+    content_layers : Spreadsheet_metadata_content_layers_item.t list option;
+    sheet_index : int option;
+    visible_cells : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Spreadsheet_metadata"
+      (fun content_layers sheet_index visible_cells ->
+        { content_layers; sheet_index; visible_cells })
+    |> Jsont.Object.mem "contentLayers"
+         (Jsont.option
+            (Jsont.list Spreadsheet_metadata_content_layers_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content_layers)
+    |> Jsont.Object.mem "sheetIndex" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sheet_index)
+    |> Jsont.Object.mem "visibleCells" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.visible_cells)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content_layers ?sheet_index ?visible_cells () =
+    { content_layers; sheet_index; visible_cells }
+end
+
+module Function_response_video_metadata_content_layers_item = struct
+  type t =
+    | CONTENT_LAYER_UNSPECIFIED
+    | FRAMES
+    | AUDIO
+    | TRANSCRIPT
+    | Other of string
+
+  let of_string = function
+    | "CONTENT_LAYER_UNSPECIFIED" -> CONTENT_LAYER_UNSPECIFIED
+    | "FRAMES" -> FRAMES
+    | "AUDIO" -> AUDIO
+    | "TRANSCRIPT" -> TRANSCRIPT
+    | s -> Other s
+
+  let to_string = function
+    | CONTENT_LAYER_UNSPECIFIED -> "CONTENT_LAYER_UNSPECIFIED"
+    | FRAMES -> "FRAMES"
+    | AUDIO -> "AUDIO"
+    | TRANSCRIPT -> "TRANSCRIPT"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Function_response_video_metadata_content_layers_item"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Function_response_video_metadata = struct
+  type t = {
+    content_layers :
+      Function_response_video_metadata_content_layers_item.t list option;
+    end_offset : Ptime.Span.t option;
+    fps : float option;
+    start_offset : Ptime.Span.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Function_response_video_metadata"
+      (fun content_layers end_offset fps start_offset ->
+        { content_layers; end_offset; fps; start_offset })
+    |> Jsont.Object.mem "contentLayers"
+         (Jsont.option
+            (Jsont.list
+               Function_response_video_metadata_content_layers_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content_layers)
+    |> Jsont.Object.mem "endOffset"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_offset)
+    |> Jsont.Object.mem "fps" (Jsont.option Gcloud_runtime.double)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.fps)
+    |> Jsont.Object.mem "startOffset"
+         (Gcloud_runtime.optional Gcloud_runtime.duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_offset)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content_layers ?end_offset ?fps ?start_offset () =
+    { content_layers; end_offset; fps; start_offset }
+end
+
 module Function_response_part = struct
-  type t = { data : data option }
+  type t = {
+    audio_metadata : Audio_metadata.t option;
+    document_metadata : Document_media_metadata.t option;
+    data : data option;
+    media_processing : Function_response_part_media_processing.t option;
+    media_resolution : Function_response_media_resolution.t option;
+    spreadsheet_metadata : Spreadsheet_metadata.t option;
+    video_metadata : Function_response_video_metadata.t option;
+  }
 
   and data =
     | File_data of Function_response_file_data.t
@@ -969,15 +1234,37 @@ module Function_response_part = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Function_response_part"
-      (fun file_data inline_data ->
+      (fun
+        audio_metadata
+        document_metadata
+        file_data
+        inline_data
+        media_processing
+        media_resolution
+        spreadsheet_metadata
+        video_metadata
+      ->
         {
+          audio_metadata;
+          document_metadata;
           data =
             Stdlib.List.find_map Stdlib.Fun.id
               [
                 Stdlib.Option.map (fun v -> File_data v) file_data;
                 Stdlib.Option.map (fun v -> Inline_data v) inline_data;
               ];
+          media_processing;
+          media_resolution;
+          spreadsheet_metadata;
+          video_metadata;
         })
+    |> Jsont.Object.mem "audioMetadata" (Jsont.option Audio_metadata.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.audio_metadata)
+    |> Jsont.Object.mem "documentMetadata"
+         (Jsont.option Document_media_metadata.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.document_metadata)
     |> Jsont.Object.mem "fileData"
          (Jsont.option Function_response_file_data.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -991,9 +1278,35 @@ module Function_response_part = struct
            match r.data with
            | Stdlib.Option.Some (Inline_data v) -> Stdlib.Option.Some v
            | _ -> Stdlib.Option.None)
+    |> Jsont.Object.mem "mediaProcessing"
+         (Jsont.option Function_response_part_media_processing.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.media_processing)
+    |> Jsont.Object.mem "mediaResolution"
+         (Jsont.option Function_response_media_resolution.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.media_resolution)
+    |> Jsont.Object.mem "spreadsheetMetadata"
+         (Jsont.option Spreadsheet_metadata.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.spreadsheet_metadata)
+    |> Jsont.Object.mem "videoMetadata"
+         (Jsont.option Function_response_video_metadata.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.video_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?data () = { data }
+  let make ?audio_metadata ?document_metadata ?data ?media_processing
+      ?media_resolution ?spreadsheet_metadata ?video_metadata () =
+    {
+      audio_metadata;
+      document_metadata;
+      data;
+      media_processing;
+      media_resolution;
+      spreadsheet_metadata;
+      video_metadata;
+    }
 end
 
 module Function_response_scheduling = struct
@@ -1061,6 +1374,26 @@ module Function_response = struct
 
   let make ?id ?(name = "") ?(parts = []) ?response ?scheduling () =
     { id; name; parts; response; scheduling }
+end
+
+module Part_media_processing = struct
+  type t = MEDIA_PROCESSING_UNSPECIFIED | STATIC | AGENTIC | Other of string
+
+  let of_string = function
+    | "MEDIA_PROCESSING_UNSPECIFIED" -> MEDIA_PROCESSING_UNSPECIFIED
+    | "STATIC" -> STATIC
+    | "AGENTIC" -> AGENTIC
+    | s -> Other s
+
+  let to_string = function
+    | MEDIA_PROCESSING_UNSPECIFIED -> "MEDIA_PROCESSING_UNSPECIFIED"
+    | STATIC -> "STATIC"
+    | AGENTIC -> "AGENTIC"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Part_media_processing" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Part_media_resolution_level = struct
@@ -1240,16 +1573,49 @@ module Part_tool_response = struct
   let make ?id ?response ?tool_type () = { id; response; tool_type }
 end
 
+module Video_metadata_content_layers_item = struct
+  type t =
+    | CONTENT_LAYER_UNSPECIFIED
+    | FRAMES
+    | AUDIO
+    | TRANSCRIPT
+    | Other of string
+
+  let of_string = function
+    | "CONTENT_LAYER_UNSPECIFIED" -> CONTENT_LAYER_UNSPECIFIED
+    | "FRAMES" -> FRAMES
+    | "AUDIO" -> AUDIO
+    | "TRANSCRIPT" -> TRANSCRIPT
+    | s -> Other s
+
+  let to_string = function
+    | CONTENT_LAYER_UNSPECIFIED -> "CONTENT_LAYER_UNSPECIFIED"
+    | FRAMES -> "FRAMES"
+    | AUDIO -> "AUDIO"
+    | TRANSCRIPT -> "TRANSCRIPT"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Video_metadata_content_layers_item" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
 module Video_metadata = struct
   type t = {
+    content_layers : Video_metadata_content_layers_item.t list option;
     end_offset : Ptime.Span.t option;
     fps : float;
     start_offset : Ptime.Span.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Video_metadata" (fun end_offset fps start_offset ->
-        { end_offset; fps; start_offset })
+    Jsont.Object.map ~kind:"Video_metadata"
+      (fun content_layers end_offset fps start_offset ->
+        { content_layers; end_offset; fps; start_offset })
+    |> Jsont.Object.mem "contentLayers"
+         (Jsont.option (Jsont.list Video_metadata_content_layers_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content_layers)
     |> Jsont.Object.mem "endOffset"
          (Gcloud_runtime.optional Gcloud_runtime.duration)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1265,16 +1631,20 @@ module Video_metadata = struct
          ~enc:(fun (r : t) -> r.start_offset)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?end_offset ?(fps = 0.) ?start_offset () =
-    { end_offset; fps; start_offset }
+  let make ?content_layers ?end_offset ?(fps = 0.) ?start_offset () =
+    { content_layers; end_offset; fps; start_offset }
 end
 
 module Part = struct
   type t = {
+    audio_metadata : Audio_metadata.t option;
     audio_transcription : Audio_transcription.t option;
     data : data option;
+    document_metadata : Document_media_metadata.t option;
+    media_processing : Part_media_processing.t option;
     media_resolution : Part_media_resolution.t option;
     speech_metadata : Speech_metadata.t option;
+    spreadsheet_metadata : Spreadsheet_metadata.t option;
     thought : bool;
     thought_signature : string;
     tool_call : Part_tool_call.t option;
@@ -1294,15 +1664,19 @@ module Part = struct
   let jsont =
     Jsont.Object.map ~kind:"Part"
       (fun
+        audio_metadata
         audio_transcription
         code_execution_result
+        document_metadata
         executable_code
         file_data
         function_call
         function_response
         inline_data
+        media_processing
         media_resolution
         speech_metadata
+        spreadsheet_metadata
         text
         thought
         thought_signature
@@ -1311,6 +1685,7 @@ module Part = struct
         video_metadata
       ->
         {
+          audio_metadata;
           audio_transcription;
           data =
             Stdlib.List.find_map Stdlib.Fun.id
@@ -1327,14 +1702,20 @@ module Part = struct
                 Stdlib.Option.map (fun v -> Inline_data v) inline_data;
                 Stdlib.Option.map (fun v -> Text v) text;
               ];
+          document_metadata;
+          media_processing;
           media_resolution;
           speech_metadata;
+          spreadsheet_metadata;
           thought;
           thought_signature;
           tool_call;
           tool_response;
           video_metadata;
         })
+    |> Jsont.Object.mem "audioMetadata" (Jsont.option Audio_metadata.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.audio_metadata)
     |> Jsont.Object.mem "audioTranscription"
          (Jsont.option Audio_transcription.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1347,6 +1728,10 @@ module Part = struct
            | Stdlib.Option.Some (Code_execution_result v) ->
                Stdlib.Option.Some v
            | _ -> Stdlib.Option.None)
+    |> Jsont.Object.mem "documentMetadata"
+         (Jsont.option Document_media_metadata.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.document_metadata)
     |> Jsont.Object.mem "executableCode" (Jsont.option Executable_code.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) ->
@@ -1378,6 +1763,10 @@ module Part = struct
            match r.data with
            | Stdlib.Option.Some (Inline_data v) -> Stdlib.Option.Some v
            | _ -> Stdlib.Option.None)
+    |> Jsont.Object.mem "mediaProcessing"
+         (Jsont.option Part_media_processing.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.media_processing)
     |> Jsont.Object.mem "mediaResolution"
          (Jsont.option Part_media_resolution.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1385,6 +1774,10 @@ module Part = struct
     |> Jsont.Object.mem "speechMetadata" (Jsont.option Speech_metadata.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.speech_metadata)
+    |> Jsont.Object.mem "spreadsheetMetadata"
+         (Jsont.option Spreadsheet_metadata.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.spreadsheet_metadata)
     |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) ->
@@ -1412,14 +1805,19 @@ module Part = struct
          ~enc:(fun (r : t) -> r.video_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?audio_transcription ?data ?media_resolution ?speech_metadata
+  let make ?audio_metadata ?audio_transcription ?data ?document_metadata
+      ?media_processing ?media_resolution ?speech_metadata ?spreadsheet_metadata
       ?(thought = false) ?(thought_signature = "") ?tool_call ?tool_response
       ?video_metadata () =
     {
+      audio_metadata;
       audio_transcription;
       data;
+      document_metadata;
+      media_processing;
       media_resolution;
       speech_metadata;
+      spreadsheet_metadata;
       thought;
       thought_signature;
       tool_call;
@@ -2976,557 +3374,4 @@ module Text_response_format_mime_type = struct
   let jsont =
     Jsont.map ~kind:"Text_response_format_mime_type" ~dec:of_string
       ~enc:to_string Jsont.string
-end
-
-module Text_response_format = struct
-  type t = {
-    mime_type : Text_response_format_mime_type.t option;
-    schema : Jsont.json option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Text_response_format" (fun mime_type schema ->
-        { mime_type; schema })
-    |> Jsont.Object.mem "mimeType"
-         (Jsont.option Text_response_format_mime_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mime_type)
-    |> Jsont.Object.mem "schema" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?mime_type ?schema () = { mime_type; schema }
-end
-
-module Video_response_format_aspect_ratio = struct
-  type t =
-    | ASPECT_RATIO_UNSPECIFIED
-    | ASPECT_RATIO_SIXTEEN_BY_NINE
-    | ASPECT_RATIO_NINE_BY_SIXTEEN
-    | Other of string
-
-  let of_string = function
-    | "ASPECT_RATIO_UNSPECIFIED" -> ASPECT_RATIO_UNSPECIFIED
-    | "ASPECT_RATIO_SIXTEEN_BY_NINE" -> ASPECT_RATIO_SIXTEEN_BY_NINE
-    | "ASPECT_RATIO_NINE_BY_SIXTEEN" -> ASPECT_RATIO_NINE_BY_SIXTEEN
-    | s -> Other s
-
-  let to_string = function
-    | ASPECT_RATIO_UNSPECIFIED -> "ASPECT_RATIO_UNSPECIFIED"
-    | ASPECT_RATIO_SIXTEEN_BY_NINE -> "ASPECT_RATIO_SIXTEEN_BY_NINE"
-    | ASPECT_RATIO_NINE_BY_SIXTEEN -> "ASPECT_RATIO_NINE_BY_SIXTEEN"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Video_response_format_aspect_ratio" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Video_response_format_delivery = struct
-  type t = DELIVERY_UNSPECIFIED | INLINE | URI | Other of string
-
-  let of_string = function
-    | "DELIVERY_UNSPECIFIED" -> DELIVERY_UNSPECIFIED
-    | "INLINE" -> INLINE
-    | "URI" -> URI
-    | s -> Other s
-
-  let to_string = function
-    | DELIVERY_UNSPECIFIED -> "DELIVERY_UNSPECIFIED"
-    | INLINE -> "INLINE"
-    | URI -> "URI"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Video_response_format_delivery" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Video_response_format = struct
-  type t = {
-    aspect_ratio : Video_response_format_aspect_ratio.t option;
-    delivery : Video_response_format_delivery.t option;
-    duration : Ptime.Span.t option;
-    gcs_uri : string option;
-    resolution : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Video_response_format"
-      (fun aspect_ratio delivery duration gcs_uri resolution ->
-        { aspect_ratio; delivery; duration; gcs_uri; resolution })
-    |> Jsont.Object.mem "aspectRatio"
-         (Jsont.option Video_response_format_aspect_ratio.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aspect_ratio)
-    |> Jsont.Object.mem "delivery"
-         (Jsont.option Video_response_format_delivery.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delivery)
-    |> Jsont.Object.mem "duration"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "gcsUri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gcs_uri)
-    |> Jsont.Object.mem "resolution" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolution)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?aspect_ratio ?delivery ?duration ?gcs_uri ?resolution () =
-    { aspect_ratio; delivery; duration; gcs_uri; resolution }
-end
-
-module Response_format = struct
-  type t = {
-    audio : Audio_response_format.t option;
-    image : Image_response_format.t option;
-    text : Text_response_format.t option;
-    video : Video_response_format.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Response_format" (fun audio image text video ->
-        { audio; image; text; video })
-    |> Jsont.Object.mem "audio" (Jsont.option Audio_response_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audio)
-    |> Jsont.Object.mem "image" (Jsont.option Image_response_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "text" (Jsont.option Text_response_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "video" (Jsont.option Video_response_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.video)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?audio ?image ?text ?video () = { audio; image; text; video }
-end
-
-module Generation_config_response_modalities_item = struct
-  type t =
-    | MODALITY_UNSPECIFIED
-    | TEXT
-    | IMAGE
-    | AUDIO
-    | VIDEO
-    | Other of string
-
-  let of_string = function
-    | "MODALITY_UNSPECIFIED" -> MODALITY_UNSPECIFIED
-    | "TEXT" -> TEXT
-    | "IMAGE" -> IMAGE
-    | "AUDIO" -> AUDIO
-    | "VIDEO" -> VIDEO
-    | s -> Other s
-
-  let to_string = function
-    | MODALITY_UNSPECIFIED -> "MODALITY_UNSPECIFIED"
-    | TEXT -> "TEXT"
-    | IMAGE -> "IMAGE"
-    | AUDIO -> "AUDIO"
-    | VIDEO -> "VIDEO"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Generation_config_response_modalities_item" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Schema_type = struct
-  type t =
-    | TYPE_UNSPECIFIED
-    | STRING
-    | NUMBER
-    | INTEGER
-    | BOOLEAN
-    | ARRAY
-    | OBJECT
-    | NULL
-    | Other of string
-
-  let of_string = function
-    | "TYPE_UNSPECIFIED" -> TYPE_UNSPECIFIED
-    | "STRING" -> STRING
-    | "NUMBER" -> NUMBER
-    | "INTEGER" -> INTEGER
-    | "BOOLEAN" -> BOOLEAN
-    | "ARRAY" -> ARRAY
-    | "OBJECT" -> OBJECT
-    | "NULL" -> NULL
-    | s -> Other s
-
-  let to_string = function
-    | TYPE_UNSPECIFIED -> "TYPE_UNSPECIFIED"
-    | STRING -> "STRING"
-    | NUMBER -> "NUMBER"
-    | INTEGER -> "INTEGER"
-    | BOOLEAN -> "BOOLEAN"
-    | ARRAY -> "ARRAY"
-    | OBJECT -> "OBJECT"
-    | NULL -> "NULL"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Schema_type" ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Schema = struct
-  type t = {
-    additional_properties : Jsont.json option;
-    any_of : t list;
-    default : Jsont.json option;
-    defs : t Gcloud_runtime.String_map.t;
-    description : string;
-    enum : string list;
-    example : Jsont.json option;
-    format : string;
-    items : t option;
-    max_items : int64;
-    max_length : int64;
-    max_properties : int64;
-    maximum : float;
-    min_items : int64;
-    min_length : int64;
-    min_properties : int64;
-    minimum : float;
-    nullable : bool;
-    pattern : string;
-    properties : t Gcloud_runtime.String_map.t;
-    property_ordering : string list;
-    ref : string;
-    required : string list;
-    title : string;
-    type_ : Schema_type.t;
-  }
-
-  let rec self =
-    lazy
-      (Jsont.Object.map ~kind:"Schema"
-         (fun
-           additional_properties
-           any_of
-           default
-           defs
-           description
-           enum
-           example
-           format
-           items
-           max_items
-           max_length
-           max_properties
-           maximum
-           min_items
-           min_length
-           min_properties
-           minimum
-           nullable
-           pattern
-           properties
-           property_ordering
-           ref
-           required
-           title
-           type_
-         ->
-           {
-             additional_properties;
-             any_of;
-             default;
-             defs;
-             description;
-             enum;
-             example;
-             format;
-             items;
-             max_items;
-             max_length;
-             max_properties;
-             maximum;
-             min_items;
-             min_length;
-             min_properties;
-             minimum;
-             nullable;
-             pattern;
-             properties;
-             property_ordering;
-             ref;
-             required;
-             title;
-             type_;
-           })
-      |> Jsont.Object.mem "additionalProperties" (Jsont.option Jsont.json)
-           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.additional_properties)
-      |> Jsont.Object.mem "anyOf"
-           (Gcloud_runtime.lenient [] (Jsont.list (Jsont.rec' self)))
-           ~dec_absent:[]
-           ~enc_omit:(fun v -> v = [])
-           ~enc:(fun (r : t) -> r.any_of)
-      |> Jsont.Object.mem "default" (Jsont.option Jsont.json)
-           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.default)
-      |> Jsont.Object.mem "defs"
-           (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
-              (Jsont.Object.as_string_map (Jsont.rec' self)))
-           ~dec_absent:Gcloud_runtime.String_map.empty
-           ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
-           ~enc:(fun (r : t) -> r.defs)
-      |> Jsont.Object.mem "description"
-           (Gcloud_runtime.lenient "" Jsont.string)
-           ~dec_absent:""
-           ~enc_omit:(fun v -> v = "")
-           ~enc:(fun (r : t) -> r.description)
-      |> Jsont.Object.mem "enum"
-           (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-           ~dec_absent:[]
-           ~enc_omit:(fun v -> v = [])
-           ~enc:(fun (r : t) -> r.enum)
-      |> Jsont.Object.mem "example" (Jsont.option Jsont.json)
-           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.example)
-      |> Jsont.Object.mem "format"
-           (Gcloud_runtime.lenient "" Jsont.string)
-           ~dec_absent:""
-           ~enc_omit:(fun v -> v = "")
-           ~enc:(fun (r : t) -> r.format)
-      |> Jsont.Object.mem "items"
-           (Jsont.option (Jsont.rec' self))
-           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-           ~enc:(fun (r : t) -> r.items)
-      |> Jsont.Object.mem "maxItems"
-           (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-           ~dec_absent:0L
-           ~enc_omit:(fun v -> v = 0L)
-           ~enc:(fun (r : t) -> r.max_items)
-      |> Jsont.Object.mem "maxLength"
-           (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-           ~dec_absent:0L
-           ~enc_omit:(fun v -> v = 0L)
-           ~enc:(fun (r : t) -> r.max_length)
-      |> Jsont.Object.mem "maxProperties"
-           (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-           ~dec_absent:0L
-           ~enc_omit:(fun v -> v = 0L)
-           ~enc:(fun (r : t) -> r.max_properties)
-      |> Jsont.Object.mem "maximum"
-           (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-           ~dec_absent:0.
-           ~enc_omit:(fun v -> v = 0.)
-           ~enc:(fun (r : t) -> r.maximum)
-      |> Jsont.Object.mem "minItems"
-           (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-           ~dec_absent:0L
-           ~enc_omit:(fun v -> v = 0L)
-           ~enc:(fun (r : t) -> r.min_items)
-      |> Jsont.Object.mem "minLength"
-           (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-           ~dec_absent:0L
-           ~enc_omit:(fun v -> v = 0L)
-           ~enc:(fun (r : t) -> r.min_length)
-      |> Jsont.Object.mem "minProperties"
-           (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-           ~dec_absent:0L
-           ~enc_omit:(fun v -> v = 0L)
-           ~enc:(fun (r : t) -> r.min_properties)
-      |> Jsont.Object.mem "minimum"
-           (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-           ~dec_absent:0.
-           ~enc_omit:(fun v -> v = 0.)
-           ~enc:(fun (r : t) -> r.minimum)
-      |> Jsont.Object.mem "nullable"
-           (Gcloud_runtime.lenient false Jsont.bool)
-           ~dec_absent:false
-           ~enc_omit:(fun v -> v = false)
-           ~enc:(fun (r : t) -> r.nullable)
-      |> Jsont.Object.mem "pattern"
-           (Gcloud_runtime.lenient "" Jsont.string)
-           ~dec_absent:""
-           ~enc_omit:(fun v -> v = "")
-           ~enc:(fun (r : t) -> r.pattern)
-      |> Jsont.Object.mem "properties"
-           (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
-              (Jsont.Object.as_string_map (Jsont.rec' self)))
-           ~dec_absent:Gcloud_runtime.String_map.empty
-           ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
-           ~enc:(fun (r : t) -> r.properties)
-      |> Jsont.Object.mem "propertyOrdering"
-           (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-           ~dec_absent:[]
-           ~enc_omit:(fun v -> v = [])
-           ~enc:(fun (r : t) -> r.property_ordering)
-      |> Jsont.Object.mem "ref"
-           (Gcloud_runtime.lenient "" Jsont.string)
-           ~dec_absent:""
-           ~enc_omit:(fun v -> v = "")
-           ~enc:(fun (r : t) -> r.ref)
-      |> Jsont.Object.mem "required"
-           (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-           ~dec_absent:[]
-           ~enc_omit:(fun v -> v = [])
-           ~enc:(fun (r : t) -> r.required)
-      |> Jsont.Object.mem "title"
-           (Gcloud_runtime.lenient "" Jsont.string)
-           ~dec_absent:""
-           ~enc_omit:(fun v -> v = "")
-           ~enc:(fun (r : t) -> r.title)
-      |> Jsont.Object.mem "type"
-           (Gcloud_runtime.lenient Schema_type.TYPE_UNSPECIFIED
-              Schema_type.jsont)
-           ~dec_absent:Schema_type.TYPE_UNSPECIFIED
-           ~enc_omit:(fun v -> v = Schema_type.TYPE_UNSPECIFIED)
-           ~enc:(fun (r : t) -> r.type_)
-      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-
-  let jsont = Stdlib.Lazy.force self
-
-  let make ?additional_properties ?(any_of = []) ?default
-      ?(defs = Gcloud_runtime.String_map.empty) ?(description = "") ?(enum = [])
-      ?example ?(format = "") ?items ?(max_items = 0L) ?(max_length = 0L)
-      ?(max_properties = 0L) ?(maximum = 0.) ?(min_items = 0L)
-      ?(min_length = 0L) ?(min_properties = 0L) ?(minimum = 0.)
-      ?(nullable = false) ?(pattern = "")
-      ?(properties = Gcloud_runtime.String_map.empty) ?(property_ordering = [])
-      ?(ref = "") ?(required = []) ?(title = "")
-      ?(type_ = Schema_type.TYPE_UNSPECIFIED) () =
-    {
-      additional_properties;
-      any_of;
-      default;
-      defs;
-      description;
-      enum;
-      example;
-      format;
-      items;
-      max_items;
-      max_length;
-      max_properties;
-      maximum;
-      min_items;
-      min_length;
-      min_properties;
-      minimum;
-      nullable;
-      pattern;
-      properties;
-      property_ordering;
-      ref;
-      required;
-      title;
-      type_;
-    }
-end
-
-module
-  Generation_config_routing_config_auto_routing_mode_model_routing_preference =
-struct
-  type t =
-    | UNKNOWN
-    | PRIORITIZE_QUALITY
-    | BALANCED
-    | PRIORITIZE_COST
-    | Other of string
-
-  let of_string = function
-    | "UNKNOWN" -> UNKNOWN
-    | "PRIORITIZE_QUALITY" -> PRIORITIZE_QUALITY
-    | "BALANCED" -> BALANCED
-    | "PRIORITIZE_COST" -> PRIORITIZE_COST
-    | s -> Other s
-
-  let to_string = function
-    | UNKNOWN -> "UNKNOWN"
-    | PRIORITIZE_QUALITY -> "PRIORITIZE_QUALITY"
-    | BALANCED -> "BALANCED"
-    | PRIORITIZE_COST -> "PRIORITIZE_COST"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Generation_config_routing_config_auto_routing_mode_model_routing_preference"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Generation_config_routing_config_auto_routing_mode = struct
-  type t = {
-    model_routing_preference :
-      Generation_config_routing_config_auto_routing_mode_model_routing_preference
-      .t
-      option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Generation_config_routing_config_auto_routing_mode"
-      (fun model_routing_preference -> { model_routing_preference })
-    |> Jsont.Object.mem "modelRoutingPreference"
-         (Jsont.option
-            Generation_config_routing_config_auto_routing_mode_model_routing_preference
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_routing_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?model_routing_preference () = { model_routing_preference }
-end
-
-module Generation_config_routing_config_manual_routing_mode = struct
-  type t = { model_name : string option }
-
-  let jsont =
-    Jsont.Object.map
-      ~kind:"Generation_config_routing_config_manual_routing_mode"
-      (fun model_name -> { model_name })
-    |> Jsont.Object.mem "modelName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?model_name () = { model_name }
-end
-
-module Generation_config_routing_config = struct
-  type t = { routing_config : routing_config option }
-
-  and routing_config =
-    | Auto_mode of Generation_config_routing_config_auto_routing_mode.t
-    | Manual_mode of Generation_config_routing_config_manual_routing_mode.t
-
-  let jsont =
-    Jsont.Object.map ~kind:"Generation_config_routing_config"
-      (fun auto_mode manual_mode ->
-        {
-          routing_config =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Auto_mode v) auto_mode;
-                Stdlib.Option.map (fun v -> Manual_mode v) manual_mode;
-              ];
-        })
-    |> Jsont.Object.mem "autoMode"
-         (Jsont.option Generation_config_routing_config_auto_routing_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.routing_config with
-           | Stdlib.Option.Some (Auto_mode v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "manualMode"
-         (Jsont.option
-            Generation_config_routing_config_manual_routing_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.routing_config with
-           | Stdlib.Option.Some (Manual_mode v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?routing_config () = { routing_config }
 end

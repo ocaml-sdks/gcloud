@@ -302,7 +302,7 @@ mTLS endpoints are not supported.
 {- [?headers]: added, replacing the operation's and the client's of the same name;}
 {- [?on_response]: the status and headers of every response;}
 {- [?on_retry]: called before each retry with the attempt that failed (from 1), the delay before the next one and the runner's error ([Openapi_runner.error]; [Gcloud_runtime.of_runner_error] gives the [Gcloud_runtime.error] the call would fail with);}
-{- [?credentials]: with [~credentials:false], the request carries none of the client's credentials (no token, which is not fetched, no API key, no quota project), for a URL that carries its own authorization, such as a signed URL; plain [http] is then not refused.}}
+{- [?credentials]: with [~credentials:false], the request carries none of the client's credentials (no token, which is not fetched, no API key, no quota project), for a URL that carries its own authorization, such as a signed URL; plain [http] is then not refused. The request goes where any other goes (the client's [base_url] if it has one).}}
 
 The calling form (the names, the order of the arguments, the options) is the same in every SDK built on openapi-gen: [Openapi_lwt.CALLS] and [Openapi_lwt.PAGES] state it (and Eio's and Async's), with each SDK's own client and pages, and [Gcloud_lwt], [Gcloud_eio] and [Gcloud_async] satisfy them. [bound client] gives the four functions bound to a client ([let g = Gcloud_lwt.bound client in g.all op]), with their options.
 

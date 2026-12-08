@@ -213,7 +213,9 @@ val run :
       may go over plain [http] ({!Client.make}'s [allow_http] is about
       credentials). It is for a URL that carries its own authorization,
       such as a signed URL. The client's headers, the operation's and
-      the call's [headers] are sent as they are. *)
+      the call's [headers] are sent as they are, and the request goes
+      where any other goes: to the client's [base_url] if it has one,
+      else to the operation's endpoint. *)
 
 val with_response_body :
   ?timeout:float ->

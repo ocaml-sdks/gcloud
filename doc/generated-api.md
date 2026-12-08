@@ -425,7 +425,8 @@ request:
 - `?credentials`: with `~credentials:false`, the request carries none of
   the client's credentials (no token, which is not fetched, no API key,
   no quota project), for a URL that carries its own authorization, such
-  as a signed URL; plain `http` is then not refused.
+  as a signed URL; plain `http` is then not refused. The request goes
+  where any other goes (the client's `base_url` if it has one).
 
 The calling form (the names, the order of the arguments, the options) is
 the same in every SDK built on openapi-gen: `Openapi_lwt.CALLS` and

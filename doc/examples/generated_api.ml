@@ -207,6 +207,8 @@ module Per_call = struct
     Gcloud_lwt.run ~timeout:5. ~idempotent:true
       ~headers:[ ("x-goog-request-params", "bucket=" ^ bucket) ]
       ~on_response:(fun ~status ~headers:_ -> Printf.eprintf "%d\n" status)
+      ~on_retry:(fun ~attempt ~delay _ ->
+        Printf.eprintf "attempt %d failed, next in %.1f s\n" attempt delay)
       client
       (Gcloud_storage_v1.Buckets.get ~bucket ())
   (* END per-call *)

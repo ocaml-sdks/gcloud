@@ -79,8 +79,12 @@ let () = Lwt_main.run (main ())
 
 Operations (`Gcloud_storage_v1.Buckets.list ~project ()`) are values: they
 describe a request and how to decode its answer, and a runner sends them
-(`Gcloud_lwt.run` for one request, `all` and `items` for every page). The
-same with Eio (`gcloud-eio`, `eio_main`):
+(`Gcloud_lwt.run` for one request, `all` and `items` for every page). They
+take the client, then the operation, and options such as `?timeout`,
+`?retry` or `?headers` ([Calling the generated
+API](generated-api.md#per-call-settings)); the calling form (names, argument order, options)
+is the same in every SDK built on openapi-gen. The same with Eio
+(`gcloud-eio`, `eio_main`):
 
 <!-- example: readme.ml eio -->
 ```ocaml

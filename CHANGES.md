@@ -218,6 +218,20 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   and `exchange` (its `with_body` is gone).
 - `Client.retry_policy` in the three runners: the client's `~retry`, for
   code that retries what `with_response_body` sends once.
+- The calling form of every SDK built on openapi-gen, its `CALLS` and
+  `PAGES` signatures, which `test/io` checks the three runners against
+  with gcloud's client and pages: `run client op`, `fold_pages client f
+  acc op`, `all client op` and `items client op` take the same options,
+  in this order: `?timeout`, `?retry`, `?idempotent`, `?follow_redirects`,
+  `?headers`, `?on_response`, `?on_retry` (before each retry: the attempt
+  that failed, the delay, openapi-gen's error) and `?credentials`
+  (`~credentials:false`: neither token, API key nor quota project, no
+  token fetched, plain `http` not refused). `run` gained
+  `?follow_redirects`, `?on_retry` and `?credentials`, and the page
+  functions all of them, applied to each page's request (idempotent by
+  default). `bound client`: these functions bound to a client, in a record
+  with the field names of openapi-gen's. The Eio connection context is
+  made by `Gcloud_eio.make` (was `Gcloud_eio.conn`), as openapi-eio's.
 
 ### Service layers
 

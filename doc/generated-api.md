@@ -406,11 +406,36 @@ mTLS endpoints are not supported.
 
 ## Per-call settings
 
-`run` takes `?timeout` (per attempt), `?retry`, `?idempotent`, `?headers`
-(added, replacing the operation's and the client's of the same name) and
-`?on_response` (the status and headers of every response). `Client.make
-?cache` keeps `ETag`ged answers and sends `If-None-Match` (entries keyed by
-the request's headers, the token included).
+`run client op`, `fold_pages client f acc op`, `all client op` and
+`items client op` take these options, the page functions for each page's
+request:
+
+- `?timeout`: per attempt, in seconds (default: the client's);
+- `?retry`: the retry policy (default: the client's);
+- `?idempotent`: whether the request may be sent again after a failure
+  (default: the operation's, else by method; `true` for pages);
+- `?follow_redirects` (default: yes);
+- `?headers`: added, replacing the operation's and the client's of the
+  same name;
+- `?on_response`: the status and headers of every response;
+- `?on_retry`: called before each retry with the attempt that failed
+  (from 1), the delay before the next one and the runner's error
+  (`Openapi_runner.error`; `Gcloud_runtime.of_runner_error` gives the
+  `Gcloud_runtime.error` the call would fail with);
+- `?credentials`: with `~credentials:false`, the request carries none of
+  the client's credentials (no token, which is not fetched, no API key,
+  no quota project), for a URL that carries its own authorization, such
+  as a signed URL; plain `http` is then not refused.
+
+The calling form (the names, the order of the arguments, the options) is
+the same in every SDK built on openapi-gen: `Openapi_lwt.CALLS` and
+`Openapi_lwt.PAGES` state it (and Eio's and Async's), with each SDK's
+own client and pages, and `Gcloud_lwt`, `Gcloud_eio` and `Gcloud_async`
+satisfy them. `bound client` gives the four functions bound to a client
+(`let g = Gcloud_lwt.bound client in g.all op`), with their options.
+
+`Client.make ?cache` keeps `ETag`ged answers and sends `If-None-Match`
+(entries keyed by the request's headers, the token included).
 
 `Client.make`, `of_credentials` and `default` take `?headers`, sent with
 every request of the client: calls, pages, the polls of long-running
@@ -431,6 +456,8 @@ let get client ~bucket =
   Gcloud_lwt.run ~timeout:5. ~idempotent:true
     ~headers:[ ("x-goog-request-params", "bucket=" ^ bucket) ]
     ~on_response:(fun ~status ~headers:_ -> Printf.eprintf "%d\n" status)
+    ~on_retry:(fun ~attempt ~delay _ ->
+      Printf.eprintf "attempt %d failed, next in %.1f s\n" attempt delay)
     client
     (Gcloud_storage_v1.Buckets.get ~bucket ())
 ```

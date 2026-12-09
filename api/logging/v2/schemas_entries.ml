@@ -684,7 +684,7 @@ module Log_entry = struct
            | Stdlib.Option.Some (Proto_payload v) -> Stdlib.Option.Some v
            | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "receiveTimestamp"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.receive_timestamp)
     |> Jsont.Object.mem "resource" (Jsont.option Monitored_resource.jsont)
@@ -715,7 +715,7 @@ module Log_entry = struct
            | Stdlib.Option.Some (Text_payload v) -> Stdlib.Option.Some v
            | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "timestamp"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.mem "trace"

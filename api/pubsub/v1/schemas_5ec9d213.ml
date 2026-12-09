@@ -243,7 +243,7 @@ module Pubsub_message = struct
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.ordering_key)
     |> Jsont.Object.mem "publishTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.publish_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

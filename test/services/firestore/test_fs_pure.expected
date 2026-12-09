@@ -6,7 +6,7 @@
 {"integerValue":"-9223372036854775808"}
 {"bytesValue":"AP8="}
 {"stringValue":"é"}
-{"timestampValue":"1970-01-01T00:00:01.5Z"}
+{"timestampValue":"1970-01-01T00:00:01.500Z"}
 {"mapValue":{"fields":{"__type__":{"stringValue":"__vector__"},"value":{"arrayValue":{"values":[{"doubleValue":1},{"doubleValue":0.5}]}}}}}
 {"referenceValue":"projects/p/databases/(default)/documents/a/b"}
 {"geoPointValue":{"latitude":1,"longitude":2}}
@@ -85,7 +85,7 @@ parent_doc of users: none; of posts: users/a
 {"update":{"fields":{"a":{"integerValue":"1"},"m":{"mapValue":{"fields":{"e":{"mapValue":{}},"x":{"nullValue":null}}}}},"name":"projects/p/databases/(default)/documents/c/d"},"updateMask":{"fieldPaths":["a","m.x","m.e"]}}
 {"update":{"fields":{"m":{"mapValue":{"fields":{"x":{"nullValue":null}}}}},"name":"projects/p/databases/(default)/documents/c/d"},"updateMask":{"fieldPaths":["m.x","z"]}}
 {"currentDocument":{"exists":true},"update":{"fields":{"m":{"mapValue":{"fields":{"x":{"booleanValue":true}}}}},"name":"projects/p/databases/(default)/documents/c/d"},"updateMask":{"fieldPaths":["m.x","`a.b`"]},"updateTransforms":[{"fieldPath":"n","increment":{"doubleValue":1.5}},{"appendMissingElements":{"values":[{"integerValue":"1"}]},"fieldPath":"l"}]}
-{"currentDocument":{"updateTime":"1970-01-01T00:00:01.5Z"},"delete":"projects/p/databases/(default)/documents/c/d"}
+{"currentDocument":{"updateTime":"1970-01-01T00:00:01.500Z"},"delete":"projects/p/databases/(default)/documents/c/d"}
 update []: Gcloud_firestore: update: no field to change
 update a, a.b: Gcloud_firestore: update: the field paths a and a.b overlap
 update a, a: Gcloud_firestore: update: the field paths a and a overlap

@@ -1,7 +1,8 @@
-; What generated code calls (Openapi_runtime, included), with Google's
-; credentials, errors and the API the runners are instantiated with
-; (Gcloud_runtime.Api; the runners are openapi-gen's, vendor/openapi-gen), and
-; the runners' settings (Openapi_runner's, aliased).
+; What generated code calls (Openapi_runtime, included, and proto3's JSON
+; codecs, Protojson_jsont's, aliased), with Google's credentials, errors and
+; the API the runners are instantiated with (Gcloud_runtime.Api; the runners
+; are openapi-gen's, vendor/openapi-gen), and the runners' settings
+; (Openapi_runner's, aliased).
 
 (library
  (name gcloud_runtime)

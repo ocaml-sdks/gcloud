@@ -3,9 +3,12 @@
     Generated operations perform no I/O: they return an {!op}, which a
     runner executes ([Gcloud_lwt], [Gcloud_eio]). Each operation carries
     its API's root URL ([base_url]), so one client serves every API. This
-    module is [Openapi_runtime] (what generated code needs), with Google's
-    credentials and errors, and {!module-Api}, the API the runners are
-    instantiated with. *)
+    module is [Openapi_runtime] (what generated code needs), with the
+    codecs of proto3's JSON mapping, {!Protojson_jsont}'s ({{!proto3_formats}
+    Formats}: its [int64_string], [uint64_string], [uint64_to_string],
+    [base64] and [base64_encode] are these), Google's credentials and
+    errors, and {!module-Api}, the API the runners are instantiated
+    with. *)
 
 include module type of struct
   include Openapi_runtime
@@ -225,16 +228,95 @@ module Endpoint : sig
   (** The operation's base URL {!in_universe}. *)
 end
 
-(** {1 Formats}
+(** {1:proto3_formats Formats}
 
-    Google's string formats, as the generated types have them:
-    [google-datetime] and [date-time] are [Ptime.t] ({!date_time}), [date]
-    [Ptime.date] ({!date}), [int64] and [uint64] [int64]
-    ({!int64_string}, {!uint64_string}), [byte] decoded bytes
-    ({!base64}), and below, [google-duration] and [google-fieldmask].
-    Members of these types (but the integers and bytes) have no zero
-    value: they are options, [null], absent and [""] being [None]
-    ({!optional}); a malformed value fails decoding. *)
+    Google's string formats, as the generated types have them. Those of
+    proto3's JSON mapping are {!Protojson_jsont}'s values, under these
+    names: [google-datetime] is [Ptime.t] ({!timestamp}),
+    [google-duration] [Ptime.Span.t] ({!duration}), [google-fieldmask] a
+    [string list] ({!field_mask}), [int64] and [uint64] [int64]
+    ({!int64_string}, {!uint64_string}), [byte] decoded bytes ({!base64},
+    {!base64url}), [double] and [float] [float] ({!double}). The
+    [date-time] format of APIs that are not proto3's (Storage, Drive, some
+    of BigQuery's members) is [Ptime.t] too ({!date_time}, openapi-gen's,
+    which reads RFC 3339 leniently), [date] [Ptime.date] ({!date}), and
+    [uint32] {!Uint32.t}. Members of these types (but the integers, bytes
+    and doubles) have no zero value: they are options, [null], absent and
+    [""] being [None] ({!optional}); a malformed value fails decoding. *)
+
+val timestamp : Ptime.t Jsont.t
+(** A [google.protobuf.Timestamp] ({!Protojson_jsont.timestamp}): RFC
+    3339 in its strict form, read with any offset, written in UTC with 0,
+    3, 6 or 9 fractional digits (["2026-12-02T09:15:40.120Z"]). *)
+
+val timestamp_of_string : string -> (Ptime.t, string) result
+(** {!Protojson_jsont.timestamp_of_string}. *)
+
+val timestamp_to_string : Ptime.t -> string
+(** {!Protojson_jsont.timestamp_to_string} (for parameters). *)
+
+val duration : Ptime.Span.t Jsont.t
+(** A [google.protobuf.Duration] ({!Protojson_jsont.duration}): seconds,
+    with up to 9 fractional digits and the suffix [s] (["3.5s"],
+    ["-0.000000001s"]), within about 10,000 years; written with 0, 3, 6
+    or 9 fractional digits (["3.500s"]). *)
+
+val duration_of_string : string -> (Ptime.Span.t, string) result
+(** {!Protojson_jsont.duration_of_string}. *)
+
+val duration_to_string : Ptime.Span.t -> string
+(** {!Protojson_jsont.duration_to_string} (for parameters). *)
+
+val field_mask : string list Jsont.t
+(** A [google.protobuf.FieldMask], its paths as the API names them in
+    JSON (camel case), kept as they are: {!Protojson_jsont.field_mask_json}
+    (["name,labels.env"]). *)
+
+val field_mask_of_string : string -> (string list, string) result
+(** {!Protojson_jsont.field_mask_json_of_string}. *)
+
+val field_mask_to_string : string list -> string
+(** {!Protojson_jsont.field_mask_json_to_string} (for parameters, e.g.
+    [updateMask]). *)
+
+val int64_string : int64 Jsont.t
+(** An [int64] member: {!Protojson_jsont.int64}, written as a string,
+    read from a number or a string. *)
+
+val uint64_string : int64 Jsont.t
+(** A [uint64] member: {!Protojson_jsont.uint64}. *)
+
+val uint64_to_string : int64 -> string
+(** {!Protojson_jsont.uint64_to_string}. *)
+
+val base64 : string Jsont.t
+(** A [byte] member: {!Protojson_jsont.bytes}, written in the standard
+    alphabet, read in either. *)
+
+val base64_encode : string -> string
+(** {!Protojson_jsont.base64_encode}. *)
+
+val base64url : string Jsont.t
+(** Bytes written in the URL-safe alphabet: {!Protojson_jsont.bytes_url}.
+    The codec of [byte] members whose description says base64url or
+    URL-safe (Gmail's [Message.raw] and [MessagePartBody.data], Admin's
+    [UserPhoto.photoData], Drive's thumbnail [image]): their servers may
+    refuse the standard alphabet. *)
+
+val base64url_encode : string -> string
+(** {!Protojson_jsont.base64url_encode}. *)
+
+val double : float Jsont.t
+(** A [double] or [float] member: {!Protojson_jsont.double}, a JSON
+    number, or ["NaN"], ["Infinity"] and ["-Infinity"]. Firestore and
+    Datastore store NaN and the infinities; the other APIs' acceptance of
+    the strings is not verified. *)
+
+val double_to_string : float -> string
+(** {!Protojson_jsont.double_to_string} (for parameters). *)
+
+val double_of_string : string -> (float, string) result
+(** {!Protojson_jsont.double_of_string}. *)
 
 val uint32_int_to_string : int -> string
 (** A [uint32] parameter's text ([~max_results:3]): parameters are [int]s,
@@ -244,66 +326,8 @@ val uint32_int_to_string : int -> string
     given there; no [uint32] parameter of Google's needs them.) *)
 
 val uint32_int : int Jsont.t
-(** The same as a JSON number (not used by generated code: parameters are
-    not JSON). *)
-
-val duration : Ptime.Span.t Jsont.t
-(** A [google.protobuf.Duration]: seconds, with up to 9 fractional digits,
-    negative or not, and the suffix [s] (["3.5s"], ["-0.000000001s"]),
-    within 10,000 years. Encoded as protobuf does, with 0, 3, 6 or 9
-    fractional digits (["3.500s"]; finer than a nanosecond is
-    truncated). *)
-
-val duration_of_string : string -> (Ptime.Span.t, string) result
-(** The value of a duration string, as {!duration} decodes it. *)
-
-val duration_to_string : Ptime.Span.t -> string
-(** The string of a duration, as {!duration} encodes it (for
-    parameters). *)
-
-val field_mask : string list Jsont.t
-(** A [google.protobuf.FieldMask]: its paths, separated by commas in JSON
-    (["name,labels.env"]); an empty path, or one with blanks, fails
-    decoding. The paths are as the API names them in JSON (camel case). *)
-
-val field_mask_of_string : string -> (string list, string) result
-(** The paths of a field mask, as {!field_mask} decodes it ([""] is
-    none). *)
-
-val field_mask_to_string : string list -> string
-(** A field mask's text, as {!field_mask} encodes it (for parameters,
-    e.g. [updateMask]). *)
-
-val base64url : string Jsont.t
-(** Bytes, written in the URL-safe alphabet of base64 (RFC 4648 section 5:
-    [-] and [_], padded); read as {!base64} reads, in either alphabet,
-    padded or not. The codec of [byte] members whose description says
-    base64url or URL-safe (Gmail's [Message.raw] and [MessagePartBody.data],
-    Admin's [UserPhoto.photoData], Drive's thumbnail [image]): their
-    servers may refuse the standard alphabet. *)
-
-val base64url_encode : string -> string
-(** The text of bytes as {!base64url} writes it. *)
-
-val double : float Jsont.t
-(** A [double] or [float] member, as proto3's JSON mapping has it: a JSON
-    number, or for the values that have none the strings ["NaN"],
-    ["Infinity"] and ["-Infinity"] (Jsont's [number] would write [null]);
-    read from a number, those strings or a number in a string ([null] reads
-    as [nan], as Jsont's [number] reads it). A number beyond the range of
-    doubles ([1e400], as a number or a string) is refused, as
-    protobuf-java's parser refuses it; one below it reads as [0.] or a
-    subnormal, as there and in protobuf-python. Firestore and Datastore
-    store NaN and the infinities; the other APIs' acceptance of the strings
-    is not verified. *)
-
-val double_to_string : float -> string
-(** A double's text as {!double} writes it in a string (for parameters):
-    [NaN], [Infinity], [-Infinity], or the number. *)
-
-val double_of_string : string -> (float, string) result
-(** A double's value, from {!double_to_string}'s text or a decimal number
-    (an error beyond the range of doubles). *)
+(** The same as a JSON number ({!Protojson_jsont.uint32_int}; not used by
+    generated code: parameters are not JSON). *)
 
 (** {1 Errors} *)
 

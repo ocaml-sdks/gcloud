@@ -75,11 +75,11 @@ module Operation_metadata = struct
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.api_version)
     |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
     |> Jsont.Object.mem "progress" (Jsont.option Progress.jsont)

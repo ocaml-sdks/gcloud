@@ -379,7 +379,7 @@ let () =
       match Gcloud_runtime.decode_json Ex.Presence.jsont s with
       | Ok p ->
           Printf.printf "%s\n  expire_time %s, ttl %s\n  encoded: %s\n" s
-            (Option.fold ~none:"None" ~some:Gcloud_runtime.date_time_to_string
+            (Option.fold ~none:"None" ~some:Gcloud_runtime.timestamp_to_string
                p.expire_time)
             (Option.fold ~none:"None" ~some:Gcloud_runtime.duration_to_string
                p.ttl)

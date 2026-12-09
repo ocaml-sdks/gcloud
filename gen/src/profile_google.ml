@@ -34,17 +34,19 @@ let formats ~typ ~format : Profile.scalar option =
   | "string", "google-base64url" ->
       scalar ~zero:"\"\"" "string" "base64url" "base64url_encode"
   | "string", "google-datetime" ->
-      scalar "Ptime.t" "date_time" "date_time_to_string"
+      scalar "Ptime.t" "timestamp" "timestamp_to_string"
   | "string", "google-duration" ->
       scalar "Ptime.Span.t" "duration" "duration_to_string"
   | "string", "google-fieldmask" ->
       scalar "string list" "field_mask" "field_mask_to_string"
-  (* proto3 JSON's NaN and infinities: strings (Gcloud_runtime.double). *)
+  (* proto3 JSON's NaN and infinities: strings (Gcloud_runtime.double);
+     float as a double too, not rounded to single precision. *)
   | "number", ("double" | "float") ->
       scalar ~zero:"0." "float" "double" "double_to_string"
-  (* date-time and date as Ptime values, uint32 (beyond an int's 31 bits
-     with wasm_of_ocaml and 32 with js_of_ocaml: Compute's 4-byte ASNs) as
-     a Uint32.t: openapi-gen's, named in Gcloud_runtime. *)
+  (* date-time (APIs that are not proto3's: Storage, Drive) and date as
+     Ptime values, read leniently, uint32 (beyond an int's 31 bits with
+     wasm_of_ocaml and 32 with js_of_ocaml: Compute's 4-byte ASNs) as a
+     Uint32.t: openapi-gen's, named in Gcloud_runtime. *)
   | _ -> Profile.standard_formats_in ~runtime:rt ~typ ~format
 
 (* uint32 parameters: an int, checked to be in [0, 2^32-1] when the

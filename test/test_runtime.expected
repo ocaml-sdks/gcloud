@@ -85,7 +85,7 @@ GET https://pubsub.googleapis.com/v1/projects/p/topics?pageSize=10&key=AIza
   1.000000001s -> 1.000000001s (0 d, 1000000001000 ps)
   -1.000001s -> -1.000001s (-1 d, 86398999999000000 ps)
   315576000000s -> 315576000000s (3652500 d, 0 ps)
-  315576000000.000000001s -> error: "315576000000.000000001s" is not a duration (seconds, as "3.5s")
+  315576000000.000000001s -> 315576000000.000000001s (3652500 d, 1000 ps)
   86400.25s -> 86400.250s (1 d, 250000000000 ps)
   1.0000000001s -> error: "1.0000000001s" is not a duration (seconds, as "3.5s")
   3.s -> error: "3.s" is not a duration (seconds, as "3.5s")
@@ -103,9 +103,9 @@ GET https://pubsub.googleapis.com/v1/projects/p/topics?pageSize=10&key=AIza
   "a, b" -> error: "a, b" is not a field mask (paths separated by commas)
   "a," -> error: "a," is not a field mask (paths separated by commas)
 == timestamps
-  2026-12-02T10:15:40.120Z -> 2026-12-02T10:15:40.12Z
+  2026-12-02T10:15:40.120Z -> 2026-12-02T10:15:40.120Z
   2026-12-02T10:15:40.123456789+01:00 -> 2026-12-02T09:15:40.123456789Z
-  2026-12-02T10:15:40.1234567891Z -> 2026-12-02T10:15:40.123456789Z
+  2026-12-02T10:15:40.1234567891Z -> error: "2026-12-02T10:15:40.1234567891Z" is not a timestamp: more than 9 fractional digits
   2026-12-02 -> error: "2026-12-02" is not an RFC 3339 date-time: unexpected end of input
   02/12/2026 -> error: "02/12/2026" is not an RFC 3339 date-time: expected a character in: '0' '1' '2' '3' '4' '5' '6' '7' '8' '9'
 == in a body (Pub/Sub's subscription), read back

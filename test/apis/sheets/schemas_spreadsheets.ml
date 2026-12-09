@@ -1913,7 +1913,7 @@ module Data_execution_status = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_message)
     |> Jsont.Object.mem "lastRefreshTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_refresh_time)
     |> Jsont.Object.mem "state" (Jsont.option Data_execution_status_state.jsont)
@@ -3713,7 +3713,7 @@ module Post = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content_html)
     |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
@@ -3729,7 +3729,7 @@ module Post = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.post_id)
     |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

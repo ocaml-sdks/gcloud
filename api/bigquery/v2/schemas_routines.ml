@@ -286,7 +286,7 @@ module Routine_build_status = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.build_state)
     |> Jsont.Object.mem "buildStateUpdateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.build_state_update_time)
     |> Jsont.Object.mem "errorResult"

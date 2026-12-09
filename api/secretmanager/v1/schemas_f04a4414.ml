@@ -198,7 +198,7 @@ module Secret_version = struct
          ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.client_specified_payload_checksum)
     |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "customerManagedEncryption"
@@ -206,7 +206,7 @@ module Secret_version = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.customer_managed_encryption)
     |> Jsont.Object.mem "destroyTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destroy_time)
     |> Jsont.Object.mem "etag"
@@ -224,7 +224,7 @@ module Secret_version = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.replication_status)
     |> Jsont.Object.mem "scheduledDestroyTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_destroy_time)
     |> Jsont.Object.mem "state"

@@ -444,8 +444,8 @@ make, zero values given or not:
 {"severity":"DEBUG","note":"","limit":0}
 == time types: decode, encode
 {"expireTime":"2026-12-02T10:15:40.120+01:00","ttl":"3.5s"}
-  expire_time 2026-12-02T09:15:40.12Z, ttl 3.500s
-  encoded: {"expireTime":"2026-12-02T09:15:40.12Z","ttl":"3.500s"}
+  expire_time 2026-12-02T09:15:40.120Z, ttl 3.500s
+  encoded: {"expireTime":"2026-12-02T09:15:40.120Z","ttl":"3.500s"}
 {"expireTime":"2026-12-02T09:15:40.123456789Z","ttl":"-0.000000001s"}
   expire_time 2026-12-02T09:15:40.123456789Z, ttl -0.000000001s
   encoded: {"expireTime":"2026-12-02T09:15:40.123456789Z","ttl":"-0.000000001s"}

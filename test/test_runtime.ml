@@ -359,9 +359,9 @@ let () =
   print_endline "== timestamps";
   List.iter
     (fun s ->
-      match Gcloud_runtime.date_time_of_string s with
+      match Gcloud_runtime.timestamp_of_string s with
       | Ok t ->
-          Printf.printf "  %s -> %s\n" s (Gcloud_runtime.date_time_to_string t)
+          Printf.printf "  %s -> %s\n" s (Gcloud_runtime.timestamp_to_string t)
       | Error e -> Printf.printf "  %s -> error: %s\n" s e)
     [
       "2026-12-02T10:15:40.120Z";

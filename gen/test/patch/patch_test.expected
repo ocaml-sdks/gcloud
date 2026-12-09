@@ -112,7 +112,7 @@ val attach_media :
   Schemas_widgets.Widget.t Gcloud_media.upload
 == constructors
 nothing: {}
-scalars set: {"name":"w","size":3,"count":"9007199254740993","ratio":0.5,"enabled":false,"expireTime":"2026-12-03T10:00:00.5Z","ttl":"90s","state":"ACTIVE","extra":[1]}
+scalars set: {"name":"w","size":3,"count":"9007199254740993","ratio":0.5,"enabled":false,"expireTime":"2026-12-03T10:00:00.500Z","ttl":"90s","state":"ACTIVE","extra":[1]}
 scalars removed: {"name":null,"size":null,"count":null,"expireTime":null,"ttl":null,"state":null,"extra":null}
 an entry removed, one set: {"labels":{"env":null,"team":"a"}}
 a key with a dot removed: {"labels":{"a.b":null}}

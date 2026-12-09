@@ -48,7 +48,7 @@ module Snapshot = struct
     Jsont.Object.map ~kind:"Snapshot" (fun expire_time labels name topic ->
         { expire_time; labels; name; topic })
     |> Jsont.Object.mem "expireTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "labels"

@@ -15,7 +15,7 @@ module Recent_query = struct
       (fun last_run_time logging_query name ops_analytics_query ->
         { last_run_time; logging_query; name; ops_analytics_query })
     |> Jsont.Object.mem "lastRunTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_run_time)
     |> Jsont.Object.mem "loggingQuery"

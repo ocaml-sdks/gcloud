@@ -777,7 +777,7 @@ module Condition = struct
            | Stdlib.Option.Some (Instance_reason v) -> Stdlib.Option.Some v
            | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "lastTransitionTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_transition_time)
     |> Jsont.Object.mem "message"
@@ -2653,7 +2653,7 @@ module Service = struct
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.conditions)
     |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "creator"
@@ -2672,7 +2672,7 @@ module Service = struct
          ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.default_uri_disabled)
     |> Jsont.Object.mem "deleteTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
     |> Jsont.Object.mem "description"
@@ -2686,7 +2686,7 @@ module Service = struct
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.mem "expireTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.mem "functionalType"
@@ -2802,7 +2802,7 @@ module Service = struct
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "uri"

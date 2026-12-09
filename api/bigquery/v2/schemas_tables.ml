@@ -770,7 +770,7 @@ module Materialized_view_status = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_refresh_status)
     |> Jsont.Object.mem "refreshWatermark"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.refresh_watermark)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

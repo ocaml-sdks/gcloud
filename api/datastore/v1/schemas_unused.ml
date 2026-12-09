@@ -85,7 +85,7 @@ module Common_metadata = struct
       (fun end_time labels operation_type start_time state ->
         { end_time; labels; operation_type; start_time; state })
     |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
     |> Jsont.Object.mem "labels"
@@ -103,7 +103,7 @@ module Common_metadata = struct
            v = Common_metadata_operation_type.OPERATION_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.operation_type)
     |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "state"
@@ -710,7 +710,7 @@ module Common_metadata_v1beta1 = struct
       (fun end_time labels operation_type start_time state ->
         { end_time; labels; operation_type; start_time; state })
     |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
     |> Jsont.Object.mem "labels"
@@ -729,7 +729,7 @@ module Common_metadata_v1beta1 = struct
            v = Common_metadata_v1beta1_operation_type.OPERATION_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.operation_type)
     |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "state"

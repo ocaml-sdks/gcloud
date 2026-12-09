@@ -44,7 +44,7 @@ module Generate_access_token_response = struct
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.access_token)
     |> Jsont.Object.mem "expireTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expire_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

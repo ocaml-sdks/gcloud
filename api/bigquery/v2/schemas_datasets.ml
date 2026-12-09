@@ -374,11 +374,11 @@ module Replica = struct
           replica_state;
         })
     |> Jsont.Object.mem "backfillCompletionTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.backfill_completion_time)
     |> Jsont.Object.mem "creationTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.creation_time)
     |> Jsont.Object.mem "failoverReservationUri" (Jsont.option Jsont.string)
@@ -391,11 +391,11 @@ module Replica = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.mem "primaryAssignmentCompletionTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.primary_assignment_completion_time)
     |> Jsont.Object.mem "primaryAssignmentTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.primary_assignment_time)
     |> Jsont.Object.mem "replicaOptions" (Jsont.option Replica_options.jsont)
@@ -942,7 +942,7 @@ module Undelete_dataset_request = struct
     Jsont.Object.map ~kind:"Undelete_dataset_request" (fun deletion_time ->
         { deletion_time })
     |> Jsont.Object.mem "deletionTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deletion_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

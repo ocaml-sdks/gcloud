@@ -479,7 +479,7 @@ end = struct
              | Stdlib.Option.Some (String_value v) -> Stdlib.Option.Some v
              | _ -> Stdlib.Option.None)
       |> Jsont.Object.mem "timestampValue"
-           (Gcloud_runtime.optional Gcloud_runtime.date_time)
+           (Gcloud_runtime.optional Gcloud_runtime.timestamp)
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
            ~enc:(fun (r : t) ->
              match r.value_type with
@@ -996,7 +996,7 @@ module Aggregation_result_batch = struct
            = Aggregation_result_batch_more_results.MORE_RESULTS_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.more_results)
     |> Jsont.Object.mem "readTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.read_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1075,7 +1075,7 @@ module Read_only = struct
   let jsont =
     Jsont.Object.map ~kind:"Read_only" (fun read_time -> { read_time })
     |> Jsont.Object.mem "readTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.read_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1434,7 +1434,7 @@ module Mutation = struct
            | Stdlib.Option.Some (Update v) -> Stdlib.Option.Some v
            | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) ->
            match r.conflict_detection_strategy with
@@ -1572,7 +1572,7 @@ module Mutation_result = struct
          ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.conflict_detected)
     |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "key" (Jsont.option Key.jsont)
@@ -1584,7 +1584,7 @@ module Mutation_result = struct
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.transform_results)
     |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "version"
@@ -1618,7 +1618,7 @@ module Commit_response = struct
       (fun commit_time index_updates mutation_results ->
         { commit_time; index_updates; mutation_results })
     |> Jsont.Object.mem "commitTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.commit_time)
     |> Jsont.Object.mem "indexUpdates"
@@ -1651,7 +1651,7 @@ module Entity_result = struct
       (fun create_time cursor entity update_time version ->
         { create_time; cursor; entity; update_time; version })
     |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "cursor"
@@ -1663,7 +1663,7 @@ module Entity_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.entity)
     |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "version"
@@ -1995,7 +1995,7 @@ module Read_options = struct
            | Stdlib.Option.Some (Read_consistency v) -> Stdlib.Option.Some v
            | _ -> Stdlib.Option.None)
     |> Jsont.Object.mem "readTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) ->
            match r.consistency_type with
@@ -2080,7 +2080,7 @@ module Lookup_response = struct
          ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.missing)
     |> Jsont.Object.mem "readTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.read_time)
     |> Jsont.Object.mem "transaction"
@@ -2215,7 +2215,7 @@ module Query_result_batch = struct
            v = Query_result_batch_more_results.MORE_RESULTS_TYPE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.more_results)
     |> Jsont.Object.mem "readTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.read_time)
     |> Jsont.Object.mem "skippedCursor"

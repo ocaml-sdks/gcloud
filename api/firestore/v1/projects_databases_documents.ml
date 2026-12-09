@@ -116,7 +116,7 @@ let delete ~name ?current_document_exists ?current_document_update_time
            Gcloud_runtime.Query.opt "currentDocument.exists"
              Stdlib.string_of_bool current_document_exists;
            Gcloud_runtime.Query.opt "currentDocument.updateTime"
-             Gcloud_runtime.date_time_to_string current_document_update_time;
+             Gcloud_runtime.timestamp_to_string current_document_update_time;
            Gcloud_runtime.Query.opt_list "requestOptions.requestTags"
              Stdlib.Fun.id request_options_request_tags;
          ])
@@ -153,7 +153,7 @@ let get ~name ?mask_field_paths ?read_time ?request_options_request_tags
            Gcloud_runtime.Query.opt_list "mask.fieldPaths" Stdlib.Fun.id
              mask_field_paths;
            Gcloud_runtime.Query.opt "readTime"
-             Gcloud_runtime.date_time_to_string read_time;
+             Gcloud_runtime.timestamp_to_string read_time;
            Gcloud_runtime.Query.opt_list "requestOptions.requestTags"
              Stdlib.Fun.id request_options_request_tags;
            Gcloud_runtime.Query.opt "transaction" Gcloud_runtime.base64_encode
@@ -184,7 +184,7 @@ let list ~parent ~collection_id ?mask_field_paths ?order_by ?page_size
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "readTime"
-             Gcloud_runtime.date_time_to_string read_time;
+             Gcloud_runtime.timestamp_to_string read_time;
            Gcloud_runtime.Query.opt "recursive" Stdlib.string_of_bool recursive;
            Gcloud_runtime.Query.opt_list "requestOptions.requestTags"
              Stdlib.Fun.id request_options_request_tags;
@@ -262,7 +262,7 @@ let list_documents ~parent ~collection_id ?mask_field_paths ?order_by ?page_size
            Gcloud_runtime.Query.opt "pageSize" Stdlib.string_of_int page_size;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
            Gcloud_runtime.Query.opt "readTime"
-             Gcloud_runtime.date_time_to_string read_time;
+             Gcloud_runtime.timestamp_to_string read_time;
            Gcloud_runtime.Query.opt "recursive" Stdlib.string_of_bool recursive;
            Gcloud_runtime.Query.opt_list "requestOptions.requestTags"
              Stdlib.Fun.id request_options_request_tags;
@@ -346,7 +346,7 @@ let patch ~name ?current_document_exists ?current_document_update_time
            Gcloud_runtime.Query.opt "currentDocument.exists"
              Stdlib.string_of_bool current_document_exists;
            Gcloud_runtime.Query.opt "currentDocument.updateTime"
-             Gcloud_runtime.date_time_to_string current_document_update_time;
+             Gcloud_runtime.timestamp_to_string current_document_update_time;
            Gcloud_runtime.Query.opt_list "mask.fieldPaths" Stdlib.Fun.id
              mask_field_paths;
            Gcloud_runtime.Query.opt_list "requestOptions.requestTags"

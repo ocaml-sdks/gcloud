@@ -61,7 +61,7 @@ module Pitr_snapshot = struct
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.database_uid)
     |> Jsont.Object.mem "snapshotTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.snapshot_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -568,7 +568,7 @@ module Database = struct
            v = Database_concurrency_mode.CONCURRENCY_MODE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.concurrency_mode)
     |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "databaseEdition"
@@ -591,11 +591,11 @@ module Database = struct
              .DELETE_PROTECTION_STATE_UNSPECIFIED)
          ~enc:(fun (r : t) -> r.delete_protection_state)
     |> Jsont.Object.mem "deleteTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_time)
     |> Jsont.Object.mem "earliestVersionTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.earliest_version_time)
     |> Jsont.Object.mem "etag"
@@ -691,7 +691,7 @@ module Database = struct
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "versionRetentionPeriod"
@@ -781,7 +781,7 @@ module Export_documents_request = struct
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.output_uri_prefix)
     |> Jsont.Object.mem "snapshotTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.snapshot_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -476,9 +476,30 @@ module Endpoint = struct
     else { op with base_url = Option.map (in_universe universe) op.base_url }
 end
 
-(* Formats (PLAN 6.7): date-time and date are Openapi_runtime's;
-   google-duration and google-fieldmask, protobuf's JSON mapping of
-   Duration and FieldMask, are here. *)
+(* Formats (PLAN 6.7): proto3's JSON mapping is Protojson_jsont's
+   (google-datetime, google-duration, google-fieldmask, int64, uint64,
+   bytes, doubles); date-time, date and Uint32 are Openapi_runtime's. *)
+
+let int64_string = Protojson_jsont.int64
+let uint64_string = Protojson_jsont.uint64
+let uint64_to_string = Protojson_jsont.uint64_to_string
+let base64 = Protojson_jsont.bytes
+let base64_encode = Protojson_jsont.base64_encode
+let base64url = Protojson_jsont.bytes_url
+let base64url_encode = Protojson_jsont.base64url_encode
+let timestamp = Protojson_jsont.timestamp
+let timestamp_of_string = Protojson_jsont.timestamp_of_string
+let timestamp_to_string = Protojson_jsont.timestamp_to_string
+let duration = Protojson_jsont.duration
+let duration_of_string = Protojson_jsont.duration_of_string
+let duration_to_string = Protojson_jsont.duration_to_string
+let field_mask = Protojson_jsont.field_mask_json
+let field_mask_of_string = Protojson_jsont.field_mask_json_of_string
+let field_mask_to_string = Protojson_jsont.field_mask_json_to_string
+let double = Protojson_jsont.double
+let double_to_string = Protojson_jsont.double_to_string
+let double_of_string = Protojson_jsont.double_of_string
+let uint32_int = Protojson_jsont.uint32_int
 
 (* uint32 parameters as ints: checked when the request is made. *)
 let uint32_int_to_string i =
@@ -487,193 +508,6 @@ let uint32_int_to_string i =
   | None ->
       invalid_arg
         (Printf.sprintf "%d is not a uint32 parameter (0 to 4294967295)" i)
-
-let uint32_int =
-  Jsont.map ~kind:"uint32"
-    ~dec:(fun v ->
-      let v = Uint32.to_int64 v in
-      if Int64.compare v (Int64.of_int max_int) > 0 then
-        Jsont.Error.msgf Jsont.Meta.none "%Ld is beyond an int here" v
-      else Int64.to_int v)
-    ~enc:(fun i ->
-      match Uint32.of_int i with
-      | Some v -> v
-      | None -> Jsont.Error.msgf Jsont.Meta.none "%d is not a uint32" i)
-    Uint32.jsont
-
-(* A Duration: seconds with up to 9 fractional digits and the suffix s,
-   negative or not ("-3.5s"), within protobuf's range (10,000 years). *)
-let max_duration_s = 315_576_000_000L
-let ps_per_s = 1_000_000_000_000L
-
-let duration_of_string s =
-  let fail () =
-    Stdlib.Error
-      (Printf.sprintf "%S is not a duration (seconds, as \"3.5s\")" s)
-  in
-  let n = String.length s in
-  let digits t = t <> "" && String.for_all (fun c -> c >= '0' && c <= '9') t in
-  if n < 2 || s.[n - 1] <> 's' then fail ()
-  else
-    let body = String.sub s 0 (n - 1) in
-    let neg = body <> "" && body.[0] = '-' in
-    let body =
-      if neg then String.sub body 1 (String.length body - 1) else body
-    in
-    let whole, frac =
-      match String.index_opt body '.' with
-      | Some i ->
-          ( String.sub body 0 i,
-            String.sub body (i + 1) (String.length body - i - 1) )
-      | None -> (body, "")
-    in
-    if
-      (not (digits whole))
-      || String.length whole > 12
-      || (frac <> "" && not (digits frac))
-      || String.length frac > 9
-      || (String.contains body '.' && frac = "")
-    then fail ()
-    else
-      let secs = Int64.of_string whole in
-      let nanos =
-        if frac = "" then 0
-        else
-          int_of_string frac
-          * int_of_string ("1" ^ String.make (9 - String.length frac) '0')
-      in
-      if
-        Int64.compare secs max_duration_s > 0
-        || (secs = max_duration_s && nanos > 0)
-      then fail ()
-      else
-        let d = Int64.to_int (Int64.div secs 86400L)
-        and ps =
-          Int64.add
-            (Int64.mul (Int64.rem secs 86400L) ps_per_s)
-            (Int64.mul (Int64.of_int nanos) 1000L)
-        in
-        match Ptime.Span.of_d_ps (d, ps) with
-        | Some span -> Ok (if neg then Ptime.Span.neg span else span)
-        | None -> fail ()
-
-(* As protobuf writes it: 0, 3, 6 or 9 fractional digits (finer than a
-   nanosecond is truncated). *)
-let duration_to_string span =
-  let neg = Ptime.Span.compare span Ptime.Span.zero < 0 in
-  let d, ps = Ptime.Span.to_d_ps (if neg then Ptime.Span.neg span else span) in
-  let secs =
-    Int64.add (Int64.mul (Int64.of_int d) 86400L) (Int64.div ps ps_per_s)
-  in
-  let nanos = Int64.to_int (Int64.div (Int64.rem ps ps_per_s) 1000L) in
-  let frac =
-    if nanos = 0 then ""
-    else if nanos mod 1_000_000 = 0 then
-      Printf.sprintf ".%03d" (nanos / 1_000_000)
-    else if nanos mod 1000 = 0 then Printf.sprintf ".%06d" (nanos / 1000)
-    else Printf.sprintf ".%09d" nanos
-  in
-  Printf.sprintf "%s%Ld%ss" (if neg then "-" else "") secs frac
-
-(* A FieldMask: paths separated by commas ("name,labels.env"); an empty
-   string is no path. *)
-let field_mask_of_string s =
-  if s = "" then Ok []
-  else
-    let paths = String.split_on_char ',' s in
-    if
-      List.exists
-        (fun p ->
-          p = ""
-          || String.exists
-               (function ' ' | '\t' | '\n' | '\r' -> true | _ -> false)
-               p)
-        paths
-    then
-      Stdlib.Error
-        (Printf.sprintf "%S is not a field mask (paths separated by commas)" s)
-    else Ok paths
-
-let field_mask_to_string = String.concat ","
-
-let of_string ~kind ~enc of_string =
-  Jsont.map ~kind
-    ~dec:(fun s ->
-      match of_string s with
-      | Ok v -> v
-      | Stdlib.Error e -> Jsont.Error.msg Jsont.Meta.none e)
-    ~enc Jsont.string
-
-let duration =
-  of_string ~kind:"google-duration" ~enc:duration_to_string duration_of_string
-
-let field_mask =
-  of_string ~kind:"google-fieldmask" ~enc:field_mask_to_string
-    field_mask_of_string
-
-(* The URL-safe alphabet (RFC 4648 section 5), padded, for members
-   documented as base64url (Gmail's raw, Admin's photoData); read as
-   Openapi_runtime.base64 reads, in either alphabet. *)
-let base64url_encode s =
-  String.map
-    (function '+' -> '-' | '/' -> '_' | c -> c)
-    (Openapi_runtime.base64_encode s)
-
-let base64url =
-  of_string ~kind:"base64url" ~enc:base64url_encode (fun s ->
-      Result.map_error json_error
-        (Jsont.Json.decode' Openapi_runtime.base64 (Jsont.Json.string s)))
-
-(* proto3 JSON's float and double (protobuf.dev, "ProtoJSON Format"): a
-   number, or the strings "NaN", "Infinity", "-Infinity"; a number in a
-   string is accepted too. Jsont.number writes a non-finite float as null. *)
-let double_to_string f =
-  if Float.is_nan f then "NaN"
-  else if f = Float.infinity then "Infinity"
-  else if f = Float.neg_infinity then "-Infinity"
-  else Openapi_runtime.Query.float f
-
-let double_of_string s =
-  match s with
-  | "NaN" -> Ok Float.nan
-  | "Infinity" -> Ok Float.infinity
-  | "-Infinity" -> Ok Float.neg_infinity
-  | _ -> (
-      let decimal =
-        s <> ""
-        && String.for_all
-             (function
-               | '0' .. '9' | '-' | '+' | '.' | 'e' | 'E' -> true | _ -> false)
-             s
-      in
-      match if decimal then float_of_string_opt s else None with
-      | Some f when Float.is_finite f -> Ok f
-      | Some _ ->
-          Stdlib.Error (Printf.sprintf "%S is out of the range of doubles" s)
-      | None ->
-          Stdlib.Error
-            (Printf.sprintf
-               "%S is not a double (a number, NaN, Infinity or -Infinity)" s))
-
-let double_string =
-  of_string ~kind:"double" ~enc:double_to_string double_of_string
-
-(* A decimal beyond the range of doubles is refused, as protobuf-java's
-   JsonFormat (parseDouble) refuses it, as a number or a string; below it,
-   it reads as 0 or a subnormal, as there and in Python's json_format. *)
-let finite_number =
-  Jsont.map ~kind:"double"
-    ~dec:(fun f ->
-      if Float.is_finite f then f
-      else
-        Jsont.Error.msg Jsont.Meta.none "a number out of the range of doubles")
-    ~enc:Fun.id Jsont.number
-
-let double =
-  Jsont.any ~kind:"double" ~dec_null:Jsont.number ~dec_number:finite_number
-    ~dec_string:double_string
-    ~enc:(fun f -> if Float.is_finite f then Jsont.number else double_string)
-    ()
 
 type error_item = {
   domain : string option;

@@ -15,7 +15,7 @@ module Publish_operation = struct
          ~enc_omit:(fun v -> v = 0)
          ~enc:(fun (r : t) -> r.hedged_attempt_count)
     |> Jsont.Object.mem "publishStartTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
+         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.publish_start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

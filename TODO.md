@@ -26,10 +26,15 @@ endpoint.
 More candidates for openapi-gen, agreed, with where its maintainer
 would put them:
 
-- Polling a long-running operation: a generic loop (deadline, backoff,
-  cancel) taking from the SDK what "done" and "the result" are
-  (`Gcloud_runtime.Operation`, `Helpers.wait`). Would take, in the
-  runners.
+- Polling a long-running operation: `Helpers.wait` and BigQuery's job
+  wait take their delays and deadline from `Openapi_runner.Poll`; the
+  runners' `poll` itself would need to start from an answer in hand (the
+  operation a method returns: no request if it is done, the first poll
+  after the first delay), and, for a request that itself waits
+  (Compute's `wait`), a last attempt cut at the deadline even below 1 s,
+  without retries, whose failure after the deadline is `Poll_timeout`.
+  `Gcloud_runtime.RUNNER`, over which `wait` is written once, has no
+  `poll`.
 - JWTs signed with RS256 and the JWT-bearer grant
   (`gcloud-auth-service-account`): the GitHub SDK has its own copy.
   Would take as a package of its own beside openapi-oauth2; low

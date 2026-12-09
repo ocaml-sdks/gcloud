@@ -1385,13 +1385,15 @@ module Make (R : RUNNER) = struct
       match (j.status, failure_of_job job j) with
       | _, Some f -> R.fail (Job_failed f)
       | Some { state = Some "DONE"; _ }, None -> return j
-      | _ ->
-          let waited = R.now t.client -. start in
-          if waited >= deadline then R.fail (timeout_error job waited)
-          else
-            let d = G.Operation.delay backoff ~attempt in
-            let* () = R.sleep t.client (Float.min d (deadline -. waited)) in
-            loop (attempt + 1)
+      | _ -> (
+          match
+            Openapi_runner.Poll.next ~deadline backoff ~started:start
+              ~now:(R.now t.client) ~attempt
+          with
+          | `Timeout waited -> R.fail (timeout_error job waited)
+          | `Sleep d ->
+              let* () = R.sleep t.client d in
+              loop (attempt + 1))
     in
     loop 1
 
@@ -1536,7 +1538,7 @@ module Make (R : RUNNER) = struct
                   if R.now t.client -. t0 < 1. then
                     R.sleep t.client
                       (Float.min
-                         (G.Operation.delay poll_backoff ~attempt)
+                         (Openapi_runner.Poll.delay poll_backoff ~attempt)
                          (Float.max 0. (deadline -. (R.now t.client -. start))))
                   else return ()
                 in

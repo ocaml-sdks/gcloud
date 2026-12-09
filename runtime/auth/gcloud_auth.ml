@@ -812,7 +812,7 @@ let rec status_of_error : Openapi_runner.error -> int option = function
   | Redirected { status; _ } ->
       Some status
   | Rate_limited { error; _ } -> status_of_error error
-  | Transport _ | Runtime _ | Page_cycle _ -> None
+  | Transport _ | Runtime _ | Page_cycle _ | Poll_timeout _ -> None
 
 (* What a user's consent gives (Gcloud_oauth makes it, of the token of
    openapi-oauth2's web flow). *)
@@ -1120,7 +1120,7 @@ module Make (Io : IO) = struct
                   }
             | Rate_limited { error; _ } -> response error
             | Transport m | Runtime m -> Error m
-            | Page_cycle _ as e ->
+            | (Page_cycle _ | Poll_timeout _) as e ->
                 Error (Format.asprintf "%a" Openapi_runner.pp_error e)
           in
           return (match r with Ok raw -> Ok raw | Error e -> response e)

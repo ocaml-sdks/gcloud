@@ -278,7 +278,7 @@ let check_login_hint ~login_hint (g : C.grant) =
 let rec failed ~url : Openapi_runner.error -> error = function
   | Transport message | Runtime message ->
       Unreachable { url; message = sanitize message }
-  | Page_cycle _ as e ->
+  | (Page_cycle _ | Poll_timeout _) as e ->
       Unreachable
         {
           url;

@@ -98,6 +98,17 @@ let () =
   in
   cycle [ ("project", "p"); ("pageToken", "A") ];
   cycle [ ("page", "2") ];
+  (* openapi-gen's poll timeout: an operation's. *)
+  (match
+     Gcloud_runtime.of_runner_error
+       (Openapi_runner.Poll_timeout
+          { path = "/v2/projects/p/locations/l/operations/op1"; waited = 2.5 })
+   with
+  | Gcloud_runtime.Operation_timeout _ as e ->
+      Format.printf "poll timeout: %a@." Gcloud_runtime.pp_error e
+  | e ->
+      Format.printf "poll timeout, not Operation_timeout: %a@."
+        Gcloud_runtime.pp_error e);
   print_endline "== requests";
   request
     (S.Objects.get ~bucket:"gcp-public-data-landsat"

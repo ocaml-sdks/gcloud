@@ -464,7 +464,7 @@ type error =
       (** Anything else the runner reports: a transport failure or timeout,
           an undecodable response, an error status whose body is not
           Google's (a rate limit whose body is Google's is [Api]; a page
-          cycle is [Page_cycle]). *)
+          cycle is [Page_cycle]; a poll's timeout is [Operation_timeout]). *)
   | Page_cycle of { token : string }
       (** Following pages came back to a page token already sent: the
           next page token of the last page fetched. The runners' pages
@@ -477,7 +477,8 @@ type error =
           [httpErrorStatusCode]. *)
   | Operation_timeout of { name : string; waited : float }
       (** A long-running operation was not done by the deadline of a wait
-          (seconds waited). *)
+          (seconds waited). {!of_runner_error} makes openapi-gen's
+          [Openapi_runner.Poll_timeout] it, named by the path polled. *)
 
 exception Error of error
 (** How [Gcloud_lwt] and [Gcloud_eio] report failures. *)
@@ -488,7 +489,8 @@ val of_runner_error : Openapi_runner.error -> error
     is one, as a server-streaming method answers (Firestore's [runQuery]:
     [[{"error": ...}]]). The runner's [Page_cycle] is
     {!constructor-Page_cycle}, with the [pageToken] of the request sent
-    again (or its whole query, for a request without). *)
+    again (or its whole query, for a request without); its [Poll_timeout]
+    is {!constructor-Operation_timeout}, whose [name] is the path polled. *)
 
 val pp_api_error : Format.formatter -> api_error -> unit
 val pp_error : Format.formatter -> error -> unit
@@ -780,18 +782,17 @@ module Operation : sig
   val cancel : _ t -> unit op option
   (** The request cancelling the operation, if its API can. *)
 
-  type backoff = {
+  type backoff = Openapi_runner.Poll.backoff = {
     initial : float;  (** Seconds before the first poll. *)
     multiplier : float;
     max_delay : float;  (** Cap on the delay between polls. *)
   }
+  (** openapi-gen's: the delays are {!Openapi_runner.Poll.delay}'s,
+      exponential with jitter (75% to 100% of it). *)
 
   val default_backoff : backoff
-  (** 1 s, times 1.5 at each poll, up to 20 s. *)
-
-  val delay : backoff -> attempt:int -> float
-  (** The delay before poll number [attempt] (from 1): exponential, with
-      jitter (75% to 100% of it). *)
+  (** 1 s, times 1.5 at each poll, up to 20 s
+      ({!Openapi_runner.Poll.default_backoff}). *)
 end
 
 (** {1 For runners}

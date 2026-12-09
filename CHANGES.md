@@ -71,8 +71,10 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   openapi-gen's `Openapi_runner.Page_cycle` becomes too through
   `of_runner_error`; overrides where Discovery does not say which member
   holds the items), typed long-running operations (result types from the
-  protos' `operation_info`; Compute's own operations), Google's errors and
-  their typed details.
+  protos' `operation_info`; Compute's own operations; waited for with
+  openapi-gen's `Openapi_runner.Poll` delays and deadline, whose
+  `Poll_timeout` becomes `Operation_timeout` through `of_runner_error`),
+  Google's errors and their typed details.
 - Merge patches: the `PATCH` methods of Storage, BigQuery, Compute, Cloud
   SQL and the older APIs documenting patch semantics take a patch
   built by their body schema's generated `patch` constructor (a member

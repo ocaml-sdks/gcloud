@@ -39,6 +39,8 @@ an audience list: client 123-abc.apps.googleusercontent.com, refresh 1//refresh,
   the secret in the user credentials: true
 an audience list, azp this client: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], sub 1001, email -, hd -
   the secret in the user credentials: true
+one audience, azp another client: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], no identity
+  the secret in the user credentials: true
 email_verified as a string: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], sub 1001, email u@example.com (verified), hd -
   the secret in the user credentials: true
 exp as a string: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], no identity

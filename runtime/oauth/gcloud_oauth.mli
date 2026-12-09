@@ -142,7 +142,8 @@ val grant :
     redirect's), and who consented, from the token's ID token
     ({!Gcloud_auth.Consent.type-identity}: its claims read and checked by
     [Openapi_oauth2.Id_token]: Google's issuer, the client id in the
-    audience (and as [azp] when the audience has several), a numeric
+    audience, and as [azp] when the token has one (as it must when the
+    audience has several), a numeric
     expiry checked against the client's clock, {!client_of_string}'s
     [now]; none when any check fails or [sub] is empty). A token
     without a refresh token is an error ([Unreachable], naming what is
@@ -180,8 +181,8 @@ val error : Openapi_oauth2.error -> Gcloud_auth.error
       [Unreachable] without one or with a success that does not decode,
       at its endpoint: the response's body is not in the message;
     - an answer that the flow does not accept ([Invalid]: a redirect
-      without the session's [state], a token response without a token) is
-      [Invalid_credentials];
+      with the session's [state] but without a [code], a token response
+      without a token) is [Invalid_credentials];
     - a flow stopped before the answer ([Stopped]: the listener's deadline,
       or the listener closed) is [No_credentials]. *)
 

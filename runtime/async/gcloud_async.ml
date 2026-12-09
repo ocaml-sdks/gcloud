@@ -36,6 +36,7 @@ module Oauth_lock = struct
 
   let create () = Throttle.Sequencer.create ~continue_on_error:true ()
   let with_lock = Throttle.enqueue
+  let protect f = f ()
 end
 
 module Oauth = Openapi_oauth2.Make (Token_runner) (Oauth_lock)
@@ -188,6 +189,19 @@ let run ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
       runner_errors (fun () ->
           R.run ?timeout ?retry ?idempotent ?follow_redirects ?headers
             ?on_response ?on_retry ?credentials client.runner op)
+
+(* openapi-gen's poll, on the request that [run] sends; its errors as
+   [run]'s (Poll_timeout: Operation_timeout). *)
+let poll ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
+    ?on_retry ?credentials ?deadline ?min_timeout ?backoff ?first
+    (client : Client.t) ready op =
+  match prepare ?credentials client op with
+  | exception e -> Io.fail e
+  | op ->
+      runner_errors (fun () ->
+          R.poll ?timeout ?retry ?idempotent ?follow_redirects ?headers
+            ?on_response ?on_retry ?credentials ?deadline ?min_timeout ?backoff
+            ?first client.runner ready op)
 
 (* The runner's download: one attempt (a 401 renews a provider's token),
    then the callback with a 2xx response; the pipe closed (the transfer
@@ -360,6 +374,23 @@ type bound = {
     ?credentials:bool ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     ('i, exn) result Pipe.Reader.t;
+  poll :
+    'a 'b.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    ?deadline:float ->
+    ?min_timeout:float ->
+    ?backoff:Openapi_runner.Poll.backoff ->
+    ?first:'a ->
+    ('a -> 'b option) ->
+    'a Gcloud_runtime.op ->
+    'b Deferred.t;
 }
 
 let bound client =
@@ -383,7 +414,13 @@ let bound client =
     items ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
       ?on_retry ?credentials client op
   in
-  { client; run; fold_pages; all; items }
+  let poll ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
+      ?on_retry ?credentials ?deadline ?min_timeout ?backoff ?first ready op =
+    poll ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
+      ?on_retry ?credentials ?deadline ?min_timeout ?backoff ?first client ready
+      op
+  in
+  { client; run; fold_pages; all; items; poll }
 
 module Operation = struct
   let poll = H.poll

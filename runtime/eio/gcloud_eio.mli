@@ -45,7 +45,8 @@ val http :
 (** [Openapi_oauth2.Make] over {!http}'s client
     ([Gcloud_oauth.Token_runner]: no credentials, no base URL, its log and
     timeouts), with [Eio.Mutex] ([use_ro]) as the lock of
-    [Oauth.credentials]: [Oauth.exchange (http conn) session code]
+    [Oauth.credentials], whose refresh goes on when the fiber that started
+    it is cancelled ([Eio.Cancel.protect]): [Oauth.exchange (http conn) session code]
     exchanges the code of a user's consent ([Gcloud_oauth.grant] makes the
     token a grant). Google's user credentials are {!Auth.of_grant}'s, on
     the token client of {!Auth}, rather than [Oauth.credentials]. *)
@@ -220,6 +221,32 @@ val items :
     the fiber consuming them, which gets the exceptions); the options as
     {!val-fold_pages}'s. *)
 
+(** {1 Waiting for a job} *)
+
+val poll :
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
+  ?deadline:float ->
+  ?min_timeout:float ->
+  ?backoff:Openapi_runner.Poll.backoff ->
+  ?first:'a ->
+  Client.t ->
+  ('a -> 'b option) ->
+  'a Gcloud_runtime.op ->
+  'b
+(** [poll client ready op] waits for a job to be done, as
+    [Gcloud_lwt.poll]: openapi-gen's [poll] ({!Openapi_eio.CALLS.poll}) on
+    {!val-run}'s requests, its errors as {!val-run}'s ([Operation_timeout]
+    at the deadline); cancelling the fiber stops the waiting, not the job; the delays are
+    slept on the clock of the client's connection context. For Google's
+    long-running operations, {!Operation.wait} is the typed wait. *)
+
 (** {1 Bound clients} *)
 
 type bound = {
@@ -278,6 +305,24 @@ type bound = {
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i Seq.t;
       (** {!val-items} *)
+  poll :
+    'a 'b.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    ?deadline:float ->
+    ?min_timeout:float ->
+    ?backoff:Openapi_runner.Poll.backoff ->
+    ?first:'a ->
+    ('a -> 'b option) ->
+    'a Gcloud_runtime.op ->
+    'b;
+      (** {!val-poll} *)
 }
 (** The functions above bound to a client, with the field names of
     openapi-gen's runners ([Openapi_eio.S.bound]): [let g = bound client in
@@ -287,8 +332,8 @@ type bound = {
     is not. *)
 
 val bound : Client.t -> bound
-(** [bound client] is {!val-run}, {!val-fold_pages}, {!val-all} and {!val-items},
-    bound to [client]. *)
+(** [bound client] is {!val-run}, {!val-fold_pages}, {!val-all},
+    {!val-items} and {!val-poll}, bound to [client]. *)
 
 (** {1 Long-running operations} *)
 

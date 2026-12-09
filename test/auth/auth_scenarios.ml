@@ -1175,10 +1175,11 @@ module Make (R : RUNNER) = struct
      verifier against the URL's challenge, and the redirect URI), the
      grant, the authorized_user file saved, loaded, and used for tokens,
      the second one after the first has expired (the scenario's clock).
-     Then a redirect with another state, a code that the token endpoint
-     refuses, and a wait cancelled while the listener waits (once it has
-     answered a request). Bounded: the listener's deadline (20 s), the
-     browser's socket timeouts (5 s), every wait for a thread 5 s. *)
+     Then requests with another state or none, ignored before the
+     redirect, a code that the token endpoint refuses, and a wait
+     cancelled while the listener waits (once it has answered a request).
+     Bounded: the listener's deadline (20 s), the browser's socket
+     timeouts (5 s), every wait for a thread 5 s. *)
 
   (* The first line of the listener's answer to [GET target], as a browser
      on this machine sends it. *)
@@ -1254,17 +1255,24 @@ module Make (R : RUNNER) = struct
       | `Cancelled ];
     port : int;
     url : string;
+    before : string list;
+        (** The first lines of the listener's answers to [before]'s
+            requests. *)
     browser : string;  (** The first line of the listener's answer. *)
     thread : (unit, Openapi_oauth2.error) result option;
         (** What [authorize] returned in its thread, once it has. *)
   }
 
-  (* One flow: the browser started by [show] sends [target state]. *)
-  let flow ?cancel ?(answered = Atomic.make false) target =
+  (* One flow: the browser started by [show] sends [before state]'s
+     requests, then [target state]. *)
+  let flow ?cancel ?(answered = Atomic.make false) ?(before = fun _ -> [])
+      target =
     let listener = Openapi_oauth2_loopback.listen () in
     let port = Openapi_oauth2_loopback.port listener in
     let url = ref "" and browser = ref None and answer = ref "-" in
+    let befores = ref [] in
     let thread = Atomic.make None in
+    let browse t = try browse port t with e -> Printexc.to_string e in
     let show u =
       url := u;
       let state = Option.value ~default:"" (url_param u "state") in
@@ -1272,9 +1280,8 @@ module Make (R : RUNNER) = struct
         Some
           (Thread.create
              (fun () ->
-               (answer :=
-                  try browse port (target state)
-                  with e -> Printexc.to_string e);
+               befores := List.map browse (before state);
+               answer := browse (target state);
                Atomic.set answered true)
              ())
     in
@@ -1296,6 +1303,7 @@ module Make (R : RUNNER) = struct
         outcome;
         port;
         url = !url;
+        before = !befores;
         browser = !answer;
         thread = Atomic.get thread;
       }
@@ -1414,15 +1422,28 @@ module Make (R : RUNNER) = struct
                               requests ();
                               return ())))))
     in
-    (* A redirect with another session's state. *)
+    (* Requests with another session's state, or none, ignored (a web page
+       cannot end the sign-in); then the redirect. *)
     clock := t0;
     checks := [];
-    let* fl = flow (fun _ -> redirect "4%2F0Agood" "another-state") in
-    Printf.printf "another state: the browser: %s\n" fl.browser;
+    let* fl =
+      flow
+        ~before:(fun _ ->
+          [
+            redirect "4%2F0Aother" "another-state";
+            "/?error=access_denied&state=another-state";
+            "/?code=4%2F0Aother";
+          ])
+        (redirect "4%2F0Agood")
+    in
+    Printf.printf "another state, or none, then the redirect: the browser: %s\n"
+      (String.concat ", " (fl.before @ [ fl.browser ]));
     (match fl.outcome with
     | `Done (Error e) ->
         Printf.printf "  %s\n" (pp_auth_error (Gcloud_oauth.error e))
-    | `Done (Ok _) -> print_endline "  a code"
+    | `Done (Ok (_, code)) ->
+        Printf.printf "  a code, the redirect's scope: %s\n"
+          (Option.value ~default:"-" (Openapi_oauth2.code_scope code))
     | `Cancelled -> print_endline "  cancelled");
     let* freed = port_freed fl.port in
     Printf.printf "  the listener closed: %b; token requests: %d\n" freed

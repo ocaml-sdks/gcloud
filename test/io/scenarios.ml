@@ -129,6 +129,21 @@ module type RUNNER = sig
     'a io
 
   val cancel : client -> _ Gcloud_runtime.Operation.t -> unit io
+
+  val poll :
+    ?credentials:bool ->
+    ?deadline:float ->
+    ?min_timeout:float ->
+    ?backoff:Openapi_runner.Poll.backoff ->
+    ?first:'a ->
+    client ->
+    ('a -> 'b option) ->
+    'a Gcloud_runtime.op ->
+    'b io
+  (** The runner's [poll]. *)
+
+  val bound_poll : client -> ('a -> 'b option) -> 'a Gcloud_runtime.op -> 'b io
+  (** Through the runner's [bound]. *)
 end
 
 module F = Fake_api
@@ -821,6 +836,109 @@ module Make (R : RUNNER) = struct
     in
     (* The server finishes the request it was in. *)
     Unix.sleepf 1.5;
+    F.clear server;
+    R.return ()
+
+  (* openapi-gen's poll through the runner: its requests as run sends them
+     (the client's credentials, or none), an answer in hand, and its errors
+     as Gcloud_runtime's, the deadline's as Operation_timeout (named after
+     the request's path). Bounded: a deadline of 0.3 s at most, a request
+     held 1 s at most. *)
+  let polls server =
+    pr "== poll";
+    let job =
+      G.make ~meth:`GET ~path:"/v1/projects/p/jobs/j1"
+        ~response:(G.Json Jsont.json) ()
+    in
+    let state = function
+      | Jsont.Object (ms, _) -> (
+          match List.find_opt (fun ((n, _), _) -> n = "state") ms with
+          | Some (_, Jsont.String (s, _)) -> s
+          | _ -> "?")
+      | _ -> "?"
+    in
+    let ready j = if state j = "DONE" then Some "done" else None in
+    let job_state st = Printf.sprintf {|{"name":"j1","state":"%s"}|} st in
+    let job_json st =
+      match Jsont_bytesrw.decode_string Jsont.json (job_state st) with
+      | Ok j -> j
+      | Error e -> failwith e
+    in
+    (* The answers to the polls, the last one repeated. *)
+    let answers states =
+      let n = counter () in
+      F.set_handler server (fun _ ->
+          let i = next n in
+          F.json (job_state (List.nth states (min i (List.length states - 1)))))
+    in
+    let shown () =
+      List.iter
+        (fun (r : F.request) ->
+          pr "  > %s %s, authorization: %s" r.meth r.target
+            (if List.mem_assoc "authorization" r.headers then "yes" else "no"))
+        (F.requests server);
+      F.clear server
+    in
+    let client = R.client_with ~base_url:(F.base_url server) (G.Bearer "t") in
+    answers [ "RUNNING"; "RUNNING"; "DONE" ];
+    let* () =
+      show "until done" Fun.id (fun () -> R.poll ~backoff:fast client ready job)
+    in
+    shown ();
+    let* () =
+      show "~credentials:false" Fun.id (fun () ->
+          R.poll ~credentials:false ~backoff:fast client ready job)
+    in
+    shown ();
+    let* () =
+      show "~first done" Fun.id (fun () ->
+          R.poll ~first:(job_json "DONE") ~backoff:fast client ready job)
+    in
+    pr "  requests: %d" (List.length (F.requests server));
+    F.clear server;
+    answers [ "DONE" ];
+    let t0 = Unix.gettimeofday () in
+    let* () =
+      show "~first running" Fun.id (fun () ->
+          R.poll ~first:(job_json "RUNNING")
+            ~backoff:
+              { G.Operation.initial = 0.2; multiplier = 1.; max_delay = 0.2 }
+            client ready job)
+    in
+    pr "  requests: %d, the first after the first delay: %b"
+      (List.length (F.requests server))
+      (Unix.gettimeofday () -. t0 >= 0.15);
+    F.clear server;
+    answers [ "DONE" ];
+    let* () = show "bound" Fun.id (fun () -> R.bound_poll client ready job) in
+    shown ();
+    answers [ "RUNNING" ];
+    let* () =
+      show "~deadline:0.3" Fun.id (fun () ->
+          R.poll ~deadline:0.3 ~backoff:fast client ready job)
+    in
+    pr "  polled: %b" (List.length (F.requests server) >= 2);
+    F.clear server;
+    F.set_handler server (fun _ ->
+        F.json ~status:404
+          {|{"error":{"code":404,"message":"no such job","status":"NOT_FOUND"}}|});
+    let* () =
+      show "a 404" Fun.id (fun () -> R.poll ~backoff:fast client ready job)
+    in
+    F.clear server;
+    (* A request that gets no answer by the deadline, its timeout cut to
+       the time left, down to min_timeout. *)
+    F.set_handler server (fun _ ->
+        Unix.sleepf 1.;
+        F.json (job_state "RUNNING"));
+    let t0 = Unix.gettimeofday () in
+    let* () =
+      show "~deadline:0.05 ~min_timeout:0.1, no answer" Fun.id (fun () ->
+          R.poll ~deadline:0.05 ~min_timeout:0.1 client ready job)
+    in
+    pr "  returned within 0.6s: %b" (Unix.gettimeofday () -. t0 <= 0.6);
+    (* The server finishes the request it was in. *)
+    Unix.sleepf 1.;
     F.clear server;
     R.return ()
 
@@ -1531,6 +1649,7 @@ module Make (R : RUNNER) = struct
     let* () = retries server client in
     let* () = operations server client in
     let* () = deadlines server client in
+    let* () = polls server in
     F.clear server;
     R.return ()
 end

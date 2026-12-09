@@ -395,8 +395,8 @@ the authorization URL: https://accounts.google.com/o/oauth2/v2/auth, redirect_ur
     client_id = cid
     client_secret = GOCSPX-secret
     refresh_token = 1//consent
-another state: the browser: HTTP/1.1 400 Bad Request
-  invalid credentials: consent: the redirect's state is not this session's (a redirect of another authorization)
+another state, or none, then the redirect: the browser: HTTP/1.1 404 Not Found, HTTP/1.1 404 Not Found, HTTP/1.1 404 Not Found, HTTP/1.1 200 OK
+  a code, the redirect's scope: openid email
   the listener closed: true; token requests: 0
 a code refused: the browser: HTTP/1.1 200 OK
   https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Malformed auth code.

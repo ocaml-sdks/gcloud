@@ -167,8 +167,9 @@ let google_issuers = [ "https://accounts.google.com"; "accounts.google.com" ]
    validation MAY be used to validate the issuer in place of checking the
    token signature"), as Google's OpenID Connect page says for this case.
    [Openapi_oauth2.Id_token] reads the claims and checks the issuer (one
-   of Google's two), the audience (the client id, and [azp] when there
-   are several) and the expiry (items 2 to 5, 9). Anything else, or an
+   of Google's two), the audience (the client id, and [azp] when the
+   token has one, as it must when there are several) and the expiry
+   (items 2 to 5, 9). Anything else, or an
    empty [sub]: no identity. *)
 let identity_of_id_token ~client_id ~now jwt =
   match O.Id_token.claims jwt with

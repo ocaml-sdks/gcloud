@@ -101,14 +101,13 @@ not loopback).
 **The redirect.** Exactly `GET /` with `Host: 127.0.0.1:PORT` (a page
 reaching the port through DNS rebinding sends another Host). Other paths
 (`/favicon.ico`), hosts and methods get a fixed page and are ignored, and
-so is a `GET /` with none of `state`, `code` and `error` (review 3, 4:
-what a web page's `<img src="http://127.0.0.1:PORT/">` sends, the right
-`Host` included). A request to `/` with `Host` right, a `code` or an
-`error`, and a missing, repeated or wrong `state` ends the flow with
-`Invalid_credentials`: a local program, or a web page that guesses the
-port, can thus abort a flow. Rejected: ignoring such requests, which
-would let them keep the listener busy until the timeout (or until
-`max_requests`); ending is simpler to explain.
+so is a `GET /` without the session's `state` (none, another, or
+several: what a web page's `<img src="http://127.0.0.1:PORT/?state=x">`
+sends, the right `Host` included), so that a web page that guesses the
+port cannot end the flow; such requests can only keep the listener busy
+until the timeout (or until `max_requests`). With the session's `state`,
+an `error` ends the flow with `Refused`, and a missing `code`, or a
+repeated `code` or `error`, with `Invalid_credentials`.
 
 **Who consented (review 3, 3).** Aborting is not all another local user
 can do. The authorization URL (with the `state` and the PKCE challenge)

@@ -79,6 +79,13 @@ let () =
 
         let wait = Gcloud_eio.Operation.wait
         let cancel = Gcloud_eio.Operation.cancel
+
+        let poll ?credentials ?deadline ?min_timeout ?backoff ?first c ready op
+            =
+          Gcloud_eio.poll ?credentials ?deadline ?min_timeout ?backoff ?first c
+            ready op
+
+        let bound_poll c ready op = (Gcloud_eio.bound c).poll ready op
       end) in
       S.main server;
       (* Cancelling the fiber of a wait stops the polling: while a poll is

@@ -83,6 +83,12 @@ module S = Scenarios.Make (struct
 
   let wait = Gcloud_async.Operation.wait
   let cancel = Gcloud_async.Operation.cancel
+
+  let poll ?credentials ?deadline ?min_timeout ?backoff ?first c ready op =
+    Gcloud_async.poll ?credentials ?deadline ?min_timeout ?backoff ?first c
+      ready op
+
+  let bound_poll c ready op = (Gcloud_async.bound c).poll ready op
 end)
 
 (* A page failing: the reader sees the items before it, then the end. *)

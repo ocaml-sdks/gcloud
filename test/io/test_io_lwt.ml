@@ -76,6 +76,12 @@ module S = Scenarios.Make (struct
 
   let wait = Gcloud_lwt.Operation.wait
   let cancel = Gcloud_lwt.Operation.cancel
+
+  let poll ?credentials ?deadline ?min_timeout ?backoff ?first c ready op =
+    Gcloud_lwt.poll ?credentials ?deadline ?min_timeout ?backoff ?first c ready
+      op
+
+  let bound_poll c ready op = (Gcloud_lwt.bound c).poll ready op
 end)
 
 (* Cancelling the promise of a wait stops the polling: while a poll is in

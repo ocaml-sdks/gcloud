@@ -242,12 +242,12 @@ accepts connections from loopback addresses only, answers each request
 with a fixed page, ignores other paths and hosts, and gives up after 5
 minutes (`~timeout`); closing it from another thread
 (`Openapi_oauth2_loopback.close`, what the promise's cancellation does
-above) stops the wait within 50 ms. A redirect with another session's
-`state`, or a `code` or `error` without a `state`, ends the flow with an
-error, as does the user refusing (`error=access_denied`); a bare `GET /`
-(what a web page's `<img src="http://127.0.0.1:PORT/">` sends) is
-ignored. The client file is read as untrusted input, as credential files
-are: its URLs must be Google's (`~trust_urls:true` accepts others, which
+above) stops the wait within 50 ms. A request without this session's
+`state` (another session's, or none: what a web page's
+`<img src="http://127.0.0.1:PORT/?state=x">` sends) is ignored, so that a
+web page cannot end the sign-in; with it, the user refusing
+(`error=access_denied`) ends the flow with an error. The client file is
+read as untrusted input, as credential files are: its URLs must be Google's (`~trust_urls:true` accepts others, which
 are not used anyway), and only `googleapis.com` is supported. The code,
 the PKCE verifier, the client secret and the tokens are in no error
 message, no log event of the runner and no message of its own to `Logs`
@@ -263,9 +263,9 @@ their browser to `127.0.0.1:PORT` (this machine's loopback), with this
 session's `state`, and the program would save their refresh token as the
 user's (PKCE does not prevent it: the code goes with the right session).
 They can also end the flow early (an `error=` redirect). They cannot
-obtain the user's own code or tokens. A web page can only end the flow,
-by guessing the port and sending a `code` or an `error` without the
-`state`. Hence, above:
+obtain the user's own code or tokens. A web page that guesses the port
+cannot end the flow: without the session's `state`, its requests are
+ignored. Hence, above:
 the scopes `openid` and `email` make the token response carry an ID
 token, whose claims are the grant's `identity` (`sub`, `email`,
 `email_verified`, `hosted_domain`), and
@@ -277,8 +277,8 @@ The ID token's signature is not checked: it comes straight from
 Google's token endpoint over TLS in exchange for the code, the case
 where OpenID Connect Core 1.0 (3.1.3.7, item 6) lets TLS server
 validation stand in for the signature; `Openapi_oauth2.Id_token` checks
-its issuer, audience (and authorized party, `azp`, when the audience has
-several) and expiry. Do not pass it on to others as a proof of identity.
+its issuer, audience (and authorized party, `azp`, when the token names
+one, as it must when the audience has several) and expiry. Do not pass it on to others as a proof of identity.
 
 The saved file is an `authorized_user` file, the format of gcloud's:
 `GOOGLE_APPLICATION_CREDENTIALS=FILE` makes it what `Client.default`

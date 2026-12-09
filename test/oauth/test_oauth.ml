@@ -216,6 +216,10 @@ let grants () =
          (id_token ~aud:{|["other","123-abc.apps.googleusercontent.com"]|}
             ~extra:{|,"azp":"123-abc.apps.googleusercontent.com"|} "1001")
        "ya29.first");
+  show "one audience, azp another client"
+    (token ~refresh:"1//refresh"
+       ~id_token:(id_token ~extra:{|,"azp":"other"|} "1001")
+       "ya29.first");
   let raw_id_token ~exp =
     Printf.sprintf "%s.%s.sig"
       (Openapi_oauth2.Jwt.base64url {|{"alg":"RS256"}|})

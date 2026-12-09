@@ -33,7 +33,9 @@ val http :
 
 (** [Openapi_oauth2.Make] over {!http}'s client
     ([Gcloud_oauth.Token_runner]: no credentials, no base URL, its log and
-    timeouts), with [Lwt_mutex] as the lock of [Oauth.credentials]:
+    timeouts), with [Lwt_mutex] as the lock of [Oauth.credentials], whose
+    refresh goes on when the request that started it is cancelled
+    ([Lwt.no_cancel]: that request waits for it):
     [Oauth.exchange (http ()) session code] exchanges the code of a user's
     consent ([Gcloud_oauth.grant] makes the token a grant). Google's user
     credentials are {!Auth.of_grant}'s, on the token client of {!Auth},
@@ -309,6 +311,57 @@ val items :
 (** The items, fetching each page when the previous one is consumed, and
     the first one when the first item is; the options as {!val-fold_pages}'s. *)
 
+(** {1 Waiting for a job} *)
+
+val poll :
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
+  ?deadline:float ->
+  ?min_timeout:float ->
+  ?backoff:Openapi_runner.Poll.backoff ->
+  ?first:'a ->
+  Client.t ->
+  ('a -> 'b option) ->
+  'a Gcloud_runtime.op ->
+  'b Lwt.t
+(** [poll client ready op] waits for a job to be done: it sends [op], as
+    {!val-run} sends it, until [ready] of its answer is [Some r], and gives
+    [r]. This is openapi-gen's [poll] ({!Openapi_lwt.CALLS.poll}) on
+    {!val-run}'s requests: [op] at once, then after each of [backoff]'s
+    delays (default {!Openapi_runner.Poll.default_backoff}: 1 s, then 1.5
+    times longer each time, up to 20 s).
+
+    - [first]: an answer already in hand, such as the one of the request
+      that started the job. Nothing is sent if it is ready; otherwise the
+      first request comes after the first delay.
+    - [deadline], in seconds: the last request is made then, and if its
+      answer is not ready, [poll] fails with [Operation_timeout] (its
+      [name] is [op]'s path). Each request's timeout is then cut to the
+      time left, but not below [min_timeout] (default 1 s; less for a
+      request that waits itself), and no retry starts once the deadline
+      has passed. A request that gets no response once the deadline has
+      passed makes [poll] fail with [Operation_timeout] too. Without a
+      deadline, it waits as long as the job takes.
+    - The other options are {!val-run}'s, for each request.
+
+    A request that fails, after its retries, makes [poll] fail with its
+    error: {!Gcloud_runtime.Error}, as {!val-run}'s. Cancelling the promise
+    stops the waiting, not the job.
+
+    Google's long-running operations have their own wait,
+    {!Operation.wait}: it starts from the operation that a method
+    returned, polls with the operation's own method ([operations.get],
+    Compute's [wait]), gives the operation's typed result or fails with
+    [Operation_failed], and can cancel the operation at its deadline.
+    [poll] is for the other things to wait for, such as a resource that
+    reaches a state, or a job of an API without operations. *)
+
 (** {1 Bound clients} *)
 
 type bound = {
@@ -367,6 +420,24 @@ type bound = {
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i Lwt_seq.t;
       (** {!val-items} *)
+  poll :
+    'a 'b.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    ?deadline:float ->
+    ?min_timeout:float ->
+    ?backoff:Openapi_runner.Poll.backoff ->
+    ?first:'a ->
+    ('a -> 'b option) ->
+    'a Gcloud_runtime.op ->
+    'b Lwt.t;
+      (** {!val-poll} *)
 }
 (** The functions above bound to a client, with the field names of
     openapi-gen's runners ([Openapi_lwt.S.bound]): [let g = bound client in
@@ -376,8 +447,8 @@ type bound = {
     is not. *)
 
 val bound : Client.t -> bound
-(** [bound client] is {!val-run}, {!val-fold_pages}, {!val-all} and {!val-items},
-    bound to [client]. *)
+(** [bound client] is {!val-run}, {!val-fold_pages}, {!val-all},
+    {!val-items} and {!val-poll}, bound to [client]. *)
 
 (** {1 Long-running operations} *)
 

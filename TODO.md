@@ -73,9 +73,11 @@ No release is planned yet.
   `StreamingPull` with Lwt (branch `grpc-poc`, `poc/grpc/`; results in
   the notes): the strategy works, with a driver of our own over
   `H2.Client_connection` and around `h2`'s handling of GOAWAY and its
-  lack of a reset of one stream. Next: the same driver with Eio and
-  Async; cancellation and GOAWAY in `h2` (a patch or a fork); then a
-  gRPC runtime package and the `StreamingPull` layer. The
+  lack of a reset of one stream. A fork of `h2`
+  (`ocaml-sdks/ocaml-h2`, branch `grpc-client`) adds both, and the proof
+  of concept runs on it. Next: the same driver with Eio and Async; the
+  fork's commits proposed to `h2`; then a gRPC runtime package and the
+  `StreamingPull` layer. The
   protos are read only to make `gen/annotations` today; nothing needs
   protobuf at build or run time.
 

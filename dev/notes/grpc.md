@@ -564,3 +564,35 @@ minute; token expiry during a stream; large messages (`h2` issue #278, messages 
 several DATA frames); `grpc-status-details-bin`; other methods and endpoints; why the
 exactly-once subscription sent no acknowledgement confirmation (the acknowledgement
 was checked by the absence of redelivery); Eio and Async.
+
+## A fork of h2 (2026-12-09)
+
+`ocaml-sdks/ocaml-h2`, branch `grpc-client`, on h2's master: four commits, with tests
+in h2's own suite (52 client tests), all additive to its API.
+
+- `Client_connection.cancel_request : t -> ?error_code:Error_code.t -> Body.Writer.t ->
+  unit`: RST_STREAM (CANCEL by default) for one request; its body is closed, unread
+  response bytes are credited back to the connection's window, later frames for it are
+  decoded for HPACK and dropped; the other streams go on.
+- GOAWAY: the streams above the last stream id fail with REFUSED_STREAM (safe to send
+  again), the others go on to their end when the code is NO_ERROR, then the connection
+  closes; `request` refuses new streams; `is_going_away`.
+- A stream whose response ends before its request is closed when the request ends (it
+  stayed half-closed until the connection closed).
+- A body closed with bytes held back by flow control no longer ends early (h2's issue
+  278), for clients and servers.
+
+The proof of concept builds on it (`vendor/ocaml-h2`): its driver no longer handles
+GOAWAY frames itself and cancels for real. Live, on one connection with two
+`StreamingPull` streams: after one is cancelled, three messages published afterwards
+all reach the other, none the cancelled one; a message published after a lone cancel is
+got by a REST pull; a call after shutdown ends UNAVAILABLE at once. Eleven live runs.
+
+Against h2's open pull request 224 (cancellation): that one changes what `request`
+returns; this adds a function and handles the frames that arrive after the reset.
+Before proposing it upstream: ocamlformat, the Eio and Async wrappers built, the
+stream found without a linear scan, the fixes for late frames in a commit of their own.
+
+Still not verified: a GOAWAY or an error RST_STREAM sent by Google (offline tests
+only); PUSH_PROMISE on a reset stream; trailers split over CONTINUATION frames (h2
+loses them).

@@ -713,7 +713,7 @@ module type S = sig
   }
 
   val key_signer :
-    signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->
+    signer_of_pem:(string -> (Openapi_oauth2.Jwt.signer, string) result) ->
     string ->
     (signer, string) result
   (** [key_signer ~signer_of_pem json]: a signer with the private key of a

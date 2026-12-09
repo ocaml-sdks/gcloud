@@ -166,47 +166,22 @@ let google_issuers = [ "https://accounts.google.com"; "accounts.google.com" ]
    between the Client and the Token Endpoint ..., the TLS server
    validation MAY be used to validate the issuer in place of checking the
    token signature"), as Google's OpenID Connect page says for this case.
-   The issuer, the audience (the client id) and the expiry are checked
-   (items 2, 3, 9). Anything else: no identity. *)
+   [Openapi_oauth2.Id_token] reads the claims and checks the issuer (one
+   of Google's two), the audience (the client id, and [azp] when there
+   are several) and the expiry (items 2 to 5, 9). Anything else, or an
+   empty [sub]: no identity. *)
 let identity_of_id_token ~client_id ~now jwt =
-  match Gcloud_auth.Jwt.claims jwt with
-  | None -> None
-  | Some c -> (
-      let aud_ok =
-        match mem "aud" c with
-        | Some (Jsont.String (a, _)) -> a = client_id
-        | Some (Jsont.Array (l, _)) ->
-            List.exists
-              (function Jsont.String (a, _) -> a = client_id | _ -> false)
-              l
-        | _ -> false
-      in
-      let iss_ok =
-        match str c "iss" with
-        | Some i -> List.mem i google_issuers
-        | None -> false
-      in
-      let exp_ok =
-        match mem "exp" c with
-        | Some (Jsont.Number (e, _)) -> now < e
-        | Some (Jsont.String (s, _)) -> (
-            match float_of_string_opt (String.trim s) with
-            | Some e -> now < e
-            | None -> false)
-        | _ -> false
-      in
-      match str_nonempty c "sub" with
-      | Some sub when aud_ok && iss_ok && exp_ok ->
+  match O.Id_token.claims jwt with
+  | Error _ -> None
+  | Ok c -> (
+      match O.Id_token.check ~issuers:google_issuers ~client_id ~now c with
+      | Ok () when c.sub <> "" ->
           Some
             {
-              C.sub;
-              email = str_nonempty c "email";
-              email_verified =
-                (match mem "email_verified" c with
-                | Some (Jsont.Bool (b, _)) -> b
-                | Some (Jsont.String (s, _)) -> s = "true"
-                | _ -> false);
-              hosted_domain = str_nonempty c "hd";
+              C.sub = c.sub;
+              email = (match c.email with Some "" -> None | e -> e);
+              email_verified = c.email_verified = Some true;
+              hosted_domain = str_nonempty c.json "hd";
             }
       | _ -> None)
 
@@ -245,7 +220,7 @@ let grant client (t : O.token) =
           identity =
             Option.bind t.id_token
               (identity_of_id_token ~client_id:(client_id client)
-                 ~now:(Ptime.to_float_s (O.now client.oauth)));
+                 ~now:(O.now client.oauth));
         }
 
 let check_login_hint ~login_hint (g : C.grant) =

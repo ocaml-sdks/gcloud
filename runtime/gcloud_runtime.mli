@@ -488,8 +488,9 @@ val of_runner_error : Openapi_runner.error -> error
     [Rate_limited] too): the error object, or an array whose first element
     is one, as a server-streaming method answers (Firestore's [runQuery]:
     [[{"error": ...}]]). The runner's [Page_cycle] is
-    {!constructor-Page_cycle}, with the [pageToken] of the request sent
-    again (or its whole query, for a request without); its [Poll_timeout]
+    {!constructor-Page_cycle}, with the value of its [cursor], the query
+    parameter that selects the page ([pageToken] for Google's methods),
+    or its whole query when the operation names none; its [Poll_timeout]
     is {!constructor-Operation_timeout}, whose [name] is the path polled. *)
 
 val pp_api_error : Format.formatter -> api_error -> unit
@@ -642,7 +643,9 @@ val failure_jsont : (message list * message list) Jsont.t
     [Openapi_runtime.page] (it keeps the typed response, and its token may
     be in the body): {!Page.follow} does for these pages what
     [Openapi_runner.follow_page] does for openapi-gen's, with
-    {!constructor-Page_cycle} for its error. *)
+    {!constructor-Page_cycle} for its error: [Openapi_runner.page_sent]
+    checks the requests of a token in the query, {!Page.follow} itself
+    the tokens of one in the body. *)
 module Page : sig
   type ('r, 'i) t = {
     response : 'r;  (** The whole response (e.g. Storage's [prefixes]). *)
@@ -679,7 +682,9 @@ module Page : sig
       than loop. *)
 
   type sent
-  (** The page tokens a loop over pages has sent. *)
+  (** What a loop over pages has sent: the requests
+      ([Openapi_runner.pages_sent]) for a token in the query, the tokens
+      for one in the body. *)
 
   val none_sent : sent
 

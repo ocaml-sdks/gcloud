@@ -88,7 +88,7 @@ module Client : sig
     ?quota_project:string ->
     ?project:string ->
     ?location:string ->
-    ?signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->
+    ?signer_of_pem:(string -> (Openapi_oauth2.Jwt.signer, string) result) ->
     ?subject:string ->
     unit ->
     t Async_kernel.Deferred.t

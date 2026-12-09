@@ -24,6 +24,7 @@ depends: [
   "bytesrw" {>= "0.1.0"}
   "ptime" {>= "1.1.0"}
   "openapi-runtime"
+  "openapi-oauth2"
   "gcloud-auth-service-account" {= version & with-test}
   "odoc" {with-doc}
 ]

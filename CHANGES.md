@@ -67,9 +67,10 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   complete in the document. Decoding never fails because of a group (of
   several members, the first is kept). openapi-gen's `x-oneof`.
 - Pagination (`all`, `items`, `fold_pages`; tokens in the query or the
-  body; a token already sent is an error, `Page_cycle`, which
-  openapi-gen's `Openapi_runner.Page_cycle` becomes too through
-  `of_runner_error`; overrides where Discovery does not say which member
+  body; a token already sent is an error, `Page_cycle`, checked for a
+  token in the query by openapi-gen's `Openapi_runner.page_sent`, whose
+  `Openapi_runner.Page_cycle` becomes it through `of_runner_error`, with
+  the value of its `cursor`; overrides where Discovery does not say which member
   holds the items), typed long-running operations (result types from the
   protos' `operation_info`; Compute's own operations; waited for with
   openapi-gen's `Openapi_runner.Poll` delays and deadline, whose
@@ -162,7 +163,10 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   source does.
 - Application default credentials (`Gcloud_auth`, written once over the
   runners): user credentials, the metadata server, service-account keys
-  (`gcloud-auth-service-account`), impersonation, workload identity
+  (`gcloud-auth-service-account`: the key read and the JWTs signed by
+  openapi-gen's `openapi-jwt`; the JWTs written by `Openapi_oauth2.Jwt`,
+  whose `signer` the `~signer_of_pem` functions give), impersonation,
+  workload identity
   federation (file and URL sources), federated users; ID tokens; quota
   project, project id and universe domain as Google's libraries find
   them; credential files checked before use (universe, URLs, plain
@@ -201,7 +205,9 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   and `gcloud-auth-consent` (native: the `authorized_user` file saved
   with mode 0600, `open_browser` for Google's authorization page only);
   who consented (the ID token's claims
-  with `openid email`) checked against the `login_hint`
+  with `openid email`, read and checked by `Openapi_oauth2.Id_token`:
+  Google's issuer, the audience and `azp`, the expiry) checked against
+  the `login_hint`
   (`Gcloud_oauth.check_login_hint`); the secrets in no error, printer or
   log event (but `tls.tracing` at `Debug` with Eio, as for every token).
   Before the first release, gcloud had its own flow and listener

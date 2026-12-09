@@ -38,7 +38,7 @@ refused with the same token). Scopes default to
 | User credentials (refresh token) | `authorized_user` | checked live: tokens, renewal, a single refresh for 10 concurrent calls, a real 401, scopes, the quota project, ID tokens |
 | Impersonation (IAM Credentials `generateAccessToken`, `generateIdToken`) | `impersonated_service_account`, or `Auth.impersonated` | checked live twice, with temporary service accounts (since removed) |
 | Metadata server (token, project id, ID tokens, universe) | none | offline only (a fake server); not run on Google Cloud |
-| Service-account key (JWT grant, self-signed JWT) | `service_account` | checked live with Lwt and Eio: the JWT grant and self-signed JWTs; needs `gcloud-auth-service-account` (mirage-crypto, x509) |
+| Service-account key (JWT grant, self-signed JWT) | `service_account` | checked live with Lwt and Eio: the JWT grant and self-signed JWTs; needs `gcloud-auth-service-account` (`openapi-jwt`: mirage-crypto, x509) |
 | Workload identity federation: file and URL subject tokens, STS, then impersonation | `external_account` | offline only |
 | Federated user (refresh through STS) | `external_account_authorized_user` | offline only |
 | Executable and AWS subject tokens | `external_account` | read, refused with `Unsupported` |
@@ -276,8 +276,9 @@ failing when it cannot tell.
 The ID token's signature is not checked: it comes straight from
 Google's token endpoint over TLS in exchange for the code, the case
 where OpenID Connect Core 1.0 (3.1.3.7, item 6) lets TLS server
-validation stand in for the signature; its issuer, audience and expiry
-are checked. Do not pass it on to others as a proof of identity.
+validation stand in for the signature; `Openapi_oauth2.Id_token` checks
+its issuer, audience (and authorized party, `azp`, when the audience has
+several) and expiry. Do not pass it on to others as a proof of identity.
 
 The saved file is an `authorized_user` file, the format of gcloud's:
 `GOOGLE_APPLICATION_CREDENTIALS=FILE` makes it what `Client.default`

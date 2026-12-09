@@ -157,7 +157,7 @@ let consent_session () =
     (Gcloud_oauth.oauth_client consent_client)
 
 let consent_code_of s =
-  let state = Gcloud_auth.Jwt.base64url (String.make 32 'A') in
+  let state = Openapi_oauth2.Jwt.base64url (String.make 32 'A') in
   match
     Openapi_oauth2.redirect s
       (Printf.sprintf "state=%s&code=%s" state consent_code)

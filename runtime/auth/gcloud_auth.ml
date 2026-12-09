@@ -613,102 +613,14 @@ let gcloud_project ?(getenv = Sys.getenv_opt) ?(read_file = read_file_default)
           | Ok s -> ini_core_project s
           | Error _ -> None)
 
-(* JWTs *)
+(* JWTs: Openapi_oauth2.Jwt's. The expiry of a JWT that Google gave
+   (an ID token): its [exp] read as the expiries of token responses
+   ([seconds]). *)
 
-module Jwt = struct
-  type signer = string -> (string, string) result
-
-  let base64_with alphabet ~pad s =
-    let n = String.length s in
-    let b = Buffer.create ((n + 2) / 3 * 4) in
-    let byte i = Char.code s.[i] in
-    let emit v = Buffer.add_char b alphabet.[v land 63] in
-    let i = ref 0 in
-    while !i + 2 < n do
-      let v = (byte !i lsl 16) lor (byte (!i + 1) lsl 8) lor byte (!i + 2) in
-      emit (v lsr 18);
-      emit (v lsr 12);
-      emit (v lsr 6);
-      emit v;
-      i := !i + 3
-    done;
-    (match n - !i with
-    | 1 ->
-        let v = byte !i lsl 16 in
-        emit (v lsr 18);
-        emit (v lsr 12);
-        if pad then Buffer.add_string b "=="
-    | 2 ->
-        let v = (byte !i lsl 16) lor (byte (!i + 1) lsl 8) in
-        emit (v lsr 18);
-        emit (v lsr 12);
-        emit (v lsr 6);
-        if pad then Buffer.add_char b '='
-    | _ -> ());
-    Buffer.contents b
-
-  let base64url =
-    base64_with
-      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
-      ~pad:false
-
-  let base64 =
-    base64_with
-      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
-      ~pad:true
-
-  let base64url_decode s =
-    let value = function
-      | 'A' .. 'Z' as c -> Some (Char.code c - 65)
-      | 'a' .. 'z' as c -> Some (Char.code c - 97 + 26)
-      | '0' .. '9' as c -> Some (Char.code c - 48 + 52)
-      | '-' | '+' -> Some 62
-      | '_' | '/' -> Some 63
-      | _ -> None
-    in
-    let s =
-      match String.index_opt s '=' with Some i -> String.sub s 0 i | None -> s
-    in
-    let b = Buffer.create (String.length s * 3 / 4) in
-    let acc = ref 0 and bits = ref 0 in
-    try
-      String.iter
-        (fun c ->
-          match value c with
-          | None -> raise Exit
-          | Some v ->
-              acc := (!acc lsl 6) lor v;
-              bits := !bits + 6;
-              if !bits >= 8 then (
-                bits := !bits - 8;
-                Buffer.add_char b (Char.chr ((!acc lsr !bits) land 255))))
-        s;
-      if String.length s mod 4 = 1 then None else Some (Buffer.contents b)
-    with Exit -> None
-
-  let signing_input ~header ~claims =
-    base64url (json_to_string header) ^ "." ^ base64url (json_to_string claims)
-
-  let encode signer ~header ~claims =
-    let input = signing_input ~header ~claims in
-    Result.map (fun s -> input ^ "." ^ base64url s) (signer input)
-
-  let header ?kid () =
-    jobj
-      ([ ("alg", jstr "RS256"); ("typ", jstr "JWT") ]
-      @ match kid with Some k -> [ ("kid", jstr k) ] | None -> [])
-
-  let claims jwt =
-    match String.split_on_char '.' jwt with
-    | [ _; c; _ ] ->
-        Option.bind (base64url_decode c) (fun s ->
-            Result.to_option (parse_json s))
-    | _ -> None
-
-  let expiry jwt =
-    Option.bind (claims jwt) (fun c ->
-        Option.join (Result.to_option (seconds c "exp")))
-end
+let jwt_expiry jwt =
+  match Openapi_oauth2.Jwt.claims jwt with
+  | Ok c -> Option.join (Result.to_option (seconds c "exp"))
+  | Error _ -> None
 
 (* Dates *)
 
@@ -911,7 +823,7 @@ module type S = sig
 
   val service_account :
     http ->
-    signer:Jwt.signer ->
+    signer:Openapi_oauth2.Jwt.signer ->
     ?scopes:string list ->
     ?subject:string ->
     File.service_account ->
@@ -919,7 +831,7 @@ module type S = sig
 
   val self_signed_jwt :
     now:(unit -> float) ->
-    signer:Jwt.signer ->
+    signer:Openapi_oauth2.Jwt.signer ->
     ?lifetime:float ->
     [ `Audience of string | `Scopes of string list ] ->
     File.service_account ->
@@ -1027,7 +939,7 @@ module type S = sig
     ?universe_domain:string ->
     ?getenv:(string -> string option) ->
     ?read_file:(string -> (string, string) result) ->
-    ?signer_of_pem:(string -> (Jwt.signer, string) result) ->
+    ?signer_of_pem:(string -> (Openapi_oauth2.Jwt.signer, string) result) ->
     ?scopes:string list ->
     ?quota_project:string ->
     ?describe:string ->
@@ -1043,7 +955,7 @@ module type S = sig
     ?read_file:(string -> (string, string) result) ->
     ?file_exists:(string -> bool) ->
     ?windows:bool ->
-    ?signer_of_pem:(string -> (Jwt.signer, string) result) ->
+    ?signer_of_pem:(string -> (Openapi_oauth2.Jwt.signer, string) result) ->
     ?scopes:string list ->
     ?quota_project:string ->
     ?subject:string ->
@@ -1409,7 +1321,7 @@ module Make (Io : IO) = struct
   let authorized_user_id_token http f =
     refresh_grant http f ~decode:(fun j ->
         match str_nonempty j "id_token" with
-        | Some token -> Ok { token; expiry = Jwt.expiry token }
+        | Some token -> Ok { token; expiry = jwt_expiry token }
         | None -> Error "no id_token in the response (no openid scope)")
 
   (* The grant's access token first, then the refresh grant. *)
@@ -1468,9 +1380,7 @@ module Make (Io : IO) = struct
     fun () ->
       let iat = Float.round (http.now ()) in
       let claims = grant_claims ~iss:f.client_email ~scopes ?subject iat in
-      match
-        Jwt.encode signer ~header:(Jwt.header ?kid:f.private_key_id ()) ~claims
-      with
+      match Openapi_oauth2.Jwt.encode ?kid:f.private_key_id signer claims with
       | Error m -> return (Error (Invalid_credentials ("signing: " ^ m)))
       | Ok assertion ->
           let url = f.token_uri in
@@ -1493,9 +1403,7 @@ module Make (Io : IO) = struct
         @ [ ("iat", Jsont.Json.number iat); ("exp", Jsont.Json.number exp) ])
     in
     return
-      (match
-         Jwt.encode signer ~header:(Jwt.header ?kid:f.private_key_id ()) ~claims
-       with
+      (match Openapi_oauth2.Jwt.encode ?kid:f.private_key_id signer claims with
       | Ok token -> Ok { token; expiry = Some exp }
       | Error m -> Error (Invalid_credentials ("signing: " ^ m)))
 
@@ -1631,7 +1539,7 @@ module Make (Io : IO) = struct
         | Error e -> Error e
         | Ok jwt -> (
             let jwt = String.trim jwt in
-            match Jwt.expiry jwt with
+            match jwt_expiry jwt with
             | Some exp -> Ok { token = jwt; expiry = Some exp }
             | None ->
                 Error
@@ -1768,11 +1676,12 @@ module Make (Io : IO) = struct
     in
     iam_call http ~source url body (fun j ->
         match str_nonempty j "token" with
-        | Some token -> Ok { token; expiry = Jwt.expiry token }
+        | Some token -> Ok { token; expiry = jwt_expiry token }
         | None -> Error "no token in the response")
 
   let basic (id, secret) =
-    ("Authorization", "Basic " ^ Jwt.base64 (id ^ ":" ^ secret))
+    ( "Authorization",
+      "Basic " ^ Openapi_runtime.base64_encode (id ^ ":" ^ secret) )
 
   (* The universe always; the URLs unless trusted. *)
   let checked ~trust_urls ~universe_domain file =

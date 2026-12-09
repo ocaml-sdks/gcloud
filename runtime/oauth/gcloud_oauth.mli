@@ -140,8 +140,11 @@ val grant :
     token ({!Gcloud_auth.Consent.grant}'s [user]), the first access
     token, the scopes granted (the token response's [scope], else the
     redirect's), and who consented, from the token's ID token
-    ({!Gcloud_auth.Consent.type-identity}: its issuer, audience and expiry
-    checked against the client's clock, {!client_of_string}'s [now]). A token
+    ({!Gcloud_auth.Consent.type-identity}: its claims read and checked by
+    [Openapi_oauth2.Id_token]: Google's issuer, the client id in the
+    audience (and as [azp] when the audience has several), a numeric
+    expiry checked against the client's clock, {!client_of_string}'s
+    [now]; none when any check fails or [sub] is empty). A token
     without a refresh token is an error ([Unreachable], naming what is
     missing): [params ~prompt:["consent"]] asks the user again, which gives
     one. *)

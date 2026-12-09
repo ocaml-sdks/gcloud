@@ -35,9 +35,17 @@ no scope, no expiry: client 123-abc.apps.googleusercontent.com, refresh 1//refre
   the secret in the user credentials: true
 an identity: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [openid; email], sub 1001, email user@example.com (verified), hd example.com
   the secret in the user credentials: true
-an audience list: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], sub 1001, email -, hd -
+an audience list: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], no identity
+  the secret in the user credentials: true
+an audience list, azp this client: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], sub 1001, email -, hd -
   the secret in the user credentials: true
 email_verified as a string: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], sub 1001, email u@example.com (verified), hd -
+  the secret in the user credentials: true
+exp as a string: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], no identity
+  the secret in the user credentials: true
+an empty sub: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], no identity
+  the secret in the user credentials: true
+an empty email: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], sub 1001, email - (verified), hd -
   the secret in the user credentials: true
 an expired ID token: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], no identity
   the secret in the user credentials: true

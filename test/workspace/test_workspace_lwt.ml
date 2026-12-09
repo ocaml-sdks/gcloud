@@ -173,9 +173,9 @@ let gmail () =
           Printf.printf
             "  raw: URL-safe alphabet: %b, decodes to the message: %b\n"
             (not (String.exists (fun c -> c = '+' || c = '/') s))
-            (Gcloud_auth.Jwt.base64url_decode
+            (Openapi_oauth2.Jwt.base64url_decode
                (String.concat "" (String.split_on_char '=' s))
-            = Some rfc822)
+            = Ok rfc822)
       | Error e -> print_endline e)
   | _ -> print_endline "  not one request");
   requests ();

@@ -85,10 +85,10 @@ let () =
     {|[{"a":1},{"error":{"code":409,"message":"Aborted mid-stream.","status":"ABORTED"}}]|};
   stream {|[{"a":1},{"error":{"code":409,"message":"m","errors":[1]}}]|};
   (* openapi-gen's page cycle: Gcloud_runtime's. *)
-  let cycle query =
+  let cycle ?cursor query =
     match
       Gcloud_runtime.of_runner_error
-        (Openapi_runner.Page_cycle { path = "/storage/v1/b"; query })
+        (Openapi_runner.Page_cycle { path = "/storage/v1/b"; query; cursor })
     with
     | Gcloud_runtime.Page_cycle _ as e ->
         Format.printf "page cycle: %a@." Gcloud_runtime.pp_error e
@@ -96,8 +96,9 @@ let () =
         Format.printf "page cycle, not Page_cycle: %a@." Gcloud_runtime.pp_error
           e
   in
-  cycle [ ("project", "p"); ("pageToken", "A") ];
+  cycle ~cursor:("pageToken", "A") [ ("project", "p"); ("pageToken", "A") ];
   cycle [ ("page", "2") ];
+  cycle ~cursor:("page", "2") [ ("page", "2") ];
   (* openapi-gen's poll timeout: an operation's. *)
   (match
      Gcloud_runtime.of_runner_error

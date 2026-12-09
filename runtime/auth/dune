@@ -1,8 +1,13 @@
 ; Credentials (application default credentials), written once over the
-; runners' I/O. No cryptography: service-account keys are signed by
-; gcloud-auth-service-account.
+; runners' I/O. No cryptography: JWTs are written by openapi-oauth2's Jwt
+; and service-account keys sign them with gcloud-auth-service-account.
 
 (library
  (name gcloud_auth)
  (public_name gcloud.auth)
- (libraries gcloud.runtime openapi-runtime jsont jsont.bytesrw))
+ (libraries
+  gcloud.runtime
+  openapi-runtime
+  openapi-oauth2
+  jsont
+  jsont.bytesrw))

@@ -1,8 +1,10 @@
-(* Gcloud_auth's pure parts: credential files, where ADC looks, JWTs and
-   dates; RS256 against a signature made by openssl with the same
-   throwaway key (test_key.pem). *)
+(* Gcloud_auth's pure parts: credential files, where ADC looks, dates;
+   JWTs (Openapi_oauth2.Jwt) signed with RS256 by
+   Gcloud_auth_service_account against a signature made by openssl with
+   the same throwaway key (test_key.pem). *)
 
 module A = Gcloud_auth
+module Jwt = Openapi_oauth2.Jwt
 
 let show_file s =
   match A.File.of_string s with
@@ -171,18 +173,16 @@ let () =
 
 let () =
   print_endline "== base64url";
+  let decoded = function Ok d -> Printf.sprintf "%S" d | Error _ -> "none" in
   List.iter
     (fun s ->
-      let e = A.Jwt.base64url s in
-      Printf.printf "%S -> %s -> %s\n" s e
-        (match A.Jwt.base64url_decode e with
-        | Some d -> Printf.sprintf "%S" d
-        | None -> "none"))
+      let e = Jwt.base64url s in
+      Printf.printf "%S -> %s -> %s\n" s e (decoded (Jwt.base64url_decode e)))
     [ ""; "f"; "fo"; "foo"; "foob"; "\xff\xfe\xfd" ];
   Printf.printf "padded: %s\n"
-    (Option.value ~default:"none" (A.Jwt.base64url_decode "Zm9vYg=="));
+    (match Jwt.base64url_decode "Zm9vYg==" with Ok d -> d | Error _ -> "none");
   Printf.printf "invalid: %s\n"
-    (Option.value ~default:"none" (A.Jwt.base64url_decode "Zm9v*"))
+    (match Jwt.base64url_decode "Zm9v*" with Ok d -> d | Error _ -> "none")
 
 (* Made with:
    printf %s "$INPUT" | openssl dgst -sha256 -sign test_key.pem | base64url *)
@@ -197,7 +197,6 @@ let () =
     | Ok s -> s
     | Error m -> failwith m
   in
-  let header = A.Jwt.header ~kid:"test-key-id" () in
   let claims =
     Jsont.Json.object'
       [
@@ -205,25 +204,26 @@ let () =
           (Jsont.Json.string "test@example.iam.gserviceaccount.com");
       ]
   in
-  let input = A.Jwt.signing_input ~header ~claims in
-  print_endline input;
-  (match A.Jwt.encode signer ~header ~claims with
+  (match Jwt.encode ~kid:"test-key-id" signer claims with
   | Error m -> print_endline m
   | Ok jwt ->
-      let signature =
-        match String.split_on_char '.' jwt with [ _; _; s ] -> s | _ -> ""
+      let input, signature =
+        match String.split_on_char '.' jwt with
+        | [ h; c; s ] -> (h ^ "." ^ c, s)
+        | _ -> ("", "")
       in
+      print_endline input;
       Printf.printf "same signature as openssl: %b\n"
         (signature = openssl_signature));
   Printf.printf "exp claim: %s\n"
     (match
-       A.Jwt.expiry
-         (A.Jwt.base64url "{}" ^ "."
-         ^ A.Jwt.base64url {|{"exp":1800003600}|}
+       Jwt.expiry
+         (Jwt.base64url "{}" ^ "."
+         ^ Jwt.base64url {|{"exp":1800003600}|}
          ^ ".sig")
      with
-    | Some e -> Printf.sprintf "%.0f" e
-    | None -> "none");
+    | Ok e -> Printf.sprintf "%.0f" (Ptime.to_float_s e)
+    | Error _ -> "none");
   match Gcloud_auth_service_account.signer "not a key" with
   | Ok _ -> print_endline "accepted?!"
   | Error _ -> print_endline "not a key: refused"

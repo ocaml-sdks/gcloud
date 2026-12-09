@@ -2,8 +2,9 @@
 
 RS256 signing with service-account keys: {!Gcloud_auth_service_account}.
 Application default credentials accept a [service_account] key file
-only with a signer, which this package provides; it is apart so that
-programs without keys do not link mirage-crypto and x509. Natively only.
+only with a signer, which this package provides, with openapi-jwt to
+read the key and sign; it is apart so that programs without keys do not
+link openapi-jwt, mirage-crypto and x509. Natively only.
 
 {1 Where to start}
 

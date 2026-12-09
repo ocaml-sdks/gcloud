@@ -12,7 +12,12 @@
  (modules test_auth)
  (package gcloud-auth-service-account)
  (deps test_key.pem)
- (libraries gcloud.auth gcloud-auth-service-account jsont))
+ (libraries
+  gcloud.auth
+  gcloud-auth-service-account
+  openapi-oauth2
+  jsont
+  ptime))
 
 (library
  (name auth_scenarios)

@@ -150,7 +150,7 @@ let t0 = 1_800_000_000.
 let id_token ?(aud = "123-abc.apps.googleusercontent.com")
     ?(iss = "https://accounts.google.com") ?(exp = t0 +. 3600.) ?email
     ?(verified = true) ?(extra = "") sub =
-  let b64 = A.Jwt.base64url in
+  let b64 = Openapi_oauth2.Jwt.base64url in
   b64 {|{"alg":"RS256","kid":"k","typ":"JWT"}|}
   ^ "."
   ^ b64
@@ -210,15 +210,33 @@ let grants () =
          (id_token ~aud:{|["other","123-abc.apps.googleusercontent.com"]|}
             "1001")
        "ya29.first");
-  show "email_verified as a string"
+  show "an audience list, azp this client"
     (token ~refresh:"1//refresh"
        ~id_token:
-         (Printf.sprintf "%s.%s.sig"
-            (A.Jwt.base64url {|{"alg":"RS256"}|})
-            (A.Jwt.base64url
-               (Printf.sprintf
-                  {|{"iss":"accounts.google.com","aud":"123-abc.apps.googleusercontent.com","sub":"1001","exp":"%.0f","email":"u@example.com","email_verified":"true"}|}
-                  (t0 +. 60.))))
+         (id_token ~aud:{|["other","123-abc.apps.googleusercontent.com"]|}
+            ~extra:{|,"azp":"123-abc.apps.googleusercontent.com"|} "1001")
+       "ya29.first");
+  let raw_id_token ~exp =
+    Printf.sprintf "%s.%s.sig"
+      (Openapi_oauth2.Jwt.base64url {|{"alg":"RS256"}|})
+      (Openapi_oauth2.Jwt.base64url
+         (Printf.sprintf
+            {|{"iss":"accounts.google.com","aud":"123-abc.apps.googleusercontent.com","sub":"1001","exp":%s,"email":"u@example.com","email_verified":"true"}|}
+            exp))
+  in
+  show "email_verified as a string"
+    (token ~refresh:"1//refresh"
+       ~id_token:(raw_id_token ~exp:(Printf.sprintf "%.0f" (t0 +. 60.)))
+       "ya29.first");
+  show "exp as a string"
+    (token ~refresh:"1//refresh"
+       ~id_token:(raw_id_token ~exp:(Printf.sprintf "\"%.0f\"" (t0 +. 60.)))
+       "ya29.first");
+  show "an empty sub"
+    (token ~refresh:"1//refresh" ~id_token:(id_token "") "ya29.first");
+  show "an empty email"
+    (token ~refresh:"1//refresh"
+       ~id_token:(id_token ~email:"" "1001")
        "ya29.first");
   show "an expired ID token"
     (token ~refresh:"1//refresh"

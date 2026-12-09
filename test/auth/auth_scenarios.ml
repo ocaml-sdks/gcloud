@@ -151,7 +151,7 @@ let jwt_parts jwt =
   match String.split_on_char '.' jwt with
   | [ h; c; s ] ->
       let d x =
-        Option.value ~default:"?" (Gcloud_auth.Jwt.base64url_decode x)
+        Result.value ~default:"?" (Openapi_oauth2.Jwt.base64url_decode x)
       in
       Some (d h, d c, String.length s)
   | _ -> None
@@ -588,9 +588,9 @@ module Make (R : RUNNER) = struct
     fun k -> List.assoc_opt k l
 
   let id_token exp =
-    Gcloud_auth.Jwt.base64url {|{"alg":"RS256","typ":"JWT"}|}
+    Openapi_oauth2.Jwt.base64url {|{"alg":"RS256","typ":"JWT"}|}
     ^ "."
-    ^ Gcloud_auth.Jwt.base64url
+    ^ Openapi_oauth2.Jwt.base64url
         (Printf.sprintf {|{"aud":"https://run.example","exp":%.0f}|} exp)
     ^ ".c2ln"
 
@@ -995,7 +995,7 @@ module Make (R : RUNNER) = struct
      checked: a marker, looked for in errors). *)
   let id_token ?(aud = "cid") ?(iss = "https://accounts.google.com")
       ?(exp = t0 +. 3600.) ?email ?(verified = true) sub =
-    let b64 = Gcloud_auth.Jwt.base64url in
+    let b64 = Openapi_oauth2.Jwt.base64url in
     b64 {|{"alg":"RS256","kid":"k","typ":"JWT"}|}
     ^ "."
     ^ b64
@@ -1319,7 +1319,7 @@ module Make (R : RUNNER) = struct
                 ( "the verifier matches the URL's challenge",
                   match (v "code_verifier", challenge) with
                   | Some cv, Some c ->
-                      Gcloud_auth.Jwt.base64url
+                      Openapi_oauth2.Jwt.base64url
                         (Openapi_runtime.Sha256.digest cv)
                       = c
                   | _ -> false );

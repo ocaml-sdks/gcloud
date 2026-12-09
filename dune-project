@@ -64,10 +64,9 @@
 (package
  (name gcloud-auth-service-account)
  (synopsis "RS256 signing of service-account keys for gcloud's credentials")
- (description "Gcloud_auth_service_account.signer, for ~signer_of_pem: PEM (PKCS#8 or PKCS#1) keys, with mirage-crypto and x509. Apart so that programs without keys do not link them.")
- (depends (ocaml (>= 4.14)) dune (gcloud (= :version))
-  (mirage-crypto-pk (>= 1.0.0)) (mirage-crypto-rng (>= 1.2.0)) (x509 (>= 1.0.0))
-  (jsont (and (>= 0.4.0) :with-test))))
+ (description "Gcloud_auth_service_account.signer, for ~signer_of_pem: PEM (PKCS#8 or PKCS#1) keys, read and signed by openapi-jwt (mirage-crypto and x509). Apart so that programs without keys do not link them.")
+ (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) openapi-oauth2 openapi-jwt
+  (jsont (and (>= 0.4.0) :with-test)) (ptime (and (>= 1.1.0) :with-test))))
 
 (package
  (name gcloud-auth-consent)
@@ -85,7 +84,7 @@
   (gcloud-api-iamcredentials (= :version)) (gcloud-api-logging (= :version)) (gcloud-api-pubsub (= :version))
   (gcloud-api-secretmanager (= :version)) (gcloud-api-storage (= :version))
   (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0)) (ptime (>= 1.1.0)) openapi-runtime
-  (gcloud-auth-service-account (and (= :version) :with-test)))
+  openapi-oauth2 (gcloud-auth-service-account (and (= :version) :with-test)))
  (depopts logs))
 
 (package

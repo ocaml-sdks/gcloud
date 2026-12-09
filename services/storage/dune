@@ -13,5 +13,6 @@
   gcloud-api-storage.v1
   jsont
   jsont.bytesrw
+  openapi-oauth2
   openapi-runtime
   ptime))

@@ -708,7 +708,7 @@ module type S = sig
   type signer = { email : string; sign : string -> string io }
 
   val key_signer :
-    signer_of_pem:(string -> (Gcloud_auth.Jwt.signer, string) result) ->
+    signer_of_pem:(string -> (Openapi_oauth2.Jwt.signer, string) result) ->
     string ->
     (signer, string) result
 

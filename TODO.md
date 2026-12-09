@@ -35,12 +35,6 @@ would put them:
   without retries, whose failure after the deadline is `Poll_timeout`.
   `Gcloud_runtime.RUNNER`, over which `wait` is written once, has no
   `poll`.
-- JWTs signed with RS256 and the JWT-bearer grant
-  (`gcloud-auth-service-account`): the GitHub SDK has its own copy.
-  Would take as a package of its own beside openapi-oauth2; low
-  priority.
-- The claims of an OpenID Connect ID token, read without checking its
-  signature. Would take, in openapi-oauth2.
 
 Staying here (no other SDK needs them): the batching of the Logging
 writer and of the Pub/Sub publisher, and the retry loop of conflicting

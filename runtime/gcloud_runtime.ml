@@ -1096,14 +1096,14 @@ let of_runner_error (e : Openapi_runner.error) =
   in
   match (api e, e) with
   | Some a, _ -> Api a
-  | None, Page_cycle { query; _ } ->
-      (* The page token sent again; the query, for a request without. *)
-      let token =
-        match List.assoc_opt "pageToken" query with
-        | Some t -> t
-        | None -> String.concat "&" (List.map (fun (k, v) -> k ^ "=" ^ v) query)
-      in
-      Page_cycle { token }
+  | None, Page_cycle { cursor = Some (_, token); _ } -> Page_cycle { token }
+  | None, Page_cycle { query; cursor = None; _ } ->
+      (* An operation that does not say which parameter selects the page:
+         its whole query. *)
+      Page_cycle
+        {
+          token = String.concat "&" (List.map (fun (k, v) -> k ^ "=" ^ v) query);
+        }
   | None, Poll_timeout { path; waited } ->
       Operation_timeout { name = path; waited }
   | None, _ -> Other e
@@ -1287,48 +1287,69 @@ module Page = struct
 
   module Tokens = Set.Make (String)
 
-  type sent = Tokens.t
+  (* A token in the query: the requests sent, as openapi-gen's loops
+     record them. In a JSON body, which those do not read: the tokens
+     sent. *)
+  type sent =
+    | None_sent
+    | Queries of Openapi_runner.pages_sent
+    | Tokens of Tokens.t
 
-  let none_sent = Tokens.empty
+  let none_sent = None_sent
 
-  (* The request for the next page, and the token the request sent. *)
-  let step (op : _ op) tok =
-    match op.paging.cursor_param with
-    | Some param ->
-        ( List.assoc_opt param op.query,
-          { op with query = set_query param tok op.query } )
-    | None -> (
-        match op.body with
-        | Some (Json_body (c, v)) ->
-            let j =
-              match Tagged.protect (fun () -> Jsont.Json.encode' c v) with
-              | Ok j -> j
-              | Error e ->
-                  invalid_arg ("Gcloud_runtime.Page.next: " ^ json_error e)
-            in
-            ( J.str token j,
-              {
-                op with
-                body =
-                  Some
-                    (Json_body
-                       (Jsont.json, J.set token (Jsont.Json.string tok) j));
-              } )
-        | _ ->
-            invalid_arg
-              "Gcloud_runtime.Page.next: the page token goes in a JSON body, \
-               which the request does not have")
+  (* The request for the next page, the token in its JSON body, and the
+     token the request sent. *)
+  let body_step (op : _ op) tok =
+    match op.body with
+    | Some (Json_body (c, v)) ->
+        let j =
+          match Tagged.protect (fun () -> Jsont.Json.encode' c v) with
+          | Ok j -> j
+          | Error e -> invalid_arg ("Gcloud_runtime.Page.next: " ^ json_error e)
+        in
+        ( J.str token j,
+          {
+            op with
+            body =
+              Some
+                (Json_body (Jsont.json, J.set token (Jsont.Json.string tok) j));
+          } )
+    | _ ->
+        invalid_arg
+          "Gcloud_runtime.Page.next: the page token goes in a JSON body, which \
+           the request does not have"
 
   let follow sent (op : _ op) p =
     match p.next_page_token with
     | None | Some "" -> None
-    | Some tok ->
-        let before, next = step op tok in
-        let sent =
-          match before with Some t -> Tokens.add t sent | None -> sent
-        in
-        if Tokens.mem tok sent then raise (Error (Page_cycle { token = tok }));
-        Some (next, sent)
+    | Some tok -> (
+        match op.paging.cursor_param with
+        | Some param ->
+            let next = { op with query = set_query param tok op.query } in
+            let queries =
+              match sent with
+              | Queries q -> q
+              | None_sent | Tokens _ -> Openapi_runner.first_page op
+            in
+            let queries =
+              try Openapi_runner.page_sent queries next
+              with Openapi_runner.Error (Openapi_runner.Page_cycle _ as e) ->
+                raise (Error (of_runner_error e))
+            in
+            Some (next, Queries queries)
+        | None ->
+            let before, next = body_step op tok in
+            let tokens =
+              match sent with
+              | Tokens t -> t
+              | None_sent | Queries _ -> Tokens.empty
+            in
+            let tokens =
+              match before with Some t -> Tokens.add t tokens | None -> tokens
+            in
+            if Tokens.mem tok tokens then
+              raise (Error (Page_cycle { token = tok }));
+            Some (next, Tokens tokens))
 
   let next op p = Option.map fst (follow none_sent op p)
 end

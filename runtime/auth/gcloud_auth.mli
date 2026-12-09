@@ -8,9 +8,10 @@
     before it expires with one refresh in flight, and keeps serving the
     current token while a refresh fails and the token is still valid.
 
-    What is pure (credential files, where ADC looks, JWTs, dates) is here,
-    outside the functor. RS256 signing is not: service-account keys need
-    [gcloud-auth-service-account] ({!Jwt.signer}). *)
+    What is pure (credential files, where ADC looks, dates) is here,
+    outside the functor. JWTs are written by [Openapi_oauth2.Jwt], without
+    cryptography; their RS256 signature is not: service-account keys need
+    [gcloud-auth-service-account] (an [Openapi_oauth2.Jwt.signer]). *)
 
 (** {1 Tokens and errors} *)
 
@@ -278,35 +279,7 @@ val gcloud_project :
     [configurations/config_NAME]). The Python library runs
     [gcloud config get project] instead. *)
 
-(** {1 JSON Web Tokens} *)
-
-module Jwt : sig
-  type signer = string -> (string, string) result
-  (** The RS256 signature (RSASSA-PKCS1-v1_5 with SHA-256) of the bytes
-      given: [Gcloud_auth_service_account.signer]. *)
-
-  val base64url : string -> string
-  (** Without padding. *)
-
-  val base64url_decode : string -> string option
-  (** With or without padding. *)
-
-  val signing_input : header:Jsont.json -> claims:Jsont.json -> string
-  (** [base64url(header).base64url(claims)]. *)
-
-  val encode :
-    signer -> header:Jsont.json -> claims:Jsont.json -> (string, string) result
-  (** A signed JWT. *)
-
-  val header : ?kid:string -> unit -> Jsont.json
-  (** [{"alg":"RS256","typ":"JWT","kid":kid}]. *)
-
-  val claims : string -> Jsont.json option
-  (** The claims of a JWT, not verified. *)
-
-  val expiry : string -> float option
-  (** Its [exp] claim, not verified. *)
-end
+(** {1 Dates} *)
 
 val parse_rfc3339 : string -> float option
 (** [2026-12-01T16:00:00Z], with optional fractional seconds and offset, in
@@ -532,7 +505,7 @@ module type S = sig
 
   val service_account :
     http ->
-    signer:Jwt.signer ->
+    signer:Openapi_oauth2.Jwt.signer ->
     ?scopes:string list ->
     ?subject:string ->
     File.service_account ->
@@ -551,7 +524,7 @@ module type S = sig
 
   val self_signed_jwt :
     now:(unit -> float) ->
-    signer:Jwt.signer ->
+    signer:Openapi_oauth2.Jwt.signer ->
     ?lifetime:float ->
     [ `Audience of string | `Scopes of string list ] ->
     File.service_account ->
@@ -731,7 +704,7 @@ module type S = sig
     ?universe_domain:string ->
     ?getenv:(string -> string option) ->
     ?read_file:(string -> (string, string) result) ->
-    ?signer_of_pem:(string -> (Jwt.signer, string) result) ->
+    ?signer_of_pem:(string -> (Openapi_oauth2.Jwt.signer, string) result) ->
     ?scopes:string list ->
     ?quota_project:string ->
     ?describe:string ->
@@ -773,7 +746,7 @@ module type S = sig
     ?read_file:(string -> (string, string) result) ->
     ?file_exists:(string -> bool) ->
     ?windows:bool ->
-    ?signer_of_pem:(string -> (Jwt.signer, string) result) ->
+    ?signer_of_pem:(string -> (Openapi_oauth2.Jwt.signer, string) result) ->
     ?scopes:string list ->
     ?quota_project:string ->
     ?subject:string ->

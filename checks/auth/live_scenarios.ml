@@ -396,14 +396,14 @@ module Make (R : RUNNER) = struct
         show_token "  id_token" t;
         (match t with
         | Ok t -> (
-            match Gcloud_auth.Jwt.claims t.token with
-            | Some j ->
+            match Openapi_oauth2.Jwt.claims t.token with
+            | Ok j ->
                 Printf.printf
                   "  iss %s; aud is the client id: %b; email claim: %b\n"
                   (Option.value ~default:"-" (str "iss" j))
                   (str "aud" j = Some u.client_id)
                   (mem "email" j <> None)
-            | None -> print_endline "  not a JWT")
+            | Error _ -> print_endline "  not a JWT")
         | Error _ -> ());
         return ()
     | Ok f ->
@@ -484,12 +484,12 @@ module Make (R : RUNNER) = struct
         show_token "ID token" t;
         (match t with
         | Ok t -> (
-            match Gcloud_auth.Jwt.claims t.token with
-            | Some j ->
+            match Openapi_oauth2.Jwt.claims t.token with
+            | Ok j ->
                 Printf.printf "  aud %s; email is the account: %b\n"
                   (Option.value ~default:"-" (str "aud" j))
                   (str "email" j = Some email)
-            | None -> print_endline "  not a JWT")
+            | Error _ -> print_endline "  not a JWT")
         | Error _ -> ());
         (* As [gcloud auth application-default login
            --impersonate-service-account] writes it, built in memory. *)

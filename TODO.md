@@ -115,7 +115,9 @@ No release is planned yet.
 - `.github/workflows/live.yml` has never run (it needs a service account
   and workload identity federation set up for the repository); the role
   names in its comments are from Google's documentation.
-- The consent flow on macOS; the Eio and Async variants of
+- The consent flow on macOS, and with Eio and Async against Google and a
+  real browser (offline, each runner runs the whole loopback flow against
+  a fake token endpoint: `test/auth`); the Eio and Async variants of
   `examples/workspace` against Google.
 
 ## Known problems

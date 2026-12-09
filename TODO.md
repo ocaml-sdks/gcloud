@@ -28,12 +28,6 @@ To propose to openapi-gen, one at a time, in this order:
 Also discussed there: a word list or an `x-ocaml-name` extension for
 names.
 
-To ask of `openapi-oauth2`: the references in the comments of
-`Openapi_oauth2.S` qualified (`{!Openapi_oauth2.code_scope}`,
-`user_code`, `verification_uri`, `constructor-Invalid`,
-`runner_error`), so that odoc resolves them where a runner's interface
-names `S`: `dune build @doc` warns on the runners' `Oauth`.
-
 The device flow for Google: a client of type "TVs and Limited Input
 devices" (another file than the Desktop app's), Google's device
 endpoint and its scopes, which are fewer; `Gcloud_oauth` gives only the

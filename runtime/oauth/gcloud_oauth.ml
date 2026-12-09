@@ -51,12 +51,8 @@ let google_token_uris =
     "https://www.googleapis.com/oauth2/v4/token";
   ]
 
-(* The project and the clock, which an [O.client] does not give back. *)
-type client = {
-  oauth : O.client;
-  project_id : string option;
-  now : unit -> float;
-}
+(* The project, which an [O.client] does not hold. *)
+type client = { oauth : O.client; project_id : string option }
 
 let oauth_client c = c.oauth
 let client_id c = O.client_id c.oauth
@@ -142,7 +138,6 @@ let client_of_string ?(trust_urls = false) ?universe_domain
                       ~device_authorization_endpoint ~now:(ptime_clock now)
                       ~token_endpoint client_id;
                   project_id = str_nonempty c "project_id";
-                  now;
                 })
       | None, Some _ ->
           Error
@@ -250,7 +245,7 @@ let grant client (t : O.token) =
           identity =
             Option.bind t.id_token
               (identity_of_id_token ~client_id:(client_id client)
-                 ~now:(client.now ()));
+                 ~now:(Ptime.to_float_s (O.now client.oauth)));
         }
 
 let check_login_hint ~login_hint (g : C.grant) =

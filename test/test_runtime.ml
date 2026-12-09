@@ -314,62 +314,9 @@ let () =
       );
     ]
 
-(* Time types (PLAN 6.7): round trips, precision, malformed values; in
-   bodies and query parameters. *)
+(* Durations and field masks (Protojson_jsont's, PLAN 6.7) in bodies and
+   query parameters. *)
 let () =
-  print_endline "== durations";
-  List.iter
-    (fun s ->
-      match Gcloud_runtime.duration_of_string s with
-      | Ok d ->
-          let days, ps = Ptime.Span.to_d_ps d in
-          Printf.printf "  %s -> %s (%d d, %Ld ps)\n" s
-            (Gcloud_runtime.duration_to_string d)
-            days ps
-      | Error e -> Printf.printf "  %s -> error: %s\n" s e)
-    [
-      "3.5s";
-      "0s";
-      "-0.5s";
-      "1.000000001s";
-      "-1.000001s";
-      "315576000000s";
-      "315576000000.000000001s";
-      "86400.25s";
-      "1.0000000001s";
-      "3.s";
-      ".5s";
-      "3.5";
-      "+3s";
-      "1e3s";
-      "";
-    ];
-  let span = Ptime.Span.of_float_s 1.2345678912 |> Option.get in
-  Printf.printf "  finer than a nanosecond: %s\n"
-    (Gcloud_runtime.duration_to_string span);
-  print_endline "== field masks";
-  List.iter
-    (fun s ->
-      match Gcloud_runtime.field_mask_of_string s with
-      | Ok l ->
-          Printf.printf "  %S -> [%s] -> %S\n" s (String.concat "; " l)
-            (Gcloud_runtime.field_mask_to_string l)
-      | Error e -> Printf.printf "  %S -> error: %s\n" s e)
-    [ "name,labels.env"; "description"; ""; "a,,b"; "a, b"; "a," ];
-  print_endline "== timestamps";
-  List.iter
-    (fun s ->
-      match Gcloud_runtime.timestamp_of_string s with
-      | Ok t ->
-          Printf.printf "  %s -> %s\n" s (Gcloud_runtime.timestamp_to_string t)
-      | Error e -> Printf.printf "  %s -> error: %s\n" s e)
-    [
-      "2026-12-02T10:15:40.120Z";
-      "2026-12-02T10:15:40.123456789+01:00";
-      "2026-12-02T10:15:40.1234567891Z";
-      "2026-12-02";
-      "02/12/2026";
-    ];
   print_endline "== in a body (Pub/Sub's subscription), read back";
   let module Ps = Gcloud_pubsub_v1 in
   let body =
@@ -395,7 +342,7 @@ let () =
   request
     (Run.Projects.Locations.Services.patch
        ~name:"projects/p/locations/l/services/s"
-       ~update_mask:[ "description"; "template.scaling" ]
+       ~update_mask:[ "description"; "template.scaling"; "binaryAuthorization" ]
        ~body:(Run.Service.make ()) ())
 
 (* The URL polled for a Compute-style operation: its selfLink's path on the
@@ -664,45 +611,3 @@ let () =
   (* BigQuery's tabledata.list and jobs.getQueryResults: pageToken. *)
   show "a list whose next token is pageToken"
     (Gcloud_runtime.Page.with_fields ~next:"pageToken" "rows,totalRows" list)
-
-(* Doubles, as proto3's JSON mapping has them; a decimal beyond the range of
-   doubles is refused (as protobuf-java's JsonFormat), one below it reads as 0
-   or a subnormal (as protobuf-java and Python). *)
-let () =
-  print_endline "== doubles";
-  let first e = List.hd (String.split_on_char '\n' e) in
-  List.iter
-    (fun s ->
-      match Gcloud_runtime.decode_json Gcloud_runtime.double s with
-      | Ok f -> Printf.printf "%s -> %h\n" s f
-      | Error e -> Printf.printf "%s -> error %s\n" s (first e))
-    [
-      {|"1e400"|};
-      {|"-1e400"|};
-      {|"1e-400"|};
-      {|"5e-324"|};
-      {|"1.7976931348623157e308"|};
-      {|"NaN"|};
-      {|"-Infinity"|};
-      {|"nan"|};
-      {|"+Infinity"|};
-      {|""|};
-      "1e400";
-      "-1e400";
-      "1e-400";
-      "null";
-      "-0";
-    ];
-  List.iter
-    (fun f ->
-      match Jsont_bytesrw.encode_string Gcloud_runtime.double f with
-      | Ok s -> Printf.printf "%h -> %s\n" f s
-      | Error e -> Printf.printf "%h -> error %s\n" f (first e))
-    [ -0.0; Float.nan; Float.infinity; Float.neg_infinity; 0.5 ];
-  List.iter
-    (fun s ->
-      Printf.printf "double_of_string %S: %s\n" s
-        (match Gcloud_runtime.double_of_string s with
-        | Ok f -> Printf.sprintf "%h" f
-        | Error e -> e))
-    [ "1e400"; "1e-400"; "Infinity" ]

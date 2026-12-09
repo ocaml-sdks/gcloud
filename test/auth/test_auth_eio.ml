@@ -5,6 +5,7 @@ let conn = ref None
 module S = Auth_scenarios.Make (struct
   module Io = Gcloud_eio.Io
   module Auth = Gcloud_eio.Auth
+  module Oauth = Gcloud_eio.Oauth
 
   let http ~now = Gcloud_eio.http ~timeout:10. ~now (Option.get !conn)
 

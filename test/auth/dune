@@ -20,9 +20,12 @@
   fake_server
   gcloud.runtime
   gcloud.auth
+  gcloud.oauth
   gcloud.media
   gcloud-auth-service-account
+  openapi-oauth2
   jsont
+  ptime
   unix))
 
 (test

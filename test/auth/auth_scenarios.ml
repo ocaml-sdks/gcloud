@@ -24,6 +24,16 @@ module type RUNNER = sig
 
   val all : (unit -> 'a Io.t) list -> 'a list Io.t
 
+  (** [Openapi_oauth2.Make]'s instance: [Gcloud_lwt.Oauth]... *)
+  module Oauth : sig
+    val exchange :
+      ?now:(unit -> Ptime.t) ->
+      Auth.http ->
+      Openapi_oauth2.session ->
+      Openapi_oauth2.code ->
+      (Openapi_oauth2.token, Openapi_oauth2.error) result Io.t
+  end
+
   (** {2 The runner's client with credentials (a provider)}
 
       Each function gives [Error e] for [Gcloud_runtime.Error e]; any other
@@ -907,10 +917,18 @@ module Make (R : RUNNER) = struct
     Printf.printf "  requests: %d, source tokens: %d\n" (count ()) !n;
     return ()
 
-  (* The consent flow's code exchange (the listener is
-     test/consent's), then domain-wide delegation. *)
-  let consent_client : Gcloud_auth.Consent.client =
-    { client_id = "cid"; client_secret = "GOCSPX-secret"; project_id = None }
+  (* The consent flow's code exchange through the runner's Oauth
+     (openapi-oauth2 over Auth.http) and Gcloud_oauth.grant (the
+     listener is openapi-oauth2-loopback's), then domain-wide
+     delegation. *)
+  let consent_client =
+    match
+      Gcloud_oauth.client_of_string
+        ~getenv:(fun _ -> None)
+        {|{"installed":{"client_id":"cid","client_secret":"GOCSPX-secret"}}|}
+    with
+    | Ok c -> c
+    | Error e -> failwith (Format.asprintf "%a" Gcloud_auth.pp_error e)
 
   (* Fixed bytes, so that the output does not change: not random. *)
   let fixed_random () =
@@ -920,24 +938,32 @@ module Make (R : RUNNER) = struct
           incr c;
           Char.chr (!c * 41 land 255))
 
-  let consent_session () =
-    Gcloud_auth.Consent.start ~random:(fixed_random ()) ~port:5555
-      ~scopes:[ "https://www.googleapis.com/auth/drive.file"; "openid" ]
-      consent_client
+  let consent_session
+      ?(scope = [ "https://www.googleapis.com/auth/drive.file"; "openid" ]) () =
+    Openapi_oauth2.start ~random:(fixed_random ())
+      ~redirect_uri:"http://127.0.0.1:5555/" ~scope
+      ~params:(Gcloud_oauth.params ())
+      (Gcloud_oauth.oauth_client consent_client)
 
   let redirect_code s code =
-    let url = Gcloud_auth.Consent.url s in
+    let url = Openapi_oauth2.url s in
     let q = List.nth (String.split_on_char '?' url) 1 in
     let state = Option.get (form_value "state" (form_fields q)) in
     match
-      Gcloud_auth.Consent.handle s
-        (Printf.sprintf
-           "GET /?state=%s&code=%s&scope=openid HTTP/1.1\r\n\
-            Host: 127.0.0.1:5555\r\n"
-           state code)
+      Openapi_oauth2.redirect s
+        (Printf.sprintf "state=%s&code=%s&scope=openid" state code)
     with
-    | Code c, _ -> c
+    | Some (Ok c) -> c
     | _ -> failwith "not a redirect"
+
+  (* The exchange, then the grant, at the scenario's clock. *)
+  let exchange_code h s c =
+    let now () = Option.get (Ptime.of_float_s !clock) in
+    let* r = R.Oauth.exchange ~now h s c in
+    return
+      (match r with
+      | Error e -> Error (Gcloud_oauth.error e)
+      | Ok t -> Gcloud_oauth.grant ~now:(fun () -> !clock) consent_client t)
 
   let leaks what s =
     List.iter
@@ -945,7 +971,13 @@ module Make (R : RUNNER) = struct
         let n = String.length x and m = String.length s in
         let rec has i = i + n <= m && (String.sub s i n = x || has (i + 1)) in
         if has 0 then Printf.printf "  LEAK in %s: %s\n" what x)
-      [ "GOCSPX-secret"; "4/0A"; "1//consent"; "idtoken-signature" ]
+      [
+        "GOCSPX-secret";
+        "4/0A";
+        "1//consent";
+        "idtoken-signature";
+        "ya29.in-a-body";
+      ]
 
   (* An ID token as Google's token endpoint returns it (the signature not
      checked: a marker, looked for in errors). *)
@@ -992,6 +1024,14 @@ module Make (R : RUNNER) = struct
           when pct_decode c = "4/0Aaccess-only" ->
             token_json "first"
         | Some "authorization_code", Some c
+          when pct_decode c = "4/0Aunavailable" ->
+            F.json ~status:503
+              {|{"error":{"code":503,"message":"The service is unavailable.","status":"UNAVAILABLE"}}|}
+        | Some "authorization_code", Some c when pct_decode c = "4/0Amalformed"
+          ->
+            F.json
+              {|{"access_token":"ya29.in-a-body","expires_in":"soon","refresh_token":"1//consent"}|}
+        | Some "authorization_code", Some c
           when String.starts_with ~prefix:"4/0Aid-" (pct_decode c) ->
             let name =
               let c = pct_decode c in
@@ -1008,7 +1048,13 @@ module Make (R : RUNNER) = struct
         | _ -> token_json (Printf.sprintf "refreshed-%d" (next ())));
     let h = http () in
     let s = consent_session () in
-    let* r = Auth.exchange_code h s (redirect_code s "4/0Agood") in
+    let* r = exchange_code h s (redirect_code s "4/0Agood") in
+    let user_agent () =
+      match F.requests (srv ()) with
+      | r :: _ -> F.header r "user-agent"
+      | [] -> None
+    in
+    let exchange_agent = user_agent () in
     requests ();
     match r with
     | Error e ->
@@ -1027,27 +1073,34 @@ module Make (R : RUNNER) = struct
         Printf.printf "  requests: %d\n" (count ());
         clock := t0 +. 3600.;
         let* () = get "an hour later" c in
+        Printf.printf "  the exchange's User-Agent is the refresh's: %b\n"
+          (exchange_agent <> None && exchange_agent = user_agent ());
         requests ();
         let failing what code =
-          let* r = Auth.exchange_code h s (redirect_code s code) in
+          let* r = exchange_code h s (redirect_code s code) in
           (match r with
           | Ok _ -> Printf.printf "%s: a grant\n" what
           | Error e ->
               let m = pp_auth_error e in
               leaks what m;
               Printf.printf "%s: %s\n" what m);
-          F.clear (srv ());
+          Printf.printf "  requests: %d\n" (count ());
           return ()
         in
         let* () = failing "no refresh token" "4/0Aaccess-only" in
         let* () = failing "a code refused" "4/0Abad" in
+        (* A code works once: not sent again after a 503. *)
+        let* () = failing "a 503" "4/0Aunavailable" in
+        let* () =
+          failing "a token response that does not decode" "4/0Amalformed"
+        in
         let d = Auth.describe c in
         leaks "describe" d;
         Printf.printf "describe: %s\n" d;
-        (* of_grant used once its first token has expired (review 3, 10):
-           the refresh grant, not "already expired" first. *)
+        (* of_grant used once its first token has expired: the refresh
+           grant, not "already expired" first. *)
         clock := t0;
-        let* r = Auth.exchange_code h s (redirect_code s "4/0Agood") in
+        let* r = exchange_code h s (redirect_code s "4/0Agood") in
         F.clear (srv ());
         match r with
         | Error e ->
@@ -1058,8 +1111,8 @@ module Make (R : RUNNER) = struct
             clock := t0 +. 4000.;
             let* () = get "of_grant, used after its first token expired" c in
             requests ();
-            (* Who consented: the ID token's claims, checked against
-               login_hint (review 3, 3). *)
+            (* Who consented: the ID token's claims, checked against the
+               login_hint. *)
             clock := t0;
             print_endline "-- the account that consented";
             let identity (g : Gcloud_auth.Consent.grant) =
@@ -1071,13 +1124,9 @@ module Make (R : RUNNER) = struct
                     (if i.email_verified then " (verified)" else "")
             in
             Printf.printf "x.y.z (not decodable): %s\n" (identity g);
-            let hinted hint =
-              Gcloud_auth.Consent.start ~random:(fixed_random ())
-                ?login_hint:hint ~port:5555 ~scopes:[ "openid"; "email" ]
-                consent_client
-            in
-            let check what s g =
-              match Gcloud_auth.Consent.check_login_hint s g with
+            let check login_hint g =
+              let what = "login_hint " ^ login_hint in
+              match Gcloud_oauth.check_login_hint ~login_hint g with
               | Ok () -> Printf.printf "  %s: the same account\n" what
               | Error e ->
                   let m = pp_auth_error e in
@@ -1087,9 +1136,9 @@ module Make (R : RUNNER) = struct
             let rec each = function
               | [] -> return ()
               | (name, _) :: rest -> (
-                  let s = hinted (Some "User@Example.com") in
+                  let s = consent_session ~scope:[ "openid"; "email" ] () in
                   let* r =
-                    Auth.exchange_code h s (redirect_code s ("4/0Aid-" ^ name))
+                    exchange_code h s (redirect_code s ("4/0Aid-" ^ name))
                   in
                   F.clear (srv ());
                   match r with
@@ -1098,15 +1147,13 @@ module Make (R : RUNNER) = struct
                       each rest
                   | Ok g ->
                       Printf.printf "%s: %s\n" name (identity g);
-                      check "login_hint User@Example.com" s g;
-                      check "login_hint 1001 (a sub)" (hinted (Some "1001")) g;
-                      check "no login_hint" (hinted None) g;
+                      check "User@Example.com" g;
+                      check "1001" g;
                       each rest)
             in
             let* () = each id_tokens in
-            check "x.y.z, login_hint user@example.com"
-              (hinted (Some "user@example.com"))
-              g;
+            print_endline "x.y.z:";
+            check "user@example.com" g;
             return ())
 
   let delegation () =

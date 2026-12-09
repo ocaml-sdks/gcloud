@@ -3,6 +3,7 @@
 module S = Auth_scenarios.Make (struct
   module Io = Gcloud_lwt.Io
   module Auth = Gcloud_lwt.Auth
+  module Oauth = Gcloud_lwt.Oauth
 
   let http ~now = Gcloud_lwt.http ~timeout:10. ~now ()
 

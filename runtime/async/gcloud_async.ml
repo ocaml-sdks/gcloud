@@ -29,6 +29,18 @@ let http ?timeout ?log ?user_agent ?(now = R.now) () =
       let timeout = match t with Some _ -> t | None -> timeout in
       result (fun () -> R.run ?timeout ~retry client op))
 
+module Token_runner = Gcloud_oauth.Token_runner (Io) (Auth)
+
+module Oauth_lock = struct
+  type 'a io = 'a Deferred.t
+  type t = unit Throttle.Sequencer.t
+
+  let create () = Throttle.Sequencer.create ~continue_on_error:true ()
+  let with_lock = Throttle.enqueue
+end
+
+module Oauth = Openapi_oauth2.Make (Token_runner) (Oauth_lock)
+
 module Client = struct
   type credentials =
     | Static of Gcloud_runtime.auth

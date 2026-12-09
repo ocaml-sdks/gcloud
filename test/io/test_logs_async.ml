@@ -37,7 +37,9 @@ let () =
   let s = Logs_check.consent_session () in
   Async_unix.Thread_safe.block_on_async_exn (fun () ->
       Deferred.bind
-        (Gcloud_async.Auth.exchange_code h s (Logs_check.consent_code_of s))
+        (Deferred.map
+           (Gcloud_async.Oauth.exchange h s (Logs_check.consent_code_of s))
+           ~f:Logs_check.consent_grant)
         ~f:(function
           | Error e ->
               Format.printf "exchange: %a@." Gcloud_auth.pp_error e;

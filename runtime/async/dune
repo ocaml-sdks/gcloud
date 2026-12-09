@@ -6,7 +6,9 @@
  (libraries
   gcloud.runtime
   gcloud.auth
+  gcloud.oauth
   gcloud.media
   openapi-async
+  openapi-oauth2
   async_kernel
   core))

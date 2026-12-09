@@ -37,6 +37,24 @@ val http :
     [timeout] per attempt (default 60 s) and [now] (default: the
     context's clock). *)
 
+(** {1 OAuth 2.0}
+
+    As [Gcloud_lwt]'s: [openapi-oauth2]'s flows with token requests through
+    {!http}. *)
+
+(** [Gcloud_oauth.Token_runner] over Eio. *)
+module Token_runner :
+  Openapi_runner.RUNNER with type 'a Io.t = 'a and type client = Auth.http
+
+(** [Eio.Mutex] ([use_ro]): one renewal at a time in
+    [Oauth.credentials]. *)
+module Oauth_lock :
+  Openapi_oauth2.LOCK with type 'a io = 'a and type t = Eio.Mutex.t
+
+module Oauth : module type of Openapi_oauth2.Make (Token_runner) (Oauth_lock)
+(** [Openapi_oauth2.Make (Token_runner) (Oauth_lock)]: [Oauth.exchange
+    (http conn) session code]. *)
+
 (** {1 Clients} *)
 
 module Client : sig

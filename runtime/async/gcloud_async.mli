@@ -17,6 +17,30 @@ val http :
   Auth.http
 (** As [Gcloud_lwt.http]. *)
 
+(** {1 OAuth 2.0}
+
+    As [Gcloud_lwt]'s: [openapi-oauth2]'s flows with token requests through
+    {!http}. *)
+
+(** [Gcloud_oauth.Token_runner] over Async. *)
+module Token_runner :
+  Openapi_runner.RUNNER
+    with type 'a Io.t = 'a Async_kernel.Deferred.t
+     and type client = Auth.http
+
+(** A sequencer that continues after an error: one renewal at a time in
+    [Oauth.credentials]. *)
+module Oauth_lock :
+  Openapi_oauth2.LOCK
+    with type 'a io = 'a Async_kernel.Deferred.t
+     and type t = unit Async_kernel.Throttle.Sequencer.t
+
+module Oauth : module type of Openapi_oauth2.Make (Token_runner) (Oauth_lock)
+(** [Openapi_oauth2.Make (Token_runner) (Oauth_lock)]: [Oauth.exchange
+    (http ()) session code]. *)
+
+(** {1 Clients} *)
+
 module Client : sig
   type t
 

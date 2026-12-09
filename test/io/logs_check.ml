@@ -138,23 +138,37 @@ let consent_random () =
     String.make k (if !n = 1 then 'A' else 'B')
 
 let consent_verifier =
-  Gcloud_auth.Consent.verifier ~random:(fun k -> String.make k 'B')
+  Openapi_oauth2.Pkce.verifier ~random:(fun k -> String.make k 'B')
+
+let consent_client =
+  match
+    Gcloud_oauth.client_of_string
+      ~getenv:(fun _ -> None)
+      (Printf.sprintf {|{"installed":{"client_id":"cid","client_secret":"%s"}}|}
+         consent_secret)
+  with
+  | Ok c -> c
+  | Error _ -> failwith "the client file"
 
 let consent_session () =
-  Gcloud_auth.Consent.start ~random:(consent_random ()) ~port:5555
-    ~scopes:[ "openid" ]
-    { client_id = "cid"; client_secret = consent_secret; project_id = None }
+  Openapi_oauth2.start ~random:(consent_random ())
+    ~redirect_uri:"http://127.0.0.1:5555/" ~scope:[ "openid" ]
+    ~params:(Gcloud_oauth.params ())
+    (Gcloud_oauth.oauth_client consent_client)
 
 let consent_code_of s =
   let state = Gcloud_auth.Jwt.base64url (String.make 32 'A') in
   match
-    Gcloud_auth.Consent.handle s
-      (Printf.sprintf
-         "GET /?state=%s&code=%s HTTP/1.1\r\nHost: 127.0.0.1:5555\r\n" state
-         consent_code)
+    Openapi_oauth2.redirect s
+      (Printf.sprintf "state=%s&code=%s" state consent_code)
   with
-  | Code c, _ -> c
+  | Some (Ok c) -> c
   | _ -> failwith "not a redirect"
+
+(* The exchanged token as a grant (Gcloud_oauth.grant). *)
+let consent_grant = function
+  | Error e -> Error (Gcloud_oauth.error e)
+  | Ok t -> Gcloud_oauth.grant consent_client t
 
 let consent_markers =
   [|

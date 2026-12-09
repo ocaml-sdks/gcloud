@@ -38,7 +38,8 @@ let () =
   let s = Logs_check.consent_session () in
   Lwt_main.run
     (Lwt.bind
-       (Gcloud_lwt.Auth.exchange_code h s (Logs_check.consent_code_of s))
+       (Lwt.map Logs_check.consent_grant
+          (Gcloud_lwt.Oauth.exchange h s (Logs_check.consent_code_of s)))
        (function
          | Error e ->
              Format.printf "exchange: %a@." Gcloud_auth.pp_error e;

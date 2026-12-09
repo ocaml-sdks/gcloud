@@ -5,6 +5,7 @@ open Async_kernel
 module S = Auth_scenarios.Make (struct
   module Io = Gcloud_async.Io
   module Auth = Gcloud_async.Auth
+  module Oauth = Gcloud_async.Oauth
 
   let http ~now = Gcloud_async.http ~timeout:10. ~now ()
 

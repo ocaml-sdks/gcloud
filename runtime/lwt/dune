@@ -4,4 +4,11 @@
 (library
  (name gcloud_lwt)
  (public_name gcloud-lwt)
- (libraries gcloud.runtime gcloud.auth gcloud.media openapi-lwt lwt))
+ (libraries
+  gcloud.runtime
+  gcloud.auth
+  gcloud.oauth
+  gcloud.media
+  openapi-oauth2
+  openapi-lwt
+  lwt))

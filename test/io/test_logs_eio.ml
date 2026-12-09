@@ -43,7 +43,8 @@ let () =
       Logs_check.record ~markers:Logs_check.consent_markers ();
       let s = Logs_check.consent_session () in
       match
-        Gcloud_eio.Auth.exchange_code h s (Logs_check.consent_code_of s)
+        Logs_check.consent_grant
+          (Gcloud_eio.Oauth.exchange h s (Logs_check.consent_code_of s))
       with
       | Error e -> Format.printf "exchange: %a@." Gcloud_auth.pp_error e
       | Ok g ->

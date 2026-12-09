@@ -80,7 +80,9 @@
   fake_api
   gcloud.runtime
   gcloud.auth
+  gcloud.oauth
   gcloud-api-pubsub.v1
+  openapi-oauth2
   openapi-runtime.runner
   logs))
 

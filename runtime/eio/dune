@@ -4,4 +4,12 @@
 (library
  (name gcloud_eio)
  (public_name gcloud-eio)
- (libraries gcloud.runtime gcloud.auth gcloud.media openapi-eio eio x509))
+ (libraries
+  gcloud.runtime
+  gcloud.auth
+  gcloud.oauth
+  gcloud.media
+  openapi-oauth2
+  openapi-eio
+  eio
+  x509))

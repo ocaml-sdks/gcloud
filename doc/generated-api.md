@@ -474,9 +474,9 @@ describes (`apiVersion`): each method of Compute's `v1`, whose document is
 the interface `2026-11-01`. Its operation sends it as the header
 `x-goog-api-version`, as Google's own clients do; without it Compute
 answers as its legacy `v1`, whose members differ and which lacks some
-of the document's methods. The method's docs say it ("API version"). The
-polls of a long-running operation it starts send the same version, as do
-its media requests (but those to a resumable upload's session URI, which
+of the document's methods. The method's docs say it ("Sends", "API
+version"). The polls of a long-running operation it starts send the same
+version, as do its media requests (but those to a resumable upload's session URI, which
 Google's clients send without it).
 
 A header of that name given with the call replaces it, in any case, and

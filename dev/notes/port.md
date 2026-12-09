@@ -1005,3 +1005,73 @@ flight when the wait was cancelled), not in these sections.
   through `with_response_body`): all checks passed; `checks/compute`
   with Lwt, whole (`compute.md`, "Per client"): 0 failures. Nothing left
   (the checks' listings, `leftovers.sh`); no token in the logs.
+
+## openapi-gen `4719370` (2026-12-09, branch `pin-36b`)
+
+Built and regenerated against openapi-gen `4719370` (first `36b7adf`,
+which upstream amended: read-only members out of the `make` rules below,
+no object default in a recursive group), not pinned yet (the commit is
+not published). Four upstream changes since `eb49a9d`:
+
+1. The runners' `API` signature has `timeout` (the default attempt
+   timeout): `Gcloud_runtime.Api` takes `Env_api`'s, 60 s, which was the
+   runners' default before. Nothing to change; the hand-written runners
+   of the tests implement `Gcloud_runtime.RUNNER`, not `API`.
+2. `Profile.operation_headers`: Compute's `x-goog-api-version` is now
+   one (`Profile_google.google`), instead of the driver's custom
+   response carrying `~headers`, and the driver's refusals for an
+   `apiVersion` on an operation with headers of its own (a header
+   parameter, a JSON content type, an `Accept`) or a response it does not
+   write are gone. The pollers keep their `~headers` from the driver
+   (they are in the response's codec, which the hook does not reach).
+   The requests are the same: `gen/test`'s request dumps, `test/io`'s
+   "api versions" and "client headers" (a call's header, `with_headers`,
+   a client header, `run ~headers`, polls), `test/media`'s. The docs of
+   Compute's methods gain upstream's "Sends:" paragraph; ours ("API
+   version") stays, since the media variants have no "Sends:".
+3. `make`: a required member with one possible value is set; a required
+   member with a literal `default` is an optional argument, decoded from
+   absence and always sent; an optional nullable member sent in requests
+   is given as its value. None fires on Discovery documents: the front
+   end writes no `required` list in a schema (rules a, b) and no
+   `nullable` (rule c; `Shared.plan` is given `sent = []` anyway), and
+   presence's plain members are `x-zero-default`, matched first. So a
+   member's Discovery `default` (documentation of the server's) is never
+   sent where it was left out.
+4. Shared inline schemas named after the shortest of their places: none
+   here, since `Discovery.convert` lifts every inline object and enum
+   into a named schema of its own, one per place (`BucketCorsItem`), its
+   collisions numbered in document order, as before.
+
+Measured (the commit of openapi-gen in brackets):
+
+- `gen/gen-api.sh` before the `operation_headers` change: no file
+  changed (the eight packages, the eight subsets) [`36b7adf`]; after
+  it, run twice, the tree committed [`4719370`].
+- The 528 Discovery documents of 2026-12-01 (523 generate), generated
+  with `eb49a9d` (`main`) and with this branch [`36b7adf` and
+  `4719370`, the same]: the only differences
+  are in the six Compute documents with `apiVersion` (`stable`,
+  `2026-09-01`, `2026-11-01`, the three previews; that snapshot's `v1`
+  has none): the header's form in 6,300 operations and their "Sends:"
+  paragraph. No type, module or `make` signature differs.
+- `dev/whole-apis.sh` on Compute `v1` [`36b7adf`, `4719370`] and AI
+  Platform `v1` [`4719370`]: generated and compiled.
+- Name stability [`4719370`]: in a small document with equal inline objects and
+  enums in two schemas, reordering them or adding a schema `Ab` (shorter,
+  first in alphabetical order) with the same inline schemas renames
+  nothing, with either generator; in Storage `v1`, the schemas reversed,
+  or a copy of `Bucket` added as `AaCopy`, the same. Neither upstream
+  rule is the more stable under additions: the first met moves when a
+  place added is met before; the shortest when a place added has a
+  shorter name, or as short and first in alphabetical order (the
+  definitions nested in it follow), and when its best name is taken it
+  keeps the first met's, which depends on the order. Neither reaches
+  code generated from Discovery.
+- The generator is slower [`4719370`]: 7.4 s for Compute `v1` (the
+  document of 2026-12-01; 1.5 s with `eb49a9d`), 5.1 s for AI Platform
+  `v1` (1.4 s), three runs each; the 528 documents in 48 s with 4 jobs
+  (15 s). Probably `Normalise.define`'s list of the definitions made
+  while making one (`st.inner`): `List.filteri (fun i _ -> i <
+  List.length st.order - before)` computes the length of `st.order` for
+  each of its elements, quadratic for each definition (not profiled).

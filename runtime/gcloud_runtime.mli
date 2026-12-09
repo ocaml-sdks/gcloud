@@ -559,7 +559,8 @@ val redact_url : string -> string
 module Api : Openapi_runner.API
 (** Google's APIs for the runners ([Openapi_lwt.Make (Api)], ...): no
     default base URL (each operation has its API's root URL), the
-    {!val-user_agent}, {!retry_rules}, no pacing, logs on stderr with
+    {!val-user_agent}, {!retry_rules}, no pacing, a timeout of 60 s per
+    attempt for the clients that set none, logs on stderr with
     [GCLOUD_LOG=debug] (every request) or [info] (retries and failures),
     their URLs redacted ({!log_redact}: API keys, session URIs). *)
 

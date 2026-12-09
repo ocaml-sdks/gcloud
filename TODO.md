@@ -25,8 +25,8 @@ To propose to openapi-gen, one at a time, in this order:
 3. A single-flight token cache.
 4. A package of the fake server the tests use.
 
-Also discussed there: OAuth 2 in a package of its own; constant headers
-per operation; a word list or an `x-ocaml-name` extension for names.
+Also discussed there: OAuth 2 in a package of its own; a word list or an
+`x-ocaml-name` extension for names.
 
 Then, here:
 
@@ -36,9 +36,6 @@ Then, here:
   (`Gcloud_auth.Consent`, `gcloud-auth-consent`): to decide.
 - The Vertex AI layer's streams on openapi-gen's function for events (it
   reads the body through `with_response_body` and `Openapi_runtime.Sse`).
-- Compute's `x-goog-api-version`: a constant header of the operation,
-  once openapi-gen has them (it is passed through the operation's custom
-  response).
 - `Gcloud_runtime`'s pages show text inherited from `Openapi_runtime`
   whose examples name other APIs: to be reworded upstream.
 

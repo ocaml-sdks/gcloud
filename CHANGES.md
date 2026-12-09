@@ -133,7 +133,11 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   that name (`Gcloud_runtime.with_headers`, a runner's `run ~headers`)
   replaces it, in any case; a client's (`Client.make ~headers`) replaces
   it for every request of the client, polls included; the method's docs
-  give the version.
+  give the version. The header is one the operation always sends
+  (openapi-gen's `Profile.operation_headers`, its docs' "Sends"), so a
+  method with an `apiVersion` is generated whatever its other headers and
+  response; the poller of the operation it starts is given the version by
+  `gcloud-gen`.
 
 ### Running them
 

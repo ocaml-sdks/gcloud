@@ -19,6 +19,7 @@ depends: [
   "x509" {>= "1.0.0"}
   "eio_main" {with-test}
   "logs" {with-test}
+  "gcloud-auth-consent" {= version & with-test}
   "gcloud-auth-service-account" {= version & with-test}
   "gcloud-api-logging" {= version & with-test}
   "gcloud-api-pubsub" {= version & with-test}

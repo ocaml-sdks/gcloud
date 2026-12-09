@@ -69,6 +69,29 @@ module S = Auth_scenarios.Make (struct
     catch (fun () -> Gcloud_lwt.Media.upload ?protocol c u (String s))
 
   let sleep = Lwt_unix.sleep
+
+  (* doc/authentication.md's authorize: in a thread of Lwt_preemptive,
+     the listener closed when the promise is cancelled. *)
+  let authorize ?cancel listener f =
+    let p, r = Lwt.task () in
+    Lwt.on_cancel p (fun () -> Openapi_oauth2_loopback.close listener);
+    Lwt.on_any
+      (Lwt_preemptive.detach f ())
+      (Lwt.wakeup_later r) (Lwt.wakeup_later_exn r);
+    let done_ = Lwt.map (fun x -> `Done x) p in
+    match cancel with
+    | None -> done_
+    | Some c ->
+        let cancelled = Lwt.map (fun () -> `Cancelled) (c ()) in
+        Lwt.bind
+          (Lwt.choose [ done_; cancelled ])
+          (function
+            | `Cancelled ->
+                Lwt.cancel p;
+                Lwt.return `Cancelled
+            | d ->
+                Lwt.cancel cancelled;
+                Lwt.return d)
 end)
 
 (* A caller giving up (cancelling its wait) does not cancel the refresh

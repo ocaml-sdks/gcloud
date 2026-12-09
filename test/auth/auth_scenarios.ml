@@ -1,7 +1,10 @@
 (* The credential providers against a local fake of Google's token
    endpoints, metadata server, IAM Credentials and STS, written once for
-   every runner. Google's hosts are rewritten to the fake's; the clock is
-   injected. The output is the same for every runner. *)
+   every runner, and a user's consent through openapi-oauth2-loopback's
+   listener run as the guide runs it with each runner. Google's hosts are
+   rewritten to the fake's; the clock is injected. The output is the same
+   for every runner, but for the outcome of a cancelled consent (Async
+   cannot cancel: it gets the flow's error). *)
 
 module type RUNNER = sig
   module Io : Gcloud_auth.IO
@@ -74,6 +77,20 @@ module type RUNNER = sig
     ('a, Gcloud_runtime.error) result Io.t
 
   val sleep : float -> unit Io.t
+
+  val authorize :
+    ?cancel:(unit -> unit Io.t) ->
+    Openapi_oauth2_loopback.listener ->
+    (unit -> ('a, Openapi_oauth2.error) result) ->
+    [ `Done of ('a, Openapi_oauth2.error) result | `Cancelled ] Io.t
+  (** [authorize listener f] runs [f ()], the blocking
+      [Openapi_oauth2_loopback.authorize ~listener], as
+      doc/authentication.md does with this runner: in a system thread
+      ([Lwt_preemptive.detach]; [Eio_unix.run_in_systhread] in a fiber of
+      its own; [Async.In_thread.run]). Once [cancel ()] returns, the flow is
+      cancelled as the guide does it: the promise cancelled (Lwt) or the
+      fiber (Eio), which closes the listener ([`Cancelled]); with Async,
+      [stop] closes the listener and the flow's outcome comes back. *)
 end
 
 module F = Fake_server
@@ -1150,6 +1167,301 @@ module Make (R : RUNNER) = struct
             print_endline "x.y.z:";
             check "user@example.com" g;
             return ())
+
+  (* The whole loopback flow, the listener run the runner's way
+     (R.authorize): the authorization URL given to [show], a browser (a
+     thread) sending the redirect to the listener, the code exchanged with
+     the runner's Oauth at the fake token endpoint (which checks the PKCE
+     verifier against the URL's challenge, and the redirect URI), the
+     grant, the authorized_user file saved, loaded, and used for tokens,
+     the second one after the first has expired (the scenario's clock).
+     Then a redirect with another state, a code that the token endpoint
+     refuses, and a wait cancelled while the listener waits (once it has
+     answered a request). Bounded: the listener's deadline (20 s), the
+     browser's socket timeouts (5 s), every wait for a thread 5 s. *)
+
+  (* The first line of the listener's answer to [GET target], as a browser
+     on this machine sends it. *)
+  let browse port target =
+    let fd = Unix.socket ~cloexec:true Unix.PF_INET Unix.SOCK_STREAM 0 in
+    Fun.protect
+      ~finally:(fun () -> Unix.close fd)
+      (fun () ->
+        Unix.setsockopt_float fd Unix.SO_RCVTIMEO 5.;
+        Unix.setsockopt_float fd Unix.SO_SNDTIMEO 5.;
+        Unix.connect fd (Unix.ADDR_INET (Unix.inet_addr_loopback, port));
+        let raw =
+          Printf.sprintf "GET %s HTTP/1.1\r\nHost: 127.0.0.1:%d\r\n\r\n" target
+            port
+        in
+        ignore (Unix.write_substring fd raw 0 (String.length raw));
+        let b = Buffer.create 512 and chunk = Bytes.create 1024 in
+        let rec read () =
+          match Unix.read fd chunk 0 1024 with
+          | 0 -> ()
+          | n ->
+              Buffer.add_subbytes b chunk 0 n;
+              if Buffer.length b < 65536 then read ()
+          | exception Unix.Unix_error _ -> ()
+        in
+        read ();
+        let r = Buffer.contents b in
+        match String.index_opt r '\r' with
+        | Some i -> String.sub r 0 i
+        | None -> r)
+
+  (* Whether nothing listens on the port any more, checked every 10 ms, 5 s
+     at most. *)
+  let port_freed port =
+    let refused () =
+      let fd = Unix.socket ~cloexec:true Unix.PF_INET Unix.SOCK_STREAM 0 in
+      Fun.protect
+        ~finally:(fun () -> Unix.close fd)
+        (fun () ->
+          match
+            Unix.connect fd (Unix.ADDR_INET (Unix.inet_addr_loopback, port))
+          with
+          | () -> false
+          | exception Unix.Unix_error (Unix.ECONNREFUSED, _, _) -> true
+          | exception Unix.Unix_error _ -> false)
+    in
+    let rec go n =
+      if refused () then return true
+      else if n = 0 then return false
+      else
+        let* () = sleep 0.01 in
+        go (n - 1)
+    in
+    go 500
+
+  let rec until n f =
+    if f () || n = 0 then return (f ())
+    else
+      let* () = sleep 0.01 in
+      until (n - 1) f
+
+  let url_param url k =
+    match String.split_on_char '?' url with
+    | [ _; q ] -> Option.map pct_decode (form_value k (form_fields q))
+    | _ -> None
+
+  type flow = {
+    outcome :
+      [ `Done of
+        ( Openapi_oauth2.session * Openapi_oauth2.code,
+          Openapi_oauth2.error )
+        result
+      | `Cancelled ];
+    port : int;
+    url : string;
+    browser : string;  (** The first line of the listener's answer. *)
+    thread : (unit, Openapi_oauth2.error) result option;
+        (** What [authorize] returned in its thread, once it has. *)
+  }
+
+  (* One flow: the browser started by [show] sends [target state]. *)
+  let flow ?cancel ?(answered = Atomic.make false) target =
+    let listener = Openapi_oauth2_loopback.listen () in
+    let port = Openapi_oauth2_loopback.port listener in
+    let url = ref "" and browser = ref None and answer = ref "-" in
+    let thread = Atomic.make None in
+    let show u =
+      url := u;
+      let state = Option.value ~default:"" (url_param u "state") in
+      browser :=
+        Some
+          (Thread.create
+             (fun () ->
+               (answer :=
+                  try browse port (target state)
+                  with e -> Printexc.to_string e);
+               Atomic.set answered true)
+             ())
+    in
+    let* outcome =
+      R.authorize ?cancel listener (fun () ->
+          let r =
+            Openapi_oauth2_loopback.authorize ~timeout:20. ~listener ~show
+              ~scope:[ "openid"; "email" ]
+              ~params:(Gcloud_oauth.params ~login_hint:"user@example.com" ())
+              (Gcloud_oauth.oauth_client consent_client)
+          in
+          Atomic.set thread (Some (Result.map ignore r));
+          r)
+    in
+    let* _ = until 500 (fun () -> Atomic.get thread <> None) in
+    Option.iter Thread.join !browser;
+    return
+      {
+        outcome;
+        port;
+        url = !url;
+        browser = !answer;
+        thread = Atomic.get thread;
+      }
+
+  let flow_error e = scrub (Format.asprintf "%a" Openapi_oauth2.pp_error e)
+
+  let loopback () =
+    print_endline "== consent: the loopback flow, the runner's way";
+    clock := t0;
+    let next = counter () in
+    let url = ref "" in
+    let checks = ref [] in
+    handle (fun r ->
+        let f = form_fields r.body in
+        let v k = Option.map pct_decode (form_value k f) in
+        match v "grant_type" with
+        | Some "authorization_code" ->
+            let challenge = url_param !url "code_challenge" in
+            checks :=
+              [
+                ( "the verifier matches the URL's challenge",
+                  match (v "code_verifier", challenge) with
+                  | Some cv, Some c ->
+                      Gcloud_auth.Jwt.base64url (Gcloud_auth.sha256 cv) = c
+                  | _ -> false );
+                ( "the redirect URI is the URL's",
+                  v "redirect_uri" <> None
+                  && v "redirect_uri" = url_param !url "redirect_uri" );
+                ( "the client secret sent",
+                  v "client_secret" = Some "GOCSPX-secret" );
+              ];
+            if v "code" = Some "4/0Agood" then
+              token_json
+                ~extra:
+                  (Printf.sprintf
+                     {|,"refresh_token":"1//consent","scope":"openid email","id_token":"%s"|}
+                     (List.assoc "user" id_tokens))
+                "first"
+            else oauth_error "invalid_grant" "Malformed auth code."
+        | Some "refresh_token" ->
+            token_json (Printf.sprintf "refreshed-%d" (next ()))
+        | _ -> oauth_error "unsupported_grant_type" "?");
+    let h = http () in
+    let redirect code state =
+      Printf.sprintf "/?state=%s&code=%s&scope=openid+email" state code
+    in
+    let thread_outcome fl =
+      match fl.thread with
+      | None -> "still running"
+      | Some (Ok ()) -> "a code"
+      | Some (Error e) -> flow_error e
+    in
+    (* The whole flow. *)
+    let* fl = flow (redirect "4%2F0Agood") in
+    url := fl.url;
+    Printf.printf "the authorization URL: %s, redirect_uri %s\n"
+      (List.hd (String.split_on_char '?' fl.url))
+      (if
+         url_param fl.url "redirect_uri"
+         = Some (Printf.sprintf "http://127.0.0.1:%d/" fl.port)
+       then "the listener's"
+       else "?");
+    Printf.printf "  the browser: %s\n" fl.browser;
+    let* freed = port_freed fl.port in
+    Printf.printf "  the listener closed after the flow: %b\n" freed;
+    let* () =
+      match fl.outcome with
+      | `Cancelled -> return (print_endline "  cancelled")
+      | `Done (Error e) -> return (print_endline ("  " ^ flow_error e))
+      | `Done (Ok (session, code)) -> (
+          let* r = R.Oauth.exchange h session code in
+          List.iter (fun (k, b) -> Printf.printf "  %s: %b\n" k b) !checks;
+          Printf.printf "  requests: %d\n" (count ());
+          match Result.map_error Gcloud_oauth.error r with
+          | Error e -> return (print_endline ("  exchange: " ^ pp_auth_error e))
+          | Ok token -> (
+              match Gcloud_oauth.grant consent_client token with
+              | Error e ->
+                  return (print_endline ("  grant: " ^ pp_auth_error e))
+              | Ok g -> (
+                  Printf.printf "  grant: refresh token %s, first token %s\n"
+                    g.user.refresh_token (show_token g.token);
+                  Printf.printf "  login_hint user@example.com: %s\n"
+                    (match
+                       Gcloud_oauth.check_login_hint
+                         ~login_hint:"user@example.com" g
+                     with
+                    | Ok () -> "the same account"
+                    | Error e -> pp_auth_error e);
+                  let file = Filename.concat !tmp "consent.json" in
+                  match Gcloud_auth_consent.save file g.user with
+                  | Error m -> return (print_endline ("  save: " ^ scrub m))
+                  | Ok () -> (
+                      Printf.printf "  saved, mode %o\n"
+                        (Unix.stat file).st_perm;
+                      match Gcloud_auth_consent.load file with
+                      | Error m -> return (print_endline ("  load: " ^ scrub m))
+                      | Ok u -> (
+                          Printf.printf "  loaded: the grant's user: %b\n"
+                            (u = g.user);
+                          match
+                            Auth.of_file h
+                              ~getenv:(fun _ -> None)
+                              (Gcloud_auth.File.Authorized_user u)
+                          with
+                          | Error e ->
+                              return
+                                (print_endline
+                                   ("  of_file: " ^ pp_auth_error e))
+                          | Ok c ->
+                              let* () = get "  the loaded credentials" c in
+                              clock := t0 +. 3600.;
+                              let* () = get "  an hour later" c in
+                              requests ();
+                              return ())))))
+    in
+    (* A redirect with another session's state. *)
+    clock := t0;
+    checks := [];
+    let* fl = flow (fun _ -> redirect "4%2F0Agood" "another-state") in
+    Printf.printf "another state: the browser: %s\n" fl.browser;
+    (match fl.outcome with
+    | `Done (Error e) ->
+        Printf.printf "  %s\n" (pp_auth_error (Gcloud_oauth.error e))
+    | `Done (Ok _) -> print_endline "  a code"
+    | `Cancelled -> print_endline "  cancelled");
+    let* freed = port_freed fl.port in
+    Printf.printf "  the listener closed: %b; token requests: %d\n" freed
+      (count ());
+    (* A code that the token endpoint refuses. *)
+    let* fl = flow (redirect "4%2F0Abad") in
+    url := fl.url;
+    Printf.printf "a code refused: the browser: %s\n" fl.browser;
+    let* () =
+      match fl.outcome with
+      | `Done (Ok (session, code)) ->
+          let* r = R.Oauth.exchange h session code in
+          (match r with
+          | Ok _ -> print_endline "  a token"
+          | Error e ->
+              let m = pp_auth_error (Gcloud_oauth.error e) in
+              leaks "a code refused" m;
+              Printf.printf "  %s\n" m);
+          Printf.printf "  requests: %d\n" (count ());
+          return ()
+      | `Done (Error e) -> return (print_endline ("  " ^ flow_error e))
+      | `Cancelled -> return (print_endline "  cancelled")
+    in
+    (* Cancelled while the listener waits: once it has answered a request
+       that is not the redirect (a bare GET /, ignored). *)
+    let answered = Atomic.make false in
+    let cancel () =
+      let* _ = until 500 (fun () -> Atomic.get answered) in
+      return ()
+    in
+    let* fl = flow ~cancel ~answered (fun _ -> "/") in
+    Printf.printf "cancelled: the browser: %s\n" fl.browser;
+    Printf.printf "  the caller: %s\n"
+      (match fl.outcome with
+      | `Cancelled -> "cancelled"
+      | `Done (Ok _) -> "a code"
+      | `Done (Error e) -> flow_error e);
+    Printf.printf "  the listener's thread: %s\n" (thread_outcome fl);
+    let* freed = port_freed fl.port in
+    Printf.printf "  the port freed: %b; token requests: %d\n" freed (count ());
+    return ()
 
   let delegation () =
     print_endline "== domain-wide delegation";
@@ -2364,6 +2676,7 @@ module Make (R : RUNNER) = struct
         service_account;
         impersonation;
         consent;
+        loopback;
         delegation;
         scopes_and_subjects;
         federation;

@@ -29,6 +29,7 @@
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) openapi-runtime
   openapi-lwt openapi-oauth2 (lwt (>= 5.7.0))
   (openapi-lwt-curl :with-test) (openapi-lwt-cohttp :with-test) (logs :with-test)
+  (gcloud-auth-consent (and (= :version) :with-test))
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
   (gcloud-api-pubsub (and (= :version) :with-test))
@@ -41,6 +42,7 @@
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
   openapi-eio openapi-oauth2 (eio (>= 1.0)) (x509 (>= 1.0.0))
   (eio_main :with-test) (logs :with-test)
+  (gcloud-auth-consent (and (= :version) :with-test))
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
   (gcloud-api-pubsub (and (= :version) :with-test))
@@ -53,6 +55,7 @@
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
   openapi-async openapi-oauth2 (async_kernel (>= v0.16)) (core (>= v0.16))
   (async_unix (and (>= v0.16) :with-test)) (logs :with-test)
+  (gcloud-auth-consent (and (= :version) :with-test))
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
   (gcloud-api-pubsub (and (= :version) :with-test))

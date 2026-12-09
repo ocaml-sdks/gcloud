@@ -369,6 +369,42 @@ another-issuer: no identity
   login_hint 1001: invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
 x.y.z:
   login_hint user@example.com: invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
+== consent: the loopback flow, the runner's way
+the authorization URL: https://accounts.google.com/o/oauth2/v2/auth, redirect_uri the listener's
+  the browser: HTTP/1.1 200 OK
+  the listener closed after the flow: true
+  the verifier matches the URL's challenge: true
+  the redirect URI is the URL's: true
+  the client secret sent: true
+  requests: 1
+  grant: refresh token 1//consent, first token first, expires at t0+3600
+  login_hint user@example.com: the same account
+  saved, mode 600
+  loaded: the grant's user: true
+  the loaded credentials: refreshed-1, expires at t0+3600
+  an hour later: refreshed-2, expires at t0+7200
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = GOCSPX-secret
+    refresh_token = 1//consent
+  > POST /oauth2/token
+    content-type: application/x-www-form-urlencoded
+    grant_type = refresh_token
+    client_id = cid
+    client_secret = GOCSPX-secret
+    refresh_token = 1//consent
+another state: the browser: HTTP/1.1 400 Bad Request
+  invalid credentials: consent: the redirect's state is not this session's (a redirect of another authorization)
+  the listener closed: true; token requests: 0
+a code refused: the browser: HTTP/1.1 200 OK
+  https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Malformed auth code.
+  requests: 1
+cancelled: the browser: HTTP/1.1 404 Not Found
+  the caller: cancelled
+  the listener's thread: OAuth: the listener was closed
+  the port freed: true; token requests: 0
 == domain-wide delegation
 with a key: dwd-1, expires at t0+3600
   > POST /oauth2/token

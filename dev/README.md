@@ -85,7 +85,8 @@ ln -s ../../openapi-gen vendor/openapi-gen
 - `test/`: offline tests, each in the most downstream package it links:
   `test/` (errors, credentials, URLs, time types), `auth/` (credentials
   against fakes of the token endpoints, metadata server, IAM Credentials,
-  STS; the consent's code exchange), `oauth/` (`Gcloud_oauth`: the client
+  STS; the consent's code exchange, and its whole loopback flow with the
+  listener run as the guide runs it with each runner), `oauth/` (`Gcloud_oauth`: the client
   file, the authorization URL, grants, errors; natively and with
   js_of_ocaml), `consent/` (the 0600 file, the browser, the loopback
   flow with Google's client against a simulated browser; the listener

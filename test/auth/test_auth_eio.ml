@@ -63,6 +63,27 @@ module S = Auth_scenarios.Make (struct
     catch (fun () -> Gcloud_eio.Media.upload ?protocol c u (String s))
 
   let sleep d = Eio_unix.sleep d
+
+  (* doc/authentication.md's authorize_eio: in a system thread, from a
+     fiber of its own; the caller's fiber cancelled closes the listener. *)
+  let authorize ?cancel listener f =
+    Eio.Switch.run (fun sw ->
+        let run () =
+          let p =
+            Eio.Fiber.fork_promise ~sw (fun () -> Eio_unix.run_in_systhread f)
+          in
+          match Eio.Promise.await_exn p with
+          | r -> `Done r
+          | exception e ->
+              Openapi_oauth2_loopback.close listener;
+              raise e
+        in
+        match cancel with
+        | None -> run ()
+        | Some c ->
+            Eio.Fiber.first run (fun () ->
+                c ();
+                `Cancelled))
 end)
 
 (* A refresh cancelled midway: the caller waiting behind it refreshes in

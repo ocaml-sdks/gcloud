@@ -42,7 +42,7 @@ refused with the same token). Scopes default to
 | Workload identity federation: file and URL subject tokens, STS, then impersonation | `external_account` | offline only |
 | Federated user (refresh through STS) | `external_account_authorized_user` | offline only |
 | Executable and AWS subject tokens | `external_account` | read, refused with `Unsupported` |
-| A user's consent with the program's own OAuth client (Gmail, Drive, Sheets) | saved as `authorized_user` | checked live once (Lwt, Linux, a real browser): the flow, then Gmail, Sheets and Drive calls; otherwise offline (a fake token endpoint, a simulated browser) |
+| A user's consent with the program's own OAuth client (Gmail, Drive, Sheets) | saved as `authorized_user` | checked live once (Lwt, Linux, a real browser): the flow, then Gmail, Sheets and Drive calls; otherwise offline with Lwt, Eio and Async, the listener run as below for each (a fake token endpoint, a simulated browser) |
 | Domain-wide delegation (`~subject`), with a key or keyless (`signJwt`) | `service_account`, `impersonated_service_account` | offline only |
 
 The quota project (billed, and whose quotas apply) is sent as

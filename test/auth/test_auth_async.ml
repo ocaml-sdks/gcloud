@@ -80,6 +80,13 @@ module S = Auth_scenarios.Make (struct
     catch (fun () -> Gcloud_async.Media.upload ?protocol c u (String s))
 
   let sleep d = Async_unix.after (Core.Time_float.Span.of_sec d)
+
+  (* doc/authentication.md's authorize_async: in a thread of Async's, the
+     listener closed when [stop] is determined. *)
+  let authorize ?cancel listener f =
+    let stop = match cancel with Some c -> c () | None -> Deferred.never () in
+    upon stop (fun () -> Openapi_oauth2_loopback.close listener);
+    Deferred.map (Async_unix.In_thread.run f) ~f:(fun r -> `Done r)
 end)
 
 (* Deferreds cannot be cancelled: a call given up while the provider

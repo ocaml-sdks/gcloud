@@ -19,6 +19,7 @@ depends: [
   "openapi-lwt-curl" {with-test}
   "openapi-lwt-cohttp" {with-test}
   "logs" {with-test}
+  "gcloud-auth-consent" {= version & with-test}
   "gcloud-auth-service-account" {= version & with-test}
   "gcloud-api-logging" {= version & with-test}
   "gcloud-api-pubsub" {= version & with-test}

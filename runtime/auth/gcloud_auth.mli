@@ -312,10 +312,6 @@ val parse_rfc3339 : string -> float option
 (** [2026-12-01T16:00:00Z], with optional fractional seconds and offset, in
     seconds since the epoch. *)
 
-val sha256 : string -> string
-(** SHA-256 (FIPS 180-4) of a string: 32 raw bytes (the Storage layer's
-    signed URLs). *)
-
 (** {1:consent User consent (installed applications)}
 
     What a user's consent gives a command-line or desktop program with its

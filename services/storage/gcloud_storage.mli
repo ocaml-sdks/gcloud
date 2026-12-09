@@ -202,12 +202,6 @@ module Signed_url : sig
   val finish : prepared -> signature:string -> string
   (** The signed URL: [url] and [X-Goog-Signature], the signature (its raw
       bytes, RSA with SHA-256 of [string_to_sign]) in hexadecimal. *)
-
-  val sha256 : string -> string
-  (** SHA-256 (FIPS 180-4) of a string: 32 raw bytes. *)
-
-  val hex : string -> string
-  (** Lowercase hexadecimal. *)
 end
 
 (** {1 The operations} *)

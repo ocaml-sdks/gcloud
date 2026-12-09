@@ -1,5 +1,5 @@
-; The Cloud Storage service layer offline. test_storage_pure: SHA-256,
-; V4 signed URLs against Google's conformance vectors, names, errors.
+; The Cloud Storage service layer offline. test_storage_pure: V4 signed
+; URLs against Google's conformance vectors, names, errors.
 ; v4_signatures.json and test_service_account.not-a-test.json are copied
 ; unchanged from github.com/googleapis/conformance-tests, storage/v1
 ; (Apache-2.0; commits 905d67f and f415fdc, fetched 2026-12-03): the key is

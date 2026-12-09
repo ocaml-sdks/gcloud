@@ -1,4 +1,4 @@
-(* Gcloud_storage without I/O: SHA-256, V4 signed URLs against Google's
+(* Gcloud_storage without I/O: V4 signed URLs against Google's
    conformance vectors (v4_signatures.json, signed with the dummy key of
    the same repository), names and URIs, error recognisers. *)
 
@@ -7,63 +7,6 @@ module Su = Gcloud_storage.Signed_url
 
 let pr fmt = Printf.printf (fmt ^^ "\n%!")
 let read_file f = In_channel.with_open_bin f In_channel.input_all
-
-(* SHA-256: NIST's examples, and lengths around the block boundaries
-   (expected values from Python's hashlib). *)
-let sha256 () =
-  pr "SHA-256";
-  let pattern n = String.init n (fun i -> Char.chr (((i * 7) + 3) mod 256)) in
-  List.iter
-    (fun (what, s, want) ->
-      let got = Su.hex (Su.sha256 s) in
-      pr "  %s: %s" what (if got = want then "ok" else "FAILED " ^ got))
-    ([
-       ( "abc",
-         "abc",
-         "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" );
-       ( "448 bits",
-         "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq",
-         "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1" );
-       ( "a million a",
-         String.make 1_000_000 'a',
-         "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0" );
-     ]
-    @ List.map
-        (fun (n, h) -> (Printf.sprintf "%d bytes" n, pattern n, h))
-        [
-          (0, "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
-          (1, "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5");
-          ( 55,
-            "e7313d333c272e639f790978283f9eb392e843d0f29b7016828bb1daa4aac70b"
-          );
-          ( 56,
-            "4324d65f3c103567f5589c710bc08f8523f929a9272e3af36fc968e52abc6c27"
-          );
-          ( 63,
-            "81c80242132f230c3bd41b3e63bbcff16107339549214a99614ff26664625055"
-          );
-          ( 64,
-            "39e3d7b6b5d075d37d053ad89b24b41bef4f3c29760c84447cab3f3be1882241"
-          );
-          ( 65,
-            "aacca6ff74fdbb296d165a45cecfa04e5127bc008770fbbdd48006f2d2fae95e"
-          );
-          ( 119,
-            "9ce7368e4daf32341631b492e80359dc9f594b48453cd0dd5bf0b19279cc177e"
-          );
-          ( 120,
-            "7836b787757e95e58b3ca5aec90b1b004e8deba1e50e9675af9cabf1a13a04b5"
-          );
-          ( 127,
-            "a8d23e75d936f303d248888d9b165ee543f4cbafcad3c9dd2a79bd84faa11d07"
-          );
-          ( 128,
-            "d2742f1f4ac6bb7ca2b239ee18402ba8b3f9f8e652d2a72973c2b9ba11c08cf6"
-          );
-          ( 1000,
-            "1e9bc38cbf860b9ec31918b065f9b52476c549a782e0e7990bed8ce3868d2371"
-          );
-        ])
 
 (* The vectors, read as JSON. *)
 let rec get j = function
@@ -313,7 +256,6 @@ let errors () =
     ]
 
 let () =
-  sha256 ();
   vectors ();
   names ();
   errors ()

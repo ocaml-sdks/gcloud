@@ -242,12 +242,7 @@ module Signed_url = struct
   }
 
   let max_expires = 604800
-  let sha256 = Gcloud_auth.sha256
-
-  let hex s =
-    String.concat ""
-      (List.init (String.length s) (fun i ->
-           Printf.sprintf "%02x" (Char.code s.[i])))
+  let hex = Openapi_runtime.Sha256.to_hex
 
   let meth_string = function
     | `GET -> "GET"
@@ -358,7 +353,12 @@ module Signed_url = struct
     in
     let string_to_sign =
       String.concat "\n"
-        [ "GOOG4-RSA-SHA256"; datetime; scope; hex (sha256 canonical_request) ]
+        [
+          "GOOG4-RSA-SHA256";
+          datetime;
+          scope;
+          hex (Openapi_runtime.Sha256.digest canonical_request);
+        ]
     in
     {
       url = scheme ^ "://" ^ url_host ^ path ^ "?" ^ query_string;

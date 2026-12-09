@@ -80,9 +80,9 @@ three runners, and `js/` under node) in project
   `contentType`, `length`, `crc32c`, `userProject`); `of_string` rebuilds
   `Objects.insert_media ~bucket` and `Gcloud_media.session_of_uri`
   (credentials go to the session URI only on the API's own host).
-- Signed URLs: `Signed_url.prepare` is pure; SHA-256 is written in OCaml
-  on `Int32` (no hash library is a dependency; native ints have 31 bits
-  under wasm_of_ocaml). A port in the host is left out of the signed host
+- Signed URLs: `Signed_url.prepare` is pure; SHA-256 is
+  `Openapi_runtime.Sha256`, in OCaml on `Int32` (no hash library is a
+  dependency; native ints have 31 bits under wasm_of_ocaml). A port in the host is left out of the signed host
   header and kept in the URL, as the vectors expect. `signed_url` takes
   the time from the runner's clock (`Runner.now`) unless `~now`.
   `key_signer` reads a key file (`Gcloud_auth.File`) and takes
@@ -319,8 +319,8 @@ in the interface. Additive.
 
 ## Tests (`test/services/storage`, `dune test`)
 
-- `test_storage_pure`: SHA-256 (NIST, block boundaries against Python's
-  hashlib), the vectors, names, URIs, error recognisers.
+- `test_storage_pure`: the vectors, names, URIs, error recognisers
+  (SHA-256's own vectors are openapi-runtime's).
 - `test_storage_{lwt,eio,async}`: `storage_scenarios.ml` against
   `Fake_gcs`, extended (`test/media/fake_gcs.ml`, `4f437d7`: buckets,
   object metadata routes, copy, rewrite by steps, compose, listings,

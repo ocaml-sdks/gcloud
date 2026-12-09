@@ -110,8 +110,5 @@ let () =
           Printf.printf "FAILED: %s\n" d)
       end)
     cases;
-  Printf.printf
-    "js_of_ocaml: %d vectors ok, %d failed; SHA-256 of a million a: %s\n" !ok
-    !failed
-    (Su.hex (Su.sha256 (String.make 1_000_000 'a')));
+  Printf.printf "js_of_ocaml: %d vectors ok, %d failed\n" !ok !failed;
   exit (if !failed = 0 then 0 else 1)

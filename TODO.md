@@ -36,8 +36,6 @@ would put them:
   priority.
 - The claims of an OpenID Connect ID token, read without checking its
   signature. Would take, in openapi-oauth2.
-- SHA-256 and HMAC-SHA-256 from one place. Would take, in
-  openapi-runtime (`Gcloud_auth.sha256` then goes).
 
 Staying here (no other SDK needs them): the batching of the Logging
 writer and of the Pub/Sub publisher, and the retry loop of conflicting

@@ -11,11 +11,6 @@ module G = Gcloud_oauth
 module L = Gcloud_auth_consent
 module Loopback = Openapi_oauth2_loopback
 
-let hex s =
-  String.concat ""
-    (List.init (String.length s) (fun i ->
-         Printf.sprintf "%02x" (Char.code s.[i])))
-
 let pp_error e = Format.asprintf "%a" A.pp_error e
 
 (* A timing assertion; with GCLOUD_TEST_TIMING set, the time measured
@@ -164,7 +159,7 @@ let tmp_dir () =
   let d =
     Filename.concat
       (Filename.get_temp_dir_name ())
-      ("gcloud-consent-" ^ hex (Loopback.random 6))
+      ("gcloud-consent-" ^ Openapi_runtime.Sha256.to_hex (Loopback.random 6))
   in
   Unix.mkdir d 0o700;
   d

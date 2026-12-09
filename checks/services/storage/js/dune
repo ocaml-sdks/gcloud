@@ -19,8 +19,9 @@
   ptime
   lwt))
 
-; Offline: V4 signing's canonical requests and strings to sign (SHA-256 on
-; js_of_ocaml's 32-bit ints) against the conformance vectors (node
+; Offline: V4 signing's canonical requests and strings to sign
+; (Openapi_runtime.Sha256 on js_of_ocaml's 32-bit ints) against the
+; conformance vectors (node
 ; signing_js.bc.js test/services/storage/v4_signatures.json). No key: the
 ; signatures need mirage-crypto, natively (test/services/storage).
 

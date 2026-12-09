@@ -1,16 +1,11 @@
 (* Gcloud_oauth offline, pure: Desktop app client files, Google's
    authorization URL with openapi-oauth2, grants of exchanged tokens, the
-   account check, the errors; and Gcloud_auth.sha256 against published
-   vectors. Natively, and in JavaScript (the same output). *)
+   account check, the errors. Natively, and in JavaScript (the same
+   output). *)
 
 module A = Gcloud_auth
 module G = Gcloud_oauth
 module O = Openapi_oauth2
-
-let hex s =
-  String.concat ""
-    (List.init (String.length s) (fun i ->
-         Printf.sprintf "%02x" (Char.code s.[i])))
 
 let pp_error e = Format.asprintf "%a" A.pp_error e
 
@@ -46,17 +41,6 @@ let client ?now () =
   match G.client_of_string ~getenv:no_env ?now (client_json ()) with
   | Ok c -> c
   | Error e -> failwith (pp_error e)
-
-let sha256 () =
-  print_endline "== SHA-256 (FIPS 180-4 examples)";
-  List.iter
-    (fun (name, s) -> Printf.printf "%s: %s\n" name (hex (A.sha256 s)))
-    [
-      ("empty", "");
-      ("abc", "abc");
-      ("448 bits", "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq");
-      ("a x 1000000", String.make 1_000_000 'a');
-    ]
 
 let client_files () =
   print_endline "== client files";
@@ -358,7 +342,6 @@ let errors () =
     (O.Stopped "no redirect reached the listener within 300s")
 
 let () =
-  sha256 ();
   client_files ();
   url ();
   grants ();

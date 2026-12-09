@@ -1319,7 +1319,9 @@ module Make (R : RUNNER) = struct
                 ( "the verifier matches the URL's challenge",
                   match (v "code_verifier", challenge) with
                   | Some cv, Some c ->
-                      Gcloud_auth.Jwt.base64url (Gcloud_auth.sha256 cv) = c
+                      Gcloud_auth.Jwt.base64url
+                        (Openapi_runtime.Sha256.digest cv)
+                      = c
                   | _ -> false );
                 ( "the redirect URI is the URL's",
                   v "redirect_uri" <> None

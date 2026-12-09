@@ -80,9 +80,9 @@ equal). `Gcloud_auth_consent.random` is
 depends on (mirage-crypto-rng >= 1.2.0). Rejected: reading
 `/dev/urandom` (not portable).
 
-**SHA-256** for the S256 challenge: the Storage layer's pure
-implementation (used for signed URLs) moved to `Gcloud_auth.sha256`; the
-layer uses it from there. Rejected: digestif (C stubs: no js).
+**SHA-256** for the S256 challenge: openapi-oauth2's, on
+`Openapi_runtime.Sha256` (in OCaml), which the Storage layer's signed URLs
+use too. Rejected: digestif (C stubs: no js).
 
 **Endpoints.** The authorization endpoint
 (`https://accounts.google.com/o/oauth2/v2/auth`) and the token endpoint
@@ -258,7 +258,7 @@ either alphabet). 10 of the 523 documents have such members.
 | Point | Test |
 |---|---|
 | `state` required, compared in constant time, wrong/missing/repeated refused | `test/consent` ("requests to the listener": no state, another state, the state cut short, twice; an error with another state or none). Constant time is by construction (`constant_time_equal`, a full pass over equal-length strings), not measured. |
-| PKCE verifier: 43 characters of `[A-Za-z0-9_-]` from 32 CSPRNG bytes; challenge S256 | `test/consent` (RFC 7636 appendix B vector; length and alphabet; a short random refused; two `random` calls differ; FIPS 180-4 SHA-256 vectors including 1,000,000 bytes) |
+| PKCE verifier: 43 characters of `[A-Za-z0-9_-]` from 32 CSPRNG bytes; challenge S256 | `test/consent` (RFC 7636 appendix B vector; length and alphabet; a short random refused; two `random` calls differ; SHA-256's vectors are openapi-runtime's, `test/sha256`) |
 | Listener: loopback only, one redirect, fixed page, other paths ignored, timeouts | `test/consent` ("the listener": an idle preconnect, `/favicon.ico`, another Host, a 9000-byte head answered 431, the redirect; the idle connection closed; a 0.3 s deadline; an idle-only connection closed by the read timeout; `max_requests`; "authorize": the port closed afterwards, also when `show` raises). Binding to 127.0.0.1 and refusing non-loopback peers are by construction (no non-loopback peer in a test). |
 | `error=` redirect: a clear error | `test/consent` (access_denied; an error description with CR, LF, ESC and HTML reduced to printable ASCII); `test/consent` "error redirect" through the listener |
 | Code, tokens, client secret, verifier never in logs, errors or printers | `test/consent` (every error message and page checked for the secret, the code and the refresh token); `test/auth` (exchange failures: no refresh token, `invalid_grant`, checked for the code and secret; `describe`); `test/io/test_logs_{lwt,cohttp,eio,async}` (Logs at Debug and the runner's log events during an exchange, a call and a refresh: the code, verifier, client secret, refresh token and both access tokens in no message; 6 log events each). No printer exists for `code`, `session` or `grant`. Over plain HTTP to the fake: with Eio over TLS, the `tls` library's `tls.tracing` hex-dumps the token request at `Debug` (doc/authentication.md, "Tokens in logs"), the code and secret included. |

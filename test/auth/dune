@@ -27,6 +27,7 @@
   gcloud-auth-consent
   openapi-oauth2
   openapi-oauth2-loopback
+  openapi-runtime
   threads.posix
   jsont
   ptime

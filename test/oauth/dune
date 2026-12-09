@@ -1,7 +1,6 @@
 ; Gcloud_oauth offline (pure): client files, the authorization URL, grants,
-; the account check, the errors, and Gcloud_auth.sha256's vectors;
-; natively, and under node with js_of_ocaml when it is installed, with the
-; same expected output.
+; the account check, the errors; natively, and under node with js_of_ocaml
+; when it is installed, with the same expected output.
 
 (executable
  (name test_oauth)

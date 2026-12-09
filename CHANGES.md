@@ -253,7 +253,8 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 
 - `gcloud-services` (functors over a runner) and their instances
   `gcloud-services-lwt`, `-eio`, `-async`: Cloud Storage (streams,
-  preconditions, resumable sessions, V4 signed URLs with a key or IAM),
+  preconditions, resumable sessions, V4 signed URLs with a key or IAM,
+  hashed with openapi-runtime's `Openapi_runtime.Sha256`),
   Pub/Sub (a batching publisher with ordering keys, a subscriber loop with
   flow control and lease extension), Secret Manager (regional secrets,
   checksums), BigQuery (queries with parameters into typed rows, datasets

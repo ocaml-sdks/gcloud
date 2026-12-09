@@ -16,9 +16,11 @@ The GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    layer's interface unchanged; merged.
    openapi-gen `2f40a4f` and OCaml 4.14 for the Lwt side: done on branch
    `ocaml-414` (`dev/notes/ocaml-414.md`); merged.
-   openapi-gen `07887a9` (the runtime split, review 2's upstream fixes,
-   the `ocaml-sdks` URLs) and the fixes of the second review: done on
-   branch `split-and-fixes` (`dev/notes/review.md`, "Review 2"); merged.
+   openapi-gen `07887a9` (the runtime split, upstream's fixes for dot
+   segments and the transport's logging, the `ocaml-sdks` URLs) and
+   gcloud's own (names with dot segments, `flush` semantics, located
+   clients' endpoints, UTF-8 in log entries, read-only members of
+   patches): done on branch `split-and-fixes`; merged.
    openapi-gen `a3214d6` (branch `release-0.1.0`): upstream's merge-patch
    constructors replace gcloud's own (`dev/notes/patch-constructors.md`);
    merged. openapi-gen `834216d` (on `main` and `release-0.1.0`; `236c149`
@@ -45,16 +47,17 @@ The GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    `dev/openapi-gen-pin.sh`, branch `pin-f1b`): an acronym with a
    one-letter suffix stays one word in snake-cased names, which renames
    six members of Compute (`i_pv4_range` to `ipv4_range`, `external_i_ps`
-   to `external_ips`: `dev/notes/compute.md`, finding 4), nothing else of
+   to `external_ips`: `dev/notes/compute.md`, "Names"), nothing else of
    the packaged APIs. Then openapi-gen `7668ce7` (upstream `main`;
    `dev/openapi-gen-pin.sh`, branch `pin-766`): the acronym rule narrowed
    to a plural `s` or a version `v` (no name of the packaged APIs
-   changes; finding 4), the "do not edit" notice a plain comment out of
-   the documentation, and the groups' pages without a doc comment on
-   their aliases. gcloud's own headers follow: one notice per generated
-   file (the main modules' added), none in the rendered pages; the
-   aliases to resources without a doc comment (the lists show each
-   resource's first paragraph), those without methods given one.
+   changes; `dev/notes/compute.md`, "Names"), the "do not edit" notice
+   a plain comment out of the documentation, and the groups' pages
+   without a doc comment on their aliases. gcloud's own headers follow:
+   one notice per generated file (the main modules' added), none in the
+   rendered pages; the aliases to resources without a doc comment (the
+   lists show each resource's first paragraph), those without methods
+   given one.
    When openapi-gen tags 0.1.0: move the pin to the tag
    (`dev/openapi-gen-pin.sh`), regenerate, and run 3 and 4.
 2. The open questions below are decided (license, names, OCaml bounds,

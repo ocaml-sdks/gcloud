@@ -125,5 +125,3 @@ No release is planned yet.
 - `dev/tools/*.py` (the annotation and measure scripts) were written when
   `gen/apis` listed every generated API: to check against its present
   content.
-- Comments in implementation and test files cite review findings by
-  number (about 160 lines): to reword as what the code does.

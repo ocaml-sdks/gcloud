@@ -16,7 +16,7 @@ An RPC of another version than the document's (its package's version:
 google.storage.control.v2 for storage:v1, another API; google.iam.v1beta
 for iam:v1) has its own types, which the document's schemas of the same
 name need not match: its response is kept only if google.protobuf.Empty
-or checked live (CHECKED_LIVE), else null with why (review-gen 10).
+or checked live (CHECKED_LIVE), else null with why.
 
 Stability guard: a method whose response changes from the one in OUT_DIR
 (a type for another, or typed to untyped) changes the generated OCaml

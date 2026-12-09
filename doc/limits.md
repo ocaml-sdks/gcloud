@@ -10,8 +10,13 @@ their Discovery documents. What exists only over gRPC is out of reach:
 - Pub/Sub `StreamingPull`: subscribers pull, one request at a time;
 - Cloud Logging `entries.tail`, Firestore `Listen` and other server or
   bidirectional streams, Speech streaming recognition;
-- Spanner sessions at scale, Bigtable's data API (not in the Discovery
-  directory).
+- Spanner sessions at scale.
+
+Bigtable's data API is not in the Discovery directory, so `gcloud-gen
+--fetch` does not find it; the API serves its document itself
+(`https://bigtable.googleapis.com/$discovery/rest?version=v2`), and
+`gcloud-gen` generates from that file. Its reads (`readRows`) are server
+streams (below). It was not called.
 
 Server streams over REST: the Vertex AI layer reads Gemini's
 `streamGenerateContent` with `alt=sse`, chunk by chunk as they arrive

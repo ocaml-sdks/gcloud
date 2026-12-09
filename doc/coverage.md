@@ -71,6 +71,7 @@ directory were not called.
 
 What Google offers only over gRPC is not reachable: BigQuery Storage
 reads and writes, Pub/Sub's `StreamingPull`, Cloud Logging's tail,
-Firestore's listeners and other server or bidirectional streams, and
-APIs with no Discovery document, such as Bigtable's data API ([REST
-only: no gRPC](limits.md#rest-only-no-grpc)).
+Firestore's listeners and other bidirectional streams ([REST only: no
+gRPC](limits.md#rest-only-no-grpc)). An API outside the Discovery
+directory that serves its own document, as Bigtable's data API does,
+can be generated from that file.

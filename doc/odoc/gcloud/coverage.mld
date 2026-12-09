@@ -35,4 +35,4 @@ Tested offline only, against fakes: the metadata server, workload identity feder
 
 {1 Out of reach}
 
-What Google offers only over gRPC is not reachable: BigQuery Storage reads and writes, Pub/Sub's [StreamingPull], Cloud Logging's tail, Firestore's listeners and other server or bidirectional streams, and APIs with no Discovery document, such as Bigtable's data API ({{!page-limits} REST only: no gRPC}).
+What Google offers only over gRPC is not reachable: BigQuery Storage reads and writes, Pub/Sub's [StreamingPull], Cloud Logging's tail, Firestore's listeners and other bidirectional streams ({{!page-limits} REST only: no gRPC}). An API outside the Discovery directory that serves its own document, as Bigtable's data API does, can be generated from that file.

@@ -1560,8 +1560,9 @@ module Helpers (R : RUNNER) = struct
      for a blocking poll. A poll's request has the client's retry policy,
      and its timeout (a blocking poll's: [poll_timeout]), except a blocking
      poll that would outlast the deadline: one attempt, without retry, its
-     timeout cut to the time left (at least [min_timeout]), whose failure
-     once the deadline has passed is a timeout. *)
+     timeout cut to the time left (at least [min_timeout]). A blocking
+     poll's failure once the deadline has passed is a timeout
+     ([no_response]). *)
   let wait ?(deadline = 3600.) ?(backoff = Operation.default_backoff)
       ?(cancel_on_timeout = false) client op =
     let start = R.now client in
@@ -1588,16 +1589,7 @@ module Helpers (R : RUNNER) = struct
     let send ~timeout ~retry:_ =
       let cut = timeout poll_timeout in
       if blocking && cut < poll_timeout then
-        R.catch
-          (fun () ->
-            poll_with ~timeout:cut ~retry:Openapi_runner.Retry.none client !last)
-          (fun e ->
-            let waited = R.now client -. start in
-            if waited >= deadline then
-              R.fail
-                (Openapi_runner.Error
-                   (Poll_timeout { path = Operation.name !last; waited }))
-            else R.fail e)
+        poll_with ~timeout:cut ~retry:Openapi_runner.Retry.none client !last
       else poll client !last
     in
     let ready op =
@@ -1612,7 +1604,9 @@ module Helpers (R : RUNNER) = struct
             ~deadline ~min_timeout
             ~backoff:
               (if blocking then Openapi_runner.Poll.no_delay else backoff)
-            ~first:op ~path:(Operation.name op) ~send ready)
+            ~first:op
+            ~no_response:(fun _ -> blocking)
+            ~path:(Operation.name op) ~send ready)
         (function
           | Openapi_runner.Error (Poll_timeout _) -> timed_out ()
           | e -> R.fail e)

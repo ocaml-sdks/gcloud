@@ -1,5 +1,5 @@
 pin-depends: [
-  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#4952bcc4fcfe86ee3ce7183b513ce6fd22959371"]
-  ["openapi-eio.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#4952bcc4fcfe86ee3ce7183b513ce6fd22959371"]
-  ["openapi-oauth2.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#4952bcc4fcfe86ee3ce7183b513ce6fd22959371"]
+  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#e55685ecb691b71c0fa71ff73cbf3e9058a6a464"]
+  ["openapi-eio.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#e55685ecb691b71c0fa71ff73cbf3e9058a6a464"]
+  ["openapi-oauth2.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#e55685ecb691b71c0fa71ff73cbf3e9058a6a464"]
 ]

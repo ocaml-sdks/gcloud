@@ -572,9 +572,11 @@ Decided (2026-12-02): `ptime`.
   (leaning, not decided).
 - A malformed value fails decoding. Re-encoding gives the same instant, not the same bytes.
 
-Done (2026-12-02, `dev/notes/port.md`): `openapi-runtime`'s `date_time` and `date` (its default
-profile maps `date-time` and `date` to them), and `Gcloud_runtime.duration` and `field_mask`;
-these members are `option`s (no zero value), `updateMask` a `string list`.
+Done (`dev/notes/port.md`): `date-time` and `date` are `openapi-runtime`'s `date_time` and
+`date` (its default profile maps them); `google-datetime`, `google-duration`, `google-fieldmask`,
+`int64`, `uint64` and `byte` are protojson-jsont's codecs, named in `Gcloud_runtime`
+(`timestamp`, `duration`, `field_mask`, `int64_string`, `uint64_string`, `base64`); these
+members are `option`s (no zero value), `updateMask` a `string list`.
 
 The questions as first asked:
 

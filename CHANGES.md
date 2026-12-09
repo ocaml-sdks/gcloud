@@ -4,7 +4,8 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `5e18ae1` (pinned).
+`gcloud-services-async`. On openapi-gen `5e18ae1` and protojson-jsont
+`651f511` (pinned).
 
 ### The generated APIs
 
@@ -52,6 +53,15 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   integers `int64`, `uint32` a checked type, bytes decoded (either
   base64 alphabet, padded or not; a malformed value, such as a last
   group of one character or a misplaced `=`, is a decoding error).
+- The codecs of proto3's JSON mapping are
+  [protojson-jsont](https://github.com/ocaml-sdks/protojson-jsont)'s,
+  named in `Gcloud_runtime`: timestamps (`google-datetime`,
+  `Gcloud_runtime.timestamp`: RFC 3339 in its strict form, read with any
+  offset and at most 9 fractional digits, written in UTC with 0, 3, 6 or
+  9 of them), durations, field masks, 64-bit integers (read from
+  numbers or strings, exponent notation included), bytes and doubles.
+  `date-time` members, of APIs that are not proto3's (Storage, Drive),
+  keep openapi-gen's lenient reading (`Gcloud_runtime.date_time`).
 - A path parameter that Discovery gives a default is an optional
   argument, that default when left out: Gmail's `?user_id` (`"me"`), in
   its 79 methods and 6 media variants, the only such parameters of the

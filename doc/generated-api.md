@@ -122,18 +122,24 @@ API is a new constructor.
 
 | Discovery | OCaml |
 |---|---|
-| `google-datetime`, `date-time` | `Ptime.t` (RFC 3339, nanoseconds kept) |
+| `google-datetime` | `Ptime.t` (proto3's `Timestamp`: RFC 3339, read with any offset, written in UTC with 0, 3, 6 or 9 fractional digits) |
+| `date-time` (Storage, Drive) | `Ptime.t` (RFC 3339, read leniently) |
 | `date` | `Ptime.date` |
 | `google-duration` | `Ptime.Span.t` (`"3.5s"` on the wire) |
 | `google-fieldmask` | `string list` (`updateMask`) |
-| `int64`, `uint64` | `int64` (strings on the wire) |
+| `int64`, `uint64` | `int64` (strings on the wire, read from numbers too) |
 | `uint32` | `Gcloud_runtime.Uint32.t` in records, `int` for parameters |
 | `byte` | decoded bytes, a `string` (sent in base64; base64url where the API's documentation says so, as Gmail's `raw`; read in either alphabet, padded or not, line breaks skipped; a malformed value, with a character of neither alphabet or a misplaced `=`, is a decoding error) |
 | `any`, `google.protobuf.Struct` | `Jsont.json` |
 
-A malformed value fails decoding; a value read back is the same instant or
-number, not the same text. `Gcloud_runtime.date_time`, `duration`,
-`field_mask` and their `_of_string` and `_to_string` convert.
+The codecs of proto3's JSON mapping (`google-datetime`,
+`google-duration`, `google-fieldmask`, `int64`, `uint64`, `byte`, the
+doubles' `"NaN"` and `"Infinity"`) are
+[protojson-jsont](https://github.com/ocaml-sdks/protojson-jsont)'s,
+named in `Gcloud_runtime`. A malformed value fails decoding; a value read
+back is the same instant or number, not the same text.
+`Gcloud_runtime.timestamp`, `date_time`, `duration`, `field_mask` and
+their `_of_string` and `_to_string` convert.
 
 ## Pages
 

@@ -42,15 +42,6 @@ transactions.
 
 To package on their own:
 
-- The proto3 JSON codecs: the library
-  [protojson-jsont](https://github.com/ocaml-sdks/protojson-jsont) has
-  them. To do here: `Gcloud_runtime`'s codecs as aliases of its values
-  (`field_mask` of its `field_mask_json`, which keeps paths verbatim),
-  `google-datetime` in `gen/src/profile_google.ml` on its `timestamp`,
-  and the expected outputs recorded again (it writes a timestamp's
-  fraction with 3, 6 or 9 digits). Before that: its reading of
-  timestamps, stricter than the one here, against what Google's servers
-  send.
 - The guides' conversion (`doc/md2mld.ml`): a wrapper over openapi-gen's
   converter, as the Cloudflare SDK's; an executable in openapi-gen
   (`openapi-gen-guide`, not `md2mld`: opam has a package of that name)

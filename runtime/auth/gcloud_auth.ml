@@ -812,7 +812,7 @@ let rec status_of_error : Openapi_runner.error -> int option = function
   | Redirected { status; _ } ->
       Some status
   | Rate_limited { error; _ } -> status_of_error error
-  | Transport _ | Runtime _ -> None
+  | Transport _ | Runtime _ | Page_cycle _ -> None
 
 (* FIPS 180-4, on Int32: native ints have 31 bits under wasm_of_ocaml.
    Only short strings are hashed here. *)
@@ -1255,6 +1255,8 @@ module Make (Io : IO) = struct
                   }
             | Rate_limited { error; _ } -> response error
             | Transport m | Runtime m -> Error m
+            | Page_cycle _ as e ->
+                Error (Format.asprintf "%a" Openapi_runner.pp_error e)
           in
           return (match r with Ok raw -> Ok raw | Error e -> response e)
     in

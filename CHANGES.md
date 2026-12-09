@@ -67,10 +67,12 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   complete in the document. Decoding never fails because of a group (of
   several members, the first is kept). openapi-gen's `x-oneof`.
 - Pagination (`all`, `items`, `fold_pages`; tokens in the query or the
-  body; overrides where Discovery does not say which member holds the
-  items), typed long-running operations (result types from the protos'
-  `operation_info`; Compute's own operations), Google's errors and their
-  typed details.
+  body; a token already sent is an error, `Page_cycle`, which
+  openapi-gen's `Openapi_runner.Page_cycle` becomes too through
+  `of_runner_error`; overrides where Discovery does not say which member
+  holds the items), typed long-running operations (result types from the
+  protos' `operation_info`; Compute's own operations), Google's errors and
+  their typed details.
 - Merge patches: the `PATCH` methods of Storage, BigQuery, Compute, Cloud
   SQL and the older APIs documenting patch semantics take a patch
   built by their body schema's generated `patch` constructor (a member

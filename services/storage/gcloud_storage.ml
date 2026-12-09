@@ -110,7 +110,7 @@ let rec runner_status : Openapi_runner.error -> int option = function
       Some status
   | Unexpected { status; _ } when status >= 300 -> Some status
   | Rate_limited { error; _ } -> runner_status error
-  | Unexpected _ | Transport _ | Runtime _ -> None
+  | Unexpected _ | Transport _ | Runtime _ | Page_cycle _ -> None
 
 let status = function
   | G.Error (G.Api a) -> Some a.code

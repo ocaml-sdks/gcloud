@@ -463,10 +463,13 @@ type error =
   | Other of Openapi_runner.error
       (** Anything else the runner reports: a transport failure or timeout,
           an undecodable response, an error status whose body is not
-          Google's (a rate limit whose body is Google's is [Api]). *)
+          Google's (a rate limit whose body is Google's is [Api]; a page
+          cycle is [Page_cycle]). *)
   | Page_cycle of { token : string }
       (** Following pages came back to a page token already sent: the
-          next page token of the last page fetched. *)
+          next page token of the last page fetched. The runners' pages
+          ({!Page.follow}) raise it, and {!of_runner_error} makes
+          openapi-gen's [Openapi_runner.Page_cycle] it. *)
   | Operation_failed of { name : string; error : api_error }
       (** A long-running operation ended with an error: its
           [google.rpc.Status] (see {!of_status}; [CANCELLED], 499, once
@@ -483,7 +486,9 @@ val of_runner_error : Openapi_runner.error -> error
 (** Google's error, from the body kept by the runner's error (inside a
     [Rate_limited] too): the error object, or an array whose first element
     is one, as a server-streaming method answers (Firestore's [runQuery]:
-    [[{"error": ...}]]). *)
+    [[{"error": ...}]]). The runner's [Page_cycle] is
+    {!constructor-Page_cycle}, with the [pageToken] of the request sent
+    again (or its whole query, for a request without). *)
 
 val pp_api_error : Format.formatter -> api_error -> unit
 val pp_error : Format.formatter -> error -> unit
@@ -631,7 +636,11 @@ val failure_jsont : (message list * message list) Jsont.t
     A paginated method (one taking a [pageToken], in its query or its
     request body, and answering a [nextPageToken]) returns a {!Page.t}: its
     whole response and its items. The runners' [fold_pages] and [all]
-    follow the next page tokens. *)
+    follow the next page tokens. A {!Page.t} is not openapi-gen's
+    [Openapi_runtime.page] (it keeps the typed response, and its token may
+    be in the body): {!Page.follow} does for these pages what
+    [Openapi_runner.follow_page] does for openapi-gen's, with
+    {!constructor-Page_cycle} for its error. *)
 module Page : sig
   type ('r, 'i) t = {
     response : 'r;  (** The whole response (e.g. Storage's [prefixes]). *)

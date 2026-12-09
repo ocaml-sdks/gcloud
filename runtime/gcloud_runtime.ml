@@ -1094,7 +1094,17 @@ let of_runner_error (e : Openapi_runner.error) =
     | Rate_limited { error; _ } -> api error
     | _ -> None
   in
-  match api e with Some a -> Api a | None -> Other e
+  match (api e, e) with
+  | Some a, _ -> Api a
+  | None, Page_cycle { query; _ } ->
+      (* The page token sent again; the query, for a request without. *)
+      let token =
+        match List.assoc_opt "pageToken" query with
+        | Some t -> t
+        | None -> String.concat "&" (List.map (fun (k, v) -> k ^ "=" ^ v) query)
+      in
+      Page_cycle { token }
+  | None, _ -> Other e
 
 let pp_error ppf = function
   | Api e -> pp_api_error ppf e

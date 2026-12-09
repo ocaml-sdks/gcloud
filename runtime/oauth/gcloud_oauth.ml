@@ -278,6 +278,12 @@ let check_login_hint ~login_hint (g : C.grant) =
 let rec failed ~url : Openapi_runner.error -> error = function
   | Transport message | Runtime message ->
       Unreachable { url; message = sanitize message }
+  | Page_cycle _ as e ->
+      Unreachable
+        {
+          url;
+          message = sanitize (Format.asprintf "%a" Openapi_runner.pp_error e);
+        }
   | Rate_limited { error; _ } -> failed ~url error
   | Unexpected { status; reason; _ } when status >= 200 && status < 300 ->
       Unreachable { url; message = sanitize reason }

@@ -84,6 +84,20 @@ let () =
   stream
     {|[{"a":1},{"error":{"code":409,"message":"Aborted mid-stream.","status":"ABORTED"}}]|};
   stream {|[{"a":1},{"error":{"code":409,"message":"m","errors":[1]}}]|};
+  (* openapi-gen's page cycle: Gcloud_runtime's. *)
+  let cycle query =
+    match
+      Gcloud_runtime.of_runner_error
+        (Openapi_runner.Page_cycle { path = "/storage/v1/b"; query })
+    with
+    | Gcloud_runtime.Page_cycle _ as e ->
+        Format.printf "page cycle: %a@." Gcloud_runtime.pp_error e
+    | e ->
+        Format.printf "page cycle, not Page_cycle: %a@." Gcloud_runtime.pp_error
+          e
+  in
+  cycle [ ("project", "p"); ("pageToken", "A") ];
+  cycle [ ("page", "2") ];
   print_endline "== requests";
   request
     (S.Objects.get ~bucket:"gcp-public-data-landsat"

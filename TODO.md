@@ -30,8 +30,6 @@ would put them:
   cancel) taking from the SDK what "done" and "the result" are
   (`Gcloud_runtime.Operation`, `Helpers.wait`). Would take, in the
   runners.
-- A page token met twice as an error of its own (`Page_cycle`). Would
-  take, as a runner error.
 - JWTs signed with RS256 and the JWT-bearer grant
   (`gcloud-auth-service-account`): the GitHub SDK has its own copy.
   Would take as a package of its own beside openapi-oauth2; low

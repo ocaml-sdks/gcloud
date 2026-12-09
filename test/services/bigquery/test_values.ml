@@ -1,7 +1,6 @@
-(* Gcloud_bigquery's pure part: rows of real responses (fixtures/, from
-   live runs of 2026-12-03, anonymised) decoded in the three timestamp
-   forms, the value parsers' edge cases, decoders and their errors,
-   parameters as sent, schemas. *)
+(* Gcloud_bigquery's pure part: rows of real responses (fixtures/, from live
+   runs, anonymised) decoded in the three timestamp forms, the value parsers'
+   edge cases, decoders and their errors, parameters as sent, schemas. *)
 
 module B = Gcloud_bigquery
 module V2 = Gcloud_bigquery_v2

@@ -1,10 +1,9 @@
-(* An in-memory Pub/Sub, as a function from a request (method, path,
-   query, body) and the time to a response (status, body): topics,
-   subscriptions (ack deadlines, redelivery, ordering keys, exactly-once
-   acks with the error body seen live on 2026-12-03, dead-letter delivery
-   attempts), snapshots and seeks, pages. Used behind a fake runner in
-   virtual time, and behind Fake_api over HTTP. Faults: failing publishes
-   (all, or of one ordering key), failing pulls. *)
+(* An in-memory Pub/Sub, as a function from a request (method, path, query,
+   body) and the time to a response (status, body): topics, subscriptions (ack
+   deadlines, redelivery, ordering keys, exactly-once acks with the error body
+   seen live, dead-letter delivery attempts), snapshots and seeks, pages. Used
+   behind a fake runner in virtual time, and behind Fake_api over HTTP. Faults:
+   failing publishes (all, or of one ordering key), failing pulls. *)
 
 module V1 = Gcloud_pubsub_v1
 module G = Gcloud_runtime

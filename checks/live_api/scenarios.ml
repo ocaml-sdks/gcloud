@@ -770,8 +770,8 @@ module Make (R : RUNNER) = struct
       match b.lifecycle with
       | Some { rule = Some (_ :: _) } -> false
       | _ -> true);
-    (* defaultEventBasedHold sent as null is ignored (live, 2026-12-03): it
-       is cleared with false. *)
+    (* defaultEventBasedHold sent as null is ignored (live): it is cleared
+       with false. *)
     let* (b : S.Bucket.t) =
       patch (S.Bucket.patch ~default_event_based_hold:(Some false) ())
     in
@@ -950,8 +950,8 @@ module Make (R : RUNNER) = struct
     check "bigquery: a label removed, one set, the default expiration removed"
       (d.labels = Some (map [ ("b", "2"); ("c", "3") ])
       && d.default_table_expiration_ms = None);
-    (* The description and friendlyName sent as null are ignored (live,
-       2026-12-03), as Storage's defaultEventBasedHold: "" clears them. *)
+    (* The description and friendlyName sent as null are ignored (live), as
+       Storage's defaultEventBasedHold: "" clears them. *)
     let* (d : Bq.Dataset.t) =
       R.run
         (Bq.Datasets.patch ~project_id:project ~dataset_id:dataset

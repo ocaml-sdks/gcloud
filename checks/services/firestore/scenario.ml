@@ -145,7 +145,7 @@ module Make (R : RUNNER) = struct
   (* The composite indexes the queries of [orders] need, created at the start,
      in the check's database (deleted with it): opt-in,
      GCLOUD_CHECK_FIRESTORE_INDEXES=yes, as the four indexes take about 7
-     minutes to build (403 s, live on 2026-12-04). *)
+     minutes to build (403 s, live). *)
   let with_indexes =
     Sys.getenv_opt "GCLOUD_CHECK_FIRESTORE_INDEXES" = Some "yes"
 

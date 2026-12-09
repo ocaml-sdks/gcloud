@@ -57,7 +57,7 @@ let () =
   error ~status:503 {|{"error":{"message":"Service unavailable"}}|};
   (* Not Google's form. *)
   error ~status:404 "<html><body>Not Found</body></html>";
-  (* A server stream's error (Firestore's runQuery, live 2026-12-04): the
+  (* A server stream's error (Firestore's runQuery, live): the
      error object in an array. *)
   error ~status:409
     {|[{"error":{"code":409,"message":"Transaction is aborted.","status":"ABORTED"}}

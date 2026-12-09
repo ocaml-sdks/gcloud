@@ -26,15 +26,14 @@ endpoint.
 More candidates for openapi-gen, agreed, with where its maintainer
 would put them:
 
-- Polling a long-running operation: `Helpers.wait` and BigQuery's job
-  wait take their delays and deadline from `Openapi_runner.Poll`; the
-  runners' `poll` itself would need to start from an answer in hand (the
-  operation a method returns: no request if it is done, the first poll
-  after the first delay), and, for a request that itself waits
-  (Compute's `wait`), a last attempt cut at the deadline even below 1 s,
-  without retries, whose failure after the deadline is `Poll_timeout`.
-  `Gcloud_runtime.RUNNER`, over which `wait` is written once, has no
-  `poll`.
+- Polling: `Helpers.wait` and BigQuery's `wait_job` run
+  `Openapi_runner.Poll.Make`'s loop, whose `send` raises gcloud's errors.
+  For Compute's blocking `wait`, `Helpers.wait` keeps a rule of its own:
+  the last attempt, cut at the deadline, fails the wait with
+  `Operation_timeout` whatever its failure once the deadline has passed,
+  while `Poll.Make` turns only an `Openapi_runner.Error (Transport _)`
+  into `Poll_timeout` (`Poll.failed`). A classifier of `send`'s
+  exceptions in `Poll.Make` would take this rule upstream.
 
 Staying here (no other SDK needs them): the batching of the Logging
 writer and of the Pub/Sub publisher, and the retry loop of conflicting

@@ -203,7 +203,8 @@ A method starting a long-running operation returns an
 say it (`unit` for `google.protobuf.Empty`, `Jsont.json` otherwise:
 `Gcloud_runtime.Operation.with_result` types it). `Operation.wait` polls
 the API's `operations.get` with backoff and jitter until it is done or a
-deadline passes; `run_and_wait` starts and waits; `cancel` where the API
+deadline passes, starting from the operation in hand (no request if it
+is done already); `run_and_wait` starts and waits; `cancel` where the API
 can. Compute's operations are waited for with its blocking `wait` method.
 
 <!-- example: generated_api.ml operations -->
@@ -225,6 +226,15 @@ let deploy client ~parent ~image =
   in
   Lwt.return s.uri
 ```
+
+For anything else that has to be waited for (a resource reaching a
+state, a job of an API without operations), `Gcloud_lwt.poll client
+ready op` sends `op` until `ready` of its answer is `Some r`: openapi-gen's
+`poll`, with `run`'s options and requests, growing delays, an optional
+`~deadline` (then `Operation_timeout`, named after the request's path),
+and `~first`, an answer already in hand. `Operation.wait` is the one for
+long-running operations: it knows how to poll each API's, and gives
+their typed result or `Operation_failed`.
 
 ## Errors and retries
 
@@ -438,8 +448,9 @@ The calling form (the names, the order of the arguments, the options) is
 the same in every SDK built on openapi-gen: `Openapi_lwt.CALLS` and
 `Openapi_lwt.PAGES` state it (and Eio's and Async's), with each SDK's
 own client and pages, and `Gcloud_lwt`, `Gcloud_eio` and `Gcloud_async`
-satisfy them. `bound client` gives the four functions bound to a client
-(`let g = Gcloud_lwt.bound client in g.all op`), with their options.
+satisfy them, `poll` included. `bound client` gives these functions
+bound to a client (`let g = Gcloud_lwt.bound client in g.all op`), with
+their options.
 
 `Client.make ?cache` keeps `ETag`ged answers and sends `If-None-Match`
 (entries keyed by the request's headers, the token included).

@@ -83,9 +83,11 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   the value of its `cursor`; overrides where Discovery does not say which member
   holds the items), typed long-running operations (result types from the
   protos' `operation_info`; Compute's own operations; waited for with
-  openapi-gen's `Openapi_runner.Poll` delays and deadline, whose
-  `Poll_timeout` becomes `Operation_timeout` through `of_runner_error`),
-  Google's errors and their typed details.
+  openapi-gen's poll loop, `Openapi_runner.Poll.Make`: no request for an
+  operation already done, the first poll after the first delay, Compute's
+  blocking `wait` sent again at once, its last attempt cut at the
+  deadline; a timeout is `Operation_timeout`), Google's errors and their
+  typed details.
 - Merge patches: the `PATCH` methods of Storage, BigQuery, Compute, Cloud
   SQL and the older APIs documenting patch semantics take a patch
   built by their body schema's generated `patch` constructor (a member
@@ -173,8 +175,8 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   source does.
 - Application default credentials (`Gcloud_auth`, written once over the
   runners): user credentials, the metadata server, service-account keys
-  (`gcloud-auth-service-account`: the key read and the JWTs signed by
-  openapi-gen's `openapi-jwt`; the JWTs written by `Openapi_oauth2.Jwt`,
+  (`gcloud-auth-service-account`: the key, RSA of 2048 bits at least,
+  read and the JWTs signed by openapi-gen's `openapi-jwt`; the JWTs written by `Openapi_oauth2.Jwt`,
   whose `signer` the `~signer_of_pem` functions give), impersonation,
   workload identity
   federation (file and URL sources), federated users; ID tokens; quota
@@ -205,13 +207,16 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   Drive, Sheets and the other Workspace APIs, on openapi-gen's
   `openapi-oauth2` (the web flow with PKCE) and
   `openapi-oauth2-loopback` (the listener on 127.0.0.1, which began as
-  gcloud's own): `Gcloud_oauth` (`gcloud.oauth`: the client file read as
+  gcloud's own, and ignores requests without the session's `state`, so
+  that a web page cannot end the sign-in): `Gcloud_oauth` (`gcloud.oauth`: the client file read as
   untrusted, with the clock of the flows, `?now`; Google's endpoints,
   `params` with `access_type=offline`, `grant` with the refresh token
   required, the errors as gcloud's, with the endpoint that answered),
   the runners' `Oauth`, an `Openapi_oauth2.S` (`Openapi_oauth2.Make`
   over their token client, `Gcloud_oauth.Token_runner`: the code
-  exchanged once, through `http`'s log and timeouts), `Auth.of_grant`,
+  exchanged once, through `http`'s log and timeouts; a refresh of
+  `Oauth.credentials` goes on when the request that started it is
+  cancelled), `Auth.of_grant`,
   and `gcloud-auth-consent` (native: the `authorized_user` file saved
   with mode 0600, `open_browser` for Google's authorization page only);
   who consented (the ID token's claims
@@ -263,8 +268,12 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   token fetched, plain `http` not refused). `run` gained
   `?follow_redirects`, `?on_retry` and `?credentials`, and the page
   functions all of them, applied to each page's request (idempotent by
-  default). `bound client`: these functions bound to a client, in a record
-  with the field names of openapi-gen's. The Eio connection context is
+  default). `poll client ready op` is openapi-gen's `poll` (in `CALLS`
+  too) on `run`'s requests: the same options, then `?deadline`,
+  `?min_timeout`, `?backoff` and `?first` (an answer in hand), errors as
+  `run`'s and `Operation_timeout` at the deadline. `bound client`: these
+  functions bound to a client, in a record with the field names of
+  openapi-gen's. The Eio connection context is
   made by `Gcloud_eio.make` (was `Gcloud_eio.conn`), as openapi-eio's.
 
 ### Service layers

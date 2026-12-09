@@ -334,7 +334,7 @@ a code refused: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Mal
   requests: 1
 a 503: https://oauth2.googleapis.com/token: HTTP 503 UNAVAILABLE: The service is unavailable.
   requests: 1
-a token response that does not decode: https://oauth2.googleapis.com/token: not an OAuth answer in JSON
+a token response that does not decode: https://oauth2.googleapis.com/token: not an OAuth answer in JSON (its body is left out: it may hold tokens)
   requests: 1
 describe: user credentials (consent)
 of_grant, used after its first token expired: refreshed-2, expires at t0+7600

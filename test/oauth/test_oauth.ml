@@ -42,8 +42,8 @@ let client_json ?(extra = "")
 
 let no_env _ = None
 
-let client () =
-  match G.client_of_string ~getenv:no_env (client_json ()) with
+let client ?now () =
+  match G.client_of_string ~getenv:no_env ?now (client_json ()) with
   | Ok c -> c
   | Error e -> failwith (pp_error e)
 
@@ -183,10 +183,9 @@ let id_token ?(aud = "123-abc.apps.googleusercontent.com")
 
 let grants () =
   print_endline "== grants";
-  let c = client () in
-  let now () = t0 in
+  let c = client ~now:(fun () -> t0) () in
   let show what t =
-    match G.grant ~now c t with
+    match G.grant c t with
     | Error e ->
         let m = pp_error e in
         check_no_secret what m;
@@ -254,14 +253,9 @@ let grants () =
 
 let login_hints () =
   print_endline "== the account that consented";
-  let c = client () in
+  let c = client ~now:(fun () -> t0) () in
   let grant id =
-    match
-      G.grant
-        ~now:(fun () -> t0)
-        c
-        (token ~refresh:"1//refresh" ?id_token:id "ya29.first")
-    with
+    match G.grant c (token ~refresh:"1//refresh" ?id_token:id "ya29.first") with
     | Ok g -> g
     | Error e -> failwith (pp_error e)
   in
@@ -288,8 +282,8 @@ let login_hints () =
 
 let errors () =
   print_endline "== errors";
-  let show ?url what e =
-    let m = pp_error (G.error ?url e) in
+  let show what e =
+    let m = pp_error (G.error e) in
     check_no_secret what m;
     Printf.printf "%s: %s\n" what m
   in
@@ -305,11 +299,15 @@ let errors () =
   show "a refusal without a description"
     (refused ~status:401 ~endpoint:"https://oauth2.googleapis.com/token"
        "invalid_client");
-  show "a network error" (O.Failed (Transport "connection refused"));
-  show "a network error, another URL" ~url:"https://example.test/token"
-    (O.Failed (Transport "timed out"));
+  let failed ?(endpoint = G.token_endpoint) error =
+    O.Failed { error; endpoint }
+  in
+  show "a network error" (failed (Transport "connection refused"));
+  show "a network error, the device endpoint"
+    (failed ~endpoint:G.device_authorization_endpoint (Transport "timed out"));
+  (* openapi-oauth2 leaves the body out; one with tokens, should it not. *)
   show "a 200 that is not a token"
-    (O.Failed
+    (failed
        (Unexpected
           {
             status = 200;
@@ -317,7 +315,7 @@ let errors () =
             body = {|{"access_token":"ya29.secret","expires_in":"soon"}|};
           }));
   show "a 502"
-    (O.Failed
+    (failed
        (Status
           {
             status = 502;
@@ -329,7 +327,7 @@ let errors () =
             body = "1//refresh";
           }));
   show "a redirect"
-    (O.Failed
+    (failed
        (Redirected
           {
             status = 302;
@@ -337,7 +335,7 @@ let errors () =
             body = "";
           }));
   show "a rate limit"
-    (O.Failed
+    (failed
        (Rate_limited
           {
             error =

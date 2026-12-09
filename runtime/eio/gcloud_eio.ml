@@ -34,7 +34,6 @@ let http ?timeout ?log ?user_agent ?now conn =
 module Token_runner = Gcloud_oauth.Token_runner (Io) (Auth)
 
 module Oauth_lock = struct
-  type 'a io = 'a
   type t = Eio.Mutex.t
 
   let create = Eio.Mutex.create

@@ -69,7 +69,7 @@ a redirect's error with a description: https://accounts.google.com/o/oauth2/v2/a
 the token endpoint's refusal: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Malformed auth code.
 a refusal without a description: https://oauth2.googleapis.com/token: HTTP 401 invalid_client
 a network error: https://oauth2.googleapis.com/token: connection refused
-a network error, another URL: https://example.test/token: timed out
+a network error, the device endpoint: https://oauth2.googleapis.com/device/code: timed out
 a 200 that is not a token: https://oauth2.googleapis.com/token: not an OAuth answer in JSON
 a 502: https://oauth2.googleapis.com/token: HTTP 502: Bad gateway
 a redirect: https://oauth2.googleapis.com/token: HTTP 302: a redirect to https://example.test/login?token=REDACTED

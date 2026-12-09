@@ -31,22 +31,15 @@ val http :
     [openapi-oauth2]'s flows with token requests through {!http}: a user's
     consent ([Gcloud_oauth]). *)
 
-(** The runner of [Openapi_oauth2.Make] whose client is an {!http}
-    ([Gcloud_oauth.Token_runner]): no credentials, no base URL, its log and
-    timeouts. *)
-module Token_runner :
-  Openapi_runner.RUNNER with type 'a Io.t = 'a Lwt.t and type client = Auth.http
-
-(** [Lwt_mutex]: one renewal at a time in [Oauth.credentials]. *)
-module Oauth_lock :
-  Openapi_oauth2.LOCK with type 'a io = 'a Lwt.t and type t = Lwt_mutex.t
-
-module Oauth : module type of Openapi_oauth2.Make (Token_runner) (Oauth_lock)
-(** [Openapi_oauth2.Make (Token_runner) (Oauth_lock)]: [Oauth.exchange
-    (http ()) session code] exchanges the code of a user's consent
-    ([Gcloud_oauth.grant] makes the token a grant). Google's
-    user credentials are {!Auth.of_grant}'s, on the token client of
-    {!Auth}, rather than [Oauth.credentials]. *)
+(** [Openapi_oauth2.Make] over {!http}'s client
+    ([Gcloud_oauth.Token_runner]: no credentials, no base URL, its log and
+    timeouts), with [Lwt_mutex] as the lock of [Oauth.credentials]:
+    [Oauth.exchange (http ()) session code] exchanges the code of a user's
+    consent ([Gcloud_oauth.grant] makes the token a grant). Google's user
+    credentials are {!Auth.of_grant}'s, on the token client of {!Auth},
+    rather than [Oauth.credentials]. *)
+module Oauth :
+  Openapi_oauth2.S with type 'a io := 'a Lwt.t and type http := Auth.http
 
 (** {1 Clients} *)
 

@@ -63,15 +63,16 @@ val device_authorization_endpoint : string
 (** {1 Clients} *)
 
 type client
-(** A Desktop app client: its client ID and secret, and its project.
-    No function of this library prints the secret (an installed
-    application's is not confidential, but it identifies the
-    application). *)
+(** A Desktop app client: its [openapi-oauth2] client ({!oauth_client}),
+    its project, and the clock of its flows. No function of this library
+    prints the secret (an installed application's is not confidential,
+    but it identifies the application). *)
 
 val client_of_string :
   ?trust_urls:bool ->
   ?universe_domain:string ->
   ?getenv:(string -> string option) ->
+  ?now:(unit -> float) ->
   string ->
   (client, Gcloud_auth.error) result
 (** A Desktop app client's file ([{"installed": {...}}]), an untrusted
@@ -90,12 +91,20 @@ val client_of_string :
     {!Gcloud_auth.check_universe} refuses credential files; any other than
     [googleapis.com] is [Unsupported] (user credentials, as
     [Auth.authorized_user]). A web application client (["web"]) is
-    [Unsupported]. *)
+    [Unsupported].
+
+    [now] is the clock of the client's flows, in seconds since the epoch,
+    by default the system's: [openapi-oauth2]'s requests compute the
+    expiry of tokens from it ([Openapi_oauth2.client ?now]), and {!grant}
+    checks the ID token's expiry against it. A test gives a clock that
+    it moves itself. *)
 
 val oauth_client : client -> Openapi_oauth2.client
 (** The client for [openapi-oauth2]'s flows, with Google's endpoints
     ({!authorization_endpoint}, {!token_endpoint},
-    {!device_authorization_endpoint}) and the client secret. *)
+    {!device_authorization_endpoint}), the client secret
+    ([Openapi_oauth2.client_secret]) and the clock of
+    {!client_of_string}. *)
 
 val client_id : client -> string
 
@@ -115,12 +124,14 @@ val params :
     then [login_hint], the account to propose (an e-mail address or a
     [sub]; the user may still choose another: {!check_login_hint}), and
     [prompt], such as [["consent"]] or [["select_account"]]. Other
-    parameters, such as [include_granted_scopes], can follow. *)
+    parameters, such as [include_granted_scopes], can follow; one of
+    these given again makes [start] raise [Invalid_argument], as does a
+    scope that is empty or has a space. Without [~scope],
+    the URL has no scope, and Google refuses the authorization. *)
 
 (** {1 The grant} *)
 
 val grant :
-  ?now:(unit -> float) ->
   client ->
   Openapi_oauth2.token ->
   (Gcloud_auth.Consent.grant, Gcloud_auth.error) result
@@ -130,7 +141,7 @@ val grant :
     token, the scopes granted (the token response's [scope], else the
     redirect's), and who consented, from the token's ID token
     ({!Gcloud_auth.Consent.type-identity}: its issuer, audience and expiry
-    checked against [now], by default the system's clock). A token
+    checked against the client's clock, {!client_of_string}'s [now]). A token
     without a refresh token is an error ([Unreachable], naming what is
     missing): [params ~prompt:["consent"]] asks the user again, which gives
     one. *)
@@ -156,15 +167,15 @@ val check_login_hint :
 
 (** {1 Errors} *)
 
-val error : ?url:string -> Openapi_oauth2.error -> Gcloud_auth.error
+val error : Openapi_oauth2.error -> Gcloud_auth.error
 (** An error of the flow as gcloud's:
 
     - the server's refusal ([Refused]) is [Refused], with the endpoint and
       the HTTP status; a redirect's ([error=access_denied]) is [Refused]
       with {!authorization_endpoint} and status 302;
     - a failed request ([Failed]) is [Refused] with its status, or
-      [Unreachable] without one, at [url] (default {!token_endpoint}): the
-      response's body is not in the message;
+      [Unreachable] without one or with a success that does not decode,
+      at its endpoint: the response's body is not in the message;
     - an answer that the flow does not accept ([Invalid]: a redirect
       without the session's [state], a token response without a token) is
       [Invalid_credentials];
@@ -178,8 +189,9 @@ val error : ?url:string -> Openapi_oauth2.error -> Gcloud_auth.error
     through that client, without credentials, with its log, timeouts and
     retries. A request is sent once, unless its operation is idempotent
     (the code exchange is not: a code works once; [refresh ~retry:true]
-    is). [Gcloud_lwt.Token_runner], [Gcloud_eio.Token_runner] and
-    [Gcloud_async.Token_runner] are this functor applied. *)
+    is). The runners' [Oauth] ([Gcloud_lwt.Oauth], [Gcloud_eio.Oauth],
+    [Gcloud_async.Oauth]) are [Openapi_oauth2.Make] applied to this
+    functor's result. *)
 module Token_runner
     (Io : Gcloud_auth.IO)
     (Auth : Gcloud_auth.S with type 'a io = 'a Io.t) :

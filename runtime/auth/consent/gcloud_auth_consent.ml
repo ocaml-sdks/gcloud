@@ -1,6 +1,6 @@
 (* The authorized_user file of a consent, over openapi-oauth2-loopback's
    0600 file writer and bounded reader; its browser, for Google's
-   authorization URLs only. *)
+   authorization page only. *)
 
 let save path (u : Gcloud_auth.File.authorized_user) =
   Openapi_oauth2_loopback.save_string path
@@ -19,12 +19,6 @@ let load path =
       | Error m -> Error (path ^ ": " ^ m))
 
 let open_browser url =
-  if
-    not
-      (String.starts_with
-         ~prefix:(Gcloud_oauth.authorization_endpoint ^ "?")
-         url)
-  then
-    Error
-      "Gcloud_auth_consent.open_browser: not an authorization URL of Google's"
-  else Openapi_oauth2_loopback.open_browser url
+  Openapi_oauth2_loopback.open_browser
+    ~allowed:[ Gcloud_oauth.authorization_endpoint ]
+    url

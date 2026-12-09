@@ -32,6 +32,7 @@ val load : string -> (Gcloud_auth.File.authorized_user, string) result
 
 val open_browser : string -> (unit, string) result
 (** [Openapi_oauth2_loopback.open_browser] for Google's authorization
-    URLs only: a URL that does not start with
-    {!Gcloud_oauth.authorization_endpoint} and [?] is refused, without
-    running a command. Call it from [authorize]'s [~show]. *)
+    page only ([~allowed:[Gcloud_oauth.authorization_endpoint]]): a URL
+    that is not {!Gcloud_oauth.authorization_endpoint} once its query and
+    fragment are removed is refused, without running a command. Call it
+    from [authorize]'s [~show]. *)

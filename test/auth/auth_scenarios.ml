@@ -25,14 +25,8 @@ module type RUNNER = sig
   val all : (unit -> 'a Io.t) list -> 'a list Io.t
 
   (** [Openapi_oauth2.Make]'s instance: [Gcloud_lwt.Oauth]... *)
-  module Oauth : sig
-    val exchange :
-      ?now:(unit -> Ptime.t) ->
-      Auth.http ->
-      Openapi_oauth2.session ->
-      Openapi_oauth2.code ->
-      (Openapi_oauth2.token, Openapi_oauth2.error) result Io.t
-  end
+  module Oauth :
+    Openapi_oauth2.S with type 'a io := 'a Io.t and type http := Auth.http
 
   (** {2 The runner's client with credentials (a provider)}
 
@@ -925,6 +919,7 @@ module Make (R : RUNNER) = struct
     match
       Gcloud_oauth.client_of_string
         ~getenv:(fun _ -> None)
+        ~now:(fun () -> !clock)
         {|{"installed":{"client_id":"cid","client_secret":"GOCSPX-secret"}}|}
     with
     | Ok c -> c
@@ -956,14 +951,14 @@ module Make (R : RUNNER) = struct
     | Some (Ok c) -> c
     | _ -> failwith "not a redirect"
 
-  (* The exchange, then the grant, at the scenario's clock. *)
+  (* The exchange, then the grant, at the scenario's clock (the
+     client's). *)
   let exchange_code h s c =
-    let now () = Option.get (Ptime.of_float_s !clock) in
-    let* r = R.Oauth.exchange ~now h s c in
+    let* r = R.Oauth.exchange h s c in
     return
       (match r with
       | Error e -> Error (Gcloud_oauth.error e)
-      | Ok t -> Gcloud_oauth.grant ~now:(fun () -> !clock) consent_client t)
+      | Ok t -> Gcloud_oauth.grant consent_client t)
 
   let leaks what s =
     List.iter

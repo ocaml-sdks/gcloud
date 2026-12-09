@@ -1,8 +1,8 @@
 ; gcloud-auth-consent offline: the authorized_user file, the browser for
-; Google's URLs only, and openapi-oauth2-loopback's flow with Google's
-; client against a browser simulated in a thread. Bounded: the listener's
-; deadline, socket timeouts on the browser's side. The listener's own
-; protections are tested by openapi-oauth2-loopback.
+; Google's authorization page only, and openapi-oauth2-loopback's flow
+; with Google's client against a browser simulated in a thread. Bounded:
+; the listener's deadline, socket timeouts on the browser's side. The
+; listener's own protections are tested by openapi-oauth2-loopback.
 
 (test
  (name test_consent)

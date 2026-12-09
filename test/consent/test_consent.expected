@@ -9,6 +9,11 @@ params setting response_mode: Openapi_oauth2.start: ~params sets response_mode
 params setting client_secret: Openapi_oauth2.start: ~params sets client_secret
 params setting code_challenge_method: Openapi_oauth2.start: ~params sets code_challenge_method
 params setting include_granted_scopes: accepted
+login_hint given again: Openapi_oauth2.start: ~params sets login_hint twice
+access_type given again: Openapi_oauth2.start: ~params sets access_type twice
+an empty scope: Openapi_oauth2.start: ~scope has "", not a scope
+a scope with a space: Openapi_oauth2.start: ~scope has "openid email", not a scope
+~scope:[]: no scope parameter
 == authorize with Google's client
 https://accounts.google.com/o/oauth2/v2/auth
   response_type = code
@@ -36,10 +41,12 @@ load, a missing file: error: PATH: No such file or directory (within 0.5 s: true
 load, a FIFO: error: PATH: not a regular file (within 0.5 s: true)
 load, 100 kB: error: PATH: larger than 65536 bytes (within 0.5 s: true)
 load, unreadable: error: PATH: Permission denied (within 0.5 s: true)
-== open_browser, Google's URLs only (with a fake xdg-open)
+== open_browser, Google's authorization page only (with a fake xdg-open)
 Google's authorization URL: Ok (within 3 s: true; the command called with the URL: true)
-another site: Gcloud_auth_consent.open_browser: not an authorization URL of Google's (within 3 s: true; the command called with the URL: false)
-a host that starts as Google's: Gcloud_auth_consent.open_browser: not an authorization URL of Google's (within 3 s: true; the command called with the URL: false)
-Google's endpoint without a query: Gcloud_auth_consent.open_browser: not an authorization URL of Google's (within 3 s: true; the command called with the URL: false)
-file:: Gcloud_auth_consent.open_browser: not an authorization URL of Google's (within 3 s: true; the command called with the URL: false)
+another site: Openapi_oauth2_loopback.open_browser: not an allowed URL (within 3 s: true; the command called with the URL: false)
+a host that starts as Google's: Openapi_oauth2_loopback.open_browser: not an allowed URL (within 3 s: true; the command called with the URL: false)
+Google's endpoint without a query: Ok (within 3 s: true; the command called with the URL: true)
+Google's endpoint with a fragment: Ok (within 3 s: true; the command called with the URL: true)
+Google's endpoint with a longer path: Openapi_oauth2_loopback.open_browser: not an allowed URL (within 3 s: true; the command called with the URL: false)
+file:: Openapi_oauth2_loopback.open_browser: not an https URL (within 3 s: true; the command called with the URL: false)
 a space: Openapi_oauth2_loopback.open_browser: not a URL (within 3 s: true; the command called with the URL: false)

@@ -1,6 +1,6 @@
 (* What gcloud-auth-consent adds to openapi-oauth2-loopback, offline: the
    authorized_user file (0600, atomic, bounded reads), the browser for
-   Google's authorization URLs only, and the loopback flow with Google's
+   Google's authorization page only, and the loopback flow with Google's
    client (Gcloud_oauth) against a browser simulated in a thread. The
    listener's own protections are openapi-oauth2-loopback's tests. Every
    wait is bounded: the listener's deadline, the browser's socket
@@ -303,7 +303,8 @@ let files () =
   Unix.rmdir d
 
 let browser () =
-  print_endline "== open_browser, Google's URLs only (with a fake xdg-open)";
+  print_endline
+    "== open_browser, Google's authorization page only (with a fake xdg-open)";
   let d = tmp_dir () in
   let old_path = Sys.getenv_opt "PATH" in
   Unix.putenv "PATH" d;
@@ -347,6 +348,9 @@ let browser () =
   run "a host that starts as Google's"
     (G.authorization_endpoint ^ ".evil.example/?a=b");
   run "Google's endpoint without a query" G.authorization_endpoint;
+  run "Google's endpoint with a fragment" (G.authorization_endpoint ^ "#x");
+  run "Google's endpoint with a longer path"
+    (G.authorization_endpoint ^ "/x?a=b");
   run "file:" "file:///etc/passwd";
   run "a space" (G.authorization_endpoint ^ "?a=b c");
   Unix.putenv "PATH" (Option.value ~default:"" old_path);
@@ -355,9 +359,11 @@ let browser () =
     (Array.to_list (Sys.readdir d));
   Unix.rmdir d
 
-(* Cases of gcloud's former consent tests that openapi-oauth2's own tests
-   lack, against its module: the verifier's alphabet, a short random,
-   the system's randomness, the parameters start keeps for itself. *)
+(* Cases that openapi-oauth2's own tests lack, against its module: the
+   verifier's alphabet, a short random, the system's randomness, the
+   parameters start keeps for itself; and what start refuses with
+   Google's parameters: one of them given again, a scope that is empty
+   or has a space. *)
 let upstream () =
   print_endline "== openapi-oauth2's PKCE and start";
   let v = Openapi_oauth2.Pkce.verifier ~random:Loopback.random in
@@ -397,7 +403,29 @@ let upstream () =
       "client_secret";
       "code_challenge_method";
       "include_granted_scopes";
-    ]
+    ];
+  let refused what f =
+    match f () with
+    | _ -> Printf.printf "%s: accepted\n" what
+    | exception Invalid_argument m -> Printf.printf "%s: %s\n" what m
+  in
+  refused "login_hint given again" (fun () ->
+      start
+        ~params:
+          (G.params ~login_hint:"user@example.com" ()
+          @ [ ("login_hint", "other@example.com") ])
+        ());
+  refused "access_type given again" (fun () ->
+      start ~params:(G.params () @ [ ("access_type", "online") ]) ());
+  refused "an empty scope" (fun () -> start ~scope:[ "openid"; "" ] ());
+  refused "a scope with a space" (fun () -> start ~scope:[ "openid email" ] ());
+  Printf.printf "~scope:[]: %s\n"
+    (match
+       List.assoc_opt "scope"
+         (query_of (Openapi_oauth2.url (start ~scope:[] ())))
+     with
+    | None -> "no scope parameter"
+    | Some s -> s)
 
 let () =
   (* This program's own writes to the listener (a browser's) may meet a

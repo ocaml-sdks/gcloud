@@ -30,7 +30,6 @@ let http ?timeout ?log ?user_agent ?(now = R.now) () =
 module Token_runner = Gcloud_oauth.Token_runner (Io) (Auth)
 
 module Oauth_lock = struct
-  type 'a io = 'a Lwt.t
   type t = Lwt_mutex.t
 
   let create = Lwt_mutex.create

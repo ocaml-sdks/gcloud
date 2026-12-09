@@ -51,21 +51,33 @@ let google_token_uris =
     "https://www.googleapis.com/oauth2/v4/token";
   ]
 
+(* The project and the clock, which an [O.client] does not give back. *)
 type client = {
   oauth : O.client;
-  client_id : string;
-  client_secret : string;
   project_id : string option;
+  now : unit -> float;
 }
 
 let oauth_client c = c.oauth
-let client_id c = c.client_id
+let client_id c = O.client_id c.oauth
 let project_id c = c.project_id
+
+(* [client_of_string] gives every client a secret. *)
+let client_secret c = Option.value (O.client_secret c.oauth) ~default:""
+
+(* The clock as openapi-oauth2 reads it: a time Ptime cannot represent
+   (not one of a clock) is its nearest bound. *)
+let ptime_clock now () =
+  let t = now () in
+  match Ptime.of_float_s t with
+  | Some p -> p
+  | None -> if t < 0. then Ptime.min else Ptime.max
+
 let normal_universe u = String.lowercase_ascii (String.trim u)
 let bad m = Error (Gcloud_auth.Invalid_credentials ("OAuth client file: " ^ m))
 
 let client_of_string ?(trust_urls = false) ?universe_domain
-    ?(getenv = Sys.getenv_opt) s =
+    ?(getenv = Sys.getenv_opt) ?(now = Unix.gettimeofday) s =
   let default = Gcloud_auth.default_universe_domain in
   let expected =
     normal_universe
@@ -127,10 +139,10 @@ let client_of_string ?(trust_urls = false) ?universe_domain
                 {
                   oauth =
                     O.client ~client_secret ~authorization_endpoint
-                      ~device_authorization_endpoint ~token_endpoint client_id;
-                  client_id;
-                  client_secret;
+                      ~device_authorization_endpoint ~now:(ptime_clock now)
+                      ~token_endpoint client_id;
                   project_id = str_nonempty c "project_id";
+                  now;
                 })
       | None, Some _ ->
           Error
@@ -205,7 +217,7 @@ let identity_of_id_token ~client_id ~now jwt =
 
 let words s = List.filter (( <> ) "") (String.split_on_char ' ' s)
 
-let grant ?(now = Unix.gettimeofday) client (t : O.token) =
+let grant client (t : O.token) =
   match t.refresh_token with
   | None ->
       Error
@@ -223,8 +235,8 @@ let grant ?(now = Unix.gettimeofday) client (t : O.token) =
         {
           C.user =
             {
-              Gcloud_auth.File.client_id = client.client_id;
-              client_secret = client.client_secret;
+              Gcloud_auth.File.client_id = client_id client;
+              client_secret = client_secret client;
               refresh_token;
               quota_project_id = None;
               universe_domain = None;
@@ -237,7 +249,8 @@ let grant ?(now = Unix.gettimeofday) client (t : O.token) =
           granted_scopes = (match t.scope with Some s -> words s | None -> []);
           identity =
             Option.bind t.id_token
-              (identity_of_id_token ~client_id:client.client_id ~now:(now ()));
+              (identity_of_id_token ~client_id:(client_id client)
+                 ~now:(client.now ()));
         }
 
 let check_login_hint ~login_hint (g : C.grant) =
@@ -265,9 +278,8 @@ let check_login_hint ~login_hint (g : C.grant) =
 
 (* Errors *)
 
-(* A failed request: its status and what the runner says of it, never the
-   response's body (a token response that does not decode has the tokens
-   in it). *)
+(* A failed request: its status and what the runner says of it, not the
+   response's body. *)
 let rec failed ~url : Openapi_runner.error -> error = function
   | Transport message | Runtime message ->
       Unreachable { url; message = sanitize message }
@@ -307,27 +319,27 @@ let rec failed ~url : Openapi_runner.error -> error = function
                     errors));
         }
 
-let error ?(url = token_endpoint) : O.error -> error = function
-  | Refused { error; description; status = None; endpoint = None; _ } ->
+let error : O.error -> error = function
+  | Refused { error; description; status; endpoint = None; _ } ->
       (* A redirect's: its text sanitized by openapi-oauth2. *)
       Refused
         {
           url = authorization_endpoint;
-          status = 302;
+          status = Option.value status ~default:302;
           error = Some error;
           message =
             Option.value description
               ~default:"the authorization was not granted";
         }
-  | Refused { error; description; status; endpoint; _ } ->
+  | Refused { error; description; status; endpoint = Some url; _ } ->
       Refused
         {
-          url = Option.value endpoint ~default:url;
+          url;
           status = Option.value status ~default:400;
           error = Some error;
           message = Option.value description ~default:"";
         }
-  | Failed e -> failed ~url e
+  | Failed { error; endpoint } -> failed ~url:endpoint error
   | Invalid m -> Invalid_credentials ("consent: " ^ m)
   | Stopped m -> No_credentials ("consent: " ^ m)
 

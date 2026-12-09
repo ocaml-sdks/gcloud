@@ -68,10 +68,9 @@
 
 (package
  (name gcloud-auth-consent)
- (synopsis "The OAuth 2.0 consent flow of installed applications, for gcloud's credentials")
- (description "Gcloud_auth_consent: a user's consent for a command-line or desktop program with its own OAuth client (Gmail, Drive, Sheets...), natively: a loopback listener on 127.0.0.1, randomness from the system (mirage-crypto-rng), the credential file written with mode 0600. Gcloud_auth.Consent (in gcloud) is the pure part; the code exchange is the runners'.")
- (depends (ocaml (>= 4.14)) dune (gcloud (= :version))
-  (mirage-crypto-rng (>= 1.2.0))))
+ (synopsis "The credential file of a user's consent, for gcloud's credentials")
+ (description "Gcloud_auth_consent: the authorized_user file of a user's consent (Gmail, Drive, Sheets...), natively: written with mode 0600 and replaced atomically, read with bounds, in the format of gcloud auth application-default login; and the browser, for Google's authorization page. The consent flow is openapi-oauth2's, with the loopback listener of openapi-oauth2-loopback and Google's endpoints from Gcloud_oauth (in gcloud).")
+ (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) openapi-oauth2-loopback))
 
 (package
  (name gcloud-services)

@@ -17,6 +17,9 @@
   gcloud-async
   gcloud-auth-service-account
   gcloud-auth-consent
+  gcloud.oauth
+  openapi-oauth2
+  openapi-oauth2-loopback
   gcloud_gmail_v1
   gcloud-api-storage.v1
   gcloud-api-pubsub.v1

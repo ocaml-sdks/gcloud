@@ -50,9 +50,9 @@ let env name = match Sys.getenv_opt name with Some "" | None -> None | v -> v
 
 (* The consent flow, live: a real browser, Google's consent screen. *)
 let login ~client_file ~credentials =
-  let client =
+  let app =
     match
-      Gcloud_auth.Consent.client_of_string
+      Gcloud_oauth.client_of_string
         (In_channel.with_open_bin client_file In_channel.input_all)
     with
     | Ok c -> c
@@ -64,14 +64,21 @@ let login ~client_file ~credentials =
   in
   let* r =
     Lwt_preemptive.detach
-      (fun () -> Gcloud_auth_consent.authorize ~show ~scopes client)
+      (fun () ->
+        Openapi_oauth2_loopback.authorize ~show ~scope:scopes
+          ~params:(Gcloud_oauth.params ())
+          (Gcloud_oauth.oauth_client app))
       ()
   in
   let* g =
     match r with
-    | Error e -> Lwt.return (Error e)
+    | Error e -> Lwt.return (Error (Gcloud_oauth.error e))
     | Ok (session, code) ->
-        Gcloud_lwt.Auth.exchange_code (Gcloud_lwt.http ()) session code
+        let* t = Gcloud_lwt.Oauth.exchange (Gcloud_lwt.http ()) session code in
+        Lwt.return
+          (match t with
+          | Error e -> Error (Gcloud_oauth.error e)
+          | Ok t -> Gcloud_oauth.grant app t)
   in
   match g with
   | Error e -> failwith (pp_auth e)

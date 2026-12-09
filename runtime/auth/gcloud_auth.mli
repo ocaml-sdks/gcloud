@@ -313,148 +313,18 @@ val parse_rfc3339 : string -> float option
     seconds since the epoch. *)
 
 val sha256 : string -> string
-(** SHA-256 (FIPS 180-4) of a string: 32 raw bytes (PKCE's challenge; the
-    Storage layer's signed URLs). *)
+(** SHA-256 (FIPS 180-4) of a string: 32 raw bytes (the Storage layer's
+    signed URLs). *)
 
 (** {1:consent User consent (installed applications)}
 
-    The OAuth 2.0 flow of a command-line or desktop program obtaining a
-    user's consent with its own OAuth client (a Desktop app client of the
-    Cloud console, whose [client_secret_*.json] file {!Consent.client_of_string}
-    reads), as Google documents it for desktop applications
-    (developers.google.com/identity/protocols/oauth2/native-app, 2026-11-19):
-    the authorization code flow with PKCE (S256) and a loopback redirect to
-    [http://127.0.0.1:PORT/], the port chosen by the system (RFC 8252, 7.3
-    and 8.3; custom schemes and the out-of-band copy and paste are no longer
-    supported for desktop clients).
-
-    What is pure is here: the client file, the session (its [state], PKCE
-    verifier and authorization URL) and what to answer each request
-    reaching the loopback listener ({!Consent.handle}). The listener and the
-    randomness ([gcloud-auth-consent], natively), and the code exchange
-    ({!S.exchange_code}, over a runner) do the I/O. The library never opens
-    a browser: the URL goes to the caller. *)
+    What a user's consent gives a command-line or desktop program with its
+    own OAuth client: the [gcloud.oauth] library ([Gcloud_oauth]) reads
+    the client's file and makes a {!Consent.grant} of the token that
+    [openapi-oauth2]'s web flow obtains; {!S.of_grant} makes it
+    credentials. *)
 
 module Consent : sig
-  val authorization_endpoint : string
-  (** [https://accounts.google.com/o/oauth2/v2/auth]. *)
-
-  type client = {
-    client_id : string;
-    client_secret : string;
-        (** Never printed by this library (an installed application's is
-            not confidential, but it identifies the application). *)
-    project_id : string option;
-        (** The project of the OAuth client: not a quota project. *)
-  }
-
-  val client_of_string :
-    ?trust_urls:bool ->
-    ?universe_domain:string ->
-    ?getenv:(string -> string option) ->
-    string ->
-    (client, error) result
-  (** A Desktop app client's file ([{"installed": {...}}]), an untrusted
-      input like a credential file ({{!untrusted}untrusted files}). Its
-      [auth_uri] and [token_uri] are never used: the flow goes to
-      {!authorization_endpoint} and {!Gcloud_auth.oauth_token_url}, where
-      the refresh of the {!File.authorized_user} credentials it gives goes
-      too. A file naming other URLs than Google's
-      ([https://accounts.google.com/o/oauth2/auth] or [.../v2/auth];
-      [https://oauth2.googleapis.com/token],
-      [https://accounts.google.com/o/oauth2/token],
-      [https://www.googleapis.com/oauth2/v4/token]) is refused
-      ([Invalid_credentials], the URL redacted) unless [trust_urls]
-      (default [false]: then they are accepted, and still not used). A
-      [universe_domain] other than the caller's ([universe_domain], else
-      [GOOGLE_CLOUD_UNIVERSE_DOMAIN], else [googleapis.com]) is refused as
-      {!check_universe} refuses credential files; any other than
-      [googleapis.com] is {!Unsupported} (user credentials, as
-      {!S.authorized_user}). A web application client (["web"]) is
-      {!Unsupported}. *)
-
-  val verifier : random:(int -> string) -> string
-  (** A PKCE code verifier: 32 bytes of [random] in base64url, 43
-      characters of [[A-Za-z0-9_-]] (RFC 7636 4.1's recommendation, and
-      Go's [oauth2.GenerateVerifier]). [random n] must give [n] bytes from
-      a cryptographically secure generator
-      ([Gcloud_auth_consent.random]); [Invalid_argument] if it gives
-      another number of bytes. *)
-
-  val challenge : string -> string
-  (** Its S256 challenge: base64url (unpadded) of its SHA-256. *)
-
-  type session
-  (** One authorization: the client, the scopes, the listener's port, a
-      [state] and a PKCE verifier (each from 32 bytes of [random]). *)
-
-  val start :
-    random:(int -> string) ->
-    ?login_hint:string ->
-    ?prompt:string list ->
-    ?params:(string * string) list ->
-    port:int ->
-    scopes:string list ->
-    client ->
-    session
-  (** A session whose redirect URI is [http://127.0.0.1:PORT/] ([port]: the
-      loopback listener's). [login_hint]: the account to propose (an
-      e-mail address or a [sub]; the user may still choose another:
-      {!check_login_hint}); [prompt]: e.g. [["consent"]],
-      [["select_account"]]; [params]: other parameters of the authorization
-      URL, e.g. [include_granted_scopes] (not those {!start} sets,
-      [login_hint] and [prompt] included, nor [response_mode],
-      which would make the redirect a [POST], nor [client_secret]:
-      [Invalid_argument]). [Invalid_argument] without scopes, for a port
-      outside \[1, 65535\], or when [random] gives the same bytes twice. *)
-
-  val url : session -> string
-  (** The authorization URL, for the user's browser: [client_id],
-      [redirect_uri], [response_type=code], [scope], [state],
-      [code_challenge], [code_challenge_method=S256], [access_type=offline]
-      (Google's pages disagree on whether installed applications get a
-      refresh token without it; google-auth-oauthlib always sends it),
-      then [login_hint], [prompt], [params]. Give it to the user; opening a
-      browser is the caller's choice. *)
-
-  val redirect_uri : session -> string
-  val port : session -> int
-  val client : session -> client
-  val scopes : session -> string list
-  val login_hint : session -> string option
-
-  type code
-  (** An authorization code from the redirect: no printer (it is a secret
-      until exchanged). *)
-
-  type outcome =
-    | Ignored  (** Not the redirect: answered, keep listening. *)
-    | Code of code  (** The redirect, with this session's [state]. *)
-    | Failed of error
-        (** The redirect, refused: no [state], another session's, a
-            parameter given twice, no [code] ([Invalid_credentials]); an
-            [error] parameter ([Refused] with {!authorization_endpoint},
-            status 302, the error and its description reduced to printable
-            ASCII and cut). *)
-
-  val handle : session -> string -> outcome * string
-  (** [handle session head]: what to do with a request that reached the
-      listener ([head]: its request line and headers), and the response
-      to send: a fixed page, nothing of the request in it. The redirect is
-      a [GET] of the path [/] with [Host: 127.0.0.1:PORT]; another path, a
-      [Host] of another name (a page reaching the port through DNS
-      rebinding) or another method is {!Ignored}, and so is a request
-      for [/] with none of [state], [code] and [error] (what a web page's
-      [<img src="http://127.0.0.1:PORT/">] sends, with the right [Host]).
-      The [state] is checked before anything else, in constant time. *)
-
-  val max_request : int
-  (** 8192: the most a listener reads of a request's head; beyond, it
-      answers {!page_too_large}. *)
-
-  val page_too_large : string
-  (** The answer to a head larger than {!max_request} (431). *)
-
   type grant = {
     user : File.authorized_user;
         (** The client and the refresh token: what to save
@@ -462,8 +332,9 @@ module Consent : sig
             [authorized_user] file. *)
     token : token;  (** The first access token. *)
     granted_scopes : string list;
-        (** The scopes granted ([scope] of the token response): the user may
-            have unticked some (granular consent). *)
+        (** The scopes granted ([scope] of the token response, else of the
+            redirect): the user may have unticked some (granular
+            consent). *)
     identity : identity option;
         (** Who consented: the claims of the token response's [id_token],
             which Google returns when the scopes include an identity scope
@@ -488,22 +359,6 @@ module Consent : sig
       client id) and expiry are checked; an ID token failing them, or not
       decodable, gives no identity (the grant is kept). Do not pass the ID
       token on as a proof of identity to others: they must verify it. *)
-
-  val check_login_hint : session -> grant -> (unit, error) result
-  (** Whether the account that consented is the session's [login_hint]:
-      the ID token's [sub] if the hint has no [@], else its [email]
-      (verified, compared without case: an alias or another address of the
-      same account is refused). Ask for the scopes [openid] and [email]
-      to make it possible. [Invalid_credentials] when it is not, and when
-      it cannot be told (no hint, no identity, no e-mail, an e-mail not
-      verified): it fails closed.
-
-      Why: the authorization URL is visible to other users of the machine
-      while the browser runs (its command line); one of them can open it,
-      consent with an account of their own, and the redirect reaches this
-      listener with the right [state]: the refresh token obtained would be
-      theirs (PKCE does not prevent it). With a [login_hint], this check
-      refuses such a grant. *)
 end
 
 (** {1 Providers, over an I/O library} *)
@@ -652,15 +507,6 @@ module type S = sig
       grant's answer, present when the login included the [openid] scope
       (gcloud's does). Its audience is the OAuth client id; its expiry, its
       [exp] claim. (The Python library's [Credentials.id_token].) *)
-
-  val exchange_code :
-    http -> Consent.session -> Consent.code -> (Consent.grant, error) result io
-  (** The authorization code of a consent ({!Gcloud_auth.Consent.handle}) exchanged for
-      tokens at {!Gcloud_auth.oauth_token_url} ([grant_type=
-      authorization_code], with the client id and secret, the redirect URI
-      and the PKCE verifier). A response without [refresh_token] is an
-      error ([Unreachable], naming what is missing, not the body). Its
-      [id_token], if any, gives the grant's {!Gcloud_auth.Consent.type-identity}. *)
 
   val of_grant :
     http ->

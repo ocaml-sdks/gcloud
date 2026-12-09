@@ -1,10 +1,9 @@
-; The consent flow of installed applications, natively: a CSPRNG
-; (mirage-crypto-rng's getrandom), the loopback listener (Unix sockets,
-; blocking, in a thread of its own), the 0600 file writer.
-; Gcloud_auth.Consent is the pure part; the code exchange is the runners'
-; (Auth.exchange_code).
+; A user's consent, natively: the authorized_user file (0600, atomic,
+; bounded reads) over openapi-oauth2-loopback's files, and its browser for
+; Google's authorization URLs. The flow is openapi-oauth2's; Google's
+; endpoints and the grant are Gcloud_oauth's (gcloud.oauth).
 
 (library
  (name gcloud_auth_consent)
  (public_name gcloud-auth-consent)
- (libraries gcloud.auth unix threads.posix mirage-crypto-rng.unix))
+ (libraries gcloud.auth gcloud.oauth openapi-oauth2-loopback))

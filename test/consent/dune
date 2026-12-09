@@ -1,30 +1,18 @@
-; The consent flow offline: Gcloud_auth.Consent (pure) and
-; gcloud-auth-consent (the loopback listener against a browser simulated
-; in a thread, the 0600 file). Bounded: the listener's deadlines, socket
-; timeouts on the browser's side.
+; gcloud-auth-consent offline: the authorized_user file, the browser for
+; Google's URLs only, and openapi-oauth2-loopback's flow with Google's
+; client against a browser simulated in a thread. Bounded: the listener's
+; deadline, socket timeouts on the browser's side. The listener's own
+; protections are tested by openapi-oauth2-loopback.
 
 (test
  (name test_consent)
  (modules test_consent)
  (package gcloud-auth-consent)
- (libraries gcloud.auth gcloud-auth-consent threads.posix unix))
-
-; The listener above descriptor 1024 (select's FD_SETSIZE): 1100
-; descriptors open, under a soft limit of at least 2048 (raised here when
-; the hard limit allows; skipped otherwise, with a message on stderr).
-
-(executable
- (name test_consent_fds)
- (modules test_consent_fds)
- (libraries gcloud.auth gcloud-auth-consent threads.posix unix))
-
-(rule
- (alias runtest)
- (package gcloud-auth-consent)
- (action
-  (progn
-   (with-stdout-to
-    test_consent_fds.output
-    (system
-     "n=$(ulimit -Sn); if [ \"$n\" = unlimited ] || [ \"$n\" -ge 2048 ] || ulimit -Sn 2048 2>/dev/null; then exec %{dep:test_consent_fds.exe}; else echo \"test_consent_fds: SKIPPED: the soft limit of descriptors ($n) cannot be raised to 2048\" >&2; cat %{dep:test_consent_fds.expected}; fi"))
-   (diff test_consent_fds.expected test_consent_fds.output))))
+ (libraries
+  gcloud.auth
+  gcloud.oauth
+  gcloud-auth-consent
+  openapi-oauth2
+  openapi-oauth2-loopback
+  threads.posix
+  unix))

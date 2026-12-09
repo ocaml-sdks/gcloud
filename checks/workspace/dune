@@ -8,8 +8,11 @@
  (libraries
   gcloud.runtime
   gcloud.auth
+  gcloud.oauth
   gcloud-lwt
   gcloud-auth-consent
+  openapi-oauth2
+  openapi-oauth2-loopback
   gcloud_gmail_v1
   gcloud_sheets_v4
   gcloud_drive_v3

@@ -17,15 +17,16 @@ let fail fmt =
       exit 1)
     fmt
 
-let login ~open_browser client_file credentials_file scopes =
-  let client =
+let pp_error e = Format.asprintf "%a" Gcloud_auth.pp_error e
+
+let login ~open_browser client_file credentials_file scope =
+  let app =
     match
-      Gcloud_auth.Consent.client_of_string
+      Gcloud_oauth.client_of_string
         (In_channel.with_open_bin client_file In_channel.input_all)
     with
     | Ok c -> c
-    | Error e ->
-        fail "%s: %s" client_file (Format.asprintf "%a" Gcloud_auth.pp_error e)
+    | Error e -> fail "%s: %s" client_file (pp_error e)
   in
   let show url =
     prerr_endline "Open this URL in a browser on this machine:";
@@ -38,24 +39,30 @@ let login ~open_browser client_file credentials_file scopes =
   (* The listener blocks: in a thread of its own. *)
   let* r =
     Lwt_preemptive.detach
-      (fun () -> Gcloud_auth_consent.authorize ~show ~scopes client)
+      (fun () ->
+        Openapi_oauth2_loopback.authorize ~show ~scope
+          ~params:(Gcloud_oauth.params ())
+          (Gcloud_oauth.oauth_client app))
       ()
   in
-  let* grant =
+  let* token =
     match r with
     | Error e -> Lwt.return (Error e)
     | Ok (session, code) ->
-        Gcloud_lwt.Auth.exchange_code (Gcloud_lwt.http ()) session code
+        Gcloud_lwt.Oauth.exchange (Gcloud_lwt.http ()) session code
   in
-  match grant with
-  | Error e -> fail "%s" (Format.asprintf "%a" Gcloud_auth.pp_error e)
-  | Ok g -> (
-      match Gcloud_auth_consent.save credentials_file g.user with
-      | Error m -> fail "%s" m
-      | Ok () ->
-          Printf.printf "saved %s; scopes granted: %s\n" credentials_file
-            (String.concat " " g.granted_scopes);
-          Lwt.return ())
+  match Result.map_error Gcloud_oauth.error token with
+  | Error e -> fail "%s" (pp_error e)
+  | Ok token -> (
+      match Gcloud_oauth.grant app token with
+      | Error e -> fail "%s" (pp_error e)
+      | Ok g -> (
+          match Gcloud_auth_consent.save credentials_file g.user with
+          | Error m -> fail "%s" m
+          | Ok () ->
+              Printf.printf "saved %s; scopes granted: %s\n" credentials_file
+                (String.concat " " g.granted_scopes);
+              Lwt.return ()))
 
 let () =
   match List.tl (Array.to_list Sys.argv) with

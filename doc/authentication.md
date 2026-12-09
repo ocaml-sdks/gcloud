@@ -145,10 +145,15 @@ their scopes are granted by that user to an OAuth client
 (`gcloud auth application-default login` uses gcloud's own, meant for
 Cloud scopes). A program gets them with its own OAuth client and the user's
 consent in a browser: the flow of installed applications (authorization
-code, PKCE, a redirect to `http://127.0.0.1:PORT/`), in
-`Gcloud_auth.Consent` (pure) and `gcloud-auth-consent` (the listener,
-native). For users of a Workspace domain, a service account can instead
-act as any of them (domain-wide delegation, below).
+code, PKCE, a redirect to `http://127.0.0.1:PORT/`). The flow is
+openapi-gen's, the same for every SDK built on it: `openapi-oauth2`
+(pure) and `openapi-oauth2-loopback` (the listener on 127.0.0.1,
+native). `Gcloud_oauth` (in `gcloud.oauth`) gives it Google's endpoints
+and checks, each runner's `Oauth` exchanges the code through its token
+client (`Gcloud_lwt.Oauth`, `Gcloud_eio.Oauth`, `Gcloud_async.Oauth`),
+and `gcloud-auth-consent` saves the credentials. For users of a
+Workspace domain, a service account can instead act as any of them
+(domain-wide delegation, below).
 
 In the Cloud console, once, in a project of yours:
 
@@ -166,76 +171,85 @@ In the Cloud console, once, in a project of yours:
 ```ocaml
 (* The listener blocks: in a thread of its own. Cancelling the promise
    closes the listener, which ends the wait and frees the port. *)
-let authorize ?login_hint ~scopes client =
-  let listener = Gcloud_auth_consent.listen () in
+let authorize ~scope ~params app =
+  let listener = Openapi_oauth2_loopback.listen () in
   let p, r = Lwt.task () in
-  Lwt.on_cancel p (fun () -> Gcloud_auth_consent.close listener);
+  Lwt.on_cancel p (fun () -> Openapi_oauth2_loopback.close listener);
   Lwt.on_any
     (Lwt_preemptive.detach
        (fun () ->
-         Gcloud_auth_consent.authorize ~listener ?login_hint
-           ~show:print_endline ~scopes client)
+         Openapi_oauth2_loopback.authorize ~listener ~show:print_endline
+           ~scope ~params
+           (Gcloud_oauth.oauth_client app))
        ())
     (Lwt.wakeup_later r) (Lwt.wakeup_later_exn r);
   p
+
+let ok = function
+  | Ok v -> Lwt.return v
+  | Error e -> Lwt.fail (Gcloud_runtime.Error (Auth e))
+
+let oauth r = ok (Result.map_error Gcloud_oauth.error r)
 
 (* A user's consent, once: the URL printed (not opened), the redirect
    to a listener on 127.0.0.1, the account checked, the credentials
    saved with mode 0600. *)
 let login ~client_file ~credentials_file ~user =
-  let client =
-    match
-      Gcloud_auth.Consent.client_of_string
-        (In_channel.with_open_bin client_file In_channel.input_all)
-    with
-    | Ok c -> c
-    | Error e -> raise (Gcloud_runtime.Error (Auth e))
+  let* app =
+    ok
+      (Gcloud_oauth.client_of_string
+         (In_channel.with_open_bin client_file In_channel.input_all))
   in
-  (* openid and email: who consented, to compare with ~login_hint. *)
-  let scopes =
+  (* openid and email: who consented, to compare with the login_hint. *)
+  let scope =
     [ "openid"; "email"; "https://www.googleapis.com/auth/gmail.readonly" ]
   in
-  let* r = authorize ~login_hint:user ~scopes client in
+  let params = Gcloud_oauth.params ~login_hint:user () in
+  let* r = authorize ~scope ~params app in
+  let* session, code = oauth r in
   let http = Gcloud_lwt.http () in
-  let* grant =
-    match r with
-    | Error e -> Lwt.return (Error e)
-    | Ok (session, code) ->
-        let* g = Gcloud_lwt.Auth.exchange_code http session code in
-        Lwt.return
-          (Result.bind g (fun g ->
-               Result.map
-                 (fun () -> g)
-                 (Gcloud_auth.Consent.check_login_hint session g)))
-  in
-  match grant with
-  | Error e -> Lwt.fail (Gcloud_runtime.Error (Auth e))
-  | Ok g -> (
-      match Gcloud_auth_consent.save credentials_file g.user with
-      | Error msg -> Lwt.fail_with msg
-      | Ok () ->
-          Lwt.return
-            (Gcloud_lwt.Client.of_credentials
-               (Gcloud_lwt.Auth.of_grant http g)))
+  let* token = Gcloud_lwt.Oauth.exchange http session code in
+  let* token = oauth token in
+  let* grant = ok (Gcloud_oauth.grant app token) in
+  let* () = ok (Gcloud_oauth.check_login_hint ~login_hint:user grant) in
+  match Gcloud_auth_consent.save credentials_file grant.user with
+  | Error msg -> Lwt.fail_with msg
+  | Ok () ->
+      Lwt.return
+        (Gcloud_lwt.Client.of_credentials
+           (Gcloud_lwt.Auth.of_grant http grant))
 ```
+
+`Gcloud_oauth.client_of_string` reads the client's file;
+`Gcloud_oauth.oauth_client` is the client for `openapi-oauth2`, with
+Google's endpoints; `Gcloud_oauth.params` adds what Google's
+authorization URL needs (`access_type=offline`, for a refresh token,
+and the `login_hint`); `Gcloud_lwt.Oauth.exchange` exchanges the code,
+once (a code works once: the request is not retried), through
+`Gcloud_lwt.http`'s client, with its log and timeouts; and
+`Gcloud_oauth.grant` makes the token user credentials, the refresh token
+required. `Gcloud_lwt.Oauth` is `Openapi_oauth2.Make
+(Gcloud_lwt.Token_runner) (Gcloud_lwt.Oauth_lock)`, as a GitHub program
+makes its own with `Github_lwt.Runner`. `Gcloud_oauth.error` makes
+`openapi-oauth2`'s errors gcloud's.
 
 The authorization URL is given to `~show`: printed here; opening a browser
 is the program's choice (`Gcloud_auth_consent.open_browser url`, with
-`xdg-open` or `open`). The listener accepts connections from loopback
-addresses only, answers each request with a fixed page, ignores other
-paths and hosts, and gives up after 5 minutes (`~timeout`); closing it
-from another thread (`Gcloud_auth_consent.close`, what the promise's
-cancellation does above) stops the wait within 50 ms. A redirect with
-another session's `state`, or a `code` or `error` without a `state`,
-ends the flow with an error, as does the user refusing
-(`error=access_denied`); a bare `GET /` (what a web page's
-`<img src="http://127.0.0.1:PORT/">` sends) is ignored. The client
-file is read as untrusted input, as credential files are: its URLs must
-be Google's (`~trust_urls:true` accepts others, which are not used
-anyway), and only `googleapis.com` is supported. The code, the PKCE
-verifier, the client secret and the tokens are in no error message, no
-log event of the runner and no message of its own to `Logs` (but Eio's
-TLS library hex-dumps requests at `Debug`: [Tokens in
+`xdg-open` or `open`, for Google's authorization URLs only). The listener
+accepts connections from loopback addresses only, answers each request
+with a fixed page, ignores other paths and hosts, and gives up after 5
+minutes (`~timeout`); closing it from another thread
+(`Openapi_oauth2_loopback.close`, what the promise's cancellation does
+above) stops the wait within 50 ms. A redirect with another session's
+`state`, or a `code` or `error` without a `state`, ends the flow with an
+error, as does the user refusing (`error=access_denied`); a bare `GET /`
+(what a web page's `<img src="http://127.0.0.1:PORT/">` sends) is
+ignored. The client file is read as untrusted input, as credential files
+are: its URLs must be Google's (`~trust_urls:true` accepts others, which
+are not used anyway), and only `googleapis.com` is supported. The code,
+the PKCE verifier, the client secret and the tokens are in no error
+message, no log event of the runner and no message of its own to `Logs`
+(but Eio's TLS library hex-dumps requests at `Debug`: [Tokens in
 logs](#tokens-in-logs)).
 
 **Who consented.** On a machine shared with other users, the
@@ -253,9 +267,10 @@ by guessing the port and sending a `code` or an `error` without the
 the scopes `openid` and `email` make the token response carry an ID
 token, whose claims are the grant's `identity` (`sub`, `email`,
 `email_verified`, `hosted_domain`), and
-`Gcloud_auth.Consent.check_login_hint` compares the account with the
-`~login_hint` given (its `sub`, or its verified e-mail without regard to
-case: an alias of the account is refused), failing when it cannot tell.
+`Gcloud_oauth.check_login_hint` compares the account with the
+`login_hint` given to `Gcloud_oauth.params` (its `sub`, or its verified
+e-mail without regard to case: an alias of the account is refused),
+failing when it cannot tell.
 The ID token's signature is not checked: it comes straight from
 Google's token endpoint over TLS in exchange for the code, the case
 where OpenID Connect Core 1.0 (3.1.3.7, item 6) lets TLS server
@@ -331,37 +346,61 @@ outside the test list can grant them); `gmail.readonly`, `gmail.modify`,
 and a security assessment). The user may untick some scopes: the grant's
 `granted_scopes` says which were given.
 
-The listener is blocking: run it in a thread with Eio and Async too.
-Eio cannot cancel a system thread, nor Async a deferred: the listener is
-closed from the fiber, or when `stop` is determined.
+The listener is blocking: run it in a thread with Eio and Async too,
+and exchange the code with their instances, `Gcloud_eio.Oauth` and
+`Gcloud_async.Oauth`. Eio cannot cancel a system thread, nor Async a
+deferred: the listener is closed from the fiber, or when `stop` is
+determined.
 
 <!-- example: authentication.ml consent-eio -->
 ```ocaml
 (* Cancelled, the fiber closes the listener: the thread's wait ends. *)
-let authorize_eio ~sw ~scopes client =
-  let listener = Gcloud_auth_consent.listen () in
+let authorize_eio ~sw ~scope ~params app =
+  let listener = Openapi_oauth2_loopback.listen () in
   let p =
     Eio.Fiber.fork_promise ~sw (fun () ->
         Eio_unix.run_in_systhread (fun () ->
-            Gcloud_auth_consent.authorize ~listener ~show:print_endline
-              ~scopes client))
+            Openapi_oauth2_loopback.authorize ~listener ~show:print_endline
+              ~scope ~params
+              (Gcloud_oauth.oauth_client app)))
   in
   match Eio.Promise.await_exn p with
   | r -> r
   | exception e ->
-      Gcloud_auth_consent.close listener;
+      Openapi_oauth2_loopback.close listener;
       raise e
+
+(* The code exchanged with Eio's instance. *)
+let login_eio ~sw ~conn ~scope ~params app =
+  match authorize_eio ~sw ~scope ~params app with
+  | Error e -> Error (Gcloud_oauth.error e)
+  | Ok (session, code) -> (
+      match Gcloud_eio.Oauth.exchange (Gcloud_eio.http conn) session code with
+      | Error e -> Error (Gcloud_oauth.error e)
+      | Ok token -> Gcloud_oauth.grant app token)
 ```
 
 <!-- example: authentication.ml consent-async -->
 ```ocaml
 (* Async cannot cancel a deferred: [stop] closes the listener. *)
-let authorize_async ?(stop = Async.Deferred.never ()) ~scopes client =
-  let listener = Gcloud_auth_consent.listen () in
-  Async.upon stop (fun () -> Gcloud_auth_consent.close listener);
+let authorize_async ?(stop = Async.Deferred.never ()) ~scope ~params app =
+  let listener = Openapi_oauth2_loopback.listen () in
+  Async.upon stop (fun () -> Openapi_oauth2_loopback.close listener);
   Async.In_thread.run (fun () ->
-      Gcloud_auth_consent.authorize ~listener ~show:print_endline ~scopes
-        client)
+      Openapi_oauth2_loopback.authorize ~listener ~show:print_endline ~scope
+        ~params
+        (Gcloud_oauth.oauth_client app))
+
+(* The code exchanged with Async's instance. *)
+let login_async ?stop ~scope ~params app =
+  Async.Deferred.bind (authorize_async ?stop ~scope ~params app) ~f:(function
+    | Error e -> Async.return (Error (Gcloud_oauth.error e))
+    | Ok (session, code) ->
+        Async.Deferred.map
+          (Gcloud_async.Oauth.exchange (Gcloud_async.http ()) session code)
+          ~f:(function
+            | Error e -> Error (Gcloud_oauth.error e)
+            | Ok token -> Gcloud_oauth.grant app token))
 ```
 
 **Domain-wide delegation.** A Workspace administrator allows a service

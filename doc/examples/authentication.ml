@@ -89,57 +89,53 @@ module Consent = struct
   (* BEGIN consent *)
   (* The listener blocks: in a thread of its own. Cancelling the promise
      closes the listener, which ends the wait and frees the port. *)
-  let authorize ?login_hint ~scopes client =
-    let listener = Gcloud_auth_consent.listen () in
+  let authorize ~scope ~params app =
+    let listener = Openapi_oauth2_loopback.listen () in
     let p, r = Lwt.task () in
-    Lwt.on_cancel p (fun () -> Gcloud_auth_consent.close listener);
+    Lwt.on_cancel p (fun () -> Openapi_oauth2_loopback.close listener);
     Lwt.on_any
       (Lwt_preemptive.detach
          (fun () ->
-           Gcloud_auth_consent.authorize ~listener ?login_hint
-             ~show:print_endline ~scopes client)
+           Openapi_oauth2_loopback.authorize ~listener ~show:print_endline
+             ~scope ~params
+             (Gcloud_oauth.oauth_client app))
          ())
       (Lwt.wakeup_later r) (Lwt.wakeup_later_exn r);
     p
+
+  let ok = function
+    | Ok v -> Lwt.return v
+    | Error e -> Lwt.fail (Gcloud_runtime.Error (Auth e))
+
+  let oauth r = ok (Result.map_error Gcloud_oauth.error r)
 
   (* A user's consent, once: the URL printed (not opened), the redirect
      to a listener on 127.0.0.1, the account checked, the credentials
      saved with mode 0600. *)
   let login ~client_file ~credentials_file ~user =
-    let client =
-      match
-        Gcloud_auth.Consent.client_of_string
-          (In_channel.with_open_bin client_file In_channel.input_all)
-      with
-      | Ok c -> c
-      | Error e -> raise (Gcloud_runtime.Error (Auth e))
+    let* app =
+      ok
+        (Gcloud_oauth.client_of_string
+           (In_channel.with_open_bin client_file In_channel.input_all))
     in
-    (* openid and email: who consented, to compare with ~login_hint. *)
-    let scopes =
+    (* openid and email: who consented, to compare with the login_hint. *)
+    let scope =
       [ "openid"; "email"; "https://www.googleapis.com/auth/gmail.readonly" ]
     in
-    let* r = authorize ~login_hint:user ~scopes client in
+    let params = Gcloud_oauth.params ~login_hint:user () in
+    let* r = authorize ~scope ~params app in
+    let* session, code = oauth r in
     let http = Gcloud_lwt.http () in
-    let* grant =
-      match r with
-      | Error e -> Lwt.return (Error e)
-      | Ok (session, code) ->
-          let* g = Gcloud_lwt.Auth.exchange_code http session code in
-          Lwt.return
-            (Result.bind g (fun g ->
-                 Result.map
-                   (fun () -> g)
-                   (Gcloud_auth.Consent.check_login_hint session g)))
-    in
-    match grant with
-    | Error e -> Lwt.fail (Gcloud_runtime.Error (Auth e))
-    | Ok g -> (
-        match Gcloud_auth_consent.save credentials_file g.user with
-        | Error msg -> Lwt.fail_with msg
-        | Ok () ->
-            Lwt.return
-              (Gcloud_lwt.Client.of_credentials
-                 (Gcloud_lwt.Auth.of_grant http g)))
+    let* token = Gcloud_lwt.Oauth.exchange http session code in
+    let* token = oauth token in
+    let* grant = ok (Gcloud_oauth.grant app token) in
+    let* () = ok (Gcloud_oauth.check_login_hint ~login_hint:user grant) in
+    match Gcloud_auth_consent.save credentials_file grant.user with
+    | Error msg -> Lwt.fail_with msg
+    | Ok () ->
+        Lwt.return
+          (Gcloud_lwt.Client.of_credentials
+             (Gcloud_lwt.Auth.of_grant http grant))
   (* END consent *)
 
   (* BEGIN consent-load *)
@@ -161,29 +157,51 @@ module Consent = struct
 
   (* BEGIN consent-eio *)
   (* Cancelled, the fiber closes the listener: the thread's wait ends. *)
-  let authorize_eio ~sw ~scopes client =
-    let listener = Gcloud_auth_consent.listen () in
+  let authorize_eio ~sw ~scope ~params app =
+    let listener = Openapi_oauth2_loopback.listen () in
     let p =
       Eio.Fiber.fork_promise ~sw (fun () ->
           Eio_unix.run_in_systhread (fun () ->
-              Gcloud_auth_consent.authorize ~listener ~show:print_endline
-                ~scopes client))
+              Openapi_oauth2_loopback.authorize ~listener ~show:print_endline
+                ~scope ~params
+                (Gcloud_oauth.oauth_client app)))
     in
     match Eio.Promise.await_exn p with
     | r -> r
     | exception e ->
-        Gcloud_auth_consent.close listener;
+        Openapi_oauth2_loopback.close listener;
         raise e
+
+  (* The code exchanged with Eio's instance. *)
+  let login_eio ~sw ~conn ~scope ~params app =
+    match authorize_eio ~sw ~scope ~params app with
+    | Error e -> Error (Gcloud_oauth.error e)
+    | Ok (session, code) -> (
+        match Gcloud_eio.Oauth.exchange (Gcloud_eio.http conn) session code with
+        | Error e -> Error (Gcloud_oauth.error e)
+        | Ok token -> Gcloud_oauth.grant app token)
   (* END consent-eio *)
 
   (* BEGIN consent-async *)
   (* Async cannot cancel a deferred: [stop] closes the listener. *)
-  let authorize_async ?(stop = Async.Deferred.never ()) ~scopes client =
-    let listener = Gcloud_auth_consent.listen () in
-    Async.upon stop (fun () -> Gcloud_auth_consent.close listener);
+  let authorize_async ?(stop = Async.Deferred.never ()) ~scope ~params app =
+    let listener = Openapi_oauth2_loopback.listen () in
+    Async.upon stop (fun () -> Openapi_oauth2_loopback.close listener);
     Async.In_thread.run (fun () ->
-        Gcloud_auth_consent.authorize ~listener ~show:print_endline ~scopes
-          client)
+        Openapi_oauth2_loopback.authorize ~listener ~show:print_endline ~scope
+          ~params
+          (Gcloud_oauth.oauth_client app))
+
+  (* The code exchanged with Async's instance. *)
+  let login_async ?stop ~scope ~params app =
+    Async.Deferred.bind (authorize_async ?stop ~scope ~params app) ~f:(function
+      | Error e -> Async.return (Error (Gcloud_oauth.error e))
+      | Ok (session, code) ->
+          Async.Deferred.map
+            (Gcloud_async.Oauth.exchange (Gcloud_async.http ()) session code)
+            ~f:(function
+              | Error e -> Error (Gcloud_oauth.error e)
+              | Ok token -> Gcloud_oauth.grant app token))
   (* END consent-async *)
 end
 

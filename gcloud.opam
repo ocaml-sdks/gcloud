@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Google Cloud APIs from OCaml: runtime, credentials, media"
 description:
-  "Gcloud_runtime (what generated code calls: Google's errors and their details, pages, long-running operations, endpoints), Gcloud_auth (application default credentials, over any runner) and Gcloud_media (uploads and downloads). The APIs are generated in a project by gcloud-gen, the methods it calls (the eight the service layers use are also the gcloud-api-* packages); run their operations with gcloud-lwt, gcloud-eio or gcloud-async."
+  "Gcloud_runtime (what generated code calls: Google's errors and their details, pages, long-running operations, endpoints), Gcloud_auth (application default credentials, over any runner), Gcloud_oauth (Google's endpoints and checks for openapi-oauth2's consent flow) and Gcloud_media (uploads and downloads). The APIs are generated in a project by gcloud-gen, the methods it calls (the eight the service layers use are also the gcloud-api-* packages); run their operations with gcloud-lwt, gcloud-eio or gcloud-async."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
@@ -15,6 +15,7 @@ depends: [
   "bytesrw" {>= "0.1.0"}
   "ptime" {>= "1.1.0"}
   "openapi-runtime"
+  "openapi-oauth2"
   "odoc" {with-doc}
 ]
 build: [

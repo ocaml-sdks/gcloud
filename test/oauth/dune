@@ -1,0 +1,36 @@
+; Gcloud_oauth offline (pure): client files, the authorization URL, grants,
+; the account check, the errors, and Gcloud_auth.sha256's vectors;
+; natively, and under node with js_of_ocaml when it is installed, with the
+; same expected output.
+
+(executable
+ (name test_oauth)
+ (modes exe js)
+ (libraries
+  gcloud.auth
+  gcloud.oauth
+  openapi-oauth2
+  openapi-runtime.runner
+  ptime))
+
+(rule
+ (alias runtest)
+ (package gcloud)
+ (action
+  (progn
+   (with-stdout-to
+    test_oauth.output
+    (run %{exe:test_oauth.exe}))
+   (diff test_oauth.expected test_oauth.output))))
+
+(rule
+ (alias runtest)
+ (package gcloud)
+ (enabled_if
+  (and %{bin-available:node} %{bin-available:js_of_ocaml}))
+ (action
+  (progn
+   (with-stdout-to
+    test_oauth.js.output
+    (run node %{dep:test_oauth.bc.js}))
+   (diff test_oauth.expected test_oauth.js.output))))

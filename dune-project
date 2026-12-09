@@ -18,16 +18,16 @@
 (package
  (name gcloud)
  (synopsis "Google Cloud APIs from OCaml: runtime, credentials, media")
- (description "Gcloud_runtime (what generated code calls: Google's errors and their details, pages, long-running operations, endpoints), Gcloud_auth (application default credentials, over any runner) and Gcloud_media (uploads and downloads). The APIs are generated in a project by gcloud-gen, the methods it calls (the eight the service layers use are also the gcloud-api-* packages); run their operations with gcloud-lwt, gcloud-eio or gcloud-async.")
+ (description "Gcloud_runtime (what generated code calls: Google's errors and their details, pages, long-running operations, endpoints), Gcloud_auth (application default credentials, over any runner), Gcloud_oauth (Google's endpoints and checks for openapi-oauth2's consent flow) and Gcloud_media (uploads and downloads). The APIs are generated in a project by gcloud-gen, the methods it calls (the eight the service layers use are also the gcloud-api-* packages); run their operations with gcloud-lwt, gcloud-eio or gcloud-async.")
  (depends (ocaml (>= 4.14)) dune (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0))
-  (ptime (>= 1.1.0)) openapi-runtime))
+  (ptime (>= 1.1.0)) openapi-runtime openapi-oauth2))
 
 (package
  (name gcloud-lwt)
  (synopsis "Run Google API operations with Lwt, natively and in JavaScript")
  (description "openapi-lwt's runner with Google's credentials, endpoints, pages, operations and media. openapi-lwt is a dune virtual library: link one of openapi-lwt-curl, openapi-lwt-cohttp (native) or openapi-lwt-js (js_of_ocaml / wasm_of_ocaml).")
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) openapi-runtime
-  openapi-lwt (lwt (>= 5.7.0))
+  openapi-lwt openapi-oauth2 (lwt (>= 5.7.0))
   (openapi-lwt-curl :with-test) (openapi-lwt-cohttp :with-test) (logs :with-test)
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
@@ -39,7 +39,7 @@
  (synopsis "Run Google API operations with Eio")
  (description "openapi-eio's runner (cohttp-eio, tls-eio) with Google's credentials, endpoints, pages, operations and media.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
-  openapi-eio (eio (>= 1.0)) (x509 (>= 1.0.0))
+  openapi-eio openapi-oauth2 (eio (>= 1.0)) (x509 (>= 1.0.0))
   (eio_main :with-test) (logs :with-test)
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
@@ -51,7 +51,7 @@
  (synopsis "Run Google API operations with Async")
  (description "openapi-async's runner (libcurl in Async's thread pool) with Google's credentials, endpoints, pages, operations and media.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
-  openapi-async (async_kernel (>= v0.16)) (core (>= v0.16))
+  openapi-async openapi-oauth2 (async_kernel (>= v0.16)) (core (>= v0.16))
   (async_unix (and (>= v0.16) :with-test)) (logs :with-test)
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))

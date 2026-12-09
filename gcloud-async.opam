@@ -14,6 +14,7 @@ depends: [
   "gcloud" {= version}
   "openapi-runtime"
   "openapi-async"
+  "openapi-oauth2"
   "async_kernel" {>= "v0.16"}
   "core" {>= "v0.16"}
   "async_unix" {>= "v0.16" & with-test}

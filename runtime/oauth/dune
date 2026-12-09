@@ -1,0 +1,20 @@
+; Google's OAuth 2.0 for openapi-oauth2's web flow: the Desktop app
+; client's file, the authorization URL's parameters, the grant, the errors,
+; and the runner of token requests over a runner's Auth.http. Pure (no C,
+; no I/O of its own): also for js_of_ocaml. The loopback listener is
+; openapi-oauth2-loopback's (native); the credential file,
+; gcloud-auth-consent's.
+
+(library
+ (name gcloud_oauth)
+ (public_name gcloud.oauth)
+ (libraries
+  gcloud.runtime
+  gcloud.auth
+  openapi-oauth2
+  openapi-runtime
+  openapi-runtime.runner
+  jsont
+  jsont.bytesrw
+  ptime
+  unix))

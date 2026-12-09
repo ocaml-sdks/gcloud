@@ -1,0 +1,78 @@
+== SHA-256 (FIPS 180-4 examples)
+empty: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+abc: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+448 bits: 248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1
+a x 1000000: cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0
+== client files
+desktop: client 123-abc.apps.googleusercontent.com, project proj
+v2 auth_uri, older token_uri: client 123-abc.apps.googleusercontent.com, project proj
+token_uri elsewhere: invalid credentials: OAuth client file: installed.token_uri is https://evil.example/token?key=REDACTED, not Google's (~trust_urls:true to accept the file; Google's endpoints are used anyway)
+token_uri elsewhere, trusted: client 123-abc.apps.googleusercontent.com, project proj
+auth_uri elsewhere: invalid credentials: OAuth client file: installed.auth_uri is https://accounts.google.com.evil.example/o/oauth2/auth, not Google's (~trust_urls:true to accept the file; Google's endpoints are used anyway)
+auth_uri over http: invalid credentials: OAuth client file: installed.auth_uri is http://accounts.google.com/o/oauth2/auth, not Google's (~trust_urls:true to accept the file; Google's endpoints are used anyway)
+web client: unsupported credentials: OAuth client file: a web application client ("web"); the consent flow of installed applications needs a Desktop app client ("installed")
+no secret: invalid credentials: OAuth client file: missing member "installed.client_secret"
+not a client file: invalid credentials: OAuth client file: no "installed" object (not a Desktop app client's file)
+not JSON: invalid credentials: OAuth client file: not JSON: Expected JSON value but found G
+another universe: invalid credentials: OAuth client file: universe_domain example.test, not the expected googleapis.com (to accept it: ~universe_domain:"example.test", or GOOGLE_CLOUD_UNIVERSE_DOMAIN=example.test)
+another universe, expected: unsupported credentials: user credentials in universe example.test (only googleapis.com is supported)
+caller in another universe: invalid credentials: OAuth client file: universe_domain googleapis.com, not the expected example.test (to accept it: ~universe_domain:"googleapis.com", or GOOGLE_CLOUD_UNIVERSE_DOMAIN=googleapis.com)
+== the authorization URL
+https://accounts.google.com/o/oauth2/v2/auth
+  response_type = code
+  client_id = 123-abc.apps.googleusercontent.com
+  redirect_uri = http://127.0.0.1:43210/
+  scope = https://www.googleapis.com/auth/gmail.readonly openid
+  state = JUpvlLneAyhNcpe84QYrUHWav-QJLlN4ncLnDDFWe6A
+  code_challenge = hrJKR8Xxz69H170ZiTLMRnIug2V1TKANJ5DXlZlGzMQ
+  code_challenge_method = S256
+  access_type = offline
+  login_hint = user@example.com
+  prompt = consent
+params (): access_type=offline
+params ~prompt:[consent; select_account]: access_type=offline&prompt=consent select_account
+client id: 123-abc.apps.googleusercontent.com
+== grants
+a grant: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [openid; email], no identity
+  the secret in the user credentials: true
+no refresh token: https://oauth2.googleapis.com/token: no refresh_token in the response (the grant gives an access token only; Google documents one for installed applications: Gcloud_oauth.params ~prompt:["consent"] asks the user again, which gives one)
+no scope, no expiry: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at -, scopes [], no identity
+  the secret in the user credentials: true
+an identity: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [openid; email], sub 1001, email user@example.com (verified), hd example.com
+  the secret in the user credentials: true
+an audience list: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], sub 1001, email -, hd -
+  the secret in the user credentials: true
+email_verified as a string: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], sub 1001, email u@example.com (verified), hd -
+  the secret in the user credentials: true
+an expired ID token: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], no identity
+  the secret in the user credentials: true
+an ID token of another client: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], no identity
+  the secret in the user credentials: true
+an ID token of another issuer: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], no identity
+  the secret in the user credentials: true
+an ID token that does not decode: client 123-abc.apps.googleusercontent.com, refresh 1//refresh, first token ya29.first expiring at t0+3600, scopes [], no identity
+  the secret in the user credentials: true
+== the account that consented
+  user, login_hint User@Example.com: the same account
+  user, login_hint 1001: the same account
+  other, login_hint User@Example.com: invalid credentials: consent: the account that consented (other?[31m@example.com) is not login_hint's
+  other, login_hint 1001: invalid credentials: consent: the account that consented is not login_hint's (its sub)
+  unverified, login_hint User@Example.com: invalid credentials: consent: the email of the grant's ID token is not verified
+  unverified, login_hint 1001: the same account
+  no email, login_hint User@Example.com: invalid credentials: consent: no email in the grant's ID token to check the account (ask for the email scope)
+  no email, login_hint 1001: the same account
+  no ID token, login_hint User@Example.com: invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
+  no ID token, login_hint 1001: invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
+== errors
+the user said no (a redirect): https://accounts.google.com/o/oauth2/v2/auth: HTTP 302 access_denied: the authorization was not granted
+a redirect's error with a description: https://accounts.google.com/o/oauth2/v2/auth: HTTP 302 invalid_scope: Some scope?
+the token endpoint's refusal: https://oauth2.googleapis.com/token: HTTP 400 invalid_grant: Malformed auth code.
+a refusal without a description: https://oauth2.googleapis.com/token: HTTP 401 invalid_client
+a network error: https://oauth2.googleapis.com/token: connection refused
+a network error, another URL: https://example.test/token: timed out
+a 200 that is not a token: https://oauth2.googleapis.com/token: not an OAuth answer in JSON
+a 502: https://oauth2.googleapis.com/token: HTTP 502: Bad gateway
+a redirect: https://oauth2.googleapis.com/token: HTTP 302: a redirect to https://example.test/login?token=REDACTED
+a rate limit: https://oauth2.googleapis.com/token: HTTP 429 429: Too many requests
+a redirect without state: invalid credentials: consent: the redirect has no state
+the listener's deadline: no credentials: consent: no redirect reached the listener within 300s

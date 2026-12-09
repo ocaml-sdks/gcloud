@@ -16,7 +16,7 @@ Pick what you need:
 {- the APIs: any API, generated in your project by [gcloud-gen], the methods you call (a methods file, the Discovery document pruned to them, a dune rule: {{:#another-api} Another API} below, and {{!page-generating} Generating the APIs you use}); the eight the service layers use are also packages, one each: [gcloud-api-storage] (library [gcloud-api-storage.v1], module [Gcloud_storage_v1]), [gcloud-api-pubsub], [gcloud-api-bigquery], [gcloud-api-secretmanager], [gcloud-api-iamcredentials], [gcloud-api-logging], [gcloud-api-firestore], [gcloud-api-datastore];}
 {- the service layers, if they cover what you do: [gcloud-services-lwt] ([-eio], [-async]), for Cloud Storage, Pub/Sub, Secret Manager, BigQuery, Cloud Logging, Firestore and Datastore ({{!page-services} Service layers});}
 {- [gcloud-auth-service-account] if you use service-account key files;}
-{- [gcloud-auth-consent] for a user's consent with your own OAuth client (Gmail, Drive, Sheets: {{!page-authentication} User credentials and Workspace APIs}).}}
+{- [gcloud-auth-consent] and [openapi-oauth2-loopback] for a user's consent with your own OAuth client (Gmail, Drive, Sheets: {{!page-authentication} User credentials and Workspace APIs}).}}
 
 {1 Credentials}
 

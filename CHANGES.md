@@ -184,16 +184,24 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   (`Gcloud_runtime.json_error`), never the ANSI escapes that jsont adds
   when `TERM` is set, nor its `File "-":` lines.
 - A user's consent for a program with its own OAuth client, for Gmail,
-  Drive, Sheets and the other Workspace APIs: `Gcloud_auth.Consent` (the
-  PKCE authorization URL, the client file read as untrusted, what the
-  loopback redirect is answered), `Auth.exchange_code` and
-  `Auth.of_grant`, and `gcloud-auth-consent` (native: the listener on
-  127.0.0.1, in a thread of its own, without `select`, stopped by closing
-  it from another thread; the system's randomness, the credentials saved
-  with mode 0600, `open_browser`); who consented (the ID token's claims
-  with `openid email`) checked against `~login_hint`
-  (`Consent.check_login_hint`); the secrets in no error, printer or log
-  event (but `tls.tracing` at `Debug` with Eio, as for every token).
+  Drive, Sheets and the other Workspace APIs, on openapi-gen's
+  `openapi-oauth2` (the web flow with PKCE) and
+  `openapi-oauth2-loopback` (the listener on 127.0.0.1, which began as
+  gcloud's own): `Gcloud_oauth` (`gcloud.oauth`: the client file read as
+  untrusted, Google's endpoints, `params` with `access_type=offline`,
+  `grant` with the refresh token required, the errors as gcloud's), the
+  runners' `Oauth` (`Openapi_oauth2.Make` over their token client,
+  `Token_runner`: the code exchanged once, through `http`'s log and
+  timeouts), `Auth.of_grant`, and `gcloud-auth-consent` (native: the
+  `authorized_user` file saved with mode 0600, `open_browser` for
+  Google's authorization URLs only); who consented (the ID token's claims
+  with `openid email`) checked against the `login_hint`
+  (`Gcloud_oauth.check_login_hint`); the secrets in no error, printer or
+  log event (but `tls.tracing` at `Debug` with Eio, as for every token).
+  Before the first release, gcloud had its own flow and listener
+  (`Gcloud_auth.Consent`'s session, `Auth.exchange_code`,
+  `Gcloud_auth_consent.authorize`), replaced by openapi-gen's so that
+  every SDK built on it signs users in the same way.
 - `Gcloud_runtime.with_fields` and `Page.with_fields`: partial responses
   (`fields`), the next page token kept for lists. Bytes the API documents
   as base64url (Gmail's `raw`) are sent in that alphabet.

@@ -468,3 +468,33 @@ console.
 5. Afterwards: revoke the grant (myaccount.google.com/permissions),
    delete `workspace-user.json`, and delete the OAuth client if it is no
    longer needed.
+
+## On openapi-gen's OAuth 2.0 packages (2026-12-09)
+
+openapi-gen's `openapi-oauth2` (the flows, `Make` over a runner) and
+`openapi-oauth2-loopback` (the listener, which began as a port of
+`Gcloud_auth_consent`'s) replace gcloud's own flow, so that a gcloud
+program signs a user in as a GitHub or Cloudflare program does. Gone:
+`Gcloud_auth.Consent`'s client, session, URL and redirect handling,
+`Auth.exchange_code`, and `Gcloud_auth_consent`'s listener, randomness
+and `authorize`. Kept in gcloud: the `grant` and `identity` types and
+`Auth.of_grant` (the refreshing credentials, on gcloud's token client,
+not upstream's `Make.credentials`); the client file's checks, the ID
+token's claims, `check_login_hint` and the error mapping, in
+`Gcloud_oauth` (`gcloud.oauth`, package `gcloud`: pure, so that
+`gcloud.auth` links neither unix nor threads, and js_of_ocaml and 4.14
+programs can use it); the `authorized_user` file, and `open_browser`
+limited to Google's authorization URLs, in `gcloud-auth-consent`. Each
+runner has `Oauth = Openapi_oauth2.Make (Token_runner) (Oauth_lock)`:
+`Token_runner` sends through `http`'s client (its log, timeouts and
+User-Agent), once unless the operation is idempotent, so the code
+exchange is not retried.
+
+The tests of the listener (requests, resets, SIGPIPE, descriptors above
+1024, cancellation, `open_browser`'s processes) are upstream's
+(`test/oauth2-loopback`), as are PKCE's (`test/oauth2`); `test/consent`
+keeps the cases upstream lacks, against its modules (the verifier's
+alphabet, a short random, two sessions' states, the parameters `start`
+refuses), and the flow with Google's client against a simulated
+browser. The live check (`checks/workspace/live_lwt.ml`) prints the
+same lines; it was not rerun with these packages.

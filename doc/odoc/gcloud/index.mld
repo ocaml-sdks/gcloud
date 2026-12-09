@@ -46,7 +46,8 @@ for the most used services add.
 
 {ul
 {- [gcloud] (this package): {!Gcloud_runtime}, {!Gcloud_auth},
-   {!Gcloud_media}.}
+   {!Gcloud_oauth} (a user's consent: Google's endpoints and checks for
+   [openapi-oauth2]), {!Gcloud_media}.}
 {- The runners:
    {{:https://ocaml-sdks.github.io/gcloud/gcloud-lwt/index.html}gcloud-lwt}
    (natively with a backend, and under js_of_ocaml and wasm_of_ocaml),
@@ -56,7 +57,8 @@ for the most used services add.
    {{:https://ocaml-sdks.github.io/gcloud/gcloud-auth-service-account/index.html}gcloud-auth-service-account}
    (service-account keys),
    {{:https://ocaml-sdks.github.io/gcloud/gcloud-auth-consent/index.html}gcloud-auth-consent}
-   (a user's consent, for Gmail, Drive, Sheets...).}
+   (the credential file of a user's consent, for Gmail, Drive,
+   Sheets...).}
 {- The generator:
    {{:https://ocaml-sdks.github.io/gcloud/gcloud-gen/index.html}gcloud-gen}.}
 {- The packaged APIs:
@@ -82,4 +84,4 @@ examples and the sources.
 
 {1 Modules}
 
-{!modules: Gcloud_runtime Gcloud_auth Gcloud_media}
+{!modules: Gcloud_runtime Gcloud_auth Gcloud_oauth Gcloud_media}

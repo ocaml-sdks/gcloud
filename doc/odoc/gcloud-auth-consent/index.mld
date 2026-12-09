@@ -1,19 +1,20 @@
 {0 gcloud-auth-consent}
 
-A user's consent for a command-line or desktop program with its own
-OAuth client, for the APIs that act on a user's data (Gmail, Drive,
-Sheets...): {!Gcloud_auth_consent}, the native part of the flow of
-installed applications (the loopback listener on 127.0.0.1, the
-system's randomness, the credential file written with mode 0600).
-{!Gcloud_auth.Consent}, in [gcloud], is the pure part; the code
-exchange is the runners' [Auth.exchange_code]. It is apart so that
+The credentials of a user's consent for a command-line or desktop
+program with its own OAuth client, for the APIs that act on a user's
+data (Gmail, Drive, Sheets...): {!Gcloud_auth_consent}, natively, saves
+them in an [authorized_user] file written with mode 0600 and loads them
+back, and opens Google's authorization page. The flow is openapi-gen's:
+[openapi-oauth2], and [openapi-oauth2-loopback] for the listener on
+127.0.0.1; [Gcloud_oauth], in [gcloud], gives it Google's endpoints and
+checks, and the runners' [Oauth] exchanges the code. It is apart so that
 [gcloud-lwt] stays linkable with js_of_ocaml.
 
 {1 Where to start}
 
-{!Gcloud_auth_consent.authorize} runs the flow up to the authorization
-code; {!Gcloud_auth_consent.save} and {!Gcloud_auth_consent.load} keep
-the credentials obtained. The guide
+[Openapi_oauth2_loopback.authorize] runs the flow up to the
+authorization code; {!Gcloud_auth_consent.save} and
+{!Gcloud_auth_consent.load} keep the credentials obtained. The guide
 {{:https://ocaml-sdks.github.io/gcloud/gcloud/authentication.html}Authentication}
 ("User credentials and Workspace APIs"), in the documentation of
 {{:https://ocaml-sdks.github.io/gcloud/gcloud/index.html}gcloud}, sets up

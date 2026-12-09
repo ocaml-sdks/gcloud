@@ -29,8 +29,9 @@ Pick what you need:
   (`-eio`, `-async`), for Cloud Storage, Pub/Sub, Secret Manager, BigQuery,
   Cloud Logging, Firestore and Datastore ([Service layers](services.md));
 - `gcloud-auth-service-account` if you use service-account key files;
-- `gcloud-auth-consent` for a user's consent with your own OAuth client
-  (Gmail, Drive, Sheets: [User credentials and Workspace
+- `gcloud-auth-consent` and `openapi-oauth2-loopback` for a user's
+  consent with your own OAuth client (Gmail, Drive, Sheets: [User
+  credentials and Workspace
   APIs](authentication.md#user-credentials-and-workspace-apis)).
 
 ## Credentials

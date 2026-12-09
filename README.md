@@ -152,12 +152,12 @@ builds it locally).
 
 | Package | Contents |
 |---|---|
-| `gcloud` | `Gcloud_runtime` (what generated code calls), `Gcloud_auth` (credentials), `Gcloud_media` (uploads and downloads) |
+| `gcloud` | `Gcloud_runtime` (what generated code calls), `Gcloud_auth` (credentials), `Gcloud_oauth` (Google's endpoints and checks for `openapi-oauth2`'s consent flow, in `gcloud.oauth`), `Gcloud_media` (uploads and downloads) |
 | `gcloud-lwt` | `Gcloud_lwt`: the runner with Lwt; link a backend: `openapi-lwt-curl`, `openapi-lwt-cohttp` (native), `openapi-lwt-js` (fetch) |
 | `gcloud-eio` | `Gcloud_eio`: with Eio (cohttp-eio, tls-eio) |
 | `gcloud-async` | `Gcloud_async`: with Async (libcurl) |
 | `gcloud-auth-service-account` | RS256 signing for service-account keys (mirage-crypto, x509) |
-| `gcloud-auth-consent` | A user's consent for a program with its own OAuth client (Gmail, Drive, Sheets): the loopback listener, the system's randomness, the 0600 credential file (native) |
+| `gcloud-auth-consent` | The credentials of a user's consent for a program with its own OAuth client (Gmail, Drive, Sheets): the 0600 `authorized_user` file, the browser for Google's authorization page (native; the listener is `openapi-oauth2-loopback`'s) |
 | `gcloud-api-<api>` | `gcloud-api-<api>.<version>` (`Gcloud_<api>_<version>`), the APIs the service layers use, one package each: `bigquery` (v2), `datastore` (v1), `firestore` (v1), `iamcredentials` (v1), `logging` (v2), `pubsub` (v1), `secretmanager` (v1), `storage` (v1) |
 | `gcloud-services` | The service layers, as functors over a runner: `gcloud-services.storage`, `.pubsub`, `.secretmanager`, `.bigquery`, `.logging`, `.logging-logs`, `.firestore`, `.datastore`, `.vertexai` (with `.vertexai.api`, the part of Vertex AI's API it uses) |
 | `gcloud-services-lwt`, `-eio`, `-async` | Their instances (`gcloud-services-lwt.storage`: `Gcloud_storage_lwt`, ...) |

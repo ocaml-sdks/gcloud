@@ -75,16 +75,21 @@ ln -s ../../openapi-gen vendor/openapi-gen
   `dune-project`, between markers, are generated too.
 - `runtime/`: `Gcloud_runtime` (`gcloud.runtime`), `auth/` (`gcloud.auth`;
   `service_account/`: `gcloud-auth-service-account`; `consent/`:
-  `gcloud-auth-consent`, the consent flow's listener), `media/`
-  (`gcloud.media`), and the runners `lwt/`, `eio/`, `async/`
-  (`Openapi_lwt.Make (Gcloud_runtime.Api)` and the like).
+  `gcloud-auth-consent`, the consent's credential file), `oauth/`
+  (`gcloud.oauth`: Google's endpoints and checks for `openapi-oauth2`'s
+  consent flow), `media/` (`gcloud.media`), and the runners `lwt/`,
+  `eio/`, `async/` (`Openapi_lwt.Make (Gcloud_runtime.Api)` and the like,
+  and `Openapi_oauth2.Make` over their token client).
 - `services/<service>/`: the service layers (`gcloud-services.<service>`)
   and their instances (`lwt/`, `eio/`, `async/`).
 - `test/`: offline tests, each in the most downstream package it links:
   `test/` (errors, credentials, URLs, time types), `auth/` (credentials
   against fakes of the token endpoints, metadata server, IAM Credentials,
-  STS), `consent/` (the consent flow: PKCE, the client file, the
-  loopback listener against a simulated browser, the 0600 file), `io/`
+  STS; the consent's code exchange), `oauth/` (`Gcloud_oauth`: the client
+  file, the authorization URL, grants, errors; natively and with
+  js_of_ocaml), `consent/` (the 0600 file, the browser, the loopback
+  flow with Google's client against a simulated browser; the listener
+  itself is tested by `openapi-oauth2-loopback`), `io/`
   (pages, operations, retries against a fake API), `media/`
   (uploads and downloads against a fake of Cloud Storage, with faults),
   `services/` (the layers against fakes); with Lwt, Eio and Async.

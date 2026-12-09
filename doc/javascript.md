@@ -49,7 +49,9 @@ The program is the same as natively, e.g. the anonymous listing of
   `Auth.credentials`. Service-account keys (`gcloud-auth-service-account`)
   do not work: mirage-crypto and zarith have no JavaScript primitives;
   Web Crypto would be needed. Storage's `iam_signer` signs URLs without a
-  key. A user's consent: `Gcloud_auth.Consent` is pure, but its listener
-  and randomness (`gcloud-auth-consent`) are native only.
+  key. A user's consent: `Gcloud_oauth` and `openapi-oauth2` are pure,
+  and `Gcloud_lwt.Oauth` exchanges a code under js_of_ocaml too, but the
+  loopback listener and its randomness (`openapi-oauth2-loopback`) and
+  the credential file (`gcloud-auth-consent`) are native only.
 - `fetch` decides some things itself: redirects, compressed bodies, and
   in a browser CORS (not checked here).

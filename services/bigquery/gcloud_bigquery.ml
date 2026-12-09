@@ -1377,25 +1377,39 @@ module Make (R : RUNNER) = struct
   let timeout_error job waited =
     G.Error (Operation_timeout { name = job_name job; waited })
 
+  module P = Openapi_runner.Poll.Make (struct
+    type 'a t = 'a R.io
+
+    let return = R.return
+    let bind = R.bind
+    let fail = R.fail
+    let catch = R.catch
+  end)
+
+  (* Openapi_runner's poll loop: jobs.get at once, then after each of
+     [backoff]'s delays, with the client's timeout and retry policy. *)
   let wait_job ?(deadline = 3600.) ?(backoff = G.Operation.default_backoff) t
       job =
-    let start = R.now t.client in
-    let rec loop attempt =
-      let* j = get_job t job in
+    let ready (j : V2.Job.t) =
       match (j.status, failure_of_job job j) with
-      | _, Some f -> R.fail (Job_failed f)
-      | Some { state = Some "DONE"; _ }, None -> return j
-      | _ -> (
-          match
-            Openapi_runner.Poll.next ~deadline backoff ~started:start
-              ~now:(R.now t.client) ~attempt
-          with
-          | `Timeout waited -> R.fail (timeout_error job waited)
-          | `Sleep d ->
-              let* () = R.sleep t.client d in
-              loop (attempt + 1))
+      | _, Some f -> Some (Error f)
+      | Some { state = Some "DONE"; _ }, None -> Some (Ok j)
+      | _ -> None
     in
-    loop 1
+    let* r =
+      R.catch
+        (fun () ->
+          P.poll ~sleep:(R.sleep t.client)
+            ~now:(fun () -> R.now t.client)
+            ~deadline ~backoff ~path:(job_name job)
+            ~send:(fun ~timeout:_ ~retry:_ -> get_job t job)
+            ready)
+        (function
+          | Openapi_runner.Error (Poll_timeout { waited; _ }) ->
+              R.fail (timeout_error job waited)
+          | e -> R.fail e)
+    in
+    match r with Ok j -> return j | Error f -> R.fail (Job_failed f)
 
   let cancel_job t (j : job_ref) =
     R.bind

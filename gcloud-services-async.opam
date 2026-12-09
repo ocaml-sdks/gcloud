@@ -46,5 +46,5 @@ build: [
 dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
 pin-depends: [
-  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#ff5f12ae9f10a6f7f7091eea732a8d5a9d03f281"]
+  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#6411ac172bdfab7714b2bbac26ea8a5854cd5208"]
 ]

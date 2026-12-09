@@ -497,4 +497,5 @@ keeps the cases upstream lacks, against its modules (the verifier's
 alphabet, a short random, two sessions' states, the parameters `start`
 refuses), and the flow with Google's client against a simulated
 browser. The live check (`checks/workspace/live_lwt.ml`) prints the
-same lines; it was not rerun with these packages.
+same lines; the owner ran it with these packages on 2026-12-09 (a new
+consent, `GCLOUD_CHECK_WORKSPACE_WRITE=1`): all passed.

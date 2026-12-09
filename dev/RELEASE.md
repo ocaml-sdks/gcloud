@@ -283,7 +283,8 @@ the largest, as measured above; not built):
   or missing, all compiled.
 - Live, in the check project: `checks/compute` (Lwt), `checks/live_api`
   (Lwt and Eio), `checks/live` (Eio): 0 failures, nothing left. `checks/workspace`
-  (Lwt, run by the owner with a new consent on 2026-12-08, Sheets and
+  (Lwt, run by the owner with a new consent on 2026-12-09, the flow
+  on `openapi-oauth2`, Sheets and
   Drive included): all passed, its two files deleted.
 
 ## Checked for this release (2026-12-03)

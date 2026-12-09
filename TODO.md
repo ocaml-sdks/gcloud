@@ -129,8 +129,6 @@ Then, here:
 - `.github/workflows/live.yml` has never run (it needs a service account
   and workload identity federation set up for the repository); the role
   names in its comments are from Google's documentation.
-- The consent flow on `openapi-oauth2` against Google
-  (`checks/workspace/live_lwt.ml`, steps in `dev/notes/workspace.md`).
 - The consent flow on macOS; the Eio and Async variants of
   `examples/workspace` against Google.
 

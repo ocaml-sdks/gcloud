@@ -42,7 +42,12 @@ here):
   token endpoint);
 - `Openapi_oauth2_loopback.open_browser` limited to an authorization
   endpoint's URLs (`Gcloud_auth_consent.open_browser` checks Google's
-  first).
+  first);
+- `Openapi_oauth2.start` refusing an empty scope (Google refuses the
+  authorization) and a parameter given twice in `~params`;
+- a token answer whose `expires_in` does not decode: an `Unexpected`
+  error whose body holds the tokens (`Gcloud_oauth.error` keeps only
+  the status and reason of a 2xx).
 
 The device flow for Google: a client of type "TVs and Limited Input
 devices" (another file than the Desktop app's), Google's device
@@ -124,6 +129,8 @@ Then, here:
 - `.github/workflows/live.yml` has never run (it needs a service account
   and workload identity federation set up for the repository); the role
   names in its comments are from Google's documentation.
+- The consent flow on `openapi-oauth2` against Google
+  (`checks/workspace/live_lwt.ml`, steps in `dev/notes/workspace.md`).
 - The consent flow on macOS; the Eio and Async variants of
   `examples/workspace` against Google.
 

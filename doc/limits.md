@@ -53,9 +53,10 @@ layer does.
 - **Batch requests** (`batchPath`): not supported (concurrency does the
   same job).
 - **Domain-wide delegation** (`~subject`): offline only (a fake token
-  endpoint); never run against Google. (A user's consent,
-  `gcloud-auth-consent`, was checked live once with Lwt on Linux: Gmail,
-  Sheets and Drive.)
+  endpoint); never run against Google. (A user's consent:
+  `openapi-oauth2`'s flow with Google's client not run against Google
+  from gcloud; its `authorized_user` credentials, with Lwt on Linux,
+  live: Gmail, Sheets and Drive.)
 - **Executable and AWS subject tokens** of `external_account` files:
   refused (`Unsupported`).
 - **Emulators**: the Pub/Sub and Datastore emulators were not tried.

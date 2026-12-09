@@ -28,6 +28,36 @@ To propose to openapi-gen, one at a time, in this order:
 Also discussed there: OAuth 2 in a package of its own; a word list or an
 `x-ocaml-name` extension for names.
 
+More candidates for openapi-gen (sent for its maintainer's view on what
+exists there already):
+
+- Polling a long-running operation: the wait with a deadline, a backoff
+  and a cancel, with a typed result or error (`Gcloud_runtime.Operation`,
+  `Helpers.wait`); what "done" and "the result" are stays the SDK's.
+- A page token met twice as an error of its own (`Page_cycle`).
+- JWTs signed with RS256 and the JWT-bearer grant
+  (`gcloud-auth-service-account`): GitHub Apps sign the same way.
+- The claims of an OpenID Connect ID token, read without checking its
+  signature (the identity after a consent).
+- SHA-256 and HMAC-SHA-256 from one place (openapi-oauth2's PKCE, the
+  Storage layer's signed URLs, webhooks elsewhere).
+- A batching helper over a runner (triggers by count, size and delay, a
+  flush, back-pressure, safe under cancellation): the Logging writer and
+  the Pub/Sub publisher each have one.
+- The retry loop with jitter of conflicting transactions
+  (`gcloud-services.runner`).
+
+To package on their own:
+
+- The proto3 JSON codecs for jsont (64-bit integers as strings, bytes in
+  both base64 alphabets, timestamps and durations with ptime, field
+  masks, doubles with `NaN` and `Infinity`, `Struct` and `Value`), now
+  in `Gcloud_runtime`.
+- `md2mld` (the guides as odoc pages, their examples compiled): this
+  repository and the Cloudflare SDK each have a copy.
+- The spec update's workflow and names diff, as something the SDKs
+  share.
+
 Then, here:
 
 - The consent flow and the refreshing user credentials on openapi-gen's

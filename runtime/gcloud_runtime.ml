@@ -392,10 +392,10 @@ module Endpoint = struct
           | None -> op
           | Some l -> (
               (* Its regional resources are on their regional endpoint
-                 only: the global one would answer an error (review 2,
-                 finding 8). Else on its locational one: Vertex AI lists
-                 regional endpoints for its multi-regions only (eu, us)
-                 and L-aiplatform.googleapis.com for its regions (its
+                 only: the global one would answer an error. Else on its
+                 locational one: Vertex AI lists regional endpoints for
+                 its multi-regions only (eu, us) and
+                 L-aiplatform.googleapis.com for its regions (its
                  eu-aiplatform.googleapis.com answers 404: the regional
                  one first; dev/notes/services-vertexai.md). *)
               match url ~kind:Regional a l with
@@ -420,8 +420,8 @@ module Endpoint = struct
           | Some _ when locations ~kind:Regional a = [] ->
               (* No regional endpoint at all (IAM Credentials, STS's
                  global... ): nothing to choose; a Storage client in a
-                 location signs URLs through IAM Credentials (review 2,
-                 finding 7). *)
+                 location signs URLs through IAM Credentials, whose
+                 endpoint is global. *)
               op
           | Some l -> (
               match url ~kind:Regional a l with
@@ -432,8 +432,7 @@ module Endpoint = struct
 
   let default_universe = "googleapis.com"
 
-  (* Spliced into host names: a DNS name, nothing that could end the host
-     (review 2, nit). *)
+  (* Spliced into host names: a DNS name, nothing that could end the host. *)
   let check_universe u =
     let label l =
       let n = String.length l in
@@ -1157,7 +1156,8 @@ let of_status j =
    _should_retry_response), as Drive's and BigQuery's error docs say to,
    and BigQuery's apiLimitExceeded ("Retry failed requests with truncated
    exponential backoff"); not quotaExceeded or dailyLimitExceeded, which
-   last (dev/notes/review.md). *)
+   last (no retry advice; AIP-194: quota "may not be expected to work for
+   several hours"). *)
 let rate_limit_reasons =
   [ "rateLimitExceeded"; "userRateLimitExceeded"; "apiLimitExceeded" ]
 

@@ -157,7 +157,8 @@ let regional_names =
    (live, dev/notes/services-firestore.md): it reads '+' in a path as a
    space and a final ":verb" as a method, and decodes %2B, %3A, %28, %29
    and the other escapes, in its documents' and its admin resources'
-   paths. Not Pub/Sub, which takes %2B literally (dev/notes/review.md). *)
+   paths. Not Pub/Sub, which takes %2B literally (live, checks/live_api,
+   "names"). *)
 let strict_paths =
   [ ("firestore", "'+' read as a space, a final :verb as a method (live)") ]
 

@@ -222,7 +222,7 @@ val check_urls : ?universe_domain:string -> File.t -> (unit, error) result
       [sts-L.p.UNIVERSE] ([L] one DNS label; the patterns
       google-auth-library-python applied from 2.7.0 to 2.16.0, which Google
       removed to support other universes), [sts.L.rep.UNIVERSE] (regional
-      STS endpoints, documented since), and the same with
+      STS endpoints, in Google's documentation), and the same with
       [iamcredentials] but the regional one; [.mtls] may precede
       [.UNIVERSE] ([sts.mtls.UNIVERSE], [sts.L.rep.mtls.UNIVERSE],
       [iamcredentials.mtls.UNIVERSE]);

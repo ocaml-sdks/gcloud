@@ -7,7 +7,7 @@ let is_full name = String.starts_with ~prefix:"projects/" name
 
 (* Ids come from callers: one with a '/', or a full name with a "." or
    ".." segment, would name another resource once the path is resolved
-   (curl and fetch remove dot segments; review 2, finding 3). *)
+   (curl and fetch remove dot segments). *)
 let check_full name =
   if List.exists (fun s -> s = "." || s = "..") (String.split_on_char '/' name)
   then
@@ -189,7 +189,7 @@ module Batching = struct
         {
           s with
           max_messages = max 1 (min 1000 s.max_messages);
-          (* The API's request limit (review 2, nit). *)
+          (* The API's request limit (10 MB). *)
           max_bytes = max 1 (min 10_000_000 s.max_bytes);
           max_requests = max 1 s.max_requests;
         };
@@ -893,7 +893,7 @@ module Make (R : RUNNER) = struct
       (* Cancelled before its answer (Eio: the scope's switch failed or
          finished): the batch's messages fail with Closed, and so does the
          publisher (its scope can run nothing more), rather than their
-         promises and flush waiting for good (review 5). *)
+         promises and flush waiting for good. *)
       let settled = ref false in
       R.protect ~finally:(fun () ->
           if not !settled then (
@@ -963,7 +963,8 @@ module Make (R : RUNNER) = struct
     let resume t key = Batching.resume t.batches key
 
     (* What was added before the call, not what others add meanwhile
-       (review 2, finding 5): the epochs up to the call's. *)
+       (under constant publishing, waiting for idle would not end): the
+       epochs up to the call's. *)
     let flush t =
       let e = t.epoch in
       t.epoch <- e + 1;
@@ -1161,8 +1162,8 @@ module Make (R : RUNNER) = struct
         failures
 
     (* The count kept by RUNNER.protect: a request cancelled (Eio: the
-       scope's switch failed) no longer makes stop wait for good (review
-       5). *)
+       scope's switch failed) is uncounted too, so that stop does not wait
+       for it for good. *)
     let request t f =
       t.requests <- t.requests + 1;
       R.spawn t.scope (fun () ->
@@ -1250,7 +1251,7 @@ module Make (R : RUNNER) = struct
       (* A handler cancelled (Eio: the scope's switch failed): not
          counted as running any more, its ordering key free, its message
          released (neither acked nor nacked: its lease ends), by
-         RUNNER.protect (review 5). *)
+         RUNNER.protect. *)
       let settled = ref false in
       let settle () =
         settled := true;

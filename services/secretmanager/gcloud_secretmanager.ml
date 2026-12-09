@@ -5,7 +5,7 @@ let is_full name = String.starts_with ~prefix:"projects/" name
 
 (* Ids come from callers: one with a '/', or a full name with a "." or
    ".." segment, would name another resource once the path is resolved
-   (curl and fetch remove dot segments; review 2, finding 3). *)
+   (curl and fetch remove dot segments). *)
 let check_full name =
   if List.exists (fun s -> s = "." || s = "..") (String.split_on_char '/' name)
   then
@@ -450,7 +450,7 @@ module Make (R : RUNNER) = struct
           ())
 
   (* Retried: a retry whose first attempt went through finds the version
-     destroyed (or scheduled), FAILED_PRECONDITION (review 2, nit): it is
+     destroyed (or scheduled), FAILED_PRECONDITION: it is
      what was asked, read back. *)
   let destroy_version ?project ?location ?etag client id version =
     R.catch

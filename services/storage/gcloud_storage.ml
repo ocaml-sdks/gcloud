@@ -54,7 +54,7 @@ let check_object_name s =
 
 (* Before a name goes into a request: "." and ".." would be resolved as
    dot segments by curl and fetch, %2E%2E included, and name the bucket or
-   another resource (review 2, finding 3). *)
+   another resource. *)
 let valid_object ~what name =
   match check_object_name name with
   | Ok () -> ()

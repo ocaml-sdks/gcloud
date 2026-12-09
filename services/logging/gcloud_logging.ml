@@ -99,8 +99,8 @@ type payload =
   | No_payload
 
 (* Logging takes UTF-8 only: an invalid sequence makes the stdout line
-   unreadable and the request refused, with its batch (review 2, finding
-   4). U+FFFD for each, as a decoder does. *)
+   unreadable and the request refused, with its batch. U+FFFD for each,
+   as a decoder does. *)
 let utf8 s =
   if String.is_valid_utf_8 s then s
   else
@@ -293,8 +293,8 @@ let encode_id id =
     id;
   Buffer.contents b
 
-(* Review 2, finding 3: no name climbing out of its place once a path is
-   resolved (delete_log's path). *)
+(* No name climbing out of its place once a path is resolved (delete_log's
+   path): curl and fetch remove dot segments. *)
 let dot_segment s = s = "." || s = ".."
 
 let log_name ~project id =
@@ -770,7 +770,7 @@ module Make (R : RUNNER) = struct
                 (* Cancelled (Eio: the switch failed or finished) before the
                    batch is settled: the batch dropped, the writer dead,
                    rather than [sending] left set and every flush waiting
-                   (review 5). *)
+                   for good. *)
                 R.protect
                   ~finally:(fun () ->
                     if not !settled then (
@@ -869,8 +869,8 @@ module Make (R : RUNNER) = struct
       in
       loop ()
 
-  (* What was buffered before the call, not what others add meanwhile
-     (review 2, finding 5). *)
+  (* What was buffered before the call, not what others add meanwhile:
+     under constant writes, waiting for an empty buffer would not end. *)
   let flush w =
     let target = w.accepted in
     let rec loop () =
@@ -894,7 +894,7 @@ module Make (R : RUNNER) = struct
 
   (* A filter is wrapped in parentheses, ANDed with the time bounds: its
      own must balance (outside strings), or it would close the group early
-     and escape them (review 2, nit). *)
+     and escape them. *)
   let check_filter f =
     let fail why =
       invalid_arg (Printf.sprintf "Gcloud_logging: filter %S: %s" f why)

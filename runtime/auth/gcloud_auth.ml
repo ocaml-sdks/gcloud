@@ -365,7 +365,8 @@ module File = struct
          @ opt "universe_domain" u.universe_domain))
 end
 
-(* What a credential file may name (review-auth 1). *)
+(* What a credential file may name: its universe, and the hosts its
+   credentials and its sources' contents are sent to. *)
 
 let normal_universe u = String.lowercase_ascii (String.trim u)
 
@@ -404,8 +405,8 @@ let check_universe ~universe_domain (file : File.t) =
    google-auth-library-python 2.7.0 to 2.16.0 (google/auth/external_account.py
    at 7ca711f, lines 439-445 and 454-460; removed in 2.16.1, 8b95515, for
    other universes): L.svc, svc, svc.L, L-svc, svc-L.p, then .U, where STS
-   may have .mtls before .U. Since documented (2026-12-02,
-   dev/notes/review.md): sts.L.rep[.mtls].U, the regional STS endpoints
+   may have .mtls before .U. Documented as well: sts.L.rep[.mtls].U, the
+   regional STS endpoints
    (docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation,
    gcloud 594.0.1 cred_config.py lines 39-67, --sts-location), and
    iamcredentials.mtls.U (google-auth google/auth/iam.py lines 39-56 at
@@ -1578,8 +1579,7 @@ module Make (Io : IO) = struct
 
   (* Domain-wide delegation needs the caller's scopes: those a Workspace
      administrator allowed the service account's client id, which
-     cloud-platform (the default otherwise) almost never is (review 3,
-     7). *)
+     cloud-platform (the default otherwise) almost never is. *)
   let delegation_error ?subject scopes =
     match (subject, scopes) with
     | Some "", _ ->
@@ -2104,7 +2104,8 @@ module Make (Io : IO) = struct
      google-auth's default() (with_scopes_if_required: only credentials
      without scopes take the caller's); otherwise the caller's first, as
      its load_credentials_from_file (scopes or info["scopes"], an empty
-     list counting as none). With [subject], the caller's (review 3, 6). *)
+     list counting as none). With [subject], the caller's (Python cannot
+     delegate from this file type). *)
   let rec provider_of_file http ~trust_urls ~universe_domain ~getenv ~read_file
       ~signer_of_pem ?scopes ?(file_scopes_first = false) ?subject
       (file : File.t) =

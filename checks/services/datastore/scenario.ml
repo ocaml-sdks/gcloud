@@ -308,9 +308,9 @@ module Make (R : RUNNER) = struct
           upsert (Ds.entity (key "long-indexed") [ ("long", String long) ]))
     in
     pr "an indexed string of 2,000 bytes: %s" (describe r);
-    (* Review 4, 10: a value with a meaning (as NDB writes a compressed
-       blob: 22), written raw; a masked upsert of another property keeps
-       it, a whole upsert drops it. *)
+    (* A value with a meaning (as NDB writes a compressed blob: 22), written
+       raw; a masked upsert of another property keeps it, a whole upsert drops
+       it. *)
     let mk = key "meaning" in
     let raw_meaning () =
       let* (raw : V1.Lookup_response.t) =
@@ -797,7 +797,7 @@ module Make (R : RUNNER) = struct
     (match r with
     | Ok l -> check ("GQL positional, keys: " ^ ids l) (List.length l = 2)
     | Error _ -> check ("GQL positional: " ^ describe r) false);
-    (* Review 4, 9: allow_literals false by default. *)
+    (* allow_literals false by default, as the API's. *)
     let* r =
       attempt (fun () ->
           R.run_gql ~positional:[ Value (String "odd") ] c p positional)
@@ -904,9 +904,9 @@ module Make (R : RUNNER) = struct
     in
     pr "a write right after: %s in %.1f s" (status r) (R.now () -. t0);
     check "the lock released at once" (Result.is_ok r && R.now () -. t0 < 5.);
-    (* Review 4, 1, the bug as it was: a read-write transaction that reads
-       an entity and is never ended (begun and read through the generated
-       layer), then a plain write of that entity. *)
+    (* What run_transaction avoids by always committing: a read-write
+       transaction that reads an entity and is never ended (begun and read
+       through the generated layer), then a plain write of that entity. *)
     let orphan = key "orphan" in
     let* _ = upsert (Ds.entity orphan [ ("n", Ds.int 0) ]) in
     let* (b : V1.Begin_transaction_response.t) =
@@ -948,9 +948,9 @@ module Make (R : RUNNER) = struct
                 ~transaction:b.transaction ())
            ()
     in
-    (* Review 4, 1: a body that only reads; its transaction committed all
-       the same (the database is PESSIMISTIC: an open one would hold its
-       read lock, and the write below would wait, then fail). *)
+    (* A body that only reads; its transaction committed all the same (the
+       database is PESSIMISTIC: an open one would hold its read lock, and the
+       write below would wait, then fail). *)
     let* b = R.run_transaction c p balance in
     let t0 = R.now () in
     let* r =
@@ -973,7 +973,7 @@ module Make (R : RUNNER) = struct
       (R.now () -. t0);
     check "a read-only transaction's commit accepted"
       (Result.is_ok r && R.now () -. t0 < 5.);
-    (* Review 4, 6: the handle once its transaction has ended. *)
+    (* The handle once its transaction has ended. *)
     let* tx = R.run_transaction c p (fun tx -> R.return tx) in
     let* r = attempt (fun () -> R.Tx.get tx acct) in
     check

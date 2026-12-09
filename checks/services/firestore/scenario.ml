@@ -142,10 +142,10 @@ module Make (R : RUNNER) = struct
     note d;
     R.set ?merge ?transforms c d f
 
-  (* Review 4, 2: the composite indexes the queries of [orders] need,
-     created at the start, in the check's database (deleted with it):
-     opt-in, GCLOUD_CHECK_FIRESTORE_INDEXES=yes, as the four indexes take
-     about 7 minutes to build (403 s, live on 2026-12-04). *)
+  (* The composite indexes the queries of [orders] need, created at the start,
+     in the check's database (deleted with it): opt-in,
+     GCLOUD_CHECK_FIRESTORE_INDEXES=yes, as the four indexes take about 7
+     minutes to build (403 s, live on 2026-12-04). *)
   let with_indexes =
     Sys.getenv_opt "GCLOUD_CHECK_FIRESTORE_INDEXES" = Some "yes"
 
@@ -180,11 +180,11 @@ module Make (R : RUNNER) = struct
       in
       R.return [ i1; i2; i3; i4 ]
 
-  (* Review 4, 2: inequality fields completing explicit orders: the
-     results of run_query, and the same through fold_query's pages, the
-     document cursors and limit_to_last. *)
+  (* Inequality fields completing explicit orders: the results of run_query, and
+     the same through fold_query's pages, the document cursors and
+     limit_to_last. *)
   let orders coll indexes =
-    pr "== orders completed with inequality fields (review 4, 2)";
+    pr "== orders completed with inequality fields";
     let t0 = R.now () in
     let* () =
       List.fold_left

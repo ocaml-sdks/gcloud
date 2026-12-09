@@ -1,10 +1,10 @@
 (* js_of_ocaml, live, with credentials: node checks/js/gzip.bc.js, with
    GCLOUD_CHECK_PROJECT set. A gzip-encoded object (Content-Encoding:
    gzip, as stored) is uploaded, then downloaded with openapi-lwt-js's
-   fetch, which decodes it while Content-Length is the stored size
-   (review-gen 1): the bytes must be the original ones. The bucket
-   (gcloud-ocaml-check-js-*, soft delete disabled) is deleted at the
-   end. *)
+   fetch, which decodes it while Content-Length is the stored size: the
+   bytes must be the original ones, not as many as the stored size. The
+   bucket (gcloud-ocaml-check-js-*, soft delete disabled) is deleted at
+   the end. *)
 
 module S = Gcloud_storage_v1
 

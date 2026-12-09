@@ -852,8 +852,8 @@ module Make (R : RUNNER) = struct
           ^ String.sub (G.Operation.name op) (i + 1) 4
       | None -> "?")
       (G.Operation.is_done op);
-    (* The result is google.storage.control.v2.Folder, named in full:
-       untyped (review-gen 10). *)
+    (* The result is google.storage.control.v2.Folder, named in full, not
+       the JSON API's Folder: untyped. *)
     let* (f : Jsont.json) = R.wait op in
     let name =
       match f with
@@ -1223,12 +1223,11 @@ module Make (R : RUNNER) = struct
      (a failure) and others' (printed: another run, the media checks). *)
   (* Reserved expansion ({+topic}): a topic ID with the characters Pub/Sub
      allows beyond [A-Za-z0-9-_.] (+, ~, %), its path written by
-     Gcloud_runtime.path_reserved (openapi-runtime's since f7cace6: + kept,
-     % as %25, as google-api-go-client does), as openapi-runtime wrote it
-     before (+ as %2B too: [only_slash]), and verbatim (python's uritemplate 4.2, for a value with a
-     valid %XX). Each topic is created, read back and deleted at the same
-     path; the name the server gives is shown after the prefix. Only the
-     first must be the ID asked for. *)
+     Gcloud_runtime.path_reserved (openapi-runtime's: + kept, % as %25, as
+     google-api-go-client does), with + as %2B too ([only_slash]), and verbatim
+     (python's uritemplate 4.2, for a value with a valid %XX). Each topic is
+     created, read back and deleted at the same path; the name the server gives
+     is shown after the prefix. Only the first must be the ID asked for. *)
   let only_slash s =
     String.concat ""
       (List.map
@@ -1288,7 +1287,7 @@ module Make (R : RUNNER) = struct
               R.return ())
         [
           ("Gcloud_runtime.path_reserved", "a", G.path_reserved);
-          ("only / kept (openapi-runtime before f7cace6)", "b", only_slash);
+          ("only / kept", "b", only_slash);
           ("verbatim", "c", Fun.id);
         ]
     in

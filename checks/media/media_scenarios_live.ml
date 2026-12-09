@@ -442,9 +442,9 @@ module Make (R : RUNNER) = struct
               (Buffer.contents b = String.sub plain 10 20);
             (* Interrupted and resumed: the resumption's Range is ignored
                too (200, the whole body decompressed), the bytes already
-               written skipped here. libcurl asking for compressed
-               downloads (openapi-gen e122b93, undone by 13a0598) got the
-               stored gzip bytes instead, the range applied to them. *)
+               written skipped here. A libcurl asking for compressed
+               downloads would get the stored gzip bytes instead, the range
+               applied to them. *)
             let big =
               String.concat ""
                 (List.init 8000 (fun i ->

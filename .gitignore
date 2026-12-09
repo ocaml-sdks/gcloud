@@ -2,8 +2,10 @@
 _build/
 _build_*/
 *.install
-# A checkout of openapi-gen for development (optional, see README.md)
+# Checkouts of openapi-gen and protojson-jsont for development (optional,
+# see dev/README.md)
 /vendor/openapi-gen
+/vendor/protojson-jsont
 # perf recordings
 perf.data*
 # dev/subset-check.sh results

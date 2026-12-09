@@ -2,7 +2,8 @@
 
 Prepared on branch `release-prep` (2026-12-03), since merged: all the
 work below is on `main`, pushed, with CI passing on GitHub; no version
-is tagged or published. The release waits for openapi-gen's own 0.1.0.
+is tagged or published. The release waits for openapi-gen's own 0.1.0
+and for protojson-jsont's first release.
 The GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
 2026-12-03; the old URL redirects): the opam files
 (`dune-project`'s `source`), the README and the guides' links name it.
@@ -75,17 +76,20 @@ The GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    Not checked: for `spec-update.yml`, "Allow GitHub Actions to create
    and approve pull requests" (Settings, Actions); `live.yml` has never
    run (it needs the Workload Identity Federation setup).
-2. Release **openapi-gen** first, to opam-repository (its own procedure:
-   tag, `dune-release` or `opam publish`). Until it is there, gcloud can
-   only be pinned (as now), and opam-repository refuses `pin-depends`.
-3. When it is: remove the pins and require its version:
-   - delete `*.opam.template`, set `(openapi-runtime (>= V))` and the like
-     in `dune-project` (`dune build` regenerates the opam files);
-   - change the `opam pin add ... openapi-gen` steps of
-     `.github/workflows/*.yml` and the "openapi-gen" section of
-     `dev/README.md` (keep `vendor/openapi-gen` as the development
-     checkout; `vendor/OPENAPI_GEN_VERSION` and `dev/openapi-gen-pin.sh`
-     then only serve that checkout, or go).
+2. Release **openapi-gen** and **protojson-jsont** first, to
+   opam-repository (their own procedures: tag, `dune-release` or `opam
+   publish`). Until they are there, gcloud can only be pinned (as now),
+   and opam-repository refuses `pin-depends`.
+3. When they are: remove the pins and require their versions:
+   - delete `*.opam.template`, set `(openapi-runtime (>= V))`,
+     `(protojson-jsont (>= W))` and the like in `dune-project` (`dune
+     build` regenerates the opam files);
+   - change the `opam pin add ... openapi-gen` and `opam pin add ...
+     protojson-jsont` steps of `.github/workflows/*.yml` and the
+     "openapi-gen and protojson-jsont" section of `dev/README.md` (keep
+     `vendor/openapi-gen` and `vendor/protojson-jsont` as the development
+     checkouts; `vendor/*_VERSION`, `dev/openapi-gen-pin.sh` and
+     `dev/protojson-jsont-pin.sh` then only serve them, or go).
 4. Set the date of `## 0.1.0` in `CHANGES.md`, commit, tag and push the tag:
 
    ```sh
@@ -97,14 +101,15 @@ The GitHub repository is `github.com/ocaml-sdks/gcloud` (transferred on
    `opam publish` with the tag's archive), all packages at once, one
    version: 19 packages (34 until the packaging decision of 2026-12-05).
 
-While openapi-gen is not released, the release is pin-only: steps 1 and
-4, and the README's `opam pin add -n git+https://github.com/ocaml-sdks/gcloud.git`
-(which pins openapi-gen through `pin-depends`).
+While openapi-gen and protojson-jsont are not released, the release is
+pin-only: steps 1 and 4, and the README's `opam pin add -n
+git+https://github.com/ocaml-sdks/gcloud.git` (which pins them through
+`pin-depends`).
 
 ## Which packages could go to opam-repository
 
-None before openapi-gen: every package depends on `openapi-runtime`
-(through `gcloud`). After it:
+None before openapi-gen and protojson-jsont: every package depends on
+`openapi-runtime` and `protojson-jsont` (through `gcloud`). After them:
 
 - all 19 (since 2026-12-05, decision 3): `gcloud`, `gcloud-lwt`,
   `gcloud-eio`, `gcloud-async`, `gcloud-auth-service-account`,

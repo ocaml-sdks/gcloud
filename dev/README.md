@@ -12,31 +12,41 @@ Sheets, Drive: the consent flow, delegation, batch requests' design),
 sketch), `subset.md` (generating the methods a project calls: selection,
 pruned documents, one module); sizes: `size.md`); releasing in [RELEASE.md](RELEASE.md).
 
-## openapi-gen
+## openapi-gen and protojson-jsont
 
 The generator library, the runtime and the runners are
-[openapi-gen](https://github.com/ocaml-sdks/openapi-gen), not released.
-`vendor/OPENAPI_GEN_VERSION` is the commit this repository is tested
-with, and the one place it is written: the opam files pin it
-(`pin-depends`, from the `*.opam.template` files) and CI reads it.
-`dev/openapi-gen-pin.sh [REV]` moves the pin: it records the commit,
-rewrites the templates and regenerates and lints the opam files.
+[openapi-gen](https://github.com/ocaml-sdks/openapi-gen), and proto3's
+JSON codecs (`Gcloud_runtime`'s timestamps, durations, field masks,
+64-bit integers, bytes and doubles)
+[protojson-jsont](https://github.com/ocaml-sdks/protojson-jsont); neither
+is released. `vendor/OPENAPI_GEN_VERSION` and
+`vendor/PROTOJSON_JSONT_VERSION` are the commits this repository is
+tested with, and the one place each is written: the opam files pin them
+(`pin-depends`, from the `*.opam.template` files) and CI reads them.
+`dev/openapi-gen-pin.sh [REV]` and `dev/protojson-jsont-pin.sh [REV]` move
+a pin: they record the commit, rewrite the templates (both pins) and
+regenerate and lint the opam files.
 
-Either pin it in the switch:
+Either pin them in the switch:
 
 ```sh
 opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)
+opam pin add -n git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)
 opam install --deps-only --with-test ./*.opam
 ```
 
-or, to work on both, put a checkout of it at `vendor/openapi-gen`
-(git-ignored; dune builds it as a vendored directory, only what is used),
-e.g. a symbolic link to a sibling checkout at that commit:
+or, to work on them too, put checkouts at `vendor/openapi-gen` and
+`vendor/protojson-jsont` (git-ignored; dune builds them as vendored
+directories, only what is used), e.g. symbolic links to sibling
+checkouts at those commits:
 
 ```sh
 git clone https://github.com/ocaml-sdks/openapi-gen.git ../openapi-gen
 git -C ../openapi-gen checkout --detach $(cat vendor/OPENAPI_GEN_VERSION)
 ln -s ../../openapi-gen vendor/openapi-gen
+git clone https://github.com/ocaml-sdks/protojson-jsont.git ../protojson-jsont
+git -C ../protojson-jsont checkout --detach $(cat vendor/PROTOJSON_JSONT_VERSION)
+ln -s ../../protojson-jsont vendor/protojson-jsont
 ```
 
 ## Layout
@@ -130,7 +140,8 @@ ln -s ../../openapi-gen vendor/openapi-gen
   `whole-apis`, large APIs that are not packaged, fetched,
   generated whole and compiled: CI's `whole-apis` job),
   `subset-check.sh` (subsets of the packaged APIs and of those of
-  `whole-apis` against their whole bindings), `openapi-gen-pin.sh`.
+  `whole-apis` against their whole bindings), `openapi-gen-pin.sh`,
+  `protojson-jsont-pin.sh`.
 
 ## Building and testing
 

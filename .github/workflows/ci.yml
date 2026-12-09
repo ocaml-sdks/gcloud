@@ -30,10 +30,13 @@ jobs:
         with:
           ocaml-compiler: ${{ matrix.ocaml-compiler }}
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
-      # openapi-gen (the generator library, the runtime and the runners):
-      # not released yet. Pinned to the commit of vendor/OPENAPI_GEN_VERSION
-      # (also the opam files' pin-depends, dev/openapi-gen-pin.sh).
+      # openapi-gen (the generator library, the runtime and the runners) and
+      # protojson-jsont (proto3's JSON codecs): not released yet. Pinned to
+      # the commits of vendor/OPENAPI_GEN_VERSION and
+      # vendor/PROTOJSON_JSONT_VERSION (also the opam files' pin-depends,
+      # dev/openapi-gen-pin.sh).
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam install --deps-only --with-test ./*.opam
       # Not dependencies of any package: gen/gen-api.sh formats its output;
       # logs builds gcloud-services.logging-logs (a depopt); the checks and
@@ -65,13 +68,15 @@ jobs:
               --methods "gen/methods/$api" --prune "$RUNNER_TEMP/$api.json" "gen/spec/$api.json"
             cmp "$RUNNER_TEMP/$api.json" "gen/spec/$api.json"
           done
-      # The API documentation, with no odoc warning. With openapi-gen as a
-      # vendored checkout (at the same commit): references to Openapi_runtime
-      # do not resolve against the installed package, which has no odoc
-      # files (7 warnings).
+      # The API documentation, with no odoc warning. With openapi-gen and
+      # protojson-jsont as vendored checkouts (at the same commits):
+      # references to Openapi_runtime and Protojson_jsont do not resolve
+      # against the installed packages, which have no odoc files.
       - run: |
           git clone -q https://github.com/ocaml-sdks/openapi-gen.git vendor/openapi-gen
           git -C vendor/openapi-gen checkout -q --detach "$(cat vendor/OPENAPI_GEN_VERSION)"
+          git clone -q https://github.com/ocaml-sdks/protojson-jsont.git vendor/protojson-jsont
+          git -C vendor/protojson-jsont checkout -q --detach "$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam install odoc
       - run: |
           set -o pipefail
@@ -80,11 +85,11 @@ jobs:
       # The documentation site (GitHub Pages, deployed by the pages job on
       # pushes to main): odoc's pages, opening on the gcloud package's page,
       # which lists the guides and the other packages; with openapi-runtime's
-      # pages (vendored, at the pinned commit), which gcloud's link to and
-      # @doc does not build.
+      # and protojson-jsont's pages (vendored, at the pinned commits), which
+      # gcloud's link to and @doc does not build.
       - if: matrix.ocaml-compiler == '5.4'
         run: |
-          opam exec -- dune build _build/default/_doc/_html/openapi-runtime/index.html _build/default/_doc/_html/openapi-runtime/Openapi_runtime/index.html _build/default/_doc/_html/openapi-runtime/Openapi_runner/index.html
+          opam exec -- dune build _build/default/_doc/_html/openapi-runtime/index.html _build/default/_doc/_html/openapi-runtime/Openapi_runtime/index.html _build/default/_doc/_html/openapi-runtime/Openapi_runner/index.html _build/default/_doc/_html/protojson-jsont/index.html _build/default/_doc/_html/protojson-jsont/Protojson_jsont/index.html
           cp -r _build/default/_doc/_html site
           chmod -R u+w site
           printf '%s\n' '<!DOCTYPE html>' '<meta charset="utf-8">' '<title>gcloud</title>' '<meta http-equiv="refresh" content="0; url=gcloud/index.html">' '<a href="gcloud/index.html">gcloud</a>' > site/index.html
@@ -122,6 +127,7 @@ jobs:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam install --with-test ./*.opam
       - run: opam install openapi-lwt-curl logs
       # Outside the checkout, opam does not find setup-ocaml's local
@@ -173,6 +179,7 @@ jobs:
         with:
           ocaml-compiler: "5.4"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam install --deps-only ./gcloud.opam ./gcloud-gen.opam
       - run: opam exec -- ./dev/whole-apis.sh "$RUNNER_TEMP/whole"
 
@@ -206,6 +213,7 @@ jobs:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam pin add -yn .
       - run: opam install --with-test ${{ matrix.package }}
 
@@ -221,6 +229,7 @@ jobs:
           ocaml-compiler: "4.14"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam install logs
       - run: opam install --with-test $(for p in $OCAML_414; do printf './%s.opam ' "$p"; done) ./gcloud-api-*.opam
 
@@ -244,6 +253,7 @@ jobs:
           ocaml-compiler: ${{ matrix.ocaml-compiler }}
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       # 4.14: its packages; 5.1: all.
       - run: |
           if [ "${{ matrix.ocaml-compiler }}" = 4.14 ]; then
@@ -271,6 +281,7 @@ jobs:
         with:
           ocaml-compiler: ${{ matrix.ocaml-compiler }}
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam install --deps-only ./gcloud.opam ./gcloud-lwt.opam ./gcloud-api-storage.opam
       - run: opam install openapi-lwt-js
       - run: opam exec -- dune build -p gcloud,gcloud-lwt,gcloud-api-storage ./checks/js/smoke.bc.js

@@ -6,4 +6,10 @@
 (library
  (name gcloud_runtime)
  (public_name gcloud.runtime)
- (libraries openapi-runtime openapi-runtime.runner jsont jsont.bytesrw ptime))
+ (libraries
+  openapi-runtime
+  openapi-runtime.runner
+  protojson-jsont
+  jsont
+  jsont.bytesrw
+  ptime))

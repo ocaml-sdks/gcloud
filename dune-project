@@ -10,17 +10,18 @@
 ; As openapi-gen's: the runtime and credentials in one package, a package
 ; per runner, and what needs more dependencies apart; one package per API
 ; a service layer uses (generated, below: gen/apis), the others generated
-; by users with gcloud-gen. The openapi-* packages are not released: their
-; commit is vendor/OPENAPI_GEN_VERSION, pinned by the opam files' templates
-; (dev/openapi-gen-pin.sh). Tests are in the most downstream package they
-; link.
+; by users with gcloud-gen. The openapi-* packages and protojson-jsont are
+; not released: their commits are vendor/OPENAPI_GEN_VERSION and
+; vendor/PROTOJSON_JSONT_VERSION, pinned by the opam files' templates
+; (dev/openapi-gen-pin.sh, dev/protojson-jsont-pin.sh). Tests are in the most
+; downstream package they link.
 
 (package
  (name gcloud)
  (synopsis "Google Cloud APIs from OCaml: runtime, credentials, media")
  (description "Gcloud_runtime (what generated code calls: Google's errors and their details, pages, long-running operations, endpoints), Gcloud_auth (application default credentials, over any runner), Gcloud_oauth (Google's endpoints and checks for openapi-oauth2's consent flow) and Gcloud_media (uploads and downloads). The APIs are generated in a project by gcloud-gen, the methods it calls (the eight the service layers use are also the gcloud-api-* packages); run their operations with gcloud-lwt, gcloud-eio or gcloud-async.")
  (depends (ocaml (>= 4.14)) dune (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0))
-  (ptime (>= 1.1.0)) openapi-runtime openapi-oauth2))
+  (ptime (>= 1.1.0)) openapi-runtime openapi-oauth2 protojson-jsont))
 
 (package
  (name gcloud-lwt)

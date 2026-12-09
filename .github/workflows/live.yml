@@ -49,6 +49,7 @@ jobs:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam install --deps-only --with-test ./*.opam
       - run: opam install openapi-lwt-curl openapi-lwt-js logs async
       - run: opam exec -- dune build ./checks

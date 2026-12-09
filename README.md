@@ -29,6 +29,7 @@ server-sent events in the Vertex AI layer only);
 the metadata server, workload identity federation and domain-wide
 delegation are tested offline only; no mTLS endpoints. The generator,
 runtime and runners are [openapi-gen](https://github.com/ocaml-sdks/openapi-gen),
+and proto3's JSON codecs [protojson-jsont](https://github.com/ocaml-sdks/protojson-jsont),
 not released yet either.
 
 ## Install
@@ -42,8 +43,8 @@ For an API that is not packaged, install `gcloud-gen` and generate the
 methods you call in your project ([Generating the APIs you
 use](doc/generating.md)): a methods file, the pruned Discovery document
 `gcloud-gen --fetch API VERSION --methods FILE` writes, and a dune rule.
-The opam files pin the `openapi-*` packages to the commit this repository
-is tested with. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
+The opam files pin the `openapi-*` packages and `protojson-jsont` to the
+commits this repository is tested with. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, `gcloud-gen`,
 `gcloud-services`, `gcloud-services-lwt` and the `gcloud-api-*` packages; OCaml 5.1 or later
 for `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and

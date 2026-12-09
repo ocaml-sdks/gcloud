@@ -16,6 +16,7 @@ depends: [
   "ptime" {>= "1.1.0"}
   "openapi-runtime"
   "openapi-oauth2"
+  "protojson-jsont"
   "odoc" {with-doc}
 ]
 build: [
@@ -37,4 +38,5 @@ x-maintenance-intent: ["(latest)"]
 pin-depends: [
   ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#5e18ae15860748612ef565f1672657ccf069458f"]
   ["openapi-oauth2.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#5e18ae15860748612ef565f1672657ccf069458f"]
+  ["protojson-jsont.dev" "git+https://github.com/ocaml-sdks/protojson-jsont.git#651f5118bd219d079acfde82cfac331ab377200f"]
 ]

@@ -42,6 +42,21 @@ Then, here:
 - `Gcloud_runtime`'s pages show text inherited from `Openapi_runtime`
   whose examples name other APIs: to be reworded upstream.
 
+## Later
+
+- gRPC and protobuf: what Google offers only over gRPC is out of reach
+  ([Limits](doc/limits.md)): BigQuery Storage reads and writes, Pub/Sub's
+  `StreamingPull`, Cloud Logging's tail, Firestore's listeners, Speech
+  streaming, Bigtable's data API, Spanner sessions at scale. It takes
+  protobuf code generated from `googleapis/googleapis`, a gRPC transport
+  over HTTP/2 for each of Lwt, Eio and Async, with credentials, deadlines,
+  retries and streams in both directions, and service layers over the
+  streams (a streaming subscriber for Pub/Sub, a BigQuery Storage reader,
+  Firestore listeners). First step: which HTTP/2 and gRPC libraries are
+  usable with each concurrency library, and what a minimal
+  `StreamingPull` takes. The protos are read only to make
+  `gen/annotations`; nothing needs protobuf at build or run time.
+
 ## Not verified
 
 - Domain-wide delegation: tested against a fake only (it needs a

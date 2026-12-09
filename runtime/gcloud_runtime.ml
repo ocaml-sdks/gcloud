@@ -1543,10 +1543,34 @@ module Helpers (R : RUNNER) = struct
 
   let cancel client op = cancel_with client op
 
+  module P = Openapi_runner.Poll.Make (struct
+    type 'a t = 'a R.io
+
+    let return = R.return
+    let bind = R.bind
+    let fail = R.fail
+    let catch = R.catch
+  end)
+
+  (* The floor of a blocking poll's timeout, cut to the time left. *)
+  let min_timeout = 0.1
+
+  (* Openapi_runner's poll loop: the operation in hand first (no request if
+     it is done), then a poll after each of [backoff]'s delays, or at once
+     for a blocking poll. A poll's request has the client's retry policy,
+     and its timeout (a blocking poll's: [poll_timeout]), except a blocking
+     poll that would outlast the deadline: one attempt, without retry, its
+     timeout cut to the time left (at least [min_timeout]), whose failure
+     once the deadline has passed is a timeout. *)
   let wait ?(deadline = 3600.) ?(backoff = Operation.default_backoff)
       ?(cancel_on_timeout = false) client op =
     let start = R.now client in
-    let timed_out op =
+    let blocking = Operation.blocking op in
+    (* The operation as last polled: what the next poll asks about, and
+       what a timeout cancels. *)
+    let last = ref op in
+    let timed_out () =
+      let op = !last in
       let* () =
         if cancel_on_timeout && Operation.cancel op <> None then
           R.catch
@@ -1561,46 +1585,39 @@ module Helpers (R : RUNNER) = struct
            (Operation_timeout
               { name = Operation.name op; waited = R.now client -. start }))
     in
-    let rec loop op attempt =
-      match Operation.result op with
-      | Some (Ok v) -> R.return v
-      | Some (Stdlib.Error e) -> R.fail (Error e)
-      | None -> (
-          (* A blocking poll is sent again at once. *)
-          let backoff =
-            if Operation.blocking op then Openapi_runner.Poll.no_delay
-            else backoff
-          in
-          match
-            Openapi_runner.Poll.next ~deadline backoff ~started:start
-              ~now:(R.now client) ~attempt
-          with
-          | `Timeout _ -> timed_out op
-          | `Sleep d ->
-              let* () = R.sleep client d in
-              let left = deadline -. (R.now client -. start) in
-              if Operation.blocking op && left < poll_timeout then
-                (* A blocking poll would outlast the deadline: one attempt,
-                 cut at the deadline. *)
-                let* r =
-                  R.catch
-                    (fun () ->
-                      R.bind
-                        (poll_with ~timeout:(Float.max 0.1 left)
-                           ~retry:Openapi_runner.Retry.none client op)
-                        (fun op -> R.return (Ok op)))
-                    (fun e -> R.return (Stdlib.Error e))
-                in
-                match r with
-                | Ok op -> loop op (attempt + 1)
-                | Stdlib.Error _ when R.now client -. start >= deadline ->
-                    timed_out op
-                | Stdlib.Error e -> R.fail e
-              else
-                let* op = poll client op in
-                loop op (attempt + 1))
+    let send ~timeout ~retry:_ =
+      let cut = timeout poll_timeout in
+      if blocking && cut < poll_timeout then
+        R.catch
+          (fun () ->
+            poll_with ~timeout:cut ~retry:Openapi_runner.Retry.none client !last)
+          (fun e ->
+            let waited = R.now client -. start in
+            if waited >= deadline then
+              R.fail
+                (Openapi_runner.Error
+                   (Poll_timeout { path = Operation.name !last; waited }))
+            else R.fail e)
+      else poll client !last
     in
-    loop op 1
+    let ready op =
+      last := op;
+      Operation.result op
+    in
+    let* r =
+      R.catch
+        (fun () ->
+          P.poll ~sleep:(R.sleep client)
+            ~now:(fun () -> R.now client)
+            ~deadline ~min_timeout
+            ~backoff:
+              (if blocking then Openapi_runner.Poll.no_delay else backoff)
+            ~first:op ~path:(Operation.name op) ~send ready)
+        (function
+          | Openapi_runner.Error (Poll_timeout _) -> timed_out ()
+          | e -> R.fail e)
+    in
+    match r with Ok v -> R.return v | Stdlib.Error e -> R.fail (Error e)
 end
 
 (* Openapi_runner's names, as Openapi_runtime gave them before the split

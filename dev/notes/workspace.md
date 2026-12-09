@@ -499,3 +499,19 @@ refuses), and the flow with Google's client against a simulated
 browser. The live check (`checks/workspace/live_lwt.ml`) prints the
 same lines; the owner ran it with these packages on 2026-12-09 (a new
 consent, `GCLOUD_CHECK_WORKSPACE_WRITE=1`): all passed.
+
+Upstream then answered the requests of this switch (openapi-gen
+`c03df26`), and gcloud dropped its workarounds: `Gcloud_oauth.client`
+keeps no copy of the secret (`Openapi_oauth2.client_secret`), only the
+project and the clock, which `client_of_string ?now` sets for the flows
+(`Openapi_oauth2.client ?now`) and for `grant` (whose `?now` went);
+the runners' `.mli` name `Openapi_oauth2.S`, so `Token_runner` and
+`Oauth_lock` left them; `Gcloud_oauth.error` takes the endpoint from
+`Failed` (its `?url` went); `Gcloud_auth_consent.open_browser` passes
+`~allowed:[authorization_endpoint]` (the bare endpoint, or one with a
+fragment, now opens; another site, a longer path, `file:` are still
+refused); `start`'s refusals (a parameter given twice, a scope empty or
+with a space) are tested in `test/consent`; a 2xx that does not decode
+has no body upstream, and the leak tests stay. The comments of
+`Openapi_oauth2.S` refer to `Openapi_oauth2`'s values unqualified, which
+odoc does not resolve where gcloud's runners include `S` (`TODO.md`).

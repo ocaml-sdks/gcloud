@@ -228,14 +228,16 @@ and the `login_hint`); `Gcloud_lwt.Oauth.exchange` exchanges the code,
 once (a code works once: the request is not retried), through
 `Gcloud_lwt.http`'s client, with its log and timeouts; and
 `Gcloud_oauth.grant` makes the token user credentials, the refresh token
-required. `Gcloud_lwt.Oauth` is `Openapi_oauth2.Make
-(Gcloud_lwt.Token_runner) (Gcloud_lwt.Oauth_lock)`, as a GitHub program
-makes its own with `Github_lwt.Runner`. `Gcloud_oauth.error` makes
-`openapi-oauth2`'s errors gcloud's.
+required. `Gcloud_lwt.Oauth` is `Openapi_oauth2.Make` over
+`Gcloud_lwt.http`'s client (an `Openapi_oauth2.S`), as a GitHub program
+makes its own with `Github_lwt.Runner`. Its flows read the clock of the
+client (`Gcloud_oauth.client_of_string ?now`, the system's by default),
+as `Gcloud_oauth.grant` does. `Gcloud_oauth.error` makes
+`openapi-oauth2`'s errors gcloud's, with the endpoint that answered.
 
 The authorization URL is given to `~show`: printed here; opening a browser
 is the program's choice (`Gcloud_auth_consent.open_browser url`, with
-`xdg-open` or `open`, for Google's authorization URLs only). The listener
+`xdg-open` or `open`, for Google's authorization page only). The listener
 accepts connections from loopback addresses only, answers each request
 with a fixed page, ignores other paths and hosts, and gives up after 5
 minutes (`~timeout`); closing it from another thread

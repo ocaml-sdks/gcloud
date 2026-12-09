@@ -28,26 +28,11 @@ To propose to openapi-gen, one at a time, in this order:
 Also discussed there: a word list or an `x-ocaml-name` extension for
 names.
 
-To ask of `openapi-oauth2`, for the consent flow (each one a workaround
-here):
-
-- the client secret readable from an `Openapi_oauth2.client`
-  (`Gcloud_oauth.client` keeps a copy, for the `authorized_user` file);
-- a named signature for `Openapi_oauth2.Make`'s result (the runners'
-  `.mli` say `module type of Openapi_oauth2.Make (Token_runner)
-  (Oauth_lock)`, so `Oauth_lock` is public);
-- the clock from the runner rather than the system's by default
-  (`?now`: the tests pass their clock to each exchange);
-- the endpoint in `Failed` errors (`Gcloud_oauth.error ?url` assumes the
-  token endpoint);
-- `Openapi_oauth2_loopback.open_browser` limited to an authorization
-  endpoint's URLs (`Gcloud_auth_consent.open_browser` checks Google's
-  first);
-- `Openapi_oauth2.start` refusing an empty scope (Google refuses the
-  authorization) and a parameter given twice in `~params`;
-- a token answer whose `expires_in` does not decode: an `Unexpected`
-  error whose body holds the tokens (`Gcloud_oauth.error` keeps only
-  the status and reason of a 2xx).
+To ask of `openapi-oauth2`: the references in the comments of
+`Openapi_oauth2.S` qualified (`{!Openapi_oauth2.code_scope}`,
+`user_code`, `verification_uri`, `constructor-Invalid`,
+`runner_error`), so that odoc resolves them where a runner's interface
+names `S`: `dune build @doc` warns on the runners' `Oauth`.
 
 The device flow for Google: a client of type "TVs and Limited Input
 devices" (another file than the Desktop app's), Google's device

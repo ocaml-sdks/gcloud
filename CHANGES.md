@@ -188,13 +188,15 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   `openapi-oauth2` (the web flow with PKCE) and
   `openapi-oauth2-loopback` (the listener on 127.0.0.1, which began as
   gcloud's own): `Gcloud_oauth` (`gcloud.oauth`: the client file read as
-  untrusted, Google's endpoints, `params` with `access_type=offline`,
-  `grant` with the refresh token required, the errors as gcloud's), the
-  runners' `Oauth` (`Openapi_oauth2.Make` over their token client,
-  `Token_runner`: the code exchanged once, through `http`'s log and
-  timeouts), `Auth.of_grant`, and `gcloud-auth-consent` (native: the
-  `authorized_user` file saved with mode 0600, `open_browser` for
-  Google's authorization URLs only); who consented (the ID token's claims
+  untrusted, with the clock of the flows, `?now`; Google's endpoints,
+  `params` with `access_type=offline`, `grant` with the refresh token
+  required, the errors as gcloud's, with the endpoint that answered),
+  the runners' `Oauth`, an `Openapi_oauth2.S` (`Openapi_oauth2.Make`
+  over their token client, `Gcloud_oauth.Token_runner`: the code
+  exchanged once, through `http`'s log and timeouts), `Auth.of_grant`,
+  and `gcloud-auth-consent` (native: the `authorized_user` file saved
+  with mode 0600, `open_browser` for Google's authorization page only);
+  who consented (the ID token's claims
   with `openid email`) checked against the `login_hint`
   (`Gcloud_oauth.check_login_hint`); the secrets in no error, printer or
   log event (but `tls.tracing` at `Debug` with Eio, as for every token).

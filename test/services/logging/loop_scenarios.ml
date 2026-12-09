@@ -1,15 +1,18 @@
-(* Gcloud_logging_logs.reporter over a writer, Logs at Debug: the writer's own
-   requests must not feed it. Four ways they could: the transport's debug
-   messages (an IO logging every line); a client's log function forwarding its
-   events to Logs; an on_error logging each failed write; an on_error logging
-   the entries dropped after close (synchronously, through add). Each scenario
-   logs one message: one request is expected, with no token in its entries.
-   Bounded whatever the writer does (a loop must fail fast and cheaply): a fake
-   of its own per scenario, which the test watches for at most 1.5 s and stops
-   watching after 5 requests; entries cut to 100 bytes before the writer sees
-   them (a request's text logged inside the next request grows at each round
-   otherwise); a writer of 4 KiB that drops; on_error logging at most 10 times.
-   The program exits with 1 if a scenario went past what is expected. *)
+(* Gcloud_logging_logs.reporter over a writer, Logs at Debug: the writer's
+   own requests must not feed it. Four ways they could: the transport's
+   debug messages (an IO logging every line); a client's log function
+   forwarding its events to Logs; an on_error logging each failed write;
+   an on_error logging the entries dropped after close (synchronously,
+   through add). Each scenario logs one message: one request is expected,
+   with no token in its entries.
+
+   Bounded whatever the writer does (a loop must fail fast and cheaply):
+   a fake of its own per scenario, which the test watches for at most
+   1.5 s and stops watching after 5 requests; entries cut to 100 bytes
+   before the writer sees them (a request's text logged inside the next
+   request grows at each round otherwise); a writer of 4 KiB that drops;
+   on_error logging at most 10 times. The program exits with 1 if a
+   scenario went past what is expected. *)
 
 module L = Gcloud_logging
 module LL = Gcloud_logging_logs

@@ -98,8 +98,7 @@ module Make (R : RUNNER) = struct
     let posts = Fs.subcollection alice "posts" in
     pr "%s | %s | %s" (Fs.doc_name alice) (Fs.collection_path posts)
       (Fs.doc_path (Fs.doc posts "p1"));
-    (* Review 4, 3: project ids checked, and encoded in the paths the layer
-       writes. *)
+    (* Project ids checked, and encoded in the paths the layer writes. *)
     List.iter
       (fun p ->
         pr "project %S: %s" p
@@ -670,7 +669,7 @@ module Make (R : RUNNER) = struct
     pr "avg of an absent field: %s" (fields a);
     let* n = R.count ~up_to:3L c q in
     pr "count up to 3: %Ld" n;
-    pr "== orders completed with inequality fields (review 4, 2)";
+    pr "== orders completed with inequality fields";
     let ord = Fs.collection db "ordered" in
     let* () =
       List.fold_left
@@ -744,8 +743,8 @@ module Make (R : RUNNER) = struct
     Fake.fault fake "runQuery"
       (Error_after_first (Fake.error_json 409 "Aborted mid-stream." "ABORTED"));
     let* () = run "an error after the first result" q in
-    (* Review 4, 4: the generated operation fails too; and an error the
-       layer cannot read strictly is still an error. *)
+    (* The generated operation fails too; and an error the layer cannot read
+       strictly is still an error. *)
     Fake.fault fake "runQuery"
       (Error_after_first (Fake.error_json 409 "Aborted mid-stream." "ABORTED"));
     let* r =
@@ -832,8 +831,8 @@ module Make (R : RUNNER) = struct
                   Printf.sprintf "%d %s" e.code
                     (Option.value ~default:"-" e.status))
             rs));
-    (* Review 4, 5: an answer without one status and one result per write
-       is not read as successes. *)
+    (* An answer without one status and one result per write is not read as
+       successes. *)
     let* () =
       iter
         (fun (what, body) ->
@@ -1018,7 +1017,7 @@ module Make (R : RUNNER) = struct
     let* d = R.get c b in
     pr "Tx.delete: %s" (show d);
     print_log fake;
-    (* Review 4, 6: a handle used once its transaction has ended. *)
+    (* A handle used once its transaction has ended. *)
     let late = Fs.doc users "late" in
     let* tx = R.run_transaction c db (fun tx -> R.return tx) in
     let* w =

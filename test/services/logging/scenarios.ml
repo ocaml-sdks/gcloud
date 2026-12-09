@@ -128,9 +128,8 @@ module Make (R : RUNNER) = struct
     (* Entries get an insert id and a timestamp: batches are retried. *)
     R.return ()
 
-  (* Review 2, finding 5: flush returns once what was written before the
-     call is sent, while another fibre keeps adding (every 5 ms, 200 at
-     most; each request takes 20 ms). *)
+  (* Flush returns once what was written before the call is sent, while another
+     fibre keeps adding (every 5 ms, 200 at most; each request takes 20 ms). *)
   let flush_busy server lg =
     pr "== %s: flush while another fibre adds" R.name;
     Fake_api.set_handler server (fun _ ->
@@ -161,11 +160,11 @@ module Make (R : RUNNER) = struct
     Fake_api.clear server;
     R.return ()
 
-  (* Review 2, nit: failures never reach the code logging, even once the
-     writer's switch has finished (Eio's fork raises then). With Lwt and
-     Async there is no switch to finish: the writer still runs, and is
-     closed here, so that its entry is sent now rather than by its timer a
-     second later, during another scenario. *)
+  (* Failures never reach the code logging, even once the writer's switch has
+     finished (Eio's fork raises then). With Lwt and Async there is no switch to
+     finish: the writer still runs, and is closed here, so that its entry is
+     sent now rather than by its timer a second later, during another
+     scenario. *)
   let after_switch server lg =
     pr "== %s: add once the writer's switch has finished" R.name;
     Fake_api.set_handler server (fun _ -> ok);
@@ -254,8 +253,8 @@ module Make (R : RUNNER) = struct
     R.return ()
 
   let reading server lg =
-    (* Review 2, nit: a filter is one group whatever it holds, so that
-       ~since and ~until bound it. *)
+    (* A filter is one group whatever it holds, so that ~since and ~until bound
+       it. *)
     pr "== %s: filters with ~since" R.name;
     let since = Ptime.v (20000, 0L) in
     List.iter

@@ -129,7 +129,7 @@ let () =
          [compute]\n\
          zone = z\n" );
       ("/c/configurations/config_default", "[compute]\nproject = not-core\n");
-      (* Not a section header: still [core] (review-auth 12). *)
+      (* Not a section header: still [core]. *)
       ("/c/configurations/config_odd", "[core]\n[not a header\nproject = odd\n");
     ]
   in

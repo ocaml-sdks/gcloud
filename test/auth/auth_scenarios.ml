@@ -496,7 +496,7 @@ module Make (R : RUNNER) = struct
           token_json "user-new"));
     let* rs = calls () in
     summary rs;
-    print_endline "no token, the refresh failing (review-auth 2):";
+    print_endline "no token, the refresh failing:";
     let c = creds (Auth.authorized_user (http ()) user) in
     handle (fun r ->
         if String.starts_with ~prefix:"/api" r.target then
@@ -514,7 +514,7 @@ module Make (R : RUNNER) = struct
   let cache () =
     print_endline "== token cache";
     clock := t0;
-    print_endline "-- invalidated during a failing refresh (review-auth 6)";
+    print_endline "-- invalidated during a failing refresh";
     let c = ref None and n = ref 0 in
     let provider () =
       incr n;
@@ -531,7 +531,7 @@ module Make (R : RUNNER) = struct
     clock := t0 +. 3600. -. 200.;
     let* () = get "within the margin, refresh failing" c in
     clock := t0;
-    print_endline "-- odd expires_in (review-auth 7)";
+    print_endline "-- odd expires_in";
     let odd v =
       handle (fun _ ->
           F.json (Printf.sprintf {|{"access_token":"odd","expires_in":%s}|} v));
@@ -891,7 +891,7 @@ module Make (R : RUNNER) = struct
               target))
     in
     Printf.printf "  requests: %d\n" (count ());
-    print_endline "-- the source token refused (review-auth 12)";
+    print_endline "-- the source token refused";
     handle (fun r ->
         if F.header r "authorization" = Some "Bearer source-1" then
           F.json ~status:401 {|{"error":{"code":401,"message":"expired"}}|}
@@ -1365,10 +1365,10 @@ module Make (R : RUNNER) = struct
       (F.requests (srv ()));
     F.clear (srv ())
 
-  (* An impersonated_service_account file's scopes against the caller's
-     (review 3, 6: as google-auth 2.62.0, load_credentials_from_file's
-     scopes first, default's the file's first); ~subject without ~scopes
-     or with an empty one (review 3, 7). *)
+  (* An impersonated_service_account file's scopes against the caller's (as
+     google-auth 2.62.0, load_credentials_from_file's scopes first,
+     default's the file's first); ~subject without ~scopes or with an empty
+     one, refused before any request. *)
   let scopes_and_subjects () =
     print_endline "== scopes of an impersonated file; ~subject and ~scopes";
     clock := t0;
@@ -1683,7 +1683,7 @@ module Make (R : RUNNER) = struct
           || r.target = "/"
         then metadata_handler next r
         else iam_handler r);
-    print_endline "-- the project id not found at first (review-auth 12)";
+    print_endline "-- the project id not found at first";
     let fail = ref true in
     handle (fun r ->
         if r.target = "/computeMetadata/v1/project/project-id" && !fail then (
@@ -1722,8 +1722,8 @@ module Make (R : RUNNER) = struct
     F.clear (srv ());
     return ()
 
-  (* Federation files naming other hosts than Google's (review-auth 1):
-     refused when loaded, before any request. *)
+  (* Federation files naming other hosts than Google's: refused when loaded,
+     before any request. *)
   let untrusted () =
     print_endline "== untrusted files";
     clock := t0;
@@ -1904,7 +1904,7 @@ module Make (R : RUNNER) = struct
     Printf.printf "  requests: %d\n" (count ());
     return ()
 
-  (* URLs are sent as given, a final / included (review-auth 5). *)
+  (* URLs are sent as given, a final / included. *)
   let trailing_slash () =
     print_endline "== URLs ending in /";
     clock := t0;
@@ -1927,7 +1927,7 @@ module Make (R : RUNNER) = struct
                        (fake ()))))))
     in
     requests ();
-    (* A URL in an error is redacted (review-gen 8). *)
+    (* A URL in an error is redacted. *)
     handle (fun _ -> F.json "");
     let* () =
       get "URL source with a key, empty answer"

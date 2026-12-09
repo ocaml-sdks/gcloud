@@ -449,9 +449,8 @@ module Make (P : T) = struct
     pr "4 messages of %d bytes, 200 at most: %s"
       (Ps.size (Ps.outgoing (String.make 60 'y')))
       (summary rs);
-    (* Review 2, finding 5: flush returns once what was pending at the call
-       is sent, while another fibre keeps publishing (every 5 ms for 5 s:
-       1,000 messages at most). *)
+    (* Flush returns once what was pending at the call is sent, while another
+       fibre keeps publishing (every 5 ms for 5 s: 1,000 messages at most). *)
     pr "== publisher: flush while another fibre publishes";
     start_clock ();
     let p = P.use (P.Publisher.create ~settings:(settings ()) c "t") in
@@ -708,8 +707,8 @@ module Make (P : T) = struct
       "20 messages, keys a and b: in order %b %b, a key's handlers overlapping \
        %b; max running %d"
       (in_order "a") (in_order "b") !overlap (P.Subscriber.stats s).max_running;
-    (* Review 2, finding 6 (documented): a failure does not hold the key
-       back. *)
+    (* A failure does not hold the key back (documented): the key's later
+       messages are handled before the failed one comes again. *)
     pr "== subscriber: ordering key, a handler failing once";
     let* () = setup ~ordering:true () in
     let* () = publish_n ~key:(fun _ -> "a") 3 in

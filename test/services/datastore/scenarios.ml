@@ -528,8 +528,7 @@ module Make (R : RUNNER) = struct
         "SELECT __key__ FROM Q WHERE tag = @1 LIMIT 2"
     in
     pr "positional, keys only: %s" (props rs);
-    (* Review 4, 9: literals refused by default; a name bound twice
-       refused. *)
+    (* Literals refused by default; a name bound twice refused. *)
     let* r =
       attempt (fun () ->
           R.run_gql ~positional:[ Value (String "odd") ] c p
@@ -624,8 +623,8 @@ module Make (R : RUNNER) = struct
     in
     pr "no conflict: read %Ld" r;
     print_log fake;
-    (* Review 4, 1: a body without mutation still ends its transaction,
-       which otherwise holds its locks until it expires. *)
+    (* A body without mutation still ends its transaction, which otherwise holds
+       its locks until it expires. *)
     let* r = R.run_transaction c p balance in
     let* w =
       attempt (fun () -> R.upsert c (Ds.entity account [ ("balance", Int r) ]))
@@ -774,7 +773,7 @@ module Make (R : RUNNER) = struct
               name key ^ ":" ^ if r = None then "absent" else "found")
             l));
     print_log fake;
-    (* Review 4, 6: a handle used once its transaction has ended. *)
+    (* A handle used once its transaction has ended. *)
     let late = Ds.key p [ ("Account", Name "late") ] in
     let* tx = R.run_transaction c p (fun tx -> R.return tx) in
     let* w =
@@ -801,9 +800,8 @@ module Make (R : RUNNER) = struct
     pr "the routing header: %s"
       (Option.value ~default:"none"
          (List.assoc_opt "x-goog-request-params" last.headers));
-    (* Review 4, not reviewed: the routing header on every request, once
-       (the layer's functions take no headers, and its runner signature
-       none: a caller cannot displace it). *)
+    (* The routing header on every request, once (the layer's functions take no
+       headers, and its runner signature none: a caller cannot displace it). *)
     pr "requests without exactly one routing header: %d"
       (List.length
          (List.filter

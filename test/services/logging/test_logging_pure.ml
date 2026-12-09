@@ -162,8 +162,8 @@ let entries () =
                  Critical;
                ])))
 
-(* Invalid UTF-8 (review 2, finding 4): U+FFFD for each invalid sequence,
-   in the stdout line and in the entries.write body, whatever the field. *)
+(* Invalid UTF-8: U+FFFD for each invalid sequence, in the stdout line and in
+   the entries.write body, whatever the field. *)
 let utf8 () =
   print_endline "== invalid UTF-8";
   let bad = "file \xff\xfe name \xc3" in

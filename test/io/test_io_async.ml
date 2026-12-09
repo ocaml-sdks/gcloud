@@ -87,7 +87,7 @@ end)
 
 (* A page failing: the reader sees the items before it, then the end. *)
 let failing_page server =
-  print_endline "== Async: the iterator, a page failing (review-auth 3)";
+  print_endline "== Async: the iterator, a page failing";
   Fake_api.set_handler server (fun r ->
       if String.ends_with ~suffix:"pageToken=A" r.target then
         Fake_api.json ~status:403

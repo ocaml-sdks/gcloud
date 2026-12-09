@@ -153,7 +153,7 @@ all: error: pages: the next page token "same" was already sent
 all, in the body: error: pages: the next page token "same" was already sent
   > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"]}
   > POST /v2/entries:list {"pageSize":2,"resourceNames":["projects/p"],"pageToken":"same"}
-== pages, a cycle of tokens (review-auth 9)
+== pages, a cycle of tokens
 all: error: pages: the next page token "A" was already sent
   > GET /v1/projects/p/topics
   > GET /v1/projects/p/topics?pageToken=A
@@ -207,7 +207,7 @@ wait: ()
 == operations, untyped then typed by the caller
 with_result: x, 7 days
 == operations, Storage's (named projects/_/buckets/B/operations/ID)
-rename, cancel then wait (untyped: review-gen 10): projects/_/buckets/b1/folders/two/
+rename, cancel then wait (untyped): projects/_/buckets/b1/folders/two/
   > POST /storage/v1/b/b1/folders/one//renameTo/folders/two/
   > POST /storage/v1/b/b1/operations/xyz/cancel
   > GET /storage/v1/b/b1/operations/xyz

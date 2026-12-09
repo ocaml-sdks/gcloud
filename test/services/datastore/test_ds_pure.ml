@@ -184,8 +184,8 @@ let values () =
   let mixed =
     {|{"properties":{"a":{"arrayValue":{"values":[{"integerValue":"1","excludeFromIndexes":true},{"integerValue":"2"}]}}}}|}
   in
-  (* Review 4, 10: such an array (written by another client) does not make
-     the entity unreadable: indexed, as most of its elements were. *)
+  (* Such an array (written by another client) does not make the entity
+     unreadable: indexed, as most of its elements were. *)
   pr "an array of indexed and unindexed elements: %s"
     (match Result.bind (decode V1.Entity.jsont mixed) Ds.entity_of_raw with
     | Ok e -> "read, unindexed [" ^ String.concat "; " e.unindexed ^ "]"
@@ -606,10 +606,10 @@ let () =
   decoders ();
   wire ()
 
-(* Review 4, 7: the rollback after a failure, which runs protected from
-   cancellation, is bounded: on a virtual clock, against a server that
-   answers each attempt as it times out, with a 429 and Retry-After: 60
-   (rate limits are retried even when not idempotent). *)
+(* The rollback after a failure, which runs protected from cancellation, is
+   bounded: on a virtual clock, against a server that answers each attempt as it
+   times out, with a 429 and Retry-After: 60 (rate limits are retried even when
+   not idempotent). *)
 module Virtual = struct
   type 'a io = 'a
   type client = { mutable now : float; mutable log : string list }

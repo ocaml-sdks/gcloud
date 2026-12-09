@@ -1,10 +1,10 @@
 == a download answered 503 with Retry-After: 0.25, then 200
   "data"; slept 0.25
-== a gzip object as fetch gives it (review-gen 1)
+== a gzip object as fetch gives it
   size -, 100000 bytes, equal
-== a resumable upload of a string (review-gen 3)
+== a resumable upload of a string
   16 MiB in 256 KiB chunks: 16777216 bytes sent, allocated under 8 times the data: true
-== header values (review-gen 7, 8)
+== header values
   a content type with CR LF: Gcloud_media.multipart_body: header value contains CR, LF or NUL
   a relative session URI: Gcloud_media: a session URI that is not an absolute URL (the URI in it: false)
 == CRC32C
@@ -162,19 +162,19 @@ hello\r\n
   bytes 10-19, cut here: 10 bytes, equal
   GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
   GET /storage/v1/b/b/o/obj2?alt=media [range: bytes=10-19] (0 bytes)
-== download, gzip served as stored (review-gen 1, 12)
+== download, gzip served as stored
   transcoded false, size -, content-encoding gzip
   the stored bytes: 307200 bytes, equal
   another hash: checksum mismatch
   GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
   GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
-== download, transcoded and cut (review-gen 2)
+== download, transcoded and cut
   whole: 307200 bytes, equal
   GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
   GET /storage/v1/b/b/o/obj2?alt=media&generation=1020 [range: bytes=50000-] (0 bytes)
   without retries: transport error
   GET /storage/v1/b/b/o/obj2?alt=media (0 bytes)
-== download, a 206 shorter than the range asked (review-gen 6)
+== download, a 206 shorter than the range asked
   bytes 1000-2999: 2000 bytes, equal
   bytes 1000-: 306200 bytes, equal
 == download, a range past the end

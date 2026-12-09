@@ -1,5 +1,5 @@
-(* Review 4, 11: the jitter's random state, used from 4 domains at once,
-   10,000 delays each (bounded). *)
+(* The jitter's random state, each domain's own, used from 4 domains at
+   once, 10,000 delays each (bounded). *)
 
 let backoff =
   { Gcloud_runtime.Operation.initial = 1.; multiplier = 2.; max_delay = 30. }

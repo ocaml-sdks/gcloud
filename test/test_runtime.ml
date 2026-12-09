@@ -63,8 +63,8 @@ let () =
     {|[{"error":{"code":409,"message":"Transaction is aborted.","status":"ABORTED"}}
 ]|};
   error ~status:400 {|[]|};
-  (* Review 4, 4: an error ending a stream answered 200 (Gcloud_runtime.stream,
-     the generated streaming operations' codec). *)
+  (* An error ending a stream answered 200 (Gcloud_runtime.stream, the
+     generated streaming operations' codec). *)
   let stream body =
     let op = S.Buckets.get ~bucket:"b" () in
     let op =
@@ -373,7 +373,8 @@ let () =
        ~body:(Run.Service.make ()) ())
 
 (* The URL polled for a Compute-style operation: its selfLink's path on the
-   poller's base URL, whatever the selfLink says (review-auth 4). *)
+   poller's base URL, whatever the selfLink says (a selfLink without :// must
+   not change the host). *)
 let () =
   print_endline "== Compute-style operations: the URL polled";
   let poller =
@@ -463,8 +464,7 @@ let () =
     ]
 
 let () =
-  print_endline
-    "== {+name} (Gcloud_runtime.path_reserved: openapi-runtime's since f7cace6)";
+  print_endline "== {+name} (Gcloud_runtime.path_reserved, openapi-runtime's)";
   List.iter
     (fun s -> Printf.printf "  %S -> %s\n" s (Gcloud_runtime.path_reserved s))
     [
@@ -477,8 +477,7 @@ let () =
     ]
 
 (* Endpoint.resolve: a client's location and APIs without regional
-   endpoints (review 2, finding 7), a resource name's location without one
-   (finding 8). *)
+   endpoints (global), a resource name's location without one (refused). *)
 let () =
   print_endline "== Endpoint.resolve";
   let where ?location what op =
@@ -518,11 +517,11 @@ let () =
   where "Secret Manager, a secret in mars-1 (no endpoint listed)"
     (secret "projects/p/locations/mars-1/secrets/s");
   (* A region's name the document does not list: Secret Manager lists no
-     locational endpoint, so it is refused still (review 5). *)
+     locational endpoint, so it is refused. *)
   where "Secret Manager, a secret in mars-north1 (no endpoint listed)"
     (secret "projects/p/locations/mars-north1/secrets/s");
   (* Cloud Run lists regional and locational endpoints: a client's
-     location goes to the regional one, as before. *)
+     location goes to the regional one. *)
   where ~location:"europe-west1" "Cloud Run, client in europe-west1"
     (Gcloud_run_v2.Projects.Locations.Services.get
        ~name:"projects/p/locations/europe-west1/services/s" ());
@@ -567,8 +566,8 @@ let () =
       ("europe-west1", None);
       ("europe-west1", Some "eu");
       ("mars-1", None);
-      (* Review 5: a region's name not listed, at L-aiplatform (all its
-         locational endpoints have that form); not a region's name, refused. *)
+      (* A region's name not listed, at L-aiplatform (all its locational
+         endpoints have that form); not a region's name, refused. *)
       ("mars-north1", None);
       ("mars-north01", None);
       ("Europe-west1", None);
@@ -578,7 +577,7 @@ let () =
     (G.make ~meth:`GET ~base_url:root ~path:"/v1/publishers/google/models/m"
        ~response:G.Empty ())
 
-(* Universe domains are host names (review 2, nit): spliced into hosts. *)
+(* Universe domains are host names: spliced into hosts. *)
 let () =
   print_endline "== universe domains";
   List.iter
@@ -640,9 +639,9 @@ let () =
   show "a list whose next token is pageToken"
     (Gcloud_runtime.Page.with_fields ~next:"pageToken" "rows,totalRows" list)
 
-(* Review 4, 8: doubles, as proto3's JSON mapping has them; a decimal
-   beyond the range of doubles is refused (as protobuf-java's JsonFormat),
-   one below it reads as 0 or a subnormal (as protobuf-java and Python). *)
+(* Doubles, as proto3's JSON mapping has them; a decimal beyond the range of
+   doubles is refused (as protobuf-java's JsonFormat), one below it reads as 0
+   or a subnormal (as protobuf-java and Python). *)
 let () =
   print_endline "== doubles";
   let first e = List.hd (String.split_on_char '\n' e) in

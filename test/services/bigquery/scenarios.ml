@@ -385,8 +385,8 @@ module Make (R : RUNNER) = struct
               Option.bind s.load (fun (l : V2.Job_statistics3.t) ->
                   l.output_rows))));
     show_requests server;
-    (* A 409 on insertion (review 2, finding 2): read back only when the
-       job id is the call's own (none given) and the job loads this table. *)
+    (* A 409 on insertion: read back only when the job id is the call's own
+       (none given) and the job loads this table. *)
     let job ?(table = "t") id =
       Printf.sprintf
         {|{"jobReference":{"projectId":"p","jobId":"%s","location":"EU"},"configuration":{"load":{"destinationTable":{"projectId":"p","datasetId":"d","tableId":"%s"}}},"status":{"state":"DONE"}}|}

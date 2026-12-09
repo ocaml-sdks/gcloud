@@ -141,7 +141,7 @@ PATCH https://run.googleapis.com/v2/projects/p/locations/l/services/s?updateMask
   https://example.com/no-query
   https://idp.example/token?key=REDACTED: HTTP 403: denied
   http://127.0.0.1:9/t?access_token=REDACTED: down
-== {+name} (Gcloud_runtime.path_reserved: openapi-runtime's since f7cace6)
+== {+name} (Gcloud_runtime.path_reserved, openapi-runtime's)
   "projects/p/topics/t" -> projects/p/topics/t
   "projects/p/topics/r+s~t%41" -> projects/p/topics/r+s~t%2541
   "projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com" -> projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com

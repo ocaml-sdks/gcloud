@@ -149,7 +149,7 @@ val keywords :
 
 
 (** {1 Subresources} *)
-== projects_items.mli: enum modules of parameters (one per parameter whose methods agree on its values, review-gen 4)
+== projects_items.mli: enum modules of parameters (one per parameter whose methods agree on its values)
   module Get_view : sig
   module Projection : sig
   module List_view : sig

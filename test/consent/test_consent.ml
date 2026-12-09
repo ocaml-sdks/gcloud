@@ -223,7 +223,8 @@ let files () =
   List.iter
     (fun f -> Sys.remove (Filename.concat d f))
     (Array.to_list (Sys.readdir d));
-  (* load: what is not a small regular file (review 3, 5). *)
+  (* load: what is not a small regular file (a directory, a FIFO, a large
+     file) is an Error, without blocking. *)
   let show what path =
     let t0 = Unix.gettimeofday () in
     let r =

@@ -330,7 +330,7 @@ module Make (R : RUNNER) = struct
         (fun () -> R.all client list)
     in
     show_requests server;
-    pr "== pages, a cycle of tokens (review-auth 9)";
+    pr "== pages, a cycle of tokens";
     F.set_handler server (fun r ->
         let next =
           match List.assoc_opt "pageToken" (query_of r.target) with
@@ -651,7 +651,7 @@ module Make (R : RUNNER) = struct
           ~extra:{|,"response":{"name":"projects/_/buckets/b1/folders/two/"}|};
       ];
     let* () =
-      show "rename, cancel then wait (untyped: review-gen 10)"
+      show "rename, cancel then wait (untyped)"
         (fun (f : Jsont.json) ->
           match f with
           | Jsont.Object (ms, _) -> (
@@ -765,7 +765,7 @@ module Make (R : RUNNER) = struct
         R.wait ~backoff:fast client op)
 
   (* A wait's deadline bounds the wait, with Compute's blocking wait method
-     too, and Operation_timeout says how long it waited (review-auth 8). *)
+     too, and Operation_timeout says how long it waited. *)
   let deadlines server client =
     pr "== operations, deadlines";
     let timeout what ~deadline ~at_most f =
@@ -824,8 +824,7 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
-  (* Credentials over plain http go to this machine only, unless allowed
-     (review-auth 10). *)
+  (* Credentials over plain http go to this machine only, unless allowed. *)
   let plain_http server =
     pr "== credentials over plain http";
     F.set_handler server (fun _ -> F.json {|{"name":"t"}|});

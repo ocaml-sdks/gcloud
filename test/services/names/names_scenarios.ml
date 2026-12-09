@@ -1,9 +1,8 @@
-(* Names with dot segments (review 2, finding 3): ids that are, or
-   contain, "." or ".." would leave the resource they belong under once a
-   path is resolved (curl removes dot segments, %2E%2E included; Eio sends
-   them raw). Each call must fail with Invalid_argument before any
-   request: the fake (which answers everything) must see none. One request
-   at most per call, whatever happens. *)
+(* Names with dot segments: ids that are, or contain, "." or ".." would leave
+   the resource they belong under once a path is resolved (curl removes dot
+   segments, %2E%2E included; Eio sends them raw). Each call must fail with
+   Invalid_argument before any request: the fake (which answers everything) must
+   see none. One request at most per call, whatever happens. *)
 
 module type RUNNER = sig
   type 'a io

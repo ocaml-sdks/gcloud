@@ -19,7 +19,7 @@ the consumer raising: Stdlib.Exit; attempts 1, released 1, slept 0 times
 the consumer stopping: Hello; attempts 1, released 1, slept 0 times
 == an event without end
 refused: HTTP 200, unexpected response: an event of the stream longer than 16777216 bytes; attempts 1, released 1, slept 0 times
-== review 5
+== error events, cut and empty events
 reading on after an error event: a / HTTP 503 UNAVAILABLE: overloaded / HTTP 503 UNAVAILABLE: overloaded / HTTP 503 UNAVAILABLE: overloaded
 the body ending in its first event: HTTP 200, unexpected response: the stream ended in the middle of an event: Unclosed string; attempts 1, released 1, slept 0 times
 an event, then 17 MiB without end in the same reads: HTTP 200, unexpected response: an event of the stream longer than 16777216 bytes; attempts 1, released 1, slept 0 times

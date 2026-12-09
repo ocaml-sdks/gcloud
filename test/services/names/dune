@@ -1,6 +1,6 @@
 ; Names with dot segments through the service layers and the generated API,
 ; with Lwt (curl) and Eio, against test/io's fake: refused before any
-; request (review 2, finding 3).
+; request.
 
 (library
  (name names_scenarios)

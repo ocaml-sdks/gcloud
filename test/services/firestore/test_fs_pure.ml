@@ -508,10 +508,10 @@ let () =
     | Ok _ -> "ok"
     | Error m -> m)
 
-(* Review 4, 7: the rollback after a failure, which runs protected from
-   cancellation, is bounded: on a virtual clock, against a server that
-   answers each attempt as it times out, with a 429 and Retry-After: 60
-   (rate limits are retried even when not idempotent). *)
+(* The rollback after a failure, which runs protected from cancellation, is
+   bounded: on a virtual clock, against a server that answers each attempt as it
+   times out, with a 429 and Retry-After: 60 (rate limits are retried even when
+   not idempotent). *)
 module Virtual = struct
   type 'a io = 'a
   type client = { mutable now : float; mutable log : string list }

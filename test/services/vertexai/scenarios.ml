@@ -913,8 +913,8 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
-  (* Review 5's findings, each a scenario that failed before its fix
-     (dev/notes/review.md, "Review 5"). *)
+  (* Edge cases: cancellation, failures in streams, function answers, finish
+     reasons, locations, timeouts and retries. *)
 
   let hist ch =
     String.concat " / "
@@ -953,10 +953,10 @@ module Make (R : RUNNER) = struct
 
   let ok_body = V.response ~finish:"STOP" ~parts:[ V.text_part "ok" ] ()
 
-  (* 1. A send cancelled (its fibre, its promise) leaves the conversation
+  (* A send cancelled (its fibre, its promise) leaves the conversation
      usable. *)
   let cancellation server c =
-    pr "== review 5: cancellation";
+    pr "== cancellation";
     match R.cancel with
     | None ->
         pr "(no cancellation with this runner)";
@@ -1063,10 +1063,10 @@ module Make (R : RUNNER) = struct
         F.clear server;
         R.return ()
 
-  (* 3. A failure in a stream is sticky, and nothing is recorded once one
-     was seen. *)
+  (* A failure in a stream is sticky, and nothing is recorded once one was
+     seen. *)
   let sticky server c =
-    pr "== review 5: a failure in a stream is final";
+    pr "== a failure in a stream is final";
     let events =
       [
         F.Data (V.event (V.chunk "partial"));
@@ -1097,9 +1097,9 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
-  (* 4. The function loop's answers kept in the conversation. *)
+  (* The function loop's answers kept in the conversation. *)
   let answers server c =
-    pr "== review 5: function answers";
+    pr "== function answers";
     let decl n = Api.Function_declaration.make ~name:n () in
     let tools = [ Vx.function_tool [ decl "charge"; decl "ship" ] ] in
     let charged = ref 0 and shipped = ref 0 in
@@ -1207,9 +1207,9 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
-  (* 5. A streamed turn recorded once its finish reason was delivered. *)
+  (* A streamed turn recorded once its finish reason was delivered. *)
   let stopped_at_finish server c =
-    pr "== review 5: a streamed turn stopped at its finish reason";
+    pr "== a streamed turn stopped at its finish reason";
     let stream () =
       script server
         ~streams:
@@ -1266,9 +1266,9 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
-  (* 6. The instance's stream looked at, then read: every chunk. *)
+  (* The instance's stream looked at, then read: every chunk. *)
   let peek server c =
-    pr "== review 5: the instance's stream looked at first";
+    pr "== the instance's stream looked at first";
     script server
       ~streams:
         [
@@ -1287,10 +1287,9 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
-  (* 9. Locations: a region the snapshot lacks, names that are not
-     locations. *)
+  (* Locations: a region the snapshot lacks, names that are not locations. *)
   let locations () =
-    pr "== review 5: locations";
+    pr "== locations";
     List.iter
       (fun l ->
         pr "%s: %s" l
@@ -1299,12 +1298,12 @@ module Make (R : RUNNER) = struct
           | exception Invalid_argument m -> "Invalid_argument: " ^ m))
       [ "europe-west99"; "us-east42"; "asia"; "Europe-west1"; "eu-"; "a:b" ]
 
-  (* 2. Timeouts: the layer's default for generations, [?timeout] per
-     call; a generation that timed out (or failed in transport, or a 500)
-     is not sent again; count_tokens is, as an idempotent request. Gates,
-     opened by the client closing the connection, or after 1 s. *)
+  (* Timeouts: the layer's default for generations, [?timeout] per call; a
+     generation that timed out (or failed in transport, or a 500) is not sent
+     again; count_tokens is, as an idempotent request. Gates, opened by the
+     client closing the connection, or after 1 s. *)
   let timeouts server =
-    pr "== review 5: timeouts and retries";
+    pr "== timeouts and retries";
     let json = [ ("Content-Type", "application/json") ] in
     let c' = R.client (F.base_url server) in
     let short = R.client ~timeout:0.3 (F.base_url server) in
@@ -1408,10 +1407,10 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
-  (* 5. The instance's chat stream left at its finish reason, or before:
-     recorded or not, the conversation free at once. *)
+  (* The instance's chat stream left at its finish reason, or before: recorded
+     or not, the conversation free at once. *)
   let leave server c =
-    pr "== review 5: the instance's chat stream left";
+    pr "== the instance's chat stream left";
     let streams () =
       [
         Some
@@ -1437,7 +1436,7 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
-  let review5 server c =
+  let edge_cases server c =
     locations ();
     let* () = cancellation server c in
     let* () = sticky server c in
@@ -1455,7 +1454,7 @@ module Make (R : RUNNER) = struct
     let* () = chat server c in
     let* () = functions server c in
     let* () = tokens_and_embeddings server c in
-    let* () = review5 server c in
+    let* () = edge_cases server c in
     ignore iter;
     R.return ()
 end

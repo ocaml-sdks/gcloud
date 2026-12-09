@@ -69,8 +69,8 @@ let () =
   List.iter (fun b -> ignore (B.finished t b ~ok:true)) (drain t []);
   pr "idle after all sent: %b" (B.idle t)
 
-(* Review 2, nit: max_bytes beyond the API's 10 MB request limit is capped
-   (sizes only: no data is held). *)
+(* max_bytes beyond the API's 10 MB request limit is capped (sizes only: no data
+   is held). *)
 let () =
   pr "== max_bytes capped at 10 MB";
   let t =

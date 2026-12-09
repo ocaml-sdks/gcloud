@@ -32,9 +32,9 @@ let () =
           List.of_seq (Gcloud_logging_eio.entries ~filter ~page_size:1 lg)
       end) in
       S.main server;
-      (* Review 2, finding 1: an on_error that yields (Eio) does not make
-         the writer drop other fibres' entries meanwhile. Bounded: two
-         requests at most expected, 0.5 s. *)
+      (* An on_error that yields (Eio) does not make the writer drop other
+         fibres' entries meanwhile. Bounded: two requests at most expected,
+         0.5 s. *)
       print_endline "== Eio: an on_error that yields";
       Fake_api.clear server;
       let n = ref 0 in
@@ -81,11 +81,11 @@ let () =
         (List.exists
            (fun (r : Fake_api.request) -> has r.body "from another fibre")
            reqs);
-      (* Review 5, cancellation audit: the writer's switch failed while a
-         write is in flight; a flush from outside then returns (the
-         write's fibre settled its batch when cancelled) instead of waiting
-         for good. Bounded: the answer held until the client closes the
-         connection (at most 5 s), the flush given 1 s. *)
+      (* Cancellation: the writer's switch failed while a write is in flight; a
+         flush from outside then returns (the write's fibre settled its batch
+         when cancelled) instead of waiting for good. Bounded: the answer held
+         until the client closes the connection (at most 5 s), the flush given
+         1 s. *)
       print_endline "== Eio: the writer's switch failed during a write";
       Fake_api.clear server;
       Fake_api.set_streaming server (fun _ ->

@@ -72,7 +72,7 @@ let () =
     "(** {1 Subresources}";
   print_endline
     "== projects_items.mli: enum modules of parameters (one per parameter \
-     whose methods agree on its values, review-gen 4)";
+     whose methods agree on its values)";
   In_channel.with_open_bin "projects_items.mli" In_channel.input_all
   |> String.split_on_char '\n'
   |> List.iter (fun l ->
@@ -175,7 +175,7 @@ let () =
         | None -> "-")
   | Error e -> print_endline e);
   roundtrip "bad uint64" Ex.Widget.jsont {|{"serial":"18446744073709551616"}|};
-  (* uint32 (review-gen 9): Gcloud_runtime.Uint32.t, to 2^32-1, beyond an
+  (* uint32: Gcloud_runtime.Uint32.t, to 2^32-1, beyond an
      int's 31 bits under wasm_of_ocaml (32 under js_of_ocaml); numbers or
      decimal strings read, numbers written; out of range refused. *)
   roundtrip "uint32" Ex.Widget.jsont
@@ -281,7 +281,7 @@ let () =
        ~body:(Ex.Search_widgets_request.make ~page_token:"t" ())
        ())
     {|{"results":[{"name":"w"}],"nextPageToken":"t2"}|};
-  (* Items in a map (aggregatedList): its bindings (review-gen 11). *)
+  (* Items in a map (aggregatedList): its bindings. *)
   let agg = Items.aggregated_list ~parent:"projects/p" () in
   let body =
     {|{"items":{"zones/a":{"nextPageToken":"x"},"zones/b":{}},"unreachables":["zones/c"],"nextPageToken":"A2"}|}

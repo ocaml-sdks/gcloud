@@ -119,7 +119,7 @@ within the margin:
   token: user-3, expires at t0+11100
 all refused with 401 once:
   20/20 ok; token requests: 1; API requests: 40
-no token, the refresh failing (review-auth 2):
+no token, the refresh failing:
   0/20 ok; token requests: 1; API requests: 0
 == the runners' credentials provider
 -- a token expiring between two attempts of a call
@@ -206,10 +206,10 @@ caller 2: Bearer user-2
 late, rejected user-1: Bearer user-2
   token requests: 2; API requests: 0
 == token cache
--- invalidated during a failing refresh (review-auth 6)
+-- invalidated during a failing refresh
 first: t1, expires at t0+3600
 within the margin, refresh failing: error: u: down
--- odd expires_in (review-auth 7)
+-- odd expires_in
 expires_in "nan": error: https://oauth2.googleapis.com/token: a malformed expires_in in the response
 expires_in "inf": error: https://oauth2.googleapis.com/token: a malformed expires_in in the response
 expires_in 1e400: error: https://oauth2.googleapis.com/token: a malformed expires_in in the response
@@ -303,7 +303,7 @@ ID token: JWT, expires at t0+3600
 denied: error: https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/target@p.iam.gserviceaccount.com:generateAccessToken: HTTP 403 PERMISSION_DENIED: Permission 'iam.serviceAccounts.getAccessToken' denied
 source failing: error: no credentials: none
   requests: 0
--- the source token refused (review-auth 12)
+-- the source token refused
 access token: impersonated-1, expires at t0+3600
   requests: 2, source tokens: 2
 == consent: the code exchange
@@ -521,7 +521,7 @@ impersonated: impersonated_service_account (TMP/imp.json); quota project imp-quo
     assertion = JWT {"alg":"RS256"} {"sub":"u"} (signature: 4 chars)
 user: error: unsupported credentials: ~subject (domain-wide delegation) with authorized_user credentials: it needs a service account (a key, or impersonation: impersonated_service_account, or impersonated ~subject)
 metadata server: error: unsupported credentials: ~subject (domain-wide delegation) with the metadata server's credentials: impersonate the attached service account (impersonated ~subject, which signs with signJwt)
--- the project id not found at first (review-auth 12)
+-- the project id not found at first
 project: -, then my-project, then my-project
 == untrusted files
 default: error: invalid credentials: external_account: token_url http://FAKE/steal is not an https URL of STS in googleapis.com (if the file is trusted: ~trust_urls:true)

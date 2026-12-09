@@ -163,17 +163,16 @@ let () =
          owner = None;
          count = Some 5L;
        });
-  (* Review 2, finding 9: read-only members (id, config.inner.updateTime)
-     are left out, as patch leaves them out. *)
+  (* Read-only members (id, config.inner.updateTime) are left out, with or
+     without ~before, as patch leaves them out. *)
   show "without before" (P.Widget.patch_of before);
   show "a read-only member changed"
     (P.Widget.patch_of ~before { before with id = Some "2" })
 
-(* The read-only paths patch_of leaves out, computed by the generator
-   (openapi-gen 534cb70): a read-only member reached through a group of
-   mutually recursive schemas (Ping, Pong) is left out too, and so is an
-   object this leaves empty (ping.pong.etag changed gives {}). In api/ no
-   read-only member is reached that way. *)
+(* The read-only paths patch_of leaves out, computed by the generator: a
+   read-only member reached through a group of mutually recursive schemas (Ping,
+   Pong) is left out too, and so is an object this leaves empty (ping.pong.etag
+   changed gives {}). In api/ no read-only member is reached that way. *)
 let () =
   print_endline "== read-only paths";
   let w etag =

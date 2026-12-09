@@ -1,7 +1,7 @@
 (* What reaches Logs at Debug while a runner performs requests with a
    bearer token: a recording reporter; a check that no message carries the
-   token, the request body or the response body (the transport's IO
-   logging them, review 2 finding 1). *)
+   token, the request body or the response body (as the transport's IO
+   would log them). *)
 
 let token = "ya29.LOGS-CHECK-TOKEN"
 let request_marker = "REQUEST-BODY-MARKER"

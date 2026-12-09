@@ -91,19 +91,19 @@ embed_texts: [1.; 2.], truncated true, tokens 2048
     {"instances":[{"content":"a","task_type":"SEMANTIC_SIMILARITY"},{"content":"b","task_type":"SEMANTIC_SIMILARITY"}],"parameters":{"outputDimensionality":2}}
 a prediction of another shape: HTTP 200, unexpected response: an embedding prediction: Missing member embeddings in object
 no prediction: HTTP 200, unexpected response: 0 predictions for 1 texts
-== review 5: locations
+== locations
 europe-west99: https://europe-west99-aiplatform.googleapis.com/
 us-east42: https://us-east42-aiplatform.googleapis.com/
 asia: Invalid_argument: Gcloud_vertexai: location "asia": not global, a location the API lists (eu, us, europe-west1, ...), nor a region's name (L-aiplatform.googleapis.com)
 Europe-west1: Invalid_argument: Gcloud_vertexai: location "Europe-west1": not global, a location the API lists (eu, us, europe-west1, ...), nor a region's name (L-aiplatform.googleapis.com)
 eu-: Invalid_argument: Gcloud_vertexai: location "eu-": not global, a location the API lists (eu, us, europe-west1, ...), nor a region's name (L-aiplatform.googleapis.com)
 a:b: Invalid_argument: Gcloud_vertexai: location "a:b": not global, a location the API lists (eu, us, europe-west1, ...), nor a region's name (L-aiplatform.googleapis.com)
-== review 5: cancellation
+== cancellation
 (no cancellation with this runner)
-== review 5: a failure in a stream is final
+== a failure in a stream is final
 with_stream, reading on after the error: partial / HTTP 503 UNAVAILABLE: overloaded / HTTP 503 UNAVAILABLE: overloaded / HTTP 503 UNAVAILABLE: overloaded
 send_stream, reading on: partial / HTTP 503 UNAVAILABLE: overloaded / HTTP 503 UNAVAILABLE: overloaded / HTTP 503 UNAVAILABLE: overloaded; history: []
-== review 5: function answers
+== function answers
 the answers' request failing: HTTP 400 INVALID_ARGUMENT: bad answer; handlers ran 1+1; pending 2
   resumed: ok; handlers ran 1+1; the same answers: true; history: user: "buy" / model: call charge+call ship / user: answer charge+answer ship / model: "ok"
 the second handler raising: Failure("no truck"); charged 1
@@ -112,13 +112,13 @@ an empty reply to the answers: text "", finish MAX_TOKENS, usage 5+0=25; pending
   the next send: 4 turns, the last {"parts":[{"text":"and now?"}],"role":"user"}
   history: user: "buy" / model: call charge+call ship / user: answer charge+answer ship / user: "and now?" / model: "ok"
 a send while answers are pending: ok; then send_with_functions: Invalid_argument: Gcloud_vertexai.send_with_functions: nothing to send
-== review 5: a streamed turn stopped at its finish reason
+== a streamed turn stopped at its finish reason
 2 chunks read, the last with its finish reason, then stopped: history: user: "x" / model: "a"+"b"+""
 the consumer failing after the finish reason: Failure("the consumer fails"); history: user: "x" / model: "a"+"b"+""
 stopped before the finish reason: history: []
-== review 5: the instance's stream looked at first
+== the instance's stream looked at first
 empty: false, then: a|b|c
-== review 5: timeouts and retries
+== timeouts and retries
 a generation answered after 1 s, the client's timeout 0.3 s: ok (requests 1: the layer's default)
 generate ~timeout:0.3, the answer held: transport error: timed out after 0.3s (requests 1: not retried)
 a stream ~timeout:0.3, its first chunk held: transport error: timed out after 0.3s (requests 1)
@@ -127,7 +127,7 @@ count_tokens ~timeout:0.3, the answer held: transport error: timed out after 0.3
 generate, a 500: HTTP 500 INTERNAL: boom (requests 1: not retried)
 generate, a 429 then a 408: ok (requests 3: retried)
 count_tokens, a 500: ok (requests 2: retried)
-== review 5: the instance's chat stream left
+== the instance's chat stream left
 left after a|b (the finish reason): history then: user: "x" / model: "a"+"b"+"" / user: "y" / model: "ok"
   a send at once: ok
 left after a: history then: []; a send at once: ok

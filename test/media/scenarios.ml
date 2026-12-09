@@ -442,7 +442,7 @@ module Make (R : RUNNER) = struct
           return ())
     in
     show server;
-    section "download, gzip served as stored (review-gen 1, 12)";
+    section "download, gzip served as stored";
     Fake_gcs.inject server (Fake_gcs.Gzip_as_stored { good_hash = true });
     let* () =
       collect "obj2" (fun m got ->
@@ -458,13 +458,13 @@ module Make (R : RUNNER) = struct
           collect "obj2" (fun _ _ -> return ()))
     in
     show server;
-    section "download, transcoded and cut (review-gen 2)";
+    section "download, transcoded and cut";
     Fake_gcs.inject server Fake_gcs.Gzip_stored;
     Fake_gcs.inject server (Fake_gcs.Truncate 50_000);
-    (* Detected by every backend (cohttp and Eio since openapi-gen
-       0630c70): the download is resumed (with a range, served whole here
-       as the object is not transcoded any more), or, without retries,
-       fails with a transport error. *)
+    (* Detected by every backend (cohttp and Eio read the body themselves and
+       fail a cut one): the download is resumed (with a range, served whole here
+       as the object is not transcoded any more), or, without retries, fails
+       with a transport error. *)
     let* () =
       attempt "the chunked body without its last chunk" (fun () ->
           collect "obj2" (fun _ got ->
@@ -480,7 +480,7 @@ module Make (R : RUNNER) = struct
             (fun _ -> return ()))
     in
     show server;
-    section "download, a 206 shorter than the range asked (review-gen 6)";
+    section "download, a 206 shorter than the range asked";
     Fake_gcs.inject server (Fake_gcs.Short_206 500);
     let* () =
       collect ~range:(1000L, Some 2999L) "obj2" (fun _ got ->
@@ -526,7 +526,7 @@ module Make (R : RUNNER) = struct
     return ()
 
   (* Session URIs authorise the upload: their upload_id is redacted in
-     logs (Gcloud_runtime.log_redact, review-gen 8). *)
+     logs (Gcloud_runtime.log_redact). *)
   let session_logs server =
     section "session URIs in logs";
     let events = ref [] in
@@ -727,7 +727,7 @@ module Memory = struct
 end
 
 (* A download whose first response is a 503 with Retry-After: the delay
-   slept is the server's (review 5: the media layer took no header). *)
+   slept is the server's: the media layer reads the response's headers. *)
 module Memory_retry = struct
   let first = ref true
   let slept = ref []
@@ -799,7 +799,7 @@ let memory () =
    | exception e -> pr "  %s" (describe e));
   let d = data ~seed:30 100_000 in
   let get = Gcloud_storage_v1.Objects.get_media ~bucket ~object_:"o" () in
-  pr "== a gzip object as fetch gives it (review-gen 1)";
+  pr "== a gzip object as fetch gives it";
   (* Content-Encoding and Content-Length are the stored bytes' (1,000),
      the body is decoded (100,000 bytes). *)
   Memory.response :=
@@ -820,7 +820,7 @@ let memory () =
         (Buffer.length b)
         (if Buffer.contents b = d then "equal" else "DIFFERENT")
   | exception e -> pr "  %s" (describe e));
-  pr "== a resumable upload of a string (review-gen 3)";
+  pr "== a resumable upload of a string";
   let n = 16 * 1024 * 1024 in
   let big = String.make n 'x' in
   Memory.received := 0;
@@ -837,7 +837,7 @@ let memory () =
      data: %b"
     !Memory.received
     (allocated < 8. *. float n);
-  pr "== header values (review-gen 7, 8)";
+  pr "== header values";
   (match
      Gcloud_media.multipart_body ~boundary:"B" ~metadata:"{}"
        ~content_type:"text/plain\r\n\r\nINJECTED" "data"

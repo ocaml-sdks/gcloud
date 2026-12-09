@@ -31,9 +31,8 @@ let () =
   print_string (In_channel.with_open_bin out In_channel.input_all);
   Sys.remove out
 
-(* The transport's details are not forwarded by default (review 2,
-   finding 1): tls.tracing, and cohttp's IOs, log tokens and bodies at
-   Debug. *)
+(* The transport's details are not forwarded by default: tls.tracing, and
+   cohttp's IOs, log tokens and bodies at Debug. *)
 let () =
   let got = ref [] in
   let report ?filter () =

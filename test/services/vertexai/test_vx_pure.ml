@@ -239,11 +239,12 @@ let () =
   reset [ Ok (Bytes "data: " :: List.init 70 (fun _ -> Bytes mib)) ];
   show "refused" chunks
 
-(* Review 5 (dev/notes/review.md): what failed before its fix. *)
+(* Error events, a body cut in its first event, the size limit across reads,
+   empty events. *)
 
 let () =
-  print_endline "== review 5";
-  (* 3: after an error event, every next () fails with it. *)
+  print_endline "== error events, cut and empty events";
+  (* After an error event, every next () fails with it. *)
   let error_event =
     {|data: {"error": {"code": 503, "message": "overloaded", "status": "UNAVAILABLE"}}|}
   in
@@ -267,12 +268,11 @@ let () =
             | exception e -> error_name e))
   in
   Printf.printf "reading on after an error event: %s\n" (String.concat " / " r);
-  (* 11: the body ending in the middle of its first event. *)
+  (* The body ending in the middle of its first event. *)
   reset [ Ok [ Bytes "data: {\"cand" ]; Ok [ Bytes body ] ];
   show "the body ending in its first event" chunks;
-  (* 7: a read completing an event and starting another counts that
-     other's bytes: 17 MiB after the first event's end, in reads of 1 MiB,
-     refused. *)
+  (* A read completing an event and starting another counts that other's bytes:
+     17 MiB after the first event's end, in reads of 1 MiB, refused. *)
   let mib = String.make (1024 * 1024) 'x' in
   let first = event_of (chunk "a") ^ "\n\ndata: " in
   reset
@@ -283,9 +283,9 @@ let () =
         :: List.init 16 (fun _ -> Bytes mib));
     ];
   show "an event, then 17 MiB without end in the same reads" chunks;
-  (* 10: events whose data is empty ("data:" and a blank line, a
-     keep-alive), a space, or a line feed (two empty data lines), between
-     two chunks: skipped. *)
+  (* Events whose data is empty ("data:" and a blank line, a keep-alive), a
+     space, or a line feed (two empty data lines), between two chunks:
+     skipped. *)
   reset
     [
       Ok
@@ -300,8 +300,8 @@ let () =
   show "empty and blank events between two chunks" chunks
 
 let () =
-  (* 8: the server's delay, from the failed response's headers (as run
-     takes it), else its RetryInfo, else backoff. *)
+  (* The server's delay, from the failed response's headers (as run takes it),
+     else its RetryInfo, else backoff. *)
   let e = api 503 "UNAVAILABLE" in
   headers_of := [ (e, [ ("Retry-After", "0.25") ]) ];
   reset [ Error e; Ok [ Bytes body ] ];

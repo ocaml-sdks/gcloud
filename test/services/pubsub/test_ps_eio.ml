@@ -2,11 +2,11 @@
 
 module Ps = Gcloud_pubsub_eio
 
-(* Review 5, cancellation audit: the switch of a publisher or subscriber
-   failed while a request or a handler runs; what waits on them from
-   outside then gets an answer instead of waiting for good. Bounded: the
-   fake holds an answer until the client closes the connection (at most
-   5 s); waits of at most 2 s, 1 s for what used to hang. *)
+(* Cancellation: the switch of a publisher or subscriber failed while a
+   request or a handler runs; what waits on them from outside then gets an
+   answer instead of waiting for good. Bounded: the fake holds an answer
+   until the client closes the connection (at most 5 s); waits of at most
+   2 s, 1 s for those that would otherwise never end. *)
 let cancelled_scope ~clock ~conn server =
   let has s sub =
     let k = String.length sub in

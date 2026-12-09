@@ -44,7 +44,9 @@ module Oauth_lock :
 module Oauth : module type of Openapi_oauth2.Make (Token_runner) (Oauth_lock)
 (** [Openapi_oauth2.Make (Token_runner) (Oauth_lock)]: [Oauth.exchange
     (http ()) session code] exchanges the code of a user's consent
-    ([Gcloud_oauth.grant] makes the token credentials). *)
+    ([Gcloud_oauth.grant] makes the token a grant). Google's
+    user credentials are {!Auth.of_grant}'s, on the token client of
+    {!Auth}, rather than [Oauth.credentials]. *)
 
 (** {1 Clients} *)
 

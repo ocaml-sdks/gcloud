@@ -18,6 +18,8 @@ val delete :
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/firewalls/{firewall}]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [compute.firewalls.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
@@ -45,6 +47,8 @@ val insert :
 (** Creates a firewall rule in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/firewalls]
+
+{b Sends:} [x-goog-api-version: 2026-11-01].
 
 {b Method:} [compute.firewalls.insert].
 
@@ -76,6 +80,8 @@ val list :
 (** Retrieves the list of firewall rules available to the specified project.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/firewalls]
+
+{b Sends:} [x-goog-api-version: 2026-11-01].
 
 {b Method:} [compute.firewalls.list].
 
@@ -150,6 +156,8 @@ val patch :
 (** Updates the specified firewall rule with the data included in the request. This method supportsPATCH semantics and uses theJSON merge patch format and processing rules.
 
 {b Request:} [PATCH /compute/v1/projects/{project}/global/firewalls/{firewall}]
+
+{b Sends:} [x-goog-api-version: 2026-11-01].
 
 {b Method:} [compute.firewalls.patch].
 

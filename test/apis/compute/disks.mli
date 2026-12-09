@@ -27,6 +27,8 @@ To prevent failure, it is recommended that you set the [returnPartialSuccess] pa
 
 {b Request:} [GET /compute/v1/projects/{project}/aggregated/disks]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [compute.disks.aggregatedList].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
@@ -105,6 +107,8 @@ val delete :
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/disks/{disk}]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [compute.disks.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
@@ -135,6 +139,8 @@ val get :
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/disks/{disk}]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [compute.disks.get].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
@@ -158,6 +164,8 @@ val insert :
 (** Creates a persistent disk in the specified project using the data in the request. You can create a disk from a source (sourceImage, sourceSnapshot, orsourceDisk) or create an empty 500 GB data disk by omitting all properties. You can also create a disk that is larger than the default size by specifying the sizeGb property.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks]
+
+{b Sends:} [x-goog-api-version: 2026-11-01].
 
 {b Method:} [compute.disks.insert].
 
@@ -190,6 +198,8 @@ val set_labels :
 (** Sets the labels on a disk. To learn more about labels, read theLabeling Resources documentation.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/disks/{resource}/setLabels]
+
+{b Sends:} [x-goog-api-version: 2026-11-01].
 
 {b Method:} [compute.disks.setLabels].
 

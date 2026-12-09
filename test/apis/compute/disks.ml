@@ -27,7 +27,7 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "serviceProjectNumber"
              Stdlib.Int64.to_string service_project_number;
          ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -56,7 +56,7 @@ let delete ~project ~zone ~disk ?request_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -80,7 +80,7 @@ let get ~project ~zone ~disk () =
            "/disks/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id disk);
          ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~response:(Gcloud_runtime.Json Schemas_disks.Disk.jsont) ()
 
 let insert ~project ~zone ?request_id ?source_image ~body () =
@@ -100,8 +100,8 @@ let insert ~project ~zone ?request_id ?source_image ~body () =
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
            Gcloud_runtime.Query.opt "sourceImage" Stdlib.Fun.id source_image;
          ])
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~body:(Gcloud_runtime.Json_body (Schemas_disks.Disk.jsont, body))
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -129,10 +129,10 @@ let set_labels ~project ~zone ~resource ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_disks.Zone_set_labels_request.jsont, body))
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

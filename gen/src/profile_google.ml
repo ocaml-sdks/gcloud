@@ -173,6 +173,12 @@ let media_pins =
       ("Gcloud_media.storage_generation", "the generation first served") );
   ]
 
+(* The header carrying a method's apiVersion, as Google's Go generator
+   sends it (google-api-go-generator/gen.go), and the extension giving it
+   (Discovery.convert). *)
+let api_version_header = "x-goog-api-version"
+let api_version_extension = "x-google-apiVersion"
+
 (* Paragraphs added to a method's docs. [lib]: the library's main module,
    through which docs refer to its schemas. *)
 let docs ?lib o =
@@ -187,8 +193,10 @@ let docs ?lib o =
           ^ String.concat ", " (List.map code l)
           ^ ".";
         ])
-  @ (match str "x-google-apiVersion" o with
+  @ (match str api_version_extension o with
     | Some v ->
+        (* Also in the docs of the media variants, which have no "Sends:"
+           paragraph (openapi-gen's, from [operation_headers]). *)
         [
           Printf.sprintf
             "{b API version:} %s, sent as [x-goog-api-version] (a call's \
@@ -270,6 +278,14 @@ let google =
         | Some (`List (s :: _)) -> str "url" s
         | _ -> None);
     reserved_paths = true;
+    (* A method's apiVersion (Compute's dated interfaces), sent with each
+       of its requests; the driver (main.ml) gives it to the poller of an
+       operation the method starts. *)
+    operation_headers =
+      (fun o ->
+        match str api_version_extension o.operation with
+        | Some v -> [ (api_version_header, v) ]
+        | None -> []);
     (* The methods [Discovery.convert ~merge_patch] marks (the table
        [merge_patch] above): openapi-gen gives their body the patch of its
        schema, and its docs a paragraph on merge patches. *)

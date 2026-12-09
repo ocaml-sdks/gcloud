@@ -21,10 +21,10 @@ let patch ~project ~security_policy ?request_id ?update_mask ~body () =
            Gcloud_runtime.Query.opt "updateMask"
              Gcloud_runtime.field_mask_to_string update_mask;
          ])
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_security_policies.Security_policy.jsont, body))
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

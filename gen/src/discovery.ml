@@ -29,9 +29,10 @@
      they are client settings.
    - Media uploads and downloads ([mediaUpload], [supportsMediaDownload])
      travel in each method's [extra]; the driver writes their variants.
-   - A method's [apiVersion] (Compute's dated interfaces) travels in its
-     [extra] too: the driver sends it as the header [x-goog-api-version]
-     (an OpenAPI operation has no constant headers). *)
+   - A method's [apiVersion] (Compute's dated interfaces) is the
+     operation's [x-google-apiVersion], which the profile sends as the
+     header [x-goog-api-version], and travels in its [extra] too: the
+     driver gives it to the poller of an operation the method starts. *)
 
 type json = Yojson.Safe.t
 
@@ -115,8 +116,9 @@ and extra = {
           whose request is an object schema, without field mask *)
   api_version : string option;
       (** its [apiVersion] (Compute's dated interfaces: 2026-11-01), sent
-          as [x-goog-api-version] with its requests, as Google's Go
-          generator does *)
+          as [x-goog-api-version] with the polls of an operation it starts
+          (its own requests send it: Profile_google's
+          [operation_headers]) *)
 }
 
 (* A method's [mediaUpload]: its paths (templates from the root URL, as

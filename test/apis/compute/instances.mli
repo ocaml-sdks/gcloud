@@ -29,6 +29,8 @@ To prevent failure, Google recommends that you set the [returnPartialSuccess] pa
 
 {b Request:} [GET /compute/v1/projects/{project}/aggregated/instances]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [compute.instances.aggregatedList].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
@@ -108,6 +110,8 @@ val delete :
 
 {b Request:} [DELETE /compute/v1/projects/{project}/zones/{zone}/instances/{instance}]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [compute.instances.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
@@ -140,6 +144,8 @@ val get :
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/instances/{instance}]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [compute.instances.get].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
@@ -164,6 +170,8 @@ val insert :
 (** Creates an instance resource in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/zones/{zone}/instances]
+
+{b Sends:} [x-goog-api-version: 2026-11-01].
 
 {b Method:} [compute.instances.insert].
 

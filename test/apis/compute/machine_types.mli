@@ -27,6 +27,8 @@ To prevent failure, Google recommends that you set the [returnPartialSuccess] pa
 
 {b Request:} [GET /compute/v1/projects/{project}/aggregated/machineTypes]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [compute.machineTypes.aggregatedList].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
@@ -103,6 +105,8 @@ val get :
 (** Returns the specified machine type.
 
 {b Request:} [GET /compute/v1/projects/{project}/zones/{zone}/machineTypes/{machineType}]
+
+{b Sends:} [x-goog-api-version: 2026-11-01].
 
 {b Method:} [compute.machineTypes.get].
 

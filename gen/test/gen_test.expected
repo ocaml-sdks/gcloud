@@ -58,6 +58,8 @@ val list :
 == projects_items.mli: operations and pages
 (** {b Request:} [POST /v1/{name}:archive]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [example.projects.items.archive].
 
 {b API version:} [2026-11-01], sent as [x-goog-api-version] (a call's header of that name replaces it).
@@ -110,6 +112,8 @@ val aggregated_list :
   ((Schemas_projects_items.Aggregated_items.t, (string * Schemas_88e97f02_2.List_items_response.t)) Gcloud_runtime.Page.t) Gcloud_runtime.op
 
 (** {b Request:} [GET /v1/{name}/rows]
+
+{b Sends:} [x-goog-api-version: 2026-11-01].
 
 {b Method:} [example.projects.items.rows].
 
@@ -284,12 +288,16 @@ let get ~name ?view ?projection () =
       Gcloud_runtime.Query.opt "view" Get_view.to_string view;
       Gcloud_runtime.Query.opt "projection" Projection.to_string projection;
     ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [
+      [ ("x-goog-api-version", "2026-11-01") ];
+    ])
     ~response:(Gcloud_runtime.Json Schemas_88e97f02_2.Item.jsont)
     ()
 (** Gets an item.
 
 {b Request:} [GET /v1/{name}]
+
+{b Sends:} [x-goog-api-version: 2026-11-01].
 
 {b Method:} [example.projects.items.get].
 
@@ -611,7 +619,9 @@ let insert_media ~bucket ?name ?body () =
     ~query:(Stdlib.List.concat [
       Gcloud_runtime.Query.opt "name" Stdlib.Fun.id name;
     ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [
+      [ ("x-goog-api-version", "2026-11-01") ];
+    ])
     ~response:(Gcloud_runtime.Json Schemas_files.File.jsont)
     ())
 
@@ -625,7 +635,9 @@ let update_media ~bucket ~file ?body () =
     ?body:(Stdlib.Option.map (fun b -> Gcloud_runtime.Json_body (Schemas_files.File.jsont, b)) body)
     ~base_url:"https://example.googleapis.com/"
     ~path:(Stdlib.String.concat "" [ "/b/"; Gcloud_runtime.path_segment (Stdlib.Fun.id bucket); "/f/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id file) ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [
+      [ ("x-goog-api-version", "2026-11-01") ];
+    ])
     ~response:(Gcloud_runtime.Json Schemas_files.File.jsont)
     ())
 

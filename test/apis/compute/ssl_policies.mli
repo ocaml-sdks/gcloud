@@ -18,6 +18,8 @@ val get_iam_policy :
 
 {b Request:} [GET /compute/v1/projects/{project}/global/sslPolicies/{resource}/getIamPolicy]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [compute.sslPolicies.getIamPolicy].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].

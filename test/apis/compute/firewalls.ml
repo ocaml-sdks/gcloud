@@ -17,7 +17,7 @@ let delete ~project ~firewall ?request_id () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -41,8 +41,8 @@ let insert ~project ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~body:(Gcloud_runtime.Json_body (Schemas_firewalls.Firewall.jsont, body))
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -72,7 +72,7 @@ let list ~project ?filter ?max_results ?order_by ?page_token () =
            Gcloud_runtime.Query.opt "orderBy" Stdlib.Fun.id order_by;
            Gcloud_runtime.Query.opt "pageToken" Stdlib.Fun.id page_token;
          ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -98,9 +98,9 @@ let patch ~project ~firewall ?request_id ~body () =
     ~query:
       (Stdlib.List.concat
          [ Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id ])
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~body:
       (Gcloud_runtime.Json_body (Schemas_firewalls.Firewall.patch_jsont, body))
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

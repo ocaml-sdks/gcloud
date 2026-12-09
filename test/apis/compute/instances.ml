@@ -27,7 +27,7 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "serviceProjectNumber"
              Stdlib.Int64.to_string service_project_number;
          ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -60,7 +60,7 @@ let delete ~project ~zone ~instance ?no_graceful_shutdown ?request_id () =
              no_graceful_shutdown;
            Gcloud_runtime.Query.opt "requestId" Stdlib.Fun.id request_id;
          ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont
@@ -84,7 +84,7 @@ let get ~project ~zone ~instance () =
            "/instances/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id instance);
          ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~response:(Gcloud_runtime.Json Schemas_instances.Instance.jsont) ()
 
 let insert ~project ~zone ?request_id ?source_instance_template
@@ -108,8 +108,8 @@ let insert ~project ~zone ?request_id ?source_instance_template
            Gcloud_runtime.Query.opt "sourceMachineImage" Stdlib.Fun.id
              source_machine_image;
          ])
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~body:(Gcloud_runtime.Json_body (Schemas_instances.Instance.jsont, body))
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
     ~response:
       (Gcloud_runtime.Json
          (Gcloud_runtime.Operation.jsont

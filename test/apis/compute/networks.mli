@@ -18,6 +18,8 @@ val delete :
 
 {b Request:} [DELETE /compute/v1/projects/{project}/global/networks/{network}]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [compute.networks.delete].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute].
@@ -45,6 +47,8 @@ val get :
 
 {b Request:} [GET /compute/v1/projects/{project}/global/networks/{network}]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [compute.networks.get].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].
@@ -64,6 +68,8 @@ val insert :
 (** Creates a network in the specified project using the data included in the request.
 
 {b Request:} [POST /compute/v1/projects/{project}/global/networks]
+
+{b Sends:} [x-goog-api-version: 2026-11-01].
 
 {b Method:} [compute.networks.insert].
 
@@ -95,6 +101,8 @@ val list :
 (** Retrieves the list of networks available to the specified project.
 
 {b Request:} [GET /compute/v1/projects/{project}/global/networks]
+
+{b Sends:} [x-goog-api-version: 2026-11-01].
 
 {b Method:} [compute.networks.list].
 

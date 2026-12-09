@@ -21,6 +21,8 @@ This method fails if the quota information is unavailable for the region and if 
 
 {b Request:} [GET /compute/v1/projects/{project}/regions/{region}]
 
+{b Sends:} [x-goog-api-version: 2026-11-01].
+
 {b Method:} [compute.regions.get].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/compute], [https://www.googleapis.com/auth/compute.readonly].

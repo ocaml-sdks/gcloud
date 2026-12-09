@@ -27,7 +27,7 @@ let aggregated_list ~project ?filter ?include_all_scopes ?max_results ?order_by
            Gcloud_runtime.Query.opt "serviceProjectNumber"
              Stdlib.Int64.to_string service_project_number;
          ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~paging:Gcloud_runtime.Page.query
     ~response:
       (Gcloud_runtime.Json
@@ -57,5 +57,5 @@ let get ~project ~zone ~machine_type () =
            "/machineTypes/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id machine_type);
          ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~response:(Gcloud_runtime.Json Schemas_machine_types.Machine_type.jsont) ()

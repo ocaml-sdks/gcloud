@@ -12,5 +12,5 @@ let get ~project () =
            "/compute/v1/projects/";
            Gcloud_runtime.path_segment (Stdlib.Fun.id project);
          ])
-    ~headers:[ ("x-goog-api-version", "2026-11-01") ]
+    ~headers:(Stdlib.List.concat [ [ ("x-goog-api-version", "2026-11-01") ] ])
     ~response:(Gcloud_runtime.Json Schemas_projects.Project.jsont) ()

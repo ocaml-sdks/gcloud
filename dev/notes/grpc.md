@@ -505,3 +505,62 @@ of the same run tests (iii).
   - the Jane Street check covered repository names only;
   - the opam description search used an index dated 2026-05-06;
   - the package-name listing is opam-repository master as of 2026-12-09.
+
+## Proof of concept (2026-12-09)
+
+Run: Pub/Sub's `StreamingPull` over a gRPC layer of our own on `h2` 0.13.0, with
+Lwt and `tls-lwt` (certificates checked, ALPN `h2`), on OCaml 4.14, messages from
+`ocaml-protoc-plugin` 6.3.0, credentials from `Gcloud_lwt`. The code is on the branch
+`grpc-poc`, under `poc/grpc/` (not merged). It received a published message,
+acknowledged it on the stream, half-closed and read `grpc-status: 0` in the trailers.
+Six live runs; a unit test of the framing; an offline test of `h2`'s GOAWAY handling.
+
+What it settles:
+
+- **The strategy works.** `h2`'s framing, HPACK and flow control worked against Google
+  as they are. Sizes: a pure core of 333 lines (framing, headers, statuses), an Lwt
+  driver of 459 lines over `H2.Client_connection`, 156 lines reading frame headers.
+- **Google sends the response HEADERS with the first response message or with the
+  trailers, never before**: not within 2 s of the request HEADERS, nor within 10 s of
+  the first request message. A client that waits for them before writing deadlocks
+  (ocaml-grpc's Eio client does).
+- **Errors are not trailers-only**: response HEADERS (200, `application/grpc`), then
+  trailers with END_STREAM, then RST_STREAM NO_ERROR. Seen: NOT_FOUND for a missing
+  subscription, DEADLINE_EXCEEDED at the `grpc-timeout`. No
+  `grpc-status-details-bin` in any run.
+- **After a half-close the stream ends OK**, about 2 s later.
+- **`h2-lwt-unix` and gluten are not needed**, and were not used: a driver of our own
+  gives the end-of-input and frame-level control they lack. It uses no Lwt-specific
+  `h2` API, so Eio (over a `tls-eio` flow) and Async (over a `tls-async` session)
+  would be the same loop; neither was built.
+
+`h2`'s gaps, as observed:
+
+- **GOAWAY** (offline test): after any GOAWAY, `h2` stops reading and notifies no
+  stream, so streams the server would let finish cannot. The driver reads frame
+  headers itself to fail the streams above the last stream id and to end the others
+  when input ends.
+- **No reset of one stream**: a call can only be abandoned; the server keeps leasing
+  messages to it until the connection closes. A deadline of the client is local.
+- **Shutdown** sends GOAWAY but does not interrupt a pending read: the driver closes
+  TLS after a delay.
+- A RST_STREAM with an error code does reach the stream's error handler.
+
+`ocaml-protoc-plugin` on googleapis: `pubsub.proto` and its imports give 52,872 lines
+(2.0 MB, mostly doc comments, each three times); `pubsub.ml` compiles in about 6 s
+with 474 MB. One generated comment does not lex (`{get|put|...}` in `http.proto`),
+patched after generation. Unknown fields are dropped. Services carry no streaming
+flags.
+
+A production version needs, beyond this: cancellation of one stream and GOAWAY
+draining (a patched or forked `h2`); connections pooled and reopened, with a backoff
+on UNAVAILABLE; a token per stream opened; keepalive PINGs with a deadline;
+`grpc-status-details-bin` decoded into the SDK's errors; a size cap per method; the
+generated code trimmed; then each service's own layer (for `StreamingPull`: leases,
+deadline extensions, heartbeats, reopening).
+
+Not verified: a GOAWAY or an error RST_STREAM from Google; streams longer than a
+minute; token expiry during a stream; large messages (`h2` issue #278, messages over
+several DATA frames); `grpc-status-details-bin`; other methods and endpoints; why the
+exactly-once subscription sent no acknowledgement confirmation (the acknowledgement
+was checked by the absence of redelivery); Eio and Async.

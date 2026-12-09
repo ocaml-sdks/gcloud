@@ -3,6 +3,26 @@
 let retry =
   { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
+(* A clock that moves only when the test advances it. *)
+module Clock = struct
+  let now = ref 1_800_000_000.
+  let sleeping = ref []
+
+  let sleep d =
+    if d <= 0. then Lwt.return ()
+    else
+      let p, r = Lwt.wait () in
+      sleeping := (!now +. d, r) :: !sleeping;
+      p
+
+  let advance d =
+    now := !now +. d;
+    let due, later = List.partition (fun (t, _) -> t <= !now) !sleeping in
+    sleeping := later;
+    List.iter (fun (_, r) -> Lwt.wakeup r ()) due;
+    Lwt.pause ()
+end
+
 module S = Logging_scenarios.Scenarios.Make (struct
   type 'a io = 'a Lwt.t
   type client = Gcloud_lwt.Client.t
@@ -20,6 +40,14 @@ module S = Logging_scenarios.Scenarios.Make (struct
 
   module Lg = Gcloud_logging_lwt
 
+  module Lc = Gcloud_logging.Make (struct
+    include Gcloud_logging_lwt.Runner
+
+    let now _ = !Clock.now
+    let sleep _ d = Clock.sleep d
+  end)
+
+  let advance = Clock.advance
   let with_switch f = f ()
   let spawn () f = Lwt.async f
 

@@ -1,7 +1,8 @@
 == Async: entries.write
   > POST /v2/entries:write {"entries":[{"severity":"INFO","textPayload":"hello"},{"jsonPayload":{"k":"v"},"logName":"projects/p/logs/other%2Flog","trace":"t1"}],"labels":{"l":"1"},"logName":"projects/p/logs/app","resource":{"labels":{"project_id":"p"},"type":"global"}}
 == Async: the writer: count, delay, flush, close
-  after 4 entries and 0.3 s: 1 writes
+  after 4 entries, the clock not moved: 1 writes
+  1/4 s before the delay: 1 writes
   after the delay: 2 writes
   after flush: 3 writes
   > write [1 2 3]
@@ -9,6 +10,7 @@
   > write [5]
   > write [6]
   on_error: 1 log entries dropped
+  the runner's clock: sent by the timer: true, not before the delay: true
 == Async: flush while another fibre adds
   flush returned while the other fibre still added: true
 == Async: add once the writer's switch has finished

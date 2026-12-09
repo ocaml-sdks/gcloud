@@ -3,6 +3,25 @@
 let retry =
   { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
+(* A clock that moves only when the test advances it. *)
+module Clock = struct
+  let now = ref 1_800_000_000.
+  let sleeping = ref []
+
+  let sleep d =
+    if d > 0. then (
+      let p, r = Eio.Promise.create () in
+      sleeping := (!now +. d, r) :: !sleeping;
+      Eio.Promise.await p)
+
+  let advance d =
+    now := !now +. d;
+    let due, later = List.partition (fun (t, _) -> t <= !now) !sleeping in
+    sleeping := later;
+    List.iter (fun (_, r) -> Eio.Promise.resolve r ()) due;
+    Eio.Fiber.yield ()
+end
+
 let () =
   let server = Fake_api.start () in
   Eio_main.run (fun env ->
@@ -25,6 +44,14 @@ let () =
 
         module Lg = Gcloud_logging_eio
 
+        module Lc = Gcloud_logging.Make (struct
+          include Gcloud_logging_eio.Runner
+
+          let now _ = !Clock.now
+          let sleep _ d = Clock.sleep d
+        end)
+
+        let advance = Clock.advance
         let with_switch f = Eio.Switch.run f
         let spawn sw f = Eio.Fiber.fork ~sw f
 

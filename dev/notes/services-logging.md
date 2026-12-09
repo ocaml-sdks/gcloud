@@ -117,10 +117,11 @@ Cost: 14 entries, within the free allotment.
   that last before loop). Six CPU-bound busy loops did not raise the
   rate (0 of 200 before). Not a library bug: the writer's documentation
   asks for `flush` or `close` before exiting, and a timer left after
-  `close` finds nothing to send. Seen once, unrelated and not fixed: in
-  a load burst, two 5.4 loops at once printed `after the delay: 1
-  writes` (the timer's write not answered within the scenario's 1.2 s
-  margin).
+  `close` finds nothing to send. The writer's count and delay
+  thresholds run on a clock of the test's (`Lc` in `scenarios.ml`), and
+  the flush under constant writes is bounded by counts of writes: the
+  scenarios wait for what they count (5 s at most), with no margin on
+  how fast a run is.
 
 ## Not done or not run
 

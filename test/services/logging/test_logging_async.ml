@@ -5,6 +5,26 @@ open Async_kernel
 let retry =
   { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }
 
+(* A clock that moves only when the test advances it. *)
+module Clock = struct
+  let now = ref 1_800_000_000.
+  let sleeping = ref []
+
+  let sleep d =
+    if d <= 0. then Deferred.unit
+    else
+      let i = Ivar.create () in
+      sleeping := (!now +. d, i) :: !sleeping;
+      Ivar.read i
+
+  let advance d =
+    now := !now +. d;
+    let due, later = List.partition (fun (t, _) -> t <= !now) !sleeping in
+    sleeping := later;
+    List.iter (fun (_, i) -> Ivar.fill_if_empty i ()) due;
+    Deferred.unit
+end
+
 module S = Logging_scenarios.Scenarios.Make (struct
   type 'a io = 'a Deferred.t
   type client = Gcloud_async.Client.t
@@ -22,6 +42,14 @@ module S = Logging_scenarios.Scenarios.Make (struct
 
   module Lg = Gcloud_logging_async
 
+  module Lc = Gcloud_logging.Make (struct
+    include Gcloud_logging_async.Runner
+
+    let now _ = !Clock.now
+    let sleep _ d = Clock.sleep d
+  end)
+
+  let advance = Clock.advance
   let with_switch f = f ()
   let spawn () f = don't_wait_for (f ())
 

@@ -4,7 +4,9 @@
    buffer, failures reported to the callback and never raised, retries
    with insert ids), entries.list in pages (the token in the body),
    logs.list and logs.delete, and resource detection from fake
-   environments and metadata servers. *)
+   environments and metadata servers. The writer's thresholds run on a
+   clock that the scenario moves; what is counted is waited for, 5 s at
+   most. *)
 
 module L = Gcloud_logging
 module V2 = Gcloud_logging_v2
@@ -26,6 +28,17 @@ module type RUNNER = sig
       with type 'a io = 'a io
        and type client = client
        and type switch = switch
+
+  (** [Gcloud_logging.Make] applied to [Lg]'s runner with a clock of the
+      test's: its time moves only by {!advance}. *)
+  module Lc :
+    L.S
+      with type 'a io = 'a io
+       and type client = client
+       and type switch = switch
+
+  val advance : float -> unit io
+  (** Moves [Lc]'s clock forward and wakes its sleeps due by then. *)
 
   val with_switch : (switch -> 'a io) -> 'a io
   (** Background work of the writers, ended before the result. *)
@@ -95,54 +108,111 @@ module Make (R : RUNNER) = struct
     Fake_api.clear server;
     R.return ()
 
+  (* Until [f ()], checked every 10 ms, 5 s at most: whether it holds. *)
+  let until f =
+    let rec go n =
+      if f () || n = 0 then R.return (f ())
+      else
+        let* () = R.sleep 0.01 in
+        go (n - 1)
+    in
+    go 500
+
   let config = { L.Batch.default with max_count = 3; delay = 1. }
 
-  let writer server lg =
+  (* The thresholds with Lc, whose clock moves only when the scenario moves
+     it: what is sent is waited for, then counted. Then the timer with the
+     runner's clock: never before the delay. *)
+  let writer server =
     pr "== %s: the writer: count, delay, flush, close" R.name;
     Fake_api.set_handler server (fun _ -> ok);
     let failures = ref [] in
     let on_error f =
       failures := Format.asprintf "%a" L.pp_failure f :: !failures
     in
+    let lc =
+      R.Lc.v ~project:"p" (R.client ~base_url:(Fake_api.base_url server))
+    in
+    let count () = List.length (writes server) in
     let* () =
       R.with_switch (fun sw ->
-          let w = R.Lg.writer ~log_name:"app" ~config ~on_error lg sw in
+          let w = R.Lc.writer ~log_name:"app" ~config ~on_error lc sw in
           List.iter
-            (fun s -> R.Lg.add w (L.Entry.text s))
+            (fun s -> R.Lc.add w (L.Entry.text s))
             [ "1"; "2"; "3"; "4" ];
-          let* () = R.sleep 0.3 in
-          pr "  after 4 entries and 0.3 s: %d writes"
-            (List.length (writes server));
-          let* () = R.sleep 2.2 in
-          pr "  after the delay: %d writes" (List.length (writes server));
-          let* () = R.Lg.write w (L.Entry.text "5") in
-          let* () = R.Lg.flush w in
-          pr "  after flush: %d writes" (List.length (writes server));
-          let* () = R.Lg.write w (L.Entry.text "6") in
-          let* () = R.Lg.close w in
-          R.Lg.add w (L.Entry.text "after close");
-          R.return ())
+          let* _ = until (fun () -> count () >= 1) in
+          pr "  after 4 entries, the clock not moved: %d writes" (count ());
+          (* Steps of 1/4 s: the clock's sums are exact. *)
+          let* () = R.advance (config.delay -. 0.25) in
+          (* A write that is not due would come meanwhile. *)
+          let* () = R.sleep 0.05 in
+          pr "  1/4 s before the delay: %d writes" (count ());
+          let* () = R.advance 0.25 in
+          let* _ = until (fun () -> count () >= 2) in
+          pr "  after the delay: %d writes" (count ());
+          let* () = R.Lc.write w (L.Entry.text "5") in
+          let* () = R.Lc.flush w in
+          pr "  after flush: %d writes" (count ());
+          let* () = R.Lc.write w (L.Entry.text "6") in
+          let* () = R.Lc.close w in
+          R.Lc.add w (L.Entry.text "after close");
+          (* The timer armed for 5, if any, ends before the switch. *)
+          R.advance config.delay)
     in
     show_writes server;
     List.iter (pr "  on_error: %s") (List.rev !failures);
     (* Entries get an insert id and a timestamp: batches are retried. *)
+    let arrived = ref infinity in
+    Fake_api.set_handler server (fun _ ->
+        arrived := Float.min !arrived (Unix.gettimeofday ());
+        ok);
+    let lg =
+      R.Lg.v ~project:"p" (R.client ~base_url:(Fake_api.base_url server))
+    in
+    let delay = 0.2 in
+    let* () =
+      R.with_switch (fun sw ->
+          let w = R.Lg.writer ~config:{ L.Batch.default with delay } lg sw in
+          let t0 = Unix.gettimeofday () in
+          R.Lg.add w (L.Entry.text "timed");
+          let* sent = until (fun () -> count () >= 1) in
+          pr
+            "  the runner's clock: sent by the timer: %b, not before the \
+             delay: %b"
+            sent
+            (!arrived -. t0 >= delay -. 0.001);
+          R.Lg.close w)
+    in
+    Fake_api.clear server;
     R.return ()
 
-  (* Flush returns once what was written before the call is sent, while another
-     fibre keeps adding (every 5 ms, 200 at most; each request takes 20 ms). *)
+  (* Flush returns once what was written before the call is sent, while
+     another fibre keeps adding (every 5 ms; each request takes 20 ms):
+     the flush waits for two writes at most, the other fibre stops after
+     ten more, or after 1,000 entries. *)
   let flush_busy server lg =
     pr "== %s: flush while another fibre adds" R.name;
     Fake_api.set_handler server (fun _ ->
         Unix.sleepf 0.02;
         ok);
+    let count () = List.length (writes server) in
     let* () =
       R.with_switch (fun sw ->
           let w =
             R.Lg.writer ~config:{ L.Batch.default with delay = 0.05 } lg sw
           in
-          let stop = ref false and n = ref 0 in
+          let stop = ref false and adding = ref true in
+          let flushed_at = ref None and n = ref 0 in
           let rec loop () =
-            if !stop || !n >= 200 then R.return ()
+            if
+              !stop || !n >= 1000
+              ||
+              match !flushed_at with
+              | Some k -> count () >= k + 10
+              | None -> false
+            then (
+              adding := false;
+              R.return ())
             else (
               incr n;
               R.Lg.add w (L.Entry.text "x");
@@ -150,10 +220,11 @@ module Make (R : RUNNER) = struct
               loop ())
           in
           R.spawn sw loop;
-          let* () = R.sleep 0.1 in
+          let* _ = until (fun () -> count () >= 2) in
           R.Lg.add w (L.Entry.text "before");
+          flushed_at := Some (count ());
           let* () = R.Lg.flush w in
-          pr "  flush returned while the other fibre still added: %b" (!n < 200);
+          pr "  flush returned while the other fibre still added: %b" !adding;
           stop := true;
           R.Lg.close w)
     in
@@ -409,7 +480,7 @@ module Make (R : RUNNER) = struct
       R.Lg.v ~project:"p" (R.client ~base_url:(Fake_api.base_url server))
     in
     let* () = direct server lg in
-    let* () = writer server lg in
+    let* () = writer server in
     let* () = flush_busy server lg in
     let* () = after_switch server lg in
     let* () = failing server lg in

@@ -28,35 +28,40 @@ To propose to openapi-gen, one at a time, in this order:
 Also discussed there: OAuth 2 in a package of its own; a word list or an
 `x-ocaml-name` extension for names.
 
-More candidates for openapi-gen (sent for its maintainer's view on what
-exists there already):
+More candidates for openapi-gen, with its maintainer's view (all need
+the owner's go-ahead there):
 
-- Polling a long-running operation: the wait with a deadline, a backoff
-  and a cancel, with a typed result or error (`Gcloud_runtime.Operation`,
-  `Helpers.wait`); what "done" and "the result" are stays the SDK's.
-- A page token met twice as an error of its own (`Page_cycle`).
+- Polling a long-running operation: a generic loop (deadline, backoff,
+  cancel) taking from the SDK what "done" and "the result" are
+  (`Gcloud_runtime.Operation`, `Helpers.wait`). Would take, in the
+  runners.
+- A page token met twice as an error of its own (`Page_cycle`). Would
+  take, as a runner error.
 - JWTs signed with RS256 and the JWT-bearer grant
-  (`gcloud-auth-service-account`): GitHub Apps sign the same way.
+  (`gcloud-auth-service-account`): the GitHub SDK has its own copy.
+  Would take as a package of its own beside openapi-oauth2; low
+  priority.
 - The claims of an OpenID Connect ID token, read without checking its
-  signature (the identity after a consent).
-- SHA-256 and HMAC-SHA-256 from one place (openapi-oauth2's PKCE, the
-  Storage layer's signed URLs, webhooks elsewhere).
-- A batching helper over a runner (triggers by count, size and delay, a
-  flush, back-pressure, safe under cancellation): the Logging writer and
-  the Pub/Sub publisher each have one.
-- The retry loop with jitter of conflicting transactions
-  (`gcloud-services.runner`).
+  signature. Would take, in openapi-oauth2.
+- SHA-256 and HMAC-SHA-256 from one place. Would take, in
+  openapi-runtime (`Gcloud_auth.sha256` then goes).
+
+Staying here (no other SDK needs them): the batching of the Logging
+writer and of the Pub/Sub publisher, and the retry loop of conflicting
+transactions.
 
 To package on their own:
 
 - The proto3 JSON codecs for jsont (64-bit integers as strings, bytes in
   both base64 alphabets, timestamps and durations with ptime, field
   masks, doubles with `NaN` and `Infinity`, `Struct` and `Value`), now
-  in `Gcloud_runtime`.
-- `md2mld` (the guides as odoc pages, their examples compiled): this
-  repository and the Cloudflare SDK each have a copy.
-- The spec update's workflow and names diff, as something the SDKs
-  share.
+  in `Gcloud_runtime`: a repository of its own in the organisation.
+- `md2mld`: a wrapper over openapi-gen's converter, as the Cloudflare
+  SDK's; an executable in openapi-gen taking the pages, the repository's
+  URL and the references would replace both.
+- The spec update's workflow: openapi-gen has the names diff
+  (`openapi-gen-diff`); a reusable workflow for the commit and the pull
+  request could be shared.
 
 Then, here:
 

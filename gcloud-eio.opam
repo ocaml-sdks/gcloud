@@ -44,4 +44,5 @@ x-maintenance-intent: ["(latest)"]
 pin-depends: [
   ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#f5b5a37c48a6e48847a47d529e868421cdf321b2"]
   ["openapi-eio.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#f5b5a37c48a6e48847a47d529e868421cdf321b2"]
+  ["openapi-oauth2.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#f5b5a37c48a6e48847a47d529e868421cdf321b2"]
 ]

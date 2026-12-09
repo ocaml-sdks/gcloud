@@ -22,7 +22,7 @@ dune build $(for p in $pkgs; do printf './%s.opam ' "$p"; done)
 for p in $pkgs; do
   # The openapi-* packages it depends on (opam lint wants no others; the
   # packages of this repository pinned together pin them all).
-  deps=$(sed -n 's/^  "\(openapi-[a-z-]*\)".*/\1/p' "$p.opam")
+  deps=$(sed -n 's/^  "\(openapi-[a-z0-9-]*\)".*/\1/p' "$p.opam")
   [ -n "$deps" ] || continue
   {
     echo "pin-depends: ["

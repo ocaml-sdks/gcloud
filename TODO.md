@@ -120,8 +120,6 @@ No release is planned yet.
 
 ## Known problems
 
-- `test/io`'s Lwt test, "a wait cancelled": failed once in 20 runs under
-  load, never in 40 quiet runs.
 - `test/services/logging`'s Lwt test: a timing margin, one failure in
   about 2,400 runs.
 - `Gcloud_runtime.String_map.t` does not resolve in the pages of the

@@ -81,33 +81,69 @@ let () =
         let cancel = Gcloud_eio.Operation.cancel
       end) in
       S.main server;
-      (* Cancelling the fiber of a wait stops the polling. *)
+      (* Cancelling the fiber of a wait stops the polling: while a poll is
+         in flight (its answer held by the server until the client closes
+         the connection), then between two polls (the next one at least 6 s
+         away). The cancellation comes once the server has received the
+         third poll: every request sent before it is then in the server's
+         log, which is read again 0.2 s later. Bounded: each wait for the
+         server 5 s at most. *)
       print_endline "== Eio: a wait cancelled";
       let name = "projects/p/locations/l/operations/op9" in
+      let poll (r : Fake_api.request) =
+        r.meth = "GET" && String.ends_with ~suffix:name r.target
+      in
+      let polls () =
+        List.length (List.filter poll (Fake_api.requests server))
+      in
       Fake_api.set_handler server (fun _ ->
           Fake_api.json (Printf.sprintf {|{"name":"%s","done":false}|} name));
       let c = client ~base_url:(Fake_api.base_url server) in
-      let op =
-        Gcloud_eio.run c
-          (Gcloud_run_v2.Projects.Locations.Services.delete
-             ~name:"projects/p/locations/l/services/s" ())
-      in
       let clock = Eio.Stdenv.clock env in
-      let r =
-        Eio.Fiber.first
-          (fun () ->
-            ignore
-              (Gcloud_eio.Operation.wait
-                 ~backoff:{ initial = 0.02; multiplier = 1.; max_delay = 0.02 }
-                 c op);
-            `Done)
-          (fun () ->
-            Eio.Time.sleep clock 0.2;
-            `Cancelled)
+      let rec until n f =
+        if f () || n = 0 then f ()
+        else (
+          Eio.Time.sleep clock 0.01;
+          until (n - 1) f)
       in
-      let n = List.length (Fake_api.requests server) in
-      Eio.Time.sleep clock 0.2;
-      Printf.printf "cancelled: %b, polled before: %b, after: %d\n"
-        (r = `Cancelled) (n > 2)
-        (List.length (Fake_api.requests server) - n));
+      let case what ~held backoff =
+        Fake_api.clear server;
+        let gate = Fake_api.gate () in
+        (* Called after the request is logged: the third poll is held. *)
+        if held then
+          Fake_api.set_streaming server (fun r ->
+              if poll r && polls () = 3 then
+                Some
+                  ( 200,
+                    [ ("Content-Type", "application/json") ],
+                    [ Fake_api.Until_closed gate ] )
+              else None);
+        let op =
+          Gcloud_eio.run c
+            (Gcloud_run_v2.Projects.Locations.Services.delete
+               ~name:"projects/p/locations/l/services/s" ())
+        in
+        let r =
+          Eio.Fiber.first
+            (fun () ->
+              ignore (Gcloud_eio.Operation.wait ~backoff c op);
+              `Done)
+            (fun () ->
+              ignore (until 500 (fun () -> polls () >= 3));
+              `Cancelled)
+        in
+        let n = polls () in
+        let closed = (not held) || until 500 (fun () -> Fake_api.opened gate) in
+        Eio.Time.sleep clock 0.2;
+        Fake_api.set_streaming server (fun _ -> None);
+        Printf.printf "%s: cancelled: %b, polls before: %d%s, after: %d\n" what
+          (r = `Cancelled) n
+          (if held then Printf.sprintf ", its connection closed: %b" closed
+           else "")
+          (polls () - n)
+      in
+      case "during a poll" ~held:true
+        { initial = 0.02; multiplier = 1.; max_delay = 0.02 };
+      case "between polls" ~held:false
+        { initial = 0.001; multiplier = 20.; max_delay = 10. });
   Fake_api.stop server

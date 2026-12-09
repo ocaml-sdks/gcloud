@@ -78,35 +78,74 @@ module S = Scenarios.Make (struct
   let cancel = Gcloud_lwt.Operation.cancel
 end)
 
-(* Cancelling the promise of a wait stops the polling. *)
+(* Cancelling the promise of a wait stops the polling: while a poll is in
+   flight (its answer held by the server until the client closes the
+   connection), then between two polls (the next one at least 6 s away).
+   The cancellation comes once the server has received the third poll:
+   every request sent before it is then in the server's log, which is read
+   again 0.2 s later. Bounded: each wait for the server 5 s at most. *)
 let cancelled_wait server =
   print_endline "== Lwt: a wait cancelled";
   let name = "projects/p/locations/l/operations/op9" in
+  let poll (r : Fake_api.request) =
+    r.meth = "GET" && String.ends_with ~suffix:name r.target
+  in
+  let polls () = List.length (List.filter poll (Fake_api.requests server)) in
   Fake_api.set_handler server (fun _ ->
       Fake_api.json (Printf.sprintf {|{"name":"%s","done":false}|} name));
   let client =
     Gcloud_lwt.Client.make ~base_url:(Fake_api.base_url server) ~retry
       Gcloud_runtime.Anonymous
   in
+  let rec until n f =
+    if f () || n = 0 then Lwt.return (f ())
+    else Lwt.bind (Lwt_unix.sleep 0.01) (fun () -> until (n - 1) f)
+  in
+  let case what ~held backoff =
+    Fake_api.clear server;
+    let gate = Fake_api.gate () in
+    (* Called after the request is logged: the third poll is held. *)
+    if held then
+      Fake_api.set_streaming server (fun r ->
+          if poll r && polls () = 3 then
+            Some
+              ( 200,
+                [ ("Content-Type", "application/json") ],
+                [ Fake_api.Until_closed gate ] )
+          else None);
+    Lwt.bind
+      (Gcloud_lwt.run client
+         (Gcloud_run_v2.Projects.Locations.Services.delete
+            ~name:"projects/p/locations/l/services/s" ()))
+      (fun op ->
+        let w = Gcloud_lwt.Operation.wait ~backoff client op in
+        Lwt.bind
+          (until 500 (fun () -> polls () >= 3))
+          (fun _ ->
+            Lwt.cancel w;
+            let n = polls () in
+            Lwt.bind
+              (if held then until 500 (fun () -> Fake_api.opened gate)
+               else Lwt.return true)
+              (fun closed ->
+                Lwt.bind (Lwt_unix.sleep 0.2) (fun () ->
+                    Fake_api.set_streaming server (fun _ -> None);
+                    Printf.printf
+                      "%s: cancelled: %b, polls before: %d%s, after: %d\n" what
+                      (Lwt.state w = Lwt.Fail Lwt.Canceled)
+                      n
+                      (if held then
+                         Printf.sprintf ", its connection closed: %b" closed
+                       else "")
+                      (polls () - n);
+                    Lwt.return ()))))
+  in
   Lwt.bind
-    (Gcloud_lwt.run client
-       (Gcloud_run_v2.Projects.Locations.Services.delete
-          ~name:"projects/p/locations/l/services/s" ()))
-    (fun op ->
-      let w =
-        Gcloud_lwt.Operation.wait
-          ~backoff:{ initial = 0.02; multiplier = 1.; max_delay = 0.02 }
-          client op
-      in
-      Lwt.bind (Lwt_unix.sleep 0.2) (fun () ->
-          Lwt.cancel w;
-          let n = List.length (Fake_api.requests server) in
-          Lwt.bind (Lwt_unix.sleep 0.2) (fun () ->
-              Printf.printf "cancelled: %b, polled before: %b, after: %d\n"
-                (Lwt.state w = Lwt.Fail Lwt.Canceled)
-                (n > 2)
-                (List.length (Fake_api.requests server) - n);
-              Lwt.return ())))
+    (case "during a poll" ~held:true
+       { initial = 0.02; multiplier = 1.; max_delay = 0.02 })
+    (fun () ->
+      case "between polls" ~held:false
+        { initial = 0.001; multiplier = 20.; max_delay = 10. })
 
 let () =
   let server = Fake_api.start () in

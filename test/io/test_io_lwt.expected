@@ -228,4 +228,5 @@ rename, wait: error: Invalid_argument: Gcloud_runtime.Operation: the name "elsew
 run, wait ~deadline:0.3: Operation_timeout projects/p/locations/l/operations/op1, waited at least the deadline: true, at most 1s: true; returned within 1s: true
 compute, wait ~deadline:0.5: Operation_timeout op-4, waited at least the deadline: true, at most 1.2s: true; returned within 1.2s: true
 == Lwt: a wait cancelled
-cancelled: true, polled before: true, after: 0
+during a poll: cancelled: true, polls before: 3, its connection closed: true, after: 0
+between polls: cancelled: true, polls before: 3, after: 0

@@ -250,7 +250,8 @@ raises, is retried only as `~verdict` says (below); after it, a body
 broken off is a transport error, not an end. Raising from `on_item` stops
 the stream and closes the connection, as cancelling the Lwt promise or
 the Eio fiber does. `~timeout` bounds each wait for the body (a stream
-lasts as long as it keeps moving, and `on_item`'s time does not count);
+lasts as long as it keeps moving, and `on_item`'s time does not count;
+with Eio and Async, a whole answer under `~whole` is read without it);
 `~deadline` bounds the whole call, its retries and its body, and fails it
 with `Other (Deadline _)`, not a transport error.
 

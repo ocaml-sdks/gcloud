@@ -15,10 +15,15 @@ To propose to openapi-gen, one at a time, in this order:
 4. A package of the fake server the tests use.
 
 Also discussed there: a word list or an `x-ocaml-name` extension for
-names. To report there: with Eio, a `next` of `with_stream` still waiting
-in a fiber outside `f` when `f` returns keeps the connection open until
-data comes, where the reader's documentation says it gives `None` (a
-`next` that `Fiber.first` cancels is fine).
+names. To report there: with Eio and Async, `stream_with` and
+`with_stream` read a whole answer under `~whole` outside the reads that
+their timeout bounds (`eio/openapi_eio.ml:1336`,
+`async/openapi_async.ml:1062` at `1742357`), so that an answer held
+after its headers is not cut (`test/io`); and with Eio, a `next` of
+`with_stream` still waiting in a fiber outside `f` when `f` returns
+kept the connection open until data came, in one run, where the
+reader's documentation says it gives `None` (a `next` that
+`Fiber.first` cancels is fine).
 
 
 The device flow for Google: a client of type "TVs and Limited Input

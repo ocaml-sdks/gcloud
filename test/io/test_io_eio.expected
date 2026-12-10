@@ -155,6 +155,7 @@ left after the first item (1): the connection closed: true
 left while a read waits: that read gave no item, the connection closed: true
 a failure: items 1, then HTTP 200, unexpected response: an event: String "one" does not parse to OCaml int value (at .n); read again: the same
 ~whole, a JSON answer: items none, the end; the result: sum 42, stopped false
+~whole, the answer held, ~timeout:0.3: stream_with: sum 42, stopped false; with_stream: sum 42, stopped false
 bound: items 1 2, the end; the result: sum 3, stopped false
 ~deadline:0.35: Deadline, items before it: true, the connection closed: true
 ~timeout:0.3, the reader waiting 1 s after each item: items 1 2 3, the end

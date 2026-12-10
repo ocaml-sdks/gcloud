@@ -489,7 +489,8 @@ type error =
           an undecodable response, an error status whose body is not
           Google's (a rate limit whose body is Google's is [Api]; a page
           cycle is [Page_cycle]; a poll's timeout is [Operation_timeout]),
-          or a [stream_with] or [with_response_body] whose [~deadline]
+          or a [stream_with], [with_stream] or [with_response_body] whose
+          [~deadline]
           passed ({!Openapi_runner.constructor-Deadline}: not a
           [Transport] error, which an idle timeout or a connection broken
           off is, and never retried). *)
@@ -578,8 +579,11 @@ val failure_verdict :
     delay; a transport error (no response, a transfer broken off, a
     timeout) as [Retry { safe = false }], as the runners take one;
     anything else (an undecodable 2xx response, a passed deadline,
-    [Invalid_argument]) [Fail]. A verdict's delay goes to {!Openapi_runner.Retry.delay} as
-    [retry_after]. *)
+    [Invalid_argument]) [Fail]. A verdict's delay goes to
+    {!Openapi_runner.Retry.delay} as [retry_after]. The runners' calls that
+    retry ([Gcloud_lwt.run], [Gcloud_lwt.with_stream] and the like) apply
+    {!retry_rules} themselves, and take a [~verdict] to change their
+    verdict on a failure. *)
 
 val log_redact : string list
 (** The query parameters whose values are secrets, replaced in logged URLs
@@ -877,8 +881,9 @@ module type RUNNER = sig
       come ([None] at its end), for responses read incrementally (a
       server-sent event stream) by code written once over the runners
       that reads on demand and retries on its own; a runner's
-      [stream_with] ([Gcloud_lwt.stream_with]) decodes a streamed answer
-      with [run]'s retries. The operation's [response] is ignored.
+      [stream_with] and [with_stream] ([Gcloud_lwt.stream_with],
+      [Gcloud_lwt.with_stream]) decode a streamed answer with [run]'s
+      retries. The operation's [response] is ignored.
 
       - Only a 2xx response reaches [f] (header names in lowercase);
         another fails with {!Gcloud_runtime.exception-Error} before [f],

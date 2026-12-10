@@ -137,7 +137,8 @@ let () =
           (Gcloud_eio.bound c).with_stream make op f
 
         (* The second read in a fiber that Fiber.first cancels once the
-           other has waited 0.1 s, as f returns. *)
+           other has waited 0.1 s, as f returns: the read ends with
+           Cancelled, without an item. *)
         let leave_waiting c make op =
           let clock = Eio.Stdenv.clock env in
           let got = ref "no read" in
@@ -147,15 +148,14 @@ let () =
                   ignore (r.next ());
                   Eio.Fiber.first
                     (fun () ->
-                      got :=
-                        match r.next () with
-                        | None -> "gave no item"
-                        | Some _ -> "gave an item"
-                        | exception (Eio.Cancel.Cancelled _ as e) -> raise e
-                        | exception e -> Printexc.to_string e)
-                    (fun () ->
-                      Eio.Time.sleep clock 0.1;
-                      got := "gave no item"));
+                      match r.next () with
+                      | None -> got := "gave no item"
+                      | Some _ -> got := "gave an item"
+                      | exception (Eio.Cancel.Cancelled _ as e) ->
+                          got := "gave no item";
+                          raise e
+                      | exception e -> got := Printexc.to_string e)
+                    (fun () -> Eio.Time.sleep clock 0.1));
               !got)
             (fun () ->
               Eio.Time.sleep clock 10.;

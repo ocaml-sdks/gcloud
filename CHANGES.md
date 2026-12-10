@@ -272,8 +272,10 @@ and `gcloud-proto-pubsub` on OCaml 4.14 or later, `gcloud-grpc-eio` and
   After it, a body broken off is a transport error, and the decoder's
   `finish` is not called; raising from `on_item`, or cancelling the Lwt
   promise or the Eio fiber, closes the connection; `?timeout` bounds
-  each wait for the body (not the time `on_item` takes), `?deadline` the
-  whole call; failures are `Gcloud_runtime.Error`, as `run`'s.
+  each wait for the body (not the time `on_item` takes; with Eio and
+  Async, not the read of a whole answer under `~whole` either),
+  `?deadline` the whole call; failures are `Gcloud_runtime.Error`, as
+  `run`'s.
 - `with_stream client decoder op f` in the three runners and in `bound`:
   openapi-gen's (in `CALLS`) on `run`'s requests, with `stream_with`'s
   options. The same items, read as `f` wants them: `f` gets a `reader`
@@ -284,7 +286,8 @@ and `gcloud-proto-pubsub` on OCaml 4.14 or later, `gcloud-grpc-eio` and
   or not (a `next` still waiting then gives `None`); a failure of `next`
   is `Gcloud_runtime.Error`, and the same at each later call. `?timeout`
   bounds each wait for the body within `next`, not `f`'s time between
-  two reads.
+  two reads (with Eio and Async, nor the read of a whole answer under
+  `~whole`).
 - `?verdict` on `run`, `fold_pages`, `all`, `items`, `poll`, `stream_with`
   and `with_stream`, and in `bound`: openapi-gen's, which decides how the
   call retries a failure. It gets openapi-gen's error and the verdict of

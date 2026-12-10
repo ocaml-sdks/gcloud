@@ -312,7 +312,8 @@ val stream_with :
     transport error, and the decoder's [finish] is not called). Raising
     from [on_item] closes the body and raises that exception; cancelling
     the fiber closes it too, also while [on_item] waits. [timeout] bounds
-    each wait for the body, not the time [on_item] takes; [deadline]
+    each wait for the body, but neither the time [on_item] takes nor
+    the read of a whole answer under [whole]; [deadline]
     (none by default) limits the whole call, in
     seconds: its retries, the wait for the response and the body. Once
     it has passed, no retry starts, no more items are given, the
@@ -331,8 +332,10 @@ type ('i, 'r) reader = ('i, 'r) Openapi_eio.reader = {
           [None] once the body has ended and given all its items, and then
           again. It raises as {!val-stream_with} does, and then the same
           exception at each call. Call it from one fiber at a time. Once
-          [with_stream]'s function is done, a call still waiting, or a
-          later one, gives [None]. *)
+          [with_stream]'s function is done, a later call gives [None]. A
+          call still waiting then in a fiber that outlives the function
+          can hold the connection until data comes: cancel it before the
+          function returns, as [Fiber.first] does. *)
   result : unit -> 'r;
       (** [result ()] is the decoder's result, once [next] has given
           [None]. Before that, it raises [Invalid_argument]. *)
@@ -368,7 +371,7 @@ val with_stream :
     returns, whether the body has been read to its end or not: to stop
     early, return; cancelling the fiber closes it too. [timeout] bounds
     each wait for the body within [next], not the time [f] takes between
-    two reads: [f] is cancelled when a read waits that long, or once
+    two reads (nor the read of a whole answer under [whole]): [f] is cancelled when a read waits that long, or once
     [deadline] has passed, and the call raises the timeout's error or
     [Other (Deadline _)]. With [whole], a response that is not
     [text/event-stream] gives no item, and [result] is [whole] of the

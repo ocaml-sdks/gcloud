@@ -2363,6 +2363,40 @@ module Make (R : RUNNER) = struct
     in
     pr "~whole, a JSON answer: %s" (outcome r);
     done_ ();
+    (* ~whole, the JSON answer held after its headers for longer than the
+       timeout (at most 5 s): stream_with's, then with_stream's. Lwt cuts
+       it; Eio and Async read a whole answer outside the reads that the
+       timeout bounds, and give it once it comes. *)
+    let held () =
+      let g = F.gate () in
+      F.set_streaming server (fun _ ->
+          Some
+            ( 200,
+              [ ("Content-Type", "application/json") ],
+              [ F.Until_closed g; F.Data {|{"n":42}|} ] ))
+    in
+    held ();
+    let* r1 =
+      attempt (fun () ->
+          R.stream_with ~timeout:0.3
+            ~whole:(fun n -> (n, false))
+            client decoder op)
+    in
+    done_ ();
+    held ();
+    let* r2 =
+      attempt (fun () ->
+          R.with_stream ~timeout:0.3
+            ~whole:(fun n -> (n, false))
+            client decoder op
+            (fun r ->
+              let* _ = R.next r in
+              R.return (R.result r)))
+    in
+    let shown = function Ok v -> sum v | Error e -> "error: " ^ kind e in
+    pr "~whole, the answer held, ~timeout:0.3: stream_with: %s; with_stream: %s"
+      (shown r1) (shown r2);
+    done_ ();
     serve [ F.Data (event 1 ^ event 2) ];
     let* r =
       attempt (fun () ->

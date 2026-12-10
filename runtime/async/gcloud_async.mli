@@ -280,8 +280,8 @@ val stream_with :
     transport error, and the decoder's [finish] is not called). A deferred
     cannot be cancelled: to stop early, raise from [on_item], which closes
     the body and fails [stream_with] with that exception, or give a
-    [deadline]. [timeout] bounds each wait for the body, not the time
-    [on_item] takes; [deadline] (none by default) limits
+    [deadline]. [timeout] bounds each wait for the body, but neither the time [on_item] takes nor
+    the read of a whole answer under [whole]; [deadline] (none by default) limits
     the whole call, in seconds: its retries, the wait for the response
     and the body. Once it has passed, no retry starts, no more items are
     given, the connection is closed, and the call fails with
@@ -337,7 +337,7 @@ val with_stream :
     body has been read to its end or not: to stop early, determine it,
     also while a [next] waits (that [next] then gives [None]). [timeout]
     bounds each wait for the body within [next], not the time [f] takes
-    between two reads; once [deadline] has passed, [next] fails with
+    between two reads (nor the read of a whole answer under [whole]); once [deadline] has passed, [next] fails with
     [Other (Deadline _)]. With [whole], a response that is not
     [text/event-stream] gives no item, and [result] is [whole] of the
     decoded response. Fails with {!Gcloud_runtime.Error}, [next]

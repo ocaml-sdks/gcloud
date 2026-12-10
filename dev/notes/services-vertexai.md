@@ -366,6 +366,27 @@ layer's. Every expected output stayed (`test_vx_pure` too), but:
   answer outside the reads it times (`eio/openapi_eio.ml:1336`,
   `async/openapi_async.ml:1062`; Lwt's is timed).
 
+On openapi-gen `f80c3a0` neither difference stands: `9c61035` times a
+`~whole` answer with Eio and Async as with Lwt, and `~count_pauses:true`
+(`f80c3a0`) makes `with_stream`'s timeout count the reader's pauses, as
+the layer's does. The prototype, rebased onto the runners that take
+`?count_pauses` (no conflict), its three instances passing
+`~count_pauses:true`, leaves every expected output of
+`test/services/vertexai` as it is, with each runner; without
+`~count_pauses`, only the line of the consumer's pauses differs, three
+times.
+
+What remains is that the move is not a simplification:
+
+- the cap's failure is told from the others only by its text, which the
+  layer matches to keep its own message;
+- an item cannot know that its event is the one the body ended in, so
+  the layer keeps a flag set around `finish` (`~partial` set to fail
+  would refuse a last event that decodes, which the layer gives);
+- a scripted runner cannot implement `with_stream` without writing the
+  retry loop again (`test_vx_pure`'s 90 lines), and its retry table
+  then tests that loop rather than the layer's.
+
 ## Doubts
 
 - `Response.text` and the conversations read the first candidate only.

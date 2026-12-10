@@ -4,7 +4,8 @@
 
    - basic: messages received and acknowledged once each, none back after
      their deadline;
-   - nack: a handler that fails, the message delivered again;
+   - nack: a handler that fails, the message delivered again (and
+     whether a nack of the first delivery's ack id reaches the second);
    - lease: a 25 s handler on a subscription with a 10 s deadline, its
      lease extended, the message not delivered again;
    - flow: at most 2 messages outstanding;
@@ -14,6 +15,8 @@
      Acknowledge of ids acknowledged, and of an id nacked);
    - shutdown: a subscriber stopped with handlers running, its messages
      received by a second one;
+   - idle: streams kept open 75 s by heartbeats (and what happens
+     without them);
    - missing: a missing subscription stops the subscriber with NOT_FOUND.
 
    Resources are named gcloud-ocaml-check-sub-*, in the project
@@ -322,8 +325,12 @@ module Make (R : RUNNER) = struct
   let count tbl k = Option.value ~default:0 (Hashtbl.find_opt tbl k)
   let incr_count tbl k = Hashtbl.replace tbl k (count tbl k + 1)
 
-  let start ?(settings = P.default) ch scn sub handler =
-    R.unscope (S.start ~settings ~on_event:(on_event scn) ch sub handler)
+  let start ?(settings = P.default) ?ended ch scn sub handler =
+    let on_event e =
+      (match (e, ended) with P.Stream_ended _, Some r -> incr r | _ -> ());
+      on_event scn e
+    in
+    R.unscope (S.start ~settings ~on_event ch sub handler)
 
   let stop scn s =
     let t = Unix.gettimeofday () in
@@ -632,6 +639,28 @@ module Make (R : RUNNER) = struct
     expect scn ok "not received again";
     stop (scn ^ " (second)") s2
 
+  (* Idle streams: kept open by heartbeats; without them (a heartbeat of
+     1000 s), what Pub/Sub does. *)
+  let idle ch =
+    let scn = "idle" in
+    let* _topic, sub = create_pair ch scn () in
+    let ended = ref 0 and ended' = ref 0 in
+    let s = start ~ended ch scn sub (fun _ -> R.return ()) in
+    let s' =
+      start ~settings:{ P.default with heartbeat = 1000. }
+        ~ended:ended' ch (scn ^ " (no heartbeat)") sub (fun _ -> R.return ())
+    in
+    let* () = R.sleep 75. in
+    let st = S.stats s and st' = S.stats s' in
+    pr
+      "  %s: with heartbeats: %d stream ends, %d requests; without: %d stream \
+       ends, %d streams opened"
+      scn !ended st.stream_requests !ended' st'.streams_opened;
+    expect scn (!ended = 0 && st.streams_opened = 1) "stream ended";
+    expect scn (st.stream_requests >= 2) "no heartbeat";
+    let* () = stop scn s in
+    stop (scn ^ " (no heartbeat)") s'
+
   let missing ch =
     let scn = "missing" in
     let sub = subscription_name "missing" in
@@ -669,6 +698,7 @@ module Make (R : RUNNER) = struct
       ("ordered", ordered);
       ("exactly-once", exactly_once);
       ("shutdown", shutdown);
+      ("idle", idle);
       ("missing", missing);
     ]
 

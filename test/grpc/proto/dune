@@ -1,0 +1,11 @@
+; Gcloud_proto_pubsub offline: messages through the method descriptors'
+; codecs, and the descriptors against the plugin's methods.
+
+(test
+ (name test_proto_pubsub)
+ (package gcloud-proto-pubsub)
+ (libraries
+  gcloud-proto-pubsub
+  gcloud-grpc
+  ocaml-protoc-plugin
+  ocaml-protoc-plugin.google_types))

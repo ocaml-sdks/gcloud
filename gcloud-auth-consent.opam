@@ -32,5 +32,5 @@ build: [
 dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
 pin-depends: [
-  ["openapi-oauth2-loopback.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#288c99dc1d3816dd767b2e7d0606a8535e565196"]
+  ["openapi-oauth2-loopback.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#5fa699e4f636ff68e032a80dfe5b2d6d1b83c4c3"]
 ]

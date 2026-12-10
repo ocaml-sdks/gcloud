@@ -273,7 +273,7 @@ module Make (R : RUNNER) = struct
         pr "listing %s*: topics [%s], subscriptions [%s]" check_prefix
           (String.concat " " t) (String.concat " " s)
     | Error e -> fail "listing" (error_to_string e));
-    R.return ()
+    R.return (match r with Ok l -> l | Error _ -> ([], []))
 
   (* {1 Helpers} *)
 
@@ -702,25 +702,39 @@ module Make (R : RUNNER) = struct
       ("missing", missing);
     ]
 
+  (* GCLOUD_CHECK_SWEEP=1: instead of the scenarios, deletes the
+     project's topics and subscriptions named gcloud-ocaml-check-sub-*,
+     those of a run that could not clean up (killed). Not while another
+     run is going. The cleanup below deletes them. *)
+  let sweep ch =
+    let* t, s = list_leftovers ch in
+    topics := t;
+    subscriptions := s;
+    R.return ()
+
   let main () =
-    pr "subscriber live check (%s): resources %s-*" R.name prefix;
+    let sweeping = Sys.getenv_opt "GCLOUD_CHECK_SWEEP" = Some "1" in
+    if sweeping then pr "subscriber live check (%s): sweep" R.name
+    else pr "subscriber live check (%s): resources %s-*" R.name prefix;
     let* ch = R.channel () in
     let* () =
-      R.all
-        (List.map
-           (fun (name, f) () ->
-             let t = Unix.gettimeofday () in
-             let* r = attempt (fun () -> f ch) in
-             (match r with
-             | Ok () -> pr "done %s (%.1f s)" name (Unix.gettimeofday () -. t)
-             | Error e -> fail name (error_to_string e));
-             R.return ())
-           scenarios)
+      if sweeping then sweep ch
+      else
+        R.all
+          (List.map
+             (fun (name, f) () ->
+               let t = Unix.gettimeofday () in
+               let* r = attempt (fun () -> f ch) in
+               (match r with
+               | Ok () -> pr "done %s (%.1f s)" name (Unix.gettimeofday () -. t)
+               | Error e -> fail name (error_to_string e));
+               R.return ())
+             scenarios)
     in
     (* Cleanup, whatever happened (a create that failed here may have
        succeeded at the server). *)
     let* () = cleanup ch in
-    let* () = list_leftovers ch in
+    let* _ = list_leftovers ch in
     pr "connections opened: %d" (R.Channel.connections_opened ch);
     let* () = R.Channel.shutdown ~grace:2. ch in
     pr "%s"

@@ -194,6 +194,7 @@ GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_async.exe #
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/vertexai/live_lwt.exe # model calls, ~12 requests
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/live_lwt.exe   # gRPC: a topic and a subscription; live_eio.exe, live_async.exe
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/subscriber/live_lwt.exe  # the streaming subscriber: 9 topics and subscriptions, ~2 min
+GCLOUD_CHECK_SWEEP=1 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/subscriber/live_lwt.exe  # deletes what a killed run left
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/compute/live_lwt.exe   # and live_eio.exe
 ./_build/default/checks/auth/auth_check.exe # prints the ADC source; no token
 node _build/default/checks/js/smoke.bc.js   # js_of_ocaml, network, no credentials

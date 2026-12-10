@@ -23,7 +23,9 @@ module Lwt_unary = struct
   (* BEGIN lwt-publish *)
   let publish ch ~topic messages =
     let messages =
-      List.map (fun s -> V1.PubsubMessage.make ~data:(Bytes.of_string s) ()) messages
+      List.map
+        (fun s -> V1.PubsubMessage.make ~data:(Bytes.of_string s) ())
+        messages
     in
     Gcloud_grpc_lwt.unary ~timeout:30.
       ~request_params:[ ("topic", topic) ]
@@ -42,7 +44,8 @@ module Lwt_unary = struct
         Lwt.return true)
       (function
         | Gcloud_runtime.Error e
-          when Gcloud_grpc.Status.code_of_error e = Some Gcloud_grpc.Code.Not_found ->
+          when Gcloud_grpc.Status.code_of_error e
+               = Some Gcloud_grpc.Code.Not_found ->
             Lwt.return false
         | e -> Lwt.fail e)
   (* END lwt-errors *)
@@ -66,25 +69,37 @@ module Eio_pull = struct
   (* Receives messages of a subscription for [seconds], acknowledging
      each. *)
   let pull ~sw ~net ~clock ~subscription ~seconds =
-    let ch = Gcloud_grpc_eio.default_channel ~sw ~net ~clock "pubsub.googleapis.com" in
+    let ch =
+      Gcloud_grpc_eio.default_channel ~sw ~net ~clock "pubsub.googleapis.com"
+    in
     let stream =
       Gcloud_grpc_eio.bidi_streaming ~timeout:seconds
         ~request_params:[ ("subscription", subscription) ]
         ch Rpc.Subscriber.streaming_pull
     in
     Gcloud_grpc_eio.Stream.send stream
-      (V1.StreamingPullRequest.make ~subscription ~stream_ack_deadline_seconds:60 ());
+      (V1.StreamingPullRequest.make ~subscription
+         ~stream_ack_deadline_seconds:60 ());
     let rec loop () =
       match Gcloud_grpc_eio.Stream.next stream with
       | `Message (r : V1.StreamingPullResponse.t) ->
           List.iter
             (fun (m : V1.ReceivedMessage.t) ->
-              Option.iter (fun (p : V1.PubsubMessage.t) -> print_endline (Bytes.to_string p.data)) m.message)
+              Option.iter
+                (fun (p : V1.PubsubMessage.t) ->
+                  print_endline (Bytes.to_string p.data))
+                m.message)
             r.received_messages;
-          let ack_ids = List.map (fun (m : V1.ReceivedMessage.t) -> m.ack_id) r.received_messages in
-          Gcloud_grpc_eio.Stream.send stream (V1.StreamingPullRequest.make ~ack_ids ());
+          let ack_ids =
+            List.map
+              (fun (m : V1.ReceivedMessage.t) -> m.ack_id)
+              r.received_messages
+          in
+          Gcloud_grpc_eio.Stream.send stream
+            (V1.StreamingPullRequest.make ~ack_ids ());
           loop ()
-      | `End (s : Gcloud_grpc.Status.t) -> Format.printf "stream ended: %a@." Gcloud_grpc.Status.pp s
+      | `End (s : Gcloud_grpc.Status.t) ->
+          Format.printf "stream ended: %a@." Gcloud_grpc.Status.pp s
       | `Timeout -> loop ()
     in
     loop ()
@@ -100,8 +115,9 @@ module Async_unary = struct
     Deferred.bind (Gcloud_grpc_async.default_channel "pubsub.googleapis.com")
       ~f:(fun ch ->
         Deferred.map
-          (Gcloud_grpc_async.unary ~request_params:[ ("project", project) ] ch
-             Rpc.Publisher.list_topics
+          (Gcloud_grpc_async.unary
+             ~request_params:[ ("project", project) ]
+             ch Rpc.Publisher.list_topics
              (V1.ListTopicsRequest.make ~project ()))
           ~f:(fun (r : V1.ListTopicsResponse.t) ->
             List.map (fun (t : V1.Topic.t) -> t.name) r.topics))
@@ -113,7 +129,8 @@ module Emulator = struct
   (* The Pub/Sub emulator (gcloud beta emulators pubsub start): HTTP/2 in
      clear, no credentials. *)
   let emulator () =
-    Gcloud_grpc_lwt.channel ~transport:Gcloud_grpc.Client.Plain ~port:8085 "localhost"
+    Gcloud_grpc_lwt.channel ~transport:Gcloud_grpc.Client.Plain ~port:8085
+      "localhost"
   (* END emulator *)
 
   (* BEGIN config *)

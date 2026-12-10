@@ -1,0 +1,15 @@
+; gRPC with Async: Gcloud_grpc.Client.Make over Async_unix's TCP.
+
+(library
+ (name gcloud_grpc_async)
+ (public_name gcloud-grpc-async)
+ (libraries
+  gcloud-grpc
+  gcloud.runtime
+  gcloud.auth
+  gcloud-async
+  async_kernel
+  async_unix
+  core
+  bigstringaf
+  unix))

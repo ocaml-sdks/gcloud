@@ -1,0 +1,59 @@
+; Each runner over localhost TLS (a test CA) against the fake server in a
+; thread: the same scenarios (runner_scenarios.ml), and the runner's own
+; cancellation. Each test stops itself after 120 s (alarm).
+
+(library
+ (name fake_tcp)
+ (modules fake_tcp)
+ (libraries gcloud-grpc.fake threads.posix unix))
+
+(library
+ (name runner_scenarios)
+ (modules runner_scenarios)
+ (libraries fake_tcp gcloud-grpc gcloud-grpc.fake gcloud.runtime))
+
+(test
+ (name test_grpc_lwt)
+ (modules test_grpc_lwt)
+ (package gcloud-grpc-lwt)
+ (libraries
+  runner_scenarios
+  fake_tcp
+  gcloud-grpc
+  gcloud-grpc.fake
+  gcloud-grpc-lwt
+  openapi-lwt-curl
+  lwt
+  lwt.unix
+  unix))
+
+(test
+ (name test_grpc_eio)
+ (modules test_grpc_eio)
+ (package gcloud-grpc-eio)
+ (libraries
+  runner_scenarios
+  fake_tcp
+  gcloud-grpc
+  gcloud-grpc.fake
+  gcloud-grpc-eio
+  eio
+  eio_main
+  unix))
+
+(test
+ (name test_grpc_async)
+ (modules test_grpc_async)
+ (package gcloud-grpc-async)
+ (preprocess
+  (pps ppx_let))
+ (libraries
+  runner_scenarios
+  fake_tcp
+  gcloud-grpc
+  gcloud-grpc.fake
+  gcloud-grpc-async
+  async_kernel
+  async_unix
+  core
+  unix))

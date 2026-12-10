@@ -1,0 +1,25 @@
+; gcloud-grpc offline: its pieces without I/O, then the client over a
+; deterministic runner (virtual clock, sockets in memory) against the fake
+; server (gcloud-grpc.fake), in clear and over TLS with a test CA.
+
+(test
+ (name test_grpc_core)
+ (modules test_grpc_core)
+ (package gcloud-grpc)
+ (libraries gcloud-grpc gcloud.runtime openapi-runtime.runner base64))
+
+(library
+ (name vrun)
+ (modules vrun)
+ (libraries gcloud-grpc.fake bigstringaf))
+
+(test
+ (name test_grpc_client)
+ (modules test_grpc_client)
+ (package gcloud-grpc)
+ (libraries
+  vrun
+  gcloud-grpc
+  gcloud-grpc.fake
+  gcloud.runtime
+  openapi-runtime.runner))

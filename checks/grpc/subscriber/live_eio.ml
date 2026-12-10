@@ -22,6 +22,14 @@ let () =
     module Sub = Gcloud_pubsub_grpc_eio
 
     let unscope f = f ~sw
+
+    let subscribe_until =
+      Some
+        (fun ~settings ~grace ch sub handler ~until ->
+          Eio.Fiber.first
+            (fun () ->
+              Gcloud_pubsub_grpc_eio.subscribe ~settings ~grace ch sub handler)
+            until)
   end) in
   let code = S.main () in
   if code <> 0 then exit code

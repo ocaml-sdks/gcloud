@@ -173,11 +173,16 @@ with exactly-once delivery).
   in parallel.
 - **Stopping**: `Subscriber.stop ?grace` (30 s) half-closes the streams,
   nacks the messages waiting, gives the running handlers `grace` seconds,
-  nacks the rest, and waits for its last requests. With Lwt,
-  `Gcloud_pubsub_grpc_lwt.subscribe` is a promise whose cancellation stops
-  the subscriber; with Eio, a subscriber belongs to a switch, and ends at
-  once when the switch is cancelled (its messages come back after their
-  deadline); with Async, `stop`.
+  nacks the rest, and waits for its last requests. A cancellation does
+  the same with `subscribe`: with Lwt, `Gcloud_pubsub_grpc_lwt.subscribe`
+  is a promise whose cancellation rejects it at once and stops the
+  subscriber in the background; with Eio,
+  `Gcloud_pubsub_grpc_eio.subscribe` runs in the calling fibre, whose
+  cancellation stops the subscriber (its handlers, in a switch of its
+  own, are not cancelled during the grace) and raises once it has
+  stopped. A subscriber started with Eio's `~sw` instead ends at once
+  when that switch is cancelled (handlers cancelled, acks not sent: its
+  messages come back after their deadline). With Async, `stop`.
 - **Observing**: `~on_event` (streams opened and ended, the
   subscription's properties, handler failures, refused acks, leases let
   go), `stats`, `running`, `held`.
@@ -242,6 +247,26 @@ let main ~net ~clock ~project =
   in
   Eio.Time.sleep clock 30.;
   Sub.stop s;
+  Gcloud_grpc_eio.Channel.shutdown ch
+```
+
+Eio, stopped by a cancellation (the channel's switch is not the one
+cancelled, so the stop can still send):
+
+<!-- example: pubsub.ml streaming-eio-subscribe -->
+```ocaml
+(* Runs until the program is told to end ([stop] resolved): the handlers
+   running then have 10 s to finish, their acks are sent. *)
+let worker ~net ~clock ~project ~stop =
+  Eio.Switch.run @@ fun sw ->
+  let ch =
+    Gcloud_grpc_eio.default_channel ~sw ~net ~clock "pubsub.googleapis.com"
+  in
+  Eio.Fiber.first
+    (fun () ->
+      Gcloud_pubsub_grpc_eio.subscribe ~grace:10. ch ~project "orders-worker"
+        (fun m -> print_endline m.data))
+    (fun () -> Eio.Promise.await stop);
   Gcloud_grpc_eio.Channel.shutdown ch
 ```
 
@@ -332,6 +357,10 @@ Messages keep the generated value (`m.raw : Received_message.t`), and
 - A nack written on a stream that ends is not sent again: the message
   comes back after its deadline (a nack sent with an earlier delivery's
   ack id reaches the next delivery).
-- With Eio, a cancelled switch ends the subscriber at once: acks not yet
-  sent are lost, and their messages are delivered again.
+- With Eio, the switch of a subscriber started with `~sw`, when
+  cancelled, ends it at once: acks not yet sent are lost, and their
+  messages are delivered again (`subscribe` stops gracefully instead).
+  `subscribe`'s stop is bounded by its grace and the time its last
+  requests and the streams' ends are given (about 80 s at most); a
+  second cancellation has no effect (Eio cancels a fibre once).
 - Not checked against the emulator.

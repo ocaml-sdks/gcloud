@@ -15,6 +15,7 @@ module S = Subscriber_live_scenarios.Scenarios.Make (struct
   module Sub = Gcloud_pubsub_grpc_lwt
 
   let unscope x = x
+  let subscribe_until = None
 end)
 
 let () = exit (Lwt_main.run (S.main ()))

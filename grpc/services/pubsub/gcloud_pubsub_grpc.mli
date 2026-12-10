@@ -123,9 +123,11 @@
     handed out; those waiting are nacked; the handlers running, and the
     messages taken with {!S.Subscriber.next}, have [grace] seconds to
     finish, then their messages are nacked (a later ack or nack is
-    ignored, its result {!Expired}); the subscriber waits for its unary
-    calls (with exactly-once delivery, until answered) and the streams'
-    ends, cancelling those not ended after 10 s.
+    ignored, its result {!Expired}); the subscriber waits for its last
+    unary calls (35 s at most, then 30 s for those sent after the
+    streams' ends) and the streams' ends, cancelling those not ended
+    after 10 s. Handlers still running are left running (their acks are
+    not sent).
 
     {b Memory.} The subscriber holds the messages it leases (at most the
     flow-control limits, and the excess of one response per stream), the

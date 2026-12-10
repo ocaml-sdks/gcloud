@@ -22,6 +22,7 @@ module S = Subscriber_live_scenarios.Scenarios.Make (struct
   module Sub = Gcloud_pubsub_grpc_async
 
   let unscope x = x
+  let subscribe_until = None
 end)
 
 let () = exit (Async_unix.Thread_safe.block_on_async_exn S.main)

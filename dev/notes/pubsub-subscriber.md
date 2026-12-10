@@ -108,6 +108,28 @@ as decided when they are flushed: by unary calls if the change came
 first, except those already in another stream's outbox (with several
 streams), which are written there and reported `Acked` once written.
 
+## Eio: stopping on a cancellation
+
+Two forms. `Subscriber.start ~sw` puts every fibre of the subscriber
+(daemons: streams, timers, unary calls, handlers) in the caller's switch:
+cancelling it ends the subscriber at once, as Eio's structure wants
+(handlers cancelled, nothing more sent, the messages back after their
+deadline). `Gcloud_pubsub_grpc_eio.subscribe` stops gracefully on a
+cancellation, as `Gcloud_pubsub_grpc_lwt.subscribe` does: it blocks the
+calling fibre, which forks a fibre holding `Switch.run_protected`, the
+subscriber's own switch, so that the caller's cancellation does not reach
+the handlers; the caller waits for the subscriber's end and, when
+cancelled, runs `Subscriber.stop ?grace` under `Cancel.protect`, waits for
+the end, then raises the cancellation again. When the protected switch's
+body returns, its daemon fibres still running (handlers past the grace)
+are cancelled. Eio cancels a context once (a cancelling context ignores
+another cancellation, and a protected one is not reached from above), so
+a second cancellation cannot cut the stop short: the grace and the
+stop's own limits on its last requests bound it. The channel must live in
+a switch the cancellation does not reach (`Eio.Fiber.first` cancels only
+its fibre); otherwise its connection's fibres are cancelled and the stop
+sends nothing.
+
 ## Tests
 
 - `test/grpc/services/pubsub/fake_pubsub_grpc.ml`: Pub/Sub's subscriber
@@ -161,6 +183,10 @@ streams), which are written there and reported `Acked` once written.
 - Idle streams: with heartbeats, one stream for 75 s; without (a heartbeat
   of 1000 s), Pub/Sub did not end an idle stream within 75 s either (the
   60 s is from Google's clients' comments).
+- Eio's `subscribe` cancelled with a handler running (2 s handlers, one at
+  a time, four messages): the handler finished, the stop took 2.0 s, the
+  three messages waiting reached a second subscriber within 0.4 to 0.8 s,
+  and the acknowledged one did not come back (two runs).
 - A missing subscription: the stream ends `NOT_FOUND` (from the server)
   within 0.3 s.
 - Ordering and exactly-once subscriptions were created with the

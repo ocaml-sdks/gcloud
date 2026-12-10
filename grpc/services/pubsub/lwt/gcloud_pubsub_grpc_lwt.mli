@@ -26,8 +26,14 @@ val subscribe :
   (Gcloud_pubsub.message -> unit Lwt.t) ->
   unit Lwt.t
 (** {!Subscriber.start}, then {!Subscriber.wait}: a promise that runs the
-    subscriber until it fails. Cancelling it ([Lwt.cancel]) stops the
-    subscriber ({!Subscriber.stop} with [grace]), in the background. *)
+    subscriber until it fails (rejected with its error). Cancelling it
+    ([Lwt.cancel]) stops the subscriber ({!Subscriber.stop} with [grace]),
+    in the background: the promise is rejected with [Lwt.Canceled] at once.
+    Meanwhile the streams are half-closed, the messages waiting are
+    nacked, the running handlers are not cancelled and have [grace]
+    seconds to finish (their acks are sent), the messages of those still
+    running after it are nacked, and the stop waits for its last requests
+    (bounded as {!Subscriber.stop} says). *)
 
 (** The runner this is {!Gcloud_pubsub_grpc.Make} of: [Gcloud_grpc_lwt]'s. *)
 module Runner :

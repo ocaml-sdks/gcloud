@@ -139,6 +139,24 @@ module Streaming_eio = struct
   (* END streaming-eio *)
 end
 
+module Streaming_eio_subscribe = struct
+  (* BEGIN streaming-eio-subscribe *)
+  (* Runs until the program is told to end ([stop] resolved): the handlers
+     running then have 10 s to finish, their acks are sent. *)
+  let worker ~net ~clock ~project ~stop =
+    Eio.Switch.run @@ fun sw ->
+    let ch =
+      Gcloud_grpc_eio.default_channel ~sw ~net ~clock "pubsub.googleapis.com"
+    in
+    Eio.Fiber.first
+      (fun () ->
+        Gcloud_pubsub_grpc_eio.subscribe ~grace:10. ch ~project "orders-worker"
+          (fun m -> print_endline m.data))
+      (fun () -> Eio.Promise.await stop);
+    Gcloud_grpc_eio.Channel.shutdown ch
+  (* END streaming-eio-subscribe *)
+end
+
 module Streaming_async = struct
   (* BEGIN streaming-async *)
   open Async

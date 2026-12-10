@@ -15,6 +15,9 @@
      Acknowledge of ids acknowledged, and of an id nacked);
    - shutdown: a subscriber stopped with handlers running, its messages
      received by a second one;
+   - graceful (Eio): Gcloud_pubsub_grpc_eio.subscribe cancelled with a
+     handler running, the handler finishing, the messages waiting
+     received by a second subscriber;
    - idle: streams kept open 75 s by heartbeats (and what happens
      without them);
    - missing: a missing subscription stops the subscriber with NOT_FOUND.
@@ -51,6 +54,18 @@ module type RUNNER = sig
   module Sub : P.S with type 'a io = 'a io and type channel = Channel.t
 
   val unscope : 'a Sub.scoped -> 'a
+
+  val subscribe_until :
+    (settings:P.settings ->
+    grace:float ->
+    Channel.t ->
+    string ->
+    (Gcloud_pubsub.message -> unit io) ->
+    until:(unit -> unit io) ->
+    unit io)
+    option
+  (** Eio: [Gcloud_pubsub_grpc_eio.subscribe] in a fibre cancelled once
+      [until ()] returns, until it has stopped; [None] elsewhere. *)
 end
 
 let project () =
@@ -639,6 +654,61 @@ module Make (R : RUNNER) = struct
     expect scn ok "not received again";
     stop (scn ^ " (second)") s2
 
+  (* A subscriber whose fibre is cancelled (Eio's subscribe) with a handler
+     running: the handler finishes and its message is acked; the messages
+     waiting, nacked, come to a second subscriber at once. *)
+  let graceful ch =
+    match R.subscribe_until with
+    | None ->
+        pr "  graceful: Eio only, skipped";
+        R.return ()
+    | Some subscribe_until ->
+        let scn = "graceful" in
+        let* topic, sub = create_pair ch scn () in
+        let n = 4 in
+        let* () =
+          publish ch topic (List.init n (Printf.sprintf "graceful %d"))
+        in
+        let started = ref 0 and finished = ref 0 and t = ref 0. in
+        let* () =
+          subscribe_until
+            ~settings:{ P.default with max_concurrency = 1 }
+            ~grace:10. ch sub
+            (fun _ ->
+              incr started;
+              let* () = R.sleep 2. in
+              incr finished;
+              R.return ())
+            ~until:(fun () ->
+              let* ok = poll ~within:60. (fun () -> !started >= 1) in
+              expect scn ok "no handler started";
+              t := Unix.gettimeofday ();
+              R.return ())
+        in
+        let took = Unix.gettimeofday () -. !t in
+        pr
+          "  %s: cancelled with a handler running, stopped in %.2f s; %d \
+           handlers started, %d finished"
+          scn took !started !finished;
+        expect scn (!started >= 1 && !finished = !started) "handler cut";
+        expect scn (took < 10.) "grace";
+        let seen = Hashtbl.create 8 in
+        let s2 =
+          start ch (scn ^ " (second)") sub (fun m ->
+              incr_count seen m.data;
+              R.return ())
+        in
+        let expected = n - !finished in
+        let t = Unix.gettimeofday () in
+        let* _ = poll ~within:30. (fun () -> Hashtbl.length seen >= expected) in
+        pr "  %s: the second subscriber received %d of %d in %.2f s" scn
+          (Hashtbl.length seen) expected
+          (Unix.gettimeofday () -. t);
+        (* The acked ones do not come back. *)
+        let* () = R.sleep 3. in
+        expect scn (Hashtbl.length seen = expected) "acked or lost messages";
+        stop (scn ^ " (second)") s2
+
   (* Idle streams: kept open by heartbeats; without them (a heartbeat of
      1000 s), what Pub/Sub does. *)
   let idle ch =
@@ -698,6 +768,7 @@ module Make (R : RUNNER) = struct
       ("ordered", ordered);
       ("exactly-once", exactly_once);
       ("shutdown", shutdown);
+      ("graceful", graceful);
       ("idle", idle);
       ("missing", missing);
     ]

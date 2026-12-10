@@ -448,8 +448,9 @@ and `gcloud-proto-pubsub` on OCaml 4.14 or later, `gcloud-grpc-eio` and
   answer of its `Acknowledge`;
   flow control asked of the server and enforced by reading no further;
   ordering keys one message at a time; a handler form and a pull form;
-  a graceful stop (Lwt: a cancelled promise; Eio: a switch; Async:
-  `stop`); events and stats as the REST subscriber's. Tested offline on
+  a graceful stop (`stop`; Lwt and Eio: `subscribe`, stopped by a
+  cancellation; Eio: also a subscriber in a switch, ended at once with
+  it); events and stats as the REST subscriber's. Tested offline on
   a virtual clock against Pub/Sub in memory over the fake gRPC server,
   with each runner over TLS, and live with the three runners
   (`checks/grpc/subscriber`).

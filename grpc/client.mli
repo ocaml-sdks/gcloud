@@ -172,7 +172,7 @@ module type S = sig
         seconds from now (none by default). [request_params]: the request's
         routing fields ([x-goog-request-params], e.g.
         [[("subscription", name)]]). [max_receive], [max_queued]: the
-        connection's by default ({!Connection.config}). Fails with the
+        connection's by default ({!Gcloud_grpc.Connection.type-config}). Fails with the
         call's status if it ends before it is started (deadline, no
         connection). *)
 
@@ -221,7 +221,7 @@ module type S = sig
 
   (** {2 Typed calls}
 
-      With a {!Method.t}, whose kind selects the function. *)
+      With a {!Gcloud_grpc.Method.t}, whose kind selects the function. *)
 
   type ('req, 'resp) stream
   (** A typed call. *)

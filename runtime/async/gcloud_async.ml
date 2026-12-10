@@ -206,26 +206,28 @@ let poll ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
 (* openapi-gen's stream_with, on the request that [run] sends; its errors
    and the decoder's as [run]'s. *)
 let stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-    ?on_response ?on_retry ?credentials ?on_item ?whole (client : Client.t) make
-    op =
+    ?on_response ?on_retry ?credentials ?deadline ?on_item ?whole
+    (client : Client.t) make op =
   match prepare ?credentials client op with
   | exception e -> Io.fail e
   | op ->
       runner_errors (fun () ->
           R.stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-            ?on_response ?on_retry ?credentials ?on_item ?whole client.runner
-            make op)
+            ?on_response ?on_retry ?credentials ?deadline ?on_item ?whole
+            client.runner make op)
 
 (* The runner's download: one attempt (a 401 renews a provider's token),
    then the callback with a 2xx response; the pipe closed (the transfer
    aborted if not over) once the callback's deferred is determined. *)
-let with_response_body ?timeout ?on_response (client : Client.t) op f =
+let with_response_body ?timeout ?on_response ?deadline (client : Client.t) op f
+    =
   match prepare client op with
   | exception e -> Io.fail e
   | op ->
       Deferred.bind
         (runner_errors (fun () ->
-             R.download ?timeout ~retry:R.no_retry ?on_response client.runner op))
+             R.download ?timeout ~retry:R.no_retry ?on_response ?deadline
+               client.runner op))
         ~f:(fun (d : R.download) ->
           let read () =
             Deferred.bind (Pipe.read d.body) ~f:(function
@@ -271,7 +273,9 @@ module Runner = struct
         return ())
       f
 
-  let with_response_body = with_response_body
+  (* Without a deadline: the layers' requests take none. *)
+  let with_response_body ?timeout ?on_response c op f =
+    with_response_body ?timeout ?on_response c op f
 end
 
 module H = Gcloud_runtime.Helpers (Runner)
@@ -414,6 +418,7 @@ type bound = {
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
     ?credentials:bool ->
+    ?deadline:float ->
     ?on_item:('i -> unit Deferred.t) ->
     ?whole:('a -> 'r) ->
     (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
@@ -449,9 +454,10 @@ let bound client =
       op
   in
   let stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?credentials ?on_item ?whole make op =
+      ?on_response ?on_retry ?credentials ?deadline ?on_item ?whole make op =
     stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?credentials ?on_item ?whole client make op
+      ?on_response ?on_retry ?credentials ?deadline ?on_item ?whole client make
+      op
   in
   { client; run; fold_pages; all; items; poll; stream_with }
 

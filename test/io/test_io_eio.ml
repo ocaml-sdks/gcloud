@@ -46,7 +46,10 @@ let () =
             conn
 
         let default_with ~headers () = Gcloud_eio.Client.default ~headers conn
-        let with_response_body c op f = Gcloud_eio.with_response_body c op f
+
+        let with_response_body ?deadline c op f =
+          Gcloud_eio.with_response_body ?deadline c op f
+
         let return x = x
         let bind x f = f x
         let catch = Gcloud_eio.Io.catch
@@ -87,8 +90,10 @@ let () =
 
         let bound_poll c ready op = (Gcloud_eio.bound c).poll ready op
 
-        let stream_with ?timeout ?credentials ?on_item ?whole c make op =
-          Gcloud_eio.stream_with ?timeout ?credentials ?on_item ?whole c make op
+        let stream_with ?timeout ?credentials ?deadline ?on_item ?whole c make
+            op =
+          Gcloud_eio.stream_with ?timeout ?credentials ?deadline ?on_item ?whole
+            c make op
 
         let bound_stream_with ?on_item c make op =
           (Gcloud_eio.bound c).stream_with ?on_item make op
@@ -115,6 +120,7 @@ let () =
           | exception e -> Printexc.to_string e
 
         let sleep d = Eio.Time.sleep (Eio.Stdenv.clock env) d
+        let cancels_on_item = true
       end) in
       S.main server;
       (* Cancelling the fiber of a wait stops the polling: while a poll is

@@ -237,6 +237,7 @@ val run :
 val with_response_body :
   ?timeout:float ->
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?deadline:float ->
   Client.t ->
   'a Gcloud_runtime.op ->
   (int -> (string * string) list -> (unit -> string option Lwt.t) -> 'b Lwt.t) ->
@@ -251,8 +252,12 @@ val with_response_body :
     first); another status fails with {!Gcloud_runtime.Error} before
     [f]; [timeout] (default: the client's) bounds the wait for the
     headers, then each wait for body bytes. The transfer is closed when
-    [f]'s promise is determined; [on_response] as {!val-run}'s. In full:
-    {!Gcloud_runtime.RUNNER.with_response_body}. *)
+    [f]'s promise is determined; [on_response] as {!val-run}'s.
+    [deadline] (none by default) limits the whole call, in seconds: once
+    it has passed, the transfer is aborted, and [read] fails with
+    [Other (Deadline _)], as does [with_response_body] if no response had
+    come. In full: {!Gcloud_runtime.RUNNER.with_response_body} (whose
+    callers send no deadline). *)
 
 (** {!val-run}, the backend's [sleep] and clock, {!with_response_body}: what
     code written once over the runners ({!Gcloud_runtime.Helpers}, the
@@ -375,6 +380,7 @@ val stream_with :
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
   ?credentials:bool ->
+  ?deadline:float ->
   ?on_item:('i -> unit Lwt.t) ->
   ?whole:('a -> 'r) ->
   Client.t ->
@@ -409,6 +415,13 @@ val stream_with :
       also while [on_item] waits.
     - [timeout] (default: the client's) applies to inactivity: the stream
       may last as long as it keeps moving.
+    - [deadline] (none by default) limits the whole call, in seconds from
+      its start: its retries, the wait for the response, and the body.
+      Once it has passed, no retry starts, no more items are given, the
+      connection is closed, and [stream_with] fails at once with
+      [Other (Deadline _)] ({!Openapi_runner.constructor-Deadline}), also
+      while [on_item] waits (its promise is cancelled). A response that
+      came in time, such as a 403, fails as usual.
     - Failures are {!Gcloud_runtime.Error}, as {!val-run}'s; a decoder's
       ([Openapi_runner.Error], such as an event that does not decode or is
       longer than its [max_size]) too, as [Other (Unexpected _)] with
@@ -502,6 +515,7 @@ type bound = {
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
     ?credentials:bool ->
+    ?deadline:float ->
     ?on_item:('i -> unit Lwt.t) ->
     ?whole:('a -> 'r) ->
     (unit -> ('i, 'r) Openapi_runner.Stream.t) ->

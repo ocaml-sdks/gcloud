@@ -40,7 +40,10 @@ module S = Scenarios.Make (struct
            Deferred.return (Ok { Gcloud_auth.token = token (); expiry = None })))
 
   let default_with ~headers () = Gcloud_async.Client.default ~headers ()
-  let with_response_body c op f = Gcloud_async.with_response_body c op f
+
+  let with_response_body ?deadline c op f =
+    Gcloud_async.with_response_body ?deadline c op f
+
   let return = Deferred.return
   let bind x f = Deferred.bind x ~f
   let catch = Gcloud_async.Io.catch
@@ -90,8 +93,9 @@ module S = Scenarios.Make (struct
 
   let bound_poll c ready op = (Gcloud_async.bound c).poll ready op
 
-  let stream_with ?timeout ?credentials ?on_item ?whole c make op =
-    Gcloud_async.stream_with ?timeout ?credentials ?on_item ?whole c make op
+  let stream_with ?timeout ?credentials ?deadline ?on_item ?whole c make op =
+    Gcloud_async.stream_with ?timeout ?credentials ?deadline ?on_item ?whole c
+      make op
 
   let bound_stream_with ?on_item c make op =
     (Gcloud_async.bound c).stream_with ?on_item make op
@@ -112,6 +116,7 @@ module S = Scenarios.Make (struct
         | Error e -> Printexc.to_string e)
 
   let sleep d = Async_unix.after (Core.Time_float.Span.of_sec d)
+  let cancels_on_item = false
 end)
 
 (* A page failing: the reader sees the items before it, then the end. *)

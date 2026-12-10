@@ -37,7 +37,10 @@ module S = Scenarios.Make (struct
            Lwt.return (Ok { Gcloud_auth.token = token (); expiry = None })))
 
   let default_with ~headers () = Gcloud_lwt.Client.default ~headers ()
-  let with_response_body c op f = Gcloud_lwt.with_response_body c op f
+
+  let with_response_body ?deadline c op f =
+    Gcloud_lwt.with_response_body ?deadline c op f
+
   let return = Lwt.return
   let bind = Lwt.bind
   let catch = Lwt.catch
@@ -83,8 +86,9 @@ module S = Scenarios.Make (struct
 
   let bound_poll c ready op = (Gcloud_lwt.bound c).poll ready op
 
-  let stream_with ?timeout ?credentials ?on_item ?whole c make op =
-    Gcloud_lwt.stream_with ?timeout ?credentials ?on_item ?whole c make op
+  let stream_with ?timeout ?credentials ?deadline ?on_item ?whole c make op =
+    Gcloud_lwt.stream_with ?timeout ?credentials ?deadline ?on_item ?whole c
+      make op
 
   let bound_stream_with ?on_item c make op =
     (Gcloud_lwt.bound c).stream_with ?on_item make op
@@ -112,6 +116,7 @@ module S = Scenarios.Make (struct
       ]
 
   let sleep = Lwt_unix.sleep
+  let cancels_on_item = true
 end)
 
 (* Cancelling the promise of a wait stops the polling: while a poll is in

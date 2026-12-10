@@ -124,6 +124,7 @@ val run :
 val with_response_body :
   ?timeout:float ->
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?deadline:float ->
   Client.t ->
   'a Gcloud_runtime.op ->
   (int ->
@@ -136,8 +137,11 @@ val with_response_body :
     at the end, raising {!Gcloud_runtime.Error} if the transfer did not
     complete). The body's pipe is closed, aborting the transfer if it is
     not over, when [f]'s deferred is determined; [on_response] as
-    {!val-run}'s. In full:
-    {!Gcloud_runtime.RUNNER.with_response_body}. *)
+    {!val-run}'s. [deadline] (none by default) limits the whole call, in
+    seconds: once it has passed, the transfer is aborted, and [read] fails
+    with [Other (Deadline _)], as does [with_response_body] if no response
+    had come. In full: {!Gcloud_runtime.RUNNER.with_response_body} (whose
+    callers send no deadline). *)
 
 (** As [Gcloud_lwt.Runner]: {!val-run}, [sleep], the clock,
     {!with_response_body}. *)
@@ -230,6 +234,7 @@ val stream_with :
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
   ?credentials:bool ->
+  ?deadline:float ->
   ?on_item:('i -> unit Async_kernel.Deferred.t) ->
   ?whole:('a -> 'r) ->
   Client.t ->
@@ -247,8 +252,14 @@ val stream_with :
     is final and closes the body (a body that breaks off is a transport
     error, and the decoder's [finish] is not called). A deferred cannot be
     cancelled: to stop early, raise from [on_item], which closes the body
-    and fails [stream_with] with that exception. [timeout] applies to
-    inactivity. Fails with {!Gcloud_runtime.Error}, as {!val-run}, for
+    and fails [stream_with] with that exception, or give a [deadline].
+    [timeout] applies to inactivity; [deadline] (none by default) limits
+    the whole call, in seconds: its retries, the wait for the response
+    and the body. Once it has passed, no retry starts, no more items are
+    given, the connection is closed, and the call fails with
+    [Other (Deadline _)] ({!Openapi_runner.constructor-Deadline}), once
+    [on_item] returns if it is waiting then; a response that came in
+    time, such as a 403, fails as usual. Fails with {!Gcloud_runtime.Error}, as {!val-run}, for
     the runner's failures and the decoder's. {!with_response_body} gives
     the raw body instead, for code that reads it on demand and retries on
     its own. *)
@@ -339,6 +350,7 @@ type bound = {
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
     ?credentials:bool ->
+    ?deadline:float ->
     ?on_item:('i -> unit Async_kernel.Deferred.t) ->
     ?whole:('a -> 'r) ->
     (unit -> ('i, 'r) Openapi_runner.Stream.t) ->

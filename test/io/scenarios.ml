@@ -35,6 +35,7 @@ module type RUNNER = sig
   (** [Client.default ~headers]. *)
 
   val with_response_body :
+    ?deadline:float ->
     client ->
     'a Gcloud_runtime.op ->
     (int -> (string * string) list -> (unit -> string option io) -> 'b io) ->
@@ -148,6 +149,7 @@ module type RUNNER = sig
   val stream_with :
     ?timeout:float ->
     ?credentials:bool ->
+    ?deadline:float ->
     ?on_item:('i -> unit io) ->
     ?whole:('a -> 'r) ->
     client ->
@@ -177,6 +179,10 @@ module type RUNNER = sig
       if it ended so, else what happened. Bounded: 10 s. *)
 
   val sleep : float -> unit io
+
+  val cancels_on_item : bool
+  (** Whether a [stream_with]'s deadline cancels an [on_item] that waits
+      (Lwt, Eio), or fails the call once it returns (Async). *)
 end
 
 module F = Fake_api
@@ -1963,6 +1969,162 @@ module Make (R : RUNNER) = struct
     let* () = stop ~waiting:false in
     stop ~waiting:true
 
+  (* A deadline for the whole call (~deadline:0.35): during a body that
+     keeps moving (an event every 0.1 s, then held until the client closes
+     the connection), while on_item waits, before the headers (one request,
+     with retries), with_response_body's body; a stream that ends in time,
+     a 403 that came in time. The call fails with Deadline, no item comes
+     after it, the server sees the connection closed. Bounded: each wait
+     for the server 5 s at most, on_item's 10 s. *)
+  let stream_deadlines server =
+    pr "== stream_with ~deadline";
+    let base_url = F.base_url server in
+    let client = R.client_with ~base_url G.Anonymous in
+    let retrying = R.client_with ~retries:true ~base_url G.Anonymous in
+    let n_codec =
+      Jsont.Object.map Fun.id
+      |> Jsont.Object.mem "n" Jsont.int ~enc:Fun.id
+      |> Jsont.Object.finish
+    in
+    let op =
+      G.make ~meth:`GET ~path:"/v1/stream" ~response:(G.Json n_codec) ()
+    in
+    let event n = Printf.sprintf "data: {\"n\":%d}\n\n" n in
+    let sse = [ ("Content-Type", "text/event-stream") ] in
+    let decoder () =
+      Openapi_runner.Stream.fold ( + ) 0
+        (Openapi_runner.Stream.sse_json ~stop:"[DONE]" n_codec)
+    in
+    let kind = function
+      | G.Error (G.Other (Openapi_runner.Deadline _)) -> "Deadline"
+      | G.Error (G.Other (Openapi_runner.Transport _)) -> "transport error"
+      | G.Error e -> Format.asprintf "%a" G.pp_error e
+      | e -> Printexc.to_string e
+    in
+    let rec until n f =
+      if f () || n = 0 then R.return (f ())
+      else
+        let* () = R.sleep 0.01 in
+        until (n - 1) f
+    in
+    let outcome f =
+      R.catch
+        (fun () -> R.bind (f ()) (fun _ -> R.return "succeeded?!"))
+        (fun e -> R.return (kind e))
+    in
+    let trickle closed =
+      [
+        F.Data (event 1);
+        F.Sleep 0.1;
+        F.Data (event 2);
+        F.Sleep 0.1;
+        F.Data (event 3);
+        F.Sleep 0.1;
+        F.Data (event 4);
+        F.Until_closed closed;
+        F.Data (event 5);
+      ]
+    in
+    let done_ () =
+      F.clear server;
+      F.set_streaming server (fun _ -> None)
+    in
+    (* During the body, on_item returning at once or waiting: Lwt and
+       Eio cancel a waiting on_item, Async fails once it returns (0.6 s
+       later). *)
+    let in_body ~waiting =
+      let closed = F.gate () in
+      F.set_streaming server (fun _ -> Some (200, sse, trickle closed));
+      let over = ref false and late = ref 0 and seen = ref 0 in
+      let start = Unix.gettimeofday () in
+      let* r =
+        outcome (fun () ->
+            R.stream_with ~deadline:0.35 client decoder op ~on_item:(fun _ ->
+                if !over then incr late else incr seen;
+                if waiting then R.sleep (if R.cancels_on_item then 10. else 0.6)
+                else R.return ()))
+      in
+      let elapsed = Unix.gettimeofday () -. start in
+      over := true;
+      let* closed = until 500 (fun () -> F.opened closed) in
+      pr
+        "during the body%s: %s, items before it: %b, after it: %d%s, the \
+         connection closed: %b"
+        (if waiting then ", on_item waiting" else "")
+        r (!seen > 0) !late
+        (if waiting then
+           Printf.sprintf ", %s"
+             (if elapsed < 0.55 = R.cancels_on_item then
+                if R.cancels_on_item then "at once (on_item cancelled)"
+                else "once on_item returned"
+              else Printf.sprintf "after %.2f s?!" elapsed)
+         else "")
+        closed;
+      done_ ();
+      R.return ()
+    in
+    let* () = in_body ~waiting:false in
+    let* () = in_body ~waiting:true in
+    (* Before the headers: the answer comes after 1.5 s; no retry. *)
+    (* The requests counted once the server has answered (any other
+       request it got meanwhile is then logged). *)
+    let late what f =
+      let answered = Atomic.make false in
+      F.set_handler server (fun _ ->
+          Unix.sleepf 1.5;
+          Atomic.set answered true;
+          { F.status = 200; headers = sse; body = event 1 });
+      let* r = outcome f in
+      let* _ = until 500 (fun () -> Atomic.get answered) in
+      let* () = R.sleep 0.2 in
+      pr "%s, before the headers: %s, requests: %d" what r
+        (List.length (F.requests server));
+      done_ ();
+      R.return ()
+    in
+    let* () =
+      late "stream_with" (fun () ->
+          R.stream_with ~deadline:0.35 retrying decoder op)
+    in
+    let* () =
+      late "with_response_body" (fun () ->
+          R.with_response_body ~deadline:0.35 retrying op (fun _ _ _ ->
+              R.return ()))
+    in
+    (* with_response_body's body: read until it fails. *)
+    let closed = F.gate () in
+    F.set_streaming server (fun _ -> Some (200, sse, trickle closed));
+    let rec drain read =
+      let* c = read () in
+      match c with None -> R.return () | Some _ -> drain read
+    in
+    let* r =
+      outcome (fun () ->
+          R.with_response_body ~deadline:0.35 client op (fun _ _ read ->
+              drain read))
+    in
+    let* closed = until 500 (fun () -> F.opened closed) in
+    pr "with_response_body, its body: %s, the connection closed: %b" r closed;
+    done_ ();
+    F.set_streaming server (fun _ ->
+        Some (200, sse, [ F.Data (event 1 ^ event 2 ^ "data: [DONE]\n\n") ]));
+    let* r =
+      R.catch
+        (fun () ->
+          let* sum, stopped = R.stream_with ~deadline:5. client decoder op in
+          R.return (Printf.sprintf "sum %d, stopped %b" sum stopped))
+        (fun e -> R.return (kind e))
+    in
+    pr "ended in time: %s" r;
+    done_ ();
+    F.set_handler server (fun _ ->
+        F.json ~status:403
+          {|{"error":{"code":403,"message":"denied","status":"PERMISSION_DENIED"}}|});
+    let* r = outcome (fun () -> R.stream_with ~deadline:5. client decoder op) in
+    pr "a 403 in time: %s" r;
+    done_ ();
+    R.return ()
+
   let main server =
     let client = R.client ~base_url:(F.base_url server) in
     let* () = projects () in
@@ -1972,6 +2134,7 @@ module Make (R : RUNNER) = struct
     let* () = client_headers server in
     let* () = response_body server in
     let* () = streams server in
+    let* () = stream_deadlines server in
     let* () = secrets server in
     let* () = plain_http server in
     let* () = pages server client in

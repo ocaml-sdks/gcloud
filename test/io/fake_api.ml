@@ -12,7 +12,13 @@ type response = {
 }
 
 type gate = { opened : bool Atomic.t; passed : bool Atomic.t }
-type part = Data of string | Wait of gate | Until_closed of gate | Cut
+
+type part =
+  | Data of string
+  | Wait of gate
+  | Until_closed of gate
+  | Sleep of float
+  | Cut
 
 type t = {
   socket : Unix.file_descr;
@@ -151,7 +157,8 @@ let serve_chunked fd (status, headers, parts) =
         | Data s ->
             write_string fd (Printf.sprintf "%x\r\n%s\r\n" (String.length s) s)
         | Wait g -> wait_gate g
-        | Until_closed g -> wait_closed fd g);
+        | Until_closed g -> wait_closed fd g
+        | Sleep d -> Unix.sleepf d);
         go rest
   in
   go parts

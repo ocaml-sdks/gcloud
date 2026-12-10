@@ -488,7 +488,11 @@ type error =
       (** Anything else the runner reports: a transport failure or timeout,
           an undecodable response, an error status whose body is not
           Google's (a rate limit whose body is Google's is [Api]; a page
-          cycle is [Page_cycle]; a poll's timeout is [Operation_timeout]). *)
+          cycle is [Page_cycle]; a poll's timeout is [Operation_timeout]),
+          or a [stream_with] or [with_response_body] whose [~deadline]
+          passed ({!Openapi_runner.constructor-Deadline}: not a
+          [Transport] error, which an idle timeout or a connection broken
+          off is, and never retried). *)
   | Page_cycle of { token : string }
       (** Following pages came back to a page token already sent: the
           next page token of the last page fetched. The runners' pages
@@ -573,8 +577,8 @@ val failure_verdict :
     [Retry-After]); a [Rate_limited] error as a rate limit, with its
     delay; a transport error (no response, a transfer broken off, a
     timeout) as [Retry { safe = false }], as the runners take one;
-    anything else (an undecodable 2xx response, [Invalid_argument])
-    [Fail]. A verdict's delay goes to {!Openapi_runner.Retry.delay} as
+    anything else (an undecodable 2xx response, a passed deadline,
+    [Invalid_argument]) [Fail]. A verdict's delay goes to {!Openapi_runner.Retry.delay} as
     [retry_after]. *)
 
 val log_redact : string list

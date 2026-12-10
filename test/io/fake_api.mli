@@ -57,6 +57,7 @@ type part =
       (** Wait until the client closes the connection (or resets it), at
           most 5 s: the gate is then opened if it did, and passed in any
           case. A client that releases a transfer early is seen here. *)
+  | Sleep of float  (** Wait so many seconds. *)
   | Cut
       (** The connection closed there, without the body's last chunk: a
           body broken off. The parts after it are not sent. *)

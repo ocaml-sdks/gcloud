@@ -141,6 +141,14 @@ a token over plain http: error: Invalid_argument: Gcloud_async: credentials woul
 ~timeout:0.3, stalled: error: transport error; items 1; fed true, finish false
 stopped: stopped, the connection closed: true
 stopped, on_item waiting: stopped, the connection closed: true
+== stream_with ~deadline
+during the body: Deadline, items before it: true, after it: 0, the connection closed: true
+during the body, on_item waiting: Deadline, items before it: true, after it: 0, once on_item returned, the connection closed: true
+stream_with, before the headers: Deadline, requests: 1
+with_response_body, before the headers: Deadline, requests: 1
+with_response_body, its body: Deadline, the connection closed: true
+ended in time: sum 3, stopped true
+a 403 in time: HTTP 403 PERMISSION_DENIED: denied
 == credentials in logs and errors
 a token, 200: 2 events, the secret in: logs false, the error false
 a token, 401: 3 events, the secret in: logs false, the error false

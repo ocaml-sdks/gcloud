@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `147bacf` and protojson-jsont
+`gcloud-services-async`. On openapi-gen `9c248f6` and protojson-jsont
 `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`
 and `gcloud-proto-pubsub` on OCaml 4.14 or later, `gcloud-grpc-eio` and
 `gcloud-grpc-async` on 5.1 or later, on the fork of h2

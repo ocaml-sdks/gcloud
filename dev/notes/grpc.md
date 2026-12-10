@@ -596,3 +596,37 @@ stream found without a linear scan, the fixes for late frames in a commit of the
 Still not verified: a GOAWAY or an error RST_STREAM sent by Google (offline tests
 only); PUSH_PROMISE on a reset stream; trailers split over CONTINUATION frames (h2
 loses them).
+
+## The three runners (2026-12-10)
+
+The proof of concept (`grpc-poc`) now has one core without I/O and a driver per runner,
+all run against Pub/Sub: the two live scenarios passed four times each with Eio and
+with Async, twice each with Lwt.
+
+- **Shared**: `grpc_core` (333 lines: framing, headers, statuses), `grpc_h2` (474: the
+  steps of the read and write loops over `H2.Client_connection`, calls, cancel,
+  deadlines, PING, shutdown, and the signature `S` each runner implements), `grpc_tls`
+  (24: roots from ca-certs, ALPN `h2`), `wire` (164).
+- **Per runner**, about 250 lines each: the TLS connection (`tls-lwt`; `tls-eio` over
+  the socket's flow; `tls-async`'s session on the TCP reader and writer), the two loops,
+  the call API in the runner's idiom. `h2` needs no socket: its own Eio and Async
+  wrappers are not used.
+- **Cancellation**: with Eio, a fiber cancelled while it waits on a call resets the
+  call, and the connection's fibers belong to the caller's switch; with Lwt and Async, an
+  explicit `cancel`, and a deadline on the status.
+- **Tests without the network**: the shared core against a fake gRPC server in memory;
+  each driver over a socket pair.
+- No difference between runners in what is sent or received.
+
+Found on the way: a use of `Lazy.is_val` that fails on OCaml 5; a call open when the
+connection ends reported INTERNAL, now UNAVAILABLE.
+
+Not done: back-pressure (received messages queue without bound); reconnection; a token
+per stream; ALPN or certificate failures; large messages against Google.
+
+The shape this suggests for packages: a `gcloud-grpc` without a runner (codes, framing,
+statuses and their details, the connection and call machine, the TLS configuration,
+keepalive and backoff as pure state, a fake server for tests); `gcloud-grpc-lwt`,
+`-eio`, `-async` (the connection, the loops, the calls, a channel that reconnects, a
+token per stream); the generated messages in packages per API, trimmed; each service's
+layer written once over the signature `S`, as the REST layers are over theirs.

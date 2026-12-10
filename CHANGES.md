@@ -238,9 +238,10 @@ and `gcloud-proto-pubsub` on OCaml 4.14 or later, `gcloud-grpc-eio` and
 - Media (`Gcloud_media`): simple, multipart and resumable uploads,
   resumable from another process; streamed downloads with ranges, resumed
   after a broken transfer; CRC32C checked both ways. A resumable upload's
-  retries are made by openapi-gen's `Openapi_runner.Retry_loop`, the
-  policy's `max_elapsed` bounding those of each chunk; a download's do
-  not apply it.
+  retries and a download's are made by openapi-gen's
+  `Openapi_runner.Retry_loop`, the policy's `max_elapsed` bounding those
+  of each chunk of the upload, and those of the download, started again
+  once bytes arrive.
 - Client headers: the runners' `Client.make`, `of_credentials` and
   `default` take `?headers` (openapi-gen's client headers), sent with
   every request of the client: calls, pages, the polls of operations,

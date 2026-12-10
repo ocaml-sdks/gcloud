@@ -10,6 +10,9 @@
 == a resumable upload, max_elapsed 1 s, 5 retries, 0.4 s delays
   no progress: HTTP 503 (); 3 requests, slept 2 times
   progress after 0.775 s: done; 5 requests, slept 3 times
+== a download, max_elapsed 1 s, 5 retries, 0.4 s delays
+  no progress: HTTP 503 (m); 3 requests, slept 2 times
+  bytes after 0.8 s: done; 5 requests, slept 4 times
 == CRC32C
   "123456789": e3069283 (want e3069283)
   32 zeros: 8a9136aa (want 8a9136aa)

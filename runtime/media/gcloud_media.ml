@@ -1016,46 +1016,56 @@ module Make (R : RUNNER) = struct
       | Some _, _ | None, Some { size = Some _; _ } -> true
       | None, _ -> false
     in
-    (* Retried here rather than by Retry_loop: a failure after progress
-       waits a first attempt's delay, then counts as the second, a count
-       that Retry_loop.run cannot start again; the policy's max_elapsed
-       is not applied. *)
-    let rec attempt n =
-      let before = !pos in
-      let headers = ref [] in
-      let* r =
-        try_ (fun () ->
-            R.with_response_body ?timeout
-              ~on_response:(fun ~status:_ ~headers:h -> headers := h)
-              client (request ()) body)
-      in
-      match r with
-      | Ok () when done_ () || not (known_end ()) -> return ()
-      | Ok () when !pos > before -> attempt 1
-      | Ok () ->
-          R.fail
-            (unexpected
-               (Printf.sprintf
-                  "the response ended at byte %Ld, short of the end" !pos))
-      | Error e when error_status e = Some 416 && done_ () -> return ()
-      | Error e when error_status e = Some 416 && !meta <> None -> (
-          (* At the end of data whose size was not announced. *)
-          match last with
-          | None -> return ()
-          | Some _ -> R.fail e)
-      | Error e when retryable e -> (
-          let n = if !pos > before then 1 else n in
-          match
-            C.Retry.delay policy ~attempt:n
-              ~retry_after:(retry_after client ~headers:!headers e)
-          with
-          | Some delay ->
-              let* () = R.sleep client delay in
-              attempt (n + 1)
-          | None -> R.fail e)
-      | Error e -> R.fail e
+    (* The failure an attempt asks to retry, with the server's delay if
+       any; every other failure is final. *)
+    let retried = ref None and before = ref !pos in
+    let classify e : C.Retry.verdict =
+      match !retried with
+      | Some (e', delay) when e' == e -> Retry { delay; safe = true }
+      | _ -> Fail
     in
-    let* () = attempt 1 in
+    (* The requests from [pos], with the policy: a failure after bytes
+       arrived counts as a first attempt, and the policy's max_elapsed
+       starts again ([~progress]); a response ending short of the end
+       after bytes arrived starts another run, for the rest. *)
+    let rec requests () =
+      let* more =
+        Loop.run ~classify
+          ~progress:(fun _ -> !pos > !before)
+          ~retry:policy ~sleep:(R.sleep client)
+          ~now:(fun () -> R.now client)
+          (fun ~attempt:_ ~time_left:_ ->
+            retried := None;
+            before := !pos;
+            let headers = ref [] in
+            let* r =
+              try_ (fun () ->
+                  R.with_response_body ?timeout
+                    ~on_response:(fun ~status:_ ~headers:h -> headers := h)
+                    client (request ()) body)
+            in
+            match r with
+            | Ok () when done_ () || not (known_end ()) -> return false
+            | Ok () when !pos > !before -> return true
+            | Ok () ->
+                R.fail
+                  (unexpected
+                     (Printf.sprintf
+                        "the response ended at byte %Ld, short of the end" !pos))
+            | Error e when error_status e = Some 416 && done_ () -> return false
+            | Error e when error_status e = Some 416 && !meta <> None -> (
+                (* At the end of data whose size was not announced. *)
+                match last with
+                | None -> return false
+                | Some _ -> R.fail e)
+            | Error e when retryable e ->
+                retried := Some (e, retry_after client ~headers:!headers e);
+                R.fail e
+            | Error e -> R.fail e)
+      in
+      if more then requests () else return ()
+    in
+    let* () = requests () in
     match !meta with
     | None -> R.fail (unexpected "no response")
     | Some m -> (

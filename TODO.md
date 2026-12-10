@@ -40,13 +40,6 @@ To package on their own:
 
 Then, here:
 
-- The media layer's downloads: their retries on openapi-gen's
-  `Openapi_runner.Retry_loop`, as a resumable upload's, which would bound
-  them by the policy's `max_elapsed` (they do not apply it). A failure
-  after progress is retried with a first attempt's delay, then counts as
-  the second: `Retry_loop.run` keeps its count to itself, so this needs
-  a way to start it again from an attempt, or a first attempt that only
-  raises the failure again.
 - `Gcloud_runtime`'s pages show text inherited from `Openapi_runtime`
   whose examples name other APIs: to be reworded upstream.
 

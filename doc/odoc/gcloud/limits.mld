@@ -32,7 +32,6 @@ Server streams over REST: the Vertex AI layer reads Gemini's [streamGenerateCont
 {ul
 {- {b The metadata server, workload identity federation and federated users}: tested offline only. (Service-account keys and impersonation were checked live with Lwt and Eio, signed URLs with Lwt.)}
 {- {b Vertex AI}: Gemini on Vertex AI only (no Gemini Developer API backend); generation, streaming, conversations, function calling and JSON mode checked live with one model ([gemini-3.1-flash-lite]), embeddings with two; thoughts, safety blocks, an error in the middle of a stream and media parts against a fake only. Not covered by the layer (the whole [aiplatform:v1] binding is generated on demand): tuning, batch prediction, caches, files, endpoints, Imagen and Veo. 403 "eligible paid billing account" refusals are not retried ({{!page-vertexai} Errors}).}
-{- {b Media downloads}: their retries do not apply the policy's [max_elapsed] (a resumable upload's apply it to each chunk).}
 {- {b Async} live: through the service layers (all eight were checked live with Async, as with Lwt and Eio); the generated APIs' own live checks ([live_api], Compute, media) ran with Lwt and Eio only.}
 {- {b mTLS endpoints} (and certificate-bound tokens): not supported; the endpoints are listed ([mtls_root_url]), not used.}
 {- {b Universe domains} other than [googleapis.com]: offline only.}

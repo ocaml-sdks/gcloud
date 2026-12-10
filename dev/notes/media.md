@@ -117,10 +117,12 @@ Failures are `Gcloud_runtime.Error`. A CRC mismatch is
   failures the attempt marks are retried (with the server's delay, as
   `Retry { safe = true }`, so that `Retry.decide` gives what
   `Retry.delay` did); the data's reads, `advance` and `finish` fail as
-  they did. Downloads keep their own loop: a failure after progress
-  waits `delay ~attempt:1`, then counts as attempt 2, which `run`'s
-  count cannot do without a first attempt that only raises the failure
-  again; they do not apply `max_elapsed`.
+  they did. Downloads are a `Retry_loop.run ~progress` (openapi-gen
+  `48d60e9`): a failure after bytes arrived waits `delay ~attempt:1`,
+  then counts as attempt 2, with `max_elapsed` started again; a
+  response ending short of the end after bytes arrived starts another
+  run. Before, they kept their own loop, which did not apply
+  `max_elapsed`.
 
   Go and Python resend the same chunk instead. Both are documented ("you
   should either resend the interrupted chunk in its entirety or resume

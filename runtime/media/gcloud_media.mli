@@ -303,9 +303,12 @@ module type S = sig
       the end. A transfer that breaks off (or a retryable status) is
       resumed from the next byte with a [Range] request, pinned as the
       download says (Storage: the generation), after [retry]'s delays
-      (default: the client's policy; attempts restart with progress; its
-      [max_elapsed] is not applied); a
-      body shorter than its announced length counts as broken off, and a
+      (default: the client's policy, with {!Openapi_runner.Retry_loop});
+      the count of attempts restarts when bytes arrive, and so does the
+      policy's [max_elapsed], which bounds the retries (a retry is made
+      only if its delay ends within [max_elapsed] of the first request,
+      or of the end of the last request that received bytes); a body
+      shorter than its announced length counts as broken off, and a
       response ending before the end asked for or announced (a 206
       shorter than the range) is followed by a request for the rest. Fails
       on a CRC32C mismatch ({!Gcloud_media.checksum_mismatch}) at the end, when the

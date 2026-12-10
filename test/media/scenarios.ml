@@ -877,6 +877,98 @@ module Memory_elapsed = struct
   end)
 end
 
+(* A download whose requests a script answers, on a clock that only the
+   sleeps advance: the policy's max_elapsed. A request's [Range] says
+   where its response starts. *)
+module Memory_download_elapsed = struct
+  type answer =
+    | Unavailable  (** 503, Retry-After: 0.4. *)
+    | Part of int  (** That many bytes, then the body ends short. *)
+    | Rest  (** The bytes to the end. *)
+
+  let data = "0123456789"
+  let script = ref []
+  let requests = ref 0
+  let clock = ref 0.
+  let slept = ref []
+
+  include Gcloud_media.Make (struct
+    type 'a io = 'a
+    type client = unit
+
+    let return x = x
+    let bind x f = f x
+    let fail = raise
+    let catch f h = try f () with e -> h e
+    let run ?timeout:_ ?retry:_ ?idempotent:_ () _ = failwith "run"
+
+    let sleep () d =
+      slept := d :: !slept;
+      clock := !clock +. d
+
+    let now () = !clock
+
+    let retry_policy () =
+      Openapi_runner.Retry.make ~max_retries:5 ~initial_delay:0.5 ~max_delay:0.5
+        ~max_elapsed:1. ()
+
+    let exchange ?timeout:_ ~credentials:_ () _ = failwith "exchange"
+    let protect ~finally f = Fun.protect ~finally f
+
+    let with_response_body ?timeout:_ ?on_response () (op : _ Gcloud_runtime.op)
+        f =
+      incr requests;
+      let from =
+        match List.assoc_opt "Range" op.headers with
+        | Some r -> Scanf.sscanf r "bytes=%d-" Fun.id
+        | None -> 0
+      in
+      let total = String.length data in
+      let respond n =
+        let status = if from = 0 then 200 else 206 in
+        let headers =
+          ("content-length", string_of_int (total - from))
+          ::
+          (if from = 0 then []
+           else
+             [
+               ( "content-range",
+                 Printf.sprintf "bytes %d-%d/%d" from (total - 1) total );
+             ])
+        in
+        Option.iter (fun g -> g ~status ~headers) on_response;
+        let q = ref [ String.sub data from n ] in
+        f status headers (fun () ->
+            match !q with
+            | [] -> None
+            | c :: r ->
+                q := r;
+                Some c)
+      in
+      match !script with
+      | [] -> failwith "with_response_body: not scripted"
+      | a :: rest -> (
+          script := rest;
+          match a with
+          | Unavailable ->
+              Option.iter
+                (fun g -> g ~status:503 ~headers:[ ("Retry-After", "0.4") ])
+                on_response;
+              raise
+                (Gcloud_runtime.Error
+                   (Gcloud_runtime.Api
+                      {
+                        code = 503;
+                        message = "m";
+                        status = Some "UNAVAILABLE";
+                        details = [];
+                        errors = [];
+                      }))
+          | Part n -> respond n
+          | Rest -> respond (total - from))
+  end)
+end
+
 (* With max_elapsed 1 s, a retry is made only if its delay ends within 1 s
    of the chunk's first attempt since the server last made progress. A
    chunk's 503 asks for 0.4 s; a failed status query is retried after
@@ -913,7 +1005,36 @@ let elapsed () =
      its status query, the server has it all (the final response
      found). *)
   attempt "progress after 0.775 s"
-    [ Unavailable_kept; Unavailable; Report; Unavailable_kept; Report ]
+    [ Unavailable_kept; Unavailable; Report; Unavailable_kept; Report ];
+  (* A download's 503 asks for 0.4 s; a body broken off is retried after
+     backoff, 0.375 to 0.5 s. *)
+  pr "== a download, max_elapsed 1 s, 5 retries, 0.4 s delays";
+  let module D = Memory_download_elapsed in
+  let download what answers =
+    D.script := answers;
+    D.requests := 0;
+    D.clock := 0.;
+    D.slept := [];
+    let b = Buffer.create 10 in
+    let r =
+      match
+        D.download_to ()
+          (Gcloud_storage_v1.Objects.get_media ~bucket ~object_:"o" ())
+          (Buffer.add_string b)
+      with
+      | _ -> if Buffer.contents b = D.data then "done" else "DIFFERENT"
+      | exception e -> describe e
+    in
+    pr "  %s: %s; %d requests, slept %d times" what r !D.requests
+      (List.length !D.slept)
+  in
+  (* Retries at 0 s and 0.4 s; at 0.8 s, the next would end past 1 s. *)
+  download "no progress" [ Unavailable; Unavailable; Unavailable; Rest ];
+  (* Bytes arrive at 0.8 s before the body breaks off: the retry after
+     backoff is made, the count and max_elapsed started again, and so is
+     the retry of the next 503, 0.4 s within 1 s of 0.8 s. *)
+  download "bytes after 0.8 s"
+    [ Unavailable; Unavailable; Part 4; Unavailable; Rest ]
 
 let memory () =
   pr "== a download answered 503 with Retry-After: 0.25, then 200";

@@ -64,6 +64,9 @@ module Stream : sig
   (** A RST_STREAM frame with this HTTP/2 error code (7: REFUSED_STREAM,
       0: NO_ERROR...), as it is: h2 does not know of it. *)
 
+  val goaway : t -> last_stream:int -> code:int -> unit
+  (** A GOAWAY frame on the stream's connection, as it is ({!val-goaway}). *)
+
   val respond_http : t -> int -> unit
   (** A response with this HTTP status and no gRPC status, ending the
       stream. *)

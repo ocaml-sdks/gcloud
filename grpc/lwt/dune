@@ -1,0 +1,14 @@
+; gRPC with Lwt: Gcloud_grpc.Client.Make over Lwt_unix.
+
+(library
+ (name gcloud_grpc_lwt)
+ (public_name gcloud-grpc-lwt)
+ (libraries
+  gcloud-grpc
+  gcloud.runtime
+  gcloud.auth
+  gcloud-lwt
+  lwt
+  lwt.unix
+  bigstringaf
+  unix))

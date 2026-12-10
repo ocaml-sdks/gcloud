@@ -62,8 +62,8 @@ it as a list; other APIs' streaming methods are not marked (Discovery
 does not say which stream), so their answer, an array, may not decode.
 Code that needs another stream incrementally, from a method that
 answers server-sent events with `alt=sse`, reads it with the runners'
-`stream_with` and `Openapi_runner.Stream.sse_json` ([Streamed
-answers](generated-api.md#streamed-answers)).
+`stream_with` or `with_stream` and `Openapi_runner.Stream.sse_json`
+([Streamed answers](generated-api.md#streamed-answers)).
 
 ## Not tested, or not supported
 

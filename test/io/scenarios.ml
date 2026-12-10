@@ -55,6 +55,10 @@ module type RUNNER = sig
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     client ->
     'a Gcloud_runtime.op ->
@@ -86,6 +90,10 @@ module type RUNNER = sig
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     client ->
     ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc io) ->
@@ -101,6 +109,10 @@ module type RUNNER = sig
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     client ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
@@ -114,6 +126,10 @@ module type RUNNER = sig
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     client ->
     int ->
@@ -183,6 +199,47 @@ module type RUNNER = sig
   val cancels_on_item : bool
   (** Whether a [stream_with]'s deadline cancels an [on_item] that waits
       (Lwt, Eio), or fails the call once it returns (Async). *)
+
+  type ('i, 'r) reader
+  (** The runner's [reader]. *)
+
+  val next : ('i, 'r) reader -> 'i option io
+  val result : ('i, 'r) reader -> 'r
+
+  val with_stream :
+    ?timeout:float ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
+    ?deadline:float ->
+    ?whole:('a -> 'r) ->
+    client ->
+    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+    'a Gcloud_runtime.op ->
+    (('i, 'r) reader -> 'b io) ->
+    'b io
+  (** The runner's [with_stream]. *)
+
+  val bound_with_stream :
+    client ->
+    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+    'a Gcloud_runtime.op ->
+    (('i, 'r) reader -> 'b io) ->
+    'b io
+  (** Through the runner's [bound]. *)
+
+  val leave_waiting :
+    client ->
+    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+    'a Gcloud_runtime.op ->
+    string io
+  (** A [with_stream] whose function reads the first item, starts reading
+      the next, and returns 0.1 s later, while that read waits (Eio: the
+      read in a fiber of [Fiber.first], which cancels it): how that read
+      ended once [with_stream] has returned (["gave no item"], or what it
+      did). Bounded: 10 s. *)
 end
 
 module F = Fake_api
@@ -253,6 +310,25 @@ let body_member k (r : F.request) =
       | Some (_, Jsont.String (s, _)) -> Some s
       | _ -> None)
   | _ -> None
+
+(* A runner's error and a verdict, as a verdict function gets them. *)
+let runner_error : Openapi_runner.error -> string = function
+  | Status { status; _ } -> Printf.sprintf "Status %d" status
+  | Rate_limited { retry_after; _ } ->
+      Printf.sprintf "Rate_limited (retry after %s)"
+        (match retry_after with Some d -> Printf.sprintf "%g" d | None -> "-")
+  | Unexpected { status; _ } -> Printf.sprintf "Unexpected %d" status
+  | Transport _ -> "Transport"
+  | _ -> "another error"
+
+let verdict : Openapi_runner.Retry.verdict -> string =
+  let delay = function Some d -> Printf.sprintf "%g" d | None -> "-" in
+  function
+  | Fail -> "Fail"
+  | Retry { delay = d; safe } ->
+      Printf.sprintf "Retry (delay %s, safe %b)" (delay d) safe
+  | Rate_limit { delay = d; _ } ->
+      Printf.sprintf "Rate_limit (delay %s)" (delay d)
 
 let counter () = Atomic.make 0
 let next c = Atomic.fetch_and_add c 1
@@ -2125,6 +2201,387 @@ module Make (R : RUNNER) = struct
     done_ ();
     R.return ()
 
+  (* with_stream: the items pulled by the caller, with openapi-gen's
+     decoders on gcloud's requests. A body written in pieces (the first
+     item read before the rest is sent), left before its end (also while
+     a read waits: the server tells whether the connection was closed), a
+     failure read again, ~whole, the deadline, the timeout against the
+     reader's pauses and against a stalled body, and the retries before
+     the first item as the call's verdict says, none after it. Bounded:
+     each wait for the server 5 s at most. *)
+  let with_streams server =
+    pr "== with_stream";
+    let base_url = F.base_url server in
+    let client = R.client_with ~base_url G.Anonymous in
+    let retrying = R.client_with ~retries:true ~base_url G.Anonymous in
+    let n_codec =
+      Jsont.Object.map Fun.id
+      |> Jsont.Object.mem "n" Jsont.int ~enc:Fun.id
+      |> Jsont.Object.finish
+    in
+    let op =
+      G.make ~meth:`GET ~path:"/v1/stream" ~response:(G.Json n_codec) ()
+    in
+    let event n = Printf.sprintf "data: {\"n\":%d}\n\n" n in
+    let bad = "data: {\"n\":\"one\"}\n\n" in
+    let sse = [ ("Content-Type", "text/event-stream") ] in
+    let serve parts =
+      F.set_streaming server (fun _ -> Some (200, sse, parts))
+    in
+    let decoder () =
+      Openapi_runner.Stream.fold ( + ) 0
+        (Openapi_runner.Stream.sse_json ~stop:"[DONE]" n_codec)
+    in
+    let kind = function
+      | G.Error (G.Other (Openapi_runner.Deadline _)) -> "Deadline"
+      | G.Error (G.Other (Openapi_runner.Transport m))
+        when String.starts_with ~prefix:"timed out" m ->
+          m
+      | G.Error (G.Other (Openapi_runner.Transport _)) -> "transport error"
+      | G.Error e -> Format.asprintf "%a" G.pp_error e
+      | Invalid_argument _ -> "Invalid_argument"
+      | e -> Printexc.to_string e
+    in
+    let attempt f =
+      R.catch
+        (fun () -> R.bind (f ()) (fun v -> R.return (Ok v)))
+        (fun e -> R.return (Error e))
+    in
+    let outcome = function Ok s -> s | Error e -> "error: " ^ kind e in
+    let rec until n f =
+      if f () || n = 0 then R.return (f ())
+      else
+        let* () = R.sleep 0.01 in
+        until (n - 1) f
+    in
+    let done_ () =
+      F.clear server;
+      F.set_streaming server (fun _ -> None)
+    in
+    let requests () = List.length (F.requests server) in
+    (* The items until the end or a failure, the reader's pauses [pause]
+       after each (and [after n] called before it). *)
+    let read ?(pause = 0.) ?(after = ignore) r =
+      let rec go acc =
+        let* x = attempt (fun () -> R.next r) in
+        match x with
+        | Ok None -> R.return (List.rev acc, "the end")
+        | Ok (Some n) ->
+            after n;
+            let* () = if pause > 0. then R.sleep pause else R.return () in
+            go (n :: acc)
+        | Error e -> R.return (List.rev acc, kind e)
+      in
+      go []
+    in
+    let items l =
+      if l = [] then "none" else String.concat " " (List.map string_of_int l)
+    in
+    let sum (s, stopped) = Printf.sprintf "sum %d, stopped %b" s stopped in
+    (* Pulled: the first item before the rest was sent; the result asked
+       for before the end; None at the end, then again. *)
+    let g = F.gate () in
+    serve
+      [
+        F.Data (event 1);
+        F.Wait g;
+        F.Data (event 2 ^ event 3);
+        F.Data "data: [DONE]\n\n";
+        F.Data (event 100);
+      ];
+    let* r =
+      attempt (fun () ->
+          R.with_stream client decoder op (fun r ->
+              let* first = R.next r in
+              let early = not (F.passed g) in
+              let before =
+                match R.result r with
+                | _ -> "a result?!"
+                | exception e -> kind e
+              in
+              F.open_gate g;
+              let* rest, ended = read r in
+              let* again = R.next r in
+              R.return
+                (Printf.sprintf
+                   "first %s, before the rest was sent: %b; the result then: \
+                    %s; then %s, %s; next again: %s; the result: %s"
+                   (match first with Some n -> string_of_int n | None -> "-")
+                   early before (items rest) ended
+                   (match again with Some _ -> "an item?!" | None -> "None")
+                   (sum (R.result r)))))
+    in
+    pr "pulled: %s" (outcome r);
+    done_ ();
+    (* Left after the first item, and while a read waits. *)
+    let closed = F.gate () in
+    serve [ F.Data (event 1); F.Until_closed closed; F.Data (event 2) ];
+    let* r =
+      attempt (fun () ->
+          R.with_stream client decoder op (fun r ->
+              let* first = R.next r in
+              R.return
+                (match first with Some n -> string_of_int n | None -> "-")))
+    in
+    let* closed = until 500 (fun () -> F.opened closed) in
+    pr "left after the first item (%s): the connection closed: %b" (outcome r)
+      closed;
+    done_ ();
+    let closed = F.gate () in
+    serve [ F.Data (event 1); F.Until_closed closed; F.Data (event 2) ];
+    let* r = attempt (fun () -> R.leave_waiting client decoder op) in
+    let* closed = until 500 (fun () -> F.opened closed) in
+    pr "left while a read waits: that read %s, the connection closed: %b"
+      (outcome r) closed;
+    done_ ();
+    (* A failure, then the same at each read; ~whole. *)
+    serve [ F.Data (event 1 ^ bad ^ event 3) ];
+    let* r =
+      attempt (fun () ->
+          R.with_stream client decoder op (fun r ->
+              let* l, e = read r in
+              let* again = attempt (fun () -> R.next r) in
+              R.return
+                (Printf.sprintf "items %s, then %s; read again: %s" (items l) e
+                   (match again with
+                   | Ok _ -> "no failure?!"
+                   | Error e' -> if kind e' = e then "the same" else kind e'))))
+    in
+    pr "a failure: %s" (outcome r);
+    done_ ();
+    F.set_handler server (fun _ -> F.json {|{"n":42}|});
+    let* r =
+      attempt (fun () ->
+          R.with_stream
+            ~whole:(fun n -> (n, false))
+            client decoder op
+            (fun r ->
+              let* l, e = read r in
+              R.return
+                (Printf.sprintf "items %s, %s; the result: %s" (items l) e
+                   (sum (R.result r)))))
+    in
+    pr "~whole, a JSON answer: %s" (outcome r);
+    done_ ();
+    serve [ F.Data (event 1 ^ event 2) ];
+    let* r =
+      attempt (fun () ->
+          R.bound_with_stream client decoder op (fun r ->
+              let* l, e = read r in
+              R.return
+                (Printf.sprintf "items %s, %s; the result: %s" (items l) e
+                   (sum (R.result r)))))
+    in
+    pr "bound: %s" (outcome r);
+    done_ ();
+    (* The deadline during a body that keeps moving (an event every 0.1 s,
+       then held until the connection is closed). *)
+    let closed = F.gate () in
+    serve
+      [
+        F.Data (event 1);
+        F.Sleep 0.1;
+        F.Data (event 2);
+        F.Sleep 0.1;
+        F.Data (event 3);
+        F.Sleep 0.1;
+        F.Data (event 4);
+        F.Until_closed closed;
+        F.Data (event 5);
+      ];
+    let seen = ref 0 in
+    let* r =
+      attempt (fun () ->
+          R.with_stream ~deadline:0.35 client decoder op (fun r ->
+              let* _, e = read ~after:(fun _ -> incr seen) r in
+              R.return e))
+    in
+    let* closed = until 500 (fun () -> F.opened closed) in
+    pr "~deadline:0.35: %s, items before it: %b, the connection closed: %b"
+      (match r with Ok e -> e | Error e -> kind e)
+      (!seen > 0) closed;
+    done_ ();
+    (* The timeout against the reader's pauses (1 s after each item, the
+       next one sent as the pause starts) and against a stalled body. *)
+    let g1 = F.gate () and g2 = F.gate () in
+    serve
+      [
+        F.Data (event 1);
+        F.Wait g1;
+        F.Data (event 2);
+        F.Wait g2;
+        F.Data (event 3);
+      ];
+    let* r =
+      attempt (fun () ->
+          R.with_stream ~timeout:0.3 client decoder op (fun r ->
+              let* l, e =
+                read ~pause:1.
+                  ~after:(function
+                    | 1 -> F.open_gate g1 | 2 -> F.open_gate g2 | _ -> ())
+                  r
+              in
+              R.return (Printf.sprintf "items %s, %s" (items l) e)))
+    in
+    F.open_gate g1;
+    F.open_gate g2;
+    pr "~timeout:0.3, the reader waiting 1 s after each item: %s" (outcome r);
+    done_ ();
+    (* Eio cancels f, and the call raises; Lwt and Async fail the read. *)
+    let stalled = F.gate () in
+    serve [ F.Data (event 1); F.Wait stalled; F.Data (event 2) ];
+    let seen = ref [] in
+    let* r =
+      attempt (fun () ->
+          R.with_stream ~timeout:0.3 client decoder op (fun r ->
+              let* _, e = read ~after:(fun n -> seen := n :: !seen) r in
+              R.return e))
+    in
+    F.open_gate stalled;
+    pr "~timeout:0.3, the body stalled: items %s, then %s"
+      (items (List.rev !seen))
+      (match r with Ok e -> e | Error e -> kind e);
+    done_ ();
+    (* Retries before the first item, as the verdict says. *)
+    let seen = ref [] in
+    let retry_errors e v =
+      seen := Printf.sprintf "%s: %s" (runner_error e) (verdict v) :: !seen;
+      match e with
+      | Openapi_runner.Unexpected { status = 200; _ } | Transport _ ->
+          Openapi_runner.Retry.Retry { delay = Some 0.; safe = true }
+      | _ -> v
+    in
+    let verdicts () =
+      let l = List.rev !seen in
+      seen := [];
+      if l = [] then "none" else String.concat ", " l
+    in
+    let twice first =
+      let attempts = counter () in
+      F.set_streaming server (fun _ ->
+          if next attempts = 0 then Some (200, sse, first)
+          else Some (200, sse, [ F.Data (event 1 ^ event 2) ]))
+    in
+    let case what ?verdict first =
+      twice first;
+      let* r =
+        attempt (fun () ->
+            R.with_stream ?verdict retrying decoder op (fun r ->
+                let* l, e = read r in
+                R.return (Printf.sprintf "items %s, %s" (items l) e)))
+      in
+      pr "%s: %s; requests %d; the verdict saw: %s" what (outcome r)
+        (requests ()) (verdicts ());
+      done_ ();
+      R.return ()
+    in
+    let* () = case "an event that does not decode first" [ F.Data bad ] in
+    let* () =
+      case "an event that does not decode first, retried by the verdict"
+        ~verdict:retry_errors [ F.Data bad ]
+    in
+    let* () =
+      case "broken before the first item" [ F.Data "data: {\"n\""; F.Cut ]
+    in
+    let* () =
+      case "broken before the first item, retried by the verdict"
+        ~verdict:retry_errors
+        [ F.Data "data: {\"n\""; F.Cut ]
+    in
+    case "broken after the first item, the verdict retrying"
+      ~verdict:retry_errors
+      [ F.Data (event 1); F.Data "data: {\"n\""; F.Cut ]
+
+  (* ?verdict on run: a POST answered 503 (Retry-After: 0.05) retried when
+     the verdict says the request was not performed, with the server's
+     delay; Fail overriding the retry of an idempotent request; a rate
+     limit as the verdict sees it; pages. *)
+  let verdicts server =
+    pr "== ?verdict";
+    let base_url = F.base_url server in
+    let retrying = R.client_with ~retries:true ~base_url G.Anonymous in
+    let n_codec =
+      Jsont.Object.map Fun.id
+      |> Jsont.Object.mem "n" Jsont.int ~enc:Fun.id
+      |> Jsont.Object.finish
+    in
+    let post = G.make ~meth:`POST ~path:"/v1/x" ~response:(G.Json n_codec) () in
+    let get = G.make ~meth:`GET ~path:"/v1/x" ~response:(G.Json n_codec) () in
+    let failing ?(status = 503) ?(headers = [ ("Retry-After", "0.05") ]) () =
+      let attempts = counter () in
+      F.set_handler server (fun _ ->
+          if next attempts = 0 then
+            F.json ~status ~headers
+              (Printf.sprintf
+                 {|{"error":{"code":%d,"message":"later","status":"%s"}}|}
+                 status
+                 (if status = 429 then "RESOURCE_EXHAUSTED" else "UNAVAILABLE"))
+          else F.json {|{"n":1}|})
+    in
+    let seen = ref [] and delays = ref [] in
+    let on_retry ~attempt:_ ~delay _ = delays := delay :: !delays in
+    let noted f e v =
+      seen := Printf.sprintf "%s: %s" (runner_error e) (verdict v) :: !seen;
+      f v
+    in
+    let case what ?verdict op =
+      seen := [];
+      delays := [];
+      let* r = result (fun () -> R.run_with ~on_retry ?verdict retrying op) in
+      pr "%s: %s; requests %d; the verdict saw: %s; delays: %s" what
+        (match r with Ok n -> Printf.sprintf "ok %d" n | Error e -> e)
+        (List.length (F.requests server))
+        (match List.rev !seen with [] -> "none" | l -> String.concat ", " l)
+        (match List.rev !delays with
+        | [] -> "none"
+        | l -> String.concat ", " (List.map (Printf.sprintf "%.2f") l));
+      F.clear server;
+      R.return ()
+    in
+    let performed_not = function
+      | Openapi_runner.Retry.Retry r ->
+          Openapi_runner.Retry.Retry { r with safe = true }
+      | v -> v
+    in
+    failing ();
+    let* () = case "a POST, a 503" post in
+    failing ();
+    let* () =
+      case "a POST, a 503, the verdict: safe" ~verdict:(noted performed_not)
+        post
+    in
+    failing ();
+    let* () = case "a GET, a 503" get in
+    failing ();
+    let* () =
+      case "a GET, a 503, the verdict: Fail"
+        ~verdict:(noted (fun _ -> Openapi_runner.Retry.Fail))
+        get
+    in
+    failing ~status:429 ~headers:[ ("Retry-After", "0.02") ] ();
+    let* () = case "a POST, a 429" ~verdict:(noted Fun.id) post in
+    (* Pages: the verdict of each page's request. *)
+    let attempts = counter () in
+    F.set_handler server (fun _ ->
+        if next attempts = 0 then
+          F.json ~status:503
+            {|{"error":{"code":503,"message":"later","status":"UNAVAILABLE"}}|}
+        else F.json {|{"topics":[{"name":"projects/p/topics/t1"}]}|});
+    let* r =
+      result (fun () ->
+          R.all
+            ~verdict:(fun _ _ -> Openapi_runner.Retry.Fail)
+            retrying
+            (P.Projects.Topics.list ~project:"projects/p" ()))
+    in
+    pr "pages, a 503, the verdict: Fail: %s; requests %d"
+      (match r with
+      | Ok l -> String.concat " " (List.map (fun (t : P.Topic.t) -> t.name) l)
+      | Error e -> e)
+      (List.length (F.requests server));
+    F.clear server;
+    R.return ()
+
   let main server =
     let client = R.client ~base_url:(F.base_url server) in
     let* () = projects () in
@@ -2135,6 +2592,8 @@ module Make (R : RUNNER) = struct
     let* () = response_body server in
     let* () = streams server in
     let* () = stream_deadlines server in
+    let* () = with_streams server in
+    let* () = verdicts server in
     let* () = secrets server in
     let* () = plain_http server in
     let* () = pages server client in

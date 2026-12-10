@@ -182,39 +182,58 @@ let runner_errors f =
     | e -> Lwt.fail e)
 
 let run ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-    ?on_retry ?credentials (client : Client.t) op =
+    ?on_retry ?verdict ?credentials (client : Client.t) op =
   match prepare ?credentials client op with
   | exception e -> Lwt.fail e
   | op ->
       runner_errors (fun () ->
           R.run ?timeout ?retry ?idempotent ?follow_redirects ?headers
-            ?on_response ?on_retry ?credentials client.runner op)
+            ?on_response ?on_retry ?verdict ?credentials client.runner op)
 
 (* openapi-gen's poll, on the request that [run] sends; its errors as
    [run]'s (Poll_timeout: Operation_timeout). *)
 let poll ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-    ?on_retry ?credentials ?deadline ?min_timeout ?backoff ?first
+    ?on_retry ?verdict ?credentials ?deadline ?min_timeout ?backoff ?first
     (client : Client.t) ready op =
   match prepare ?credentials client op with
   | exception e -> Lwt.fail e
   | op ->
       runner_errors (fun () ->
           R.poll ?timeout ?retry ?idempotent ?follow_redirects ?headers
-            ?on_response ?on_retry ?credentials ?deadline ?min_timeout ?backoff
-            ?first client.runner ready op)
+            ?on_response ?on_retry ?verdict ?credentials ?deadline ?min_timeout
+            ?backoff ?first client.runner ready op)
 
 (* openapi-gen's stream_with, on the request that [run] sends; its errors
    and the decoder's as [run]'s. *)
 let stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-    ?on_response ?on_retry ?credentials ?deadline ?on_item ?whole
+    ?on_response ?on_retry ?verdict ?credentials ?deadline ?on_item ?whole
     (client : Client.t) make op =
   match prepare ?credentials client op with
   | exception e -> Lwt.fail e
   | op ->
       runner_errors (fun () ->
           R.stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-            ?on_response ?on_retry ?credentials ?deadline ?on_item ?whole
-            client.runner make op)
+            ?on_response ?on_retry ?verdict ?credentials ?deadline ?on_item
+            ?whole client.runner make op)
+
+type ('i, 'r) reader = ('i, 'r) Openapi_lwt.reader = {
+  next : unit -> 'i option Lwt.t;
+  result : unit -> 'r;
+}
+
+(* openapi-gen's with_stream, on the request that [run] sends; its errors
+   and the decoder's as [run]'s, [next]'s included. *)
+let with_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers
+    ?on_response ?on_retry ?verdict ?credentials ?deadline ?whole
+    (client : Client.t) make op f =
+  match prepare ?credentials client op with
+  | exception e -> Lwt.fail e
+  | op ->
+      runner_errors (fun () ->
+          R.with_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers
+            ?on_response ?on_retry ?verdict ?credentials ?deadline ?whole
+            client.runner make op (fun r ->
+              f { r with next = (fun () -> runner_errors r.next) }))
 
 let lowercase = List.map (fun (k, v) -> (String.lowercase_ascii k, v))
 
@@ -268,10 +287,10 @@ module H = Gcloud_runtime.Helpers (Runner)
 (* Pages are reads: requested as idempotent unless the call says. Each
    page's request with the call's options. *)
 let fold_pages ?timeout ?retry ?(idempotent = true) ?follow_redirects ?headers
-    ?on_response ?on_retry ?credentials client f acc op =
+    ?on_response ?on_retry ?verdict ?credentials client f acc op =
   let run op =
     run ?timeout ?retry ~idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?credentials client op
+      ?on_retry ?verdict ?credentials client op
   in
   let rec loop sent acc op =
     Lwt.bind (run op) (fun page ->
@@ -284,19 +303,19 @@ let fold_pages ?timeout ?retry ?(idempotent = true) ?follow_redirects ?headers
   loop Gcloud_runtime.Page.none_sent acc op
 
 let all ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-    ?on_retry ?credentials client op =
+    ?on_retry ?verdict ?credentials client op =
   Lwt.map List.rev
     (fold_pages ?timeout ?retry ?idempotent ?follow_redirects ?headers
-       ?on_response ?on_retry ?credentials client
+       ?on_response ?on_retry ?verdict ?credentials client
        (fun acc (p : _ Gcloud_runtime.Page.t) ->
          Lwt.return (List.rev_append p.items acc))
        [] op)
 
 let items ?timeout ?retry ?(idempotent = true) ?follow_redirects ?headers
-    ?on_response ?on_retry ?credentials client op =
+    ?on_response ?on_retry ?verdict ?credentials client op =
   let run op =
     run ?timeout ?retry ~idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?credentials client op
+      ?on_retry ?verdict ?credentials client op
   in
   let rec from sent op () =
     Lwt.bind (run op) (fun (p : _ Gcloud_runtime.Page.t) ->
@@ -321,6 +340,10 @@ type bound = {
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     'a Gcloud_runtime.op ->
     'a Lwt.t;
@@ -333,6 +356,10 @@ type bound = {
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc Lwt.t) ->
     'acc ->
@@ -347,6 +374,10 @@ type bound = {
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i list Lwt.t;
@@ -359,6 +390,10 @@ type bound = {
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i Lwt_seq.t;
@@ -371,6 +406,10 @@ type bound = {
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ?deadline:float ->
     ?min_timeout:float ->
@@ -388,6 +427,10 @@ type bound = {
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ?deadline:float ->
     ?on_item:('i -> unit Lwt.t) ->
@@ -395,42 +438,70 @@ type bound = {
     (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
     'a Gcloud_runtime.op ->
     'r Lwt.t;
+  with_stream :
+    'a 'i 'r 'b.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
+    ?credentials:bool ->
+    ?deadline:float ->
+    ?whole:('a -> 'r) ->
+    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+    'a Gcloud_runtime.op ->
+    (('i, 'r) reader -> 'b Lwt.t) ->
+    'b Lwt.t;
 }
 
 let bound client =
   let run ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?credentials op =
+      ?on_retry ?verdict ?credentials op =
     run ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?credentials client op
+      ?on_retry ?verdict ?credentials client op
   in
   let fold_pages ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?credentials f acc op =
+      ?on_response ?on_retry ?verdict ?credentials f acc op =
     fold_pages ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?credentials client f acc op
+      ?on_response ?on_retry ?verdict ?credentials client f acc op
   in
   let all ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?credentials op =
+      ?on_retry ?verdict ?credentials op =
     all ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?credentials client op
+      ?on_retry ?verdict ?credentials client op
   in
   let items ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?credentials op =
+      ?on_retry ?verdict ?credentials op =
     items ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?credentials client op
+      ?on_retry ?verdict ?credentials client op
   in
   let poll ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?credentials ?deadline ?min_timeout ?backoff ?first ready op =
+      ?on_retry ?verdict ?credentials ?deadline ?min_timeout ?backoff ?first
+      ready op =
     poll ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?credentials ?deadline ?min_timeout ?backoff ?first client ready
-      op
+      ?on_retry ?verdict ?credentials ?deadline ?min_timeout ?backoff ?first
+      client ready op
   in
   let stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?credentials ?deadline ?on_item ?whole make op =
+      ?on_response ?on_retry ?verdict ?credentials ?deadline ?on_item ?whole
+      make op =
     stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?credentials ?deadline ?on_item ?whole client make
-      op
+      ?on_response ?on_retry ?verdict ?credentials ?deadline ?on_item ?whole
+      client make op
   in
-  { client; run; fold_pages; all; items; poll; stream_with }
+  let with_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers
+      ?on_response ?on_retry ?verdict ?credentials ?deadline ?whole make op f =
+    with_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers
+      ?on_response ?on_retry ?verdict ?credentials ?deadline ?whole client make
+      op f
+  in
+  { client; run; fold_pages; all; items; poll; stream_with; with_stream }
 
 module Operation = struct
   let poll = H.poll

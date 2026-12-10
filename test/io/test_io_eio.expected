@@ -149,6 +149,28 @@ with_response_body, before the headers: Deadline, requests: 1
 with_response_body, its body: Deadline, the connection closed: true
 ended in time: sum 3, stopped true
 a 403 in time: HTTP 403 PERMISSION_DENIED: denied
+== with_stream
+pulled: first 1, before the rest was sent: true; the result then: Invalid_argument; then 2 3, the end; next again: None; the result: sum 6, stopped true
+left after the first item (1): the connection closed: true
+left while a read waits: that read gave no item, the connection closed: true
+a failure: items 1, then HTTP 200, unexpected response: an event: String "one" does not parse to OCaml int value (at .n); read again: the same
+~whole, a JSON answer: items none, the end; the result: sum 42, stopped false
+bound: items 1 2, the end; the result: sum 3, stopped false
+~deadline:0.35: Deadline, items before it: true, the connection closed: true
+~timeout:0.3, the reader waiting 1 s after each item: items 1 2 3, the end
+~timeout:0.3, the body stalled: items 1, then timed out after 0.3s
+an event that does not decode first: error: HTTP 200, unexpected response: an event: String "one" does not parse to OCaml int value (at .n); requests 1; the verdict saw: none
+an event that does not decode first, retried by the verdict: items 1 2, the end; requests 2; the verdict saw: Unexpected 200: Fail
+broken before the first item: error: transport error; requests 1; the verdict saw: none
+broken before the first item, retried by the verdict: items 1 2, the end; requests 2; the verdict saw: Transport: Fail
+broken after the first item, the verdict retrying: items 1, transport error; requests 1; the verdict saw: none
+== ?verdict
+a POST, a 503: HTTP 503 UNAVAILABLE: later; requests 1; the verdict saw: none; delays: none
+a POST, a 503, the verdict: safe: ok 1; requests 2; the verdict saw: Status 503: Retry (delay 0.05, safe false); delays: 0.05
+a GET, a 503: ok 1; requests 2; the verdict saw: none; delays: 0.05
+a GET, a 503, the verdict: Fail: HTTP 503 UNAVAILABLE: later; requests 1; the verdict saw: Status 503: Retry (delay 0.05, safe false); delays: none
+a POST, a 429: ok 1; requests 2; the verdict saw: Rate_limited (retry after 0.02): Rate_limit (delay 0.02); delays: 0.02
+pages, a 503, the verdict: Fail: HTTP 503 UNAVAILABLE: later; requests 1
 == credentials in logs and errors
 a token, 200: 2 events, the secret in: logs false, the error false
 a token, 401: 3 events, the secret in: logs false, the error false

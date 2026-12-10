@@ -67,10 +67,10 @@ module S = Scenarios.Make (struct
   let all = Gcloud_async.all
 
   let first_items ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?credentials client n op =
+      ?on_response ?on_retry ?verdict ?credentials client n op =
     let p =
       Gcloud_async.items ?timeout ?retry ?idempotent ?follow_redirects ?headers
-        ?on_response ?on_retry ?credentials client op
+        ?on_response ?on_retry ?verdict ?credentials client op
     in
     let rec take n acc =
       if n = 0 then (
@@ -117,6 +117,40 @@ module S = Scenarios.Make (struct
 
   let sleep d = Async_unix.after (Core.Time_float.Span.of_sec d)
   let cancels_on_item = false
+
+  type ('i, 'r) reader = ('i, 'r) Gcloud_async.reader
+
+  let next (r : _ reader) = r.next ()
+  let result (r : _ reader) = r.result ()
+
+  let with_stream ?timeout ?on_retry ?verdict ?deadline ?whole c make op f =
+    Gcloud_async.with_stream ?timeout ?on_retry ?verdict ?deadline ?whole c make
+      op f
+
+  let bound_with_stream c make op f =
+    (Gcloud_async.bound c).with_stream make op f
+
+  (* The second read's deferred, left undetermined when f's is. *)
+  let leave_waiting c make op =
+    let pending = ref None in
+    Deferred.bind
+      (Gcloud_async.with_stream c make op (fun r ->
+           Deferred.bind (r.next ()) ~f:(fun _ ->
+               pending := Some (r.next ());
+               sleep 0.1)))
+      ~f:(fun () ->
+        match !pending with
+        | None -> return "no read"
+        | Some p ->
+            Deferred.map
+              (Async_unix.Clock.with_timeout
+                 (Core.Time_float.Span.of_sec 10.)
+                 (Monitor.try_with ~extract_exn:true (fun () -> p)))
+              ~f:(function
+                | `Result (Ok None) -> "gave no item"
+                | `Result (Ok (Some _)) -> "gave an item"
+                | `Result (Error e) -> Printexc.to_string e
+                | `Timeout -> "still waiting after 10 s"))
 end)
 
 (* A page failing: the reader sees the items before it, then the end. *)

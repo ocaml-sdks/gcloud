@@ -265,12 +265,33 @@ and `gcloud-proto-pubsub` on OCaml 4.14 or later, `gcloud-grpc-eio` and
   response read as it comes, cut into items by a decoder
   (`Openapi_runner.Stream`: server-sent events, JSON Lines, or the
   caller's), each given to `~on_item`, then the decoder's result;
-  `~whole` for an answer that is not an event stream. Retries only until
-  the body starts; a body broken off is a transport error, and the
-  decoder's `finish` is not called; raising from `on_item`, or
-  cancelling the Lwt promise or the Eio fiber, closes the connection;
-  `?timeout` bounds inactivity, `?deadline` the whole call; failures are
-  `Gcloud_runtime.Error`, as `run`'s.
+  `~whole` for an answer that is not an event stream. Retries until the
+  first item: within each attempt, the body is read until the decoder
+  gives one, and a failure before it (a body broken off, an error event
+  the decoder raises) is retried as `?verdict` says, not by default.
+  After it, a body broken off is a transport error, and the decoder's
+  `finish` is not called; raising from `on_item`, or cancelling the Lwt
+  promise or the Eio fiber, closes the connection; `?timeout` bounds
+  each wait for the body (not the time `on_item` takes), `?deadline` the
+  whole call; failures are `Gcloud_runtime.Error`, as `run`'s.
+- `with_stream client decoder op f` in the three runners and in `bound`:
+  openapi-gen's (in `CALLS`) on `run`'s requests, with `stream_with`'s
+  options. The same items, read as `f` wants them: `f` gets a `reader`
+  (openapi-gen's type, re-exported) whose `next ()` gives the next item,
+  `None` at the end, and whose `result ()` is the decoder's once the end
+  has come. `f` is called once the first item or the end has come, after
+  the retries; the connection is closed once `f` is done, read to the end
+  or not (a `next` still waiting then gives `None`); a failure of `next`
+  is `Gcloud_runtime.Error`, and the same at each later call. `?timeout`
+  bounds each wait for the body within `next`, not `f`'s time between
+  two reads.
+- `?verdict` on `run`, `fold_pages`, `all`, `items`, `poll`, `stream_with`
+  and `with_stream`, and in `bound`: openapi-gen's, which decides how the
+  call retries a failure. It gets openapi-gen's error and the verdict of
+  `Gcloud_runtime.retry_rules` (the server's delay included), and its
+  answer is the verdict applied: such as a `503` of a `POST` retried with
+  `Retry { delay; safe = true }`, or `Fail` for no retry. The client's
+  retry policy still bounds the retries.
 - `?deadline` on `stream_with` and on the runners' `with_response_body`:
   a time limit for the whole call, in seconds (its retries, the wait for
   the response, the body), none by default. Once it passes, no retry
@@ -285,7 +306,8 @@ and `gcloud-proto-pubsub` on OCaml 4.14 or later, `gcloud-grpc-eio` and
   acc op`, `all client op` and `items client op` take the same options,
   in this order: `?timeout`, `?retry`, `?idempotent`, `?follow_redirects`,
   `?headers`, `?on_response`, `?on_retry` (before each retry: the attempt
-  that failed, the delay, openapi-gen's error) and `?credentials`
+  that failed, the delay, openapi-gen's error), `?verdict` and
+  `?credentials`
   (`~credentials:false`: neither token, API key nor quota project, no
   token fetched, plain `http` not refused). `run` gained
   `?follow_redirects`, `?on_retry` and `?credentials`, and the page

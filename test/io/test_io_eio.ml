@@ -74,11 +74,12 @@ let () =
         let all = Gcloud_eio.all
 
         let first_items ?timeout ?retry ?idempotent ?follow_redirects ?headers
-            ?on_response ?on_retry ?credentials client n op =
+            ?on_response ?on_retry ?verdict ?credentials client n op =
           List.of_seq
             (Seq.take n
                (Gcloud_eio.items ?timeout ?retry ?idempotent ?follow_redirects
-                  ?headers ?on_response ?on_retry ?credentials client op))
+                  ?headers ?on_response ?on_retry ?verdict ?credentials client
+                  op))
 
         let wait = Gcloud_eio.Operation.wait
         let cancel = Gcloud_eio.Operation.cancel
@@ -121,6 +122,44 @@ let () =
 
         let sleep d = Eio.Time.sleep (Eio.Stdenv.clock env) d
         let cancels_on_item = true
+
+        type ('i, 'r) reader = ('i, 'r) Gcloud_eio.reader
+
+        let next (r : _ reader) = r.next ()
+        let result (r : _ reader) = r.result ()
+
+        let with_stream ?timeout ?on_retry ?verdict ?deadline ?whole c make op f
+            =
+          Gcloud_eio.with_stream ?timeout ?on_retry ?verdict ?deadline ?whole c
+            make op f
+
+        let bound_with_stream c make op f =
+          (Gcloud_eio.bound c).with_stream make op f
+
+        (* The second read in a fiber that Fiber.first cancels once the
+           other has waited 0.1 s, as f returns. *)
+        let leave_waiting c make op =
+          let clock = Eio.Stdenv.clock env in
+          let got = ref "no read" in
+          Eio.Fiber.first
+            (fun () ->
+              Gcloud_eio.with_stream c make op (fun r ->
+                  ignore (r.next ());
+                  Eio.Fiber.first
+                    (fun () ->
+                      got :=
+                        match r.next () with
+                        | None -> "gave no item"
+                        | Some _ -> "gave an item"
+                        | exception (Eio.Cancel.Cancelled _ as e) -> raise e
+                        | exception e -> Printexc.to_string e)
+                    (fun () ->
+                      Eio.Time.sleep clock 0.1;
+                      got := "gave no item"));
+              !got)
+            (fun () ->
+              Eio.Time.sleep clock 10.;
+              "still waiting after 10 s")
       end) in
       S.main server;
       (* Cancelling the fiber of a wait stops the polling: while a poll is

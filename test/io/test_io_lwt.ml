@@ -64,7 +64,7 @@ module S = Scenarios.Make (struct
   let all = Gcloud_lwt.all
 
   let first_items ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?credentials client n op =
+      ?on_response ?on_retry ?verdict ?credentials client n op =
     let rec take n s acc =
       if n = 0 then Lwt.return (List.rev acc)
       else
@@ -74,7 +74,7 @@ module S = Scenarios.Make (struct
     in
     take n
       (Gcloud_lwt.items ?timeout ?retry ?idempotent ?follow_redirects ?headers
-         ?on_response ?on_retry ?credentials client op)
+         ?on_response ?on_retry ?verdict ?credentials client op)
       []
 
   let wait = Gcloud_lwt.Operation.wait
@@ -117,6 +117,43 @@ module S = Scenarios.Make (struct
 
   let sleep = Lwt_unix.sleep
   let cancels_on_item = true
+
+  type ('i, 'r) reader = ('i, 'r) Gcloud_lwt.reader
+
+  let next (r : _ reader) = r.next ()
+  let result (r : _ reader) = r.result ()
+
+  let with_stream ?timeout ?on_retry ?verdict ?deadline ?whole c make op f =
+    Gcloud_lwt.with_stream ?timeout ?on_retry ?verdict ?deadline ?whole c make
+      op f
+
+  let bound_with_stream c make op f = (Gcloud_lwt.bound c).with_stream make op f
+
+  (* The second read's promise, left pending when f returns. *)
+  let leave_waiting c make op =
+    let pending = ref None in
+    Lwt.bind
+      (Gcloud_lwt.with_stream c make op (fun r ->
+           Lwt.bind (r.next ()) (fun _ ->
+               pending := Some (r.next ());
+               Lwt_unix.sleep 0.1)))
+      (fun () ->
+        match !pending with
+        | None -> Lwt.return "no read"
+        | Some p ->
+            Lwt.pick
+              [
+                Lwt.catch
+                  (fun () ->
+                    Lwt.map
+                      (function
+                        | None -> "gave no item" | Some _ -> "gave an item")
+                      p)
+                  (fun e -> Lwt.return (Printexc.to_string e));
+                Lwt.map
+                  (fun () -> "still waiting after 10 s")
+                  (Lwt_unix.sleep 10.);
+              ])
 end)
 
 (* Cancelling the promise of a wait stops the polling: while a poll is in

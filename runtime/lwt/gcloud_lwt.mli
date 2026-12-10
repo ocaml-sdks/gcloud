@@ -192,6 +192,10 @@ val run :
   ?headers:(string * string) list ->
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?verdict:
+    (Openapi_runner.error ->
+    Openapi_runner.Retry.verdict ->
+    Openapi_runner.Retry.verdict) ->
   ?credentials:bool ->
   Client.t ->
   'a Gcloud_runtime.op ->
@@ -224,6 +228,15 @@ val run :
       ({!Gcloud_runtime.of_runner_error} gives the one the call fails
       with). A 401 that renews a provider's token is such a retry, with a
       delay of 0.
+    - [verdict e v] decides how this call retries a failure: [e] is the
+      error as the runner has it, as [on_retry] gets it (a rate limit is
+      {!Openapi_runner.constructor-Rate_limited}), and [v] the verdict of
+      {!Gcloud_runtime.retry_rules}, with the server's delay
+      ([Retry-After], else a [RetryInfo] detail). Its answer is the verdict
+      applied, such as [Retry { delay; safe = true }] to retry a [503] of a
+      [POST] that the server did not perform, or [Fail] never to retry. The
+      retry policy still bounds the retries, and [safe = false] retries
+      only an idempotent request.
     - With [~credentials:false] (default [true]), the request carries
       none of the client's credentials: no [Authorization], no API key,
       no [x-goog-user-project], and no token is fetched. Such a request
@@ -246,8 +259,9 @@ val with_response_body :
     it, and [f status headers read] once a 2xx response's status and
     headers have arrived, [read ()] giving the body's next bytes as they
     come ([None] at the end): for code that reads a body on demand and
-    retries on its own ({!val-stream_with} decodes a streamed answer, such
-    as server-sent events, with {!val-run}'s retries). One attempt (a 401
+    retries on its own ({!val-stream_with} and {!val-with_stream} decode a
+    streamed answer, such as server-sent events, with {!val-run}'s
+    retries). One attempt (a 401
     renews a provider's token
     first); another status fails with {!Gcloud_runtime.Error} before
     [f]; [timeout] (default: the client's) bounds the wait for the
@@ -275,6 +289,10 @@ val fold_pages :
   ?headers:(string * string) list ->
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?verdict:
+    (Openapi_runner.error ->
+    Openapi_runner.Retry.verdict ->
+    Openapi_runner.Retry.verdict) ->
   ?credentials:bool ->
   Client.t ->
   ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc Lwt.t) ->
@@ -296,6 +314,10 @@ val all :
   ?headers:(string * string) list ->
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?verdict:
+    (Openapi_runner.error ->
+    Openapi_runner.Retry.verdict ->
+    Openapi_runner.Retry.verdict) ->
   ?credentials:bool ->
   Client.t ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
@@ -311,6 +333,10 @@ val items :
   ?headers:(string * string) list ->
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?verdict:
+    (Openapi_runner.error ->
+    Openapi_runner.Retry.verdict ->
+    Openapi_runner.Retry.verdict) ->
   ?credentials:bool ->
   Client.t ->
   ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
@@ -328,6 +354,10 @@ val poll :
   ?headers:(string * string) list ->
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?verdict:
+    (Openapi_runner.error ->
+    Openapi_runner.Retry.verdict ->
+    Openapi_runner.Retry.verdict) ->
   ?credentials:bool ->
   ?deadline:float ->
   ?min_timeout:float ->
@@ -379,6 +409,10 @@ val stream_with :
   ?headers:(string * string) list ->
   ?on_response:(status:int -> headers:(string * string) list -> unit) ->
   ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?verdict:
+    (Openapi_runner.error ->
+    Openapi_runner.Retry.verdict ->
+    Openapi_runner.Retry.verdict) ->
   ?credentials:bool ->
   ?deadline:float ->
   ?on_item:('i -> unit Lwt.t) ->
@@ -394,27 +428,34 @@ val stream_with :
     cuts the body into items, each given to [on_item] as it comes, and
     [stream_with] gives the decoder's result once the body has ended. This
     is openapi-gen's [stream_with] ({!Openapi_lwt.CALLS.stream_with}) on
-    {!val-run}'s requests: the function for a streamed answer.
-    {!with_response_body} gives the raw body instead, for code that reads
-    it on demand and retries on its own (the Vertex AI layer's streams).
+    {!val-run}'s requests. {!val-with_stream} gives the same items to a
+    function that reads them as it wants them, such as to hand them on as
+    a stream of its own. {!with_response_body} gives the raw body of one
+    attempt, for code that cuts it and retries on its own (the Vertex AI
+    layer's streams).
 
     - With [whole], a response that is not [text/event-stream] (such as an
       answer asked for without streaming) is decoded at once as [op]
       describes, and its result is [whole] of that; no item is given.
     - A response that is not a 2xx fails as {!val-run}'s do, whatever its
       content type, and the decoder sees nothing of it.
-    - Retries apply only until the response's status and headers arrive,
-      so that no item is given twice. Once the body has started, a failure
-      fails [stream_with], is not retried, and closes the body: a body that
-      breaks off is a transport error, not an end, and the decoder's
+    - Retries apply until the first item, so that no item is given twice:
+      within each attempt, the body is read until the decoder gives its
+      first item, or ends. A failure before then, such as a body that
+      breaks off or an error event that the decoder raises
+      ([Openapi_runner.Error]), is retried only if [verdict] says so: its
+      verdict is [Fail] by default. Once an item has been given, a failure
+      fails [stream_with], is not retried, and closes the body: a body
+      that breaks off is a transport error, not an end, and the decoder's
       [finish] is not called. The decoder gets the next piece of the body
       once [on_item] has returned for the items before it.
     - To stop early, such as when a reader no longer wants the rest of an
       answer, raise from [on_item]: the body is closed, and [stream_with]
       fails with that exception. Cancelling the promise closes it too,
       also while [on_item] waits.
-    - [timeout] (default: the client's) applies to inactivity: the stream
-      may last as long as it keeps moving.
+    - [timeout] (default: the client's) bounds each wait for the body: the
+      stream may last as long as it keeps moving, and the time [on_item]
+      takes does not count.
     - [deadline] (none by default) limits the whole call, in seconds from
       its start: its retries, the wait for the response, and the body.
       Once it has passed, no retry starts, no more items are given, the
@@ -429,6 +470,62 @@ val stream_with :
       they are.
     - The other options are {!val-run}'s. *)
 
+type ('i, 'r) reader = ('i, 'r) Openapi_lwt.reader = {
+  next : unit -> 'i option Lwt.t;
+      (** [next ()] is the next item, as soon as the decoder has it, or
+          [None] once the body has ended and given all its items, and then
+          again. It fails as {!val-stream_with} does, and then the same way
+          at each call. Call it again only once the previous call is
+          determined. Once [with_stream]'s function is done, a call still
+          waiting, or a later one, gives [None]. *)
+  result : unit -> 'r;
+      (** [result ()] is the decoder's result, once [next] has given
+          [None]. Before that, it raises [Invalid_argument]. *)
+}
+(** A stream's items, read as they are wanted ({!val-with_stream}). *)
+
+val with_stream :
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?verdict:
+    (Openapi_runner.error ->
+    Openapi_runner.Retry.verdict ->
+    Openapi_runner.Retry.verdict) ->
+  ?credentials:bool ->
+  ?deadline:float ->
+  ?whole:('a -> 'r) ->
+  Client.t ->
+  (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+  'a Gcloud_runtime.op ->
+  (('i, 'r) reader -> 'b Lwt.t) ->
+  'b Lwt.t
+(** [with_stream client decoder op f] is {!val-stream_with} with the items
+    read as they are wanted rather than given as they come: [f r] reads
+    them with [r.next ()] ({!type-reader}). This is openapi-gen's
+    [with_stream] ({!Openapi_lwt.CALLS.with_stream}) on {!val-run}'s
+    requests.
+
+    - [f] is called once the first item has come, or the body has ended,
+      after retries as for [stream_with]: until the first item, and as
+      [verdict] says for a failure of the body.
+    - The connection is closed once [f]'s promise is determined, whether
+      the body has been read to its end or not: to stop early, return.
+      Cancelling the promise closes it too.
+    - [timeout] (default: the client's) bounds each wait for the body
+      within [next]: [f] may take as long as it needs between two reads.
+    - [deadline] limits the whole call, as for [stream_with]: once it has
+      passed, [next] fails with [Other (Deadline _)]; [f] is not
+      cancelled.
+    - With [whole], a response that is not [text/event-stream] gives no
+      item, and [result] is [whole] of the decoded response.
+    - Failures are {!Gcloud_runtime.Error}, [next]'s included, as
+      [stream_with]'s. The other options are {!val-run}'s. *)
+
 (** {1 Bound clients} *)
 
 type bound = {
@@ -442,6 +539,10 @@ type bound = {
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     'a Gcloud_runtime.op ->
     'a Lwt.t;
@@ -455,6 +556,10 @@ type bound = {
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc Lwt.t) ->
     'acc ->
@@ -470,6 +575,10 @@ type bound = {
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i list Lwt.t;
@@ -483,6 +592,10 @@ type bound = {
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i Lwt_seq.t;
@@ -496,6 +609,10 @@ type bound = {
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ?deadline:float ->
     ?min_timeout:float ->
@@ -514,6 +631,10 @@ type bound = {
     ?headers:(string * string) list ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ?deadline:float ->
     ?on_item:('i -> unit Lwt.t) ->
@@ -522,6 +643,27 @@ type bound = {
     'a Gcloud_runtime.op ->
     'r Lwt.t;
       (** {!val-stream_with} *)
+  with_stream :
+    'a 'i 'r 'b.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?verdict:
+      (Openapi_runner.error ->
+      Openapi_runner.Retry.verdict ->
+      Openapi_runner.Retry.verdict) ->
+    ?credentials:bool ->
+    ?deadline:float ->
+    ?whole:('a -> 'r) ->
+    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+    'a Gcloud_runtime.op ->
+    (('i, 'r) reader -> 'b Lwt.t) ->
+    'b Lwt.t;
+      (** {!val-with_stream} *)
 }
 (** The functions above bound to a client, with the field names of
     openapi-gen's runners ([Openapi_lwt.S.bound]): [let g = bound client in
@@ -532,7 +674,8 @@ type bound = {
 
 val bound : Client.t -> bound
 (** [bound client] is {!val-run}, {!val-fold_pages}, {!val-all},
-    {!val-items}, {!val-poll} and {!val-stream_with}, bound to [client]. *)
+    {!val-items}, {!val-poll}, {!val-stream_with} and {!val-with_stream},
+    bound to [client]. *)
 
 (** {1 Long-running operations} *)
 

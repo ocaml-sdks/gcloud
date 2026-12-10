@@ -10,9 +10,7 @@ To propose to openapi-gen, one at a time, in this order:
 1. Subsets of a document by a list of operations to keep, upstream
    (`gen/src/subset.ml` does it for Discovery documents).
 2. A richer runner signature: `protect` (a finaliser that runs on
-   cancellation too, as `Gcloud_runtime.RUNNER.protect`), and a client
-   function reading a response's items on demand (`stream_with` gives
-   them to a callback).
+   cancellation too, as `Gcloud_runtime.RUNNER.protect`).
 3. A single-flight token cache.
 4. A package of the fake server the tests use.
 

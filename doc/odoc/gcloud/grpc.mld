@@ -103,7 +103,7 @@ let pull ~sw ~net ~clock ~subscription ~seconds =
 
 [Stream.send] returns once h2 has written the message: HTTP/2's flow control makes it wait while the server reads slowly. [Stream.recv] gives the next message, [None] at the end with [OK], and raises for another status; [Stream.next] gives the status as a value, and with [~timeout] gives up waiting ([Timeout]) without ending the call. [Stream.close_send] half-closes (Pub/Sub then ends [StreamingPull] with [OK]).
 
-Messages received and not taken wait in the call's queue, up to [max_queued] bytes (4 MiB by default); beyond, the call stops reading, HTTP/2 gives the server no more credit, and the server waits: a slow consumer holds back its stream, not the program's memory.
+Messages received and not taken wait in the call's queue, up to [max_queued] bytes (4 MiB by default); beyond, the call stops reading, HTTP/2 gives the server no more credit, and the server waits: a slow consumer holds back its stream, not the program's memory. Each call has its own HTTP/2 window ([window], 4 MiB); the connection's ([connection_window], 2^31 - 1 bytes by default) is larger, so that a call whose messages are not taken does not hold back the other calls of its connection. A call then holds at most [max_queued] bytes of messages, a partial message ([max_receive]) and its window, and a connection that much per call open on it.
 
 {1 Errors}
 
@@ -176,7 +176,7 @@ let topic_names ~project =
 
 A channel opens its connection at the first call, and another when it goes away: the server's GOAWAY (calls started go on to their end), a failure, the end of the input. Failed attempts wait 1 s, then 1.6 times longer each time, up to 120 s (±20 %); meanwhile a call fails at once with [UNAVAILABLE], unless started with [~wait_for_ready:true], which waits (within its deadline). Calls beyond the server's [SETTINGS_MAX_CONCURRENT_STREAMS] wait for one to end. While calls are open, a PING follows 30 s without input; without its answer within 20 s the connection is taken as dead and its calls end [UNAVAILABLE]. [Channel.shutdown ~grace] refuses new calls, lets those open end within [grace] seconds, then closes the connection.
 
-[Gcloud_grpc.Client.config] sets these, and the connection's sizes ([Gcloud_grpc.Connection.config]: the largest message received, 4 MiB by default as in gRPC, the bytes queued per call, the HTTP/2 window):
+[Gcloud_grpc.Client.config] sets these, and the connection's sizes ([Gcloud_grpc.Connection.config]: the largest message received, 4 MiB by default as in gRPC, the bytes queued per call, the HTTP/2 windows of each call and of the connection):
 
 <!-- example: grpc.ml config -->
 

@@ -15,10 +15,16 @@
     a consumer that does not take messages stops the server once the
     stream's window is used: a call holds at most [max_queued] bytes of
     messages (plus one DATA frame's, 16 KiB), one partial message (at most
-    [max_receive] bytes), and [window] bytes in h2. h2 gives the
-    connection the same window as each stream and credits both together:
-    a stream whose consumer does not read can use up the connection's
-    window and hold back the other calls of the connection.
+    [max_receive] bytes), and [window] bytes in h2. The connection's window
+    ([connection_window]), shared by its calls, is larger than theirs by
+    default (2{^ 31} - 1 bytes, the largest): calls whose consumers stall
+    do not hold back the other calls of the connection. Memory is then
+    bounded per call: a connection holds at most that much for each call
+    open on it, and calls beyond the server's
+    SETTINGS_MAX_CONCURRENT_STREAMS wait ({!max_concurrent}). A smaller
+    [connection_window] bounds what all the calls hold in h2 together, but
+    calls whose consumers stall with that many bytes then hold back the
+    others.
 
     {b Sending, with flow control.} {!send} hands a message to h2, and its
     callback runs once h2 has written it, which flow control may delay:
@@ -27,8 +33,11 @@
 
 type config = {
   window : int;
-      (** h2's initial flow-control window, for each stream and for the
-          connection (65535 to 2{^ 31} - 1). *)
+      (** h2's initial flow-control window of each call's stream (65535 to
+          2{^ 31} - 1). *)
+  connection_window : int;
+      (** h2's flow-control window of the connection, shared by its calls
+          (65535 to 2{^ 31} - 1). *)
   max_receive : int;  (** The largest message received, in bytes. *)
   max_send : int;  (** The largest message sent, in bytes. *)
   max_queued : int;
@@ -38,9 +47,9 @@ type config = {
 }
 
 val default_config : config
-(** A window of 4 MiB, messages of at most 4 MiB received (gRPC's
-    default), no limit on those sent, 4 MiB queued per call,
-    {!Google.user_agent}. *)
+(** A window of 4 MiB per call and of 2{^ 31} - 1 bytes for the
+    connection, messages of at most 4 MiB received (gRPC's default), no
+    limit on those sent, 4 MiB queued per call, {!Google.user_agent}. *)
 
 type t
 

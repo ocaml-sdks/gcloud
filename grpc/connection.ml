@@ -4,6 +4,7 @@
 
 type config = {
   window : int;
+  connection_window : int;
   max_receive : int;
   max_send : int;
   max_queued : int;
@@ -13,6 +14,7 @@ type config = {
 let default_config =
   {
     window = 4 * 1024 * 1024;
+    connection_window = 0x7FFF_FFFF;
     max_receive = 4 * 1024 * 1024;
     max_send = max_int;
     max_queued = 4 * 1024 * 1024;
@@ -211,8 +213,17 @@ let error_to_string (e : H2.Client_connection.error) =
 let create ?(config = default_config) ?tls ~authority () =
   if config.window < 65535 || config.window > 0x7FFF_FFFF then
     invalid_arg "Gcloud_grpc.Connection.create: window out of 65535 .. 2^31-1";
+  if config.connection_window < 65535 || config.connection_window > 0x7FFF_FFFF
+  then
+    invalid_arg
+      "Gcloud_grpc.Connection.create: connection_window out of 65535 .. 2^31-1";
   let h2_config =
-    { H2.Config.default with initial_window_size = Int32.of_int config.window }
+    {
+      H2.Config.default with
+      initial_window_size = Int32.of_int config.window;
+      initial_connection_window_size =
+        Some (Int32.of_int config.connection_window);
+    }
   in
   let rec t =
     lazy

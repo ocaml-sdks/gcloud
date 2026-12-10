@@ -661,14 +661,45 @@ What changed from the proof of concept:
 - Kept: the framing, the statuses' mapping, the `RST_STREAM`/GOAWAY tap on
   the bytes read, the use of the h2 fork's `cancel_request`.
 
-h2's server (used by the fake server only) has two bugs found on the way, not
-fixed in the fork: a DATA frame that fills the stream's window exactly is
-reset FLOW_CONTROL_ERROR (`process_data_frame` deducts the frame from the
-connection's window before checking it against that window); a response
-that ends with its headers (`respond_with_string` of an empty body) leaves
-the stream counted against `max_concurrent_streams`. The fake server
-withholds the client's bytes at the connection (`hold_input`) instead of
-pausing a stream's reader, and tests of concurrency send a message first.
+h2's server (used by the fake server only) had two bugs found on the way:
+a DATA frame larger than half the space left in the connection's window
+was reset FLOW_CONTROL_ERROR (`process_data_frame` deducted the frame from
+the connection's window before checking it against that window, so a frame
+that fills the window exactly was refused); a response that ends with its
+headers (`respond_with_string` of an empty body) left the stream counted
+against `max_concurrent_streams`. Until they were fixed in the fork
+(`pr/server-data-window`, `pr/server-empty-response`, in
+`grpc-client-next2`), the fake server withheld the client's bytes at the
+connection (`hold_input`) instead of pausing a stream's reader, and tests
+of concurrency sent a message first. The fake server now pauses one call's
+reader (`Stream.pause_reading`), the blocked-send test fills the server's
+window exactly, and `test_max_concurrent`'s first call ends with its
+headers.
+
+**The connection's receive window.** h2 gave the connection's receive
+window the size of each stream's (`initial_window_size`), so a call whose
+messages are not taken used up the connection's window once its own was
+used, and the other calls of the connection waited (`test_starvation`,
+offline). The fork's `pr/connection-window` adds
+`H2.Config.initial_connection_window_size`; `Connection.config` has
+`connection_window` next to `window`. Its default is 2^31 - 1, the
+largest, rather than a multiple of `window`: per-call flow control is what
+holds a slow consumer's server back, and the memory a call can hold is
+already bounded per call (`max_queued`, a partial message of `max_receive`
+bytes, and `window` in h2, 4 MiB each by default), the calls of a
+connection being bounded by the server's SETTINGS_MAX_CONCURRENT_STREAMS
+(the client waits beyond it) or by what the program starts. A multiple
+`k * window` would cap only the `window` part, at `k * window` per
+connection, and let `k` stalled calls stop the others again; the queues
+(`max_queued` per call) would still grow with the calls. With the window at
+2^31 - 1 there is no room above it: any byte credited back without having
+been deducted first fails an assertion in h2 (`send_window_update`). On
+`master`, late DATA frames on a reset stream were credited that way;
+`pr/late-frames` deducts them first, and `grpc-client-next2` has a test
+(`late frames with the largest connection window`) of late frames and of a
+cancelled call's unread body at 2^31 - 1. `test_stalled_call` shows another
+call going on next to a stalled one, and the stalled call's server held
+back; `test_starvation` keeps the stall with `connection_window = window`.
 
 Live (Pub/Sub, `checks/grpc`), with each runner: CreateTopic, GetTopic,
 CreateSubscription, Publish, StreamingPull (3 messages received, acknowledged,

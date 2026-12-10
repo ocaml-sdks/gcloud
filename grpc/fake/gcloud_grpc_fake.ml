@@ -33,6 +33,7 @@ module Stream = struct
     mutable end_handlers : (unit -> unit) list;
     mutable half_closed : bool;
     mutable reading : bool;
+    mutable paused : bool;
     mutable writer : H2.Body.Writer.t option;
     mutable unsent : int;
     mutable written : int;
@@ -58,7 +59,7 @@ module Stream = struct
     if s.half_closed then f () else s.end_handlers <- s.end_handlers @ [ f ]
 
   let rec schedule s =
-    if (not s.reading) && not s.half_closed then (
+    if (not s.reading) && (not s.half_closed) && not s.paused then (
       s.reading <- true;
       H2.Body.Reader.schedule_read
         (H2.Reqd.request_body s.reqd)
@@ -77,6 +78,12 @@ module Stream = struct
                 msgs
           | Error e -> failwith ("fake server: " ^ Frame.error_to_string e));
           schedule s))
+
+  let pause_reading s = s.paused <- true
+
+  let resume_reading s =
+    s.paused <- false;
+    schedule s
 
   let writer ?(headers = []) s =
     match s.writer with
@@ -178,8 +185,6 @@ type t = {
   tap : Buffer.t;
   mutable preface : bool;
   mutable last_id : int;
-  mutable holding : bool;
-  held : Buffer.t; (* client bytes (after TLS) kept from h2 while holding *)
 }
 
 let h2 t = Option.get t.h2
@@ -266,10 +271,7 @@ let record_frames t =
   Buffer.clear t.tap;
   Buffer.add_string t.tap (String.sub s !pos (n - !pos))
 
-let rec feed_h2 t s =
-  if t.holding then Buffer.add_string t.held s else feed_h2_now t s
-
-and feed_h2_now t s =
+let feed_h2 t s =
   Buffer.add_string t.tap s;
   record_frames t;
   Buffer.add_string t.plain_in s;
@@ -305,18 +307,6 @@ let input t s =
             Option.iter (feed_h2 t) data;
             if eof <> None then t.tls <- Tls_closed));
     flush t)
-
-let hold_input t = t.holding <- true
-
-let release_input t =
-  if t.holding then (
-    t.holding <- false;
-    let s = Buffer.contents t.held in
-    Buffer.clear t.held;
-    if s <> "" then feed_h2 t s;
-    flush t)
-
-let held_bytes t = Buffer.length t.held
 
 let input_eof t =
   ignore (H2.Server_connection.read_eof (h2 t) Bigstringaf.empty ~off:0 ~len:0);
@@ -378,8 +368,6 @@ let create ?tls ?(window = 65535) ?max_concurrent handler =
       tap = Buffer.create 1024;
       preface = false;
       last_id = 0;
-      holding = false;
-      held = Buffer.create 1024;
     }
   in
   server.inject <- inject t;
@@ -398,6 +386,7 @@ let create ?tls ?(window = 65535) ?max_concurrent handler =
         end_handlers = [];
         half_closed = false;
         reading = false;
+        paused = false;
         writer = None;
         unsent = 0;
         written = 0;

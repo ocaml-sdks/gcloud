@@ -130,7 +130,13 @@ half-closes (Pub/Sub then ends `StreamingPull` with `OK`).
 Messages received and not taken wait in the call's queue, up to
 `max_queued` bytes (4 MiB by default); beyond, the call stops reading,
 HTTP/2 gives the server no more credit, and the server waits: a slow
-consumer holds back its stream, not the program's memory.
+consumer holds back its stream, not the program's memory. Each call has
+its own HTTP/2 window (`window`, 4 MiB); the connection's
+(`connection_window`, 2^31 - 1 bytes by default) is larger, so that a
+call whose messages are not taken does not hold back the other calls of
+its connection. A call then holds at most `max_queued` bytes of
+messages, a partial message (`max_receive`) and its window, and a
+connection that much per call open on it.
 
 ## Errors
 
@@ -228,7 +234,8 @@ the connection is taken as dead and its calls end `UNAVAILABLE`.
 
 `Gcloud_grpc.Client.config` sets these, and the connection's sizes
 (`Gcloud_grpc.Connection.config`: the largest message received, 4 MiB
-by default as in gRPC, the bytes queued per call, the HTTP/2 window):
+by default as in gRPC, the bytes queued per call, the HTTP/2 windows of
+each call and of the connection):
 
 <!-- example: grpc.ml config -->
 ```ocaml

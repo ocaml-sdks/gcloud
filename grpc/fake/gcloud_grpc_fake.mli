@@ -5,9 +5,9 @@
     the server's come out of {!output}. Each call is given to a handler,
     which reads the request messages and answers (messages, then a status
     with metadata and details), or misbehaves on purpose: frames injected
-    as they are ({!goaway}, {!Stream.reset}), the client's bytes held
-    ({!hold_input}: the server gives no flow-control credit, so that the
-    client's sends wait). The frames the
+    as they are ({!goaway}, {!Stream.reset}), a call's messages left
+    unread ({!Stream.pause_reading}: the server gives the call no
+    flow-control credit, so that the client's sends wait). The frames the
     client sends are recorded ({!frames}). Flow control is h2's on both
     sides: the server sends no more than the client's windows allow, and
     {!Stream.unsent} says how much it holds back. *)
@@ -37,6 +37,13 @@ module Stream : sig
 
   val half_closed : t -> bool
 
+  val pause_reading : t -> unit
+  (** Stop reading the call's request: the messages that arrive are kept by
+      h2, which gives the client no flow-control credit for them. *)
+
+  val resume_reading : t -> unit
+  (** Read the request again, the messages kept first. *)
+
   val send : ?headers:(string * string) list -> t -> string -> unit
   (** A response message; the response headers first, with [headers]
       added, if they are not sent yet. *)
@@ -57,8 +64,7 @@ module Stream : sig
   (** The status in the trailers ([grpc-status], [grpc-message]
       percent-encoded, [grpc-status-details-bin] with [details]), after the
       messages sent; or, if no message was sent, in the response headers
-      (a response that ends at once: h2's server then keeps counting the
-      stream as open, against [max_concurrent]). *)
+      (a response that ends at once). *)
 
   val reset : t -> int -> unit
   (** A RST_STREAM frame with this HTTP/2 error code (7: REFUSED_STREAM,
@@ -99,16 +105,6 @@ val input_eof : t -> unit
 val close : t -> unit
 (** The server closes the connection, without GOAWAY: once its output is
     taken, the client reads the end of the input. *)
-
-val hold_input : t -> unit
-(** Keep the client's bytes from now on (after TLS) without handing them
-    to h2: the server answers nothing, and gives no flow-control credit
-    back. *)
-
-val release_input : t -> unit
-(** Hand the bytes held to h2, and stop holding. *)
-
-val held_bytes : t -> int
 
 val output : t -> string
 (** The bytes to send to the client, taken. *)

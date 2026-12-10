@@ -74,8 +74,9 @@ No release is planned yet.
 - gRPC: the client runs (`gcloud-grpc` and its runners,
   [gRPC](doc/grpc.md)), with Pub/Sub's messages generated. It needs a
   fork of `h2` (`ocaml-sdks/ocaml-h2`): the reset of one stream, a
-  graceful GOAWAY and fixes, as one branch per change (`pr/*`) and
-  together in `grpc-client-next`. Two of them are open upstream (`h2`
+  graceful GOAWAY, a connection window apart from the streams' and
+  fixes, as one branch per change (`pr/*`) and together in
+  `grpc-client-next2`. Two of them are open upstream (`h2`
   pull requests 281, the body cut at the window, and 282, PINGs at
   shutdown); the others follow, the reset of a stream last, as a
   comment on `h2`'s pull request 224. The `pr/*` branches of the fork
@@ -83,15 +84,15 @@ No release is planned yet.
   subscriber over `StreamingPull` (leases, flow control,
   acknowledgements batched), written once over `Gcloud_grpc.Client.S`;
   the messages of BigQuery Storage's read API and a reader over its
-  server stream; the connection window that one stalled call holds for
-  the others ([Limits](doc/limits.md#grpc)).
+  server stream.
 
 ## Not verified
 
 - gRPC against Google: GOAWAY, REFUSED_STREAM, a keepalive timeout and
   reconnection were seen only against the fake server (the live checks
-  ran on one connection each); a stalled call holding the connection's
-  window was shown offline only; no API but Pub/Sub was called.
+  ran on one connection each); a stalled call leaving the other calls of
+  its connection going was shown offline only; no API but Pub/Sub was
+  called.
 - Domain-wide delegation: tested against a fake only (it needs a
   Workspace domain and its administrator).
 - The metadata server and workload identity federation: against fakes

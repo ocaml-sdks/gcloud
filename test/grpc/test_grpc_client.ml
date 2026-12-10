@@ -413,20 +413,58 @@ let test_back_pressure () =
   check "all" (take 0 = count);
   check "drained" (Fake.Stream.unsent s = 0)
 
+(* A server that floods "/test.Echo/Flood" and echoes the other calls. *)
+let flood_or_echo s =
+  if Fake.Stream.path s = "/test.Echo/Flood" then
+    for _ = 1 to 64 do
+      Fake.Stream.send s (String.make 16384 'a')
+    done
+  else Fake.echo s
+
+let test_stalled_call () =
+  (* A call whose messages are not taken holds its own window only: the
+     connection's is larger, and another call of the connection goes on.
+     The stalled call's server is still held back. *)
+  setup flood_or_echo;
+  let size = 16384 and max_queued = 16384 and window = 65535 in
+  let cfg =
+    { config with connection = { config.connection with window; max_queued } }
+  in
+  let ch = channel ~config:cfg () in
+  let a = run (C.Call.start ch "/test.Echo/Flood") in
+  run (C.Call.close_send a);
+  Vrun.settle ~until:1. ();
+  let b = run (C.Call.start ch "/test.Echo/Unary") in
+  run (C.Call.send b "small");
+  run (C.Call.close_send b);
+  check "b goes on" (run (C.Call.next ~timeout:5. b) = `Message "small");
+  check "b ends" (match run (C.Call.next b) with `End _ -> true | _ -> false);
+  let s = List.hd (Fake.streams (only_server ())) in
+  let x = C.Call.current a in
+  check "a's queue bounded" (Connection.queued_bytes x <= max_queued + 16384 + 5);
+  check "a's server held back"
+    (Fake.Stream.written s <= max_queued + 16384 + window + size + 5);
+  check "a's server has more" (Fake.Stream.unsent s > 0);
+  for _ = 1 to 64 do
+    ignore (run (C.Call.next a))
+  done;
+  check "a drained" (Fake.Stream.unsent s = 0);
+  check "one connection" (C.Channel.connections_opened ch = 1)
+
 let test_starvation () =
-  (* A call whose messages are not taken holds the connection's window:
-     h2 gives the connection the stream's window, and credits it only
-     for bytes read. Another call of the connection then waits. *)
-  setup (fun s ->
-      if Fake.Stream.path s = "/test.Echo/Flood" then
-        for _ = 1 to 64 do
-          Fake.Stream.send s (String.make 16384 'a')
-        done
-      else Fake.echo s);
+  (* A connection window as large as each call's: a call whose messages
+     are not taken holds it, and another call of the connection waits. *)
+  setup flood_or_echo;
   let cfg =
     {
       config with
-      connection = { config.connection with window = 65535; max_queued = 16384 };
+      connection =
+        {
+          config.connection with
+          window = 65535;
+          connection_window = 65535;
+          max_queued = 16384;
+        };
     }
   in
   let ch = channel ~config:cfg () in
@@ -445,18 +483,17 @@ let test_starvation () =
   C.Call.cancel a
 
 let test_blocked_send () =
-  (* The server stops reading once the call has started: h2 gives the
-     client no flow-control credit, and a send waits once the stream's
-     window (65535 bytes) is used. *)
+  (* The server does not read the call's messages: h2 gives the client no
+     flow-control credit, and a send waits once the stream's window (65535
+     bytes, the server's connection window too) is used. *)
   let size = 16 * 1024 in
-  setup ignore;
+  setup Fake.Stream.pause_reading;
   let cfg =
     { config with connection = { config.connection with window = 65535 } }
   in
   let ch = channel ~config:cfg () in
   let c = run (C.Call.start ch "/test.Echo/Upload") in
   let server = only_server () in
-  Fake.hold_input server;
   let sent = ref 0 in
   let rec loop () =
     let p = C.Call.send c (String.make size 'u') in
@@ -469,14 +506,20 @@ let test_blocked_send () =
   match loop () with
   | None -> check "send blocked" false
   | Some p ->
+      let s = List.hd (Fake.streams server) in
+      let data =
+        List.fold_left
+          (fun n (f : Fake.frame) ->
+            if f.typ = 0 && f.stream = Fake.Stream.id s then n + f.length else n)
+          0 (Fake.frames server)
+      in
       check "window used" (!sent * (size + 5) <= 65535);
       check "some sent" (!sent >= 3);
-      check "the window's bytes at most"
-        (Fake.held_bytes server <= 65535 + (8 * 9));
+      check "the window's bytes" (data = 65535);
+      check "not reset" (Fake.resets server = []);
       check "still blocked" (not (Vrun.is_done p));
-      Fake.release_input server;
+      Fake.Stream.resume_reading s;
       run p;
-      let s = List.hd (Fake.streams server) in
       check "server got them" (List.length (Fake.Stream.messages s) = !sent + 1)
 
 let test_max_concurrent () =
@@ -487,11 +530,8 @@ let test_max_concurrent () =
   Vrun.settle ~until:(Vrun.now () +. 1.) ();
   check "b waits" (not (Vrun.is_done pb));
   check "one stream" (List.length (Fake.streams (only_server ())) = 1);
-  (* (h2's server keeps counting a stream whose response ends with its
-     headers: the call sends a message, so that its response has one.) *)
-  run (C.Call.send a "a");
+  (* a's response has no message: it ends with its headers. *)
   run (C.Call.close_send a);
-  check "a echo" (run (C.Call.recv a) = Some "a");
   check "a ends" (run (C.Call.recv a) = None);
   let b = run pb in
   run (C.Call.send b "b");
@@ -628,6 +668,7 @@ let () =
       ("connect timeout", test_connect_timeout);
       ("keepalive", test_keepalive);
       ("back-pressure", test_back_pressure);
+      ("stalled call", test_stalled_call);
       ("starvation", test_starvation);
       ("blocked send", test_blocked_send);
       ("max concurrent", test_max_concurrent);

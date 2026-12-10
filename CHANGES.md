@@ -383,7 +383,10 @@ and `gcloud-proto-pubsub` on OCaml 4.14 or later, `gcloud-grpc-eio` and
   certificates, SNI, ALPN `h2` required); one HTTP/2 connection and its
   calls as a state machine over h2, with back-pressure (a call reads
   from h2 only while its queue has room, so that flow control holds the
-  server back) and sends complete once written; keepalive and
+  server back; the connection's window, 2^31 - 1 bytes by default and
+  set apart from the calls', so that a call whose messages are not
+  taken does not hold back the others) and sends complete once
+  written; keepalive and
   reconnection backoff as state machines; typed method descriptors by
   kind; the client (`Client.Make`) written once over a small runner
   signature: channels (a connection per host, reopened with backoff

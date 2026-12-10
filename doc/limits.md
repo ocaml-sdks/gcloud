@@ -30,12 +30,14 @@ The gRPC client itself:
   (`UNAUTHENTICATED`); no retry policy nor hedging from a service
   config.
 - Messages are neither compressed nor accepted compressed.
-- h2 gives the connection the same flow-control window as each stream
-  (4 MiB by default), and credits it only for bytes the client reads: a
-  call whose messages are not taken holds the connection's window once
-  its own is used, and the other calls on that connection wait until
-  its messages are taken (or it is cancelled). A consumer that may stall
-  is better given a channel of its own.
+- Memory for received messages is bounded per call, not per
+  connection: a call whose messages are not taken holds up to
+  `max_queued` bytes of messages, a partial message of up to
+  `max_receive` bytes and its HTTP/2 window (4 MiB each by default)
+  before its server stops, and the connection's window (2^31 - 1 bytes
+  by default) does not cap the sum over its calls. A smaller
+  `connection_window` caps the part held by h2, but then calls stalled
+  with that many bytes hold back the other calls of the connection.
 - h2 and hpack are pinned to a fork (`ocaml-sdks/ocaml-h2`), not a
   release.
 - With Async, a Deferred cannot be cancelled: calls are cancelled with

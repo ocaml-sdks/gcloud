@@ -1,0 +1,10 @@
+{0 gcloud-grpc-async}
+
+gRPC calls to Google's APIs with Async: {!Gcloud_grpc_async}, the client of
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-grpc/index.html}gcloud-grpc}
+over Async, with the credentials of
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-async/index.html}gcloud-async}.
+Calls are Deferreds, cancelled explicitly. OCaml 5.1 or later. The {{:https://ocaml-sdks.github.io/gcloud/gcloud/grpc.html}gRPC
+guide} shows it.
+
+{!modules: Gcloud_grpc_async}

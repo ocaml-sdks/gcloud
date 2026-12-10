@@ -1,0 +1,264 @@
+# gRPC
+
+Some of Google's methods exist only over gRPC: Pub/Sub's
+`StreamingPull`, BigQuery Storage's reads and writes, Firestore's
+listeners. The gRPC packages call them, with the same credentials and
+errors as the REST runners:
+
+| Package | Contents |
+|---|---|
+| `gcloud-grpc` | `Gcloud_grpc`: statuses and errors, framing, metadata, deadlines, TLS, HTTP/2 connections and calls without I/O ([h2](https://github.com/anmonteiro/ocaml-h2)), keepalive and reconnection, typed method descriptors, and the client written once over a small runner signature (`Gcloud_grpc.Client.Make`); `gcloud-grpc.fake`, a gRPC server without I/O for tests |
+| `gcloud-grpc-lwt` | `Gcloud_grpc_lwt`: with Lwt (OCaml 4.14 or later) |
+| `gcloud-grpc-eio` | `Gcloud_grpc_eio`: with Eio (OCaml 5.1 or later) |
+| `gcloud-grpc-async` | `Gcloud_grpc_async`: with Async (OCaml 5.1 or later) |
+| `gcloud-proto-pubsub` | `Gcloud_proto_pubsub`: Pub/Sub's protobuf messages (`V1`, by [ocaml-protoc-plugin](https://github.com/andersfugmann/ocaml-protoc-plugin)) and a typed descriptor of each of its methods (`Rpc`) |
+
+The opam files pin `h2` and `hpack` to a fork,
+[ocaml-sdks/ocaml-h2](https://github.com/ocaml-sdks/ocaml-h2), which adds
+the cancellation of one stream and the handling of GOAWAY that gRPC
+needs. TLS is [ocaml-tls](https://github.com/mirleft/ocaml-tls) with the
+system's CA certificates; the server must choose HTTP/2 (ALPN `h2`).
+
+## A call
+
+A unary call with Lwt (`dune`: `(libraries gcloud-grpc-lwt
+openapi-lwt-curl gcloud-proto-pubsub lwt.unix)`; the curl backend
+fetches the tokens):
+
+<!-- example: grpc.ml lwt-unary -->
+```ocaml
+let ( let* ) = Lwt.bind
+
+let show_topic ~project ~topic =
+  let* ch = Gcloud_grpc_lwt.default_channel "pubsub.googleapis.com" in
+  let name = Printf.sprintf "projects/%s/topics/%s" project topic in
+  let* (t : V1.Topic.t) =
+    Gcloud_grpc_lwt.unary ~timeout:30.
+      ~request_params:[ ("topic", name) ]
+      ch Rpc.Publisher.get_topic
+      (V1.GetTopicRequest.make ~topic:name ())
+  in
+  print_endline t.name;
+  Gcloud_grpc_lwt.Channel.shutdown ch
+```
+
+`V1` is `Gcloud_proto_pubsub.V1`, `Rpc` is `Gcloud_proto_pubsub.Rpc`. A
+channel holds one HTTP/2 connection to a host, opened at its first call
+and shared by the calls that follow; `default_channel` gives it
+application default credentials (the token is asked for at each call,
+renewed when it is near its expiry, with the quota project as
+`x-goog-user-project`). `Gcloud_grpc_lwt.channel ~credentials host`
+takes credentials of your own (`Gcloud_lwt.Auth.credentials`).
+
+The descriptor's kind selects the function: `unary`,
+`server_streaming`, `client_streaming`, `bidi_streaming`. `timeout`
+is the call's deadline in seconds (sent as `grpc-timeout`; the call ends
+`DEADLINE_EXCEEDED` here when it passes). `request_params` are the
+request's routing fields (`x-goog-request-params`, percent-encoded), as
+Google's client libraries send them; `metadata`
+(`Gcloud_grpc.Metadata.t`) adds headers (`-bin` names carry bytes).
+Messages are encoded and decoded by the descriptor:
+
+<!-- example: grpc.ml lwt-publish -->
+```ocaml
+let publish ch ~topic messages =
+  let messages =
+    List.map (fun s -> V1.PubsubMessage.make ~data:(Bytes.of_string s) ()) messages
+  in
+  Gcloud_grpc_lwt.unary ~timeout:30.
+    ~request_params:[ ("topic", topic) ]
+    ch Rpc.Publisher.publish
+    (V1.PublishRequest.make ~topic ~messages ())
+```
+
+## Streams
+
+A bidirectional stream with Eio: `StreamingPull` receives a
+subscription's messages, and takes their acknowledgements on the same
+stream. Its fibres and socket belong to the switch `sw`:
+
+<!-- example: grpc.ml eio-pull -->
+```ocaml
+(* Receives messages of a subscription for [seconds], acknowledging
+   each. *)
+let pull ~sw ~net ~clock ~subscription ~seconds =
+  let ch = Gcloud_grpc_eio.default_channel ~sw ~net ~clock "pubsub.googleapis.com" in
+  let stream =
+    Gcloud_grpc_eio.bidi_streaming ~timeout:seconds
+      ~request_params:[ ("subscription", subscription) ]
+      ch Rpc.Subscriber.streaming_pull
+  in
+  Gcloud_grpc_eio.Stream.send stream
+    (V1.StreamingPullRequest.make ~subscription ~stream_ack_deadline_seconds:60 ());
+  let rec loop () =
+    match Gcloud_grpc_eio.Stream.next stream with
+    | `Message (r : V1.StreamingPullResponse.t) ->
+        List.iter
+          (fun (m : V1.ReceivedMessage.t) ->
+            Option.iter (fun (p : V1.PubsubMessage.t) -> print_endline (Bytes.to_string p.data)) m.message)
+          r.received_messages;
+        let ack_ids = List.map (fun (m : V1.ReceivedMessage.t) -> m.ack_id) r.received_messages in
+        Gcloud_grpc_eio.Stream.send stream (V1.StreamingPullRequest.make ~ack_ids ());
+        loop ()
+    | `End (s : Gcloud_grpc.Status.t) -> Format.printf "stream ended: %a@." Gcloud_grpc.Status.pp s
+    | `Timeout -> loop ()
+  in
+  loop ()
+```
+
+`Stream.send` returns once h2 has written the message: HTTP/2's flow
+control makes it wait while the server reads slowly. `Stream.recv` gives
+the next message, `None` at the end with `OK`, and raises for another
+status; `Stream.next` gives the status as a value, and with `~timeout`
+gives up waiting (`Timeout`) without ending the call. `Stream.close_send`
+half-closes (Pub/Sub then ends `StreamingPull` with `OK`).
+
+Messages received and not taken wait in the call's queue, up to
+`max_queued` bytes (4 MiB by default); beyond, the call stops reading,
+HTTP/2 gives the server no more credit, and the server waits: a slow
+consumer holds back its stream, not the program's memory.
+
+## Errors
+
+A status other than `OK` is raised as `Gcloud_runtime.Error`, as the
+REST runners raise theirs: the server's as `Api` (the gRPC code mapped
+to its HTTP status, `NOT_FOUND`: 404; the details of
+`grpc-status-details-bin` decoded as REST errors' details:
+`Gcloud_runtime.Details`), this client's (deadline, cancellation,
+connection lost) as `Other (Transport "gRPC CODE: message")`.
+`Gcloud_grpc.Status.code_of_error` gives the gRPC code of either:
+
+<!-- example: grpc.ml lwt-errors -->
+```ocaml
+let topic_exists ch ~topic =
+  Lwt.catch
+    (fun () ->
+      let* _ =
+        Gcloud_grpc_lwt.unary ch Rpc.Publisher.get_topic
+          (V1.GetTopicRequest.make ~topic ())
+      in
+      Lwt.return true)
+    (function
+      | Gcloud_runtime.Error e
+        when Gcloud_grpc.Status.code_of_error e = Some Gcloud_grpc.Code.Not_found ->
+          Lwt.return false
+      | e -> Lwt.fail e)
+```
+
+Calls are not retried, but for two cases where the server did not
+process them: a stream the server refused (RST_STREAM REFUSED_STREAM,
+or beyond the last stream of a GOAWAY) is sent again, at most twice,
+with the messages sent so far (until the first response, up to 1 MiB);
+a call refused `UNAUTHENTICATED` before any response is sent once more
+with a renewed token. Retrying other failures is the caller's decision,
+by method and code.
+
+## Cancellation
+
+- Lwt: cancelling a promise that waits on a call (`Lwt.cancel`, or
+  `Lwt.pick`) cancels the call.
+- Eio: cancelling a fibre that waits on a call cancels it; when the
+  channel's switch ends, its calls and connections end.
+- Async: `Call.cancel` or `Stream.cancel`; `Call.next ~timeout` waits at
+  most that long.
+
+A cancelled call ends `CANCELLED`, and the server gets RST_STREAM
+CANCEL. With Lwt:
+
+<!-- example: grpc.ml lwt-cancel -->
+```ocaml
+(* The next message within [seconds], or the call is cancelled. *)
+let next_or_cancel stream seconds =
+  let* r =
+    Lwt.pick
+      [
+        Lwt.map Option.some (Gcloud_grpc_lwt.Stream.recv stream);
+        Lwt.map (fun () -> None) (Lwt_unix.sleep seconds);
+      ]
+  in
+  Lwt.return (Option.join r)
+```
+
+With Async (`Deferred`s; `Gcloud_grpc_async.unary` raises a failed
+status to the monitor):
+
+<!-- example: grpc.ml async-unary -->
+```ocaml
+let topic_names ~project =
+  let project = "projects/" ^ project in
+  Deferred.bind (Gcloud_grpc_async.default_channel "pubsub.googleapis.com")
+    ~f:(fun ch ->
+      Deferred.map
+        (Gcloud_grpc_async.unary ~request_params:[ ("project", project) ] ch
+           Rpc.Publisher.list_topics
+           (V1.ListTopicsRequest.make ~project ()))
+        ~f:(fun (r : V1.ListTopicsResponse.t) ->
+          List.map (fun (t : V1.Topic.t) -> t.name) r.topics))
+```
+
+## Channels
+
+A channel opens its connection at the first call, and another when it
+goes away: the server's GOAWAY (calls started go on to their end), a
+failure, the end of the input. Failed attempts wait 1 s, then 1.6 times
+longer each time, up to 120 s (±20 %); meanwhile a call fails at once
+with `UNAVAILABLE`, unless started with `~wait_for_ready:true`, which
+waits (within its deadline). Calls beyond the server's
+`SETTINGS_MAX_CONCURRENT_STREAMS` wait for one to end. While calls are
+open, a PING follows 30 s without input; without its answer within 20 s
+the connection is taken as dead and its calls end `UNAVAILABLE`.
+`Channel.shutdown ~grace` refuses new calls, lets those open end within
+`grace` seconds, then closes the connection.
+
+`Gcloud_grpc.Client.config` sets these, and the connection's sizes
+(`Gcloud_grpc.Connection.config`: the largest message received, 4 MiB
+by default as in gRPC, the bytes queued per call, the HTTP/2 window):
+
+<!-- example: grpc.ml config -->
+```ocaml
+let config =
+  {
+    Gcloud_grpc.Client.default_config with
+    connection =
+      {
+        Gcloud_grpc.Connection.default_config with
+        max_receive = 16 * 1024 * 1024;
+        max_queued = 1024 * 1024;
+      };
+    keepalive = Some { interval = 60.; timeout = 20.; without_calls = false };
+  }
+```
+
+An emulator speaks HTTP/2 in clear:
+
+<!-- example: grpc.ml emulator -->
+```ocaml
+(* The Pub/Sub emulator (gcloud beta emulators pubsub start): HTTP/2 in
+   clear, no credentials. *)
+let emulator () =
+  Gcloud_grpc_lwt.channel ~transport:Gcloud_grpc.Client.Plain ~port:8085 "localhost"
+```
+
+## Below the typed calls
+
+`Gcloud_grpc_lwt.Call` (and Eio's, Async's) is the same on serialized
+messages: `Call.start ch "/google.pubsub.v1.Publisher/Publish"`, then
+`send`, `close_send`, `next`, `status`. `Gcloud_grpc.Client.Make` builds
+the client over any runner given as `Gcloud_grpc.Client.RUNNER` (a
+monad, a callback to wait on, timers, TCP sockets); code written over
+`Gcloud_grpc.Client.S` runs on the three. `Gcloud_grpc.Connection` is
+one HTTP/2 connection and its calls as a state machine, without I/O.
+`gcloud-grpc.fake` (`Gcloud_grpc_fake`) is a gRPC server without I/O,
+for tests: scripted handlers, statuses with details, GOAWAY and
+RST_STREAM on demand, TLS with a test certificate authority.
+
+## Other APIs
+
+The messages of an API come from its `.proto` files in
+[googleapis](https://github.com/googleapis/googleapis), compiled by
+`protoc` and `ocaml-protoc-plugin` (`gen/gen-proto.sh`, for Pub/Sub);
+the generated code is committed, so building needs neither. A method
+descriptor (`Gcloud_grpc.Method.make`) names the service and method and
+the codecs of the request and response; with it, any of Google's gRPC
+methods can be called. [Limits](limits.md#grpc) lists what is not
+supported.

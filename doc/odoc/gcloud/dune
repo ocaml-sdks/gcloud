@@ -23,6 +23,7 @@
   vertexai
   generating
   javascript
+  grpc
   limits))
 
 (rule
@@ -211,3 +212,14 @@
   (with-stdout-to
    %{target}
    (run %{exe:../../md2mld.exe} doc/services ../../services/vertexai.md))))
+
+(rule
+ (target grpc.mld)
+ (deps ../../grpc.md)
+ (mode promote)
+ (enabled_if
+  (= %{profile} dev))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../../md2mld.exe} doc ../../grpc.md))))

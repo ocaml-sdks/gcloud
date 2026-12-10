@@ -1,14 +1,27 @@
 {0 Limits}
 
-{1 REST only: no gRPC}
+{1 gRPC}
 
-Everything here goes through Google's REST (HTTP/JSON) interfaces, from their Discovery documents. What exists only over gRPC is out of reach:
+The generated APIs go through Google's REST (HTTP/JSON) interfaces, from their Discovery documents. The gRPC packages ({{:https://github.com/ocaml-sdks/gcloud/tree/main/doc/grpc.md} gRPC}) reach what exists only over gRPC, with the messages of Pub/Sub generated ([gcloud-proto-pubsub]); for another API, its messages are to be generated from its [.proto] files ([gen/gen-proto.sh] does Pub/Sub's). Not packaged, so out of reach without that step:
 
 {ul
 {- BigQuery Storage Read and Write (Arrow/Avro reads of large results, exactly-once streaming writes): query results come page by page as JSON;}
-{- Pub/Sub [StreamingPull]: subscribers pull, one request at a time;}
 {- Cloud Logging [entries.tail], Firestore [Listen] and other server or bidirectional streams, Speech streaming recognition;}
 {- Spanner sessions at scale.}}
+
+Pub/Sub's [StreamingPull] is callable (receiving, acknowledging, modifying deadlines on the stream), but there is no subscriber built on it: leases, flow control and redelivery are the caller's; the Pub/Sub service layer's subscriber pulls over REST.
+
+The gRPC client itself:
+
+{ul
+{- One HTTP/2 connection per channel, to the host's first address that connects: no pool, no load balancing, no name resolution beyond the system's, no proxy, no mTLS endpoints.}
+{- Calls are not retried, but for streams the server did not process (REFUSED_STREAM, GOAWAY) and a token refused once ([UNAUTHENTICATED]); no retry policy nor hedging from a service config.}
+{- Messages are neither compressed nor accepted compressed.}
+{- h2 gives the connection the same flow-control window as each stream (4 MiB by default), and credits it only for bytes the client reads: a call whose messages are not taken holds the connection's window once its own is used, and the other calls on that connection wait until its messages are taken (or it is cancelled). A consumer that may stall is better given a channel of its own.}
+{- h2 and hpack are pinned to a fork ([ocaml-sdks/ocaml-h2]), not a release.}
+{- With Async, a Deferred cannot be cancelled: calls are cancelled with [Call.cancel]. With Lwt, the first connection makes SIGPIPE ignored.}
+{- 64-bit integers of the protobuf messages are OCaml [int]s (63 bits).}
+{- Checked live on Pub/Sub only (unary calls and [StreamingPull], the three runners); no other API was called over gRPC.}}
 
 Bigtable's data API is not in the Discovery directory, so [gcloud-gen --fetch] does not find it; the API serves its document itself ([https://bigtable.googleapis.com/$discovery/rest?version=v2]), and [gcloud-gen] generates from that file. Its reads ([readRows]) are server streams (below). It was not called.
 

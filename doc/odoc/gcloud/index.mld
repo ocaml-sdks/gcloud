@@ -40,6 +40,8 @@ for the most used services add.
 {- {{!page-generating}Generating the APIs you use}: [gcloud-gen] in a
    dune project.}
 {- {{!page-javascript}js_of_ocaml and wasm_of_ocaml}.}
+{- {{!page-grpc}gRPC}: the methods Google serves only over gRPC
+   (Pub/Sub's [StreamingPull]...).}
 {- {{!page-limits}Limits}: what is not done or not tested.}}
 
 {1 Packages}
@@ -75,7 +77,15 @@ for the most used services add.
    (functors over a runner) and their instances,
    {{:https://ocaml-sdks.github.io/gcloud/gcloud-services-lwt/index.html}gcloud-services-lwt},
    {{:https://ocaml-sdks.github.io/gcloud/gcloud-services-eio/index.html}gcloud-services-eio},
-   {{:https://ocaml-sdks.github.io/gcloud/gcloud-services-async/index.html}gcloud-services-async}.}}
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-services-async/index.html}gcloud-services-async}.}
+{- gRPC:
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-grpc/index.html}gcloud-grpc}
+   (the core, without I/O) and its runners,
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-grpc-lwt/index.html}gcloud-grpc-lwt},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-grpc-eio/index.html}gcloud-grpc-eio},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-grpc-async/index.html}gcloud-grpc-async};
+   Pub/Sub's messages,
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-proto-pubsub/index.html}gcloud-proto-pubsub}.}}
 
 The generator library, the runtime and the runners underneath are
 {{:https://ocaml-sdks.github.io/openapi-gen/}openapi-gen}'s. The

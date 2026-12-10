@@ -63,6 +63,11 @@
   gcloud-services-async.firestore
   gcloud-services-async.datastore
   gcloud-services-async.vertexai
+  gcloud-grpc
+  gcloud-grpc-lwt
+  gcloud-grpc-eio
+  gcloud-grpc-async
+  gcloud-proto-pubsub
   logs
   jsont
   jsont.bytesrw

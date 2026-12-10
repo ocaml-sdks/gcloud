@@ -630,3 +630,49 @@ keepalive and backoff as pure state, a fake server for tests); `gcloud-grpc-lwt`
 `-eio`, `-async` (the connection, the loops, the calls, a channel that reconnects, a
 token per stream); the generated messages in packages per API, trimmed; each service's
 layer written once over the signature `S`, as the REST layers are over theirs.
+
+## The packages (2026-12-10)
+
+Branch `grpc`: the proof of concept turned into `gcloud-grpc` (the core,
+without I/O, 2,900 lines with the fake server), `gcloud-grpc-lwt`, `-eio`,
+`-async` (110 to 150 lines each), `gcloud-proto-pubsub` (generated), offline
+tests and live checks.
+
+What changed from the proof of concept:
+
+- **TLS without a runner**: `Tls.Engine` under h2, in the core, instead of
+  `tls-lwt`, `tls-eio` and `tls-async`. The runners only move bytes over TCP;
+  the TLS tests run in memory with a test CA; no runner package depends on a
+  TLS wrapper (`tls-lwt` in the 5.4 switch would also have rebuilt conduit,
+  cohttp and ocsigenserver).
+- **The client written once**: `Client.Make (R : RUNNER)`, where `RUNNER` is a
+  monad, a callback to wait on (cancellable), timers and sockets. Channels,
+  calls, retries, keepalive and shutdown are in the core, and tested under a
+  deterministic runner (virtual clock, sockets in memory) against the fake
+  server; the proof of concept had a driver per runner.
+- **Errors**: a status is `Gcloud_runtime.Error` (the server's as `Api`
+  through `Gcloud_runtime.of_status`, its details decoded by a small protobuf
+  reader rather than generated code, so that `gcloud-grpc` does not depend on
+  ocaml-protoc-plugin; the client's as `Other (Transport "gRPC CODE: ...")`).
+- **Back-pressure**: the proof of concept read h2's body without bound; each
+  call now reads only while its queue has room.
+- **Typed methods**: `Method.t` with the kind as a phantom type; the proto
+  package generates one descriptor per method.
+- Kept: the framing, the statuses' mapping, the `RST_STREAM`/GOAWAY tap on
+  the bytes read, the use of the h2 fork's `cancel_request`.
+
+h2's server (used by the fake server only) has two bugs found on the way, not
+fixed in the fork: a DATA frame that fills the stream's window exactly is
+reset FLOW_CONTROL_ERROR (`process_data_frame` deducts the frame from the
+connection's window before checking it against that window); a response
+that ends with its headers (`respond_with_string` of an empty body) leaves
+the stream counted against `max_concurrent_streams`. The fake server
+withholds the client's bytes at the connection (`hold_input`) instead of
+pausing a stream's reader, and tests of concurrency send a message first.
+
+Live (Pub/Sub, `checks/grpc`), with each runner: CreateTopic, GetTopic,
+CreateSubscription, Publish, StreamingPull (3 messages received, acknowledged,
+half-close answered `OK` by the server; a deadline of 15 s ends the stream
+with no redelivery; a cancel; `NOT_FOUND` on a missing subscription),
+GetTopic's `NOT_FOUND` (no details sent by Pub/Sub), deletions, a listing of
+what is left. One connection per run; no GOAWAY nor REFUSED_STREAM seen.

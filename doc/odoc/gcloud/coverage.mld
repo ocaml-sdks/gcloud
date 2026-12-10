@@ -10,6 +10,7 @@ Which Google APIs can be called, and how far each is checked. Every API here is 
 | Packaged APIs | [gcloud-api-storage], [-pubsub], [-bigquery], [-secretmanager], [-iamcredentials], [-logging], [-firestore], [-datastore] | Generated and built with the repository; called live (next tier); used by the service layers. |
 | Called live | Cloud Storage, Pub/Sub, Secret Manager, BigQuery, Cloud Logging, Firestore, Datastore, Compute Engine, Cloud Run, IAM Credentials, Vertex AI, Gmail, Sheets, Drive, the Discovery API, Google's token endpoints | Methods called in a test project (or, for Gmail, Sheets and Drive, a user's account after consent), below. |
 | Service layers | [gcloud-services]: Cloud Storage, Pub/Sub, Secret Manager, BigQuery, Cloud Logging, Firestore, Datastore, Vertex AI ({{!page-services} Service layers}) | Each checked live with Lwt, Eio and Async in a test project, and offline against fakes with the three runners. |
+| Over gRPC | Pub/Sub, with [gcloud-grpc-lwt], [-eio], [-async] and [gcloud-proto-pubsub] ({{:https://github.com/ocaml-sdks/gcloud/tree/main/doc/grpc.md} gRPC}) | Called live with the three runners, unary calls and [StreamingPull] ({{:#over-grpc} below}); the client tested offline against a fake gRPC server. |
 }
 
 {1 Called live}
@@ -33,6 +34,10 @@ What the checks call, roughly; the runners they ran with in brackets. The servic
 
 Tested offline only, against fakes: the metadata server, workload identity federation and federated users, domain-wide delegation, and whatever {{!page-limits} Limits} lists. Resource Manager was called only to decode its errors (the API was disabled); the other APIs of the directory were not called.
 
-{1 Out of reach}
+{1 Over gRPC}
 
-What Google offers only over gRPC is not reachable: BigQuery Storage reads and writes, Pub/Sub's [StreamingPull], Cloud Logging's tail, Firestore's listeners and other bidirectional streams ({{!page-limits} REST only: no gRPC}). An API outside the Discovery directory that serves its own document, as Bigtable's data API does, can be generated from that file.
+Pub/Sub over gRPC ({{:https://github.com/ocaml-sdks/gcloud/tree/main/doc/grpc.md} gRPC}): [CreateTopic], [GetTopic], [Publish], [CreateSubscription], [ListTopics], [ListSubscriptions], [DeleteSubscription], [DeleteTopic], and [StreamingPull] (receiving, acknowledging, the half-close and its status, a cancellation, a deadline, a missing subscription), called live with Lwt, Eio and Async ([checks/grpc]); the client offline against a fake server with the three runners (TLS with a test CA). What Google offers only over gRPC for other APIs (BigQuery Storage reads and writes, Cloud Logging's tail, Firestore's listeners) needs their messages generated first ({{!page-limits} gRPC}).
+
+{1 Outside the Discovery directory}
+
+An API outside the Discovery directory that serves its own document, as Bigtable's data API does, can be generated from that file.

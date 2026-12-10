@@ -10,6 +10,8 @@
   wasm_of_ocaml), Eio or Async: application default credentials, retries,
   pagination, long-running operations, resumable uploads and streamed
   downloads, regional endpoints.
+- **gRPC**, for the methods Google serves only over gRPC, with the same
+  three runners: Pub/Sub's messages generated, its `StreamingPull`.
 - **Service layers** for Cloud Storage, Pub/Sub, Secret Manager, BigQuery,
   Cloud Logging, Firestore, Datastore and Vertex AI: streams, a batching
   publisher and a subscriber loop, typed query rows, a `Logs` reporter,
@@ -23,9 +25,10 @@ pinned from this repository. What works was checked against fakes with
 the three runners and live in a test project with Lwt and Eio (the
 service layers with Async too); [Coverage](doc/coverage.md) says
 which APIs are supported and how far each was checked, the
-[limits](doc/limits.md) what was not. In short: REST only (no gRPC:
-no BigQuery Storage API, no Pub/Sub StreamingPull, no streaming RPCs;
-server-sent events in the Vertex AI layer only);
+[limits](doc/limits.md) what was not. In short: REST, and gRPC with
+Pub/Sub's messages generated (StreamingPull; no BigQuery Storage API
+yet, whose messages are not generated; server-sent events in the
+Vertex AI layer only);
 the metadata server, workload identity federation and domain-wide
 delegation are tested offline only; no mTLS endpoints. The generator,
 runtime and runners are [openapi-gen](https://github.com/ocaml-sdks/openapi-gen),
@@ -44,11 +47,13 @@ methods you call in your project ([Generating the APIs you
 use](doc/generating.md)): a methods file, the pruned Discovery document
 `gcloud-gen --fetch API VERSION --methods FILE` writes, and a dune rule.
 The opam files pin the `openapi-*` packages and `protojson-jsont` to the
-commits this repository is tested with. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
+commits this repository is tested with, and, for the gRPC packages, `h2`
+and `hpack` to a fork. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, `gcloud-gen`,
-`gcloud-services`, `gcloud-services-lwt` and the `gcloud-api-*` packages; OCaml 5.1 or later
-for `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`.
+`gcloud-services`, `gcloud-services-lwt`, the `gcloud-api-*` packages,
+`gcloud-grpc`, `gcloud-grpc-lwt` and `gcloud-proto-pubsub`; OCaml 5.1 or
+later for `gcloud-eio`, `gcloud-async`, `gcloud-services-eio`,
+`gcloud-services-async`, `gcloud-grpc-eio` and `gcloud-grpc-async`.
 
 Credentials, on a development machine:
 
@@ -141,6 +146,8 @@ let main () =
   [Vertex AI](doc/services/vertexai.md).
 - [Generating the APIs you use](doc/generating.md).
 - [js_of_ocaml and wasm_of_ocaml](doc/javascript.md).
+- [gRPC](doc/grpc.md): the methods Google serves only over gRPC
+  (Pub/Sub's StreamingPull).
 - [Limits](doc/limits.md).
 - [Examples](examples/): complete programs, which build outside this
   repository.
@@ -162,6 +169,9 @@ builds it locally).
 | `gcloud-api-<api>` | `gcloud-api-<api>.<version>` (`Gcloud_<api>_<version>`), the APIs the service layers use, one package each: `bigquery` (v2), `datastore` (v1), `firestore` (v1), `iamcredentials` (v1), `logging` (v2), `pubsub` (v1), `secretmanager` (v1), `storage` (v1) |
 | `gcloud-services` | The service layers, as functors over a runner: `gcloud-services.storage`, `.pubsub`, `.secretmanager`, `.bigquery`, `.logging`, `.logging-logs`, `.firestore`, `.datastore`, `.vertexai` (with `.vertexai.api`, the part of Vertex AI's API it uses) |
 | `gcloud-services-lwt`, `-eio`, `-async` | Their instances (`gcloud-services-lwt.storage`: `Gcloud_storage_lwt`, ...) |
+| `gcloud-grpc` | `Gcloud_grpc`: gRPC without I/O (statuses and errors as `Gcloud_runtime`'s, framing, metadata, deadlines, TLS, HTTP/2 connections over the `h2` fork, keepalive, reconnection, typed method descriptors, the client over a runner signature); `gcloud-grpc.fake`, a gRPC server for tests ([gRPC](doc/grpc.md)) |
+| `gcloud-grpc-lwt`, `-eio`, `-async` | `Gcloud_grpc_lwt`, `Gcloud_grpc_eio`, `Gcloud_grpc_async`: gRPC channels and calls with each runner, credentials from `gcloud-lwt`, `-eio`, `-async` |
+| `gcloud-proto-pubsub` | `Gcloud_proto_pubsub`: Pub/Sub's protobuf messages (`ocaml-protoc-plugin`) and a typed descriptor of each method |
 | `gcloud-gen` | The generator and its data (the pagination overrides and the annotations made for the 311 preferred API versions: 201 files, for the 200 with long-running operations or proto3 presence to annotate, and `iam` v1): in your project, the methods you call of any API version, or a whole one |
 
 All are released together, with one version.

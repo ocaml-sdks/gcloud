@@ -1,0 +1,10 @@
+{0 gcloud-grpc-eio}
+
+gRPC calls to Google's APIs with Eio: {!Gcloud_grpc_eio}, the client of
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-grpc/index.html}gcloud-grpc}
+over Eio, with the credentials of
+{{:https://ocaml-sdks.github.io/gcloud/gcloud-eio/index.html}gcloud-eio}.
+Calls are in direct style; a channel's fibres and sockets belong to a switch, and cancelling a fibre that waits on a call cancels the call. OCaml 5.1 or later. The {{:https://ocaml-sdks.github.io/gcloud/gcloud/grpc.html}gRPC
+guide} shows it.
+
+{!modules: Gcloud_grpc_eio}

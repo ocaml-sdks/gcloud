@@ -121,3 +121,16 @@
     limits.md.checked
     (run ./snippets.exe %{dep:limits.md} examples))
    (diff limits.md limits.md.checked))))
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (= %{profile} dev))
+ (deps
+  (glob_files examples/*.ml))
+ (action
+  (progn
+   (with-stdout-to
+    grpc.md.checked
+    (run ./snippets.exe %{dep:grpc.md} examples))
+   (diff grpc.md grpc.md.checked))))

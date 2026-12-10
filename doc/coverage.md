@@ -12,6 +12,7 @@ your project) to the narrowest (a hand-written layer over one service).
 | Packaged APIs | `gcloud-api-storage`, `-pubsub`, `-bigquery`, `-secretmanager`, `-iamcredentials`, `-logging`, `-firestore`, `-datastore` | Generated and built with the repository; called live (next tier); used by the service layers. |
 | Called live | Cloud Storage, Pub/Sub, Secret Manager, BigQuery, Cloud Logging, Firestore, Datastore, Compute Engine, Cloud Run, IAM Credentials, Vertex AI, Gmail, Sheets, Drive, the Discovery API, Google's token endpoints | Methods called in a test project (or, for Gmail, Sheets and Drive, a user's account after consent), below. |
 | Service layers | `gcloud-services`: Cloud Storage, Pub/Sub, Secret Manager, BigQuery, Cloud Logging, Firestore, Datastore, Vertex AI ([Service layers](services.md)) | Each checked live with Lwt, Eio and Async in a test project, and offline against fakes with the three runners. |
+| Over gRPC | Pub/Sub, with `gcloud-grpc-lwt`, `-eio`, `-async` and `gcloud-proto-pubsub` ([gRPC](grpc.md)) | Called live with the three runners, unary calls and `StreamingPull` ([below](#over-grpc)); the client tested offline against a fake gRPC server. |
 
 ## Called live
 
@@ -67,11 +68,20 @@ whatever [Limits](limits.md) lists. Resource Manager was called only to
 decode its errors (the API was disabled); the other APIs of the
 directory were not called.
 
-## Out of reach
+## Over gRPC
 
-What Google offers only over gRPC is not reachable: BigQuery Storage
-reads and writes, Pub/Sub's `StreamingPull`, Cloud Logging's tail,
-Firestore's listeners and other bidirectional streams ([REST only: no
-gRPC](limits.md#rest-only-no-grpc)). An API outside the Discovery
-directory that serves its own document, as Bigtable's data API does,
-can be generated from that file.
+Pub/Sub over gRPC ([gRPC](grpc.md)): `CreateTopic`, `GetTopic`,
+`Publish`, `CreateSubscription`, `ListTopics`, `ListSubscriptions`,
+`DeleteSubscription`, `DeleteTopic`, and `StreamingPull` (receiving,
+acknowledging, the half-close and its status, a cancellation, a
+deadline, a missing subscription), called live with Lwt, Eio and Async
+(`checks/grpc`); the client offline against a fake server with the
+three runners (TLS with a test CA). What Google offers only over gRPC
+for other APIs (BigQuery Storage reads and writes, Cloud Logging's
+tail, Firestore's listeners) needs their messages generated first
+([gRPC](limits.md#grpc)).
+
+## Outside the Discovery directory
+
+An API outside the Discovery directory that serves its own document, as
+Bigtable's data API does, can be generated from that file.

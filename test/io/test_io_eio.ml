@@ -91,10 +91,10 @@ let () =
 
         let bound_poll c ready op = (Gcloud_eio.bound c).poll ready op
 
-        let stream_with ?timeout ?credentials ?deadline ?on_item ?whole c make
-            op =
-          Gcloud_eio.stream_with ?timeout ?credentials ?deadline ?on_item ?whole
-            c make op
+        let stream_with ?timeout ?credentials ?deadline ?count_pauses ?on_item
+            ?whole c make op =
+          Gcloud_eio.stream_with ?timeout ?credentials ?deadline ?count_pauses
+            ?on_item ?whole c make op
 
         let bound_stream_with ?on_item c make op =
           (Gcloud_eio.bound c).stream_with ?on_item make op
@@ -128,10 +128,10 @@ let () =
         let next (r : _ reader) = r.next ()
         let result (r : _ reader) = r.result ()
 
-        let with_stream ?timeout ?on_retry ?verdict ?deadline ?whole c make op f
-            =
-          Gcloud_eio.with_stream ?timeout ?on_retry ?verdict ?deadline ?whole c
-            make op f
+        let with_stream ?timeout ?on_retry ?verdict ?deadline ?count_pauses
+            ?whole c make op f =
+          Gcloud_eio.with_stream ?timeout ?on_retry ?verdict ?deadline
+            ?count_pauses ?whole c make op f
 
         let bound_with_stream c make op f =
           (Gcloud_eio.bound c).with_stream make op f

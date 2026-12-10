@@ -250,8 +250,9 @@ raises, is retried only as `~verdict` says (below); after it, a body
 broken off is a transport error, not an end. Raising from `on_item` stops
 the stream and closes the connection, as cancelling the Lwt promise or
 the Eio fiber does. `~timeout` bounds each wait for the body (a stream
-lasts as long as it keeps moving, and `on_item`'s time does not count;
-with Eio and Async, a whole answer under `~whole` is read without it);
+lasts as long as it keeps moving, and `on_item`'s time does not count
+unless `~count_pauses:true`; with Eio and Async, a whole answer under
+`~whole` is read without it);
 `~deadline` bounds the whole call, its retries and its body, and fails it
 with `Other (Deadline _)`, not a transport error.
 
@@ -262,7 +263,8 @@ result once the end has come. It suits code that hands the items on, as
 a stream or an iterator of its own, or stops at any point: the connection
 is closed once `f` is done, whether the body was read to its end or not.
 `~timeout` bounds each wait within `next`, not `f`'s time between two
-reads. `with_response_body` gives the raw body of one attempt instead,
+reads; with `~count_pauses:true`, that time counts too, as in a body read
+through `with_response_body`. `with_response_body` gives the raw body of one attempt instead,
 read on demand, for code that cuts it and retries on its own (the Vertex
 AI layer's streams).
 

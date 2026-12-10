@@ -166,6 +166,7 @@ module type RUNNER = sig
     ?timeout:float ->
     ?credentials:bool ->
     ?deadline:float ->
+    ?count_pauses:bool ->
     ?on_item:('i -> unit io) ->
     ?whole:('a -> 'r) ->
     client ->
@@ -214,6 +215,7 @@ module type RUNNER = sig
       Openapi_runner.Retry.verdict ->
       Openapi_runner.Retry.verdict) ->
     ?deadline:float ->
+    ?count_pauses:bool ->
     ?whole:('a -> 'r) ->
     client ->
     (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
@@ -2029,6 +2031,42 @@ module Make (R : RUNNER) = struct
           R.stream_with ~timeout:0.3 ~on_item client (summed sse_json) op)
     in
     F.open_gate stalled;
+    (* With ~count_pauses:true, on_item's time counts: on_item waits 1 s
+       after the first item, the next one sent as it starts, with a timeout
+       of 0.3 s; then a body read without pauses (an event every 0.1 s, a
+       timeout of 1 s). Only the first case's outcome is shown: whether
+       an item that came during the pause is given before the failure
+       depends on the runner. *)
+    let g = F.gate () in
+    serve [ F.Data (event 1); F.Wait g; F.Data (event 2); F.Data (event 3) ];
+    let* r =
+      R.catch
+        (fun () ->
+          R.bind
+            (R.stream_with ~timeout:0.3 ~count_pauses:true client
+               (summed sse_json) op ~on_item:(fun _ ->
+                 F.open_gate g;
+                 R.sleep 1.))
+            (fun v -> R.return (sum v)))
+        (fun e -> R.return ("error: " ^ error_kind e))
+    in
+    F.open_gate g;
+    pr "~timeout:0.3 ~count_pauses:true, on_item waiting 1 s: %s" r;
+    F.clear server;
+    F.set_streaming server (fun _ -> None);
+    serve
+      [
+        F.Data (event 1);
+        F.Sleep 0.1;
+        F.Data (event 2);
+        F.Sleep 0.1;
+        F.Data (event 3);
+      ];
+    let* () =
+      case "~timeout:1. ~count_pauses:true, no pause" sum (fun on_item ->
+          R.stream_with ~timeout:1. ~count_pauses:true ~on_item client
+            (summed sse_json) op)
+    in
     (* Stopped the runner's way once the first item has come. *)
     let stop ~waiting =
       let closed = F.gate () in
@@ -2460,6 +2498,55 @@ module Make (R : RUNNER) = struct
     F.open_gate g1;
     F.open_gate g2;
     pr "~timeout:0.3, the reader waiting 1 s after each item: %s" (outcome r);
+    done_ ();
+    (* With ~count_pauses:true, the reader's pauses count: the same body
+       and reader time out (Eio cancels f, and the call raises; Lwt and
+       Async fail the read); a reader without pauses reads to the end of a
+       body that moves every 0.1 s, with a timeout of 1 s. *)
+    let g1 = F.gate () and g2 = F.gate () in
+    serve
+      [
+        F.Data (event 1);
+        F.Wait g1;
+        F.Data (event 2);
+        F.Wait g2;
+        F.Data (event 3);
+      ];
+    let* r =
+      attempt (fun () ->
+          R.with_stream ~timeout:0.3 ~count_pauses:true client decoder op
+            (fun r ->
+              let* _, e =
+                read ~pause:1.
+                  ~after:(function
+                    | 1 -> F.open_gate g1 | 2 -> F.open_gate g2 | _ -> ())
+                  r
+              in
+              R.return e))
+    in
+    F.open_gate g1;
+    F.open_gate g2;
+    pr "~timeout:0.3 ~count_pauses:true, the reader waiting 1 s: %s"
+      (match r with Ok e -> e | Error e -> kind e);
+    done_ ();
+    serve
+      [
+        F.Data (event 1);
+        F.Sleep 0.1;
+        F.Data (event 2);
+        F.Sleep 0.1;
+        F.Data (event 3);
+      ];
+    let* r =
+      attempt (fun () ->
+          R.with_stream ~timeout:1. ~count_pauses:true client decoder op
+            (fun r ->
+              let* l, e = read r in
+              R.return
+                (Printf.sprintf "items %s, %s; the result: %s" (items l) e
+                   (sum (R.result r)))))
+    in
+    pr "~timeout:1. ~count_pauses:true, no pause: %s" (outcome r);
     done_ ();
     (* Eio cancels f, and the call raises; Lwt and Async fail the read. *)
     let stalled = F.gate () in

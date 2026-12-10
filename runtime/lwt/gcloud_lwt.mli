@@ -415,6 +415,7 @@ val stream_with :
     Openapi_runner.Retry.verdict) ->
   ?credentials:bool ->
   ?deadline:float ->
+  ?count_pauses:bool ->
   ?on_item:('i -> unit Lwt.t) ->
   ?whole:('a -> 'r) ->
   Client.t ->
@@ -455,7 +456,9 @@ val stream_with :
       also while [on_item] waits.
     - [timeout] (default: the client's) bounds each wait for the body: the
       stream may last as long as it keeps moving, and the time [on_item]
-      takes does not count.
+      takes does not count. With [~count_pauses:true] (default [false]),
+      it counts: the body must move within [timeout] seconds, [on_item]'s
+      time included.
     - [deadline] (none by default) limits the whole call, in seconds from
       its start: its retries, the wait for the response, and the body.
       Once it has passed, no retry starts, no more items are given, the
@@ -498,6 +501,7 @@ val with_stream :
     Openapi_runner.Retry.verdict) ->
   ?credentials:bool ->
   ?deadline:float ->
+  ?count_pauses:bool ->
   ?whole:('a -> 'r) ->
   Client.t ->
   (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
@@ -518,6 +522,9 @@ val with_stream :
       Cancelling the promise closes it too.
     - [timeout] (default: the client's) bounds each wait for the body
       within [next]: [f] may take as long as it needs between two reads.
+      With [~count_pauses:true] (default [false]), the time between two
+      reads counts too: [f] must ask for the next item within [timeout]
+      seconds of the last piece of the body.
     - [deadline] limits the whole call, as for [stream_with]: once it has
       passed, [next] fails with [Other (Deadline _)]; [f] is not
       cancelled.
@@ -637,6 +644,7 @@ type bound = {
       Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ?deadline:float ->
+    ?count_pauses:bool ->
     ?on_item:('i -> unit Lwt.t) ->
     ?whole:('a -> 'r) ->
     (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
@@ -658,6 +666,7 @@ type bound = {
       Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ?deadline:float ->
+    ?count_pauses:bool ->
     ?whole:('a -> 'r) ->
     (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
     'a Gcloud_runtime.op ->

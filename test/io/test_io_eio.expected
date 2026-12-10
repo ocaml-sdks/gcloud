@@ -139,6 +139,8 @@ an API key: sum 1, stopped false; items 1; fed true, finish true; sent: authoriz
 a token over plain http: error: Invalid_argument: Gcloud_eio: credentials would go to stream.invalid over plain http (use an anonymous client, or ~allow_http:true); items none; fed false, finish false; sent: nothing
 ~timeout:1., 0.6 s between events: sum 6, stopped false; items 1 2 3; fed true, finish true
 ~timeout:0.3, stalled: error: transport error; items 1; fed true, finish false
+~timeout:0.3 ~count_pauses:true, on_item waiting 1 s: error: transport error
+~timeout:1. ~count_pauses:true, no pause: sum 6, stopped false; items 1 2 3; fed true, finish true
 stopped: stopped, the connection closed: true
 stopped, on_item waiting: stopped, the connection closed: true
 == stream_with ~deadline
@@ -159,6 +161,8 @@ a failure: items 1, then HTTP 200, unexpected response: an event: String "one" d
 bound: items 1 2, the end; the result: sum 3, stopped false
 ~deadline:0.35: Deadline, items before it: true, the connection closed: true
 ~timeout:0.3, the reader waiting 1 s after each item: items 1 2 3, the end
+~timeout:0.3 ~count_pauses:true, the reader waiting 1 s: timed out after 0.3s
+~timeout:1. ~count_pauses:true, no pause: items 1 2 3, the end; the result: sum 6, stopped false
 ~timeout:0.3, the body stalled: items 1, then timed out after 0.3s
 an event that does not decode first: error: HTTP 200, unexpected response: an event: String "one" does not parse to OCaml int value (at .n); requests 1; the verdict saw: none
 an event that does not decode first, retried by the verdict: items 1 2, the end; requests 2; the verdict saw: Unexpected 200: Fail

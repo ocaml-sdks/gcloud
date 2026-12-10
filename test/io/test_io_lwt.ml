@@ -86,9 +86,10 @@ module S = Scenarios.Make (struct
 
   let bound_poll c ready op = (Gcloud_lwt.bound c).poll ready op
 
-  let stream_with ?timeout ?credentials ?deadline ?on_item ?whole c make op =
-    Gcloud_lwt.stream_with ?timeout ?credentials ?deadline ?on_item ?whole c
-      make op
+  let stream_with ?timeout ?credentials ?deadline ?count_pauses ?on_item ?whole
+      c make op =
+    Gcloud_lwt.stream_with ?timeout ?credentials ?deadline ?count_pauses
+      ?on_item ?whole c make op
 
   let bound_stream_with ?on_item c make op =
     (Gcloud_lwt.bound c).stream_with ?on_item make op
@@ -123,9 +124,10 @@ module S = Scenarios.Make (struct
   let next (r : _ reader) = r.next ()
   let result (r : _ reader) = r.result ()
 
-  let with_stream ?timeout ?on_retry ?verdict ?deadline ?whole c make op f =
-    Gcloud_lwt.with_stream ?timeout ?on_retry ?verdict ?deadline ?whole c make
-      op f
+  let with_stream ?timeout ?on_retry ?verdict ?deadline ?count_pauses ?whole c
+      make op f =
+    Gcloud_lwt.with_stream ?timeout ?on_retry ?verdict ?deadline ?count_pauses
+      ?whole c make op f
 
   let bound_with_stream c make op f = (Gcloud_lwt.bound c).with_stream make op f
 

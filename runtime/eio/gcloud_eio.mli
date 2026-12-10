@@ -291,6 +291,7 @@ val stream_with :
     Openapi_runner.Retry.verdict) ->
   ?credentials:bool ->
   ?deadline:float ->
+  ?count_pauses:bool ->
   ?on_item:('i -> unit) ->
   ?whole:('a -> 'r) ->
   Client.t ->
@@ -312,8 +313,10 @@ val stream_with :
     transport error, and the decoder's [finish] is not called). Raising
     from [on_item] closes the body and raises that exception; cancelling
     the fiber closes it too, also while [on_item] waits. [timeout] bounds
-    each wait for the body, but neither the time [on_item] takes nor
-    the read of a whole answer under [whole]; [deadline]
+    each wait for the body, but neither the time [on_item] takes (unless
+    [~count_pauses:true]: the body must then move within [timeout]
+    seconds, [on_item]'s time included) nor the read of a whole answer
+    under [whole]; [deadline]
     (none by default) limits the whole call, in
     seconds: its retries, the wait for the response and the body. Once
     it has passed, no retry starts, no more items are given, the
@@ -356,6 +359,7 @@ val with_stream :
     Openapi_runner.Retry.verdict) ->
   ?credentials:bool ->
   ?deadline:float ->
+  ?count_pauses:bool ->
   ?whole:('a -> 'r) ->
   Client.t ->
   (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
@@ -371,7 +375,10 @@ val with_stream :
     returns, whether the body has been read to its end or not: to stop
     early, return; cancelling the fiber closes it too. [timeout] bounds
     each wait for the body within [next], not the time [f] takes between
-    two reads (nor the read of a whole answer under [whole]): [f] is cancelled when a read waits that long, or once
+    two reads (nor the read of a whole answer under [whole]); with
+    [~count_pauses:true], that time counts too: [f] must ask for the next
+    item within [timeout] seconds of the last piece of the body. [f] is
+    cancelled when the timeout passes, or once
     [deadline] has passed, and the call raises the timeout's error or
     [Other (Deadline _)]. With [whole], a response that is not
     [text/event-stream] gives no item, and [result] is [whole] of the
@@ -489,6 +496,7 @@ type bound = {
       Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ?deadline:float ->
+    ?count_pauses:bool ->
     ?on_item:('i -> unit) ->
     ?whole:('a -> 'r) ->
     (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
@@ -510,6 +518,7 @@ type bound = {
       Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ?deadline:float ->
+    ?count_pauses:bool ->
     ?whole:('a -> 'r) ->
     (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
     'a Gcloud_runtime.op ->

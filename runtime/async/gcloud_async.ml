@@ -206,15 +206,15 @@ let poll ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
 (* openapi-gen's stream_with, on the request that [run] sends; its errors
    and the decoder's as [run]'s. *)
 let stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-    ?on_response ?on_retry ?verdict ?credentials ?deadline ?on_item ?whole
-    (client : Client.t) make op =
+    ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
+    ?on_item ?whole (client : Client.t) make op =
   match prepare ?credentials client op with
   | exception e -> Io.fail e
   | op ->
       runner_errors (fun () ->
           R.stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-            ?on_response ?on_retry ?verdict ?credentials ?deadline ?on_item
-            ?whole client.runner make op)
+            ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
+            ?on_item ?whole client.runner make op)
 
 type ('i, 'r) reader = ('i, 'r) Openapi_async.reader = {
   next : unit -> 'i option Deferred.t;
@@ -224,15 +224,15 @@ type ('i, 'r) reader = ('i, 'r) Openapi_async.reader = {
 (* openapi-gen's with_stream, on the request that [run] sends; its errors
    and the decoder's as [run]'s, [next]'s included. *)
 let with_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers
-    ?on_response ?on_retry ?verdict ?credentials ?deadline ?whole
+    ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses ?whole
     (client : Client.t) make op f =
   match prepare ?credentials client op with
   | exception e -> Io.fail e
   | op ->
       runner_errors (fun () ->
           R.with_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers
-            ?on_response ?on_retry ?verdict ?credentials ?deadline ?whole
-            client.runner make op (fun r ->
+            ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
+            ?whole client.runner make op (fun r ->
               f { r with next = (fun () -> runner_errors r.next) }))
 
 (* The runner's download: one attempt (a 401 renews a provider's token),
@@ -462,6 +462,7 @@ type bound = {
       Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ?deadline:float ->
+    ?count_pauses:bool ->
     ?on_item:('i -> unit Deferred.t) ->
     ?whole:('a -> 'r) ->
     (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
@@ -482,6 +483,7 @@ type bound = {
       Openapi_runner.Retry.verdict) ->
     ?credentials:bool ->
     ?deadline:float ->
+    ?count_pauses:bool ->
     ?whole:('a -> 'r) ->
     (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
     'a Gcloud_runtime.op ->
@@ -518,17 +520,18 @@ let bound client =
       client ready op
   in
   let stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?verdict ?credentials ?deadline ?on_item ?whole
-      make op =
+      ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
+      ?on_item ?whole make op =
     stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?verdict ?credentials ?deadline ?on_item ?whole
-      client make op
+      ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
+      ?on_item ?whole client make op
   in
   let with_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?verdict ?credentials ?deadline ?whole make op f =
+      ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
+      ?whole make op f =
     with_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?verdict ?credentials ?deadline ?whole client make
-      op f
+      ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
+      ?whole client make op f
   in
   { client; run; fold_pages; all; items; poll; stream_with; with_stream }
 

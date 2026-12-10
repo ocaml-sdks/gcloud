@@ -11,7 +11,8 @@ To propose to openapi-gen, one at a time, in this order:
    (`gen/src/subset.ml` does it for Discovery documents).
 2. A richer runner signature: `protect` (a finaliser that runs on
    cancellation too, as `Gcloud_runtime.RUNNER.protect`), and a client
-   function for a response's server-sent events.
+   function reading a response's items on demand (`stream_with` gives
+   them to a callback).
 3. A single-flight token cache.
 4. A package of the fake server the tests use.
 
@@ -40,8 +41,19 @@ To package on their own:
 
 Then, here:
 
-- The Vertex AI layer's streams on openapi-gen's function for events (it
-  reads the body through `with_response_body` and `Openapi_runtime.Sse`).
+- The Vertex AI layer's streams on openapi-gen's `stream_with` and
+  `Openapi_runner.Stream.sse`. The layer reads the body on demand through
+  `with_response_body`, cuts it into events with `Openapi_runtime.Sse`
+  fed line by line, and retries on its own. What it needs upstream: a
+  pulled form of `stream_with` (the layer's `next`, written once over
+  `Gcloud_runtime.RUNNER`; Async's pipe, closed by its reader while a
+  chunk is awaited, ends the transfer), whereas `on_item` is pushed; a
+  per-call choice of the failures retried (a 503 or 408 of a `POST`, not
+  a transport error, a 500 or a 504; an error event before the first
+  item); and an exact size cap in `Stream.sse`, which does not count the
+  complete lines of an event in the read that ended the event before it
+  (a 17 MiB line passes there), and which cannot tell the events of
+  `finish` (a body ended within an event) from the others.
 - `Gcloud_runtime`'s pages show text inherited from `Openapi_runtime`
   whose examples name other APIs: to be reworded upstream.
 

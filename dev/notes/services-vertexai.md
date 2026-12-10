@@ -323,6 +323,49 @@ branch), the interim pruning goes:
    fewer or more, the difference is in `services/vertexai/api` only),
    and `dune build @install @runtest`.
 
+## On `with_stream`
+
+Tried on openapi-gen `1742357` (`with_stream`, `~verdict`, the exact
+cap of `Stream.sse`), on a local branch, not merged. The layer's
+`generation` loop, `not_performed`'s use of `with_response_body`'s
+headers and the line-by-line cutter went; what stayed:
+
+- A member of the layer's `RUNNER`, `with_stream ?timeout ?verdict
+  ?whole client decoder op f`, `f` given the reader's `next` and
+  `result`: the instances over `Gcloud_lwt.with_stream` and the like (4
+  lines each). In `Gcloud_runtime.RUNNER` it would need a stub in every
+  scripted runner of the tests (Datastore's, Firestore's, Pub/Sub's,
+  media's, the generator's).
+- The decoder: `Stream.sse ~max_size:16 MiB` and an item function
+  (blank events skipped, the JSON decoded raw then typed), raising
+  `Openapi_runner.Error`: `Unexpected` with the layer's messages, an
+  error event as `Status` with its code and the event as its body (the
+  runner makes it `Api` again, the same error). A flag set around
+  `finish` keeps "the stream ended in the middle of an event"; the cap's
+  failure is renamed by matching its text ("an event longer than N
+  bytes"), to keep "an event of the stream longer than N bytes".
+- The verdict: `not_performed` on openapi-gen's error and verdict, an
+  error event (whose verdict is `Fail`) classified by
+  `Gcloud_runtime.failure_verdict`; 429, a rate limit's 403, 503 and 408
+  retried as safe, the rest `Fail`.
+- `generate` on `with_stream ~whole` (the op's response as `Jsont.json`).
+
+`gcloud_vertexai.ml` lost 167 lines and gained 121; the instances 12;
+`test_vx_pure`'s scripted runner gained 90 (each attempt read to its
+first item, the retry decided with `Retry.decide`, the release counted),
+so its retry and release table tests the scripted loop rather than the
+layer's. Every expected output stayed (`test_vx_pure` too), but:
+
+- with each runner, a moving stream read with 1 s pauses and a timeout
+  of 0.3 s gives every chunk instead of a timeout after the first:
+  `with_stream`'s timeout counts only the waits of a read, the layer's
+  (documented: "a consumer must ask for the next chunk within
+  [timeout]") counts the consumer's pauses too;
+- with Eio and Async, `generate ~timeout:0.3` whose answer is held after
+  its headers succeeds after the hold: openapi-gen reads a `~whole`
+  answer outside the reads it times (`eio/openapi_eio.ml:1336`,
+  `async/openapi_async.ml:1062`; Lwt's is timed).
+
 ## Doubts
 
 - `Response.text` and the conversations read the first candidate only.

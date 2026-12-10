@@ -15,7 +15,11 @@ To propose to openapi-gen, one at a time, in this order:
 4. A package of the fake server the tests use.
 
 Also discussed there: a word list or an `x-ocaml-name` extension for
-names.
+names. To report there: with Eio, a `next` of `with_stream` still waiting
+in a fiber outside `f` when `f` returns keeps the connection open until
+data comes, where the reader's documentation says it gives `None` (a
+`next` that `Fiber.first` cancels is fine).
+
 
 The device flow for Google: a client of type "TVs and Limited Input
 devices" (another file than the Desktop app's), Google's device
@@ -39,19 +43,23 @@ To package on their own:
 
 Then, here:
 
-- The Vertex AI layer's streams on openapi-gen's `stream_with` and
-  `Openapi_runner.Stream.sse`. The layer reads the body on demand through
-  `with_response_body`, cuts it into events with `Openapi_runtime.Sse`
-  fed line by line, and retries on its own. What it needs upstream: a
-  pulled form of `stream_with` (the layer's `next`, written once over
-  `Gcloud_runtime.RUNNER`; Async's pipe, closed by its reader while a
-  chunk is awaited, ends the transfer), whereas `on_item` is pushed; a
-  per-call choice of the failures retried (a 503 or 408 of a `POST`, not
-  a transport error, a 500 or a 504; an error event before the first
-  item); and an exact size cap in `Stream.sse`, which does not count the
-  complete lines of an event in the read that ended the event before it
-  (a 17 MiB line passes there), and which cannot tell the events of
-  `finish` (a body ended within an event) from the others.
+- The Vertex AI layer's streams on the runners' `with_stream` with a
+  `~verdict`. The layer reads the body through `with_response_body`,
+  cuts it into events with `Openapi_runtime.Sse` fed line by line, and
+  retries on its own. On `with_stream`
+  ([notes](dev/notes/services-vertexai.md#on-with_stream)), the expected
+  outputs stay the same but for two lines: `with_stream`'s timeout does
+  not count the consumer's pauses between two reads, which the layer's
+  does and documents, and with Eio and Async a whole answer read with
+  `~whole` is not bounded by the timeout. Also missing upstream: a way
+  to tell `Stream.sse`'s size failure from others (the layer matches its
+  text to keep its own message); a way for an item to know that its
+  event is the one the body ended in (`~partial` set to fail refuses a
+  last event that decodes, which the layer gives); and a form of
+  `with_stream`
+  that a scripted runner can implement without writing the retry loop
+  again (the test's takes 90 lines). The layer would be 46 lines shorter,
+  the tests 90 longer.
 - `Gcloud_runtime`'s pages show text inherited from `Openapi_runtime`
   whose examples name other APIs: to be reworded upstream.
 

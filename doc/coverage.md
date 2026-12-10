@@ -84,7 +84,7 @@ a 10 s deadline, two messages outstanding at most, an ordered
 subscription, exactly-once outcomes, a stop with handlers running, idle
 streams kept open, a missing subscription; offline on a virtual clock
 against Pub/Sub in memory (statuses, GOAWAY, lost connections, backoff,
-confirmations), and with each runner over TLS. What Google offers only over gRPC
+exactly-once refusals), and with each runner over TLS. What Google offers only over gRPC
 for other APIs (BigQuery Storage reads and writes, Cloud Logging's
 tail, Firestore's listeners) needs their messages generated first
 ([gRPC](limits.md#grpc)).

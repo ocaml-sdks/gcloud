@@ -21,7 +21,8 @@
     no request per batch of messages, which arrive as soon as they are
     published (the REST loop pulls one batch at a time, and a pull waits
     about 20 s on the server when there are none); acknowledgements and
-    lease extensions travel on the stream. The REST subscriber needs no
+    lease extensions travel on the stream (by unary calls with exactly-once
+    delivery). The REST subscriber needs no
     gRPC, and runs under js_of_ocaml.
 
     {b Streams.} Each stream is opened with the subscription, the stream's
@@ -54,7 +55,8 @@
     {b Leases.} A message held (received, and neither acknowledged nor
     nacked) has its deadline extended before it ends: 5 s before (half the
     deadline if it is shorter), in batches gathering what is due within a
-    second, on a stream (by unary [ModifyAckDeadline] while none is open).
+    second, on a stream (by unary [ModifyAckDeadline] while none is open,
+    and with exactly-once delivery).
     The deadline asked for is the 99th percentile of the times messages
     took from their reception to their acknowledgement ({!Distribution}),
     bounded by {!settings.min_deadline} (60 s at least with exactly-once
@@ -67,34 +69,38 @@
     being handled is left to its handler, whose acknowledgement is still
     sent (it takes effect unless the message was delivered again) and
     reported as {!Expired}. With exactly-once delivery, an extension the
-    server refuses ([invalid_ack_ids]) ends the lease the same way.
+    server refuses (the [EXACTLY_ONCE_ACKID_FAILURE] details of the unary
+    call's error) ends the lease the same way.
 
     {b Acknowledgements.} Acks and nacks (a deadline of 0) wait
     {!settings.ack_delay} seconds for others, and go in requests of at
     most {!settings.max_ack_batch} ids and 512 KiB, on a stream, or by
     unary [Acknowledge] and [ModifyAckDeadline] while none is open. The
-    acks and extensions a stream was given in the last
-    {!settings.confirm_timeout} seconds, and the requests it had not
-    written, are sent again by unary calls when it ends (an ack id stays
+    acks and extensions a stream was given in the last 5 seconds, and the
+    requests it had not written, are sent again by unary calls when it
+    ends (an ack id stays
     valid when its stream ends; acknowledging twice is no error). Nacks
     written are not sent again (one could reach a later delivery of its
     message): a message whose nack was lost comes back after its
     deadline. Unary calls are retried after transient failures
     (5 attempts, from 0.5 s apart, doubling).
 
-    {b Exactly-once delivery} (told by the server with the first response:
-    [subscription_properties]). An ack's outcome is the server's: the
-    stream's confirmation ([acknowledge_confirmation]), or, without one
-    within {!settings.confirm_timeout} seconds, the answer of a unary
-    [Acknowledge] (its [EXACTLY_ONCE_ACKID_FAILURE] details: the ids
-    refused, {!Gcloud_pubsub.ack_failure}); transient refusals are sent
-    again as above. Once an ack went unconfirmed and none was
-    ever confirmed, acks go by unary [Acknowledge] at once, until a stream
-    opens (a stream reopened): acks go
-    on the streams again, and the next unconfirmed one turns them back to
-    unary calls. The outcome is
-    {!S.Subscriber.ack}'s result, and an {!Ack_failed} event. Without exactly-once delivery, an ack succeeds once
-    written ({!Acked}): Pub/Sub confirms nothing.
+    {b Exactly-once delivery} (told by the server in its responses'
+    [subscription_properties], from the first one; read before the
+    messages of the same response, so that no message is settled before
+    it is known). Acks, nacks and lease
+    extensions go by unary calls ([Acknowledge], [ModifyAckDeadline]),
+    batched as above, never on a stream: an ack's outcome is the answer
+    of its [Acknowledge] (its [EXACTLY_ONCE_ACKID_FAILURE] details: the
+    ids refused, {!Gcloud_pubsub.ack_failure}); transient refusals are
+    sent again as above. While an ack is unanswered, its message's lease
+    is still extended. The outcome is {!S.Subscriber.ack}'s result, and an
+    {!Ack_failed} event. The streams' confirmations
+    ([acknowledge_confirmation], [modify_ack_deadline_confirmation]) are
+    ignored. Acks settled before the server told of exactly-once delivery
+    (the subscription changed while running) are sent as without it.
+    Without exactly-once delivery, an ack succeeds once written
+    ({!Acked}): Pub/Sub confirms nothing.
 
     {b Flow control.} At most {!settings.max_outstanding} messages and
     {!settings.max_outstanding_bytes} bytes (data and attributes) are held.
@@ -124,8 +130,8 @@
     {b Memory.} The subscriber holds the messages it leases (at most the
     flow-control limits, and the excess of one response per stream), the
     ack ids waiting to be sent (one per message settled, flushed every
-    {!settings.ack_delay} seconds) and those sent in the last
-    {!settings.confirm_timeout} seconds. Each stream's call holds at most
+    {!settings.ack_delay} seconds) and those written on a stream in the
+    last 5 seconds. Each stream's call holds at most
     the connection's [max_queued] bytes of messages not read, one partial
     message of up to {!settings.max_receive} bytes and its HTTP/2 window
     ({!Gcloud_grpc.Connection.type-config}).
@@ -155,10 +161,6 @@ type settings = {
           3,600). *)
   ack_delay : float;  (** Seconds acks wait for others (default 0.1). *)
   max_ack_batch : int;  (** Ids per request (default 2,500). *)
-  confirm_timeout : float;
-      (** Seconds a request sent on a stream is kept to be sent again if
-          the stream ends, and an ack waits for its confirmation with
-          exactly-once delivery (default 5). *)
   heartbeat : float;
       (** Seconds without a request after which a stream gets an empty one
           (default 30). *)
@@ -210,8 +212,8 @@ type event =
 type stats = {
   received : int;  (** Messages received. *)
   acked : int;
-      (** Acks written on a stream or sent by a unary call (confirmed, with
-          exactly-once delivery). *)
+      (** Acks written on a stream or sent by a unary call (accepted by the
+          server, with exactly-once delivery). *)
   nacked : int;
   handled : int;  (** Handlers that returned. *)
   failed : int;  (** Handlers that failed. *)
@@ -220,9 +222,6 @@ type stats = {
   streams_opened : int;  (** Streams opened, reopenings included. *)
   stream_requests : int;  (** Requests written on streams. *)
   unary_requests : int;  (** Unary calls, retries included. *)
-  confirmations : int;
-      (** Ack ids confirmed or refused on a stream (exactly-once
-          delivery). *)
   max_running : int;  (** The most handlers running at once. *)
   max_held : int;  (** The most messages held at once. *)
 }
@@ -230,8 +229,8 @@ type stats = {
 (** The outcome of an acknowledgement ({!S.Subscriber.ack}). *)
 type ack_result =
   | Acked
-      (** Confirmed by the server (exactly-once delivery), or written
-          (without it, Pub/Sub confirms nothing). *)
+      (** Accepted by the server's answer to [Acknowledge] (exactly-once
+          delivery), or written (without it, Pub/Sub confirms nothing). *)
   | Failed of Gcloud_pubsub.ack_failure
       (** Refused by the server (exactly-once delivery: the message will
           be delivered again, or was), or not sent ([Transient], or

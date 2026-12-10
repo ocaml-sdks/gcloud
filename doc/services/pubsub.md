@@ -135,7 +135,8 @@ let main client =
 takes a gRPC channel ([gRPC](../grpc.md)) and gives the same
 `Gcloud_pubsub.message`s as the REST layer. Compared with the REST
 subscriber: messages arrive as they are published, without a request per
-batch, and acks and lease extensions travel on the stream.
+batch, and acks and lease extensions travel on the stream (by unary calls
+with exactly-once delivery).
 
 - **Two forms**: `Subscriber.start` runs a handler on each message (at
   most `max_concurrency`, 10, at once), acknowledging it when the handler
@@ -159,10 +160,12 @@ batch, and acks and lease extensions travel on the stream.
 - **Acks and nacks**: gathered for 100 ms, in requests of at most 2,500
   ids and 512 KiB, on a stream (by unary `Acknowledge` and
   `ModifyAckDeadline` while none is open); a stream's last acks are sent
-  again by unary calls when it ends. With exactly-once delivery, the
-  outcome comes from the stream's confirmation, or a unary `Acknowledge`
-  when there is none (Pub/Sub sends none: after one ack unconfirmed for
-  5 s, acks go by unary calls).
+  again by unary calls when it ends. With exactly-once delivery
+  (Pub/Sub tells it with the first response, before any message), acks,
+  nacks and lease extensions go by unary `Acknowledge` and
+  `ModifyAckDeadline`, batched the same way, never on a stream: an ack's
+  outcome is its call's answer (the ids refused, transient refusals
+  retried), and an extension refused lets the lease go.
 - **Flow control**: at most `max_outstanding` messages (1,000) and
   `max_outstanding_bytes` (100 MiB) held, asked of the server and enforced
   by reading the stream no further.

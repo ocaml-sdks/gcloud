@@ -4,10 +4,11 @@
    flow-control limits, in order (with an ordering key, to the stream that
    holds the key, and again in order after a nack or an expiry);
    leases end at their deadline, timed by the clock given; with
-   exactly-once delivery, acks are confirmed on the stream (when [confirm])
-   and refused by unary calls as scripted. Faults are scripted: streams
-   ended with a status, opening failures, connections closed. Everything
-   it saw is recorded for the tests. No I/O. *)
+   exactly-once delivery, unary acks are refused as scripted (as are those
+   of ids not leased), and acks on streams are applied without a
+   confirmation. Faults are scripted: streams ended with a status, opening
+   failures, connections closed, unary answers delayed. Everything it saw
+   is recorded for the tests. No I/O. *)
 
 module Fake = Gcloud_grpc_fake
 module V1 = Gcloud_proto_pubsub.V1
@@ -46,13 +47,10 @@ type t = {
   subscription : string;
   mutable exactly_once : bool;
   mutable ordering : bool;
-  mutable confirm : bool;  (** Confirmations on the stream. *)
   mutable batch : int;  (** Messages per response, at most. *)
   mutable hold : bool;  (** Deliver nothing. *)
   mutable ignore_limits : bool;  (** The streams' flow control ignored. *)
   mutable ack_id_size : int;  (** Ack ids padded to this length. *)
-  mutable drop_stream_acks : bool;
-      (** Acks on streams neither applied nor confirmed. *)
   mutable msgs : msg list;  (** In publish order. *)
   by_ack : (string, msg) Hashtbl.t;
   mutable next_id : int;
@@ -62,6 +60,8 @@ type t = {
       (** The next streams end at once with these. *)
   mutable unary_failures : (Code.t * string) list;
       (** The next unary calls fail with these. *)
+  mutable ack_delay : float;
+      (** Seconds before an [Acknowledge] is applied and answered. *)
   mutable ack_refusal : string -> string option;
       (** Exactly-once: the reason a unary ack of this data is refused. *)
   (* What happened, newest first. *)
@@ -73,20 +73,20 @@ type t = {
   mutable extensions : (float * string * int * [ `Stream | `Unary ]) list;
   mutable expiries : (float * string) list;
   mutable unary_calls : (float * string) list;
+  mutable unary_ids : (float * string * int) list;
+      (** Time, method, ack ids in the request. *)
 }
 
-let create ?(exactly_once = false) ?(ordering = false) ?(confirm = true)
-    ?(batch = 100) clock ~subscription =
+let create ?(exactly_once = false) ?(ordering = false) ?(batch = 100) clock
+    ~subscription =
   {
     clock;
     subscription;
     exactly_once;
     ordering;
-    confirm;
     batch;
     hold = false;
     ignore_limits = false;
-    drop_stream_acks = false;
     ack_id_size = 0;
     msgs = [];
     by_ack = Hashtbl.create 64;
@@ -95,6 +95,7 @@ let create ?(exactly_once = false) ?(ordering = false) ?(confirm = true)
     pulls = [];
     fail_opens = [];
     unary_failures = [];
+    ack_delay = 0.;
     ack_refusal = (fun _ -> None);
     requests = [];
     deliveries = [];
@@ -103,6 +104,7 @@ let create ?(exactly_once = false) ?(ordering = false) ?(confirm = true)
     extensions = [];
     expiries = [];
     unary_calls = [];
+    unary_ids = [];
   }
 
 let encode_response r =
@@ -342,42 +344,10 @@ let streaming_pull t server fs =
           else (
             if r.stream_ack_deadline_seconds > 0 then
               p.deadline <- r.stream_ack_deadline_seconds;
-            let confirmed = ref [] and invalid = ref [] in
-            if not t.drop_stream_acks then
-              List.iter
-                (fun id ->
-                  if ack t `Stream id then confirmed := id :: !confirmed
-                  else invalid := id :: !invalid)
-                r.ack_ids;
-            let mconfirmed = ref [] and minvalid = ref [] in
+            List.iter (fun id -> ignore (ack t `Stream id : bool)) r.ack_ids;
             List.iter2
-              (fun id s ->
-                if modify t `Stream id s then mconfirmed := id :: !mconfirmed
-                else minvalid := id :: !minvalid)
+              (fun id s -> ignore (modify t `Stream id s : bool))
               r.modify_deadline_ack_ids r.modify_deadline_seconds;
-            (if t.exactly_once && t.confirm then
-               let ack_c =
-                 if r.ack_ids = [] || t.drop_stream_acks then None
-                 else
-                   Some
-                     (V1.StreamingPullResponse.AcknowledgeConfirmation.make
-                        ~ack_ids:(List.rev !confirmed)
-                        ~invalid_ack_ids:(List.rev !invalid) ())
-               in
-               let mod_c =
-                 if r.modify_deadline_ack_ids = [] then None
-                 else
-                   Some
-                     (V1.StreamingPullResponse.ModifyAckDeadlineConfirmation
-                      .make ~ack_ids:(List.rev !mconfirmed)
-                        ~invalid_ack_ids:(List.rev !minvalid) ())
-               in
-               if ack_c <> None || mod_c <> None then
-                 respond t p
-                   (V1.StreamingPullResponse.make
-                      ?acknowledge_confirmation:ack_c
-                      ?modify_ack_deadline_confirmation:mod_c
-                      ~subscription_properties:(props t) ()));
             deliver t));
   Fake.Stream.on_end fs (fun () ->
       match !pull with
@@ -394,7 +364,7 @@ let error_info reasons =
       metadata = reasons;
     }
 
-let unary t fs name f =
+let unary ?(delay = 0.) t fs name ids f =
   Fake.Stream.on_end fs (fun () ->
       t.unary_calls <- (t.clock.now (), name) :: t.unary_calls;
       match t.unary_failures with
@@ -403,26 +373,33 @@ let unary t fs name f =
           Fake.Stream.finish ~message:msg fs code
       | [] -> (
           match Fake.Stream.messages fs with
-          | [ s ] -> (
-              match f s with
-              | `Ok ->
-                  Fake.Stream.send fs "";
-                  Fake.Stream.finish fs Code.Ok;
-                  deliver_later t
-              | `Not_found ->
-                  Fake.Stream.finish ~message:"Resource not found" fs
-                    Code.Not_found
-              | `Refused reasons ->
-                  Fake.Stream.finish
-                    ~message:
-                      "Some acknowledgement ids in the request were invalid."
-                    ~details:[ error_info reasons ]
-                    fs Code.Invalid_argument;
-                  deliver_later t)
+          | [ s ] ->
+              t.unary_ids <- (t.clock.now (), name, ids s) :: t.unary_ids;
+              let answer () =
+                match f s with
+                | `Ok ->
+                    Fake.Stream.send fs "";
+                    Fake.Stream.finish fs Code.Ok;
+                    deliver_later t
+                | `Not_found ->
+                    Fake.Stream.finish ~message:"Resource not found" fs
+                      Code.Not_found
+                | `Refused reasons ->
+                    Fake.Stream.finish
+                      ~message:
+                        "Some acknowledgement ids in the request were invalid."
+                      ~details:[ error_info reasons ]
+                      fs Code.Invalid_argument;
+                    deliver_later t
+              in
+              if delay > 0. then t.clock.after delay answer else answer ()
           | _ -> Fake.Stream.finish fs Code.Internal))
 
 let acknowledge t fs =
-  unary t fs "Acknowledge" (fun s ->
+  let ids s =
+    List.length (decode V1.AcknowledgeRequest.from_proto_exn s).ack_ids
+  in
+  unary ~delay:t.ack_delay t fs "Acknowledge" ids (fun s ->
       let r = decode V1.AcknowledgeRequest.from_proto_exn s in
       if r.subscription <> t.subscription then `Not_found
       else
@@ -449,7 +426,10 @@ let acknowledge t fs =
         if refused = [] then `Ok else `Refused refused)
 
 let modify_ack_deadline t fs =
-  unary t fs "ModifyAckDeadline" (fun s ->
+  let ids s =
+    List.length (decode V1.ModifyAckDeadlineRequest.from_proto_exn s).ack_ids
+  in
+  unary t fs "ModifyAckDeadline" ids (fun s ->
       let r = decode V1.ModifyAckDeadlineRequest.from_proto_exn s in
       if r.subscription <> t.subscription then `Not_found
       else
@@ -471,6 +451,9 @@ let handle t server fs =
   | _ -> Fake.Stream.finish fs Code.Unimplemented
 
 (* {1 Faults} *)
+
+(* A response on the open streams, as scripted. *)
+let respond_open t r = List.iter (fun p -> respond t p r) (open_pulls t)
 
 (* The open streams end with this status. *)
 let end_streams t code message =

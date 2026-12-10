@@ -316,11 +316,11 @@ module Make (R : RUNNER) = struct
   let show_stats (st : P.stats) =
     Printf.sprintf
       "received %d, acked %d, nacked %d, handled %d, failed %d, extensions %d, \
-       expired %d, streams %d, stream requests %d, unary %d, confirmations %d, \
-       max running %d, max held %d"
+       expired %d, streams %d, stream requests %d, unary %d, max running %d, \
+       max held %d"
       st.received st.acked st.nacked st.handled st.failed st.extensions
       st.expired st.streams_opened st.stream_requests st.unary_requests
-      st.confirmations st.max_running st.max_held
+      st.max_running st.max_held
 
   let count tbl k = Option.value ~default:0 (Hashtbl.find_opt tbl k)
   let incr_count tbl k = Hashtbl.replace tbl k (count tbl k + 1)
@@ -591,8 +591,8 @@ module Make (R : RUNNER) = struct
       && List.for_all (fun (_, r, _) -> r = P.Acked) !results)
       "not all acked";
     let st = S.stats s in
-    pr "  %s: %d confirmations on the stream, %d unary calls" scn
-      st.confirmations st.unary_requests;
+    pr "  %s: %d unary calls, %d requests on the stream" scn st.unary_requests
+      st.stream_requests;
     let* () =
       match !acked with
       | Some m -> acknowledge "an id acked" m

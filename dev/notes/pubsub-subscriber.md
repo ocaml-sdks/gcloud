@@ -48,10 +48,10 @@ exactly-once outcomes (a handler can call `ack` too).
 State, per subscriber: the leases held (by ack id), a queue of messages
 ready, a queue per ordering key being handled, the operations pending
 (acks, nacks, extensions; flushed after `ack_delay`, or at 2,500 ids or
-512 KiB), the exactly-once acks awaiting an outcome, and per stream its
-call, its outbox (requests not written), and the requests written in the
-last `confirm_timeout` seconds (sent again by unary calls when the stream
-ends; nacks excepted, see below).
+512 KiB), the exactly-once acks awaiting their call's answer (their
+leases still extended), and per stream its call, its outbox (requests not
+written), and the requests written in the last 5 s (sent again by unary
+calls when the stream ends; nacks excepted, see below).
 
 Defaults, and where they come from:
 
@@ -66,8 +66,8 @@ Defaults, and where they come from:
   worked and ended `OK`. The statuses: those Google's clients retry on
   `StreamingPull`, `UNKNOWN` only when it is not the server's.
 - Unary calls: 5 attempts, 0.5 s doubling.
-- `confirm_timeout` 5 s: how long an ack written on a stream waits for its
-  confirmation with exactly-once delivery.
+- 5 s: how long a request written on a stream is kept, to be sent again
+  by unary calls if the stream ends (an internal constant).
 
 A lease that ends (its `max_extension`, or a refused extension) is
 reported (`Lease_expired`); the handler's ack is still sent, and `ack`
@@ -75,13 +75,46 @@ returns `Expired` (without exactly-once, it may well take effect: Pub/Sub
 accepts an ack of an earlier delivery's id). After `stop`, acks are not
 sent.
 
+## Exactly-once delivery: unary calls
+
+With exactly-once delivery, acks, nacks and lease extensions go by unary
+`Acknowledge` and `ModifyAckDeadline` calls from the start, never on a
+stream, as Google's Go client does. The first version wrote acks on the
+stream and waited `confirm_timeout` (5 s) for an
+`acknowledge_confirmation` before falling back to a unary `Acknowledge`,
+and after one unconfirmed ack sent the next ones by unary calls until a
+stream opened. Live, Pub/Sub never sent a confirmation on the stream (see
+below), so the first ack of each stream waited 5 s for nothing. The
+owner decided on unary calls from the start; `confirm_timeout`, the
+`confirmations` stat and the handling of the streams' confirmations went
+away (a confirmation that arrives is ignored).
+
+Lease extensions go by unary calls too: their refusals
+(`PERMANENT_FAILURE_INVALID_ACK_ID` in the error's details) are then
+known, and end the lease (`Lease_expired`; a message not handed out yet
+is dropped instead of being handled for an ack that would be refused).
+On a stream, a refusal would come only in a
+`modify_ack_deadline_confirmation` (the live checks did not record
+whether Pub/Sub sends them).
+Nacks follow the acks (one rule: everything by unary calls). Heartbeats
+and the stream's ack deadline stay on the stream.
+
+There is no window before the properties are known: they come in a
+response's `subscription_properties`, which the subscriber reads before
+that response's messages, and a message cannot be settled before it is
+received. Acks settled before a change of the properties (exactly-once
+enabled on a running subscription, told on a reopened stream) are sent
+as decided when they are flushed: by unary calls if the change came
+first, except those already in another stream's outbox (with several
+streams), which are written there and reported `Acked` once written.
+
 ## Tests
 
 - `test/grpc/services/pubsub/fake_pubsub_grpc.ml`: Pub/Sub's subscriber
   service in memory over `gcloud-grpc.fake`, timed by the test's clock,
   no I/O.
 - `test_subscriber.ml`: the functor over Vrun against it, every
-  behaviour of the guide (about 190 checks, 0.1 s).
+  behaviour of the guide (about 220 checks, 0.1 s).
 - `runners/`: each runner over localhost TLS (the fake server in a
   thread; the fake's timers are threads taking the server's lock).
 - `checks/grpc/subscriber`: live, nine scenarios at once, about two
@@ -92,10 +125,13 @@ sent.
 
 - Exactly-once delivery: `subscription_properties` comes with the first
   response; no `acknowledge_confirmation` ever came on the stream (as in
-  the proof of concept). The subscriber's first ack therefore waits
-  `confirm_timeout` (5 s) and goes by unary `Acknowledge`; the following
-  ones go by unary calls at once (about 1.1 s each from this machine),
-  until a stream opens. A unary `Acknowledge` of an id already
+  the proof of concept). With acks written on the stream and a 5 s wait
+  for their confirmation, the first ack took about 6 s; the unary calls
+  that followed about 1.1 s each from this machine. With unary calls from
+  the start, every ack took 1.04 to 1.18 s (two runs per runner, four
+  acks each), the first included, and nothing was written on the stream
+  but its opening and heartbeats. A unary `Acknowledge`
+  of an id already
   acknowledged on the stream succeeds: the fallback gives no false
   `INVALID_ACK_ID`. A unary `Acknowledge` of an id nacked answers
   `INVALID_ARGUMENT` with `EXACTLY_ONCE_ACKID_FAILURE` (the id as

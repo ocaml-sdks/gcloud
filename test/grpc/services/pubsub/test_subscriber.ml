@@ -48,7 +48,7 @@ let channel_config =
 
 let servers : Fake.t list ref = ref []
 
-let setup ?exactly_once ?ordering ?confirm ?batch () =
+let setup ?exactly_once ?ordering ?batch () =
   Vrun.reset ();
   servers := [];
   let clock =
@@ -58,8 +58,7 @@ let setup ?exactly_once ?ordering ?confirm ?batch () =
     }
   in
   let ps =
-    Fps.create ?exactly_once ?ordering ?confirm ?batch clock
-      ~subscription:sub_name
+    Fps.create ?exactly_once ?ordering ?batch clock ~subscription:sub_name
   in
   (Vrun.connector :=
      fun () ->
@@ -828,27 +827,66 @@ let test_heartbeat () =
 
 (* {1 Exactly-once delivery} *)
 
-let test_exactly_once_stream () =
+module V1 = Gcloud_proto_pubsub.V1
+
+(* Nothing but openings and heartbeats written on the streams. *)
+let nothing_on_streams ps =
+  List.for_all
+    (fun (_, _, (r : V1.StreamingPullRequest.t)) ->
+      r.ack_ids = [] && r.modify_deadline_ack_ids = [])
+    (Fps.requests ps)
+
+(* The number of ids of each unary call of this method, in order. *)
+let unary_sizes ps name =
+  List.rev
+    (List.filter_map
+       (fun (_, n, k) -> if n = name then Some k else None)
+       ps.Fps.unary_ids)
+
+let acknowledge_calls ps =
+  List.length (List.filter (fun (_, n) -> n = "Acknowledge") ps.Fps.unary_calls)
+
+(* [S.ack] in the background: its result, once known. *)
+let ack_later s m =
+  let r = ref None in
+  Vrun.spawn () (fun () ->
+      let* x = S.ack s m in
+      r := Some (Vrun.now (), x);
+      Vrun.return ());
+  r
+
+let test_exactly_once_acks () =
   let ps = setup ~exactly_once:true () in
   let ch = channel () in
   let s = create ch in
   Fps.publish ps "1";
   let m = take s in
   check "told" (S.properties s = Some (true, false));
-  advance 1.;
-  let r = run (S.ack s m) in
-  check "acked, confirmed" (r = P.Acked);
-  check "on the stream"
-    (match ps.acks with [ (_, _, `Stream) ] -> true | _ -> false);
-  check "no unary call" (ps.unary_calls = []);
-  check "one confirmation" ((S.stats s).confirmations = 1);
+  advance 0.5;
   (* The lease is 60 s at least: the first message's deadline was set to 60
-     at once. *)
+     at once, by a unary call. *)
   check "60 s"
     (match extension_times ps "1" with (_, 60) :: _ -> true | _ -> false);
-  (* An ack the server refuses. *)
+  check "extended by unary"
+    (List.for_all (fun (_, _, _, via) -> via = `Unary) ps.extensions);
+  (* The first ack: by unary Acknowledge, after ack_delay. *)
+  let t0 = Vrun.now () in
+  let r = run (S.ack s m) in
+  check "acked" (r = P.Acked);
+  check "at once" (Vrun.now () -. t0 < 0.5);
+  check "by unary"
+    (match ps.acks with [ (_, _, `Unary) ] -> true | _ -> false);
+  check "one Acknowledge" (unary_sizes ps "Acknowledge" = [ 1 ]);
+  (* A nack: by unary ModifyAckDeadline. *)
   Fps.publish ps "2";
   let m2 = take s in
+  S.nack s m2;
+  run_until "nacked" (fun () -> Fps.nacked ps = [ "2" ]);
+  check "nacked by unary"
+    (match ps.nacks with [ (_, _, `Unary) ] -> true | _ -> false);
+  (* An ack the server refuses. *)
+  let m2 = take s in
+  check "delivered again" (m2.data = "2" && m2.delivery_attempt = Some 2);
   (* the lease ends on the server *)
   (match Fps.leased_with ps m2.ack_id with
   | Some (m, _) -> Fps.release ps m
@@ -861,64 +899,199 @@ let test_exactly_once_stream () =
          | _, P.Ack_failed (m, Gcloud_pubsub.Invalid_ack_id) -> m.data = "2"
          | _ -> false)
        !events);
+  check "nothing on the streams" (nothing_on_streams ps);
+  stop ~grace:0. s
+
+let test_exactly_once_batching () =
+  (* Acks within ack_delay: one Acknowledge per max_ack_batch ids. *)
+  let ps = setup ~exactly_once:true () in
+  let ch = channel () in
+  let s = start ~settings:{ settings with max_ack_batch = 3 } ch ok_handler in
+  for i = 1 to 7 do
+    Fps.publish ps (string_of_int i)
+  done;
+  run_until "acked" (fun () -> List.length (Fps.acked ps) = 7);
+  check "3, 3, 1" (unary_sizes ps "Acknowledge" = [ 3; 3; 1 ]);
+  check "within ack_delay"
+    (List.for_all
+       (fun (t, n, _) -> n <> "Acknowledge" || t <= 0.2)
+       ps.unary_ids);
+  check "acked by unary"
+    (List.for_all (fun (_, _, via) -> via = `Unary) ps.acks);
+  check "nothing on the streams" (nothing_on_streams ps);
+  stop s;
+  (* Requests of at most 512 KiB of ids. *)
+  let ps = setup ~exactly_once:true () in
+  ps.ack_id_size <- 100_000;
+  let ch = channel () in
+  let s = start ch ok_handler in
+  for i = 1 to 12 do
+    Fps.publish ps (string_of_int i)
+  done;
+  run_until "acked" (fun () -> List.length (Fps.acked ps) = 12);
+  check "cut at 512 KiB" (unary_sizes ps "Acknowledge" = [ 5; 5; 2 ]);
+  check "nothing on the streams (512 KiB)" (nothing_on_streams ps);
   stop s
 
-let test_exactly_once_unary () =
-  (* Acks applied on the stream but not confirmed: a unary Acknowledge
-     after confirm_timeout, which succeeds (acknowledging twice is no
-     error). *)
-  let ps = setup ~exactly_once:true ~confirm:false () in
+let test_exactly_once_lease () =
+  (* An Acknowledge answered after 58 s: the lease (60 s) is extended
+     meanwhile. *)
+  let ps = setup ~exactly_once:true () in
+  ps.ack_delay <- 58.;
   let ch = channel () in
   let s = create ch in
   Fps.publish ps "1";
   let m = take s in
   let t0 = Vrun.now () in
-  let r = run (S.ack s m) in
-  check "acked by unary" (r = P.Acked);
-  check "after confirm_timeout" (Vrun.now () -. t0 >= 5.);
-  check "one Acknowledge" (List.map snd ps.unary_calls = [ "Acknowledge" ]);
-  check "acked once" (Fps.acked ps = [ "1" ]);
-  (* Confirmations never seen: the next acks go by unary calls at once. *)
+  let r = run ~limit:120. (S.ack s m) in
+  check "acked" (r = P.Acked);
+  check "answered after 58 s" (Vrun.now () -. t0 >= 58.);
+  check "extended while unanswered"
+    (List.exists
+       (fun (t, d, secs, via) ->
+         d = "1" && via = `Unary && secs = 60 && t > t0 +. 50. && t < t0 +. 58.)
+       ps.extensions);
+  check "not expired" (ps.expiries = []);
+  check "delivered once" (Fps.delivered ps = [ "1" ]);
+  check "one Acknowledge" (acknowledge_calls ps = 1);
+  stop s;
+  (* An extension the server refuses (the lease ended on its side): the
+     lease is let go; a message not handed out is dropped; the ack is
+     refused. *)
+  let ps = setup ~exactly_once:true () in
+  let ch = channel () in
+  let s = create ch in
+  Fps.publish ps "1";
   Fps.publish ps "2";
   let m = take s in
-  let t0 = Vrun.now () in
-  let r = run (S.ack s m) in
-  check "then: acked by unary" (r = P.Acked);
-  check "then: at once" (Vrun.now () -. t0 < 0.5);
-  check "then: not on the stream"
-    (List.for_all (fun (_, d, via) -> d <> "2" || via = `Unary) ps.acks);
-  (* A stream reopened: acks on the streams again, here confirmed. *)
-  ps.confirm <- true;
+  run_until "both held" (fun () -> fst (S.held s) = 2);
+  (* after the first extension (to 60 s) *)
+  advance 1.;
+  ps.hold <- true;
+  List.iter (Fps.release ps) ps.msgs;
+  advance 60.;
+  check "leases let go"
+    (List.length
+       (List.filter
+          (function _, P.Lease_expired _ -> true | _ -> false)
+          !events)
+    = 2);
+  check "at the extension (55 s)"
+    (List.for_all
+       (function t, P.Lease_expired _ -> t >= 54. && t < 56. | _ -> true)
+       !events);
+  check "the waiting one dropped" (fst (S.held s) = 1);
+  check "refused ack" (run (S.ack s m) = P.Failed Gcloud_pubsub.Invalid_ack_id);
+  check "nothing on the streams" (nothing_on_streams ps);
+  stop ~grace:0. s
+
+let test_exactly_once_enabled () =
+  (* A subscription without exactly-once delivery: acks on the stream. *)
+  let ps = setup () in
+  let ch = channel () in
+  let s = create ch in
+  Fps.publish ps "1";
+  let m = take s in
+  check "acked" (run (S.ack s m) = P.Acked);
+  check "on the stream"
+    (match ps.acks with [ (_, _, `Stream) ] -> true | _ -> false);
+  (* Exactly-once delivery enabled; the stream reopened tells it. *)
+  ps.exactly_once <- true;
   Fps.end_streams ps Code.Unavailable "reopen";
   run_until "reopened" (fun () -> List.length (Fps.pulls ps) = 2);
-  Fps.publish ps "3";
+  Fps.publish ps "2";
   let m = take s in
+  advance 0.5;
+  check "told" (S.properties s = Some (true, false));
+  check "event"
+    (List.exists
+       (function
+         | _, P.Properties { exactly_once = true; _ } -> true | _ -> false)
+       !events);
+  check "extended to 60 s by unary"
+    (List.exists
+       (fun (_, d, secs, via) -> d = "2" && secs = 60 && via = `Unary)
+       ps.extensions);
   let t0 = Vrun.now () in
-  let r = run (S.ack s m) in
-  check "reopened: acked" (r = P.Acked);
-  check "reopened: on the stream, confirmed"
-    (Vrun.now () -. t0 < 0.5
-    && (S.stats s).confirmations = 1
-    && List.exists (fun (_, d, via) -> d = "3" && via = `Stream) ps.acks);
+  check "acked by unary" (run (S.ack s m) = P.Acked);
+  check "at once" (Vrun.now () -. t0 < 0.5);
+  check "by unary"
+    (List.exists (fun (_, d, via) -> d = "2" && via = `Unary) ps.acks);
+  check "nothing on the second stream"
+    (List.for_all
+       (fun (_, pid, (r : V1.StreamingPullRequest.t)) ->
+         pid = 0 || (r.ack_ids = [] && r.modify_deadline_ack_ids = []))
+       (Fps.requests ps));
+  stop s;
+  (* Told on the open stream while an ack waits to be sent: it goes by
+     unary Acknowledge. *)
+  let ps = setup () in
+  let ch = channel () in
+  let s = create ch in
+  Fps.publish ps "1";
+  let m = take s in
+  let r = ack_later s m in
+  ps.exactly_once <- true;
+  Fps.respond_open ps
+    (V1.StreamingPullResponse.make
+       ~subscription_properties:
+         (V1.StreamingPullResponse.SubscriptionProperties.make
+            ~exactly_once_delivery_enabled:true ())
+       ());
+  run_until "answered" (fun () -> !r <> None);
+  check "told first" (S.properties s = Some (true, false));
+  check "pending ack: acked" (Option.map snd !r = Some P.Acked);
+  check "pending ack: by unary"
+    (match ps.acks with [ (_, _, `Unary) ] -> true | _ -> false);
+  check "pending ack: nothing on the stream" (nothing_on_streams ps);
   stop s
 
-(* Acks on the stream go nowhere: the unary calls decide. *)
+(* Confirmations on a stream: ignored (nothing is written there). *)
+let test_exactly_once_confirmations () =
+  let ps = setup ~exactly_once:true () in
+  ps.ack_delay <- 2.;
+  let ch = channel () in
+  let s = create ch in
+  Fps.publish ps "1";
+  let m = take s in
+  let r = ack_later s m in
+  advance 0.5;
+  check "unanswered" (!r = None);
+  Fps.respond_open ps
+    (V1.StreamingPullResponse.make
+       ~acknowledge_confirmation:
+         (V1.StreamingPullResponse.AcknowledgeConfirmation.make
+            ~invalid_ack_ids:[ m.ack_id ] ())
+       ~modify_ack_deadline_confirmation:
+         (V1.StreamingPullResponse.ModifyAckDeadlineConfirmation.make
+            ~invalid_ack_ids:[ m.ack_id ] ())
+       ());
+  advance 0.5;
+  check "still unanswered" (!r = None);
+  run_until "answered" (fun () -> !r <> None);
+  check "acked: the Acknowledge's answer"
+    (match !r with Some (t, P.Acked) -> t >= 2. | _ -> false);
+  check "no failure, no lease let go"
+    (not
+       (List.exists
+          (function
+            | _, (P.Ack_failed _ | P.Lease_expired _) -> true | _ -> false)
+          !events));
+  stop s
+
+(* Refusals and failures of the unary Acknowledge. *)
 let test_exactly_once_failures () =
   let scenario refusal =
     let ps = setup ~exactly_once:true () in
-    ps.drop_stream_acks <- true;
     ps.ack_refusal <- refusal;
     let ch = channel () in
     let s = create ch in
     Fps.publish ps "1";
     let m = take s in
-    (* Retries last beyond the stream's first deadline (10 s): the lease is
-       still extended while the ack is unanswered. *)
     let r = run (S.ack s m) in
-    let calls =
-      List.length (List.filter (fun (_, n) -> n = "Acknowledge") ps.unary_calls)
-    in
-    stop s;
+    let calls = acknowledge_calls ps in
+    check "failures: nothing on the streams" (nothing_on_streams ps);
+    stop ~grace:0. s;
     (r, calls, Fps.acked ps)
   in
   (match scenario (fun _ -> Some "PERMANENT_FAILURE_INVALID_ACK_ID") with
@@ -944,16 +1117,22 @@ let test_exactly_once_failures () =
   | P.Failed (Gcloud_pubsub.Transient _), 5, [] ->
       check "transient, given up" true
   | _ -> check "transient, given up" false);
+  check "given up: event"
+    (List.exists
+       (function
+         | _, P.Ack_failed (_, Gcloud_pubsub.Transient _) -> true | _ -> false)
+       !events);
   (* A unary call failing UNAVAILABLE is retried. *)
   let ps = setup ~exactly_once:true () in
-  ps.drop_stream_acks <- true;
-  ps.unary_failures <- [ (Code.Unavailable, "busy") ];
   let ch = channel () in
   let s = create ch in
   Fps.publish ps "1";
   let m = take s in
+  (* after the first extension's call *)
+  advance 1.;
+  ps.unary_failures <- [ (Code.Unavailable, "busy") ];
   check "retried after UNAVAILABLE" (run (S.ack s m) = P.Acked);
-  check "two calls" (List.length ps.unary_calls = 2);
+  check "two calls" (acknowledge_calls ps = 2);
   stop s
 
 (* {1 Stopping} *)
@@ -1052,8 +1231,11 @@ let () =
       ("goaway and loss", test_goaway_and_loss);
       ("fatal", test_fatal);
       ("heartbeat", test_heartbeat);
-      ("exactly-once, stream", test_exactly_once_stream);
-      ("exactly-once, unary", test_exactly_once_unary);
+      ("exactly-once, acks", test_exactly_once_acks);
+      ("exactly-once, batching", test_exactly_once_batching);
+      ("exactly-once, lease", test_exactly_once_lease);
+      ("exactly-once, enabled", test_exactly_once_enabled);
+      ("exactly-once, confirmations", test_exactly_once_confirmations);
       ("exactly-once, failures", test_exactly_once_failures);
       ("stop", test_stop);
       ("streams", test_streams);

@@ -16,7 +16,6 @@ type settings = {
   max_extension : float;
   ack_delay : float;
   max_ack_batch : int;
-  confirm_timeout : float;
   heartbeat : float;
   reopen_backoff : Backoff.config;
   max_receive : int;
@@ -35,7 +34,6 @@ let default =
     max_extension = 3600.;
     ack_delay = 0.1;
     max_ack_batch = 2500;
-    confirm_timeout = 5.;
     heartbeat = 30.;
     reopen_backoff = { initial = 0.1; multiplier = 2.; jitter = 0.2; max = 10. };
     max_receive = 20 * 1024 * 1024;
@@ -67,7 +65,6 @@ type stats = {
   streams_opened : int;
   stream_requests : int;
   unary_requests : int;
-  confirmations : int;
   max_running : int;
   max_held : int;
 }
@@ -164,6 +161,10 @@ let status_of_exn = function
 (* Bytes of an id in a request, with the field's overhead. *)
 let id_bytes id = String.length id + 4
 let max_request_bytes = 512 * 1024
+
+(* Seconds a request written on a stream is kept, to be sent again by unary
+   calls if the stream ends. *)
+let resend_window = 5.
 
 module type RUNNER = sig
   type 'a io
@@ -329,7 +330,7 @@ struct
       outbox : request Queue.t;
       mutable writing : bool;
       mutable sent : (int * op list) list;
-          (** Requests written, kept [confirm_timeout] seconds. *)
+          (** Requests written, kept [resend_window] seconds. *)
       backoff : Backoff.t;
       mutable loop_done : bool;  (** Its loop has ended. *)
     }
@@ -362,16 +363,10 @@ struct
       acking : (string, lease) Hashtbl.t;
           (** Exactly-once acks not answered yet: their leases are still
               extended, so that the ack ids stay valid. *)
-      awaiting : (string, ack) Hashtbl.t;
-          (** Exactly-once acks written on a stream, unconfirmed. *)
       mutable requests : int;  (** Unary calls in progress. *)
       streams : stream array;
       mutable next_stream : int;
       mutable batch_id : int;
-      mutable unconfirmed : bool;
-          (** With exactly-once delivery, acks written on streams went
-              unconfirmed, none ever confirmed, and no stream opened since:
-              acks go by unary calls. *)
       dist : Distribution.t;
       mutable props : (bool * bool) option;
       mutable lease_timer : (float * (unit -> unit)) option;
@@ -595,9 +590,6 @@ struct
        held), grouped. *)
     let unary t ops =
       let acks = List.filter_map (function Ack a -> Some a | _ -> None) ops in
-      let acks =
-        List.filter (fun a -> a.result.v = None || not (exactly_once t)) acks
-      in
       List.iter (unary_acks t) (chunks t.s.max_ack_batch acks);
       let nacks =
         List.filter_map (function Nack l -> Some l | _ -> None) ops
@@ -660,10 +652,6 @@ struct
           (List.concat_map snd s.sent)
       in
       s.sent <- [];
-      List.iter
-        (function
-          | Ack a -> Hashtbl.remove t.awaiting a.lease.m.ack_id | _ -> ())
-        sent;
       unary t (sent @ List.rev outbox)
 
     let written t s (r : request) =
@@ -672,36 +660,15 @@ struct
       bump t (fun st -> { st with stream_requests = st.stream_requests + 1 });
       if r.ops <> [] then begin
         List.iter
-          (function
-            | Ack a when exactly_once t ->
-                Hashtbl.replace t.awaiting a.lease.m.ack_id a
-            | Ack a -> resolve_ack t a Acked
-            | Nack _ | Extend _ -> ())
+          (function Ack a -> resolve_ack t a Acked | Nack _ | Extend _ -> ())
           r.ops;
         t.batch_id <- t.batch_id + 1;
         let id = t.batch_id in
         s.sent <- (id, r.ops) :: s.sent;
         ignore
-          (R.timer t.scope t.s.confirm_timeout (fun () ->
-               match List.assoc_opt id s.sent with
-               | None -> ()
-               | Some ops ->
-                   s.sent <- List.remove_assoc id s.sent;
-                   (* Exactly-once acks still unconfirmed: by unary
-                      calls. *)
-                   let late =
-                     List.filter_map
-                       (function
-                         | Ack a when Hashtbl.mem t.awaiting a.lease.m.ack_id ->
-                             Hashtbl.remove t.awaiting a.lease.m.ack_id;
-                             Some (Ack a)
-                         | _ -> None)
-                       ops
-                   in
-                   if late <> [] then (
-                     if t.st.confirmations = 0 then t.unconfirmed <- true;
-                     unary t late);
-                   changed t)
+          (R.timer t.scope resend_window (fun () ->
+               s.sent <- List.remove_assoc id s.sent;
+               changed t)
             : unit -> unit)
       end
 
@@ -765,14 +732,12 @@ struct
 
     (* {2 Batching} *)
 
+    (* With exactly-once delivery, everything goes by unary calls, whose
+       answers tell what the server refused; otherwise on a stream, by
+       unary calls while none is open. *)
     let route t ops =
-      let acks, ops =
-        if t.unconfirmed && exactly_once t then
-          List.partition (function Ack _ -> true | _ -> false) ops
-        else ([], ops)
-      in
-      if acks <> [] then unary t acks;
-      if ops <> [] then
+      if exactly_once t then unary t ops
+      else
         match pick_stream t with
         | Some s -> enqueue t s { ops; stream_deadline = None }
         | None -> unary t ops
@@ -962,36 +927,9 @@ struct
                 (fun _ l -> l.extend_at <- Float.min l.extend_at now)
                 t.held)
       | None -> ());
-      (match r.acknowledge_confirmation with
-      | Some c ->
-          let confirm ids r =
-            List.iter
-              (fun id ->
-                match Hashtbl.find_opt t.awaiting id with
-                | Some a -> (
-                    Hashtbl.remove t.awaiting id;
-                    t.unconfirmed <- false;
-                    bump t (fun s ->
-                        { s with confirmations = s.confirmations + 1 });
-                    match r with
-                    | `Done x -> resolve_ack t a x
-                    | `Retry -> unary t [ Ack a ])
-                | None -> ())
-              ids
-          in
-          confirm c.ack_ids (`Done Acked);
-          confirm c.invalid_ack_ids
-            (`Done (Failed Gcloud_pubsub.Invalid_ack_id));
-          confirm c.unordered_ack_ids
-            (`Done (Failed (Gcloud_pubsub.Other_failure "UNORDERED_ACK_ID")));
-          confirm c.temporary_failed_ack_ids `Retry
-      | None -> ());
-      (match r.modify_ack_deadline_confirmation with
-      | Some c ->
-          List.iter
-            (fun id -> Option.iter (lose t) (Hashtbl.find_opt t.held id))
-            c.invalid_ack_ids
-      | None -> ());
+      (* [acknowledge_confirmation] and [modify_ack_deadline_confirmation]
+         are ignored: Pub/Sub sends them with exactly-once delivery only,
+         when nothing is written on the streams. *)
       if r.received_messages <> [] then begin
         let now = R.now () in
         let d = s.deadline_sent in
@@ -1107,8 +1045,6 @@ struct
             s.opened_at <- now;
             s.responded <- false;
             s.last_sent <- now;
-            (* Exactly-once acks try the streams again. *)
-            t.unconfirmed <- false;
             s.deadline_sent <- d;
             bump t (fun st ->
                 { st with streams_opened = st.streams_opened + 1 });
@@ -1219,10 +1155,9 @@ struct
           && Array.for_all
                (fun s -> Queue.is_empty s.outbox && not s.writing)
                t.streams
-          && Hashtbl.length t.awaiting = 0
           && t.requests = 0
         in
-        let* () = wait_until ~timeout:(t.s.confirm_timeout +. 30.) t idle in
+        let* () = wait_until ~timeout:(resend_window +. 30.) t idle in
         t.phase <- Closing;
         changed t;
         half_close t;
@@ -1240,9 +1175,6 @@ struct
         t.phase <- Stopped;
         Option.iter (fun (_, cancel) -> cancel ()) t.lease_timer;
         t.lease_timer <- None;
-        (* Acks after the stop: not sent. *)
-        Hashtbl.iter (fun _ a -> fill a.result Expired) t.awaiting;
-        Hashtbl.reset t.awaiting;
         Hashtbl.reset t.acking;
         changed t;
         fill t.finished (match t.fatal with Some e -> Error e | None -> Ok ());
@@ -1339,7 +1271,6 @@ struct
           pending_bytes = 0;
           flush_timer = false;
           acking = Hashtbl.create 16;
-          awaiting = Hashtbl.create 16;
           requests = 0;
           streams =
             Array.init s.streams (fun index ->
@@ -1361,7 +1292,6 @@ struct
                 });
           next_stream = 0;
           batch_id = 0;
-          unconfirmed = false;
           dist = Distribution.create ();
           props = None;
           lease_timer = None;
@@ -1381,7 +1311,6 @@ struct
               streams_opened = 0;
               stream_requests = 0;
               unary_requests = 0;
-              confirmations = 0;
               max_running = 0;
               max_held = 0;
             };

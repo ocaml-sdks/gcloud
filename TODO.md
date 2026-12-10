@@ -90,10 +90,10 @@ No release is planned yet.
   ran on one connection each); a stalled call leaving the other calls of
   its connection going was shown offline only; no API but Pub/Sub was
   called. The streaming subscriber's reopening (after Pub/Sub ends a
-  stream, or a connection is lost), its flow control against a server
-  that sends past the limits, and exactly-once confirmations on the
-  stream were seen offline only: the live runs lasted about two minutes,
-  on one connection, and Pub/Sub sent no confirmation.
+  stream, or a connection is lost), and its flow control against a server
+  that sends past the limits, were seen offline only: the live runs
+  lasted about two minutes, on one connection. A lease extension refused
+  with exactly-once delivery was seen offline only.
 - Domain-wide delegation: tested against a fake only (it needs a
   Workspace domain and its administrator).
 - The metadata server and workload identity federation: against fakes

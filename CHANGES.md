@@ -443,8 +443,9 @@ and `gcloud-proto-pubsub` on OCaml 4.14 or later, `gcloud-grpc-eio` and
   retry (the others stop the subscriber with their error); leases
   extended from the 99th percentile of processing times, up to a
   maximum; acks and nacks batched on the streams, by unary calls while
-  none is open and again when one ends; with exactly-once delivery, each
-  ack's outcome (the stream's confirmation, or a unary `Acknowledge`);
+  none is open and again when one ends; with exactly-once delivery, acks,
+  nacks and lease extensions by unary calls, each ack's outcome from the
+  answer of its `Acknowledge`;
   flow control asked of the server and enforced by reading no further;
   ordering keys one message at a time; a handler form and a pull form;
   a graceful stop (Lwt: a cancelled promise; Eio: a switch; Async:

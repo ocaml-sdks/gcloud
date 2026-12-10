@@ -1,0 +1,29 @@
+; Gcloud_pubsub_grpc's subscriber against Pub/Sub in memory
+; (Fake_pubsub_grpc, over the fake gRPC server): over the deterministic
+; runner of test/grpc (Vrun: virtual clock, sockets in memory), and over
+; each runner with localhost TLS (test_sub_*).
+
+(library
+ (name fake_pubsub_grpc)
+ (modules fake_pubsub_grpc)
+ (libraries
+  gcloud-grpc
+  gcloud-grpc.fake
+  gcloud-proto-pubsub
+  ocaml-protoc-plugin
+  gcloud.runtime))
+
+(test
+ (name test_subscriber)
+ (modules test_subscriber)
+ (package gcloud-services-grpc)
+ (libraries
+  vrun
+  fake_pubsub_grpc
+  gcloud-grpc
+  gcloud-grpc.fake
+  gcloud-proto-pubsub
+  gcloud-services-grpc.pubsub
+  gcloud-services.pubsub
+  gcloud.runtime
+  ptime))

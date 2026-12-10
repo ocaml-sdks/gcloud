@@ -50,6 +50,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/ocaml-h2.git#$(cat vendor/OCAML_H2_VERSION)"
       - run: opam install --deps-only --with-test ./*.opam
       - run: opam install openapi-lwt-curl openapi-lwt-js logs async
       - run: opam exec -- dune build ./checks
@@ -71,4 +72,8 @@ jobs:
             ./_build/default/checks/services/$s/live_lwt.exe
             ./_build/default/checks/services/$s/live_eio.exe
             ./_build/default/checks/services/$s/live_async.exe
+          done
+      - run: |
+          for r in lwt eio async; do
+            ./_build/default/checks/grpc/live_$r.exe
           done

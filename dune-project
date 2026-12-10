@@ -151,7 +151,7 @@
 
 (package
  (name gcloud-grpc)
- (synopsis "gRPC for Google APIs: statuses, framing, the connection and call machine")
+ (synopsis "Google APIs over gRPC: statuses, framing, the connection and call machine")
  (description "Gcloud_grpc: gRPC over HTTP/2 without I/O, for the runners gcloud-grpc-lwt, gcloud-grpc-eio and gcloud-grpc-async: status codes and errors (Google's details, as Gcloud_runtime's errors), message framing, metadata, deadlines, TLS (certificates checked, ALPN h2) and the HTTP/2 connection (h2) driven without I/O, keepalive and reconnection as state machines, method descriptors, and the client written once over a small runner signature. gcloud-grpc.fake: a gRPC server without I/O for tests.")
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) openapi-runtime
   (jsont (>= 0.4.0)) h2 hpack (bigstringaf (>= 0.9.0)) (base64 (>= 3.1.0)) (tls (>= 1.0.0))
@@ -161,7 +161,7 @@
 
 (package
  (name gcloud-grpc-lwt)
- (synopsis "gRPC for Google APIs with Lwt")
+ (synopsis "Google APIs over gRPC with Lwt")
  (description "Gcloud_grpc_lwt: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-lwt), unary and streaming calls as Lwt promises, cancellation.")
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) (gcloud-lwt (= :version))
   (gcloud-grpc (= :version)) (lwt (>= 5.7.0)) (bigstringaf (>= 0.9.0))
@@ -169,7 +169,7 @@
 
 (package
  (name gcloud-grpc-eio)
- (synopsis "gRPC for Google APIs with Eio")
+ (synopsis "Google APIs over gRPC with Eio")
  (description "Gcloud_grpc_eio: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-eio) whose fibres belong to a switch, unary and streaming calls in direct style, a cancelled fibre cancelling its call.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-eio (= :version))
   (gcloud-grpc (= :version)) (eio (>= 1.0)) (bigstringaf (>= 0.9.0))
@@ -177,7 +177,7 @@
 
 (package
  (name gcloud-grpc-async)
- (synopsis "gRPC for Google APIs with Async")
+ (synopsis "Google APIs over gRPC with Async")
  (description "Gcloud_grpc_async: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-async), unary and streaming calls as Deferreds, cancellation.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-async (= :version))
   (gcloud-grpc (= :version)) (async_kernel (>= v0.16)) (async_unix (>= v0.16))

@@ -247,7 +247,9 @@ given to `~on_item` as it arrives, and builds a result once the body has
 ended. Retries happen only before the body starts; a body broken off is
 a transport error, not an end; raising from `on_item` stops the stream
 and closes the connection, as cancelling the Lwt promise or the Eio
-fiber does. `with_response_body` gives the raw body instead, read on
+fiber does. `~timeout` bounds each wait (a stream lasts as long as it
+keeps moving); `~deadline` bounds the whole call, its retries and its
+body, and fails it with `Other (Deadline _)`, not a transport error. `with_response_body` gives the raw body instead, read on
 demand, in one attempt, for code with retries of its own (the Vertex AI
 layer's streams).
 

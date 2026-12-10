@@ -266,8 +266,16 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   the body starts; a body broken off is a transport error, and the
   decoder's `finish` is not called; raising from `on_item`, or
   cancelling the Lwt promise or the Eio fiber, closes the connection;
-  `?timeout` bounds inactivity; failures are `Gcloud_runtime.Error`, as
-  `run`'s.
+  `?timeout` bounds inactivity, `?deadline` the whole call; failures are
+  `Gcloud_runtime.Error`, as `run`'s.
+- `?deadline` on `stream_with` and on the runners' `with_response_body`:
+  a time limit for the whole call, in seconds (its retries, the wait for
+  the response, the body), none by default. Once it passes, no retry
+  starts, no more items are given, the connection is closed, and the call
+  fails with `Other (Deadline _)` (openapi-gen's `Openapi_runner.Deadline`):
+  not a `Transport` error as an idle timeout or a connection broken off,
+  and never retried. Lwt and Eio cancel an `on_item` that waits; Async
+  fails once it returns. A response that came in time fails as usual.
 - The calling form of every SDK built on openapi-gen, its `CALLS` and
   `PAGES` signatures, which `test/io` checks the three runners against
   with gcloud's client and pages: `run client op`, `fold_pages client f

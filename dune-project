@@ -155,7 +155,7 @@
  (description "Gcloud_grpc: gRPC over HTTP/2 without I/O, for the runners gcloud-grpc-lwt, gcloud-grpc-eio and gcloud-grpc-async: status codes and errors (Google's details, as Gcloud_runtime's errors), message framing, metadata, deadlines, TLS (certificates checked, ALPN h2) and the HTTP/2 connection (h2) driven without I/O, keepalive and reconnection as state machines, method descriptors, and the client written once over a small runner signature. gcloud-grpc.fake: a gRPC server without I/O for tests.")
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) openapi-runtime
   (jsont (>= 0.4.0)) h2 hpack (bigstringaf (>= 0.9.0)) (base64 (>= 3.1.0)) (tls (>= 1.0.0))
-  (x509 (>= 1.0.0)) (ca-certs (>= 1.0.0)) (domain-name (>= 0.4.0))
+  (x509 (>= 1.2.0)) (ca-certs (>= 1.0.0)) (domain-name (>= 0.4.0))
   (mirage-crypto-rng (>= 2.0.0)) (mirage-crypto-ec (>= 2.0.0))
   (ptime (>= 1.1.0))))
 

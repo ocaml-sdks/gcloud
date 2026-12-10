@@ -1,6 +1,9 @@
 # Build and test the OCaml packages. Offline, but for the anonymous
 # js_of_ocaml smoke test (a public bucket), the examples' documents and
 # the whole APIs' (whole-apis).
+#
+# The jobs run on ubuntu-24.04, not ubuntu-latest: on the ubuntu-26.04
+# image, setup-ocaml's installation of musl-tools fails on some runners.
 name: CI
 
 on:
@@ -23,7 +26,7 @@ jobs:
         # 5.1: the lower bound of the Eio and Async packages (openapi-eio's,
         # openapi-async's, core's).
         ocaml-compiler: ["5.1", "5.4"]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: ocaml/setup-ocaml@v3
@@ -106,7 +109,7 @@ jobs:
     # The documentation site, from the native job's artifact.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: native
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
@@ -122,7 +125,7 @@ jobs:
     # builds it: on its own (dune build -p), against the others installed,
     # with its tests; then the examples, outside the repository, against
     # the installed packages.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: ocaml/setup-ocaml@v3
@@ -176,7 +179,7 @@ jobs:
     # (dev/whole-apis.sh, its list in dev/whole-apis). About 90 s with 4
     # jobs (200 s of CPU, 140 MB per compiler) after the dependencies: a job
     # of ci.yml, run in parallel with the others.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: ocaml/setup-ocaml@v3
@@ -193,7 +196,7 @@ jobs:
     # used without being declared fails here, while opam-install, which
     # installs them all, could hide it. The API packages are generated
     # alike: one of them stands for all.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -231,7 +234,7 @@ jobs:
     # The packages for OCaml 4.14 ($OCAML_414 and the API packages), each
     # installed by opam with its tests (dune build -p PACKAGE @install
     # @runtest), with logs (gcloud-services' depopt) installed first.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: ocaml/setup-ocaml@v3
@@ -252,7 +255,7 @@ jobs:
       fail-fast: false
       matrix:
         ocaml-compiler: ["4.14", "5.1"]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       OPAMCRITERIA: "+removed,+count[version-lag,solution]"
       OPAMFIXUPCRITERIA: "+removed,+count[version-lag,solution]"
@@ -286,7 +289,7 @@ jobs:
       fail-fast: false
       matrix:
         ocaml-compiler: ["4.14", "5.4"]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: ocaml/setup-ocaml@v3

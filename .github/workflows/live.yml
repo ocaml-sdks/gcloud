@@ -37,7 +37,7 @@ permissions:
 jobs:
   live:
     if: vars.GCLOUD_LIVE_ENABLED == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       GCLOUD_CHECK_PROJECT: ${{ vars.GCLOUD_CHECK_PROJECT }}
       GOOGLE_CLOUD_PROJECT: ${{ vars.GCLOUD_CHECK_PROJECT }}

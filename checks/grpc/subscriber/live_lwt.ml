@@ -1,0 +1,20 @@
+(* The subscriber's live checks (scenarios.ml) with Lwt. *)
+
+module S = Subscriber_live_scenarios.Scenarios.Make (struct
+  include Gcloud_grpc_lwt
+
+  let return = Lwt.return
+  let bind = Lwt.bind
+  let fail = Lwt.fail
+  let catch = Lwt.catch
+  let name = "lwt"
+  let channel () = Gcloud_grpc_lwt.default_channel "pubsub.googleapis.com"
+  let sleep = Lwt_unix.sleep
+  let all l = Lwt.join (List.map (fun f -> f ()) l)
+
+  module Sub = Gcloud_pubsub_grpc_lwt
+
+  let unscope x = x
+end)
+
+let () = exit (Lwt_main.run (S.main ()))

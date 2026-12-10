@@ -74,10 +74,13 @@
     {!settings.ack_delay} seconds for others, and go in requests of at
     most {!settings.max_ack_batch} ids and 512 KiB, on a stream, or by
     unary [Acknowledge] and [ModifyAckDeadline] while none is open. The
-    requests a stream was given in the last {!settings.confirm_timeout}
-    seconds, and those it had not written, are sent again by unary calls
-    when it ends (an ack id stays valid when its stream ends; acknowledging
-    twice is no error). Unary calls are retried after transient failures
+    acks and extensions a stream was given in the last
+    {!settings.confirm_timeout} seconds, and the requests it had not
+    written, are sent again by unary calls when it ends (an ack id stays
+    valid when its stream ends; acknowledging twice is no error). Nacks
+    written are not sent again (one could reach a later delivery of its
+    message): a message whose nack was lost comes back after its
+    deadline. Unary calls are retried after transient failures
     (5 attempts, from 0.5 s apart, doubling).
 
     {b Exactly-once delivery} (told by the server with the first response:
@@ -86,8 +89,10 @@
     within {!settings.confirm_timeout} seconds, the answer of a unary
     [Acknowledge] (its [EXACTLY_ONCE_ACKID_FAILURE] details: the ids
     refused, {!Gcloud_pubsub.ack_failure}); transient refusals are sent
-    again as above. The outcome is {!S.Subscriber.ack}'s result, and an
-    {!Ack_failed} event. Without exactly-once delivery, an ack succeeds once
+    again as above. While no stream has confirmed anything and an ack went
+    unconfirmed, acks go by unary [Acknowledge] at once; a confirmation on
+    a stream brings them back to the streams. The outcome is
+    {!S.Subscriber.ack}'s result, and an {!Ack_failed} event. Without exactly-once delivery, an ack succeeds once
     written ({!Acked}): Pub/Sub confirms nothing.
 
     {b Flow control.} At most {!settings.max_outstanding} messages and
@@ -105,13 +110,15 @@
     messages of its key received after it with it (nacked too): Pub/Sub
     delivers them again, in order.
 
-    {b Stopping.} {!S.Subscriber.stop}: no more messages are handed out;
-    those waiting are nacked; the handlers running, and the messages taken
-    with {!S.Subscriber.next}, have [grace] seconds to finish, then their
-    messages are nacked (a later ack or nack is ignored, its result
-    {!Expired}); acks are flushed (with exactly-once delivery, until
-    confirmed or answered); the streams are half-closed and drained (what
-    arrives meanwhile is nacked), and cancelled after 10 s.
+    {b Stopping.} {!S.Subscriber.stop}: the streams are half-closed (the
+    server ends them; what arrives meanwhile is nacked), and acks, nacks
+    and extensions go by unary calls from then on; no more messages are
+    handed out; those waiting are nacked; the handlers running, and the
+    messages taken with {!S.Subscriber.next}, have [grace] seconds to
+    finish, then their messages are nacked (a later ack or nack is
+    ignored, its result {!Expired}); the subscriber waits for its unary
+    calls (with exactly-once delivery, until answered) and the streams'
+    ends, cancelling those not ended after 10 s.
 
     {b Memory.} The subscriber holds the messages it leases (at most the
     flow-control limits, and the excess of one response per stream), the

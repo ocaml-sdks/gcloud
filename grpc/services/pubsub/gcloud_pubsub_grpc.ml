@@ -368,6 +368,9 @@ struct
       streams : stream array;
       mutable next_stream : int;
       mutable batch_id : int;
+      mutable unconfirmed : bool;
+          (** With exactly-once delivery, acks written on streams went
+              unconfirmed, none ever confirmed: acks go by unary calls. *)
       dist : Distribution.t;
       mutable props : (bool * bool) option;
       mutable lease_timer : (float * (unit -> unit)) option;
@@ -642,13 +645,19 @@ struct
       | exception Invalid_argument _ -> true
 
     (* What a stream was given and may not have processed: sent again by
-       unary calls. *)
+       unary calls, apart from nacks written (sent again, a nack could
+       reach the message's next delivery; not sent, the message comes back
+       after its deadline). *)
     let reroute t s =
       let outbox =
         Queue.fold (fun acc r -> List.rev_append r.ops acc) [] s.outbox
       in
       Queue.clear s.outbox;
-      let sent = List.concat_map snd s.sent in
+      let sent =
+        List.filter
+          (function Nack _ -> false | Ack _ | Extend _ -> true)
+          (List.concat_map snd s.sent)
+      in
       s.sent <- [];
       List.iter
         (function
@@ -688,7 +697,9 @@ struct
                          | _ -> None)
                        ops
                    in
-                   if late <> [] then unary t late;
+                   if late <> [] then (
+                     if t.st.confirmations = 0 then t.unconfirmed <- true;
+                     unary t late);
                    changed t)
             : unit -> unit)
       end
@@ -754,9 +765,16 @@ struct
     (* {2 Batching} *)
 
     let route t ops =
-      match pick_stream t with
-      | Some s -> enqueue t s { ops; stream_deadline = None }
-      | None -> unary t ops
+      let acks, ops =
+        if t.unconfirmed && exactly_once t then
+          List.partition (function Ack _ -> true | _ -> false) ops
+        else ([], ops)
+      in
+      if acks <> [] then unary t acks;
+      if ops <> [] then
+        match pick_stream t with
+        | Some s -> enqueue t s { ops; stream_deadline = None }
+        | None -> unary t ops
 
     let flush t =
       let ops = List.rev t.pending in
@@ -951,6 +969,7 @@ struct
                 match Hashtbl.find_opt t.awaiting id with
                 | Some a -> (
                     Hashtbl.remove t.awaiting id;
+                    t.unconfirmed <- false;
                     bump t (fun s ->
                         { s with confirmations = s.confirmations + 1 });
                     match r with
@@ -1100,7 +1119,7 @@ struct
     and read_loop t s call =
       let* () =
         wait_until t (fun () ->
-            s.broken || t.phase = Closing || t.phase = Stopped
+            s.broken || s.half_closed || t.phase = Closing || t.phase = Stopped
             || (t.phase = Running && room t))
       in
       let* r =
@@ -1150,12 +1169,28 @@ struct
 
     (* {2 Stopping} *)
 
+    and half_close t =
+      Array.iter
+        (fun s ->
+          match s.call with
+          | Some call when not s.half_closed ->
+              s.half_closed <- true;
+              spawn t (fun () ->
+                  R.catch
+                    (fun () -> C.Stream.close_send call)
+                    (fun _ -> return ()))
+          | _ -> ())
+        t.streams
+
     and shutdown t ~grace =
       if t.phase <> Running then
         let* _ = read t.finished in
         return ()
       else begin
         t.phase <- Draining;
+        (* Nothing more received: the streams are half-closed (the server
+           ends them), what is sent goes by unary calls. *)
+        half_close t;
         (* Messages not handed out: nacked. *)
         let rec drain () =
           match Queue.take_opt t.ready with
@@ -1187,14 +1222,7 @@ struct
         let* () = wait_until ~timeout:(t.s.confirm_timeout +. 30.) t idle in
         t.phase <- Closing;
         changed t;
-        Array.iter
-          (fun s ->
-            match s.call with
-            | Some call when not s.half_closed ->
-                s.half_closed <- true;
-                spawn t (fun () -> C.Stream.close_send call)
-            | _ -> ())
-          t.streams;
+        half_close t;
         let* () =
           wait_until ~timeout:10. t (fun () ->
               Array.for_all (fun s -> s.loop_done) t.streams)
@@ -1330,6 +1358,7 @@ struct
                 });
           next_stream = 0;
           batch_id = 0;
+          unconfirmed = false;
           dist = Distribution.create ();
           props = None;
           lease_timer = None;

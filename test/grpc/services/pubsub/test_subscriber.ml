@@ -861,6 +861,15 @@ let test_exactly_once_unary () =
   check "after confirm_timeout" (Vrun.now () -. t0 >= 5.);
   check "one Acknowledge" (List.map snd ps.unary_calls = [ "Acknowledge" ]);
   check "acked once" (Fps.acked ps = [ "1" ]);
+  (* Confirmations never seen: the next acks go by unary calls at once. *)
+  Fps.publish ps "2";
+  let m = take s in
+  let t0 = Vrun.now () in
+  let r = run (S.ack s m) in
+  check "then: acked by unary" (r = P.Acked);
+  check "then: at once" (Vrun.now () -. t0 < 0.5);
+  check "then: not on the stream"
+    (List.for_all (fun (_, d, via) -> d <> "2" || via = `Unary) ps.acks);
   stop s
 
 (* Acks on the stream go nowhere: the unary calls decide. *)
@@ -934,6 +943,11 @@ let test_stop () =
   let took = Vrun.now () -. t0 in
   check "grace respected" (took >= 10. && took < 12.);
   check "fast acked" (Fps.acked ps = [ "fast" ]);
+  (* The stream half-closed when the stop began: nothing received since,
+     the ack sent by a unary call. *)
+  check "nothing received while stopping" ((S.stats s).received = 4);
+  check "acked by unary"
+    (match ps.acks with [ (_, _, `Unary) ] -> true | _ -> false);
   (* (Pub/Sub delivers them again at once: the stream's reader, waiting
      for a response when the stop began, reads them, and nacks them
      again.) *)

@@ -1,0 +1,15 @@
+; Pub/Sub's streaming subscriber over StreamingPull, written once over a
+; runner and gcloud-grpc's client (Gcloud_pubsub_grpc.Make); instances in
+; lwt/, eio/, async/.
+
+(library
+ (name gcloud_pubsub_grpc)
+ (public_name gcloud-services-grpc.pubsub)
+ (libraries
+  gcloud.runtime
+  gcloud-services.pubsub
+  gcloud-api-pubsub.v1
+  gcloud-grpc
+  gcloud-proto-pubsub
+  ocaml-protoc-plugin.google_types
+  ptime))

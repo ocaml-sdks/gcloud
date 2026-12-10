@@ -1,0 +1,35 @@
+; Live checks of gcloud-grpc on Pub/Sub with application default
+; credentials (opt-in, not run by dune test), with each runner: unary
+; calls and StreamingPull. They create a topic and a subscription named
+; gcloud-ocaml-check-grpc-* in the project GCLOUD_CHECK_PROJECT and
+; delete them, also on failure. See checks/grpc/scenarios.ml.
+
+(library
+ (name grpc_live_scenarios)
+ (modules scenarios)
+ (libraries gcloud-grpc gcloud-proto-pubsub gcloud.runtime unix))
+
+(executable
+ (name live_lwt)
+ (modules live_lwt)
+ (libraries
+  grpc_live_scenarios
+  gcloud-grpc-lwt
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(executable
+ (name live_eio)
+ (modules live_eio)
+ (libraries grpc_live_scenarios gcloud-grpc-eio eio eio_main))
+
+(executable
+ (name live_async)
+ (modules live_async)
+ (libraries
+  grpc_live_scenarios
+  gcloud-grpc-async
+  async_kernel
+  async_unix
+  core))

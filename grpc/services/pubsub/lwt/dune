@@ -1,0 +1,9 @@
+(library
+ (name gcloud_pubsub_grpc_lwt)
+ (public_name gcloud-services-grpc-lwt.pubsub)
+ (libraries
+  gcloud-services-grpc.pubsub
+  gcloud-services.pubsub
+  gcloud-grpc
+  gcloud-grpc-lwt
+  lwt))

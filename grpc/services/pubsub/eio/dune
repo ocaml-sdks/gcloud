@@ -1,0 +1,10 @@
+(library
+ (name gcloud_pubsub_grpc_eio)
+ (public_name gcloud-services-grpc-eio.pubsub)
+ (libraries
+  gcloud-services-grpc.pubsub
+  gcloud-services.pubsub
+  gcloud-grpc
+  gcloud-grpc-eio
+  eio
+  eio.unix))

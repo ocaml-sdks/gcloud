@@ -1,0 +1,9 @@
+(library
+ (name gcloud_pubsub_grpc_async)
+ (public_name gcloud-services-grpc-async.pubsub)
+ (libraries
+  gcloud-services-grpc.pubsub
+  gcloud-services.pubsub
+  gcloud-grpc
+  gcloud-grpc-async
+  async_kernel))

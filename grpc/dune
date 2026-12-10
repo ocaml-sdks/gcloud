@@ -7,8 +7,10 @@
 (library
  (name gcloud_grpc)
  (public_name gcloud-grpc)
+ (private_modules pb waiters)
  (libraries
   gcloud.runtime
+  openapi-runtime.runner
   jsont
   h2
   bigstringaf
@@ -18,4 +20,5 @@
   ca-certs
   domain-name
   mirage-crypto-rng
-  mirage-crypto-rng.unix))
+  mirage-crypto-rng.unix
+  unix))

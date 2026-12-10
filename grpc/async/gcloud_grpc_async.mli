@@ -9,8 +9,8 @@
     [Gcloud_async]'s.
 
     {[
-      let%bind ch = Gcloud_grpc_async.default_channel "pubsub.googleapis.com" in
-      let%bind topic =
+      let* ch = Gcloud_grpc_async.default_channel "pubsub.googleapis.com" in
+      let* topic =
         Gcloud_grpc_async.unary ch Gcloud_proto_pubsub.Rpc.Publisher.get_topic
           ~request_params:[ ("topic", name) ]
           (Gcloud_proto_pubsub.V1.GetTopicRequest.make ~topic:name ())

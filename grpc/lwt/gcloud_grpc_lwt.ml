@@ -36,20 +36,25 @@ module Runner = struct
       Lwt_unix.getaddrinfo host (string_of_int port)
         [ Unix.AI_SOCKTYPE Unix.SOCK_STREAM ]
     in
-    match addrs with
-    | [] -> Lwt.fail (Failure (Printf.sprintf "%s: no address" host))
-    | ai :: _ ->
-        let fd = Lwt_unix.socket ai.ai_family ai.ai_socktype ai.ai_protocol in
-        Lwt.catch
-          (fun () ->
-            let* () = Lwt_unix.connect fd ai.ai_addr in
-            Lwt_unix.setsockopt fd Unix.TCP_NODELAY true;
-            Lwt.return { fd; closed = false })
-          (fun e ->
-            let* () =
-              Lwt.catch (fun () -> Lwt_unix.close fd) (fun _ -> Lwt.return_unit)
-            in
-            Lwt.fail e)
+    (* The addresses in order, until one connects. *)
+    let rec try_ = function
+      | [] -> Lwt.fail (Failure (Printf.sprintf "%s: no address" host))
+      | (ai : Unix.addr_info) :: rest ->
+          let fd = Lwt_unix.socket ai.ai_family ai.ai_socktype ai.ai_protocol in
+          Lwt.catch
+            (fun () ->
+              let* () = Lwt_unix.connect fd ai.ai_addr in
+              Lwt_unix.setsockopt fd Unix.TCP_NODELAY true;
+              Lwt.return { fd; closed = false })
+            (fun e ->
+              let* () =
+                Lwt.catch
+                  (fun () -> Lwt_unix.close fd)
+                  (fun _ -> Lwt.return_unit)
+              in
+              if rest = [] then Lwt.fail e else try_ rest)
+    in
+    try_ addrs
 
   let read s buf ~off ~len =
     if s.closed then Lwt.return 0

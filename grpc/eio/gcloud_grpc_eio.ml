@@ -61,32 +61,40 @@ module Runner = struct
   (* The socket belongs to a switch of its own, in a fiber of the scope's
      switch, released when the socket is closed (or the scope's switch
      ends). *)
+  let connect_one sc addr =
+    let ready, set_ready = Eio.Promise.create () in
+    let released, release = Eio.Promise.create () in
+    Eio.Fiber.fork_daemon ~sw:sc.sw (fun () ->
+        (try
+           Eio.Switch.run (fun sw ->
+               match Eio.Net.connect ~sw sc.net addr with
+               | flow ->
+                   Eio.Promise.resolve set_ready (Ok flow);
+                   Eio.Promise.await released
+               | exception (Eio.Cancel.Cancelled _ as e) -> raise e
+               | exception e -> Eio.Promise.resolve set_ready (Error e))
+         with
+        | Eio.Cancel.Cancelled _ as e ->
+            ignore (Eio.Promise.try_resolve set_ready (Error e) : bool);
+            raise e
+        | e -> ignore (Eio.Promise.try_resolve set_ready (Error e) : bool));
+        `Stop_daemon);
+    match Eio.Promise.await ready with
+    | Ok flow -> { flow; release; closed = false }
+    | Error e -> raise e
+
+  (* The addresses in order, until one connects. *)
   let connect sc ~host ~port =
-    match
-      Eio.Net.getaddrinfo_stream ~service:(string_of_int port) sc.net host
-    with
-    | [] -> failwith (Printf.sprintf "%s: no address" host)
-    | addr :: _ -> (
-        let ready, set_ready = Eio.Promise.create () in
-        let released, release = Eio.Promise.create () in
-        Eio.Fiber.fork_daemon ~sw:sc.sw (fun () ->
-            (try
-               Eio.Switch.run (fun sw ->
-                   match Eio.Net.connect ~sw sc.net addr with
-                   | flow ->
-                       Eio.Promise.resolve set_ready (Ok flow);
-                       Eio.Promise.await released
-                   | exception (Eio.Cancel.Cancelled _ as e) -> raise e
-                   | exception e -> Eio.Promise.resolve set_ready (Error e))
-             with
-            | Eio.Cancel.Cancelled _ as e ->
-                ignore (Eio.Promise.try_resolve set_ready (Error e) : bool);
-                raise e
-            | e -> ignore (Eio.Promise.try_resolve set_ready (Error e) : bool));
-            `Stop_daemon);
-        match Eio.Promise.await ready with
-        | Ok flow -> { flow; release; closed = false }
-        | Error e -> raise e)
+    let rec any = function
+      | [] -> failwith (Printf.sprintf "%s: no address" host)
+      | [ addr ] -> connect_one sc addr
+      | addr :: rest -> (
+          match connect_one sc addr with
+          | s -> s
+          | exception (Eio.Cancel.Cancelled _ as e) -> raise e
+          | exception _ -> any rest)
+    in
+    any (Eio.Net.getaddrinfo_stream ~service:(string_of_int port) sc.net host)
 
   let read s buf ~off ~len =
     if s.closed then 0

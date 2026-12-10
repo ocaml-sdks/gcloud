@@ -9,8 +9,7 @@
 type config = { interval : float; timeout : float; without_calls : bool }
 
 val default_config : config
-(** A PING after 30 s without input (what Pub/Sub's documentation
-    recommends for [StreamingPull]), 20 s to answer, only with calls
+(** A PING after 30 s without input, 20 s to answer, only with calls
     open. *)
 
 type t

@@ -339,6 +339,7 @@ module Make (R : RUNNER) = struct
     ch.state <- Connecting;
     ch.opened <- ch.opened + 1;
     let settled = ref false in
+    let made = ref None in
     let settle f =
       if not !settled then (
         settled := true;
@@ -349,7 +350,13 @@ module Make (R : RUNNER) = struct
           settle (fun () ->
               failed ch
                 (Printf.sprintf "no connection within %g s"
-                   ch.config.connect_timeout)))
+                   ch.config.connect_timeout);
+              (* A connection whose handshake did not end in time. *)
+              Option.iter
+                (fun e ->
+                  Connection.abort e.c "connection timed out";
+                  close_sock e)
+                !made))
     in
     let tls =
       match ch.transport with
@@ -384,6 +391,7 @@ module Make (R : RUNNER) = struct
                       ka = None;
                     }
                   in
+                  made := Some e;
                   ch.conns <- e :: ch.conns;
                   Connection.set_on_change c (fun () ->
                       if (not e.ready) && Connection.is_ready c then (

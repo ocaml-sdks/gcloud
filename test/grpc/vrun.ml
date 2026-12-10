@@ -92,6 +92,7 @@ let sockets : socket list ref = ref []
 
 (* What [connect] does: a server, or a failure. *)
 let connector : (unit -> Fake.t) ref = ref (fun () -> failwith "no server")
+let stall_new = ref false (* new sockets are stalled *)
 let connects = ref [] (* the times of connection attempts, newest first *)
 
 let connect () ~host:_ ~port:_ =
@@ -99,7 +100,13 @@ let connect () ~host:_ ~port:_ =
   match !connector () with
   | server ->
       let s =
-        { server; pending = ""; closed = false; reader = None; stalled = false }
+        {
+          server;
+          pending = "";
+          closed = false;
+          reader = None;
+          stalled = !stall_new;
+        }
       in
       sockets := s :: !sockets;
       return s
@@ -157,7 +164,8 @@ let reset () =
   timers := [];
   clock := 0.;
   sockets := [];
-  connects := []
+  connects := [];
+  stall_new := false
 
 (* Runs until [p] is resolved; virtual time advances when nothing else can
    happen, up to [limit] seconds from now. *)

@@ -45,8 +45,6 @@
  (name test_grpc_async)
  (modules test_grpc_async)
  (package gcloud-grpc-async)
- (preprocess
-  (pps ppx_let))
  (libraries
   runner_scenarios
   fake_tcp

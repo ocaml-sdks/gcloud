@@ -32,14 +32,14 @@ let cancellation () =
   let srv = S.start_server () in
   let ch = S.channel srv in
   R.run (fun () ->
-      let open Deferred.Let_syntax in
-      let%bind c = R.Call.start ch "/test.Echo/Slow" in
-      let%bind r = R.Call.next ~timeout:0.1 c in
+      let ( let* ) x f = Deferred.bind x ~f in
+      let* c = R.Call.start ch "/test.Echo/Slow" in
+      let* r = R.Call.next ~timeout:0.1 c in
       Runner_scenarios.check "timeout" (r = `Timeout);
       R.Call.cancel c;
-      let%bind st = R.Call.status c in
+      let* st = R.Call.status c in
       Runner_scenarios.check "cancelled" (st.code = Code.Cancelled);
-      let%bind () = R.sleep 0.2 in
+      let* () = R.sleep 0.2 in
       let resets =
         Fake_tcp.with_servers srv (fun l -> Fake.resets (List.hd l))
       in

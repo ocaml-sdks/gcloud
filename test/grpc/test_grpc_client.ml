@@ -323,6 +323,20 @@ let test_reconnect () =
     (fails_with Code.Deadline_exceeded
        (C.unary ~timeout:5. ~wait_for_ready:true ch unary_m "x"))
 
+let test_connect_timeout () =
+  (* The server never answers: the attempt fails after connect_timeout,
+     and its socket is closed. *)
+  setup Fake.echo;
+  Vrun.stall_new := true;
+  let cfg = { config with connect_timeout = 5. } in
+  let ch = channel ~config:cfg () in
+  check "timed out" (fails_with Code.Unavailable (C.unary ch unary_m "x"));
+  check "after 5 s" (Vrun.now () = 5.);
+  check "message" (C.Channel.last_error ch = Some "no connection within 5 s");
+  Vrun.settle ();
+  check "socket closed"
+    (List.for_all (fun (s : Vrun.socket) -> s.closed) !Vrun.sockets)
+
 let test_keepalive () =
   let cfg =
     {
@@ -611,6 +625,7 @@ let () =
       ("deadline", test_deadline_cancel);
       ("refused", test_refused);
       ("reconnect", test_reconnect);
+      ("connect timeout", test_connect_timeout);
       ("keepalive", test_keepalive);
       ("back-pressure", test_back_pressure);
       ("starvation", test_starvation);

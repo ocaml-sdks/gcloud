@@ -12,6 +12,8 @@ errors as the REST runners:
 | `gcloud-grpc-eio` | `Gcloud_grpc_eio`: with Eio (OCaml 5.1 or later) |
 | `gcloud-grpc-async` | `Gcloud_grpc_async`: with Async (OCaml 5.1 or later) |
 | `gcloud-proto-pubsub` | `Gcloud_proto_pubsub`: Pub/Sub's protobuf messages (`V1`, by [ocaml-protoc-plugin](https://github.com/andersfugmann/ocaml-protoc-plugin)) and a typed descriptor of each of its methods (`Rpc`) |
+| `gcloud-services-grpc` | Service layers over gRPC, functors over `Gcloud_grpc.Client.S`: `gcloud-services-grpc.pubsub` (`Gcloud_pubsub_grpc`), Pub/Sub's streaming subscriber ([Pub/Sub](services/pubsub.md#the-streaming-subscriber)) |
+| `gcloud-services-grpc-lwt`, `-eio`, `-async` | Their instances: `Gcloud_pubsub_grpc_lwt`, `_eio`, `_async` (Lwt: OCaml 4.14 or later; Eio and Async: 5.1) |
 
 The opam files pin `h2` and `hpack` to a fork,
 [ocaml-sdks/ocaml-h2](https://github.com/ocaml-sdks/ocaml-h2), which adds
@@ -75,7 +77,10 @@ let publish ch ~topic messages =
 
 ## Streams
 
-A bidirectional stream with Eio: `StreamingPull` receives a
+For Pub/Sub, the streaming subscriber
+([Pub/Sub](services/pubsub.md#the-streaming-subscriber)) does what follows
+for you: leases, acknowledgements, flow control, reopening. The calls
+themselves: a bidirectional stream with Eio, `StreamingPull` receives a
 subscription's messages, and takes their acknowledgements on the same
 stream. Its fibres and socket belong to the switch `sw`:
 

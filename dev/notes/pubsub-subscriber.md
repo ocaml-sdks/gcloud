@@ -1,0 +1,135 @@
+# Pub/Sub's streaming subscriber
+
+The subscriber over `StreamingPull` (`gcloud-services-grpc.pubsub`,
+`Gcloud_pubsub_grpc`): its packaging, its design, how it was tested, and
+what Pub/Sub did in the live checks.
+
+## Packages
+
+- `gcloud-services-grpc`: the gRPC service layers as functors, one
+  library per service (`gcloud-services-grpc.pubsub`), over
+  `gcloud-grpc` and the services' protobuf packages
+  (`gcloud-proto-pubsub`). OCaml 4.14.
+- `gcloud-services-grpc-lwt` (4.14), `-eio`, `-async` (5.1): the
+  instances, one library per service (`gcloud-services-grpc-lwt.pubsub`).
+
+The REST layers (`gcloud-services*`) stay without gRPC, h2, TLS or
+protobuf: their opam files did not change (checked byte for byte), and
+whoever uses only REST installs nothing of gRPC. The gRPC layers depend on
+the REST layer of their service where they share types (messages, ack
+failures, names: `gcloud-services.pubsub`), never the other way.
+
+The scheme for the next gRPC-only layers: a `gcloud-proto-<service>`
+package for the messages (BigQuery Storage, Logging, Firestore), and a
+library in `gcloud-services-grpc` with its instances
+(`gcloud-services-grpc.bigquery` for the Storage Read API's reader,
+`.logging` for `TailLogEntries`, `.firestore` for `Listen`). Four
+packages in all for the gRPC layers, whatever their number; the price is
+that `gcloud-services-grpc` depends on every `gcloud-proto-*` package it
+has a layer for (Pub/Sub's alone, for now). One package per service
+(`gcloud-services-grpc-pubsub`, ...) would avoid that at the cost of four
+packages per service; the REST layers made the same choice (one
+`gcloud-services` package, one library per service).
+
+## Design
+
+Written once, as `Make (R : RUNNER) (C : Gcloud_grpc.Client.S)`. The
+runner signature is what a scripted runner provides: the monad,
+`wait` (a callback registration), `now`, `spawn` and `timer` within a
+`scope`, and `'a scoped` for the Eio instance's `~sw`. The offline tests
+use test/grpc's Vrun (a virtual clock).
+
+The primary form is the handler (`Subscriber.start`): it is what
+Google's clients offer, and it lets the subscriber own concurrency,
+ordering keys and the ack; the pull form (`create`, `next`, `ack` with
+its outcome) is there for programs that own their loop, and for
+exactly-once outcomes (a handler can call `ack` too).
+
+State, per subscriber: the leases held (by ack id), a queue of messages
+ready, a queue per ordering key being handled, the operations pending
+(acks, nacks, extensions; flushed after `ack_delay`, or at 2,500 ids or
+512 KiB), the exactly-once acks awaiting an outcome, and per stream its
+call, its outbox (requests not written), and the requests written in the
+last `confirm_timeout` seconds (sent again by unary calls when the stream
+ends; nacks excepted, see below).
+
+Defaults, and where they come from:
+
+- 1,000 messages, 100 MiB, 10 handlers, an hour of extension, leases
+  between 10 s and 600 s (60 s with exactly-once): Google's clients (Go,
+  Java, Python) and the REST layer's subscriber.
+- Heartbeats every 30 s: Google's clients (Pub/Sub may close a stream idle
+  for 60 s).
+- Acks every 100 ms, 2,500 ids per request, 512 KiB: the values of
+  Google's clients.
+- Reopening: 0.1 s doubling to 10 s, ±20 %; at once after a stream that
+  worked and ended `OK`. The statuses: those Google's clients retry on
+  `StreamingPull`, `UNKNOWN` only when it is not the server's.
+- Unary calls: 5 attempts, 0.5 s doubling.
+- `confirm_timeout` 5 s: how long an ack written on a stream waits for its
+  confirmation with exactly-once delivery.
+
+A lease that ends (its `max_extension`, or a refused extension) is
+reported (`Lease_expired`); the handler's ack is still sent, and `ack`
+returns `Expired` (without exactly-once, it may well take effect: Pub/Sub
+accepts an ack of an earlier delivery's id). After `stop`, acks are not
+sent.
+
+## Tests
+
+- `test/grpc/services/pubsub/fake_pubsub_grpc.ml`: Pub/Sub's subscriber
+  service in memory over `gcloud-grpc.fake`, timed by the test's clock,
+  no I/O.
+- `test_subscriber.ml`: the functor over Vrun against it, every
+  behaviour of the guide (about 190 checks, 0.1 s).
+- `runners/`: each runner over localhost TLS (the fake server in a
+  thread; the fake's timers are threads taking the server's lock).
+- `checks/grpc/subscriber`: live, nine scenarios at once, about two
+  minutes per runner, most of it creating and deleting the eighteen
+  topics and subscriptions (about 2 s each).
+
+## What Pub/Sub did live
+
+- Exactly-once delivery: `subscription_properties` comes with the first
+  response; no `acknowledge_confirmation` ever came on the stream (as in
+  the proof of concept). The subscriber's first ack therefore waits
+  `confirm_timeout` (5 s) and goes by unary `Acknowledge`; the following
+  ones go by unary calls at once (about 1.1 s each from this machine),
+  until a stream opens. A unary `Acknowledge` of an id already
+  acknowledged on the stream succeeds: the fallback gives no false
+  `INVALID_ACK_ID`. A unary `Acknowledge` of an id nacked answers
+  `INVALID_ARGUMENT` with `EXACTLY_ONCE_ACKID_FAILURE` (the id as
+  `PERMANENT_FAILURE_INVALID_ACK_ID`).
+- Nacks: a message nacked comes again about 0.6 s later, on the same
+  stream, with an ack id of its own. Yet a `ModifyAckDeadline` of 0 s
+  with the first delivery's ack id, sent while the second delivery was
+  held, made the message come a third time: a nack of an earlier
+  delivery reaches the next one. So a nack written on a stream that ends
+  is not sent again by a unary call (sent twice, it could nack a later
+  delivery, maybe another subscriber's); it is lost at worst, and the
+  message comes back after its deadline.
+- Stopping: the first version nacked the waiting messages on the open
+  stream, then drained it; Pub/Sub delivered them again at once on that
+  stream, and the subscriber nacked them again, for the whole grace
+  period (26 deliveries for 10 messages in 3 s), each counting as a
+  delivery attempt (towards a dead-letter policy's limit). Stopping now
+  half-closes the streams first and sends what follows by unary calls:
+  10 deliveries, 10 nacks.
+- After a half-close, Pub/Sub ends the stream with `OK` about 2 s later;
+  `stop` takes that long.
+- Flow control: with `max_outstanding_messages` 2, Pub/Sub never had
+  more than 2 outstanding; the ordered subscription received each key's
+  messages in order, the handler one at a time per key.
+- Leases: a 25 s handler on a 10 s subscription: four extensions of 10
+  s, no redelivery.
+- Idle streams: with heartbeats, one stream for 75 s; without (a heartbeat
+  of 1000 s), Pub/Sub did not end an idle stream within 75 s either (the
+  60 s is from Google's clients' comments).
+- A missing subscription: the stream ends `NOT_FOUND` (from the server)
+  within 0.3 s.
+- Ordering and exactly-once subscriptions were created with the
+  project's existing permissions.
+
+Not seen live: Pub/Sub ending a stream on its own (`UNAVAILABLE`, said to
+come after about 30 minutes), GOAWAY, a lost connection, a server
+sending past the flow-control limits. They are tested offline only.

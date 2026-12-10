@@ -427,3 +427,21 @@ and `gcloud-proto-pubsub` on OCaml 4.14 or later, `gcloud-grpc-eio` and
 - Checked live on Pub/Sub with the three runners (`checks/grpc`):
   unary calls, and `StreamingPull` (receive, acknowledge, half-close,
   cancellation, deadline, `NOT_FOUND`).
+- `gcloud-services-grpc` (`gcloud-services-grpc.pubsub`,
+  `Gcloud_pubsub_grpc`): Pub/Sub's streaming subscriber over
+  `StreamingPull`, written once over `Gcloud_grpc.Client.S` and a small
+  runner signature, with instances in `gcloud-services-grpc-lwt`, `-eio`
+  and `-async`. One or several streams with a stable client id,
+  heartbeats, reopening with backoff on the statuses Google's clients
+  retry (the others stop the subscriber with their error); leases
+  extended from the 99th percentile of processing times, up to a
+  maximum; acks and nacks batched on the streams, by unary calls while
+  none is open and again when one ends; with exactly-once delivery, each
+  ack's outcome (the stream's confirmation, or a unary `Acknowledge`);
+  flow control asked of the server and enforced by reading no further;
+  ordering keys one message at a time; a handler form and a pull form;
+  a graceful stop (Lwt: a cancelled promise; Eio: a switch; Async:
+  `stop`); events and stats as the REST subscriber's. Tested offline on
+  a virtual clock against Pub/Sub in memory over the fake gRPC server,
+  with each runner over TLS, and live with the three runners
+  (`checks/grpc/subscriber`).

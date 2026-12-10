@@ -11,7 +11,9 @@ Sheets, Drive: the consent flow, delegation, batch requests' design),
 (Vertex AI's feasibility: the binding, Gemini calls, streaming, a layer's
 sketch), `subset.md` (generating the methods a project calls: selection,
 pruned documents, one module); sizes: `size.md`; `grpc.md`: gRPC, the
-survey of the libraries, the proof of concept, the packages); releasing
+survey of the libraries, the proof of concept, the packages;
+`pubsub-subscriber.md`: the streaming subscriber's design and what
+Pub/Sub did live); releasing
 in [RELEASE.md](RELEASE.md).
 
 ## openapi-gen and protojson-jsont
@@ -163,7 +165,12 @@ h2 and hpack are kept (dune never masks vendored packages).
   deterministic runner (virtual clock, sockets in memory) against the
   fake server, `runners/` each runner over localhost TLS (a test CA),
   `proto/` the descriptors; `checks/grpc/`: live, Pub/Sub with the
-  three runners.
+  three runners. `grpc/services/pubsub/`: `gcloud-services-grpc.pubsub`
+  (the streaming subscriber, a functor) and its instances (`lwt/`,
+  `eio/`, `async/`); `test/grpc/services/pubsub/`: Pub/Sub in memory
+  over the fake server, the subscriber on the virtual clock against it,
+  `runners/` with each runner over TLS; `checks/grpc/subscriber/`: live,
+  with the three runners.
 
 ## Building and testing
 
@@ -186,6 +193,7 @@ GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_lwt.exe  # 
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_async.exe # each layer, Async too
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/vertexai/live_lwt.exe # model calls, ~12 requests
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/live_lwt.exe   # gRPC: a topic and a subscription; live_eio.exe, live_async.exe
+GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/subscriber/live_lwt.exe  # the streaming subscriber: 9 topics and subscriptions, ~2 min
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/compute/live_lwt.exe   # and live_eio.exe
 ./_build/default/checks/auth/auth_check.exe # prints the ADC source; no token
 node _build/default/checks/js/smoke.bc.js   # js_of_ocaml, network, no credentials
@@ -197,8 +205,8 @@ job).
 
 OCaml 4.14 (`gcloud`, `gcloud-lwt`, `gcloud-auth-service-account`,
 `gcloud-auth-consent`, `gcloud-gen`, `gcloud-services`, `gcloud-services-lwt`, the API packages,
-`gcloud-grpc`, `gcloud-grpc-lwt`, `gcloud-proto-pubsub`;
-CI's `ocaml-4_14` job), in a 4.14 switch, without the Eio and Async
+`gcloud-grpc`, `gcloud-grpc-lwt`, `gcloud-proto-pubsub`,
+`gcloud-services-grpc`, `gcloud-services-grpc-lwt`; CI's `ocaml-4_14` job), in a 4.14 switch, without the Eio and Async
 packages: `dune build --build-dir _build_414 --only-packages LIST @install
 @runtest` (the checks' Lwt executables build the same way).
 

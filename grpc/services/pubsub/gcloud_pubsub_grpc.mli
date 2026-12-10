@@ -32,16 +32,15 @@
     and {!settings.max_outstanding_bytes} divided by
     {!settings.streams}, rounded up). The streams share the channel's
     HTTP/2 connection. An empty request is sent on a stream after
-    {!settings.heartbeat} seconds without one (Pub/Sub ends streams idle
-    for 60 s), with the stream's new ack deadline when it has changed.
+    {!settings.heartbeat} seconds without one (as Google's clients do:
+    Pub/Sub may end a stream idle for 60 s), with the stream's new ack deadline when it has changed.
 
     {b Reopening.} A stream that ends is opened again, unless the
     subscriber is stopping: at once if it ended [OK] after it worked
     (received a response, or stayed open {!settings.heartbeat} seconds),
     otherwise after a delay ({!settings.reopen_backoff}, from its initial
-    value again after a stream that worked). Pub/Sub ends every stream
-    eventually ([UNAVAILABLE], after about 30 minutes, or when its
-    connection goes away). The statuses reopened: [OK], [UNAVAILABLE],
+    value again after a stream that worked). Pub/Sub ends streams from time to
+    time, and when their connection goes away. The statuses reopened: [OK], [UNAVAILABLE],
     [DEADLINE_EXCEEDED], [INTERNAL], [RESOURCE_EXHAUSTED], [ABORTED],
     [CANCELLED] (not by this subscriber), [UNKNOWN] when it is not the
     server's ([grpc-status] absent: a stream reset, a connection lost),
@@ -91,7 +90,7 @@
     refused, {!Gcloud_pubsub.ack_failure}); transient refusals are sent
     again as above. Once an ack went unconfirmed and none was
     ever confirmed, acks go by unary [Acknowledge] at once, until a stream
-    opens (a stream reopened, after about 30 minutes or a failure): acks go
+    opens (a stream reopened): acks go
     on the streams again, and the next unconfirmed one turns them back to
     unary calls. The outcome is
     {!S.Subscriber.ack}'s result, and an {!Ack_failed} event. Without exactly-once delivery, an ack succeeds once
@@ -206,7 +205,7 @@ type event =
           retries: its messages may be delivered again. *)
   | Lease_expired of Gcloud_pubsub.message
       (** Extended {!settings.max_extension} seconds, or its extension was
-          refused: no longer extended. *)
+          refused: not extended again. *)
 
 type stats = {
   received : int;  (** Messages received. *)
@@ -256,7 +255,7 @@ module Distribution : sig
   val record : t -> float -> unit
 
   val percentile : t -> float -> int option
-  (** [percentile t p], [p] in (0, 1]: the smallest value at least [p] of
+  (** [percentile t p], with [0 < p <= 1]: the smallest value at least [p] of
       the records do not exceed; [None] before any record. *)
 
   val count : t -> int

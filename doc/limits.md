@@ -15,10 +15,9 @@ Not packaged, so out of reach without that step:
   bidirectional streams, Speech streaming recognition;
 - Spanner sessions at scale.
 
-Pub/Sub's `StreamingPull` is callable (receiving, acknowledging,
-modifying deadlines on the stream), but there is no subscriber built on
-it: leases, flow control and redelivery are the caller's; the Pub/Sub
-service layer's subscriber pulls over REST.
+Pub/Sub's `StreamingPull` has a subscriber (`gcloud-services-grpc`,
+[Pub/Sub](services/pubsub.md#the-streaming-subscribers-limits) gives its
+limits); no other gRPC stream has a layer over it.
 
 The gRPC client itself:
 
@@ -43,8 +42,9 @@ The gRPC client itself:
 - With Async, a Deferred cannot be cancelled: calls are cancelled with
   `Call.cancel`. With Lwt, the first connection makes SIGPIPE ignored.
 - 64-bit integers of the protobuf messages are OCaml `int`s (63 bits).
-- Checked live on Pub/Sub only (unary calls and `StreamingPull`, the
-  three runners); no other API was called over gRPC.
+- Checked live on Pub/Sub only (unary calls, `StreamingPull` and the
+  streaming subscriber, the three runners); no other API was called over
+  gRPC.
 
 Bigtable's data API is not in the Discovery directory, so `gcloud-gen
 --fetch` does not find it; the API serves its document itself

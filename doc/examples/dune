@@ -68,6 +68,10 @@
   gcloud-grpc-eio
   gcloud-grpc-async
   gcloud-proto-pubsub
+  gcloud-services-grpc.pubsub
+  gcloud-services-grpc-lwt.pubsub
+  gcloud-services-grpc-eio.pubsub
+  gcloud-services-grpc-async.pubsub
   logs
   jsont
   jsont.bytesrw

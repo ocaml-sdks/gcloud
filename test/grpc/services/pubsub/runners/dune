@@ -1,0 +1,61 @@
+; The subscriber with each runner over localhost TLS (a test CA), against
+; Pub/Sub in memory served by the fake gRPC server in a thread: the same
+; scenarios (sub_scenarios.ml), and the runner's own way of stopping. Each
+; test stops itself after 120 s (alarm).
+
+(library
+ (name sub_scenarios)
+ (modules sub_scenarios)
+ (libraries
+  fake_tcp
+  fake_pubsub_grpc
+  gcloud-grpc
+  gcloud-grpc.fake
+  gcloud-services-grpc.pubsub
+  gcloud-services.pubsub
+  threads.posix
+  unix))
+
+(test
+ (name test_sub_lwt)
+ (modules test_sub_lwt)
+ (package gcloud-services-grpc-lwt)
+ (libraries
+  sub_scenarios
+  fake_tcp
+  fake_pubsub_grpc
+  gcloud-grpc.fake
+  gcloud-grpc-lwt
+  gcloud-services-grpc-lwt.pubsub
+  openapi-lwt-curl
+  lwt
+  lwt.unix
+  unix))
+
+(test
+ (name test_sub_eio)
+ (modules test_sub_eio)
+ (package gcloud-services-grpc-eio)
+ (libraries
+  sub_scenarios
+  fake_tcp
+  fake_pubsub_grpc
+  gcloud-grpc.fake
+  gcloud-grpc-eio
+  gcloud-services-grpc-eio.pubsub
+  eio
+  eio_main
+  unix))
+
+(test
+ (name test_sub_async)
+ (modules test_sub_async)
+ (package gcloud-services-grpc-async)
+ (libraries
+  sub_scenarios
+  gcloud-grpc-async
+  gcloud-services-grpc-async.pubsub
+  async_kernel
+  async_unix
+  core
+  unix))

@@ -1,0 +1,21 @@
+; gRPC without I/O (Gcloud_grpc): statuses, framing, metadata, TLS and
+; HTTP/2 (h2, vendor/ocaml-h2: the fork) driven as state machines, the
+; calls, keepalive, reconnection, and the client written once over a
+; runner (Gcloud_grpc.Client.Make). The runners are in lwt/, eio/, async/;
+; a fake server for tests in fake/.
+
+(library
+ (name gcloud_grpc)
+ (public_name gcloud-grpc)
+ (libraries
+  gcloud.runtime
+  jsont
+  h2
+  bigstringaf
+  base64
+  tls
+  x509
+  ca-certs
+  domain-name
+  mirage-crypto-rng
+  mirage-crypto-rng.unix))

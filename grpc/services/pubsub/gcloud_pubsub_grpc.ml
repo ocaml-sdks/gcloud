@@ -370,7 +370,8 @@ struct
       mutable batch_id : int;
       mutable unconfirmed : bool;
           (** With exactly-once delivery, acks written on streams went
-              unconfirmed, none ever confirmed: acks go by unary calls. *)
+              unconfirmed, none ever confirmed, and no stream opened since:
+              acks go by unary calls. *)
       dist : Distribution.t;
       mutable props : (bool * bool) option;
       mutable lease_timer : (float * (unit -> unit)) option;
@@ -1106,6 +1107,8 @@ struct
             s.opened_at <- now;
             s.responded <- false;
             s.last_sent <- now;
+            (* Exactly-once acks try the streams again. *)
+            t.unconfirmed <- false;
             s.deadline_sent <- d;
             bump t (fun st ->
                 { st with streams_opened = st.streams_opened + 1 });

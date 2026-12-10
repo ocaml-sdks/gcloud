@@ -89,9 +89,11 @@
     within {!settings.confirm_timeout} seconds, the answer of a unary
     [Acknowledge] (its [EXACTLY_ONCE_ACKID_FAILURE] details: the ids
     refused, {!Gcloud_pubsub.ack_failure}); transient refusals are sent
-    again as above. While no stream has confirmed anything and an ack went
-    unconfirmed, acks go by unary [Acknowledge] at once; a confirmation on
-    a stream brings them back to the streams. The outcome is
+    again as above. Once an ack went unconfirmed and none was
+    ever confirmed, acks go by unary [Acknowledge] at once, until a stream
+    opens (a stream reopened, after about 30 minutes or a failure): acks go
+    on the streams again, and the next unconfirmed one turns them back to
+    unary calls. The outcome is
     {!S.Subscriber.ack}'s result, and an {!Ack_failed} event. Without exactly-once delivery, an ack succeeds once
     written ({!Acked}): Pub/Sub confirms nothing.
 

@@ -361,24 +361,46 @@ module Make (R : RUNNER) = struct
   let nack ch =
     let scn = "nack" in
     let* topic, sub = create_pair ch scn () in
-    let times = ref [] in
+    let times = ref [] and ack_ids = ref [] in
+    (* The second delivery's handler nacks the first delivery's ack id
+       (a unary ModifyAckDeadline of 0 s), and waits 5 s: a third delivery
+       would show that a nack of an earlier delivery reaches the next
+       one. *)
     let s =
       start ch scn sub (fun m ->
           times := Unix.gettimeofday () :: !times;
-          ignore m;
-          if List.length !times = 1 then R.fail (Failure "nacked once")
-          else R.return ())
+          ack_ids := m.ack_id :: !ack_ids;
+          match List.length !times with
+          | 1 -> R.fail (Failure "nacked once")
+          | 2 ->
+              let first = List.nth !ack_ids 1 in
+              let* r =
+                attempt (fun () ->
+                    unary ch Rpc.Subscriber.modify_ack_deadline
+                      ~params:[ ("subscription", sub) ]
+                      (V1.ModifyAckDeadlineRequest.make ~subscription:sub
+                         ~ack_ids:[ first ] ~ack_deadline_seconds:0 ()))
+              in
+              pr "  %s: the first delivery's ack id nacked again: %s" scn
+                (match r with Ok () -> "ok" | Error e -> error_to_string e);
+              R.sleep 5.
+          | _ -> R.return ())
     in
     let* () = publish ch topic [ "nack" ] in
-    let* ok = poll ~within:60. (fun () -> (S.stats s).acked = 1) in
+    let* ok = poll ~within:60. (fun () -> (S.stats s).acked >= 1) in
     expect scn ok "not delivered again and acked";
+    let* () = R.sleep 3. in
     (match List.rev !times with
     | t1 :: t2 :: _ ->
         pr "  %s: delivered again %.2f s after the nack" scn (t2 -. t1)
     | _ -> ());
-    expect scn
-      (List.length !times = 2)
-      (Printf.sprintf "%d deliveries" (List.length !times));
+    (match List.rev !ack_ids with
+    | a1 :: a2 :: _ ->
+        pr "  %s: the deliveries' ack ids are %s" scn
+          (if a1 = a2 then "equal" else "different")
+    | _ -> ());
+    pr "  %s: %d deliveries" scn (List.length !times);
+    expect scn (List.length !times >= 2) "not delivered again";
     stop scn s
 
   let lease ch =
@@ -530,7 +552,29 @@ module Make (R : RUNNER) = struct
             if !acked = None then acked := Some m;
             take (n - 1)
     in
-    let* r = attempt (fun () -> take 4) in
+    (* At most 60 s: then the subscriber is stopped, and next returns
+       None. *)
+    let finished = ref false in
+    let* r =
+      let r = ref (Ok ()) in
+      let* () =
+        R.all
+          [
+            (fun () ->
+              let* x = attempt (fun () -> take 4) in
+              r := x;
+              finished := true;
+              R.return ());
+            (fun () ->
+              let* ok = poll ~within:60. (fun () -> !finished) in
+              if ok then R.return ()
+              else (
+                fail scn "60 s without 4 messages";
+                S.stop ~grace:0. s));
+          ]
+      in
+      R.return !r
+    in
     (match r with Ok () -> () | Error e -> fail scn (error_to_string e));
     List.iter
       (fun (d, r, t) -> pr "  %s: %s: %s in %.2f s" scn d (show r) t)

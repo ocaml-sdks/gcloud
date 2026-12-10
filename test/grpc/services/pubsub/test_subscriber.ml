@@ -121,6 +121,9 @@ let ack_requests ps =
 
 let approx a b = Float.abs (a -. b) < 0.011
 
+let take s =
+  match run (S.next s) with Some m -> m | None -> failwith "no message"
+
 (* {1 Delivery} *)
 
 let test_delivery () =
@@ -657,6 +660,23 @@ let test_pending_acks_by_unary () =
   check "acknowledge called"
     (List.exists (fun (_, n) -> n = "Acknowledge") ps.unary_calls);
   stop s;
+  (* A nack written just before the stream ends: not sent again (with
+     Pub/Sub, a nack of an earlier delivery's ack id reaches the next
+     delivery). *)
+  let ps = setup () in
+  let ch = channel () in
+  let s = create ch in
+  Fps.publish ps "n";
+  let m = take s in
+  S.nack s m;
+  run_until "nack written" (fun () -> Fps.nacked ps = [ "n" ]);
+  Fps.end_streams ps Code.Unavailable "gone";
+  run_until "reopened" (fun () -> List.length (Fps.pulls ps) = 2);
+  advance 1.;
+  check "nack not sent again"
+    (not (List.exists (fun (_, n) -> n = "ModifyAckDeadline") ps.unary_calls));
+  check "nacked once" (Fps.nacked ps = [ "n" ]);
+  stop ~grace:0. s;
   (* Acks while no stream is open: by unary calls. *)
   let ps = setup () in
   let ch = channel () in
@@ -808,9 +828,6 @@ let test_heartbeat () =
 
 (* {1 Exactly-once delivery} *)
 
-let take s =
-  match run (S.next s) with Some m -> m | None -> failwith "no message"
-
 let test_exactly_once_stream () =
   let ps = setup ~exactly_once:true () in
   let ch = channel () in
@@ -870,6 +887,19 @@ let test_exactly_once_unary () =
   check "then: at once" (Vrun.now () -. t0 < 0.5);
   check "then: not on the stream"
     (List.for_all (fun (_, d, via) -> d <> "2" || via = `Unary) ps.acks);
+  (* A stream reopened: acks on the streams again, here confirmed. *)
+  ps.confirm <- true;
+  Fps.end_streams ps Code.Unavailable "reopen";
+  run_until "reopened" (fun () -> List.length (Fps.pulls ps) = 2);
+  Fps.publish ps "3";
+  let m = take s in
+  let t0 = Vrun.now () in
+  let r = run (S.ack s m) in
+  check "reopened: acked" (r = P.Acked);
+  check "reopened: on the stream, confirmed"
+    (Vrun.now () -. t0 < 0.5
+    && (S.stats s).confirmations = 1
+    && List.exists (fun (_, d, via) -> d = "3" && via = `Stream) ps.acks);
   stop s
 
 (* Acks on the stream go nowhere: the unary calls decide. *)

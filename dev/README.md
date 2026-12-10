@@ -193,6 +193,17 @@ documents given, and compares them with the whole bindings
 in the dune workspace `OUT` (outside the repository, on disk: 330 MB), as
 CI's `whole-apis` job does (16 API versions, 90 s with 4 jobs).
 
+`gen/gen-proto.sh [--update] GOOGLEAPIS PROTOBUF_INCLUDE` regenerates
+`proto/pubsub/` (`gcloud-proto-pubsub`: Pub/Sub's messages and a typed
+gRPC descriptor per method) from a git checkout of googleapis at the
+commit in `gen/proto/VERSION` (`--update` records the checkout's commit
+instead) and the `include/` directory of a protoc release, with `protoc`,
+ocaml-protoc-plugin's `protoc-gen-ocaml`, `ocamlfind` and `ocamlformat`
+on `PATH`. It compiles the `.proto` files without their comments
+(checking that protoc reads the same descriptors) and takes each method's
+kind from the descriptors; twice gives the same tree. Its output is
+committed: building needs neither protoc nor the plugin.
+
 `gen/gen-api.sh` twice gives the same tree (CI checks it). An API version
 is packaged only when a service layer depends on it: add a line to
 `gen/apis`, then run `gen/update-spec.sh` with the pinned commit

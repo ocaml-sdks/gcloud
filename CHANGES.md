@@ -8,7 +8,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`
 and `gcloud-proto-pubsub` on OCaml 4.14 or later, `gcloud-grpc-eio` and
 `gcloud-grpc-async` on 5.1 or later, on the fork of h2
-`ocaml-sdks/ocaml-h2` at `2a3d824` (pinned).
+`ocaml-sdks/ocaml-h2` at `a0c858b` (pinned).
 
 ### The generated APIs
 

@@ -77,3 +77,7 @@ jobs:
           for r in lwt eio async; do
             ./_build/default/checks/grpc/live_$r.exe
           done
+      - run: |
+          for r in lwt eio async; do
+            ./_build/default/checks/grpc/subscriber/live_$r.exe
+          done

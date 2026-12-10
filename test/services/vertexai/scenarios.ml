@@ -1380,6 +1380,51 @@ module Make (R : RUNNER) = struct
     pr "a consumer waiting 1 s, ~timeout:0.3: got %s, then %s"
       (String.concat "|" (List.rev !got))
       (describe r);
+    (* A stream that keeps moving while its consumer waits 1 s after each
+       chunk: the next chunk is sent at once (the gate opened as the wait
+       starts), so that only the consumer's pauses exceed the timeout. *)
+    let g1 = F.gate () and g2 = F.gate () in
+    script server
+      ~streams:
+        [
+          Some
+            ( 200,
+              V.sse,
+              [
+                F.Data (V.event (V.chunk "a"));
+                F.Wait g1;
+                F.Data (V.event (V.chunk "b"));
+                F.Wait g2;
+                F.Data (V.event (V.last "c"));
+              ] );
+        ]
+      [];
+    let got = ref [] in
+    let* r =
+      attempt (fun () ->
+          R.with_stream ~timeout:0.3 c' eu (Vx.prompt "x") (fun next ->
+              let rec go () =
+                let* r = next () in
+                match r with
+                | None -> R.return ()
+                | Some r ->
+                    got := Vx.Response.text r :: !got;
+                    (match !got with
+                    | [ _ ] -> F.open_gate g1
+                    | [ _; _ ] -> F.open_gate g2
+                    | _ -> ());
+                    let* () = R.sleep 1. in
+                    go ()
+              in
+              go ()))
+    in
+    F.open_gate g1;
+    F.open_gate g2;
+    pr
+      "a consumer waiting 1 s after each chunk of a moving stream, \
+       ~timeout:0.3: got %s, then %s"
+      (String.concat "|" (List.rev !got))
+      (describe r);
     script server ~streams:(held {|{"totalTokens": 7}|}) [];
     let* r =
       attempt (fun () -> R.count_tokens ~timeout:0.3 c' eu (Vx.prompt "x"))

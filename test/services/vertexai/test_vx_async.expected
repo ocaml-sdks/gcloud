@@ -123,6 +123,7 @@ a generation answered after 1 s, the client's timeout 0.3 s: ok (requests 1: the
 generate ~timeout:0.3, the answer held: transport error: timed out after 0.3s (requests 1: not retried)
 a stream ~timeout:0.3, its first chunk held: transport error: timed out after 0.3s (requests 1)
 a consumer waiting 1 s, ~timeout:0.3: got a, then transport error: timed out after 0.3s
+a consumer waiting 1 s after each chunk of a moving stream, ~timeout:0.3: got a, then transport error: timed out after 0.3s
 count_tokens ~timeout:0.3, the answer held: transport error: timed out after 0.3s (requests 3: retried)
 generate, a 500: HTTP 500 INTERNAL: boom (requests 1: not retried)
 generate, a 429 then a 408: ok (requests 3: retried)

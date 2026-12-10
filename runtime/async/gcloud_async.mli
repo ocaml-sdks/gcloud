@@ -281,13 +281,13 @@ val stream_with :
     transport error, and the decoder's [finish] is not called). A deferred
     cannot be cancelled: to stop early, raise from [on_item], which closes
     the body and fails [stream_with] with that exception, or give a
-    [deadline]. [timeout] bounds each wait for the body, but neither the time [on_item] takes
+    [deadline]. [timeout] bounds each wait for the body, the read of a
+    whole answer under [whole] included, but not the time [on_item] takes
     (unless [~count_pauses:true]: the body must then move within [timeout]
-    seconds, [on_item]'s time included) nor the read of a whole answer
-    under [whole]; [deadline] (none by default) limits
-    the whole call, in seconds: its retries, the wait for the response
-    and the body. Once it has passed, no retry starts, no more items are
-    given, the connection is closed, and the call fails with
+    seconds, [on_item]'s time included); [deadline] (none by default)
+    limits the whole call, in seconds: its retries, the wait for the
+    response and the body. Once it has passed, no retry starts, no more
+    items are given, the connection is closed, and the call fails with
     [Other (Deadline _)] ({!Openapi_runner.constructor-Deadline}), once
     [on_item] returns if it is waiting then; a response that came in
     time, such as a 403, fails as usual. Fails with
@@ -340,9 +340,9 @@ val with_stream :
     connection released once [f]'s deferred is determined, whether the
     body has been read to its end or not: to stop early, determine it,
     also while a [next] waits (that [next] then gives [None]). [timeout]
-    bounds each wait for the body within [next], not the time [f] takes
-    between two reads (nor the read of a whole answer under [whole]);
-    with [~count_pauses:true], that time counts too: [f] must ask for the
+    bounds each wait for the body within [next], the read of a whole
+    answer under [whole] included, not the time [f] takes between two
+    reads; with [~count_pauses:true], that time counts too: [f] must ask for the
     next item within [timeout] seconds of the last piece of the body.
     Once [deadline] has passed, [next] fails with
     [Other (Deadline _)]. With [whole], a response that is not

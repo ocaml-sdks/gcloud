@@ -1,4 +1,5 @@
-(* Scenarios with Gcloud_eio, and cancelling a wait. *)
+(* Scenarios with Gcloud_eio, cancelling a wait, and a with_stream's read
+   outside its function. *)
 
 (* The calling conventions of the SDKs built on openapi-gen, with
    Gcloud_eio's client and pages: checked by the compiler. *)
@@ -226,5 +227,61 @@ let () =
       case "during a poll" ~held:true
         { initial = 0.02; multiplier = 1.; max_delay = 0.02 };
       case "between polls" ~held:false
-        { initial = 0.001; multiplier = 20.; max_delay = 10. });
+        { initial = 0.001; multiplier = 20.; max_delay = 10. };
+      (* A next of with_stream waiting in a fiber outside f (forked in a
+         switch around the call), which f does not cancel: once f has
+         returned, that next gives None, and the server sees the connection
+         closed, before it sends the next event (at most 5 s later).
+         Bounded: 10 s. *)
+      print_endline "== Eio: a next outside with_stream's function";
+      Fake_api.clear server;
+      let n_codec =
+        Jsont.Object.map Fun.id
+        |> Jsont.Object.mem "n" Jsont.int ~enc:Fun.id
+        |> Jsont.Object.finish
+      in
+      let op =
+        Gcloud_runtime.make ~meth:`GET ~path:"/v1/stream"
+          ~response:(Gcloud_runtime.Json n_codec) ()
+      in
+      let decoder () =
+        Openapi_runner.Stream.fold ( + ) 0
+          (Openapi_runner.Stream.sse_json ~stop:"[DONE]" n_codec)
+      in
+      let closed = Fake_api.gate () in
+      Fake_api.set_streaming server (fun _ ->
+          Some
+            ( 200,
+              [ ("Content-Type", "text/event-stream") ],
+              [
+                Fake_api.Data "data: {\"n\":1}\n\n";
+                Fake_api.Until_closed closed;
+                Fake_api.Data "data: {\"n\":2}\n\n";
+              ] ));
+      let started = Eio.Time.now clock in
+      let late =
+        Eio.Fiber.first
+          (fun () ->
+            Eio.Switch.run (fun sw ->
+                let late, set = Eio.Promise.create () in
+                Gcloud_eio.with_stream c decoder op (fun r ->
+                    ignore (r.next ());
+                    Eio.Fiber.fork ~sw (fun () ->
+                        Eio.Promise.resolve set
+                          (match r.next () with
+                          | Some _ -> "gave an item"
+                          | None -> "gave None"
+                          | exception e -> Printexc.to_string e));
+                    Eio.Time.sleep clock 0.1);
+                Eio.Promise.await late))
+          (fun () ->
+            Eio.Time.sleep clock 10.;
+            "still waited after 10 s")
+      in
+      let took = Eio.Time.now clock -. started in
+      let closed = until 500 (fun () -> Fake_api.opened closed) in
+      Fake_api.set_streaming server (fun _ -> None);
+      Printf.printf "that next %s%s, the connection closed: %b\n" late
+        (if took < 3. then "" else " once the server went on")
+        closed);
   Fake_api.stop server

@@ -313,12 +313,12 @@ val stream_with :
     transport error, and the decoder's [finish] is not called). Raising
     from [on_item] closes the body and raises that exception; cancelling
     the fiber closes it too, also while [on_item] waits. [timeout] bounds
-    each wait for the body, but neither the time [on_item] takes (unless
+    each wait for the body, the read of a whole answer under [whole]
+    included, but not the time [on_item] takes (unless
     [~count_pauses:true]: the body must then move within [timeout]
-    seconds, [on_item]'s time included) nor the read of a whole answer
-    under [whole]; [deadline]
-    (none by default) limits the whole call, in
-    seconds: its retries, the wait for the response and the body. Once
+    seconds, [on_item]'s time included); [deadline] (none by default)
+    limits the whole call, in seconds: its retries, the wait for the
+    response and the body. Once
     it has passed, no retry starts, no more items are given, the
     connection is closed and the call raises [Other (Deadline _)]
     ({!Openapi_runner.constructor-Deadline}), at once, [on_item]
@@ -335,10 +335,9 @@ type ('i, 'r) reader = ('i, 'r) Openapi_eio.reader = {
           [None] once the body has ended and given all its items, and then
           again. It raises as {!val-stream_with} does, and then the same
           exception at each call. Call it from one fiber at a time. Once
-          [with_stream]'s function is done, a later call gives [None]. A
-          call still waiting then in a fiber that outlives the function
-          can hold the connection until data comes: cancel it before the
-          function returns, as [Fiber.first] does. *)
+          [with_stream]'s function is done, a call still waiting (also
+          in a fiber that outlives the function), or a later one, gives
+          [None], and the connection is closed. *)
   result : unit -> 'r;
       (** [result ()] is the decoder's result, once [next] has given
           [None]. Before that, it raises [Invalid_argument]. *)
@@ -374,12 +373,12 @@ val with_stream :
     retries as for [stream_with]. The connection is closed once [f]
     returns, whether the body has been read to its end or not: to stop
     early, return; cancelling the fiber closes it too. [timeout] bounds
-    each wait for the body within [next], not the time [f] takes between
-    two reads (nor the read of a whole answer under [whole]); with
-    [~count_pauses:true], that time counts too: [f] must ask for the next
-    item within [timeout] seconds of the last piece of the body. [f] is
-    cancelled when the timeout passes, or once
-    [deadline] has passed, and the call raises the timeout's error or
+    each wait for the body within [next], the read of a whole answer
+    under [whole] included, not the time [f] takes between two reads;
+    with [~count_pauses:true], that time counts too: [f] must ask for the
+    next item within [timeout] seconds of the last piece of the body. [f]
+    is cancelled when the timeout passes, or once [deadline] has passed,
+    and the call raises the timeout's error or
     [Other (Deadline _)]. With [whole], a response that is not
     [text/event-stream] gives no item, and [result] is [whole] of the
     decoded response. Raises {!Gcloud_runtime.Error}, [next] included, as

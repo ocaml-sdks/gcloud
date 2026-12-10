@@ -2402,9 +2402,8 @@ module Make (R : RUNNER) = struct
     pr "~whole, a JSON answer: %s" (outcome r);
     done_ ();
     (* ~whole, the JSON answer held after its headers for longer than the
-       timeout (at most 5 s): stream_with's, then with_stream's. Lwt cuts
-       it; Eio and Async read a whole answer outside the reads that the
-       timeout bounds, and give it once it comes. *)
+       timeout (at most 5 s): stream_with's, then with_stream's. The
+       timeout cuts it. *)
     let held () =
       let g = F.gate () in
       F.set_streaming server (fun _ ->

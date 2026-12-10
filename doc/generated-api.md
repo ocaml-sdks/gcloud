@@ -236,6 +236,29 @@ and `~first`, an answer already in hand. `Operation.wait` is the one for
 long-running operations: it knows how to poll each API's, and gives
 their typed result or `Operation_failed`.
 
+## Streamed answers
+
+An answer that comes as it is produced, as server-sent events or JSON
+Lines, is read with `Gcloud_lwt.stream_with client decoder op` (Eio's
+and Async's alike): openapi-gen's `stream_with`, with `run`'s options and
+requests. The decoder (`Openapi_runner.Stream.sse_json codec`,
+`json_lines codec`, or one of its own) cuts the body into items, each
+given to `~on_item` as it arrives, and builds a result once the body has
+ended. Retries happen only before the body starts; a body broken off is
+a transport error, not an end; raising from `on_item` stops the stream
+and closes the connection, as cancelling the Lwt promise or the Eio
+fiber does. `with_response_body` gives the raw body instead, read on
+demand, in one attempt, for code with retries of its own (the Vertex AI
+layer's streams).
+
+Over REST, Google answers a server-streaming method with one JSON array,
+which `run` reads whole for the methods that `gen/annotations` marks
+(`Gcloud_runtime.stream`). A method that takes
+`alt=sse` in its query, as Gemini's `streamGenerateContent`, answers
+server-sent events instead; an error that ends such a stream comes as an
+event with an `error` member, with the status 200, for the item's codec
+or `on_item` to look for.
+
 ## Errors and retries
 
 `Gcloud_runtime.Error` carries:
@@ -448,7 +471,7 @@ The calling form (the names, the order of the arguments, the options) is
 the same in every SDK built on openapi-gen: `Openapi_lwt.CALLS` and
 `Openapi_lwt.PAGES` state it (and Eio's and Async's), with each SDK's
 own client and pages, and `Gcloud_lwt`, `Gcloud_eio` and `Gcloud_async`
-satisfy them, `poll` included. `bound client` gives these functions
+satisfy them, `poll` and `stream_with` included. `bound client` gives these functions
 bound to a client (`let g = Gcloud_lwt.bound client in g.all op`), with
 their options.
 

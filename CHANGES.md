@@ -257,6 +257,17 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
   and `exchange` (its `with_body` is gone).
 - `Client.retry_policy` in the three runners: the client's `~retry`, for
   code that retries what `with_response_body` sends once.
+- `stream_with client decoder op` in the three runners and in `bound`:
+  openapi-gen's (in `CALLS`) on `run`'s requests, with `run`'s options. A
+  response read as it comes, cut into items by a decoder
+  (`Openapi_runner.Stream`: server-sent events, JSON Lines, or the
+  caller's), each given to `~on_item`, then the decoder's result;
+  `~whole` for an answer that is not an event stream. Retries only until
+  the body starts; a body broken off is a transport error, and the
+  decoder's `finish` is not called; raising from `on_item`, or
+  cancelling the Lwt promise or the Eio fiber, closes the connection;
+  `?timeout` bounds inactivity; failures are `Gcloud_runtime.Error`, as
+  `run`'s.
 - The calling form of every SDK built on openapi-gen, its `CALLS` and
   `PAGES` signatures, which `test/io` checks the three runners against
   with gcloud's client and pages: `run client op`, `fold_pages client f

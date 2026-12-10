@@ -871,7 +871,10 @@ module type RUNNER = sig
       [f status headers read] with its response once its status and
       headers have arrived: [read ()] gives the body's next bytes as they
       come ([None] at its end), for responses read incrementally (a
-      server-sent event stream). The operation's [response] is ignored.
+      server-sent event stream) by code written once over the runners
+      that reads on demand and retries on its own; a runner's
+      [stream_with] ([Gcloud_lwt.stream_with]) decodes a streamed answer
+      with [run]'s retries. The operation's [response] is ignored.
 
       - Only a 2xx response reaches [f] (header names in lowercase);
         another fails with {!Gcloud_runtime.exception-Error} before [f],

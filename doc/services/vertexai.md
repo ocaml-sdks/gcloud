@@ -372,22 +372,25 @@ candidate stopped by the safety filters has `finish_reason` `SAFETY`.
 A generation (`generate`, the streams, the conversations' sends) is
 billed once the model has run, and may have run when the request fails
 on the way back. It is sent again (with the client's policy: its delays,
-the server's `Retry-After` or `RetryInfo`, at most `max_retries` times)
-only when the server answered that it did not do the work: 429
-`RESOURCE_EXHAUSTED`, a 403 whose reason is a rate limit's, 503
-`UNAVAILABLE`, 408. It is not sent again after a transport error, a
-timeout, nor a 500, 502 or 504: the program decides (and may be billed
-for each attempt). `count_tokens` and the embeddings change nothing and
-are retried as idempotent requests (408, 429, 5xx, transport errors,
-timeouts).
+the server's `Retry-After` or `RetryInfo`, at most `max_retries` times,
+and, if the policy has a `max_elapsed`, only when the delay ends within
+it, counted from the first attempt) only when the server answered that
+it did not do the work: 429 `RESOURCE_EXHAUSTED`, a 403 whose reason is
+a rate limit's, 503 `UNAVAILABLE`, 408. It is not sent again after a
+transport error, a timeout, nor a 500, 502 or 504: the program decides
+(and may be billed for each attempt). `count_tokens` and the embeddings
+change nothing and are retried as idempotent requests (408, 429, 5xx,
+transport errors, timeouts).
 
 Timeouts: a generation waits at most 600 s (`?timeout`, whatever the
 client's timeout) for its whole answer (`generate`, `send`: Gemini
 answers once it has generated it), or for a stream's headers, then for
-each chunk (above); nothing bounds a whole stream that keeps moving.
-`count_tokens` and the embeddings take the client's timeout (60 s by
-default), or `?timeout`. A timeout is `Other (Transport "timed out after
-...")`.
+each chunk (above); with a policy's `max_elapsed`, an attempt's timeout
+is cut to what is left of it when the attempt starts (for a stream, the
+wait for each chunk too). Nothing bounds a whole stream that keeps
+moving. `count_tokens` and the embeddings take the client's timeout
+(60 s by default), or `?timeout`. A timeout is `Other (Transport "timed
+out after ...")`.
 
 **403 `PERMISSION_DENIED`, "Access requires an eligible paid billing
 account in a supported region, subject to our terms and policies"**: it

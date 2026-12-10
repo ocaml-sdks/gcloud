@@ -26,15 +26,19 @@
     headers, then each read: the first chunk, then each next one, the
     transfer failing when nothing has arrived for [timeout] seconds, also
     while the consumer does not read (a consumer must ask for the next
-    chunk within [timeout]). There is no bound on a whole stream that
-    keeps moving. {!S.count_tokens} and the embeddings take the client's
-    timeout, or [?timeout]. A timeout fails with
+    chunk within [timeout]). With a policy that has a [max_elapsed]
+    (below), [timeout] is cut to what is left of it when the attempt
+    starts, for a stream's later reads too. There is no bound on a whole
+    stream that keeps moving. {!S.count_tokens} and the embeddings take
+    the client's timeout, or [?timeout]. A timeout fails with
     [Other (Transport "timed out after ...")].
 
     {b Retries.} A generation is sent again, with the client's policy
-    (its delays, the server's [Retry-After] or [RetryInfo], at most
-    [max_retries] times), only when the server answered that it did not do
-    the work: a rate limit ([429], a [403] whose reason is a rate limit's),
+    ({!Openapi_runner.Retry_loop}: its delays, the server's [Retry-After]
+    or [RetryInfo], at most [max_retries] times, and a retry only if its
+    delay ends within [max_elapsed] of the first attempt, if the policy
+    has one), only when the server answered that it did not do the work:
+    a rate limit ([429], a [403] whose reason is a rate limit's),
     [503 UNAVAILABLE] (Gemini overloaded), [408]; for a stream, also an
     error event of these codes before its first chunk. Never after a
     transport error or a timeout, nor another [5xx] ([500], [502], [504]
@@ -258,8 +262,9 @@ module type RUNNER = sig
 
   val retry_policy : client -> Openapi_runner.Retry.t
   (** The client's ([Gcloud_lwt.Client.retry_policy] and the like), for
-      the generations' retries (sent once by
-      [Gcloud_runtime.RUNNER.with_response_body], retried by the layer). *)
+      the generations' retries (each attempt sent by
+      [Gcloud_runtime.RUNNER.with_response_body], retried by the layer
+      with {!Openapi_runner.Retry_loop}). *)
 end
 
 module type S = sig

@@ -39,3 +39,11 @@ a 500 event first: HTTP 500 INTERNAL: m; attempts 1, released 1, slept 0 times
   transport: retry (safe false, delay -)
   a 2xx not decoded: fail
   Invalid_argument: fail
+== the policy's max_elapsed
+two 503s, then the stream: Hello|, world|!; attempts 3, released 1, slept 2 times
+  timeouts 1, 0.6, 0.2
+three 503s: HTTP 503 UNAVAILABLE: m; attempts 3, released 0, slept 2 times
+  timeouts 1, 0.6, 0.2
+three 503s, generate: HTTP 503 UNAVAILABLE: m; attempts 3, released 0, slept 2 times
+two 503s, then generate's answer: x; attempts 3, released 1, slept 2 times
+  timeouts 1, 0.6, 0.2

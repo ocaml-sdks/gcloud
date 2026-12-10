@@ -387,6 +387,46 @@ What remains is that the move is not a simplification:
   retry loop again (`test_vx_pure`'s 90 lines), and its retry table
   then tests that loop rather than the layer's.
 
+## On `Stream_reader` and `Retry_loop`
+
+openapi-gen `74738b8` and `9c248f6` added `Openapi_runner.Stream_reader`
+(the runners' stream reading, a functor over `IO`) and
+`Openapi_runner.Retry_loop` (a `Retry.t` policy applied to any attempt,
+whose exceptions a function of the caller's classifies). The layer uses
+them over its own runner `R` (an `IO` made of `R`, `map` from `bind`),
+so `test_vx_pure`'s scripted runner needed nothing new:
+
+- `generation` is `Retry_loop.run` around one `R.with_response_body`
+  (which counts the consumer's pauses and releases the transfer), its
+  classification `not_performed` over the failed response's headers
+  taken by `?on_response`, a retried case given as `Retry { safe = true
+  }` with the server's delay or none, so that `Retry.decide` computes
+  what `Retry.delay` did (a `Rate_limit` without a delay would get the
+  rate-limit minimum instead of backoff);
+- the line-by-line cutter became `Stream.sse ~max_size:16 MiB ~too_long
+  ~unterminated`, the item function raising the layer's errors (its
+  messages kept through `~too_long` and `~unterminated`);
+- a stream is `Stream_reader.make`, `first` and `next` inside that
+  attempt, not `with_retries`: `with_retries` closes the reader once `f`
+  is done, so that a `next` after it gives `None`, where the layer's
+  reads the released transfer and fails (`Gcloud_vertexai_eio.stream`
+  documents that a node forced after `f` has returned raises).
+
+`gcloud_vertexai.ml` lost 131 lines and gained 72. Every expected output
+of `test/services/vertexai` stayed, `test_vx_pure`'s too, which gained a
+section on `max_elapsed`. What changed:
+
+- the policy's `max_elapsed` bounds the retries (the loop ignored it),
+  and cuts each attempt's timeout (`Retry.cut`, as openapi-gen's runners
+  do; for a stream, also the timeout of each read);
+- the cap counts what `Sse.pending` holds and an event's data, checked
+  once a read is fed, where the cutter counted the raw bytes since the
+  last event before feeding each line: the same 16 MiB, a few bytes
+  apart;
+- events completed in a read before an event that is too long are given
+  before the failure, which the cutter lost: only a read of more than
+  16 MiB can show it, which the runners' reads are not.
+
 ## Doubts
 
 - `Response.text` and the conversations read the first candidate only.

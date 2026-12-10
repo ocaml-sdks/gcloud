@@ -470,12 +470,35 @@ let raw_parts j =
       | None -> (None, []))
   | _ -> (None, [])
 
-(* Bytes of a stream after the end of its last event (what the parser
-   holds) before it fails: no event of Gemini's comes near (a chunk is a few
-   KiB; an image's, some MiB). *)
+(* The size of an event, or of what the parser holds of one, beyond which
+   a stream fails: no event of Gemini's comes near (a chunk is a few KiB;
+   an image's, some MiB). *)
 let max_event_bytes = 16 * 1024 * 1024
 
-exception Event_too_long
+(* The decoder of a stream: its events as received and decoded, blank ones
+   (a keep-alive: [data:] and a blank line) skipped. *)
+let events () =
+  let blank =
+    String.for_all (function ' ' | '\t' | '\n' | '\r' -> true | _ -> false)
+  in
+  let item ~ended (e : Openapi_runtime.Sse.event) =
+    if blank e.data then None
+    else
+      match G.decode_json Jsont.json e.data with
+      | Error m ->
+          raise
+            (unexpected
+               ((if ended then "the stream ended in the middle of an event: "
+                 else "an event of the stream: ")
+               ^ m))
+      | Ok j -> (
+          match decode_response j with Ok r -> Some r | Error e -> raise e)
+  in
+  Openapi_runner.Stream.sse ~max_size:max_event_bytes
+    ~too_long:(fun n ->
+      unexpected
+        (Printf.sprintf "an event of the stream longer than %d bytes" n))
+    ~unterminated:(item ~ended:true) (item ~ended:false)
 
 (* A generation's default timeout, per attempt: the wait for the response
    (a non-streamed generation's whole), then for each read of a stream. *)
@@ -533,34 +556,43 @@ module Make (R : RUNNER) = struct
   let with_json body (op : _ G.op) =
     { op with G.body = Some (G.Json_body (Jsont.json, body)) }
 
-  (* A generation's request: [f delivered status headers read] with its
-     response, sent again (not_performed) while it fails before [f] sets
-     [delivered]. *)
+  module Io = struct
+    type 'a t = 'a R.io
+
+    let return = R.return
+    let bind = R.bind
+    let map f x = R.bind x (fun v -> R.return (f v))
+    let fail = R.fail
+    let catch = R.catch
+  end
+
+  module Loop = Openapi_runner.Retry_loop (Io)
+  module Reader = Openapi_runner.Stream_reader (Io)
+
+  (* A generation's request: [f delivered read] with its response's body,
+     sent again with the client's policy (its delays, its max_elapsed,
+     which also cuts each attempt's timeout) while it fails before [f]
+     sets [delivered], as [not_performed] says with the failed response's
+     headers. *)
   let generation ?(timeout = generation_timeout) client op f =
-    let policy = R.retry_policy client in
-    let rec attempt n =
-      let delivered = ref false and failed = ref [] in
-      let on_response ~status ~headers =
-        failed := if status >= 400 then headers else []
-      in
-      R.catch
-        (fun () ->
-          R.with_response_body ~timeout ~on_response client op (f delivered))
-        (fun e ->
-          if !delivered then R.fail e
-          else
-            match not_performed ~now:(R.now client) ~headers:!failed e with
-            | None -> R.fail e
-            | Some retry_after -> (
-                match
-                  Openapi_runner.Retry.delay policy ~attempt:n ~retry_after
-                with
-                | Some d ->
-                    let* () = R.sleep client d in
-                    attempt (n + 1)
-                | None -> R.fail e))
+    let delivered = ref false and failed = ref [] in
+    let on_response ~status ~headers =
+      failed := if status >= 400 then headers else []
     in
-    attempt 1
+    let classify e : Openapi_runner.Retry.verdict =
+      if !delivered then Fail
+      else
+        match not_performed ~now:(R.now client) ~headers:!failed e with
+        | Some delay -> Retry { delay; safe = true }
+        | None -> Fail
+    in
+    Loop.run ~classify ~retry:(R.retry_policy client) ~sleep:(R.sleep client)
+      ~now:(fun () -> R.now client)
+      (fun ~attempt:_ ~time_left ->
+        failed := [];
+        R.with_response_body
+          ~timeout:(Openapi_runner.Retry.cut timeout time_left)
+          ~on_response client op (fun _ _ read -> f delivered read))
 
   (* Generation, the turns as JSON: the response as received and decoded. *)
   let generate_raw ?timeout client s m turns =
@@ -570,7 +602,7 @@ module Make (R : RUNNER) = struct
       with_json body (M.generate_content ~model:name ~body:empty_request ())
     in
     let* text =
-      generation ?timeout client op (fun _ _ _ read ->
+      generation ?timeout client op (fun _ read ->
           let b = Buffer.create 4096 in
           let rec loop () =
             let* c = read () in
@@ -594,96 +626,11 @@ module Make (R : RUNNER) = struct
     let* _, r = generate_raw ?timeout client s m turns in
     R.return r
 
-  (* The events of an SSE body, as received and decoded: [next ()], [None]
-     at its end; after a failure, every [next ()] fails with it. *)
-  let events read =
-    let module Sse = Openapi_runtime.Sse in
-    let p = Sse.parser () in
-    (* Each event, and whether the body ended in it (no blank line). *)
-    let queue = Queue.create () in
-    let finished = ref false and failure = ref None in
-    (* The bytes fed since the end of the last event: fed a line at a time,
-       an event ends with a part, so that this is what the parser holds,
-       and the cap is checked before it grows. *)
-    let pending = ref 0 in
-    let feed_part s a b =
-      if !pending + (b - a) > max_event_bytes then raise Event_too_long;
-      match
-        Sse.feed p
-          (if a = 0 && b = String.length s then s else String.sub s a (b - a))
-      with
-      | [] -> pending := !pending + (b - a)
-      | l ->
-          pending := 0;
-          List.iter (fun e -> Queue.add (e, false) queue) l
-    in
-    let feed s =
-      let n = String.length s in
-      let rec go start i =
-        if i >= n then (if start < n then feed_part s start n)
-        else
-          match s.[i] with
-          | '\n' ->
-              feed_part s start (i + 1);
-              go (i + 1) (i + 1)
-          | '\r' when i + 1 < n && s.[i + 1] = '\n' ->
-              feed_part s start (i + 2);
-              go (i + 2) (i + 2)
-          | '\r' ->
-              feed_part s start (i + 1);
-              go (i + 1) (i + 1)
-          | _ -> go start (i + 1)
-      in
-      go 0 0
-    in
-    (* An event whose data is empty or blanks ([data:] and a blank line, a
-       keep-alive) carries no response: skipped. *)
-    let blank =
-      String.for_all (function ' ' | '\t' | '\n' | '\r' -> true | _ -> false)
-    in
-    let rec next () =
-      match Queue.take_opt queue with
-      | Some ((e : Sse.event), _) when blank e.data -> next ()
-      | Some ((e : Sse.event), unterminated) -> (
-          match G.decode_json Jsont.json e.data with
-          | Error m ->
-              R.fail
-                (unexpected
-                   (if unterminated then
-                      "the stream ended in the middle of an event: " ^ m
-                    else "an event of the stream: " ^ m))
-          | Ok j -> (
-              match decode_response j with
-              | Ok r -> R.return (Some r)
-              | Error e -> R.fail e))
-      | None when !finished -> R.return None
-      | None -> (
-          let* chunk = read () in
-          match chunk with
-          | None ->
-              finished := true;
-              List.iter (fun e -> Queue.add (e, true) queue) (Sse.finish p);
-              next ()
-          | Some s -> (
-              match feed s with
-              | () -> next ()
-              | exception Event_too_long ->
-                  R.fail
-                    (unexpected
-                       (Printf.sprintf
-                          "an event of the stream longer than %d bytes"
-                          max_event_bytes))))
-    in
-    fun () ->
-      match !failure with
-      | Some e -> R.fail e
-      | None ->
-          R.catch next (fun e ->
-              failure := Some e;
-              R.fail e)
-
-  (* A stream: [f next] once its first event has arrived, after retries
-     before it (none once [f] is called). *)
+  (* A stream: [f next] once its first event has arrived (or the body has
+     ended), after retries before it, none once [f] is called. After a
+     failure, every [next ()] fails with it. The reader is not closed when
+     [f] is done: a [next ()] then reads the released transfer, and fails
+     as the runner's [read] does. *)
   let stream_raw ?timeout client s m turns f =
     let* name = resolve client m in
     let* body = guard (fun () -> request_json s turns) in
@@ -692,17 +639,11 @@ module Make (R : RUNNER) = struct
         (M.stream_generate_content ~model:name ~body:empty_request ())
     in
     let op = { op with G.query = op.G.query @ [ ("alt", "sse") ] } in
-    generation ?timeout client op (fun delivered _status _headers read ->
-        let next = events read in
-        let* first = next () in
+    generation ?timeout client op (fun delivered read ->
+        let r = Reader.make ~read (events ()) in
+        let* () = Reader.first r in
         delivered := true;
-        let first = ref (Some first) in
-        f (fun () ->
-            match !first with
-            | Some e ->
-                first := None;
-                R.return e
-            | None -> next ()))
+        f (fun () -> Reader.next r))
 
   let decoded next () =
     let* e = next () in

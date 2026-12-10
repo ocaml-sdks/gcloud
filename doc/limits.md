@@ -55,7 +55,8 @@ streams (below). It was not called.
 Server streams over REST: the Vertex AI layer reads Gemini's
 `streamGenerateContent` with `alt=sse`, chunk by chunk as they arrive
 ([Vertex AI](services/vertexai.md#streaming)), through the runners'
-`with_response_body` and `Openapi_runtime.Sse`. Elsewhere, a generated
+`with_response_body` and openapi-gen's `Openapi_runner.Stream_reader`
+and `Stream.sse`. Elsewhere, a generated
 operation that streams (Firestore's `runQuery` and `batchGet`, the
 annotated ones) reads the whole answer, one JSON array, before returning
 it as a list; other APIs' streaming methods are not marked (Discovery

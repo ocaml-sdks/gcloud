@@ -40,19 +40,9 @@ To package on their own:
 
 Then, here:
 
-- The Vertex AI layer's streams and its retries on openapi-gen's stream
-  reader and retry loop written over a monad, once openapi-gen has them
-  (the loop taking the verdict of a failure from a function of the
-  caller's, so that a layer written over `Gcloud_runtime.RUNNER` and its
-  scripted runners use it). The layer reads the body through
-  `with_response_body`, cuts it into events with `Openapi_runtime.Sse`
-  fed line by line, and retries on its own. Every expected output is to
-  stay the same, with the three runners and the scripted one
-  ([notes](dev/notes/services-vertexai.md#on-with_stream)): the timeout
-  counting the consumer's pauses, the layer's message for an event that
-  is too long (`Stream.sse ~too_long`) and for a body that ends within
-  an event (`~unterminated`). The media layer's retries on the same
-  loop, which also bounds them by the policy's `max_elapsed`.
+- The media layer's retries on openapi-gen's `Openapi_runner.Retry_loop`,
+  as the Vertex AI layer's, which also bounds them by the policy's
+  `max_elapsed`.
 - `Gcloud_runtime`'s pages show text inherited from `Openapi_runtime`
   whose examples name other APIs: to be reworded upstream.
 

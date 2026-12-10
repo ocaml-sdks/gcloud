@@ -2,8 +2,9 @@
    on OCaml 4.14): the bytes of a recorded stream cut at every position
    and in three pieces at many, decoding the same chunks; retries before
    the first chunk and none after; the transfer released however the
-   consumer ends; an event growing without end refused. Bounded: the
-   scripts are finite lists. *)
+   consumer ends; an event growing without end refused; the policy's
+   max_elapsed, on a clock that the sleeps advance. Bounded: the scripts
+   are finite lists. *)
 
 module G = Gcloud_runtime
 module Vx = Gcloud_vertexai
@@ -17,6 +18,16 @@ let attempts = ref 0
 let released = ref 0
 let slept = ref []
 
+(* The scripted clock, which only the sleeps advance; each attempt's
+   timeout; the client's policy. *)
+let clock = ref 0.
+let timeouts = ref []
+
+let policy =
+  ref
+    (Openapi_runner.Retry.make ~max_retries:2 ~initial_delay:0.5 ~max_delay:0.5
+       ())
+
 (* The headers of the response an [Error] stands for, if any. *)
 let headers_of : (exn * (string * string) list) list ref = ref []
 
@@ -29,12 +40,17 @@ module Scripted = struct
   let fail = raise
   let catch f h = try f () with e -> h e
   let run ?timeout:_ ?retry:_ ?idempotent:_ () _ = failwith "run: not scripted"
-  let sleep () d = slept := d :: !slept
-  let now () = 0.
+
+  let sleep () d =
+    slept := d :: !slept;
+    clock := !clock +. d
+
+  let now () = !clock
   let protect ~finally f = Fun.protect ~finally f
 
-  let with_response_body ?timeout:_ ?on_response () _op f =
+  let with_response_body ?timeout ?on_response () _op f =
     incr attempts;
+    timeouts := timeout :: !timeouts;
     match !script with
     | [] -> failwith "with_response_body: not scripted"
     | answer :: rest -> (
@@ -61,10 +77,7 @@ module Scripted = struct
               (fun () -> f 200 [ ("content-type", "text/event-stream") ] read))
 
   let default_project () = Some "p"
-
-  let retry_policy () =
-    Openapi_runner.Retry.make ~max_retries:2 ~initial_delay:0.5 ~max_delay:0.5
-      ()
+  let retry_policy () = !policy
 end
 
 module S = Vx.Make (Scripted)
@@ -76,7 +89,9 @@ let reset answers =
   script := answers;
   attempts := 0;
   released := 0;
-  slept := []
+  slept := [];
+  clock := 0.;
+  timeouts := []
 
 let chunks () =
   S.fold_stream () model prompt (fun acc r -> Vx.Response.text r :: acc) []
@@ -395,3 +410,34 @@ let () =
                    { status = 200; reason = "r"; body = "" }))) );
       ("Invalid_argument", verdict (Invalid_argument "x"));
     ]
+
+let () =
+  print_endline "== the policy's max_elapsed";
+  (* A retry is made only if its delay ends within max_elapsed of the first
+     attempt, whose timeout (600 s) each attempt's is cut to what is left
+     of it: the server's delays of 0.4 s within 1 s allow two retries of
+     the five the policy has, at 0.4 s and 0.8 s. *)
+  policy :=
+    Openapi_runner.Retry.make ~max_retries:5 ~initial_delay:0.5 ~max_delay:0.5
+      ~max_elapsed:1. ();
+  let e = api 503 "UNAVAILABLE" in
+  headers_of := [ (e, [ ("Retry-After", "0.4") ]) ];
+  let timeouts () =
+    String.concat ", "
+      (List.rev_map
+         (function Some t -> Printf.sprintf "%g" t | None -> "-")
+         !timeouts)
+  in
+  reset [ Error e; Error e; Ok [ Bytes body ] ];
+  show "two 503s, then the stream" chunks;
+  Printf.printf "  timeouts %s\n" (timeouts ());
+  reset [ Error e; Error e; Error e; Ok [ Bytes body ] ];
+  show "three 503s" chunks;
+  Printf.printf "  timeouts %s\n" (timeouts ());
+  reset [ Error e; Error e; Error e; Ok [ Bytes (chunk "x") ] ];
+  show "three 503s, generate" (fun () ->
+      [ Vx.Response.text (S.generate () model prompt) ]);
+  reset [ Error e; Error e; Ok [ Bytes (chunk "x") ] ];
+  show "two 503s, then generate's answer" (fun () ->
+      [ Vx.Response.text (S.generate () model prompt) ]);
+  Printf.printf "  timeouts %s\n" (timeouts ())

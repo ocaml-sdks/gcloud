@@ -367,7 +367,11 @@ and `gcloud-proto-pubsub` on OCaml 4.14 or later, `gcloud-grpc-eio` and
   of a stream), and its retries only when the server did not do the
   work (429, a rate limit's 403, 503, 408; not after a transport error,
   a timeout or another 5xx: each attempt is billed), a stream's before
-  its first chunk only; conversations keeping the model's turns as
+  its first chunk only, with the client's policy, its `max_elapsed`
+  included (an attempt's timeout cut to what is left of it); the
+  streams read with openapi-gen's `Openapi_runner.Stream_reader` and
+  `Stream.sse`, the retries made by its `Openapi_runner.Retry_loop`;
+  conversations keeping the model's turns as
   the JSON received (thought signatures and unknown parts sent back
   unchanged; saved and restored as JSON), a streamed turn recorded once
   its finish reason was read, released however an exchange ends

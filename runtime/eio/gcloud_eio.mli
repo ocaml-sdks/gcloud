@@ -247,6 +247,40 @@ val poll :
     slept on the clock of the client's connection context. For Google's
     long-running operations, {!Operation.wait} is the typed wait. *)
 
+(** {1 Streamed responses} *)
+
+val stream_with :
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
+  ?on_item:('i -> unit) ->
+  ?whole:('a -> 'r) ->
+  Client.t ->
+  (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+  'a Gcloud_runtime.op ->
+  'r
+(** [stream_with client decoder op] sends [op], as {!val-run} sends it,
+    and reads its response as it comes, as [Gcloud_lwt.stream_with]:
+    openapi-gen's [stream_with] ({!Openapi_eio.CALLS.stream_with}) on
+    {!val-run}'s requests, [decoder ()] cutting the body into items
+    ({!Openapi_runner.Stream}), each given to [on_item], and the
+    decoder's result once the body has ended; with [whole], a response
+    that is not [text/event-stream] decoded at once. Retries only until
+    the status and headers arrive; once the body has started, a failure
+    is final and closes the body (a body that breaks off is a transport
+    error, and the decoder's [finish] is not called). Raising from
+    [on_item] closes the body and raises that exception; cancelling the
+    fiber closes it too, also while [on_item] waits. [timeout] applies to
+    inactivity. Raises {!Gcloud_runtime.Error}, as {!val-run}, for the
+    runner's failures and the decoder's. {!with_response_body} gives the
+    raw body instead, for code that reads it on demand and retries on its
+    own. *)
+
 (** {1 Bound clients} *)
 
 type bound = {
@@ -323,6 +357,22 @@ type bound = {
     'a Gcloud_runtime.op ->
     'b;
       (** {!val-poll} *)
+  stream_with :
+    'a 'i 'r.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    ?on_item:('i -> unit) ->
+    ?whole:('a -> 'r) ->
+    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+    'a Gcloud_runtime.op ->
+    'r;
+      (** {!val-stream_with} *)
 }
 (** The functions above bound to a client, with the field names of
     openapi-gen's runners ([Openapi_eio.S.bound]): [let g = bound client in
@@ -333,7 +383,7 @@ type bound = {
 
 val bound : Client.t -> bound
 (** [bound client] is {!val-run}, {!val-fold_pages}, {!val-all},
-    {!val-items} and {!val-poll}, bound to [client]. *)
+    {!val-items}, {!val-poll} and {!val-stream_with}, bound to [client]. *)
 
 (** {1 Long-running operations} *)
 

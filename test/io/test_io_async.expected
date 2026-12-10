@@ -118,6 +118,29 @@ a 403: HTTP 403 PERMISSION_DENIED: denied, f called: false
 a 401, then: 200 "renewed"
   > GET /v1/projects/p/topics/t: authorization Bearer t1
   > GET /v1/projects/p/topics/t: authorization Bearer t2
+== stream_with
+server-sent events: sum 3, stopped true; items 1 2; fed true, finish true
+  the first item before the rest was sent: true
+JSON Lines, the last without a newline: sum 6; items 1 2 3; fed true, finish true
+~whole, a JSON answer: sum 42, stopped false; items none; fed false, finish false
+~whole, events: sum 3, stopped false; items 1 2; fed true, finish true
+bound: sum 3, stopped false; items 1 2; fed true, finish true
+on_item raising: error: Failure on_item; items none; fed true, finish false
+  the connection closed: true
+a 403: error: HTTP 403 PERMISSION_DENIED: denied; items none; fed false, finish false
+a body broken off: error: transport error; items 1; fed true, finish false; requests 1
+a 503, then the stream: sum 3, stopped false; items 1 2; fed true, finish true; requests 2
+an event that does not decode: error: HTTP 200, unexpected response: an event: String "one" does not parse to OCaml int value (at .n); items none; fed true, finish false
+an event over max_size (64): error: HTTP 200, unexpected response: an event longer than 64 bytes; items 1; fed true, finish false
+a line over max_size (64): error: HTTP 200, unexpected response: a line longer than 64 bytes; items 1; fed true, finish false
+a bearer token: sum 1, stopped false; items 1; fed true, finish true; sent: authorization true, query []
+~credentials:false: sum 1, stopped false; items 1; fed true, finish true; sent: authorization false, query []
+an API key: sum 1, stopped false; items 1; fed true, finish true; sent: authorization false, query [key=k]
+a token over plain http: error: Invalid_argument: Gcloud_async: credentials would go to stream.invalid over plain http (use an anonymous client, or ~allow_http:true); items none; fed false, finish false; sent: nothing
+~timeout:1., 0.6 s between events: sum 6, stopped false; items 1 2 3; fed true, finish true
+~timeout:0.3, stalled: error: transport error; items 1; fed true, finish false
+stopped: stopped, the connection closed: true
+stopped, on_item waiting: stopped, the connection closed: true
 == credentials in logs and errors
 a token, 200: 2 events, the secret in: logs false, the error false
 a token, 401: 3 events, the secret in: logs false, the error false

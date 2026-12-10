@@ -144,6 +144,39 @@ module type RUNNER = sig
 
   val bound_poll : client -> ('a -> 'b option) -> 'a Gcloud_runtime.op -> 'b io
   (** Through the runner's [bound]. *)
+
+  val stream_with :
+    ?timeout:float ->
+    ?credentials:bool ->
+    ?on_item:('i -> unit io) ->
+    ?whole:('a -> 'r) ->
+    client ->
+    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+    'a Gcloud_runtime.op ->
+    'r io
+  (** The runner's [stream_with]. *)
+
+  val bound_stream_with :
+    ?on_item:('i -> unit io) ->
+    client ->
+    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+    'a Gcloud_runtime.op ->
+    'r io
+  (** Through the runner's [bound]. *)
+
+  val stop_stream :
+    waiting:bool ->
+    client ->
+    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+    'a Gcloud_runtime.op ->
+    string io
+  (** A [stream_with] stopped the runner's way once its first item has
+      come: Lwt cancels its promise, Eio its fiber, Async raises from
+      [on_item]; with [waiting], while [on_item] waits for that first item
+      (at most 10 s), else while the stream waits for the next. ["stopped"]
+      if it ended so, else what happened. Bounded: 10 s. *)
+
+  val sleep : float -> unit io
 end
 
 module F = Fake_api
@@ -1635,6 +1668,301 @@ module Make (R : RUNNER) = struct
     F.set_streaming server (fun _ -> None);
     R.return ()
 
+  (* stream_with: openapi-gen's decoders on gcloud's requests, with bodies
+     written in pieces (an item given before the rest is sent, chunks cut
+     within events), a failing status, a body broken off, the size cap,
+     credentials, retries before the body, the idle timeout, and a stream
+     stopped the runner's way, the server telling whether the connection
+     was closed. Each case shows the items given to on_item, the result or
+     the error, whether the decoder was fed and whether its finish was
+     called. Bounded: each wait for the server 5 s at most. *)
+  let streams server =
+    pr "== stream_with";
+    let base_url = F.base_url server in
+    let client = R.client_with ~base_url G.Anonymous in
+    let retrying = R.client_with ~retries:true ~base_url G.Anonymous in
+    let n_codec =
+      Jsont.Object.map Fun.id
+      |> Jsont.Object.mem "n" Jsont.int ~enc:Fun.id
+      |> Jsont.Object.finish
+    in
+    let op =
+      G.make ~meth:`GET ~path:"/v1/stream" ~response:(G.Json n_codec) ()
+    in
+    let event n = Printf.sprintf "data: {\"n\":%d}\n\n" n in
+    let sse = [ ("Content-Type", "text/event-stream") ] in
+    let serve ?(headers = sse) parts =
+      F.set_streaming server (fun _ -> Some (200, headers, parts))
+    in
+    let error_kind = function
+      | G.Error (G.Other (Openapi_runner.Transport _)) -> "transport error"
+      | G.Error e -> Format.asprintf "%a" G.pp_error e
+      | Invalid_argument m -> "Invalid_argument: " ^ m
+      | Failure m -> "Failure " ^ m
+      | e -> Printexc.to_string e
+    in
+    (* The decoder made by [d], noting whether it was fed and whether its
+       finish was called. *)
+    let fed = ref false and finished = ref false in
+    let traced d () =
+      let (s : _ Openapi_runner.Stream.t) = d () in
+      {
+        s with
+        feed =
+          (fun c ->
+            fed := true;
+            s.feed c);
+        finish =
+          (fun () ->
+            finished := true;
+            s.finish ());
+      }
+    in
+    let summed d =
+      traced (fun () -> Openapi_runner.Stream.fold ( + ) 0 (d ()))
+    in
+    let sse_json ?max_size () =
+      Openapi_runner.Stream.sse_json ?max_size ~stop:"[DONE]" n_codec
+    in
+    let lines ?max_size () =
+      Openapi_runner.Stream.json_lines ?max_size n_codec
+    in
+    let rec until n f =
+      if f () || n = 0 then R.return (f ())
+      else
+        let* () = R.sleep 0.01 in
+        until (n - 1) f
+    in
+    let case name ?(after = fun () -> "") show f =
+      fed := false;
+      finished := false;
+      let seen = ref [] in
+      let on_item n =
+        seen := n :: !seen;
+        R.return ()
+      in
+      let* r =
+        R.catch
+          (fun () -> R.bind (f on_item) (fun v -> R.return (Ok v)))
+          (fun e -> R.return (Error e))
+      in
+      let items =
+        if !seen = [] then "none"
+        else String.concat " " (List.rev_map string_of_int !seen)
+      in
+      pr "%s: %s; items %s; fed %b, finish %b%s" name
+        (match r with Ok v -> show v | Error e -> "error: " ^ error_kind e)
+        items !fed !finished (after ());
+      F.clear server;
+      F.set_streaming server (fun _ -> None);
+      R.return ()
+    in
+    let sum (s, stopped) = Printf.sprintf "sum %d, stopped %b" s stopped in
+    let sum_lines (s, ()) = Printf.sprintf "sum %d" s in
+    (* The first event given before the server sends the rest (it waits
+       at a gate that on_item opens); the rest cut within an event, a CRLF
+       across two chunks; [DONE], then an event never given. *)
+    let g = F.gate () in
+    serve
+      [
+        F.Data (event 1 ^ "event: two\nda");
+        F.Wait g;
+        F.Data "ta: {\"n\":2}\r";
+        F.Data "\n\r\n";
+        F.Data "data: [DONE]\n\n";
+        F.Data (event 100);
+      ];
+    let early = ref false in
+    let* () =
+      case "server-sent events" sum (fun on_item ->
+          R.stream_with client (summed sse_json) op ~on_item:(fun n ->
+              if n = 1 then (
+                early := not (F.passed g);
+                F.open_gate g);
+              on_item n))
+    in
+    pr "  the first item before the rest was sent: %b" !early;
+    serve
+      ~headers:[ ("Content-Type", "application/jsonl") ]
+      [ F.Data "{\"n\":1}\r\n\n{\"n\""; F.Data ":2}\n{\"n\":3}" ];
+    let* () =
+      case "JSON Lines, the last without a newline" sum_lines (fun on_item ->
+          R.stream_with ~on_item client (summed lines) op)
+    in
+    F.set_handler server (fun _ -> F.json {|{"n":42}|});
+    let* () =
+      case "~whole, a JSON answer" sum (fun on_item ->
+          R.stream_with ~on_item
+            ~whole:(fun n -> (n, false))
+            client (summed sse_json) op)
+    in
+    serve [ F.Data (event 1 ^ event 2) ];
+    let* () =
+      case "~whole, events" sum (fun on_item ->
+          R.stream_with ~on_item
+            ~whole:(fun n -> (n, false))
+            client (summed sse_json) op)
+    in
+    serve [ F.Data (event 1 ^ event 2) ];
+    let* () =
+      case "bound" sum (fun on_item ->
+          R.bound_stream_with ~on_item client (summed sse_json) op)
+    in
+    (* Raising from on_item: the body closed, the exception given. *)
+    let closed = F.gate () in
+    serve [ F.Data (event 1); F.Until_closed closed; F.Data (event 2) ];
+    let* () =
+      case "on_item raising" sum (fun _ ->
+          R.stream_with client (summed sse_json) op ~on_item:(fun _ ->
+              failwith "on_item"))
+    in
+    let* closed = until 500 (fun () -> F.opened closed) in
+    pr "  the connection closed: %b" closed;
+    F.set_handler server (fun _ ->
+        F.json ~status:403
+          {|{"error":{"code":403,"message":"denied","status":"PERMISSION_DENIED"}}|});
+    let* () =
+      case "a 403" sum (fun on_item ->
+          R.stream_with ~on_item client (summed sse_json) op)
+    in
+    (* Broken off within the second event: not retried, finish not called. *)
+    serve [ F.Data (event 1); F.Data "data: {\"n\":2"; F.Cut ];
+    let* () =
+      case "a body broken off"
+        ~after:(fun () ->
+          Printf.sprintf "; requests %d" (List.length (F.requests server)))
+        sum
+        (fun on_item -> R.stream_with ~on_item retrying (summed sse_json) op)
+    in
+    (* A 503 before the body: retried. *)
+    let attempts = counter () in
+    F.set_handler server (fun _ ->
+        F.json ~status:503
+          {|{"error":{"code":503,"message":"later","status":"UNAVAILABLE"}}|});
+    F.set_streaming server (fun _ ->
+        if next attempts = 0 then None
+        else Some (200, sse, [ F.Data (event 1 ^ event 2) ]));
+    let* () =
+      case "a 503, then the stream"
+        ~after:(fun () ->
+          Printf.sprintf "; requests %d" (List.length (F.requests server)))
+        sum
+        (fun on_item -> R.stream_with ~on_item retrying (summed sse_json) op)
+    in
+    serve [ F.Data "data: {\"n\":\"one\"}\n\n" ];
+    let* () =
+      case "an event that does not decode" sum (fun on_item ->
+          R.stream_with ~on_item client (summed sse_json) op)
+    in
+    (* Over the cap: the rest sent once the first item has come. *)
+    let then_open g on_item n =
+      F.open_gate g;
+      on_item n
+    in
+    let g = F.gate () in
+    serve
+      [ F.Data (event 1); F.Wait g; F.Data ("data: " ^ String.make 100 'x') ];
+    let* () =
+      case "an event over max_size (64)" sum (fun on_item ->
+          R.stream_with ~on_item:(then_open g on_item) client
+            (summed (sse_json ~max_size:64))
+            op)
+    in
+    let g = F.gate () in
+    serve
+      ~headers:[ ("Content-Type", "application/jsonl") ]
+      [ F.Data "{\"n\":1}\n"; F.Wait g; F.Data (String.make 100 ' ') ];
+    let* () =
+      case "a line over max_size (64)" sum_lines (fun on_item ->
+          R.stream_with ~on_item:(then_open g on_item) client
+            (summed (lines ~max_size:64))
+            op)
+    in
+    (* The client's credentials, or none; an API key. *)
+    let bearer = R.client_with ~base_url (G.Bearer "tok") in
+    let sent () =
+      String.concat ", "
+        (List.map
+           (fun (r : F.request) ->
+             let q = List.sort compare (query_of r.target) in
+             Printf.sprintf "authorization %b, query [%s]"
+               (List.mem_assoc "authorization" r.headers)
+               (String.concat "&" (List.map (fun (k, v) -> k ^ "=" ^ v) q)))
+           (F.requests server))
+    in
+    let after () =
+      "; sent: " ^ if F.requests server = [] then "nothing" else sent ()
+    in
+    serve [ F.Data (event 1) ];
+    let* () =
+      case "a bearer token" ~after sum (fun on_item ->
+          R.stream_with ~on_item bearer (summed sse_json) op)
+    in
+    serve [ F.Data (event 1) ];
+    let* () =
+      case "~credentials:false" ~after sum (fun on_item ->
+          R.stream_with ~credentials:false ~on_item bearer (summed sse_json) op)
+    in
+    serve [ F.Data (event 1) ];
+    let* () =
+      case "an API key" ~after sum (fun on_item ->
+          R.stream_with ~on_item
+            (R.client_with ~base_url (G.Api_key "k"))
+            (summed sse_json) op)
+    in
+    let* () =
+      case "a token over plain http" ~after sum (fun on_item ->
+          R.stream_with ~on_item
+            (R.client_with ~base_url:"http://stream.invalid" (G.Bearer "t"))
+            (summed sse_json) op)
+    in
+    (* The timeout bounds each wait, not the whole stream: three events
+       over 1.2 s with a timeout of 1 s, then a stream stalled for longer
+       than 0.3 s. *)
+    let g1 = F.gate () and g2 = F.gate () in
+    serve
+      [
+        F.Data (event 1);
+        F.Wait g1;
+        F.Data (event 2);
+        F.Wait g2;
+        F.Data (event 3);
+      ];
+    let* () =
+      case "~timeout:1., 0.6 s between events" sum (fun on_item ->
+          R.stream_with ~timeout:1. client (summed sse_json) op
+            ~on_item:(fun n ->
+              let* () = on_item n in
+              let* () = R.sleep 0.6 in
+              (match n with
+              | 1 -> F.open_gate g1
+              | 2 -> F.open_gate g2
+              | _ -> ());
+              R.return ()))
+    in
+    let stalled = F.gate () in
+    serve [ F.Data (event 1); F.Wait stalled; F.Data (event 2) ];
+    let* () =
+      case "~timeout:0.3, stalled" sum (fun on_item ->
+          R.stream_with ~timeout:0.3 ~on_item client (summed sse_json) op)
+    in
+    F.open_gate stalled;
+    (* Stopped the runner's way once the first item has come. *)
+    let stop ~waiting =
+      let closed = F.gate () in
+      serve [ F.Data (event 1); F.Until_closed closed; F.Data (event 2) ];
+      let* s = R.stop_stream ~waiting client (summed sse_json) op in
+      let* closed = until 500 (fun () -> F.opened closed) in
+      pr "stopped%s: %s, the connection closed: %b"
+        (if waiting then ", on_item waiting" else "")
+        s closed;
+      F.clear server;
+      F.set_streaming server (fun _ -> None);
+      R.return ()
+    in
+    let* () = stop ~waiting:false in
+    stop ~waiting:true
+
   let main server =
     let client = R.client ~base_url:(F.base_url server) in
     let* () = projects () in
@@ -1643,6 +1971,7 @@ module Make (R : RUNNER) = struct
     let* () = api_versions server client in
     let* () = client_headers server in
     let* () = response_body server in
+    let* () = streams server in
     let* () = secrets server in
     let* () = plain_http server in
     let* () = pages server client in

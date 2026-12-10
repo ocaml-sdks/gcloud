@@ -82,6 +82,36 @@ module S = Scenarios.Make (struct
       op
 
   let bound_poll c ready op = (Gcloud_lwt.bound c).poll ready op
+
+  let stream_with ?timeout ?credentials ?on_item ?whole c make op =
+    Gcloud_lwt.stream_with ?timeout ?credentials ?on_item ?whole c make op
+
+  let bound_stream_with ?on_item c make op =
+    (Gcloud_lwt.bound c).stream_with ?on_item make op
+
+  (* Lwt.cancel on the stream's promise; on_item waiting on a promise that
+     only a cancellation ends. *)
+  let stop_stream ~waiting c make op =
+    let first, got_first = Lwt.wait () in
+    let p =
+      Gcloud_lwt.stream_with c make op ~on_item:(fun _ ->
+          if Lwt.is_sleeping first then Lwt.wakeup_later got_first ();
+          if waiting then fst (Lwt.task ()) else Lwt.return ())
+    in
+    Lwt.pick
+      [
+        Lwt.bind first (fun () ->
+            Lwt.bind (Lwt.pause ()) (fun () ->
+                Lwt.cancel p;
+                Lwt.catch
+                  (fun () -> Lwt.map (fun _ -> "not stopped") p)
+                  (function
+                    | Lwt.Canceled -> Lwt.return "stopped"
+                    | e -> Lwt.return (Printexc.to_string e))));
+        Lwt.map (fun () -> "still running after 10 s") (Lwt_unix.sleep 10.);
+      ]
+
+  let sleep = Lwt_unix.sleep
 end)
 
 (* Cancelling the promise of a wait stops the polling: while a poll is in

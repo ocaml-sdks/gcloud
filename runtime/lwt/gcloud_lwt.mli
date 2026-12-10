@@ -244,8 +244,10 @@ val with_response_body :
 (** [with_response_body client op f]: the request of [op], as {!val-run} sends
     it, and [f status headers read] once a 2xx response's status and
     headers have arrived, [read ()] giving the body's next bytes as they
-    come ([None] at the end): for bodies read incrementally, such as
-    server-sent events. One attempt (a 401 renews a provider's token
+    come ([None] at the end): for code that reads a body on demand and
+    retries on its own ({!val-stream_with} decodes a streamed answer, such
+    as server-sent events, with {!val-run}'s retries). One attempt (a 401
+    renews a provider's token
     first); another status fails with {!Gcloud_runtime.Error} before
     [f]; [timeout] (default: the client's) bounds the wait for the
     headers, then each wait for body bytes. The transfer is closed when
@@ -362,6 +364,58 @@ val poll :
     [poll] is for the other things to wait for, such as a resource that
     reaches a state, or a job of an API without operations. *)
 
+(** {1 Streamed responses} *)
+
+val stream_with :
+  ?timeout:float ->
+  ?retry:Openapi_runner.Retry.t ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
+  ?on_item:('i -> unit Lwt.t) ->
+  ?whole:('a -> 'r) ->
+  Client.t ->
+  (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+  'a Gcloud_runtime.op ->
+  'r Lwt.t
+(** [stream_with client decoder op] sends [op], as {!val-run} sends it,
+    and reads its response as it comes, such as server-sent events or JSON
+    Lines. [decoder ()] makes a decoder ({!Openapi_runner.Stream}: its
+    [sse], [sse_json] and [json_lines], or one of the caller's), which
+    cuts the body into items, each given to [on_item] as it comes, and
+    [stream_with] gives the decoder's result once the body has ended. This
+    is openapi-gen's [stream_with] ({!Openapi_lwt.CALLS.stream_with}) on
+    {!val-run}'s requests: the function for a streamed answer.
+    {!with_response_body} gives the raw body instead, for code that reads
+    it on demand and retries on its own (the Vertex AI layer's streams).
+
+    - With [whole], a response that is not [text/event-stream] (such as an
+      answer asked for without streaming) is decoded at once as [op]
+      describes, and its result is [whole] of that; no item is given.
+    - A response that is not a 2xx fails as {!val-run}'s do, whatever its
+      content type, and the decoder sees nothing of it.
+    - Retries apply only until the response's status and headers arrive,
+      so that no item is given twice. Once the body has started, a failure
+      fails [stream_with], is not retried, and closes the body: a body that
+      breaks off is a transport error, not an end, and the decoder's
+      [finish] is not called. The decoder gets the next piece of the body
+      once [on_item] has returned for the items before it.
+    - To stop early, such as when a reader no longer wants the rest of an
+      answer, raise from [on_item]: the body is closed, and [stream_with]
+      fails with that exception. Cancelling the promise closes it too,
+      also while [on_item] waits.
+    - [timeout] (default: the client's) applies to inactivity: the stream
+      may last as long as it keeps moving.
+    - Failures are {!Gcloud_runtime.Error}, as {!val-run}'s; a decoder's
+      ([Openapi_runner.Error], such as an event that does not decode or is
+      longer than its [max_size]) too, as [Other (Unexpected _)] with
+      status 200. Other exceptions of [on_item] and of the decoder pass as
+      they are.
+    - The other options are {!val-run}'s. *)
+
 (** {1 Bound clients} *)
 
 type bound = {
@@ -438,6 +492,22 @@ type bound = {
     'a Gcloud_runtime.op ->
     'b Lwt.t;
       (** {!val-poll} *)
+  stream_with :
+    'a 'i 'r.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    ?on_item:('i -> unit Lwt.t) ->
+    ?whole:('a -> 'r) ->
+    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+    'a Gcloud_runtime.op ->
+    'r Lwt.t;
+      (** {!val-stream_with} *)
 }
 (** The functions above bound to a client, with the field names of
     openapi-gen's runners ([Openapi_lwt.S.bound]): [let g = bound client in
@@ -448,7 +518,7 @@ type bound = {
 
 val bound : Client.t -> bound
 (** [bound client] is {!val-run}, {!val-fold_pages}, {!val-all},
-    {!val-items} and {!val-poll}, bound to [client]. *)
+    {!val-items}, {!val-poll} and {!val-stream_with}, bound to [client]. *)
 
 (** {1 Long-running operations} *)
 

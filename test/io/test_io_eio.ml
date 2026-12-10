@@ -86,6 +86,35 @@ let () =
             ready op
 
         let bound_poll c ready op = (Gcloud_eio.bound c).poll ready op
+
+        let stream_with ?timeout ?credentials ?on_item ?whole c make op =
+          Gcloud_eio.stream_with ?timeout ?credentials ?on_item ?whole c make op
+
+        let bound_stream_with ?on_item c make op =
+          (Gcloud_eio.bound c).stream_with ?on_item make op
+
+        (* The stream's fiber cancelled (Fiber.first) once its first item
+           has come; on_item sleeping 10 s. *)
+        let stop_stream ~waiting c make op =
+          let first, got_first = Eio.Promise.create () in
+          match
+            Eio.Fiber.first
+              (fun () ->
+                ignore
+                  (Gcloud_eio.stream_with c make op ~on_item:(fun _ ->
+                       if not (Eio.Promise.is_resolved first) then
+                         Eio.Promise.resolve got_first ();
+                       if waiting then Eio.Time.sleep (Eio.Stdenv.clock env) 10.));
+                `Ended)
+              (fun () ->
+                Eio.Promise.await first;
+                `Stopped)
+          with
+          | `Stopped -> "stopped"
+          | `Ended -> "not stopped"
+          | exception e -> Printexc.to_string e
+
+        let sleep d = Eio.Time.sleep (Eio.Stdenv.clock env) d
       end) in
       S.main server;
       (* Cancelling the fiber of a wait stops the polling: while a poll is

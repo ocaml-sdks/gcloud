@@ -203,6 +203,19 @@ let poll ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
             ?on_response ?on_retry ?credentials ?deadline ?min_timeout ?backoff
             ?first client.runner ready op)
 
+(* openapi-gen's stream_with, on the request that [run] sends; its errors
+   and the decoder's as [run]'s. *)
+let stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
+    ?on_response ?on_retry ?credentials ?on_item ?whole (client : Client.t) make
+    op =
+  match prepare ?credentials client op with
+  | exception e -> Lwt.fail e
+  | op ->
+      runner_errors (fun () ->
+          R.stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
+            ?on_response ?on_retry ?credentials ?on_item ?whole client.runner
+            make op)
+
 let lowercase = List.map (fun (k, v) -> (String.lowercase_ascii k, v))
 
 (* The runner's download: one attempt (a 401 renews a provider's token),
@@ -362,6 +375,21 @@ type bound = {
     ('a -> 'b option) ->
     'a Gcloud_runtime.op ->
     'b Lwt.t;
+  stream_with :
+    'a 'i 'r.
+    ?timeout:float ->
+    ?retry:Openapi_runner.Retry.t ->
+    ?idempotent:bool ->
+    ?follow_redirects:bool ->
+    ?headers:(string * string) list ->
+    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+    ?credentials:bool ->
+    ?on_item:('i -> unit Lwt.t) ->
+    ?whole:('a -> 'r) ->
+    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
+    'a Gcloud_runtime.op ->
+    'r Lwt.t;
 }
 
 let bound client =
@@ -391,7 +419,12 @@ let bound client =
       ?on_retry ?credentials ?deadline ?min_timeout ?backoff ?first client ready
       op
   in
-  { client; run; fold_pages; all; items; poll }
+  let stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
+      ?on_response ?on_retry ?credentials ?on_item ?whole make op =
+    stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
+      ?on_response ?on_retry ?credentials ?on_item ?whole client make op
+  in
+  { client; run; fold_pages; all; items; poll; stream_with }
 
 module Operation = struct
   let poll = H.poll

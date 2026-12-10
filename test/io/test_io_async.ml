@@ -89,6 +89,29 @@ module S = Scenarios.Make (struct
       ready op
 
   let bound_poll c ready op = (Gcloud_async.bound c).poll ready op
+
+  let stream_with ?timeout ?credentials ?on_item ?whole c make op =
+    Gcloud_async.stream_with ?timeout ?credentials ?on_item ?whole c make op
+
+  let bound_stream_with ?on_item c make op =
+    (Gcloud_async.bound c).stream_with ?on_item make op
+
+  (* No cancellation: on_item raises, at once or after 0.1 s. *)
+  let stop_stream ~waiting c make op =
+    Deferred.map
+      (Monitor.try_with ~extract_exn:true (fun () ->
+           Gcloud_async.stream_with c make op ~on_item:(fun _ ->
+               if waiting then
+                 Deferred.map
+                   (Async_unix.after (Core.Time_float.Span.of_sec 0.1))
+                   ~f:(fun () -> raise Exit)
+               else raise Exit)))
+      ~f:(function
+        | Error Exit -> "stopped"
+        | Ok _ -> "not stopped"
+        | Error e -> Printexc.to_string e)
+
+  let sleep d = Async_unix.after (Core.Time_float.Span.of_sec d)
 end)
 
 (* A page failing: the reader sees the items before it, then the end. *)

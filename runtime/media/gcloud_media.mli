@@ -259,9 +259,13 @@ module type S = sig
       again. On a transport error, a timeout or a retryable status (408,
       429, 5xx: {!Gcloud_runtime.classify}), it waits (backoff, or the
       server's delay: [Retry-After], [RetryInfo]; with the client's retry
-      policy), asks the server what it has, and goes on from there;
-      the count of attempts restarts when the server makes progress. A
-      final response lost on the way is found by that query. [progress]
+      policy, {!Openapi_runner.Retry_loop}), asks the server what it has,
+      and goes on from there; the count of attempts restarts when the
+      server makes progress, and so does the policy's [max_elapsed], which
+      bounds the retries of a chunk (a retry is made only if its delay
+      ends within [max_elapsed] of the chunk's first attempt since the
+      last progress). A final response lost on the way is found by that
+      query. [progress]
       is called with the committed offset after each chunk. With
       [offset = 0], the CRC32C of the data is checked against the [crc32c]
       member of the response, if it has one. An expired or unknown session
@@ -299,7 +303,8 @@ module type S = sig
       the end. A transfer that breaks off (or a retryable status) is
       resumed from the next byte with a [Range] request, pinned as the
       download says (Storage: the generation), after [retry]'s delays
-      (default: the client's policy; attempts restart with progress); a
+      (default: the client's policy; attempts restart with progress; its
+      [max_elapsed] is not applied); a
       body shorter than its announced length counts as broken off, and a
       response ending before the end asked for or announced (a 206
       shorter than the range) is followed by a request for the rest. Fails

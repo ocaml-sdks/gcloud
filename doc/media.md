@@ -42,7 +42,9 @@ let upload_file client ~bucket ~name ~path =
 ```
 
 A resumable session recovers from failures from what the server has
-committed, and can be resumed by another process from its URI
+committed, with the client's retry policy (whose `max_elapsed` bounds
+the retries of each chunk, counted again once the server makes
+progress), and can be resumed by another process from its URI
 (`Gcloud_media.session_uri`, as secret as a token: it authorises the
 upload by itself):
 
@@ -72,8 +74,9 @@ let finish client ~bucket ~name ~length ~uri data =
 
 Downloads stream (an Lwt stream, an Eio flow, an Async pipe), take
 ranges, and resume after a broken transfer from the next byte (on the same
-generation for Storage). The CRC32C is checked when the server reports one
-and the whole object is read.
+generation for Storage), with the client's retry policy or `?retry`, whose
+`max_elapsed` they do not apply. The CRC32C is checked when the server
+reports one and the whole object is read.
 
 <!-- example: media.ml download -->
 ```ocaml

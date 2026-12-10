@@ -80,6 +80,8 @@ answers server-sent events with `alt=sse`, reads it with the runners'
   batch prediction, caches, files, endpoints, Imagen and Veo. 403
   "eligible paid billing account" refusals are not retried
   ([Errors](services/vertexai.md#errors-and-retries)).
+- **Media downloads**: their retries do not apply the policy's
+  `max_elapsed` (a resumable upload's apply it to each chunk).
 - **Async** live: through the service layers (all eight were checked
   live with Async, as with Lwt and Eio); the generated APIs' own live
   checks (`live_api`, Compute, media) ran with Lwt and Eio only.

@@ -398,6 +398,16 @@ module Make (R : RUNNER) = struct
   let ( let* ) = R.bind
   let return = R.return
 
+  module Loop = Openapi_runner.Retry_loop (struct
+    type 'a t = 'a R.io
+
+    let return = R.return
+    let bind = R.bind
+    let map f x = R.bind x (fun v -> R.return (f v))
+    let fail = R.fail
+    let catch = R.catch
+  end)
+
   (* A failure worth retrying (the protocols' requests are idempotent): no
      response, or what the API's rules retry (G.failure_verdict: 408, 429,
      5xx, a rate limit's 403). *)
@@ -716,7 +726,21 @@ module Make (R : RUNNER) = struct
         Option.iter (fun f -> f n) progress;
         return ()
     in
-    let rec loop attempt =
+    (* The failure an attempt asks to retry, with the server's delay if
+       any; every other failure is final. *)
+    let retried = ref None in
+    let again e delay =
+      retried := Some (e, delay);
+      R.fail e
+    in
+    let classify e : C.Retry.verdict =
+      match !retried with
+      | Some (e', delay) when e' == e -> Retry { delay; safe = true }
+      | _ -> Fail
+    in
+    (* The chunk from [base]: [Some] the method's response, [None] once
+       the server has made progress. *)
+    let send_chunk () =
       (* One byte ahead: a chunk is the last one when nothing follows. *)
       let* () = fill (chunk_size + 1) in
       let len = held () in
@@ -762,7 +786,9 @@ module Make (R : RUNNER) = struct
               Option.iter
                 (fun f -> f (Int64.add !base (Int64.of_int n)))
                 progress;
-              finish s.upload ~computed:(if final then !crc else None) r
+              R.bind
+                (finish s.upload ~computed:(if final then !crc else None) r)
+                (fun v -> return (Some v))
           | 308 -> (
               match committed r with
               | None ->
@@ -772,10 +798,10 @@ module Make (R : RUNNER) = struct
                        ^ Option.value ~default:"" (header r.headers "range")))
               | Some c ->
                   let* () = advance c in
-                  if !base > before then loop 1
+                  if !base > before then return None
                   else
                     (* Nothing committed: as a failed attempt. *)
-                    retry attempt (unexpected ~status:308 "no progress") None)
+                    again (unexpected ~status:308 "no progress") None)
           | st -> (
               (* The server's delay: Retry-After, else RetryInfo. *)
               match
@@ -783,28 +809,40 @@ module Make (R : RUNNER) = struct
                   r.body
               with
               | Retry { delay; _ } | Rate_limit { delay; _ } ->
-                  retry attempt (http_error r) delay
+                  again (http_error r) delay
               | Fail -> R.fail (http_error r)))
-      | Error e when retryable e -> retry attempt e None
+      | Error e when retryable e -> again e None
       | Error e -> R.fail e
-    and retry attempt error retry_after =
-      match C.Retry.delay policy ~attempt ~retry_after with
-      | None -> R.fail error
-      | Some d -> (
-          let* () = R.sleep client d in
-          let before = !base in
-          let* p = try_ (fun () -> raw_status client s) in
-          match p with
-          | Ok (Committed c) ->
-              let* () = advance c in
-              loop (if !base > before then 1 else attempt + 1)
-          | Ok (Done r) ->
-              (* The final response was lost. *)
-              finish s.upload ~computed:(if !eof then !crc else None) r
-          | Error e when retryable e -> retry (attempt + 1) e None
-          | Error e -> R.fail e)
     in
-    loop 1
+    (* The attempts at the chunk from [base], with the client's policy,
+       until the server makes progress: then its count of attempts and its
+       max_elapsed start again. After a failure, the server is asked what
+       it has before the chunk is sent again; a final response lost on
+       the way is found there. *)
+    let rec chunks () =
+      let* r =
+        Loop.run ~classify ~retry:policy ~sleep:(R.sleep client)
+          ~now:(fun () -> R.now client)
+          (fun ~attempt ~time_left:_ ->
+            retried := None;
+            if attempt = 1 then send_chunk ()
+            else
+              let before = !base in
+              let* p = try_ (fun () -> raw_status client s) in
+              match p with
+              | Ok (Committed c) ->
+                  let* () = advance c in
+                  if !base > before then return None else send_chunk ()
+              | Ok (Done r) ->
+                  R.bind
+                    (finish s.upload ~computed:(if !eof then !crc else None) r)
+                    (fun v -> return (Some v))
+              | Error e when retryable e -> again e None
+              | Error e -> R.fail e)
+      in
+      match r with Some v -> return v | None -> chunks ()
+    in
+    chunks ()
 
   let resume ?chunk_size ?progress client s from =
     let* p = raw_status client s in
@@ -978,6 +1016,10 @@ module Make (R : RUNNER) = struct
       | Some _, _ | None, Some { size = Some _; _ } -> true
       | None, _ -> false
     in
+    (* Retried here rather than by Retry_loop: a failure after progress
+       waits a first attempt's delay, then counts as the second, a count
+       that Retry_loop.run cannot start again; the policy's max_elapsed
+       is not applied. *)
     let rec attempt n =
       let before = !pos in
       let headers = ref [] in

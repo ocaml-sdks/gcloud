@@ -110,6 +110,18 @@ Failures are `Gcloud_runtime.Error`. A CRC mismatch is
     offset;
   - the attempt count restarts whenever the offset moves.
 
+  The attempts at a chunk are an `Openapi_runner.Retry_loop.run` (since
+  openapi-gen `9c248f6`): attempt 1 sends the chunk, a later one asks
+  the server first; progress ends the run and starts another, so that
+  the count and the policy's `max_elapsed` start again. Only the
+  failures the attempt marks are retried (with the server's delay, as
+  `Retry { safe = true }`, so that `Retry.decide` gives what
+  `Retry.delay` did); the data's reads, `advance` and `finish` fail as
+  they did. Downloads keep their own loop: a failure after progress
+  waits `delay ~attempt:1`, then counts as attempt 2, which `run`'s
+  count cannot do without a first attempt that only raises the failure
+  again; they do not apply `max_elapsed`.
+
   Go and Python resend the same chunk instead. Both are documented ("you
   should either resend the interrupted chunk in its entirety or resume
   the interrupted upload from where it left off"). The query also finds a

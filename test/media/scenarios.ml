@@ -782,6 +782,139 @@ module Memory_retry = struct
   end)
 end
 
+(* A resumable upload whose requests a script answers, on a clock that
+   only the sleeps advance: the policy's max_elapsed. *)
+module Memory_elapsed = struct
+  type answer =
+    | Unavailable  (** 503, Retry-After: 0.4, the bytes dropped. *)
+    | Unavailable_kept  (** 503, Retry-After: 0.4, the bytes kept. *)
+    | Report
+        (** What the server has: 308 with its Range, or 200 once it has
+            the total that a chunk announced. *)
+
+  let script = ref []
+  let received = ref 0
+  let total = ref None
+  let requests = ref 0
+  let clock = ref 0.
+  let slept = ref []
+
+  include Gcloud_media.Make (struct
+    type 'a io = 'a
+    type client = unit
+
+    let return x = x
+    let bind x f = f x
+    let fail = raise
+    let catch f h = try f () with e -> h e
+    let run ?timeout:_ ?retry:_ ?idempotent:_ () _ = failwith "run"
+
+    let sleep () d =
+      slept := d :: !slept;
+      clock := !clock +. d
+
+    let now () = !clock
+
+    let retry_policy () =
+      Openapi_runner.Retry.make ~max_retries:5 ~initial_delay:0.5 ~max_delay:0.5
+        ~max_elapsed:1. ()
+
+    let exchange ?timeout:_ ~credentials:_ () (op : _ Gcloud_runtime.op) =
+      incr requests;
+      let range =
+        Option.value ~default:"" (List.assoc_opt "Content-Range" op.headers)
+      in
+      let n =
+        match op.body with
+        | Some (Raw_body { data; _ }) -> String.length data
+        | _ -> 0
+      in
+      (match String.rindex_opt range '/' with
+      | Some i -> (
+          match
+            int_of_string_opt
+              (String.sub range (i + 1) (String.length range - i - 1))
+          with
+          | Some t -> total := Some t
+          | None -> ())
+      | None -> ());
+      let unavailable =
+        {
+          Gcloud_runtime.status = 503;
+          headers = [ ("Retry-After", "0.4") ];
+          body = "";
+        }
+      in
+      match !script with
+      | [] -> failwith "exchange: not scripted"
+      | a :: rest -> (
+          script := rest;
+          match a with
+          | Unavailable -> unavailable
+          | Unavailable_kept ->
+              received := !received + n;
+              unavailable
+          | Report ->
+              received := !received + n;
+              if !total = Some !received then
+                { Gcloud_runtime.status = 200; headers = []; body = "{}" }
+              else
+                {
+                  status = 308;
+                  headers =
+                    (if !received = 0 then []
+                     else
+                       [
+                         ("Range", Printf.sprintf "bytes=0-%d" (!received - 1));
+                       ]);
+                  body = "";
+                })
+
+    let protect ~finally f = Fun.protect ~finally f
+
+    let with_response_body ?timeout:_ ?on_response:_ () _ _ =
+      failwith "with_response_body"
+  end)
+end
+
+(* With max_elapsed 1 s, a retry is made only if its delay ends within 1 s
+   of the chunk's first attempt since the server last made progress. A
+   chunk's 503 asks for 0.4 s; a failed status query is retried after
+   backoff, 0.375 to 0.5 s with the policy's 0.5 s. *)
+let elapsed () =
+  pr "== a resumable upload, max_elapsed 1 s, 5 retries, 0.4 s delays";
+  let module E = Memory_elapsed in
+  let session =
+    Gcloud_media.session_of_uri
+      (Gcloud_storage_v1.Objects.insert_media ~bucket ~name:"o" ())
+      "https://storage.googleapis.com/upload/storage/v1/b/b/o?upload_id=x"
+  in
+  let data = String.make (300 * 1024) 'x' in
+  let attempt what answers =
+    E.script := answers;
+    E.received := 0;
+    E.total := None;
+    E.requests := 0;
+    E.clock := 0.;
+    E.slept := [];
+    let r =
+      match E.send ~chunk_size:(256 * 1024) () session (String data) with
+      | _ -> "done"
+      | exception e -> describe e
+    in
+    pr "  %s: %s; %d requests, slept %d times" what r !E.requests
+      (List.length !E.slept)
+  in
+  (* Retries at 0 s and 0.4 s; at 0.775 to 0.9 s, the next would end past
+     1 s. *)
+  attempt "no progress" [ Unavailable; Unavailable; Unavailable; Unavailable ];
+  (* The first chunk committed despite its 503, seen at 0.775 to 0.9 s:
+     the second chunk's retry then is made, its count started again; at
+     its status query, the server has it all (the final response
+     found). *)
+  attempt "progress after 0.775 s"
+    [ Unavailable_kept; Unavailable; Report; Unavailable_kept; Report ]
+
 let memory () =
   pr "== a download answered 503 with Retry-After: 0.25, then 200";
   (let b = Buffer.create 4 in
@@ -861,6 +994,7 @@ let memory () =
 
 let pure () =
   memory ();
+  elapsed ();
   pr "== CRC32C";
   let hex s =
     Printf.sprintf "%08lx" Gcloud_media.Crc32c.(to_int32 (string s))

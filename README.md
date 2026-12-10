@@ -26,8 +26,8 @@ the three runners and live in a test project with Lwt and Eio (the
 service layers with Async too); [Coverage](doc/coverage.md) says
 which APIs are supported and how far each was checked, the
 [limits](doc/limits.md) what was not. In short: REST, and gRPC with
-Pub/Sub's messages generated (StreamingPull; no BigQuery Storage API
-yet, whose messages are not generated; server-sent events in the
+Pub/Sub's messages generated (StreamingPull; not the BigQuery Storage
+API, whose messages are not generated; server-sent events in the
 Vertex AI layer only);
 the metadata server, workload identity federation and domain-wide
 delegation are tested offline only; no mTLS endpoints. The generator,

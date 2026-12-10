@@ -238,7 +238,8 @@ union); a transaction is retried as a whole, after `ABORTED`.
 ## Limits
 
 - **No real-time updates**: `Listen` is a bidirectional gRPC stream,
-  which this library does not have; there are no listeners or snapshots,
+  which this layer does not use (the gRPC packages, [gRPC](../grpc.md),
+  do not include Firestore's messages); there are no listeners or snapshots,
   and polling is not offered in their place.
 - Native mode only; for databases in Datastore mode, the Datastore layer
   ([datastore.md](datastore.md)).

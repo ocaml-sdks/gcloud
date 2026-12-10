@@ -135,7 +135,8 @@ Sinks, exclusions, metrics, buckets, views and `entries.copy` are in
 
 ## Limits
 
-- `entries.tail` (live streaming) is gRPC only: not here. Poll
+- `entries.tail` (live streaming) is gRPC only: not here (the gRPC
+  packages, [gRPC](../grpc.md), do not include Logging's messages). Poll
   `list_entries` with `~since` instead; entries take seconds to be
   readable (10 to 15 s in the live check).
 - `delete_log` deletes the entries received so far; entries arriving later

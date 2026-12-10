@@ -163,7 +163,8 @@ ones; `Bq.Runner` is what the instance was made from.
 ## Limits
 
 - **REST only.** The BigQuery Storage Read and Write APIs are gRPC only
-  and not here. Large results are read page by page as JSON through
+  and not here (the gRPC packages, [gRPC](../grpc.md), do not include
+  their messages). Large results are read page by page as JSON through
   `jobs.getQueryResults` or `tabledata.list`, one page at a time, where
   the Storage Read API streams them in parallel as Arrow or Avro (the
   official clients use it for large results; not measured here). Use

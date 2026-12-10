@@ -22,7 +22,7 @@ This draft builds on two existing projects:
 | 3. Runtime features | done but mTLS; server streaming: SSE in the Vertex AI layer only (3.6) (`phase3.md`, `media.md`, `generator-pass-2.md`) |
 | 4. Service layers | Storage, Pub/Sub, Secret Manager, BigQuery, Logging, Firestore (Native mode), Datastore, Vertex AI (Gemini: generation, SSE streaming, chat, functions, embeddings) done (`services-*.md`) |
 | 5. Packaging, documentation, release | prepared on branch `release-prep`, not published (`dev/RELEASE.md`); generation-first since 2026-12-05 (6.4): 19 packages, the eight API packages the layers use |
-| 6. gRPC | not started |
+| 6. gRPC | the client (`gcloud-grpc` and its Lwt, Eio and Async runners) and Pub/Sub's messages, checked live on Pub/Sub; no subscriber over `StreamingPull`, no other API's messages (`grpc.md`) |
 
 Section 6 lists the decisions to make. Four of them shape everything else: the specification source
 (6.1), how this project depends on the generator (6.2), which APIs are in scope (6.3) and packaging

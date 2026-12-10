@@ -137,7 +137,9 @@ expiry).
 
 ## Limits
 
-- **No StreamingPull** (gRPC only). Each pull is a request; an empty
+- **No StreamingPull** (gRPC only): this layer pulls over REST.
+  `StreamingPull` itself is callable with the gRPC packages
+  ([gRPC](../grpc.md)), without a subscriber loop over it. Each pull is a request; an empty
   subscription answers after about 20 s; leases, acks and nacks are
   separate requests (batched every 100 ms, 1,000 ids each). One pull in
   flight per loop: run several loops for more throughput. A pull in flight

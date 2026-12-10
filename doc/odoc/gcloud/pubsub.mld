@@ -96,7 +96,7 @@ let main client =
 {1 Limits}
 
 {ul
-{- {b No StreamingPull} (gRPC only). Each pull is a request; an empty subscription answers after about 20 s; leases, acks and nacks are separate requests (batched every 100 ms, 1,000 ids each). One pull in flight per loop: run several loops for more throughput. A pull in flight when [stop] is called is not waited for: its messages are nacked when it answers (Lwt, Async) or, cancelled with the switch (Eio), delivered again after the ack deadline.}
+{- {b No StreamingPull} (gRPC only): this layer pulls over REST. [StreamingPull] itself is callable with the gRPC packages ({{:https://github.com/ocaml-sdks/gcloud/tree/main/doc/grpc.md} gRPC}), without a subscriber loop over it. Each pull is a request; an empty subscription answers after about 20 s; leases, acks and nacks are separate requests (batched every 100 ms, 1,000 ids each). One pull in flight per loop: run several loops for more throughput. A pull in flight when [stop] is called is not waited for: its messages are nacked when it answers (Lwt, Async) or, cancelled with the switch (Eio), delivered again after the ack deadline.}
 {- Pulls in the loop take up to [pull_timeout] (90 s), whatever the client's timeout.}
 {- Flow control counts messages exactly, bytes approximately (a pull can exceed the byte limit: the API limits counts only).}
 {- Exactly-once: acks are confirmed; transient refusals are retried 3 times, then reported with the permanent ones ([Ack_failed]).}

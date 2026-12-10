@@ -1,0 +1,15 @@
+; gRPC with Eio: Gcloud_grpc.Client.Make in direct style, fibres in a
+; switch.
+
+(library
+ (name gcloud_grpc_eio)
+ (public_name gcloud-grpc-eio)
+ (libraries
+  gcloud-grpc
+  gcloud.runtime
+  gcloud.auth
+  gcloud-eio
+  eio
+  cstruct
+  bigstringaf
+  unix))

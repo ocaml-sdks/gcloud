@@ -1,0 +1,13 @@
+(library
+ (name gcloud_grpc_fake)
+ (public_name gcloud-grpc.fake)
+ (libraries
+  gcloud_grpc
+  gcloud.runtime
+  h2
+  bigstringaf
+  base64
+  tls
+  x509
+  ptime
+  unix))

@@ -1106,8 +1106,11 @@ module Make (R : RUNNER) = struct
     let* () = sleep_until at in
     if stopping () then R.return ()
     else
-      let since = !last_seq + 2 in
       let* name = create_subscription ch ~deadline:10 "probe" in
+      (* Published once the subscription exists: the publisher sends one
+         message at a time, the one after [last_seq] may have gone
+         before. *)
+      let since = !last_seq + 2 in
       let r = new_sub ~since "probe" name in
       subs := !subs @ [ r ];
       pr "probe: subscription created (token #%d), from message %d"

@@ -609,10 +609,9 @@ module Make (R : RUNNER) = struct
   let is_hold seq = seq mod hold_every = 7 && seq <> over_seq
   let is_nack seq = seq mod nack_every = 3 && not (is_hold seq)
 
-  let holdable seq =
-    match Hashtbl.find_opt published seq with
-    | Some (t, _) -> t +. hold +. 30. < publish_until
-    | None -> false
+  (* From the time of sending in the message: a message often comes
+     before its [Publish] has answered. *)
+  let holdable sent = sent +. hold +. 30. < publish_until
 
   let record_ack r (m : Gcloud_pubsub.message) seq (res : P.ack_result) =
     match res with
@@ -647,7 +646,7 @@ module Make (R : RUNNER) = struct
     | None ->
         pr "%s: a message not of this run" r.label;
         R.return ()
-    | Some (seq, _) ->
+    | Some (seq, sent) ->
         let n = 1 + Option.value (Hashtbl.find_opt r.seen m.id) ~default:0 in
         Hashtbl.replace r.seen m.id n;
         let l = Option.value (Hashtbl.find_opt r.deliveries seq) ~default:[] in
@@ -667,7 +666,7 @@ module Make (R : RUNNER) = struct
             r.label seq over_hold max_extension;
           let* () = R.sleep over_hold in
           ack ())
-        else if first && is_hold seq && holdable seq then (
+        else if first && is_hold seq && holdable sent then (
           pr "%s: holding message %d for %.0f s" r.label seq hold;
           let* () = R.sleep hold in
           ack ())

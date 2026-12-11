@@ -314,13 +314,16 @@ let test_leases () =
   Fps.publish ps "last";
   run_until ~limit:100. "last acked" (fun () -> List.length (Fps.acked ps) = 51);
   let ext = extension_times ps "last" in
-  check "last: received with a 10 s stream deadline, extended to 20 at once"
+  (* The acks carried the stream's new deadline, 20 s: "last" came with
+     it, and is extended 15 s later. *)
+  check "last: received with a 20 s stream deadline, extended at 15 s"
     (match ext with
     | (t, 20) :: _ ->
-        t
-        -. List.assoc "last"
-             (List.map (fun (t, _, d, _) -> (d, t)) ps.deliveries)
-        < 0.01
+        approx
+          (t
+          -. List.assoc "last"
+               (List.map (fun (t, _, d, _) -> (d, t)) ps.deliveries))
+          15.
     | _ -> false);
   check "then every 15 s by 20 s" (List.for_all (fun (_, s) -> s = 20) ext);
   (* The next heartbeat carries the stream's new deadline: 30 s, the 99th
@@ -331,6 +334,50 @@ let test_leases () =
           r.stream_ack_deadline_seconds = 30 && r.subscription = "")
         (Fps.requests ps));
   check "stream deadline 30" ((List.hd (Fps.pulls ps)).deadline = 30);
+  stop s
+
+(* A busy stream, written to more often than every heartbeat (acks every
+   2 s): the stream's new deadline goes with the next request written, and
+   the messages received afterwards need no extension of their own. *)
+let test_busy_deadline () =
+  let ps = setup () in
+  let ch = channel () in
+  let s =
+    start ch (fun m ->
+        let* () = if m.data = "slow" then sleep 20. else Vrun.return () in
+        Vrun.return ())
+  in
+  Fps.publish ps "slow";
+  let rec publish i =
+    if i > 30 then Vrun.return ()
+    else
+      let* () = sleep 2. in
+      Fps.publish ps (string_of_int i);
+      publish (i + 1)
+  in
+  run (publish 1);
+  run_until "acked" (fun () -> List.length (Fps.acked ps) = 31);
+  let sent =
+    List.filter_map
+      (fun (t, _, (r : Gcloud_proto_pubsub.V1.StreamingPullRequest.t)) ->
+        if r.subscription = "" && r.stream_ack_deadline_seconds = 20 then Some t
+        else None)
+      (Fps.requests ps)
+  in
+  check "busy: the new deadline written with the next request"
+    (match sent with t :: _ -> t > 20. && t < 23. | [] -> false);
+  check "busy: stream deadline 20" ((List.hd (Fps.pulls ps)).deadline = 20);
+  check "busy: later messages not extended"
+    (List.for_all
+       (fun i -> extension_times ps (string_of_int i) = [])
+       (List.init 18 (fun i -> i + 13)));
+  check "busy: no heartbeat"
+    (not
+       (List.exists
+          (fun (_, _, (r : Gcloud_proto_pubsub.V1.StreamingPullRequest.t)) ->
+            r.subscription = "" && r.ack_ids = []
+            && r.modify_deadline_ack_ids = [])
+          (Fps.requests ps)));
   stop s
 
 let test_distribution () =
@@ -1231,6 +1278,7 @@ let () =
       ("goaway and loss", test_goaway_and_loss);
       ("fatal", test_fatal);
       ("heartbeat", test_heartbeat);
+      ("busy deadline", test_busy_deadline);
       ("exactly-once, acks", test_exactly_once_acks);
       ("exactly-once, batching", test_exactly_once_batching);
       ("exactly-once, lease", test_exactly_once_lease);

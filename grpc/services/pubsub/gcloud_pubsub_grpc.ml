@@ -739,7 +739,18 @@ struct
       if exactly_once t then unary t ops
       else
         match pick_stream t with
-        | Some s -> enqueue t s { ops; stream_deadline = None }
+        | Some s ->
+            (* The stream's new deadline, if it changed, goes with the
+               request (a busy stream gets no heartbeat): until it is
+               written, messages are taken as received with the shorter. *)
+            let d = current_deadline t in
+            let stream_deadline =
+              if d <> s.deadline_sent then (
+                s.deadline_sent <- min s.deadline_sent d;
+                Some d)
+              else None
+            in
+            enqueue t s { ops; stream_deadline }
         | None -> unary t ops
 
     let flush t =

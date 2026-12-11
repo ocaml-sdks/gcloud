@@ -34,7 +34,9 @@
     {!settings.streams}, rounded up). The streams share the channel's
     HTTP/2 connection. An empty request is sent on a stream after
     {!settings.heartbeat} seconds without one (as Google's clients do:
-    Pub/Sub may end a stream idle for 60 s), with the stream's new ack deadline when it has changed.
+    Pub/Sub may end a stream idle for 60 s). The stream's ack deadline,
+    when it has changed ({b leases} below), goes with the next request
+    written on it, a heartbeat or a batch of acks and extensions.
 
     {b Reopening.} A stream that ends is opened again, unless the
     subscriber is stopping: at once if it ended [OK] after it worked

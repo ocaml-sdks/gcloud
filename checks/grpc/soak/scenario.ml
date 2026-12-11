@@ -1127,7 +1127,11 @@ module Make (R : RUNNER) = struct
       and last = List.filteri (fun i _ -> i >= n - third) l in
       let m l = median (List.map (fun (_, r, _, _, _) -> float r) l) in
       let a = m first and b = m last in
-      let margin = 32. *. 1048576. in
+      (* 10 MiB over a run of 30 minutes or more: Lwt and Eio moved by
+         -1.8 to +0.6 MiB in 75 minutes, Async writes holding 24 words
+         each until the connection's end grew by 23.8 MiB; 32 MiB for
+         shorter runs, whose thirds are a few minutes apart. *)
+      let margin = (if duration >= 1800. then 10. else 32.) *. 1048576. in
       pr
         "memory: after warm-up, median rss %.1f MiB (first third) then %.1f \
          MiB (last third); margin %.0f MiB"

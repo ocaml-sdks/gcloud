@@ -245,7 +245,9 @@ fetched (times only), memory and file descriptors every minute, then a
 summary; it fails on a message not received, an exactly-once message
 acknowledged twice, rows lost or different across a resumption, a read
 or subscriber failed, an exception escaping, calls left open, memory
-growing, resources left. `scenario.ml`'s header lists its settings
+growing (the median RSS of the last third of the samples above the first
+third's by more than 10 MiB, 32 MiB in runs under 30 minutes),
+resources left. `scenario.ml`'s header lists its settings
 (`GCLOUD_SOAK_MINUTES`, `GCLOUD_SOAK_SMOKE=1` for 3 minutes on the same
 schedule, `GCLOUD_SOAK_IDLE=A-B` for minutes without publishing, the
 table, the pace). It is not run by CI nor by `live.yml` (too long): run

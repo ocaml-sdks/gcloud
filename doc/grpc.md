@@ -245,11 +245,12 @@ waits (within its deadline). Calls beyond the server's
 open, a PING follows 30 s without input; without its answer within 20 s
 the connection is taken as dead and its calls end `UNAVAILABLE`.
 `Channel.shutdown ~grace` refuses new calls, lets those open end within
-`grace` seconds, then closes the connection. Google's front ends send
-GOAWAY to a connection about an hour old (debug data `max_age`) or when
-shedding load (`load_shed`); the calls open go on to their end, a
-long stream for many minutes more, and a call checks its token when it
-starts only: a stream outlives the token it was opened with.
+`grace` seconds, then closes the connection. In runs of 75 minutes,
+Google's front ends sent GOAWAY to connections an hour old or more
+(debug data `max_age`) and when shedding load (`load_shed`); the calls
+open went on to their end, a long stream for many minutes more, and
+streams went on about 15 minutes past the expiry of the token they were
+opened with.
 
 `~on_event` (of `Channel.create`, and of each runner's `channel` and
 `default_channel`) reports what happens to the connections

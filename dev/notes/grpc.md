@@ -753,8 +753,9 @@ What Google did, the same for the three runners unless said:
   the probe subscription's stream (opened at 3,288 s with the first
   token) ran 882 s past it, the two BigQuery streams (opened at 11 s) 871
   s past it, rows still coming, until the check ended them. No call was
-  refused `UNAUTHENTICATED`. Google checks the token when a call starts,
-  not during the call.
+  refused `UNAUTHENTICATED` (the next token came before the expiry).
+  Inferred: Google checks the token when a call starts, not during it
+  (seen for about 15 minutes past the expiry).
 - **Keepalive.** One PING per runner in 75 minutes (each connection gets
   input more often than every 30 s while calls are open), acknowledged
   in 4 to 5 ms. No keepalive timeout, no failed connection attempt, no
@@ -780,7 +781,9 @@ What Google did, the same for the three runners unless said:
   fixed with `Deferred.choose` (`test_grpc_async`). After the fix, 30
   minutes of Async (one connection to Pub/Sub for the whole run, 937
   unary calls and 4 streams on it): 69.3 then 67.8 MiB, against 83 to 96
-  MiB and growing over the same minutes before it. Descriptors: constant (10 to 15).
+  MiB and growing over the same minutes before it. The check's margin of 32 MiB passed
+  the leaking run (+23.8 MiB); it is 10 MiB for runs of 30 minutes or
+  more. Descriptors: constant (10 to 15).
 - **The subscriber's stream deadline.** The 3-minute runs showed Eio's
   ordinary subscription extending 77 of its 84 messages at once on
   receipt: the stream's deadline went only with heartbeats, which a

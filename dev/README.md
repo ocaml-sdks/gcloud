@@ -191,7 +191,9 @@ vendor/AVRO_SIMPLE_VERSION)`), or put a checkout at that commit at
   `test/grpc/bigquery_storage/`: a fake Read API over the fake server,
   the reader on the virtual clock against it, the Avro decoder (`avro/`:
   rows BigQuery sent, a fixture), `runners/` with each runner over TLS;
-  `checks/grpc/bigquery/`: live, with the three runners.
+  `checks/grpc/bigquery/`: live, with the three runners;
+  `checks/grpc/soak/`: the soak check (below), Pub/Sub and BigQuery
+  Storage for 75 minutes.
 
 ## Building and testing
 
@@ -218,10 +220,49 @@ GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/subscriber/live_lwt.exe  # t
 GCLOUD_CHECK_SWEEP=1 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/subscriber/live_lwt.exe  # deletes every gcloud-ocaml-check-sub-*: a killed run's, and a concurrent run's
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/bigquery/live_lwt.exe  # the Storage Read API's reader: a dataset gcloud_ocaml_check_bqs_*, a public table read
 GCLOUD_CHECK_SWEEP=1 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/bigquery/live_lwt.exe  # deletes every gcloud_ocaml_check_bqs_* dataset
+GCLOUD_SOAK_SMOKE=1 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/soak/soak_lwt.exe  # the soak check, 3 minutes (below)
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/compute/live_lwt.exe   # and live_eio.exe
 ./_build/default/checks/auth/auth_check.exe # prints the ADC source; no token
 node _build/default/checks/js/smoke.bc.js   # js_of_ocaml, network, no credentials
 ```
+
+### The soak check
+
+`checks/grpc/soak/` (`soak_lwt.exe`, `soak_eio.exe`, `soak_async.exe`)
+runs the gRPC transport against Google for 75 minutes: on one channel
+to Pub/Sub, a topic, an ordinary and an exactly-once subscription, a
+publisher (a message every 2 s) and a streaming subscriber on each
+(messages held for minutes, one past `max_extension`, some nacked), and
+a third subscription opened just before the first access token's
+refresh, so that its stream outlives that token; on one channel to
+BigQuery Storage, a slow read of two streams of a public table
+(`samples.natality`, five columns: about 70 KB a block, a block every
+20 s), read again at the end to compare the rows. It logs, with the
+seconds since its start, the connections (GOAWAY and its debug data,
+closures and why, keepalive PINGs), the streams' ends and reopenings
+with the token they were opened with, the reader's retries, the tokens
+fetched (times only), memory and file descriptors every minute, then a
+summary; it fails on a message not received, an exactly-once message
+acknowledged twice, rows lost or different across a resumption, a read
+or subscriber failed, an exception escaping, calls left open, memory
+growing, resources left. `scenario.ml`'s header lists its settings
+(`GCLOUD_SOAK_MINUTES`, `GCLOUD_SOAK_SMOKE=1` for 3 minutes on the same
+schedule, `GCLOUD_SOAK_IDLE=A-B` for minutes without publishing, the
+table, the pace). It is not run by CI nor by `live.yml` (too long): run
+it by hand, a runner per process, each under a memory limit, e.g.
+
+```sh
+for r in lwt eio async; do
+  GCLOUD_CHECK_PROJECT=p systemd-run --user --scope -q -p MemoryMax=1G \
+    timeout 6000 ./_build/default/checks/grpc/soak/soak_$r.exe > soak-$r.log 2>&1 &
+done; wait
+```
+
+SIGINT and SIGTERM end a run early, with its cleanup; a run killed
+otherwise leaves `gcloud-ocaml-check-soak-RUNNER-*` topics and
+subscriptions, which `GCLOUD_CHECK_SWEEP=1` deletes (that runner's,
+when none of its runs is going). Its cost: a few tens of megabytes read
+from BigQuery Storage, about 2,000 Pub/Sub messages per subscription.
 
 Each package builds alone, as opam builds it: `dune build -p PACKAGE
 @install @runtest`, with its dependencies installed (CI's `opam-install`

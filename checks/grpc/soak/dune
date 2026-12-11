@@ -1,0 +1,59 @@
+; A long-running ("soak") live check of the gRPC transport against Google
+; (opt-in, not run by dune test, nor by CI), with each runner: Pub/Sub's
+; streaming subscriber and BigQuery Storage's reader for 75 minutes (3
+; with GCLOUD_SOAK_SMOKE=1), the connections, streams and tokens observed.
+; It creates a topic and subscriptions named gcloud-ocaml-check-soak-* in
+; the project GCLOUD_CHECK_PROJECT and deletes them, also on failure. See
+; checks/grpc/soak/scenario.ml.
+
+(library
+ (name soak_scenario)
+ (modules scenario)
+ (libraries
+  gcloud-services-grpc.pubsub
+  gcloud-services.pubsub
+  gcloud-services.bigquery
+  gcloud-bigquery-storage
+  gcloud-grpc
+  gcloud-proto-pubsub
+  gcloud.auth
+  gcloud.runtime
+  unix))
+
+(executable
+ (name soak_lwt)
+ (modules soak_lwt)
+ (libraries
+  soak_scenario
+  gcloud-services-grpc-lwt.pubsub
+  gcloud-bigquery-storage-lwt
+  gcloud-grpc-lwt
+  gcloud-lwt
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(executable
+ (name soak_eio)
+ (modules soak_eio)
+ (libraries
+  soak_scenario
+  gcloud-services-grpc-eio.pubsub
+  gcloud-bigquery-storage-eio
+  gcloud-grpc-eio
+  gcloud-eio
+  eio
+  eio_main))
+
+(executable
+ (name soak_async)
+ (modules soak_async)
+ (libraries
+  soak_scenario
+  gcloud-services-grpc-async.pubsub
+  gcloud-bigquery-storage-async
+  gcloud-grpc-async
+  gcloud-async
+  async_kernel
+  async_unix
+  core))

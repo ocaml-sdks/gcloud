@@ -169,7 +169,7 @@ module type S = sig
         [transport] (default: TLS with the system's CA certificates; raises
         [Invalid_argument] if they cannot be read). No connection is opened
         before the first call. [on_event]: what happens to the channel's
-        connections ({!type-event}). *)
+        connections ({!Gcloud_grpc.Client.type-event}). *)
 
     val host : t -> string
 
@@ -186,7 +186,7 @@ module type S = sig
 
     val connections : t -> Connection.t list
     (** The connections not closed yet, oldest first: the one new calls go
-        on, those going away with calls still open ({!Connection.active}),
+        on, those going away with calls still open ({!Gcloud_grpc.Connection.active}),
         an attempt in progress. *)
 
     val last_error : t -> string option

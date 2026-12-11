@@ -63,12 +63,15 @@ module Runner = struct
       raise (Failure "write: socket closed")
     else (
       List.iter (fun str -> Writer.write s.writer str) strings;
+      (* [choose] takes its handlers off the connection's [consumer_left]
+         and [close_started] once the flush is there: a [Deferred.map] of
+         them would stay until the connection ends, one per write. *)
       Deferred.bind
-        (Deferred.any
+        (Deferred.choose
            [
-             Deferred.map (Writer.flushed s.writer) ~f:(fun () -> true);
-             Deferred.map (Writer.consumer_left s.writer) ~f:(fun () -> false);
-             Deferred.map (Writer.close_started s.writer) ~f:(fun () -> false);
+             Deferred.choice (Writer.flushed s.writer) (fun () -> true);
+             Deferred.choice (Writer.consumer_left s.writer) (fun () -> false);
+             Deferred.choice (Writer.close_started s.writer) (fun () -> false);
            ])
         ~f:(fun ok ->
           if ok then Deferred.return ()

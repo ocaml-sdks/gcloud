@@ -1,0 +1,63 @@
+; Live checks of the BigQuery Storage Read API's reader
+; (gcloud-bigquery-storage) with application default credentials
+; (opt-in, not run by dune test), with each runner. They create a dataset
+; gcloud_ocaml_check_bqs_* in the project GCLOUD_CHECK_PROJECT and delete
+; it, also on failure. See checks/grpc/bigquery/scenarios.ml.
+
+(library
+ (name bqs_live_scenarios)
+ (modules scenarios)
+ (libraries
+  gcloud-bigquery-storage
+  gcloud-services.bigquery
+  gcloud-api-bigquery.v2
+  gcloud-grpc
+  gcloud.runtime
+  ptime
+  unix))
+
+(executable
+ (name live_lwt)
+ (modules live_lwt)
+ (libraries
+  bqs_live_scenarios
+  gcloud-bigquery-storage-lwt
+  gcloud-services-lwt.bigquery
+  gcloud-grpc-lwt
+  gcloud-lwt
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(executable
+ (name live_eio)
+ (modules live_eio)
+ (libraries
+  bqs_live_scenarios
+  gcloud-bigquery-storage-eio
+  gcloud-services-eio.bigquery
+  gcloud-grpc-eio
+  gcloud-eio
+  eio
+  eio_main))
+
+(executable
+ (name live_async)
+ (modules live_async)
+ (libraries
+  bqs_live_scenarios
+  gcloud-bigquery-storage-async
+  gcloud-services-async.bigquery
+  gcloud-grpc-async
+  gcloud-async
+  async_kernel
+  async_unix
+  core))
+
+; The rows BigQuery sent for a table of every type, cut into the decoder's
+; fixture (test/grpc/bigquery_storage/avro): compare DIR [IDS].
+
+(executable
+ (name compare)
+ (modules compare)
+ (libraries gcloud-services.bigquery gcloud-bigquery-storage))

@@ -17,6 +17,8 @@
 #   documents and entities; Compute Engine: create and delete
 #   gcloud-ocaml-check-* networks, firewall rules, disks and instances,
 #   roles/compute.instanceAdmin.v1, .networkAdmin and .securityAdmin;
+#   BigQuery Storage: read sessions, roles/bigquery.readSessionUser (the
+#   tables read with BigQuery's role above);
 #   Vertex AI: model calls only, roles/aiplatform.user, its billing a paid
 #   account), and the APIs enabled (IAM Credentials, STS, and those);
 # - in the repository's Actions variables: GCLOUD_LIVE_ENABLED=true,
@@ -81,4 +83,8 @@ jobs:
       - run: |
           for r in lwt eio async; do
             ./_build/default/checks/grpc/subscriber/live_$r.exe
+          done
+      - run: |
+          for r in lwt eio async; do
+            ./_build/default/checks/grpc/bigquery/live_$r.exe
           done

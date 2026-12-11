@@ -409,5 +409,7 @@ pinned by the opam files). The REST layer depends on none of them.
 - The server may close a stream that is not read for an hour (Google's
   documentation): a block left untaken that long holds its stream back.
 - The retries and the resumption were seen offline only, against a fake
-  of the API (every status above, GOAWAY, lost connections, resets).
+  of the API (every status above, GOAWAY, lost connections, resets):
+  reading for 75 minutes, across the expiry of the token the streams
+  were opened with, Google sent nothing to retry.
 - avro-simple is pinned to a fork, not a release.

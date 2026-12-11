@@ -264,5 +264,5 @@ let first_rows ~project =
 {- The API's LZ4 compression of responses is not asked for, and a compressed response fails the read. BigQuery's Avro rows come uncompressed (no Avro codec).}
 {- No layer over the Storage Write API: its messages and methods are in [gcloud-proto-bigquery-storage] ([Rpc.Big_query_write]), to call with the gRPC runners ({{:https://github.com/ocaml-sdks/gcloud/tree/main/doc/grpc.md} gRPC}).}
 {- The server may close a stream that is not read for an hour (Google's documentation): a block left untaken that long holds its stream back.}
-{- The retries and the resumption were seen offline only, against a fake of the API (every status above, GOAWAY, lost connections, resets).}
+{- The retries and the resumption were seen offline only, against a fake of the API (every status above, GOAWAY, lost connections, resets): reading for 75 minutes, across the expiry of the token the streams were opened with, Google sent nothing to retry.}
 {- avro-simple is pinned to a fork, not a release.}}

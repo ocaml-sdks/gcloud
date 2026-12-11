@@ -197,6 +197,17 @@ sends nothing.
 - Ordering and exactly-once subscriptions were created with the
   project's existing permissions.
 
-Not seen live: Pub/Sub ending a stream on its own (`UNAVAILABLE`, said to
-come after about 30 minutes), GOAWAY, a lost connection, a server
-sending past the flow-control limits. They are tested offline only.
+In the soak check (`checks/grpc/soak`, 75 minutes, `grpc.md`, the soak
+check): Pub/Sub ended every stream `UNAVAILABLE` after 1,715 to 1,760 s,
+and the subscriber opened the next 0.09 to 0.12 s later, nothing lost;
+a stream outlived its token by 882 s; the connection's GOAWAY (`max_age`
+at an hour, or `load_shed`) left the streams going on the old connection;
+messages held 360 s kept their leases, and the one held past
+`max_extension` (585 s) came again once let go. The stream's ack deadline
+goes with the next request written on it: with heartbeats only, a stream
+acknowledging every 2 s kept its first deadline, and every message after
+a change of the 99th percentile was extended at once on receipt (77
+extensions for 84 messages in a 3-minute run with Eio).
+
+Not seen live: a lost connection, a server sending past the flow-control
+limits. They are tested offline only.

@@ -263,6 +263,7 @@ otherwise leaves `gcloud-ocaml-check-soak-RUNNER-*` topics and
 subscriptions, which `GCLOUD_CHECK_SWEEP=1` deletes (that runner's,
 when none of its runs is going). Its cost: a few tens of megabytes read
 from BigQuery Storage, about 2,000 Pub/Sub messages per subscription.
+What Google did in its runs: `dev/notes/grpc.md` (the soak check).
 
 Each package builds alone, as opam builds it: `dune build -p PACKAGE
 @install @runtest`, with its dependencies installed (CI's `opam-install`

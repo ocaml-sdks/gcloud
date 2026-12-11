@@ -229,6 +229,12 @@ runners, about 11 s each:
 - A missing table: `NOT_FOUND` from `CreateReadSession` (`Not found:
   Table PROJECT:dataset.table`).
 - No retry happened in the runs: resumption is tested offline only.
+- The soak check (`checks/grpc/soak`, `grpc.md`): two streams of
+  `samples.natality` read slowly (a block every 20 s) for 75 minutes, with
+  each runner: no status to retry came, the streams outlived their token
+  by 871 s, and the connection's `max_age` GOAWAY came only when the
+  check ended the streams (age 4,460 s). The rows read again at the end
+  were equal to the slow read's.
 
 ## Open questions
 

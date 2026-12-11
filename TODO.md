@@ -84,17 +84,20 @@ No release is planned yet.
 
 ## Not verified
 
-- gRPC against Google: GOAWAY, REFUSED_STREAM, a keepalive timeout and
-  reconnection were seen only against the fake server (the live checks
-  ran on one connection each); a stalled call leaving the other calls of
-  its connection going was shown offline only; no API but Pub/Sub and
-  BigQuery Storage was called. BigQuery Storage's resumption of a
-  stream (after each status retried, GOAWAY, a lost connection) was seen
-  offline only. The streaming subscriber's reopening (after Pub/Sub ends a
-  stream, or a connection is lost), and its flow control against a server
-  that sends past the limits, were seen offline only: the live runs
-  lasted about two minutes, on one connection. A lease extension refused
-  with exactly-once delivery was seen offline only.
+- gRPC against Google: GOAWAY and the next connection, Pub/Sub ending
+  streams and the subscriber reopening them, streams outliving their
+  token, and leases of minutes were seen live in the soak check
+  (`checks/grpc/soak`, 75 minutes, `dev/notes/grpc.md`); REFUSED_STREAM,
+  a keepalive timeout, a lost connection and a failed connection attempt
+  were not (seen against the fake server only). A stalled call leaving
+  the other calls of its connection going was shown offline only; no API
+  but Pub/Sub and BigQuery Storage was called. BigQuery Storage's
+  resumption of a stream (after each status retried, GOAWAY, a lost
+  connection) was seen offline only: in 75 minutes of reading, across a
+  token's expiry and the connection's GOAWAY, Google sent no status to
+  retry. The subscriber's flow control against a server that sends past
+  the limits, and a lease extension refused with exactly-once delivery,
+  were seen offline only.
 - Domain-wide delegation: tested against a fake only (it needs a
   Workspace domain and its administrator).
 - The metadata server and workload identity federation: against fakes

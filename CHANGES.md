@@ -428,8 +428,11 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   signature: channels (a connection per host, reopened with backoff
   after GOAWAY or a failure, `MAX_CONCURRENT_STREAMS` respected,
   keepalive, graceful shutdown), deadlines, cancellation, credentials
-  per call, refused streams sent again. `gcloud-grpc.fake`: a gRPC
-  server without I/O for tests.
+  per call, refused streams sent again; a channel's events (`on_event`:
+  connections ready or failed, each GOAWAY with its code and debug data,
+  connections closed and why, keepalive PINGs and their round trips) and
+  its connections not closed yet. `gcloud-grpc.fake`: a gRPC server
+  without I/O for tests.
 - `gcloud-grpc-lwt`, `gcloud-grpc-eio`, `gcloud-grpc-async`: the client
   with each runner and its credentials; a cancelled promise (Lwt) or
   fibre (Eio) cancels its call, a switch owns an Eio channel.
@@ -447,7 +450,8 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   heartbeats, reopening with backoff on the statuses Google's clients
   retry (the others stop the subscriber with their error); leases
   extended from the 99th percentile of processing times, up to a
-  maximum; acks and nacks batched on the streams, by unary calls while
+  maximum, the streams' ack deadline following it (with their next
+  request); acks and nacks batched on the streams, by unary calls while
   none is open and again when one ends; with exactly-once delivery, acks,
   nacks and lease extensions by unary calls, each ack's outcome from the
   answer of its `Acknowledge`;
@@ -491,6 +495,10 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   handed out undecoded. Tested offline on a virtual clock against a fake
   Read API over the fake gRPC server, with each runner over TLS, and
   live with the three runners (`checks/grpc/bigquery`).
+- A soak check (`checks/grpc/soak`, not run by CI): Pub/Sub's
+  subscriber and BigQuery Storage's reader for 75 minutes with each
+  runner, the connections' events, the streams' ends, the tokens, memory
+  and descriptors logged (`dev/README.md`).
 - `gcloud-services.bigquery`: `Schema.of_avro` (the columns of
   BigQuery's Avro schema of rows), `Value.of_string` (a scalar from its
   text), `Row.of_list`.

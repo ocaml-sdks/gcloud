@@ -715,3 +715,89 @@ half-close answered `OK` by the server; a deadline of 15 s ends the stream
 with no redelivery; a cancel; `NOT_FOUND` on a missing subscription),
 GetTopic's `NOT_FOUND` (no details sent by Pub/Sub), deletions, a listing of
 what is left. One connection per run; no GOAWAY nor REFUSED_STREAM seen.
+
+## The soak check (2026-12-11)
+
+`checks/grpc/soak`: Pub/Sub (a publisher every 2 s, an ordinary and an
+exactly-once subscription with the streaming subscriber, holds of 360 s,
+one message held past `max_extension`, nacks, a probe subscription opened
+just before the first token's refresh) and BigQuery Storage (a slow read
+of `samples.natality`, two streams, a block every 20 s, read again at the
+end to compare), one channel each, the channels' events logged. A run of
+75 minutes with the three runners at once, each its own process
+(`systemd-run`, 1 GiB, no swap), then 30 minutes of Async after the fix
+below; 3-minute smoke runs and SIGTERM runs before.
+
+What Google did, the same for the three runners unless said:
+
+- **GOAWAY.** Pub/Sub's front end sends two GOAWAY frames, both
+  `NO_ERROR`, at once: the first with a last stream 200 above the second
+  (`3387` then `3187`; `7667` then `7467`). The debug data says why:
+  `max_age` at a connection's age of 3,601 s (Lwt, Async), `load_shed` at
+  1,527 s (Eio, whose connection was then younger than an hour at the end).
+  The channel opened the next connection in 0.3 to 1.8 s; the streams
+  open went on on the old connection to their end (a Pub/Sub connection
+  of Lwt closed at 4,483 s, 882 s after its GOAWAY, when the check
+  stopped). BigQuery Storage's connection got its `max_age` GOAWAY only
+  when the check ended the two read streams, at an age of 4,460 s: 860 s
+  past the hour, its two streams going on meanwhile (no other call on
+  that connection to end). Inferred: the front end sends `max_age` when a
+  stream of a connection older than an hour ends, not at the hour.
+- **Streams ended by Pub/Sub.** Every `StreamingPull` stream ended
+  `UNAVAILABLE` from the server after 1,715 to 1,760 s ("The
+  StreamingPull stream closed for an expected reason and should be
+  recreated"), 4 per run (2 per subscription); the subscriber opened the
+  next one 0.09 to 0.12 s later. No message lost across the ends.
+- **Tokens.** One token per hour (3,599 s); the next fetched at 3,375 s
+  (`refresh_margin` 225 s). Streams opened before the expiry outlive it:
+  the probe subscription's stream (opened at 3,288 s with the first
+  token) ran 882 s past it, the two BigQuery streams (opened at 11 s) 871
+  s past it, rows still coming, until the check ended them. No call was
+  refused `UNAUTHENTICATED`. Google checks the token when a call starts,
+  not during the call.
+- **Keepalive.** One PING per runner in 75 minutes (each connection gets
+  input more often than every 30 s while calls are open), acknowledged
+  in 4 to 5 ms. No keepalive timeout, no failed connection attempt, no
+  REFUSED_STREAM, no RST_STREAM from the server.
+- **Pub/Sub.** 2,215 messages, none lost on any subscription; 2,245
+  deliveries each: 29 after a nack, 1 after the lease let go past
+  `max_extension` (585 s), none unexplained; exactly-once: no message
+  acknowledged twice, the one ack after its lease was let go refused
+  (`invalid ack id`). Latency from publish to handler (s): ordinary
+  median 0.030 to 0.033, p99 0.10 to 0.16, max 1.8 to 2.1; exactly-once
+  median 0.149 to 0.155, p99 0.27 to 0.35, max 2.0 to 3.0; longest gap
+  between deliveries 3.6 to 4.8 s (around a stream's end). Exactly-once:
+  2,370 unary calls (acks, nacks, extensions, about one a second).
+- **BigQuery Storage.** 223 blocks of 4,096 rows (about 70 KB each),
+  15.96 MB received per runner for the slow read; no retry, the
+  reader's offsets equal to the rows taken, and the rows read again at
+  the end equal to the slow read's at every block's end.
+- **Memory (RSS).** Lwt 52 MiB (first third's median) then 53 MiB (last
+  third); Eio 47 then 45; Async 93 then 116, growing about 0.5 MiB a
+  minute: a handler per write left on the writer's `consumer_left` and
+  `close_started` (`Deferred.map` of deferreds determined at the
+  connection's end), 24 words per write until the connection closes,
+  fixed with `Deferred.choose` (`test_grpc_async`). After the fix, 30
+  minutes of Async (one connection to Pub/Sub for the whole run, 937
+  unary calls and 4 streams on it): 69.3 then 67.8 MiB, against 83 to 96
+  MiB and growing over the same minutes before it. Descriptors: constant (10 to 15).
+- **The subscriber's stream deadline.** The 3-minute runs showed Eio's
+  ordinary subscription extending 77 of its 84 messages at once on
+  receipt: the stream's deadline went only with heartbeats, which a
+  stream acknowledging every 2 s never sends, so that each message came
+  with the old deadline. It now goes with the next request written
+  (`test_busy_deadline`); 5 to 7 extensions per runner in the same runs
+  after the fix.
+- **Extensions in the long run.** The ordinary subscription's
+  `extensions` stat was 969 (Eio), 330 (Lwt) and 116 (Async) for the same
+  schedule, the exactly-once one's 139 to 141: the check held 13, 4 and 1
+  of the ordinary subscription's 20 messages to hold (and the 20 of the
+  exactly-once one), since it decided from the time `Publish` answered,
+  which often comes after the message (30 ms from publish to handler).
+  It decides from the time of sending in the message now. About 72
+  extensions per message held 360 s with the 10 s deadline (every 5 s)
+  account for the counts; no lease was lost.
+- **Cleanup.** Each run deleted its topic and subscriptions; the listing
+  at the end found none of its own. SIGTERM during a smoke run (at 45 s)
+  stopped each runner within 33 s, cleaned up, and reported the
+  interruption.

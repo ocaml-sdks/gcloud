@@ -49,7 +49,11 @@ The gRPC client itself:
 - Checked live on Pub/Sub (unary calls, `StreamingPull` and the
   streaming subscriber) and BigQuery Storage (the reader: sessions,
   `ReadRows`, `SplitReadStream`), with the three runners; no other API
-  was called over gRPC.
+  was called over gRPC. Over 75 minutes (`checks/grpc/soak`): Google's
+  GOAWAY and the next connection, Pub/Sub's streams ended and reopened,
+  streams outliving their token. A REFUSED_STREAM, a keepalive timeout, a
+  lost connection and BigQuery Storage's retries were seen against the
+  fake server only.
 
 The BigQuery Storage Read API's limits, as Google documents them, and
 what the reader ([BigQuery](services/bigquery.md#the-storage-read-api))

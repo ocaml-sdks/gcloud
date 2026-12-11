@@ -20,7 +20,7 @@ The gRPC client itself:
 {- h2 and hpack are pinned to a fork ([ocaml-sdks/ocaml-h2]), not a release; so is avro-simple, BigQuery Storage's Avro decoder ([ocaml-sdks/avro-simple]).}
 {- With Async, a Deferred cannot be cancelled: calls are cancelled with [Call.cancel]. With Lwt, the first connection makes SIGPIPE ignored.}
 {- 64-bit integers of the protobuf messages are OCaml [int]s (63 bits).}
-{- Checked live on Pub/Sub (unary calls, [StreamingPull] and the streaming subscriber) and BigQuery Storage (the reader: sessions, [ReadRows], [SplitReadStream]), with the three runners; no other API was called over gRPC.}}
+{- Checked live on Pub/Sub (unary calls, [StreamingPull] and the streaming subscriber) and BigQuery Storage (the reader: sessions, [ReadRows], [SplitReadStream]), with the three runners; no other API was called over gRPC. Over 75 minutes ([checks/grpc/soak]): Google's GOAWAY and the next connection, Pub/Sub's streams ended and reopened, streams outliving their token. A REFUSED_STREAM, a keepalive timeout, a lost connection and BigQuery Storage's retries were seen against the fake server only.}}
 
 The BigQuery Storage Read API's limits, as Google documents them, and what the reader ({{!page-bigquery} BigQuery}) does about them:
 

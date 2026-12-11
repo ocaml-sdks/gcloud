@@ -1,6 +1,7 @@
 (** A gRPC method: its path, its kind, and the codecs of its messages.
 
-    Generated packages ([gcloud-proto-pubsub]) give one per method; the
+    Generated packages ([gcloud-proto-pubsub],
+    [gcloud-proto-bigquery-storage]) give one per method; the
     runners' typed calls take them ([Gcloud_grpc_lwt.unary] and the like),
     and the kind in the type picks which call applies. *)
 

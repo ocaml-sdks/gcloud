@@ -51,6 +51,7 @@ jobs:
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/ocaml-h2.git#$(cat vendor/OCAML_H2_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/avro-simple.git#$(cat vendor/AVRO_SIMPLE_VERSION)"
       - run: opam install --deps-only --with-test ./*.opam
       - run: opam install openapi-lwt-curl openapi-lwt-js logs async
       - run: opam exec -- dune build ./checks

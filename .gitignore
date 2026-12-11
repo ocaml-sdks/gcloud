@@ -2,11 +2,12 @@
 _build/
 _build_*/
 *.install
-# Checkouts of openapi-gen, protojson-jsont and ocaml-h2 for development
-# (optional, see dev/README.md)
+# Checkouts of openapi-gen, protojson-jsont, ocaml-h2 and avro-simple for
+# development (optional, see dev/README.md)
 /vendor/openapi-gen
 /vendor/protojson-jsont
 /vendor/ocaml-h2
+/vendor/avro-simple
 # perf recordings
 perf.data*
 # dev/subset-check.sh results

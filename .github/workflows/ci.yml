@@ -39,10 +39,14 @@ jobs:
       # vendor/PROTOJSON_JSONT_VERSION (also the opam files' pin-depends,
       # dev/openapi-gen-pin.sh). h2 and hpack, for the gRPC packages: the
       # fork ocaml-sdks/ocaml-h2 at vendor/OCAML_H2_VERSION
-      # (dev/ocaml-h2-pin.sh).
+      # (dev/ocaml-h2-pin.sh). avro-simple, for gcloud-bigquery-storage
+      # (BigQuery Storage's Avro rows): the fork ocaml-sdks/avro-simple,
+      # which builds on OCaml 4.14, at vendor/AVRO_SIMPLE_VERSION
+      # (dev/avro-simple-pin.sh).
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/ocaml-h2.git#$(cat vendor/OCAML_H2_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/avro-simple.git#$(cat vendor/AVRO_SIMPLE_VERSION)"
       - run: opam install --deps-only --with-test ./*.opam
       # Not dependencies of any package: gen/gen-api.sh formats its output;
       # logs builds gcloud-services.logging-logs (a depopt); the checks and
@@ -135,6 +139,7 @@ jobs:
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/ocaml-h2.git#$(cat vendor/OCAML_H2_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/avro-simple.git#$(cat vendor/AVRO_SIMPLE_VERSION)"
       - run: opam install --with-test ./*.opam
       - run: opam install openapi-lwt-curl logs
       # Outside the checkout, opam does not find setup-ocaml's local
@@ -232,6 +237,7 @@ jobs:
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/ocaml-h2.git#$(cat vendor/OCAML_H2_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/avro-simple.git#$(cat vendor/AVRO_SIMPLE_VERSION)"
       - run: opam pin add -yn .
       - run: opam install --with-test ${{ matrix.package }}
 
@@ -249,6 +255,7 @@ jobs:
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/ocaml-h2.git#$(cat vendor/OCAML_H2_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/avro-simple.git#$(cat vendor/AVRO_SIMPLE_VERSION)"
       - run: opam install logs
       - run: opam install --with-test $(for p in $OCAML_414; do printf './%s.opam ' "$p"; done) ./gcloud-api-*.opam
 
@@ -274,6 +281,7 @@ jobs:
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/ocaml-h2.git#$(cat vendor/OCAML_H2_VERSION)"
+      - run: opam pin add -n "git+https://github.com/ocaml-sdks/avro-simple.git#$(cat vendor/AVRO_SIMPLE_VERSION)"
       # 4.14: its packages; 5.1: all.
       - run: |
           if [ "${{ matrix.ocaml-compiler }}" = 4.14 ]; then

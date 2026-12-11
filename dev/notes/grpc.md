@@ -631,6 +631,14 @@ keepalive and backoff as pure state, a fake server for tests); `gcloud-grpc-lwt`
 token per stream); the generated messages in packages per API, trimmed; each service's
 layer written once over the signature `S`, as the REST layers are over theirs.
 
+The service layers' packages: a library per service in
+`gcloud-services-grpc`, with its instances in `gcloud-services-grpc-lwt`,
+`-eio`, `-async`; a service whose gRPC layer brings dependencies of its
+own gets packages of its own, so that the others' users do not install
+them (BigQuery Storage's reader and its Avro decoder, on avro-simple and
+zarith: `gcloud-bigquery-storage`, `-lwt`, `-eio`, `-async`). See
+`pubsub-subscriber.md` and `bigquery-storage.md`.
+
 ## The packages (2026-12-10)
 
 Branch `grpc`: the proof of concept turned into `gcloud-grpc` (the core,

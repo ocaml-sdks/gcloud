@@ -12,14 +12,21 @@ errors as the REST runners:
 | `gcloud-grpc-eio` | `Gcloud_grpc_eio`: with Eio (OCaml 5.1 or later) |
 | `gcloud-grpc-async` | `Gcloud_grpc_async`: with Async (OCaml 5.1 or later) |
 | `gcloud-proto-pubsub` | `Gcloud_proto_pubsub`: Pub/Sub's protobuf messages (`V1`, by [ocaml-protoc-plugin](https://github.com/andersfugmann/ocaml-protoc-plugin)) and a typed descriptor of each of its methods (`Rpc`) |
+| `gcloud-proto-bigquery-storage` | `Gcloud_proto_bigquery_storage`: BigQuery Storage's messages, the Read and Write APIs' (`V1`, the package `google.cloud.bigquery.storage.v1`), and a typed descriptor of each method (`Rpc.Big_query_read`, `Rpc.Big_query_write`) |
 | `gcloud-services-grpc` | Service layers over gRPC, functors over `Gcloud_grpc.Client.S`: `gcloud-services-grpc.pubsub` (`Gcloud_pubsub_grpc`), Pub/Sub's streaming subscriber ([Pub/Sub](services/pubsub.md#the-streaming-subscriber)) |
 | `gcloud-services-grpc-lwt`, `-eio`, `-async` | Their instances: `Gcloud_pubsub_grpc_lwt`, `_eio`, `_async` (Lwt: OCaml 4.14 or later; Eio and Async: 5.1) |
+| `gcloud-bigquery-storage` | `Gcloud_bigquery_storage`: the BigQuery Storage Read API's reader, a functor over `Gcloud_grpc.Client.S`, its Avro rows decoded into the REST layer's rows by avro-simple ([BigQuery](services/bigquery.md#the-storage-read-api)); a package of its own, so that the other layers need neither avro-simple nor zarith |
+| `gcloud-bigquery-storage-lwt`, `-eio`, `-async` | Its instances: `Gcloud_bigquery_storage_lwt`, `_eio`, `_async` (Lwt: OCaml 4.14 or later; Eio and Async: 5.1) |
 
 The opam files pin `h2` and `hpack` to a fork,
 [ocaml-sdks/ocaml-h2](https://github.com/ocaml-sdks/ocaml-h2), which adds
 the cancellation of one stream and the handling of GOAWAY that gRPC
 needs. TLS is [ocaml-tls](https://github.com/mirleft/ocaml-tls) with the
 system's CA certificates; the server must choose HTTP/2 (ALPN `h2`).
+`gcloud-bigquery-storage`'s opam file pins
+[avro-simple](https://github.com/tmcgilchrist/avro-simple), which decodes
+BigQuery Storage's Avro rows, to a fork that builds it on OCaml 4.14,
+[ocaml-sdks/avro-simple](https://github.com/ocaml-sdks/avro-simple).
 
 ## A call
 
@@ -79,7 +86,10 @@ let publish ch ~topic messages =
 
 For Pub/Sub, the streaming subscriber
 ([Pub/Sub](services/pubsub.md#the-streaming-subscriber)) does what follows
-for you: leases, acknowledgements, flow control, reopening. The calls
+for you: leases, acknowledgements, flow control, reopening; for BigQuery
+Storage, the reader ([BigQuery](services/bigquery.md#the-storage-read-api))
+reads a session's streams (`ReadRows`, a server stream each) and resumes
+them after a failure. The calls
 themselves: a bidirectional stream with Eio, `StreamingPull` receives a
 subscription's messages, and takes their acknowledgements on the same
 stream. Its fibres and socket belong to the switch `sw`:
@@ -285,7 +295,8 @@ RST_STREAM on demand, TLS with a test certificate authority.
 
 The messages of an API come from its `.proto` files in
 [googleapis](https://github.com/googleapis/googleapis), compiled by
-`protoc` and `ocaml-protoc-plugin` (`gen/gen-proto.sh`, for Pub/Sub);
+`protoc` and `ocaml-protoc-plugin` (`gen/gen-proto.sh`, for Pub/Sub and
+BigQuery Storage);
 the generated code is committed, so building needs neither. A method
 descriptor (`Gcloud_grpc.Method.make`) names the service and method and
 the codecs of the request and response; with it, any of Google's gRPC

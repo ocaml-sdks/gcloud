@@ -67,10 +67,16 @@ No release is planned yet.
   shutdown); the others follow, the reset of a stream last, as a
   comment on `h2`'s pull request 224. The `pr/*` branches of the fork
   back these pull requests: no forced push to them. Pub/Sub's
-  streaming subscriber is in `gcloud-services-grpc`. Next: the messages
-  of BigQuery Storage's read API and a reader over its server stream
-  (a `gcloud-proto-bigquery-storage` package, the reader in
-  `gcloud-services-grpc.bigquery`).
+  streaming subscriber is in `gcloud-services-grpc`, BigQuery Storage's
+  reader in `gcloud-bigquery-storage`.
+- BigQuery Storage: avro-simple's gaps (allocations sized by an
+  untrusted count, `Invalid_argument` on a negative length or a union
+  index out of range, the size of a block of negative count not read,
+  named records not registered by `Schema_json`), to report upstream,
+  with the fork's change for OCaml 4.14; then a release of avro-simple
+  instead of the fork (`dev/notes/bigquery-storage.md`). Arrow blocks
+  decoded (no Arrow library for OCaml); the responses' LZ4 compression;
+  a layer over the Write API (its messages are packaged).
 - Pub/Sub's streaming subscriber: handing out messages only once their
   first deadline is confirmed with exactly-once delivery (as Google's
   clients do); `protocol_version`; flow-control limits changed while
@@ -81,8 +87,10 @@ No release is planned yet.
 - gRPC against Google: GOAWAY, REFUSED_STREAM, a keepalive timeout and
   reconnection were seen only against the fake server (the live checks
   ran on one connection each); a stalled call leaving the other calls of
-  its connection going was shown offline only; no API but Pub/Sub was
-  called. The streaming subscriber's reopening (after Pub/Sub ends a
+  its connection going was shown offline only; no API but Pub/Sub and
+  BigQuery Storage was called. BigQuery Storage's resumption of a
+  stream (after each status retried, GOAWAY, a lost connection) was seen
+  offline only. The streaming subscriber's reopening (after Pub/Sub ends a
   stream, or a connection is lost), and its flow control against a server
   that sends past the limits, were seen offline only: the live runs
   lasted about two minutes, on one connection. A lease extension refused

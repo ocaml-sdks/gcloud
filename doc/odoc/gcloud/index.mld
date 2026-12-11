@@ -41,7 +41,7 @@ for the most used services add.
    dune project.}
 {- {{!page-javascript}js_of_ocaml and wasm_of_ocaml}.}
 {- {{!page-grpc}gRPC}: the methods Google serves only over gRPC
-   (Pub/Sub's [StreamingPull]...).}
+   (Pub/Sub's [StreamingPull], BigQuery Storage's [ReadRows]...).}
 {- {{!page-limits}Limits}: what is not done or not tested.}}
 
 {1 Packages}
@@ -84,8 +84,21 @@ for the most used services add.
    {{:https://ocaml-sdks.github.io/gcloud/gcloud-grpc-lwt/index.html}gcloud-grpc-lwt},
    {{:https://ocaml-sdks.github.io/gcloud/gcloud-grpc-eio/index.html}gcloud-grpc-eio},
    {{:https://ocaml-sdks.github.io/gcloud/gcloud-grpc-async/index.html}gcloud-grpc-async};
-   Pub/Sub's messages,
-   {{:https://ocaml-sdks.github.io/gcloud/gcloud-proto-pubsub/index.html}gcloud-proto-pubsub}.}}
+   the messages of Pub/Sub and BigQuery Storage,
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-proto-pubsub/index.html}gcloud-proto-pubsub},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-proto-bigquery-storage/index.html}gcloud-proto-bigquery-storage};
+   Pub/Sub's streaming subscriber,
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-services-grpc/index.html}gcloud-services-grpc},
+   with
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-services-grpc-lwt/index.html}gcloud-services-grpc-lwt},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-services-grpc-eio/index.html}gcloud-services-grpc-eio},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-services-grpc-async/index.html}gcloud-services-grpc-async};
+   BigQuery Storage's reader,
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-bigquery-storage/index.html}gcloud-bigquery-storage},
+   with
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-bigquery-storage-lwt/index.html}gcloud-bigquery-storage-lwt},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-bigquery-storage-eio/index.html}gcloud-bigquery-storage-eio},
+   {{:https://ocaml-sdks.github.io/gcloud/gcloud-bigquery-storage-async/index.html}gcloud-bigquery-storage-async}.}}
 
 The generator library, the runtime and the runners underneath are
 {{:https://ocaml-sdks.github.io/openapi-gen/}openapi-gen}'s. The

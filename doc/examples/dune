@@ -72,6 +72,10 @@
   gcloud-services-grpc-lwt.pubsub
   gcloud-services-grpc-eio.pubsub
   gcloud-services-grpc-async.pubsub
+  gcloud-bigquery-storage
+  gcloud-bigquery-storage-lwt
+  gcloud-bigquery-storage-eio
+  gcloud-bigquery-storage-async
   logs
   jsont
   jsont.bytesrw

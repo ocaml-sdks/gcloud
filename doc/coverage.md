@@ -12,7 +12,7 @@ your project) to the narrowest (a hand-written layer over one service).
 | Packaged APIs | `gcloud-api-storage`, `-pubsub`, `-bigquery`, `-secretmanager`, `-iamcredentials`, `-logging`, `-firestore`, `-datastore` | Generated and built with the repository; called live (next tier); used by the service layers. |
 | Called live | Cloud Storage, Pub/Sub, Secret Manager, BigQuery, Cloud Logging, Firestore, Datastore, Compute Engine, Cloud Run, IAM Credentials, Vertex AI, Gmail, Sheets, Drive, the Discovery API, Google's token endpoints | Methods called in a test project (or, for Gmail, Sheets and Drive, a user's account after consent), below. |
 | Service layers | `gcloud-services`: Cloud Storage, Pub/Sub, Secret Manager, BigQuery, Cloud Logging, Firestore, Datastore, Vertex AI ([Service layers](services.md)) | Each checked live with Lwt, Eio and Async in a test project, and offline against fakes with the three runners. |
-| Over gRPC | Pub/Sub, with `gcloud-grpc-lwt`, `-eio`, `-async` and `gcloud-proto-pubsub` ([gRPC](grpc.md)); its streaming subscriber (`gcloud-services-grpc`) | Called live with the three runners, unary calls, `StreamingPull` and the subscriber ([below](#over-grpc)); the client and the subscriber tested offline against a fake gRPC server. |
+| Over gRPC | Pub/Sub and BigQuery Storage, with `gcloud-grpc-lwt`, `-eio`, `-async`, `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` ([gRPC](grpc.md)); Pub/Sub's streaming subscriber (`gcloud-services-grpc`) and the Storage Read API's reader (`gcloud-bigquery-storage`) | Called live with the three runners: Pub/Sub's unary calls, `StreamingPull` and the subscriber, the Storage Read API's reader ([below](#over-grpc)); the client, the subscriber and the reader tested offline against a fake gRPC server. |
 
 ## Called live
 
@@ -33,7 +33,8 @@ The service layers' guides give the details of each.
   etags, disabling and destroying versions; a regional secret.
 - **BigQuery** (Lwt, Eio, Async): queries with parameters and typed rows,
   dry runs, jobs (polled, failed, cancelled), `insertAll`, a multipart
-  load job, `tabledata.list`, dataset patches.
+  load job, `tabledata.list`, dataset patches; the Storage Read API over
+  gRPC ([below](#over-grpc)).
 - **Cloud Logging** (Lwt, Eio, Async): entries written directly and by
   the batching writer, read back, listed and polled; logs listed and
   deleted.
@@ -84,10 +85,31 @@ a 10 s deadline, two messages outstanding at most, an ordered
 subscription, exactly-once outcomes, a stop with handlers running, idle
 streams kept open, a missing subscription; offline on a virtual clock
 against Pub/Sub in memory (statuses, GOAWAY, lost connections, backoff,
-exactly-once refusals), and with each runner over TLS. What Google offers only over gRPC
-for other APIs (BigQuery Storage reads and writes, Cloud Logging's
-tail, Firestore's listeners) needs their messages generated first
-([gRPC](limits.md#grpc)).
+exactly-once refusals), and with each runner over TLS.
+
+The BigQuery Storage Read API's reader (`gcloud-bigquery-storage`,
+[BigQuery](services/bigquery.md#the-storage-read-api)), live with the
+three runners (`checks/grpc/bigquery`): a table of every type (300 rows:
+NULLs, extremes, NaN and infinities, nested and repeated columns,
+negative and fractional intervals, RANGE, JSON, GEOGRAPHY) read with one
+stream and with several, and compared row by row with `tabledata.list`
+(equal); selected fields and a row restriction; a public table
+(`bigquery-public-data.samples.shakespeare`) in several blocks;
+`SplitReadStream`; a fold left early; a missing table (`NOT_FOUND`).
+Offline, on a virtual clock against a fake Read API over the fake gRPC
+server: the session's request and routing header, rows across blocks,
+the resumption after each status retried (`UNAVAILABLE`, `UNKNOWN`,
+`INTERNAL` of a broken stream, `RESOURCE_EXHAUSTED` with `RetryInfo`),
+GOAWAY, a lost connection and resets, with the exact sequence of rows
+and offsets; the statuses not retried, the backoff, `retry_for`, several
+streams, the back-pressure bound, leaving early, an expired session,
+`SplitReadStream`, malformed responses; and with each runner over TLS.
+The Avro decoder: every type against a hand-written encoder, BigQuery's
+own rows (a fixture), refused schemas, malformed rows and 3,000 random
+mutations of valid ones. BigQuery Storage's Write API has no layer, and
+was not called. What Google offers only over gRPC for other APIs (Cloud
+Logging's tail, Firestore's listeners) needs their messages generated
+first ([gRPC](limits.md#grpc)).
 
 ## Outside the Discovery directory
 

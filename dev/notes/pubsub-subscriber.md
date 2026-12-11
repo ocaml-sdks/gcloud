@@ -19,17 +19,22 @@ whoever uses only REST installs nothing of gRPC. The gRPC layers depend on
 the REST layer of their service where they share types (messages, ack
 failures, names: `gcloud-services.pubsub`), never the other way.
 
-The scheme for the next gRPC-only layers: a `gcloud-proto-<service>`
-package for the messages (BigQuery Storage, Logging, Firestore), and a
-library in `gcloud-services-grpc` with its instances
-(`gcloud-services-grpc.bigquery` for the Storage Read API's reader,
-`.logging` for `TailLogEntries`, `.firestore` for `Listen`). Four
-packages in all for the gRPC layers, whatever their number; the price is
-that `gcloud-services-grpc` depends on every `gcloud-proto-*` package it
-has a layer for (Pub/Sub's alone, for now). One package per service
+The scheme for the gRPC-only layers: a `gcloud-proto-<service>` package
+for the messages (Pub/Sub, BigQuery Storage; Logging and Firestore
+would follow), and a library in `gcloud-services-grpc` with its
+instances (`.logging` for `TailLogEntries`, `.firestore` for `Listen`).
+Four packages in all for those layers, whatever their number; the price
+is that `gcloud-services-grpc` depends on every `gcloud-proto-*` package
+it has a layer for (Pub/Sub's alone, for now). One package per service
 (`gcloud-services-grpc-pubsub`, ...) would avoid that at the cost of four
 packages per service; the REST layers made the same choice (one
-`gcloud-services` package, one library per service).
+`gcloud-services` package, one library per service). A service whose
+gRPC layer brings dependencies of its own, beyond gRPC, protobuf and the
+REST layers, gets its own packages, so that the users of the others do
+not install them: BigQuery Storage's reader, whose Avro decoder needs
+avro-simple and zarith, is `gcloud-bigquery-storage`, with
+`gcloud-bigquery-storage-lwt`, `-eio`, `-async`
+(`bigquery-storage.md`).
 
 ## Design
 

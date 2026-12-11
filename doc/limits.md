@@ -4,20 +4,23 @@
 
 The generated APIs go through Google's REST (HTTP/JSON) interfaces, from
 their Discovery documents. The gRPC packages ([gRPC](grpc.md)) reach
-what exists only over gRPC, with the messages of Pub/Sub generated
-(`gcloud-proto-pubsub`); for another API, its messages are to be
-generated from its `.proto` files (`gen/gen-proto.sh` does Pub/Sub's).
-Not packaged, so out of reach without that step:
+what exists only over gRPC, with the messages of Pub/Sub and BigQuery
+Storage generated (`gcloud-proto-pubsub`,
+`gcloud-proto-bigquery-storage`); for another API, its messages are to
+be generated from its `.proto` files (`gen/gen-proto.sh` does those
+two). Not packaged, so out of reach without that step:
 
-- BigQuery Storage Read and Write (Arrow/Avro reads of large results,
-  exactly-once streaming writes): query results come page by page as JSON;
 - Cloud Logging `entries.tail`, Firestore `Listen` and other server or
   bidirectional streams, Speech streaming recognition;
 - Spanner sessions at scale.
 
-Pub/Sub's `StreamingPull` has a subscriber (`gcloud-services-grpc`,
-[Pub/Sub](services/pubsub.md#the-streaming-subscribers-limits) gives its
-limits); no other gRPC stream has a layer over it.
+Pub/Sub's `StreamingPull` has a subscriber, and BigQuery Storage's
+`ReadRows` a reader (`gcloud-services-grpc`, `gcloud-bigquery-storage`;
+[Pub/Sub](services/pubsub.md#the-streaming-subscribers-limits) and
+[BigQuery](services/bigquery.md#the-storage-read-apis-limits) give their
+limits); no other gRPC stream has a layer over it. BigQuery Storage's
+Write API (exactly-once streaming writes) has its messages and method
+descriptors, no layer.
 
 The gRPC client itself:
 
@@ -38,13 +41,39 @@ The gRPC client itself:
   `connection_window` caps the part held by h2, but then calls stalled
   with that many bytes hold back the other calls of the connection.
 - h2 and hpack are pinned to a fork (`ocaml-sdks/ocaml-h2`), not a
-  release.
+  release; so is avro-simple, BigQuery Storage's Avro decoder
+  (`ocaml-sdks/avro-simple`).
 - With Async, a Deferred cannot be cancelled: calls are cancelled with
   `Call.cancel`. With Lwt, the first connection makes SIGPIPE ignored.
 - 64-bit integers of the protobuf messages are OCaml `int`s (63 bits).
-- Checked live on Pub/Sub only (unary calls, `StreamingPull` and the
-  streaming subscriber, the three runners); no other API was called over
-  gRPC.
+- Checked live on Pub/Sub (unary calls, `StreamingPull` and the
+  streaming subscriber) and BigQuery Storage (the reader: sessions,
+  `ReadRows`, `SplitReadStream`), with the three runners; no other API
+  was called over gRPC.
+
+The BigQuery Storage Read API's limits, as Google documents them, and
+what the reader ([BigQuery](services/bigquery.md#the-storage-read-api))
+does about them:
+
+- A `ReadRows` response holds at most 128 MB of rows: the reader's
+  `max_receive` (128 MiB) admits it. BigQuery's blocks are much smaller
+  in practice.
+- A session expires 6 hours or more after its creation
+  (`session.expire_time`): its streams then fail with the server's
+  status, not retried; a new session is needed.
+- A stream not read for an hour may be closed by the server: a reader
+  whose blocks are not taken leaves its streams unread.
+- Quotas, per project: concurrent `ReadRows` connections (2,000 in the
+  US and EU multi-regions, 400 in the other regions), and
+  `CreateReadSession` calls per minute and region (5,000), among others.
+  A reader opens one `ReadRows` call per stream; `RESOURCE_EXHAUSTED`
+  with a `RetryInfo` is retried after its delay, without it the read
+  fails.
+- Pricing: the Storage Read API's, by the bytes read from the table, not
+  a query's; the billing project (`~billing_project`, the table's project
+  by default) pays, also for a public table.
+- Responses compressed with LZ4 are not asked for, and not read; Arrow
+  blocks are handed out undecoded.
 
 Bigtable's data API is not in the Discovery directory, so `gcloud-gen
 --fetch` does not find it; the API serves its document itself

@@ -10,11 +10,14 @@ Some of Google's methods exist only over gRPC: Pub/Sub's [StreamingPull], BigQue
 | [gcloud-grpc-eio] | [Gcloud_grpc_eio]: with Eio (OCaml 5.1 or later) |
 | [gcloud-grpc-async] | [Gcloud_grpc_async]: with Async (OCaml 5.1 or later) |
 | [gcloud-proto-pubsub] | [Gcloud_proto_pubsub]: Pub/Sub's protobuf messages ([V1], by {{:https://github.com/andersfugmann/ocaml-protoc-plugin} ocaml-protoc-plugin}) and a typed descriptor of each of its methods ([Rpc]) |
+| [gcloud-proto-bigquery-storage] | [Gcloud_proto_bigquery_storage]: BigQuery Storage's messages, the Read and Write APIs' ([V1], the package [google.cloud.bigquery.storage.v1]), and a typed descriptor of each method ([Rpc.Big_query_read], [Rpc.Big_query_write]) |
 | [gcloud-services-grpc] | Service layers over gRPC, functors over [Gcloud_grpc.Client.S]: [gcloud-services-grpc.pubsub] ([Gcloud_pubsub_grpc]), Pub/Sub's streaming subscriber ({{!page-pubsub} Pub/Sub}) |
 | [gcloud-services-grpc-lwt], [-eio], [-async] | Their instances: [Gcloud_pubsub_grpc_lwt], [_eio], [_async] (Lwt: OCaml 4.14 or later; Eio and Async: 5.1) |
+| [gcloud-bigquery-storage] | [Gcloud_bigquery_storage]: the BigQuery Storage Read API's reader, a functor over [Gcloud_grpc.Client.S], its Avro rows decoded into the REST layer's rows by avro-simple ({{!page-bigquery} BigQuery}); a package of its own, so that the other layers need neither avro-simple nor zarith |
+| [gcloud-bigquery-storage-lwt], [-eio], [-async] | Its instances: [Gcloud_bigquery_storage_lwt], [_eio], [_async] (Lwt: OCaml 4.14 or later; Eio and Async: 5.1) |
 }
 
-The opam files pin [h2] and [hpack] to a fork, {{:https://github.com/ocaml-sdks/ocaml-h2} ocaml-sdks/ocaml-h2}, which adds the cancellation of one stream and the handling of GOAWAY that gRPC needs. TLS is {{:https://github.com/mirleft/ocaml-tls} ocaml-tls} with the system's CA certificates; the server must choose HTTP/2 (ALPN [h2]).
+The opam files pin [h2] and [hpack] to a fork, {{:https://github.com/ocaml-sdks/ocaml-h2} ocaml-sdks/ocaml-h2}, which adds the cancellation of one stream and the handling of GOAWAY that gRPC needs. TLS is {{:https://github.com/mirleft/ocaml-tls} ocaml-tls} with the system's CA certificates; the server must choose HTTP/2 (ALPN [h2]). [gcloud-bigquery-storage]'s opam file pins {{:https://github.com/tmcgilchrist/avro-simple} avro-simple}, which decodes BigQuery Storage's Avro rows, to a fork that builds it on OCaml 4.14, {{:https://github.com/ocaml-sdks/avro-simple} ocaml-sdks/avro-simple}.
 
 {1 A call}
 
@@ -59,7 +62,7 @@ let publish ch ~topic messages =
 
 {1 Streams}
 
-For Pub/Sub, the streaming subscriber ({{!page-pubsub} Pub/Sub}) does what follows for you: leases, acknowledgements, flow control, reopening. The calls themselves: a bidirectional stream with Eio, [StreamingPull] receives a subscription's messages, and takes their acknowledgements on the same stream. Its fibres and socket belong to the switch [sw]:
+For Pub/Sub, the streaming subscriber ({{!page-pubsub} Pub/Sub}) does what follows for you: leases, acknowledgements, flow control, reopening; for BigQuery Storage, the reader ({{!page-bigquery} BigQuery}) reads a session's streams ([ReadRows], a server stream each) and resumes them after a failure. The calls themselves: a bidirectional stream with Eio, [StreamingPull] receives a subscription's messages, and takes their acknowledgements on the same stream. Its fibres and socket belong to the switch [sw]:
 
 <!-- example: grpc.ml eio-pull -->
 
@@ -214,4 +217,4 @@ let emulator () =
 
 {1 Other APIs}
 
-The messages of an API come from its [.proto] files in {{:https://github.com/googleapis/googleapis} googleapis}, compiled by [protoc] and [ocaml-protoc-plugin] ([gen/gen-proto.sh], for Pub/Sub); the generated code is committed, so building needs neither. A method descriptor ([Gcloud_grpc.Method.make]) names the service and method and the codecs of the request and response; with it, any of Google's gRPC methods can be called. {{!page-limits} Limits} lists what is not supported.
+The messages of an API come from its [.proto] files in {{:https://github.com/googleapis/googleapis} googleapis}, compiled by [protoc] and [ocaml-protoc-plugin] ([gen/gen-proto.sh], for Pub/Sub and BigQuery Storage); the generated code is committed, so building needs neither. A method descriptor ([Gcloud_grpc.Method.make]) names the service and method and the codecs of the request and response; with it, any of Google's gRPC methods can be called. {{!page-limits} Limits} lists what is not supported.

@@ -11,8 +11,9 @@
   pagination, long-running operations, resumable uploads and streamed
   downloads, regional endpoints.
 - **gRPC**, for the methods Google serves only over gRPC, with the same
-  three runners: Pub/Sub's messages generated, and a streaming subscriber
-  over its `StreamingPull`.
+  three runners: Pub/Sub's and BigQuery Storage's messages generated, a
+  streaming subscriber over Pub/Sub's `StreamingPull`, and a reader of
+  BigQuery Storage's Read API (a table's rows in parallel streams).
 - **Service layers** for Cloud Storage, Pub/Sub, Secret Manager, BigQuery,
   Cloud Logging, Firestore, Datastore and Vertex AI: streams, a batching
   publisher and a subscriber loop, typed query rows, a `Logs` reporter,
@@ -27,9 +28,9 @@ the three runners and live in a test project with Lwt and Eio (the
 service layers with Async too); [Coverage](doc/coverage.md) says
 which APIs are supported and how far each was checked, the
 [limits](doc/limits.md) what was not. In short: REST, and gRPC with
-Pub/Sub's messages generated (StreamingPull and a subscriber over it; not the BigQuery Storage
-API, whose messages are not generated; server-sent events in the
-Vertex AI layer only);
+Pub/Sub's and BigQuery Storage's messages generated (StreamingPull and a
+subscriber over it; the Storage Read API's reader; no layer over the
+Storage Write API); server-sent events in the Vertex AI layer only;
 the metadata server, workload identity federation and domain-wide
 delegation are tested offline only; no mTLS endpoints. The generator,
 runtime and runners are [openapi-gen](https://github.com/ocaml-sdks/openapi-gen),
@@ -48,15 +49,19 @@ methods you call in your project ([Generating the APIs you
 use](doc/generating.md)): a methods file, the pruned Discovery document
 `gcloud-gen --fetch API VERSION --methods FILE` writes, and a dune rule.
 The opam files pin the `openapi-*` packages and `protojson-jsont` to the
-commits this repository is tested with, and, for the gRPC packages, `h2`
-and `hpack` to a fork. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
+commits this repository is tested with, for the gRPC packages `h2` and
+`hpack` to a fork, and for `gcloud-bigquery-storage` `avro-simple` to a
+fork. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, `gcloud-gen`,
 `gcloud-services`, `gcloud-services-lwt`, the `gcloud-api-*` packages,
 `gcloud-grpc`, `gcloud-grpc-lwt`, `gcloud-proto-pubsub`,
-`gcloud-services-grpc` and `gcloud-services-grpc-lwt`; OCaml 5.1 or
-later for `gcloud-eio`, `gcloud-async`, `gcloud-services-eio`,
-`gcloud-services-async`, `gcloud-grpc-eio`, `gcloud-grpc-async`,
-`gcloud-services-grpc-eio` and `gcloud-services-grpc-async`.
+`gcloud-proto-bigquery-storage`, `gcloud-services-grpc`,
+`gcloud-services-grpc-lwt`, `gcloud-bigquery-storage` and
+`gcloud-bigquery-storage-lwt`; OCaml 5.1 or later for `gcloud-eio`,
+`gcloud-async`, `gcloud-services-eio`, `gcloud-services-async`,
+`gcloud-grpc-eio`, `gcloud-grpc-async`, `gcloud-services-grpc-eio`,
+`gcloud-services-grpc-async`, `gcloud-bigquery-storage-eio` and
+`gcloud-bigquery-storage-async`.
 
 Credentials, on a development machine:
 
@@ -150,8 +155,10 @@ let main () =
 - [Generating the APIs you use](doc/generating.md).
 - [js_of_ocaml and wasm_of_ocaml](doc/javascript.md).
 - [gRPC](doc/grpc.md): the methods Google serves only over gRPC
-  (Pub/Sub's StreamingPull, and the streaming subscriber of
-  [Pub/Sub](doc/services/pubsub.md#the-streaming-subscriber)).
+  (Pub/Sub's StreamingPull, the streaming subscriber of
+  [Pub/Sub](doc/services/pubsub.md#the-streaming-subscriber), and the
+  Storage Read API's reader of
+  [BigQuery](doc/services/bigquery.md#the-storage-read-api)).
 - [Limits](doc/limits.md).
 - [Examples](examples/): complete programs, which build outside this
   repository.
@@ -176,8 +183,11 @@ builds it locally).
 | `gcloud-grpc` | `Gcloud_grpc`: gRPC without I/O (statuses and errors as `Gcloud_runtime`'s, framing, metadata, deadlines, TLS, HTTP/2 connections over the `h2` fork, keepalive, reconnection, typed method descriptors, the client over a runner signature); `gcloud-grpc.fake`, a gRPC server for tests ([gRPC](doc/grpc.md)) |
 | `gcloud-grpc-lwt`, `-eio`, `-async` | `Gcloud_grpc_lwt`, `Gcloud_grpc_eio`, `Gcloud_grpc_async`: gRPC channels and calls with each runner, credentials from `gcloud-lwt`, `-eio`, `-async` |
 | `gcloud-proto-pubsub` | `Gcloud_proto_pubsub`: Pub/Sub's protobuf messages (`ocaml-protoc-plugin`) and a typed descriptor of each method |
+| `gcloud-proto-bigquery-storage` | `Gcloud_proto_bigquery_storage`: BigQuery Storage's protobuf messages (`google.cloud.bigquery.storage.v1`, the Read and Write APIs) and a typed descriptor of each method |
 | `gcloud-services-grpc` | The service layers over gRPC, as functors over a gRPC client and a runner: `gcloud-services-grpc.pubsub` (`Gcloud_pubsub_grpc`, Pub/Sub's streaming subscriber over `StreamingPull`) |
 | `gcloud-services-grpc-lwt`, `-eio`, `-async` | Their instances (`gcloud-services-grpc-lwt.pubsub`: `Gcloud_pubsub_grpc_lwt`, ...) |
+| `gcloud-bigquery-storage` | `Gcloud_bigquery_storage`: the BigQuery Storage Read API's reader, as a functor over a gRPC client and a runner: sessions, streams read in parallel and resumed, Avro rows decoded by `avro-simple` into `Gcloud_bigquery`'s rows |
+| `gcloud-bigquery-storage-lwt`, `-eio`, `-async` | Its instances: `Gcloud_bigquery_storage_lwt`, `Gcloud_bigquery_storage_eio`, `Gcloud_bigquery_storage_async` |
 | `gcloud-gen` | The generator and its data (the pagination overrides and the annotations made for the 311 preferred API versions: 201 files, for the 200 with long-running operations or proto3 presence to annotate, and `iam` v1): in your project, the methods you call of any API version, or a whole one |
 
 All are released together, with one version.

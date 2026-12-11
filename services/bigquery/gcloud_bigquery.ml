@@ -163,6 +163,153 @@ module Schema = struct
 
   let to_raw t = V2.Table_schema.make ~fields:(List.map field_to_raw t) ()
 
+  (* BigQuery's Avro schema of rows: a record whose fields are the
+     columns, with the annotations of BigQuery's Avro mapping. *)
+  let of_avro s =
+    let named = Hashtbl.create 8 in
+    let mem name mems =
+      match Jsont.Json.find_mem name mems with
+      | Some (_, Jsont.String (s, _)) -> Some s
+      | _ -> None
+    in
+    let primitive = function
+      | "boolean" -> Ok Type.Bool
+      | "int" | "long" -> Ok Int64
+      | "float" | "double" -> Ok Float64
+      | "bytes" -> Ok Bytes
+      | "string" -> Ok String
+      | n -> errorf "unknown Avro type %S" n
+    in
+    (* The type of a node (None: null), and whether it may be null. *)
+    let rec node ns (j : Jsont.json) =
+      match j with
+      | Jsont.String ("null", _) -> Ok (None, true)
+      | Jsont.String (n, _) -> (
+          match primitive n with
+          | Ok t -> Ok (Some t, false)
+          | Error _ as e -> (
+              let full = if String.contains n '.' then n else ns ^ "." ^ n in
+              match (Hashtbl.find_opt named full, Hashtbl.find_opt named n) with
+              | Some t, _ | None, Some t -> Ok (Some t, false)
+              | None, None -> Result.map (fun t -> (Some t, false)) e))
+      | Jsont.Array (l, _) ->
+          let rec go ty null = function
+            | [] -> Ok (ty, null)
+            | b :: l -> (
+                let* t, n = node ns b in
+                match (t, ty) with
+                | Some _, Some _ -> errorf "a union of several types"
+                | Some t, None -> go (Some t) null l
+                | None, _ -> go ty (null || n) l)
+          in
+          go None false l
+      | Jsont.Object (mems, _) -> (
+          let logical = mem "logicalType" mems
+          and sql = Option.map String.uppercase_ascii (mem "sqlType" mems) in
+          match Jsont.Json.find_mem "type" mems with
+          | Some (_, Jsont.String ("record", _)) ->
+              let name = Option.value (mem "name" mems) ~default:"" in
+              let ns = Option.value (mem "namespace" mems) ~default:ns in
+              let full =
+                if String.contains name '.' || ns = "" then name
+                else ns ^ "." ^ name
+              in
+              let* fields =
+                match Jsont.Json.find_mem "fields" mems with
+                | Some (_, Jsont.Array (fs, _)) -> fields ns fs
+                | _ -> errorf "record %S without fields" name
+              in
+              let* t =
+                if full = "google.sqlType.INTERVAL" then Ok Type.Interval
+                else if sql = Some "RANGE" then
+                  match fields with
+                  | { Type.name = "start"; type_; _ } :: _ ->
+                      Ok (Type.Range type_)
+                  | _ -> errorf "RANGE record %S without start" name
+                else Ok (Type.Struct fields)
+              in
+              Hashtbl.replace named full t;
+              Ok (Some t, false)
+          | Some (_, Jsont.String ("array", _)) -> (
+              match Jsont.Json.find_mem "items" mems with
+              | Some (_, items) -> (
+                  let* t, _ = node ns items in
+                  match t with
+                  | Some t -> Ok (Some (Type.Array t), false)
+                  | None -> errorf "an array of nulls")
+              | None -> errorf "array without items")
+          | Some (_, Jsont.String (base, _)) ->
+              let* t =
+                match (base, logical, sql) with
+                | "long", Some "timestamp-micros", _ -> Ok Type.Timestamp
+                | "long", Some "time-micros", _ -> Ok Time
+                | "long", Some "local-timestamp-micros", _ -> Ok Datetime
+                | "int", Some "date", _ -> Ok Date
+                | "bytes", Some "decimal", _ -> (
+                    let num name =
+                      match Jsont.Json.find_mem name mems with
+                      | Some (_, Jsont.Number (f, _)) -> f
+                      | _ -> 0.
+                    in
+                    match sql with
+                    | Some "BIGNUMERIC" -> Ok Bignumeric
+                    | Some "NUMERIC" -> Ok Numeric
+                    | _ ->
+                        if num "precision" > 38. || num "scale" > 9. then
+                          Ok Bignumeric
+                        else Ok Numeric)
+                | "string", Some "datetime", _ -> Ok Datetime
+                | "string", _, Some "GEOGRAPHY" -> Ok Geography
+                | "string", _, Some "JSON" -> Ok Json
+                | "string", _, Some "INTERVAL" -> Ok Interval
+                | _ -> primitive base
+              in
+              Ok (Some t, false)
+          | Some (_, (Jsont.Object _ as t)) -> node ns t
+          | _ -> errorf "an Avro type without type")
+      | _ -> errorf "not an Avro type"
+    and fields ns fs =
+      let rec go acc = function
+        | [] -> Ok (List.rev acc)
+        | Jsont.Object (mems, _) :: l -> (
+            let name =
+              match (mem "displayName" mems, mem "name" mems) with
+              | Some n, _ | None, Some n -> Some n
+              | None, None -> None
+            in
+            match (name, Jsont.Json.find_mem "type" mems) with
+            | Some name, Some (_, ty) -> (
+                let* t, null =
+                  Result.map_error
+                    (fun e -> Printf.sprintf "field %S: %s" name e)
+                    (node ns ty)
+                in
+                match t with
+                | None -> errorf "field %S: null" name
+                | Some t ->
+                    let required =
+                      (not null) && match t with Array _ -> false | _ -> true
+                    in
+                    let f =
+                      {
+                        Type.name;
+                        type_ = t;
+                        required;
+                        description = mem "doc" mems;
+                      }
+                    in
+                    go (f :: acc) l)
+            | _ -> errorf "a field without name or type")
+        | _ :: _ -> errorf "a field that is not an object"
+      in
+      go [] fs
+    in
+    let* j = G.decode_json Jsont.json s in
+    match node "" j with
+    | Ok (Some (Type.Struct fields), false) -> Ok fields
+    | Ok _ -> Error "Avro schema: not a record of columns"
+    | Error e -> Error ("Avro schema: " ^ e)
+
   let pp ppf t =
     Format.fprintf ppf "@[<hv>%a@]"
       (Format.pp_print_list
@@ -515,6 +662,8 @@ module Value = struct
           Ok (Range { start; end_ })
       | _ -> errorf "invalid RANGE %S" s
 
+  let of_string = scalar_of_string
+
   let cell_v = function
     | Jsont.Object (mems, _) -> (
         match Jsont.Json.find_mem "v" mems with
@@ -671,6 +820,12 @@ module Row = struct
             Array.of_list (List.map (fun (f : Type.field) -> f.name) schema);
           values;
         }
+
+  let of_list l =
+    {
+      names = Array.of_list (List.map fst l);
+      values = Array.of_list (List.map snd l);
+    }
 
   let columns r = Array.to_list r.names
   let values r = Array.to_list r.values

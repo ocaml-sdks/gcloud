@@ -8,13 +8,13 @@
     [Gcloud_bigquery_async].
 
     Everything here goes through the REST API ([jobs.query],
-    [jobs.getQueryResults], [tabledata.list]: rows as JSON). The BigQuery
-    Storage Read and Write APIs are gRPC only and out of scope: large
-    results are read page by page as JSON, one request at a time, where
-    the Storage Read API streams them in parallel as Arrow or Avro (the
-    official clients use it for large results; the difference was not
-    measured here), and loading is by [insertAll] or load jobs, not the
-    Storage Write API.
+    [jobs.getQueryResults], [tabledata.list]: rows as JSON), one page at a
+    time. The BigQuery Storage Read API, gRPC only, reads a table's rows
+    in parallel streams of Avro blocks: its reader is
+    [Gcloud_bigquery_storage] ([gcloud-bigquery-storage], with an
+    instance per runner), which gives the same {!Row.t}s and {!Value.t}s
+    as this module ({!Schema.of_avro}). The Storage Write API is not
+    covered: loading is by [insertAll] or load jobs.
 
     Failures are {!Gcloud_runtime.Error} (API errors, timeouts), except a
     job that ends with an error: {!Gcloud_bigquery.exception-Job_failed}. *)
@@ -84,6 +84,23 @@ module Schema : sig
       an [Other] type. For members not here (policy tags, [maxLength],
       precision, collation, default values), edit the result. *)
 
+  val of_avro : string -> (t, string) result
+  (** The columns of BigQuery's Avro schema of rows (its JSON text), as
+      the Storage Read API ([gcloud-bigquery-storage]) and Avro
+      exports give it: a record whose fields are the columns. A union with
+      ["null"] is a nullable column; [long] is INT64, [double] FLOAT64,
+      [boolean] BOOL, [bytes] BYTES, [string] STRING; logical types
+      [timestamp-micros] (TIMESTAMP), [time-micros] (TIME), [date] (DATE),
+      [datetime] on a string and [local-timestamp-micros] (DATETIME),
+      [decimal] (NUMERIC up to precision 38 and scale 9, BIGNUMERIC
+      beyond, or as its [sqlType] says); strings of [sqlType] [GEOGRAPHY]
+      and [JSON]; the record [google.sqlType.INTERVAL] (fields [months],
+      [days], [microseconds]) is an INTERVAL, a record of [sqlType]
+      [RANGE] (fields [start] and [end]) a RANGE, another record a STRUCT,
+      an array an ARRAY (a REPEATED column). A field's [displayName], when given, is its
+      column's name (else its [name]), its [doc] the description. Named
+      types are resolved. *)
+
   val pp : Format.formatter -> t -> unit
 end
 
@@ -152,6 +169,12 @@ module Value : sig
       as parameters, which use their own text forms, {!Param.to_raw}); the
       other forms are BigQuery's documented ones, not checked. *)
 
+  val of_string : Type.t -> string -> (t, string) result
+  (** A scalar of this type from its text in BigQuery's JSON rows, as
+      {!of_json} reads a string cell ([of_string Timestamp "1704164645123456"]
+      is a TIMESTAMP in microseconds since the epoch). An ARRAY or a STRUCT
+      is an error. *)
+
   val time_of_string : string -> (time, string) result
   (** [HH:MM:SS], with up to 9 fractional digits. *)
 
@@ -185,6 +208,9 @@ module Row : sig
   val of_raw : Schema.t -> V2.Table_row.t -> (t, string) result
   (** A row in BigQuery's JSON format, decoded against its schema
       ({!Value.of_json}). *)
+
+  val of_list : (string * Value.t) list -> t
+  (** A row of these columns and values, in order. *)
 
   val columns : t -> string list
   val values : t -> Value.t list

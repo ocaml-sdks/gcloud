@@ -40,17 +40,20 @@ val channel :
   ?transport:Gcloud_grpc.Client.transport ->
   ?credentials:Gcloud_lwt.Auth.credentials ->
   ?quota_project:string ->
+  ?on_event:(Gcloud_grpc.Client.event -> unit) ->
   string ->
   Channel.t
 (** [channel host]: {!Channel.create} for calls to [host] (e.g.
     [pubsub.googleapis.com]), with [credentials] (none by default: for
-    emulators and tests). *)
+    emulators and tests); [on_event]: what happens to its connections
+    ({!Gcloud_grpc.Client.type-event}). *)
 
 val default_channel :
   ?config:Gcloud_grpc.Client.config ->
   ?port:int ->
   ?scopes:string list ->
   ?quota_project:string ->
+  ?on_event:(Gcloud_grpc.Client.event -> unit) ->
   string ->
   Channel.t Lwt.t
 (** A channel with application default credentials

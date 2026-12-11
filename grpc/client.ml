@@ -37,6 +37,19 @@ type config = {
   api_client : string list;
 }
 
+type event =
+  | Connected of { connection : int }
+  | Connect_failed of { connection : int; error : string; retry_in : float }
+  | Goaway of {
+      connection : int;
+      last_stream : int;
+      code : int;
+      debug : string;
+    }
+  | Closed of { connection : int; error : string option }
+  | Ping_sent of { connection : int }
+  | Ping_acked of { connection : int; rtt : float }
+
 let default_config =
   {
     connection = Connection.default_config;
@@ -63,6 +76,7 @@ module type S = sig
       ?port:int ->
       ?transport:transport ->
       ?credentials:credentials ->
+      ?on_event:(event -> unit) ->
       scope ->
       string ->
       t
@@ -71,6 +85,7 @@ module type S = sig
     val shutdown : ?grace:float -> t -> unit io
     val connections_opened : t -> int
     val connection : t -> Connection.t option
+    val connections : t -> Connection.t list
     val last_error : t -> string option
   end
 
@@ -209,6 +224,7 @@ module Make (R : RUNNER) = struct
   (* {1 Channels} *)
 
   type conn = {
+    id : int; (* the attempt's number, from 1 *)
     c : Connection.t;
     sock : R.socket;
     mutable ready : bool;
@@ -216,6 +232,7 @@ module Make (R : RUNNER) = struct
     mutable sock_closed : bool;
     mutable keepalive_cancel : unit -> unit;
     mutable ka : Keepalive.t option;
+    mutable goaways : int; (* GOAWAY frames reported *)
   }
 
   type state =
@@ -239,9 +256,11 @@ module Make (R : RUNNER) = struct
     change : Waiters.t;
     mutable opened : int;
     mutable last_error : string option;
+    on_event : event -> unit;
   }
 
   let changed ch = Waiters.wake ch.change
+  let report ch e = try ch.on_event e with _ -> ()
 
   let close_sock e =
     if not e.sock_closed then (
@@ -254,6 +273,8 @@ module Make (R : RUNNER) = struct
     if e.loops = 0 then (
       close_sock e;
       ch.conns <- List.filter (fun x -> x != e) ch.conns;
+      if e.ready then
+        report ch (Closed { connection = e.id; error = Connection.failure e.c });
       changed ch)
 
   let read_loop e =
@@ -314,8 +335,14 @@ module Make (R : RUNNER) = struct
                Keepalive.tick ka ~now:(R.now ()) ~calls:(Connection.active e.c)
              with
             | `Ping ->
+                let sent = R.now () in
+                report ch (Ping_sent { connection = e.id });
                 Connection.ping e.c (fun ok ->
-                    if ok then Keepalive.acked ka ~now:(R.now ()))
+                    if ok then (
+                      let now = R.now () in
+                      Keepalive.acked ka ~now;
+                      report ch
+                        (Ping_acked { connection = e.id; rtt = now -. sent })))
             | `Dead ->
                 Connection.abort e.c
                   (Printf.sprintf
@@ -327,17 +354,20 @@ module Make (R : RUNNER) = struct
             | `Nothing -> ());
             if not (Connection.is_closed e.c) then schedule_keepalive ch e ka))
 
-  let failed ch error =
+  let failed ch ~connection error =
     let delay =
       Backoff.failed ch.backoff ~random:(Random.State.float ch.rng 1.)
     in
     ch.last_error <- Some error;
     ch.state <- Failed { until = R.now () +. delay; error };
+    report ch (Connect_failed { connection; error; retry_in = delay });
     changed ch
 
   let connect ch =
     ch.state <- Connecting;
     ch.opened <- ch.opened + 1;
+    let id = ch.opened in
+    let failed = failed ~connection:id in
     let settled = ref false in
     let made = ref None in
     let settle f =
@@ -382,6 +412,7 @@ module Make (R : RUNNER) = struct
                   in
                   let e =
                     {
+                      id;
                       c;
                       sock;
                       ready = false;
@@ -389,6 +420,7 @@ module Make (R : RUNNER) = struct
                       sock_closed = false;
                       keepalive_cancel = ignore;
                       ka = None;
+                      goaways = 0;
                     }
                   in
                   made := Some e;
@@ -401,6 +433,7 @@ module Make (R : RUNNER) = struct
                             Backoff.succeeded ch.backoff;
                             ch.last_error <- None;
                             ch.state <- Ready e;
+                            report ch (Connected { connection = id });
                             match ch.config.keepalive with
                             | Some k ->
                                 let ka = Keepalive.create k ~now:(R.now ()) in
@@ -418,6 +451,22 @@ module Make (R : RUNNER) = struct
                               (Option.value (Connection.failure c)
                                  ~default:
                                    "connection closed before it was ready"));
+                      (* Called after each GOAWAY frame: each is reported. *)
+                      if e.goaways < Connection.goaways c then (
+                        e.goaways <- Connection.goaways c;
+                        match Connection.goaway c with
+                        | Some (last_stream, code) ->
+                            report ch
+                              (Goaway
+                                 {
+                                   connection = id;
+                                   last_stream;
+                                   code;
+                                   debug =
+                                     Option.value ~default:""
+                                       (Connection.goaway_debug c);
+                                 })
+                        | None -> ());
                       (match ch.state with
                       | Ready r
                         when r == e
@@ -535,7 +584,7 @@ module Make (R : RUNNER) = struct
     type t = channel
 
     let create ?(config = default_config) ?(port = 443) ?transport ?credentials
-        scope host =
+        ?(on_event = ignore) scope host =
       let transport =
         match transport with
         | Some t -> t
@@ -559,12 +608,14 @@ module Make (R : RUNNER) = struct
         change = Waiters.create ();
         opened = 0;
         last_error = None;
+        on_event;
       }
 
     let host ch = ch.host
     let connections_opened ch = ch.opened
     let last_error ch = ch.last_error
     let connection ch = match ch.state with Ready e -> Some e.c | _ -> None
+    let connections ch = List.rev_map (fun e -> e.c) ch.conns
 
     let shutdown ?(grace = 5.) ch =
       ch.shut <- true;

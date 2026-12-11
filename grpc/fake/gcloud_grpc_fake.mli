@@ -70,7 +70,7 @@ module Stream : sig
   (** A RST_STREAM frame with this HTTP/2 error code (7: REFUSED_STREAM,
       0: NO_ERROR...), as it is: h2 does not know of it. *)
 
-  val goaway : t -> last_stream:int -> code:int -> unit
+  val goaway : ?debug:string -> t -> last_stream:int -> code:int -> unit
   (** A GOAWAY frame on the stream's connection, as it is ({!val-goaway}). *)
 
   val respond_http : t -> int -> unit
@@ -112,8 +112,9 @@ val output : t -> string
 val is_closed : t -> bool
 (** The server writes nothing more. *)
 
-val goaway : t -> last_stream:int -> code:int -> unit
-(** A GOAWAY frame, as it is. *)
+val goaway : ?debug:string -> t -> last_stream:int -> code:int -> unit
+(** A GOAWAY frame, as it is, with [debug] as its debug data (none by
+    default). *)
 
 val ping : t -> unit
 (** A PING frame from the server, as it is. *)

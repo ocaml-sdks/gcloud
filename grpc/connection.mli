@@ -110,7 +110,16 @@ val max_concurrent : t -> int option
 (** The server's SETTINGS_MAX_CONCURRENT_STREAMS, once received. *)
 
 val goaway : t -> (int * int) option
-(** The last stream id and error code of a GOAWAY from the server. *)
+(** The last stream id and error code of a GOAWAY from the server (the
+    last one received). *)
+
+val goaway_debug : t -> string option
+(** Its debug data, as sent (bytes: often text, possibly empty). *)
+
+val goaways : t -> int
+(** GOAWAY frames received from the server (a graceful shutdown may send
+    two: the first with the largest stream id, then the last one
+    processed). *)
 
 val set_on_change : t -> (unit -> unit) -> unit
 (** Called when a call ends, when the connection goes away or fails or

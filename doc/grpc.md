@@ -247,6 +247,14 @@ the connection is taken as dead and its calls end `UNAVAILABLE`.
 `Channel.shutdown ~grace` refuses new calls, lets those open end within
 `grace` seconds, then closes the connection.
 
+`~on_event` (of `Channel.create`, and of each runner's `channel` and
+`default_channel`) reports what happens to the connections
+(`Gcloud_grpc.Client.event`): ready, an attempt failed and the delay
+before the next, each GOAWAY with its error code and debug data, closed
+and why (`None` for an orderly end), keepalive PINGs and their
+acknowledgements. `Channel.connections` gives those not closed yet,
+with their calls open (`Gcloud_grpc.Connection.active`).
+
 `Gcloud_grpc.Client.config` sets these, and the connection's sizes
 (`Gcloud_grpc.Connection.config`: the largest message received, 4 MiB
 by default as in gRPC, the bytes queued per call, the HTTP/2 windows of

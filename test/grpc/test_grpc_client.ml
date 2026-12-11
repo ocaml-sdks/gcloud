@@ -3,7 +3,7 @@
    statuses and details, metadata, deadlines, cancellation, GOAWAY and
    REFUSED_STREAM retried, reconnection with backoff, keepalive,
    back-pressure, flow control of sends, MAX_CONCURRENT_STREAMS,
-   credentials, shutdown, TLS. *)
+   credentials, shutdown, TLS, the channel's events. *)
 
 open Gcloud_grpc
 module Fake = Gcloud_grpc_fake
@@ -651,6 +651,108 @@ let test_tls () =
   let ch = C.Channel.create ~config ~transport () "other.example.com" in
   check "wrong name" (fails_with Code.Unavailable (C.unary ch unary_m "x"))
 
+(* {1 Events} *)
+
+let test_events () =
+  let events = ref [] in
+  let on_event e = events := e :: !events in
+  let take () =
+    let l = List.rev !events in
+    events := [];
+    l
+  in
+  let attempts = ref 0 in
+  Vrun.reset ();
+  servers := [];
+  (Vrun.connector :=
+     fun () ->
+       incr attempts;
+       if !attempts <= 2 then failwith "connection refused"
+       else
+         let s = Fake.create Fake.echo in
+         servers := !servers @ [ s ];
+         s);
+  let cfg =
+    {
+      config with
+      backoff = { initial = 1.; multiplier = 2.; jitter = 0.; max = 10. };
+      keepalive = Some { interval = 10.; timeout = 5.; without_calls = false };
+    }
+  in
+  let ch =
+    C.Channel.create ~config:cfg ~port:443 ~transport:Client.Plain ~on_event ()
+      "test.example.com"
+  in
+  (* Two failed attempts, then a connection. *)
+  check "events: call" (run (C.unary ~wait_for_ready:true ch unary_m "x") = "x");
+  check "events: attempts"
+    (take ()
+    = [
+        Client.Connect_failed
+          { connection = 1; error = "connection refused"; retry_in = 1. };
+        Connect_failed
+          { connection = 2; error = "connection refused"; retry_in = 2. };
+        Connected { connection = 3 };
+      ]);
+  (* Keepalive PINGs while a call is open. *)
+  let c = run (C.bidi_streaming ch bidi_m) in
+  check "events: idle"
+    (run ~limit:100. (C.Stream.next ~timeout:25. c) = `Timeout);
+  check "events: pings"
+    (take ()
+    = [
+        Ping_sent { connection = 3 };
+        Ping_acked { connection = 3; rtt = 0. };
+        Ping_sent { connection = 3 };
+        Ping_acked { connection = 3; rtt = 0. };
+      ]);
+  (* A graceful GOAWAY in two frames: each is reported, with its debug
+     data; the call open goes on, a new call opens another connection. *)
+  let first = List.hd !servers in
+  Fake.goaway ~debug:"max_age" first ~last_stream:0x7FFF_FFFF ~code:0;
+  Vrun.settle ();
+  Fake.goaway first ~last_stream:3 ~code:0;
+  Vrun.settle ();
+  check "events: goaways"
+    (take ()
+    = [
+        Goaway
+          {
+            connection = 3;
+            last_stream = 0x7FFF_FFFF;
+            code = 0;
+            debug = "max_age";
+          };
+        Goaway { connection = 3; last_stream = 3; code = 0; debug = "" };
+      ]);
+  run (C.Stream.send c "still");
+  check "events: call goes on" (run (C.Stream.recv c) = Some "still");
+  check "events: new call" (run (C.unary ch unary_m "y") = "y");
+  check "events: two connections"
+    (List.map Connection.active (C.Channel.connections ch) = [ 1; 0 ]);
+  check "events: connected again" (take () = [ Connected { connection = 4 } ]);
+  (* The call ends: the connection that went away closes. *)
+  run (C.Stream.close_send c);
+  check "events: end" (run (C.Stream.recv c) = None);
+  Vrun.settle ();
+  check "events: closed" (take () = [ Closed { connection = 3; error = None } ]);
+  check "events: one connection" (List.length (C.Channel.connections ch) = 1);
+  (* PINGs unanswered: the connection is closed with the reason. *)
+  let c = run (C.bidi_streaming ch bidi_m) in
+  List.iter (fun (s : Vrun.socket) -> s.stalled <- true) !Vrun.sockets;
+  (match run ~limit:100. (C.Stream.next c) with
+  | `End s -> check "events: unavailable" (s.code = Code.Unavailable)
+  | _ -> check "events: dead" false);
+  Vrun.settle ();
+  check "events: keepalive"
+    (match take () with
+    | [
+     Ping_sent { connection = 4 }; Closed { connection = 4; error = Some e };
+    ] ->
+        contains e "keepalive"
+    | _ -> false);
+  check "events: none left" (C.Channel.connections ch = [])
+
 let () =
   List.iter
     (fun (name, f) ->
@@ -676,5 +778,6 @@ let () =
       ("shutdown", test_shutdown);
       ("limits", test_limits);
       ("tls", test_tls);
+      ("events", test_events);
     ];
   Printf.printf "gRPC client: %d checks passed\n" !checks

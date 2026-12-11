@@ -30,7 +30,7 @@ let default_config =
 module Tap = struct
   type event =
     | Rst_stream of { stream : int; code : int }
-    | Goaway of { last : int; code : int }
+    | Goaway of { last : int; code : int; debug : string }
     | Max_concurrent_streams of int
     | Settings (* a SETTINGS frame, not an acknowledgement *)
 
@@ -62,7 +62,14 @@ module Tap = struct
     | 3 when String.length payload >= 4 ->
         [ Rst_stream { stream = t.stream; code = u32 payload 0 } ]
     | 7 when String.length payload >= 8 ->
-        [ Goaway { last = u32 payload 0; code = u32 payload 4 } ]
+        [
+          Goaway
+            {
+              last = u32 payload 0;
+              code = u32 payload 4;
+              debug = String.sub payload 8 (String.length payload - 8);
+            };
+        ]
     | 4 when t.flags land 1 = 0 ->
         let rec settings off acc =
           if off + 6 > String.length payload then List.rev acc
@@ -173,6 +180,8 @@ and t = {
   mutable max_concurrent : int option;
   mutable settings_received : bool;
   mutable goaway : (int * int) option; (* last stream id, code *)
+  mutable goaway_debug : string; (* the debug data of the last GOAWAY *)
+  mutable goaways : int; (* GOAWAY frames received *)
   mutable draining : bool;
   mutable on_change : unit -> unit;
   mutable h2_closed_writer : bool;
@@ -190,6 +199,11 @@ let active t = Hashtbl.length t.calls
 let max_concurrent t = t.max_concurrent
 let is_ready t = t.settings_received && t.failure = None && not t.reading_ended
 let goaway t = t.goaway
+
+let goaway_debug t =
+  match t.goaway with Some _ -> Some t.goaway_debug | None -> None
+
+let goaways t = t.goaways
 let set_on_change t f = t.on_change <- f
 let config t = t.config
 let authority t = t.authority
@@ -255,6 +269,8 @@ let create ?(config = default_config) ?tls ~authority () =
         max_concurrent = None;
         settings_received = false;
         goaway = None;
+        goaway_debug = "";
+        goaways = 0;
         draining = false;
         on_change = ignore;
         h2_closed_writer = false;
@@ -631,8 +647,10 @@ let feed_h2 t data =
                      Code.Internal)
             | _ -> ())
         | Tap.Rst_stream _ -> ()
-        | Tap.Goaway { last; code } ->
+        | Tap.Goaway { last; code; debug } ->
             t.goaway <- Some (last, code);
+            t.goaway_debug <- debug;
+            t.goaways <- t.goaways + 1;
             t.on_change ()
         | Tap.Max_concurrent_streams n ->
             t.max_concurrent <- Some n;

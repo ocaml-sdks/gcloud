@@ -9,15 +9,17 @@ type frame = {
   code : int option;
 }
 
-let goaway_frame ~last_stream ~code =
-  let b = Bytes.create 17 in
-  Bytes.set_uint16_be b 0 0;
-  Bytes.set_uint8 b 2 8;
+let goaway_frame ?(debug = "") ~last_stream ~code () =
+  let len = 8 + String.length debug in
+  let b = Bytes.create (9 + len) in
+  Bytes.set_uint8 b 0 (len lsr 16);
+  Bytes.set_uint16_be b 1 (len land 0xFFFF);
   Bytes.set_uint8 b 3 7;
   Bytes.set_uint8 b 4 0;
   Bytes.set_int32_be b 5 0l;
   Bytes.set_int32_be b 9 (Int32.of_int last_stream);
   Bytes.set_int32_be b 13 (Int32.of_int code);
+  Bytes.blit_string debug 0 b 17 (String.length debug);
   Bytes.to_string b
 
 module Stream = struct
@@ -154,8 +156,8 @@ module Stream = struct
     Bytes.set_int32_be b 9 (Int32.of_int code);
     s.server.inject (Bytes.to_string b)
 
-  let goaway s ~last_stream ~code =
-    s.server.inject (goaway_frame ~last_stream ~code)
+  let goaway ?debug s ~last_stream ~code =
+    s.server.inject (goaway_frame ?debug ~last_stream ~code ())
 
   let respond_http s status =
     s.finished <- true;
@@ -330,7 +332,8 @@ let inject t frame =
   Buffer.add_string t.plain_out frame;
   encrypt t
 
-let goaway t ~last_stream ~code = inject t (goaway_frame ~last_stream ~code)
+let goaway ?debug t ~last_stream ~code =
+  inject t (goaway_frame ?debug ~last_stream ~code ())
 
 let ping t =
   let b = Bytes.make 17 '\000' in

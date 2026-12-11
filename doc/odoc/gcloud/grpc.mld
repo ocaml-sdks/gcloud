@@ -181,6 +181,8 @@ let topic_names ~project =
 
 A channel opens its connection at the first call, and another when it goes away: the server's GOAWAY (calls started go on to their end), a failure, the end of the input. Failed attempts wait 1 s, then 1.6 times longer each time, up to 120 s (±20 %); meanwhile a call fails at once with [UNAVAILABLE], unless started with [~wait_for_ready:true], which waits (within its deadline). Calls beyond the server's [SETTINGS_MAX_CONCURRENT_STREAMS] wait for one to end. While calls are open, a PING follows 30 s without input; without its answer within 20 s the connection is taken as dead and its calls end [UNAVAILABLE]. [Channel.shutdown ~grace] refuses new calls, lets those open end within [grace] seconds, then closes the connection.
 
+[~on_event] (of [Channel.create], and of each runner's [channel] and [default_channel]) reports what happens to the connections ([Gcloud_grpc.Client.event]): ready, an attempt failed and the delay before the next, each GOAWAY with its error code and debug data, closed and why ([None] for an orderly end), keepalive PINGs and their acknowledgements. [Channel.connections] gives those not closed yet, with their calls open ([Gcloud_grpc.Connection.active]).
+
 [Gcloud_grpc.Client.config] sets these, and the connection's sizes ([Gcloud_grpc.Connection.config]: the largest message received, 4 MiB by default as in gRPC, the bytes queued per call, the HTTP/2 windows of each call and of the connection):
 
 <!-- example: grpc.ml config -->

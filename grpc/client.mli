@@ -104,6 +104,39 @@ val default_config : config
     {!Backoff.default_config}, 20 s to connect, 2 transparent retries,
     1 MiB kept for them. *)
 
+(** {1 Observing} *)
+
+(** What a channel reports as it goes ([~on_event] of {!S.Channel.create};
+    exceptions it raises are ignored). Connections are numbered from 1, in
+    the order of their attempts ({!S.Channel.connections_opened}). *)
+type event =
+  | Connected of { connection : int }
+      (** Ready: TLS done (ALPN [h2]), the server's SETTINGS received; new
+          calls go on it. *)
+  | Connect_failed of { connection : int; error : string; retry_in : float }
+      (** The attempt failed; the next one is in [retry_in] seconds (calls
+          meanwhile fail [UNAVAILABLE], unless they wait for ready). *)
+  | Goaway of {
+      connection : int;
+      last_stream : int;
+      code : int;
+          (** HTTP/2's error code: 0 NO_ERROR, 11 ENHANCE_YOUR_CALM... *)
+      debug : string;  (** The frame's debug data, as sent (bytes). *)
+    }
+      (** A GOAWAY frame from the server (each one: a graceful shutdown may
+          send two). No new call goes on the connection; the calls started
+          go on to their end, those above [last_stream] are sent again. *)
+  | Closed of { connection : int; error : string option }
+      (** A connection that was ready is closed (its reading and writing
+          are over, the socket is closed): [error] says why it failed (a
+          broken socket, a protocol error, a keepalive PING not
+          acknowledged...); [None] for an orderly end (the server's end of
+          the input, after a GOAWAY or not; a shutdown). Its calls still
+          open ended [UNAVAILABLE]. *)
+  | Ping_sent of { connection : int }  (** A keepalive PING. *)
+  | Ping_acked of { connection : int; rtt : float }
+      (** Its acknowledgement, [rtt] seconds after it was sent. *)
+
 (** {1 The client} *)
 
 module type S = sig
@@ -127,6 +160,7 @@ module type S = sig
       ?port:int ->
       ?transport:transport ->
       ?credentials:credentials ->
+      ?on_event:(event -> unit) ->
       scope ->
       string ->
       t
@@ -134,7 +168,8 @@ module type S = sig
         [pubsub.googleapis.com]), port [port] (default 443), over
         [transport] (default: TLS with the system's CA certificates; raises
         [Invalid_argument] if they cannot be read). No connection is opened
-        before the first call. *)
+        before the first call. [on_event]: what happens to the channel's
+        connections ({!type-event}). *)
 
     val host : t -> string
 
@@ -148,6 +183,11 @@ module type S = sig
 
     val connection : t -> Connection.t option
     (** The connection new calls go on, if one is ready. *)
+
+    val connections : t -> Connection.t list
+    (** The connections not closed yet, oldest first: the one new calls go
+        on, those going away with calls still open ({!Connection.active}),
+        an attempt in progress. *)
 
     val last_error : t -> string option
     (** Why the last attempt to connect failed, until one succeeds. *)

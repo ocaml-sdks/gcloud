@@ -7,9 +7,9 @@
 #     per line; wkt: those of the well-known types imported;
 #   ml, mli: the module Rpc, one descriptor per method, of the kind the
 #     descriptor gives (client_streaming, server_streaming).
-# A message of a generated file is V1.<Name>.t, one of a well-known type's
-# file Google_types.<File>.Google.Protobuf.<Name>.t; any other type is an
-# error.
+# A message of a generated file is V1.<Name>.t (it must be in the package
+# pkg), one of a well-known type's file
+# Google_types.<File>.Google.Protobuf.<Name>.t; any other type is an error.
 function unq(s) {
   sub(/^"/, "", s)
   sub(/"$/, "", s)
@@ -44,7 +44,7 @@ function ocaml_type(fq,    f) {
   if (!(fq in msgfile)) fail("no top-level message " fq)
   f = msgfile[fq]
   if (f in gen) {
-    if (msgpkg[fq] != "google.pubsub.v1") fail(fq ": not in google.pubsub.v1")
+    if (msgpkg[fq] != pkg) fail(fq ": not in " pkg)
     return "V1." msgname[fq] ".t"
   }
   if (f ~ /^google\/protobuf\//)

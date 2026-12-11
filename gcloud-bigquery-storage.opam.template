@@ -1,0 +1,3 @@
+pin-depends: [
+  ["avro-simple.dev" "git+https://github.com/ocaml-sdks/avro-simple.git#4190c9afd98e1f4f0a5be58e6ba0b946bc815717"]
+]

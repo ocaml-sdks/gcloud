@@ -1,0 +1,17 @@
+; BigQuery Storage Read API's reader, written once over a runner and
+; gcloud-grpc's client (Gcloud_bigquery_storage.Make), and its Avro rows;
+; instances in lwt/, eio/, async/.
+
+(library
+ (name gcloud_bigquery_storage)
+ (public_name gcloud-bigquery-storage)
+ (libraries
+  gcloud.runtime
+  gcloud-services.bigquery
+  gcloud-grpc
+  gcloud-proto-bigquery-storage
+  ocaml-protoc-plugin.google_types
+  avro-simple
+  zarith
+  jsont
+  ptime))

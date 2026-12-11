@@ -1,0 +1,64 @@
+; The BigQuery Storage reader with each runner over localhost TLS (a test
+; CA), against the Read API in memory served by the fake gRPC server in a
+; thread: the same scenarios (bqs_scenarios.ml), and the runner's own way
+; of leaving a read. Each test stops itself after 120 s (alarm).
+
+(library
+ (name bqs_scenarios)
+ (modules bqs_scenarios)
+ (libraries
+  fake_tcp
+  fake_bigquery_storage
+  avro_enc
+  gcloud-grpc
+  gcloud-grpc.fake
+  gcloud-bigquery-storage
+  gcloud-services.bigquery
+  threads.posix
+  unix))
+
+(test
+ (name test_bqs_lwt)
+ (modules test_bqs_lwt)
+ (package gcloud-bigquery-storage-lwt)
+ (libraries
+  bqs_scenarios
+  fake_tcp
+  fake_bigquery_storage
+  gcloud-grpc.fake
+  gcloud-grpc-lwt
+  gcloud-bigquery-storage-lwt
+  openapi-lwt-curl
+  lwt
+  lwt.unix
+  unix))
+
+(test
+ (name test_bqs_eio)
+ (modules test_bqs_eio)
+ (package gcloud-bigquery-storage-eio)
+ (libraries
+  bqs_scenarios
+  fake_tcp
+  fake_bigquery_storage
+  gcloud-grpc.fake
+  gcloud-grpc-eio
+  gcloud-bigquery-storage-eio
+  eio
+  eio_main
+  unix))
+
+(test
+ (name test_bqs_async)
+ (modules test_bqs_async)
+ (package gcloud-bigquery-storage-async)
+ (libraries
+  bqs_scenarios
+  fake_tcp
+  fake_bigquery_storage
+  gcloud-grpc-async
+  gcloud-bigquery-storage-async
+  async_kernel
+  async_unix
+  core
+  unix))

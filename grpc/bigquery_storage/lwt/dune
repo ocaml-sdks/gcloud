@@ -1,0 +1,9 @@
+(library
+ (name gcloud_bigquery_storage_lwt)
+ (public_name gcloud-bigquery-storage-lwt)
+ (libraries
+  gcloud-bigquery-storage
+  gcloud-services.bigquery
+  gcloud-grpc
+  gcloud-grpc-lwt
+  lwt))

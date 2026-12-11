@@ -1,0 +1,50 @@
+; Gcloud_bigquery_storage's reader against the BigQuery Storage Read API in
+; memory (Fake_bigquery_storage, over the fake gRPC server): over the
+; deterministic runner of test/grpc (Vrun: virtual clock, sockets in
+; memory), and over each runner with localhost TLS (runners/). Its Avro
+; rows against vectors written by hand (Avro_enc) and rows BigQuery sent
+; (avro/), malformed ones included.
+
+(library
+ (name fake_bigquery_storage)
+ (modules fake_bigquery_storage)
+ (libraries
+  gcloud-grpc
+  gcloud-grpc.fake
+  gcloud-proto-bigquery-storage
+  ocaml-protoc-plugin
+  gcloud.runtime))
+
+(library
+ (name avro_enc)
+ (modules avro_enc)
+ (libraries zarith))
+
+(test
+ (name test_bigquery_storage)
+ (modules test_bigquery_storage)
+ (package gcloud-bigquery-storage)
+ (libraries
+  vrun
+  fake_bigquery_storage
+  avro_enc
+  gcloud-grpc
+  gcloud-grpc.fake
+  gcloud-proto-bigquery-storage
+  gcloud-bigquery-storage
+  gcloud-services.bigquery
+  gcloud.runtime
+  ptime))
+
+(test
+ (name test_avro_rows)
+ (modules test_avro_rows)
+ (package gcloud-bigquery-storage)
+ (deps
+  (glob_files avro/*))
+ (libraries
+  avro_enc
+  gcloud-bigquery-storage
+  gcloud-services.bigquery
+  ptime
+  zarith))

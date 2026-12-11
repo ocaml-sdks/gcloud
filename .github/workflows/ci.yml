@@ -16,7 +16,7 @@ on:
 env:
   # The packages for OCaml 4.14 (the Lwt side; with the API packages,
   # gcloud-api-*.opam): Eio and Async (openapi-eio, openapi-async) need 5.1.
-  OCAML_414: gcloud gcloud-lwt gcloud-auth-service-account gcloud-auth-consent gcloud-gen gcloud-services gcloud-services-lwt gcloud-grpc gcloud-grpc-lwt gcloud-proto-pubsub gcloud-proto-bigquery-storage gcloud-services-grpc gcloud-services-grpc-lwt
+  OCAML_414: gcloud gcloud-lwt gcloud-auth-service-account gcloud-auth-consent gcloud-gen gcloud-services gcloud-services-lwt gcloud-grpc gcloud-grpc-lwt gcloud-proto-pubsub gcloud-proto-bigquery-storage gcloud-services-grpc gcloud-services-grpc-lwt gcloud-bigquery-storage gcloud-bigquery-storage-lwt
 
 jobs:
   native:
@@ -228,6 +228,10 @@ jobs:
           - gcloud-services-grpc-lwt
           - gcloud-services-grpc-eio
           - gcloud-services-grpc-async
+          - gcloud-bigquery-storage
+          - gcloud-bigquery-storage-lwt
+          - gcloud-bigquery-storage-eio
+          - gcloud-bigquery-storage-async
     steps:
       - uses: actions/checkout@v4
       - uses: ocaml/setup-ocaml@v3

@@ -1,0 +1,9 @@
+(library
+ (name gcloud_bigquery_storage_async)
+ (public_name gcloud-bigquery-storage-async)
+ (libraries
+  gcloud-bigquery-storage
+  gcloud-services.bigquery
+  gcloud-grpc
+  gcloud-grpc-async
+  async_kernel))

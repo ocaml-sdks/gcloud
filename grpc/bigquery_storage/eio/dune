@@ -1,0 +1,10 @@
+(library
+ (name gcloud_bigquery_storage_eio)
+ (public_name gcloud-bigquery-storage-eio)
+ (libraries
+  gcloud-bigquery-storage
+  gcloud-services.bigquery
+  gcloud-grpc
+  gcloud-grpc-eio
+  eio
+  eio.unix))

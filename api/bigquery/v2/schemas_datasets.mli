@@ -259,7 +259,7 @@ end
 module Replica_options : sig
   type t = {
     default_kms_key_name : string option;
-        (** Optional. Default KMS encryption key name. *)
+        (** Optional. The default Cloud KMS encryption key resource name for the replica. *)
   }
 
   val jsont : t Jsont.t
@@ -269,22 +269,21 @@ module Replica_options : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Output only. Gives an explicit indicator of the replica primary state.
+(** Output only. The current replication state of the replica.
 
 @canonical Gcloud_bigquery_v2.Replica_replica_state *)
 module Replica_replica_state : sig
   type t =
     | REPLICA_STATE_UNSPECIFIED  (** Should never be set. *)
     | PRIMARY
-        (** Denotes that the replica is the primary. All routing by default goes to the primary and only the primary is writable. *)
-    | SECONDARY
-        (** Denotes that the replica is the secondary and is only readable. *)
+        (** The replica is the primary. All routing by default goes to the primary, and only the primary is writable. *)
+    | SECONDARY  (** The replica is the secondary and is read-only. *)
     | ASSIGNED_PRIMARY
-        (** This value for the replica where the new primary is going to be. At most one replica can have this value, and its only present when the dataset has a primary switch in progress. *)
+        (** The replica where the new primary is going to be. At most one replica can have this value, and it's only present when the dataset has a primary switch in progress. *)
     | PREVIOUSLY_ASSIGNED_PRIMARY
-        (** This value for the replica where the last primary was, but is no longer assigned the primary. All routing still goes to this replica, but it is no longer writable. Only set on the old primary during a primary switch. At most one replica at any moment can have this value. *)
+        (** The replica that was previously the primary, but is no longer assigned as the primary. All routing still goes to this replica, but it is no longer writable. Only set on the old primary during a primary switch. At most one replica at any moment can have this value. *)
     | BACKFILLING
-        (** The replica is not queriable yet since it's still backfilling. *)
+        (** The replica is not queryable yet since it's still backfilling. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -297,29 +296,29 @@ module Replica_replica_state : sig
   (** JSON codec. *)
 end
 
-(** The replica metadata of the dataset. If the dataset has two or more replicas, it's considered a cross region replicated (CRR) dataset.
+(** The replica metadata of the dataset. If the dataset has two or more replicas, it's considered a cross-region replicated (CRR) dataset.
 
 @canonical Gcloud_bigquery_v2.Replica *)
 module Replica : sig
   type t = {
     backfill_completion_time : Ptime.t option;
-        (** Output only. The time when the backfill was completed and replica is ready to use. *)
+        (** Output only. The time when the backfill was completed and the replica is ready to use. *)
     creation_time : Ptime.t option;
-        (** Output only. The timestamp when the replica was created. For any dataset's first replica, this should be set to the dataset's creation_time. *)
+        (** Output only. The timestamp when the replica was created. For any dataset's first replica, this matches the dataset's [creation_time]. *)
     failover_reservation_uri : string option;
-        (** Output only. Failover reservation ID for the replica's region if this replica is used for DR. Fully-qualified format, e.g. "projects/some-project/locations/US/reservations/some-reservation" The location portion of the format is upper case if "US" or "EU", otherwise a lower case cloud region like "asia-northeast1". *)
+        (** Output only. The failover reservation resource name for the replica's region if this replica is used for disaster recovery (DR). Fully-qualified format, for example: "projects/\{project\}/locations/\{location\}/reservations/\{reservation\}". The location portion of the format is uppercase if "US" or "EU", otherwise a lowercase cloud region like "asia-northeast1". *)
     id : string option;
-        (** Required. The user-visible string identifier for this dataset replica. This is generally named after the region. *)
+        (** Required. The user-visible string identifier for this dataset replica. For example, [us-east4-replica]. *)
     location : string option;
-        (** Required. The logical bigquery region where this replica is located. This is upper case if "US" or "EU", otherwise a lower case cloud region like "asia-northeast1". *)
+        (** Required. The logical BigQuery region where this replica is located. This is uppercase if "US" or "EU", otherwise a lowercase cloud region like "asia-northeast1". For more information, see {{:https://cloud.google.com/bigquery/docs/locations} Dataset locations}. *)
     primary_assignment_completion_time : Ptime.t option;
-        (** Output only. After a new primary assignment is made, this is the time that the dataset's data has been fully replicated to the replica, and after which the system will use current reads in the new primary replica. *)
+        (** Output only. After a new primary assignment is made, this is the time that the dataset's data has been fully replicated to the replica, and after which the system uses current reads in the new primary replica. *)
     primary_assignment_time : Ptime.t option;
-        (** Output only. The time at which the replica was assigned primary. Only one replica will have this field populated at any point. *)
+        (** Output only. The time at which the replica was assigned primary. Only one replica has this field populated at any point. *)
     replica_options : Replica_options.t option;
-        (** Optional. Contains modify options on the replica such as set a kms key on the replica. *)
+        (** Optional. Contains modification options for the replica, such as setting a Cloud KMS key. *)
     replica_state : Replica_replica_state.t option;
-        (** Output only. Gives an explicit indicator of the replica primary state. *)
+        (** Output only. The current replication state of the replica. *)
   }
 
   val jsont : t Jsont.t
@@ -411,7 +410,7 @@ module Dataset : sig
     external_dataset_reference : External_dataset_reference.t option;
         (** Optional. Reference to a read-only external dataset defined in data catalogs outside of BigQuery. Filled out when the dataset type is EXTERNAL. *)
     failover_reservation_id : string option;
-        (** Optional. The failover reservation associated with the dataset in the regionless format. Example: .. To learn about about failover reservations see: https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview *)
+        (** Optional. The failover reservation associated with the dataset, in regionless format. For example, [{admin_project}.{failover_reservation}]. To learn about failover reservations, see {{:https://cloud.google.com/bigquery/docs/managed-disaster-recovery#overview} Managed disaster recovery overview}. *)
     friendly_name : string option;
         (** Optional. A descriptive name for the dataset. *)
     id : string option;

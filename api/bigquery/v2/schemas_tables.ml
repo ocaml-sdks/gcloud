@@ -103,6 +103,7 @@ module Big_lake_configuration = struct
     metadata_export_mode : Big_lake_configuration_metadata_export_mode.t option;
     storage_uri : string option;
     table_format : Big_lake_configuration_table_format.t option;
+    table_format_version : string option;
   }
 
   let jsont =
@@ -113,6 +114,7 @@ module Big_lake_configuration = struct
         metadata_export_mode
         storage_uri
         table_format
+        table_format_version
       ->
         {
           connection_id;
@@ -120,6 +122,7 @@ module Big_lake_configuration = struct
           metadata_export_mode;
           storage_uri;
           table_format;
+          table_format_version;
         })
     |> Jsont.Object.mem "connectionId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -139,16 +142,20 @@ module Big_lake_configuration = struct
          (Jsont.option Big_lake_configuration_table_format.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.table_format)
+    |> Jsont.Object.mem "tableFormatVersion" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.table_format_version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?connection_id ?file_format ?metadata_export_mode ?storage_uri
-      ?table_format () =
+      ?table_format ?table_format_version () =
     {
       connection_id;
       file_format;
       metadata_export_mode;
       storage_uri;
       table_format;
+      table_format_version;
     }
 
   type patch = Jsont.json
@@ -156,7 +163,7 @@ module Big_lake_configuration = struct
   let patch_jsont = Jsont.json
 
   let patch ?connection_id ?file_format ?metadata_export_mode ?storage_uri
-      ?table_format () =
+      ?table_format ?table_format_version () =
     Gcloud_runtime.Patch.make
       [
         Gcloud_runtime.Patch.value "connectionId" Jsont.string connection_id;
@@ -167,6 +174,8 @@ module Big_lake_configuration = struct
         Gcloud_runtime.Patch.value "storageUri" Jsont.string storage_uri;
         Gcloud_runtime.Patch.value "tableFormat"
           Big_lake_configuration_table_format.jsont table_format;
+        Gcloud_runtime.Patch.value "tableFormatVersion" Jsont.string
+          table_format_version;
       ]
 
   let patch_of ?before after = Gcloud_runtime.Patch.diff jsont ?before after

@@ -484,7 +484,7 @@
       }
     }
   },
-  "revision": "20261123",
+  "revision": "20261206",
   "rootUrl": "https://www.googleapis.com/",
   "schemas": {
     "ClientEncryptionDetails": {
@@ -1579,6 +1579,6 @@
   "version": "v3",
   "x-gcloud-gen": {
     "comment": "Pruned by gcloud-gen --methods: the methods of a methods file, those its operations are polled with, and the schemas they reach. gcloud-gen generates them from this document as from the whole one, their types named as there.",
-    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/7b6ed4b7751689c2a324d73787362611215c884d/discoveries/drive.v3.json"
+    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/833967f9f4fac11dcf375e093e768a3759406682/discoveries/drive.v3.json"
   }
 }

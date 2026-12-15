@@ -498,6 +498,149 @@ module Dml_statistics = struct
     }
 end
 
+module Modality_token_count_modality = struct
+  type t =
+    | MODALITY_UNSPECIFIED
+    | TEXT
+    | IMAGE
+    | VIDEO
+    | AUDIO
+    | DOCUMENT
+    | Other of string
+
+  let of_string = function
+    | "MODALITY_UNSPECIFIED" -> MODALITY_UNSPECIFIED
+    | "TEXT" -> TEXT
+    | "IMAGE" -> IMAGE
+    | "VIDEO" -> VIDEO
+    | "AUDIO" -> AUDIO
+    | "DOCUMENT" -> DOCUMENT
+    | s -> Other s
+
+  let to_string = function
+    | MODALITY_UNSPECIFIED -> "MODALITY_UNSPECIFIED"
+    | TEXT -> "TEXT"
+    | IMAGE -> "IMAGE"
+    | VIDEO -> "VIDEO"
+    | AUDIO -> "AUDIO"
+    | DOCUMENT -> "DOCUMENT"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Modality_token_count_modality" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Modality_token_count = struct
+  type t = {
+    modality : Modality_token_count_modality.t option;
+    token_count : int64 option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Modality_token_count" (fun modality token_count ->
+        { modality; token_count })
+    |> Jsont.Object.mem "modality"
+         (Jsont.option Modality_token_count_modality.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modality)
+    |> Jsont.Object.mem "tokenCount" (Jsont.option Gcloud_runtime.int64_string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.token_count)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modality ?token_count () = { modality; token_count }
+end
+
+module Endpoint_gen_ai_stats_traffic_type = struct
+  type t =
+    | TRAFFIC_TYPE_UNSPECIFIED
+    | ON_DEMAND
+    | PROVISIONED_THROUGHPUT
+    | Other of string
+
+  let of_string = function
+    | "TRAFFIC_TYPE_UNSPECIFIED" -> TRAFFIC_TYPE_UNSPECIFIED
+    | "ON_DEMAND" -> ON_DEMAND
+    | "PROVISIONED_THROUGHPUT" -> PROVISIONED_THROUGHPUT
+    | s -> Other s
+
+  let to_string = function
+    | TRAFFIC_TYPE_UNSPECIFIED -> "TRAFFIC_TYPE_UNSPECIFIED"
+    | ON_DEMAND -> "ON_DEMAND"
+    | PROVISIONED_THROUGHPUT -> "PROVISIONED_THROUGHPUT"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Endpoint_gen_ai_stats_traffic_type" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Endpoint_gen_ai_stats = struct
+  type t = {
+    cache_tokens_details : Modality_token_count.t list option;
+    candidates_tokens_details : Modality_token_count.t list option;
+    endpoint : string option;
+    prompt_tokens_details : Modality_token_count.t list option;
+    thoughts_token_count : int64 option;
+    traffic_type : Endpoint_gen_ai_stats_traffic_type.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Endpoint_gen_ai_stats"
+      (fun
+        cache_tokens_details
+        candidates_tokens_details
+        endpoint
+        prompt_tokens_details
+        thoughts_token_count
+        traffic_type
+      ->
+        {
+          cache_tokens_details;
+          candidates_tokens_details;
+          endpoint;
+          prompt_tokens_details;
+          thoughts_token_count;
+          traffic_type;
+        })
+    |> Jsont.Object.mem "cacheTokensDetails"
+         (Jsont.option (Jsont.list Modality_token_count.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache_tokens_details)
+    |> Jsont.Object.mem "candidatesTokensDetails"
+         (Jsont.option (Jsont.list Modality_token_count.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.candidates_tokens_details)
+    |> Jsont.Object.mem "endpoint" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.endpoint)
+    |> Jsont.Object.mem "promptTokensDetails"
+         (Jsont.option (Jsont.list Modality_token_count.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prompt_tokens_details)
+    |> Jsont.Object.mem "thoughtsTokenCount"
+         (Jsont.option Gcloud_runtime.int64_string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.thoughts_token_count)
+    |> Jsont.Object.mem "trafficType"
+         (Jsont.option Endpoint_gen_ai_stats_traffic_type.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.traffic_type)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache_tokens_details ?candidates_tokens_details ?endpoint
+      ?prompt_tokens_details ?thoughts_token_count ?traffic_type () =
+    {
+      cache_tokens_details;
+      candidates_tokens_details;
+      endpoint;
+      prompt_tokens_details;
+      thoughts_token_count;
+      traffic_type;
+    }
+end
+
 module Explain_query_stage_compute_mode = struct
   type t = COMPUTE_MODE_UNSPECIFIED | BIGQUERY | BI_ENGINE | Other of string
 
@@ -999,13 +1142,19 @@ end
 
 module Gen_ai_stats = struct
   type t = {
+    endpoint_stats : Endpoint_gen_ai_stats.t list option;
     error_stats : Gen_ai_error_stats.t option;
     function_stats : Gen_ai_function_stats.t list option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gen_ai_stats" (fun error_stats function_stats ->
-        { error_stats; function_stats })
+    Jsont.Object.map ~kind:"Gen_ai_stats"
+      (fun endpoint_stats error_stats function_stats ->
+        { endpoint_stats; error_stats; function_stats })
+    |> Jsont.Object.mem "endpointStats"
+         (Jsont.option (Jsont.list Endpoint_gen_ai_stats.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.endpoint_stats)
     |> Jsont.Object.mem "errorStats" (Jsont.option Gen_ai_error_stats.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_stats)
@@ -1015,7 +1164,8 @@ module Gen_ai_stats = struct
          ~enc:(fun (r : t) -> r.function_stats)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?error_stats ?function_stats () = { error_stats; function_stats }
+  let make ?endpoint_stats ?error_stats ?function_stats () =
+    { endpoint_stats; error_stats; function_stats }
 end
 
 module Job_reference = struct
@@ -1494,6 +1644,7 @@ module Job_configuration_table_copy = struct
     destination_expiration_time : Ptime.t option;
     destination_table : Schemas_3602571c.Table_reference.t option;
     operation_type : Job_configuration_table_copy_operation_type.t option;
+    recover_from_failsafe_storage : bool option;
     source_table : Schemas_3602571c.Table_reference.t option;
     source_tables : Schemas_3602571c.Table_reference.t list option;
     write_disposition : string option;
@@ -1507,6 +1658,7 @@ module Job_configuration_table_copy = struct
         destination_expiration_time
         destination_table
         operation_type
+        recover_from_failsafe_storage
         source_table
         source_tables
         write_disposition
@@ -1517,6 +1669,7 @@ module Job_configuration_table_copy = struct
           destination_expiration_time;
           destination_table;
           operation_type;
+          recover_from_failsafe_storage;
           source_table;
           source_tables;
           write_disposition;
@@ -1540,6 +1693,9 @@ module Job_configuration_table_copy = struct
          (Jsont.option Job_configuration_table_copy_operation_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.operation_type)
+    |> Jsont.Object.mem "recoverFromFailsafeStorage" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.recover_from_failsafe_storage)
     |> Jsont.Object.mem "sourceTable"
          (Jsont.option Schemas_3602571c.Table_reference.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1555,13 +1711,15 @@ module Job_configuration_table_copy = struct
 
   let make ?create_disposition ?destination_encryption_configuration
       ?destination_expiration_time ?destination_table ?operation_type
-      ?source_table ?source_tables ?write_disposition () =
+      ?recover_from_failsafe_storage ?source_table ?source_tables
+      ?write_disposition () =
     {
       create_disposition;
       destination_encryption_configuration;
       destination_expiration_time;
       destination_table;
       operation_type;
+      recover_from_failsafe_storage;
       source_table;
       source_tables;
       write_disposition;
@@ -4122,123 +4280,4 @@ module Vector_search_indexing_stats = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?base_table ?index_name () = { base_table; index_name }
-end
-
-module Vector_search_statistics_index_usage_mode = struct
-  type t =
-    | INDEX_USAGE_MODE_UNSPECIFIED
-    | UNUSED
-    | PARTIALLY_USED
-    | FULLY_USED
-    | Other of string
-
-  let of_string = function
-    | "INDEX_USAGE_MODE_UNSPECIFIED" -> INDEX_USAGE_MODE_UNSPECIFIED
-    | "UNUSED" -> UNUSED
-    | "PARTIALLY_USED" -> PARTIALLY_USED
-    | "FULLY_USED" -> FULLY_USED
-    | s -> Other s
-
-  let to_string = function
-    | INDEX_USAGE_MODE_UNSPECIFIED -> "INDEX_USAGE_MODE_UNSPECIFIED"
-    | UNUSED -> "UNUSED"
-    | PARTIALLY_USED -> "PARTIALLY_USED"
-    | FULLY_USED -> "FULLY_USED"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Vector_search_statistics_index_usage_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Stored_columns_unused_reason_code = struct
-  type t =
-    | CODE_UNSPECIFIED
-    | STORED_COLUMNS_COVER_INSUFFICIENT
-    | BASE_TABLE_HAS_RLS
-    | BASE_TABLE_HAS_CLS
-    | UNSUPPORTED_PREFILTER
-    | INTERNAL_ERROR
-    | OTHER_REASON
-    | Other of string
-
-  let of_string = function
-    | "CODE_UNSPECIFIED" -> CODE_UNSPECIFIED
-    | "STORED_COLUMNS_COVER_INSUFFICIENT" -> STORED_COLUMNS_COVER_INSUFFICIENT
-    | "BASE_TABLE_HAS_RLS" -> BASE_TABLE_HAS_RLS
-    | "BASE_TABLE_HAS_CLS" -> BASE_TABLE_HAS_CLS
-    | "UNSUPPORTED_PREFILTER" -> UNSUPPORTED_PREFILTER
-    | "INTERNAL_ERROR" -> INTERNAL_ERROR
-    | "OTHER_REASON" -> OTHER_REASON
-    | s -> Other s
-
-  let to_string = function
-    | CODE_UNSPECIFIED -> "CODE_UNSPECIFIED"
-    | STORED_COLUMNS_COVER_INSUFFICIENT -> "STORED_COLUMNS_COVER_INSUFFICIENT"
-    | BASE_TABLE_HAS_RLS -> "BASE_TABLE_HAS_RLS"
-    | BASE_TABLE_HAS_CLS -> "BASE_TABLE_HAS_CLS"
-    | UNSUPPORTED_PREFILTER -> "UNSUPPORTED_PREFILTER"
-    | INTERNAL_ERROR -> "INTERNAL_ERROR"
-    | OTHER_REASON -> "OTHER_REASON"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Stored_columns_unused_reason_code" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Stored_columns_unused_reason = struct
-  type t = {
-    code : Stored_columns_unused_reason_code.t option;
-    message : string option;
-    uncovered_columns : string list option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Stored_columns_unused_reason"
-      (fun code message uncovered_columns ->
-        { code; message; uncovered_columns })
-    |> Jsont.Object.mem "code"
-         (Jsont.option Stored_columns_unused_reason_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "uncoveredColumns"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uncovered_columns)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?code ?message ?uncovered_columns () =
-    { code; message; uncovered_columns }
-end
-
-module Stored_columns_usage = struct
-  type t = {
-    base_table : Schemas_3602571c.Table_reference.t option;
-    is_query_accelerated : bool option;
-    stored_columns_unused_reasons : Stored_columns_unused_reason.t list option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Stored_columns_usage"
-      (fun base_table is_query_accelerated stored_columns_unused_reasons ->
-        { base_table; is_query_accelerated; stored_columns_unused_reasons })
-    |> Jsont.Object.mem "baseTable"
-         (Jsont.option Schemas_3602571c.Table_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_table)
-    |> Jsont.Object.mem "isQueryAccelerated" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_query_accelerated)
-    |> Jsont.Object.mem "storedColumnsUnusedReasons"
-         (Jsont.option (Jsont.list Stored_columns_unused_reason.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stored_columns_unused_reasons)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?base_table ?is_query_accelerated ?stored_columns_unused_reasons () =
-    { base_table; is_query_accelerated; stored_columns_unused_reasons }
 end

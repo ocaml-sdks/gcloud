@@ -787,7 +787,7 @@
       }
     }
   },
-  "revision": "20261201",
+  "revision": "20261209",
   "rootUrl": "https://aiplatform.googleapis.com/",
   "schemas": {
     "GoogleCloudAiplatformV1ApiAuth": {
@@ -1640,6 +1640,13 @@
         "embedContentConfig": {
           "$ref": "GoogleCloudAiplatformV1EmbedContentRequestEmbedContentConfig",
           "description": "Optional. Configuration for the EmbedContent request."
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Optional. The labels with user-defined metadata for the request. They are used for billing and reporting only. Label keys and values can be no longer than 63 characters (Unicode codepoints) and can only contain lowercase letters, numeric characters, underscores, and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter.",
+          "type": "object"
         },
         "model": {
           "description": "Required. The name of the publisher model requested to serve the prediction. Format: `projects/{project}/locations/{location}/publishers/*/models/*`",
@@ -5866,6 +5873,6 @@
   "version_module": true,
   "x-gcloud-gen": {
     "comment": "Pruned by gcloud-gen --methods: the methods of a methods file, those its operations are polled with, and the schemas they reach. gcloud-gen generates them from this document as from the whole one, their types named as there.",
-    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/7b6ed4b7751689c2a324d73787362611215c884d/discoveries/aiplatform.v1.json"
+    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/833967f9f4fac11dcf375e093e768a3759406682/discoveries/aiplatform.v1.json"
   }
 }

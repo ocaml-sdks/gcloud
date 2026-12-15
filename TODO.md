@@ -5,17 +5,36 @@ What is open. The release steps themselves are in
 
 ## Next
 
-To propose to openapi-gen, one at a time, in this order:
+To propose to openapi-gen. None of it blocks gcloud: each one moves
+upstream a piece that every SDK needs. Its state there is to be asked
+first. By what it brings:
 
-1. Subsets of a document by a list of operations to keep, upstream
-   (`gen/src/subset.ml` does it for Discovery documents).
+1. A single-flight token cache: calls starting together once a token
+   has expired fetch one token, not one each. `Gcloud_auth` has its
+   own; it is easy to get subtly wrong, so one tested version shared by
+   the SDKs is worth having.
 2. A richer runner signature: `protect` (a finaliser that runs on
-   cancellation too, as `Gcloud_runtime.RUNNER.protect`).
-3. A single-flight token cache.
-4. A package of the fake server the tests use.
+   cancellation too, as `Gcloud_runtime.RUNNER.protect`). The service
+   layers rely on it to clean up; while it is only here, gcloud's
+   runner signature is a superset of upstream's, against a uniform way
+   to use the SDKs.
+
+Of less weight, saving duplication or maintenance only:
+
+3. A package of the fake server the tests use.
+4. Subsets of a document by a list of operations to keep
+   (`gen/src/subset.ml` does it for Discovery documents: of use to the
+   other SDKs more than here).
 
 Also discussed there: a word list or an `x-ocaml-name` extension for
 names.
+
+Of more weight than all of these, and a project rather than a
+proposal: an HTTP client of openapi-gen's own (HTTP/1.1 and HTTP/2,
+connection pooling), shared by the SDKs, which would take over the
+transport of `gcloud-grpc`. The transport code here is shaped to move
+there: no I/O in the core, a small runner signature, nothing specific
+to Google in the connection.
 
 
 The device flow for Google: a client of type "TVs and Limited Input

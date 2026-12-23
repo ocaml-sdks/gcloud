@@ -52,4 +52,5 @@
   gcloud.runtime
   gcloud-async
   async_kernel
-  async_unix))
+  async_unix
+  openapi-async-curl))

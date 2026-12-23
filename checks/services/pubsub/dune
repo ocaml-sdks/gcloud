@@ -45,4 +45,5 @@
   async_kernel
   async_unix
   core
-  unix))
+  unix
+  openapi-async-curl))

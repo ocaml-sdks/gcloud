@@ -73,7 +73,8 @@
   openapi-runtime
   async_kernel
   async_unix
-  core))
+  core
+  openapi-async-curl))
 
 (test
  (name test_logging_logs)
@@ -139,7 +140,8 @@
   gcloud-services-async.logging
   async_kernel
   async_unix
-  core))
+  core
+  openapi-async-curl))
 
 (test
  (name test_loop_cohttp)

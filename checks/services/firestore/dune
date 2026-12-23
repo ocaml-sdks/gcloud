@@ -53,4 +53,5 @@
   gcloud-api-firestore.v1
   async_kernel
   async_unix
-  unix))
+  unix
+  openapi-async-curl))

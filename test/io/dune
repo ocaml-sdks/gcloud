@@ -67,7 +67,8 @@
   gcloud-api-pubsub.v1
   async_kernel
   async_unix
-  core))
+  core
+  openapi-async-curl))
 
 ; Logs at Debug while each runner performs requests with a bearer token:
 ; no message may carry the token or a body (a recording reporter).
@@ -134,4 +135,5 @@
   gcloud.runtime
   gcloud-async
   async_kernel
-  async_unix))
+  async_unix
+  openapi-async-curl))

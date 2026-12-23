@@ -52,7 +52,8 @@
   gcloud-async
   async_kernel
   async_unix
-  core))
+  core
+  openapi-async-curl))
 
 ; The rows BigQuery sent for a table of every type, cut into the decoder's
 ; fixture (test/grpc/bigquery_storage/avro): compare DIR [IDS].

@@ -40,7 +40,8 @@
   gcloud-services-async.storage
   gcloud-async
   async_kernel
-  async_unix))
+  async_unix
+  openapi-async-curl))
 
 ; Signed URLs written to files, for curl to use (signed_lwt.ml).
 

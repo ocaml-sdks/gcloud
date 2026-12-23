@@ -52,4 +52,5 @@
   gcloud-services-async.datastore
   async_kernel
   async_unix
-  unix))
+  unix
+  openapi-async-curl))

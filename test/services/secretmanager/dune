@@ -56,4 +56,5 @@
   gcloud-api-secretmanager.v1
   async_kernel
   async_unix
-  core))
+  core
+  openapi-async-curl))

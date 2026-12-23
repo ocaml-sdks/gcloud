@@ -78,7 +78,8 @@
   gcloud-api-pubsub.v1
   async_kernel
   async_unix
-  core))
+  core
+  openapi-async-curl))
 
 (test
  (name test_batching)

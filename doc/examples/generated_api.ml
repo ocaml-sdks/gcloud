@@ -201,17 +201,19 @@ module Endpoints = struct
   (* END endpoints *)
 end
 
-module Per_call = struct
-  (* BEGIN per-call *)
+module Client_settings = struct
+  (* BEGIN client-settings *)
   let get client ~bucket =
-    Gcloud_lwt.run ~timeout:5. ~idempotent:true
-      ~headers:[ ("x-goog-request-params", "bucket=" ^ bucket) ]
-      ~on_response:(fun ~status ~headers:_ -> Printf.eprintf "%d\n" status)
-      ~on_retry:(fun ~attempt ~delay _ ->
-        Printf.eprintf "attempt %d failed, next in %.1f s\n" attempt delay)
-      client
-      (Gcloud_storage_v1.Buckets.get ~bucket ())
-  (* END per-call *)
+    let client =
+      Gcloud_lwt.Client.with_ ~timeout:5.
+        ~headers:[ ("x-goog-request-params", "bucket=" ^ bucket) ]
+        ~on_response:(fun ~status ~headers:_ -> Printf.eprintf "%d\n" status)
+        ~on_retry:(fun ~attempt ~delay _ ->
+          Printf.eprintf "attempt %d failed, next in %.1f s\n" attempt delay)
+        client
+    in
+    Gcloud_lwt.run client (Gcloud_storage_v1.Buckets.get ~bucket ())
+  (* END client-settings *)
 end
 
 module Client_headers = struct

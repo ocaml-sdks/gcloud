@@ -450,7 +450,12 @@ refused (`Unsupported`), as is delegation in another universe.
 
 gcloud's own request log (`GCLOUD_LOG`, a client's `~log`) has methods,
 URLs (secret query parameters redacted: `Gcloud_runtime.log_redact`),
-statuses and errors, never headers or bodies. What reaches `Logs`
+statuses and errors, never headers. Its events carry the bodies too,
+which `GCLOUD_LOG=debug` and `info` do not print; `GCLOUD_LOG=trace` does,
+and a token endpoint's are secrets: the signed assertion sent, the access
+token received. `trace` is for debugging, never for logs that are kept,
+and a `~log` of one's own that prints bodies (`Openapi_runner.Log.body`)
+should be as careful. What reaches `Logs`
 depends on the runner's HTTP stack (measured with a reporter recording
 every message at `Debug`):
 

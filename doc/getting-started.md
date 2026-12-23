@@ -81,10 +81,11 @@ let () = Lwt_main.run (main ())
 Operations (`Gcloud_storage_v1.Buckets.list ~project ()`) are values: they
 describe a request and how to decode its answer, and a runner sends them
 (`Gcloud_lwt.run` for one request, `all` and `items` for every page). They
-take the client, then the operation, and options such as `?timeout`,
-`?retry` or `?headers` ([Calling the generated
-API](generated-api.md#per-call-settings)); the calling form (names, argument order, options)
-is the same in every SDK built on openapi-gen. The same with Eio
+take the client, then the operation; the client holds the settings, such
+as the timeout, the retry policy or headers, and `Client.with_` gives a
+client with others ([Calling the generated
+API](generated-api.md#client-settings)); the calling form (names and
+argument order) is the same in every SDK built on openapi-gen. The same with Eio
 (`gcloud-eio`, `eio_main`):
 
 <!-- example: readme.ml eio -->
@@ -102,7 +103,9 @@ let () =
     (Gcloud_eio.items client (Gcloud_storage_v1.Buckets.list ~project ()))
 ```
 
-and with Async (`gcloud-async`), here Pub/Sub topics:
+and with Async (`gcloud-async`, whose program links openapi-async's
+backend, `openapi-async-curl`, as the Lwt one links `openapi-lwt-curl`),
+here Pub/Sub topics:
 
 <!-- example: getting_started.ml async -->
 ```ocaml
@@ -201,7 +204,9 @@ let exists client ~bucket =
 ```
 
 `GCLOUD_LOG=info` logs retries and failures on stderr, `GCLOUD_LOG=debug`
-every request (secrets in URLs redacted).
+every request (secrets in URLs redacted), and `GCLOUD_LOG=trace` every
+request with its body and the response's, which may hold tokens: for
+debugging only.
 
 ## Next
 

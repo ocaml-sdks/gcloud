@@ -148,7 +148,7 @@ let main () =
   tokens, emulators.
 - [Calling the generated API](doc/generated-api.md): names, options and
   plain members, types, pages, long-running operations, errors and
-  retries, patches, endpoints, per-call settings.
+  retries, patches, endpoints, client settings.
 - [Uploads and downloads](doc/media.md).
 - [Service layers](doc/services.md): [Cloud Storage](doc/services/storage.md),
   [Pub/Sub](doc/services/pubsub.md), [Secret Manager](doc/services/secretmanager.md),

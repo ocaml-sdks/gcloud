@@ -151,15 +151,15 @@ let deploy client ~parent ~image =
   Lwt.return s.uri
 ]}
 
-For anything else that has to be waited for (a resource reaching a state, a job of an API without operations), [Gcloud_lwt.poll client ready op] sends [op] until [ready] of its answer is [Some r]: openapi-gen's [poll], with [run]'s options and requests, growing delays, an optional [~deadline] (then [Operation_timeout], named after the request's path), and [~first], an answer already in hand. [Operation.wait] is the one for long-running operations: it knows how to poll each API's, and gives their typed result or [Operation_failed].
+For anything else that has to be waited for (a resource reaching a state, a job of an API without operations), [Gcloud_lwt.poll client ready op] sends [op] until [ready] of its answer is [Some r]: openapi-gen's [poll], with [run]'s requests and the client's settings, growing delays, an optional [~deadline] (then [Operation_timeout], named after the request's path), and [~first], an answer already in hand. [Operation.wait] is the one for long-running operations: it knows how to poll each API's, and gives their typed result or [Operation_failed].
 
 {1 Streamed answers}
 
-An answer that comes as it is produced, as server-sent events or JSON Lines, is read with [Gcloud_lwt.stream_with client decoder op] (Eio's and Async's alike): openapi-gen's [stream_with], with [run]'s options and requests. The decoder ([Openapi_runner.Stream.sse_json codec], [json_lines codec], or one of its own) cuts the body into items, each given to [~on_item] as it arrives, and builds a result once the body has ended. Retries happen until the first item, so that no item comes twice: a failure before it, such as an error event that the decoder raises, is retried only as [~verdict] says (below); after it, a body broken off is a transport error, not an end. Raising from [on_item] stops the stream and closes the connection, as cancelling the Lwt promise or the Eio fiber does. [~timeout] bounds each wait for the body (a stream lasts as long as it keeps moving, and [on_item]'s time does not count unless [~count_pauses:true]); [~deadline] bounds the whole call, its retries and its body, and fails it with [Other (Deadline _)], not a transport error.
+An answer that comes as it is produced, as server-sent events or JSON Lines, is read with [Gcloud_lwt.stream_with client decoder op] (Eio's and Async's alike): openapi-gen's [stream_with], with [run]'s requests and the client's settings. The decoder ([Openapi_runner.Stream.sse_json codec], [json_lines codec], or one of its own) cuts the body into items, each given to [~on_item] as it arrives, and builds a result once the body has ended. Retries happen until the first item, so that no item comes twice: a failure before it, such as an error event that the decoder raises, is retried only as the client's verdict says (below); after it, a body broken off is a transport error, not an end. Raising from [on_item] stops the stream and closes the connection, as cancelling the Lwt promise or the Eio fiber does. The client's timeout bounds each wait for the body (a stream lasts as long as it keeps moving, and [on_item]'s time does not count unless [~count_pauses:true]); [~deadline] bounds the whole call, its retries and its body, and fails it with [Other (Deadline _)], not a transport error.
 
-[with_stream client decoder op f] reads the same items as they are wanted, rather than as they come: [f] gets a reader, whose [next ()] gives the next item ([None] at the end) and whose [result ()] is the decoder's result once the end has come. It suits code that hands the items on, as a stream or an iterator of its own, or stops at any point: the connection is closed once [f] is done, whether the body was read to its end or not. [~timeout] bounds each wait within [next], not [f]'s time between two reads; with [~count_pauses:true], that time counts too, as in a body read through [with_response_body]. [with_response_body] gives the raw body of one attempt instead, read on demand, for code that cuts it and retries on its own (the Vertex AI layer's streams).
+[with_stream client decoder op f] reads the same items as they are wanted, rather than as they come: [f] gets a reader, whose [next ()] gives the next item ([None] at the end) and whose [result ()] is the decoder's result once the end has come. It suits code that hands the items on, as a stream or an iterator of its own, or stops at any point: the connection is closed once [f] is done, whether the body was read to its end or not. The client's timeout bounds each wait within [next], not [f]'s time between two reads; with [~count_pauses:true], that time counts too, as in a body read through [with_response_body]. [with_response_body] gives the raw body of one attempt instead, read on demand, for code that cuts it and retries on its own (the Vertex AI layer's streams).
 
-Every call that retries takes [~verdict], a function of openapi-gen's error and of the verdict that [Gcloud_runtime.retry_rules] gave it (with the server's delay), whose answer is applied as it is: for a stream, an error event before the first item can be retried with [Retry { delay = None; safe = true }]; for a [POST] the API documents as safe to send again after a [503], the same; [Fail] stops the retries of an idempotent call. The client's retry policy still bounds them.
+A client's verdict ([Client.with_ ~verdict]) is a function of openapi-gen's error and of the verdict that [Gcloud_runtime.retry_rules] gave it (with the server's delay), whose answer every call that retries applies as it is: for a stream, an error event before the first item can be retried with [Retry { delay = None; safe = true }]; for a [POST] the API documents as safe to send again after a [503], the same; [Fail] stops the retries of an idempotent call. The client's retry policy still bounds them.
 
 Over REST, Google answers a server-streaming method with one JSON array, which [run] reads whole for the methods that [gen/annotations] marks ([Gcloud_runtime.stream]). A method that takes [alt=sse] in its query, as Gemini's [streamGenerateContent], answers server-sent events instead; an error that ends such a stream comes as an event with an [error] member, with the status 200, for the item's codec or [on_item] to look for.
 
@@ -199,7 +199,7 @@ let create_topic client ~name =
       | e -> Lwt.fail e)
 ]}
 
-Retries (the client's policy, [Gcloud_runtime.Retry.default]: 2 retries): rate limits (429, and a 403 whose older-form reason is [rateLimitExceeded], [userRateLimitExceeded] or [apiLimitExceeded]) whatever the method; transport errors, 408 and 5xx only if the request is idempotent by its HTTP method ([GET], [PUT], [DELETE]), unless the call says [~idempotent:true]; never another 403 or a 409. The delay is [Retry-After], else [RetryInfo], else exponential backoff with jitter. A client's policy, log function and response cache (for [GET]s with an [ETag]) are [Gcloud_runtime.Retry], [Log] and [Cache] (openapi-gen's [Openapi_runner]'s):
+Retries (the client's policy, [Gcloud_runtime.Retry.default]: 2 retries): rate limits (429, and a 403 whose older-form reason is [rateLimitExceeded], [userRateLimitExceeded] or [apiLimitExceeded]) whatever the method; transport errors, 408 and 5xx only if the request is idempotent by its HTTP method ([GET], [PUT], [DELETE]), unless the operation is made idempotent ([Gcloud_runtime.with_idempotent true op]); never another 403 or a 409. The delay is [Retry-After], else [RetryInfo], else exponential backoff with jitter. A client's policy, log function and response cache (for [GET]s with an [ETag]) are [Gcloud_runtime.Retry], [Log] and [Cache] (openapi-gen's [Openapi_runner]'s):
 
 <!-- example: generated_api.ml retries -->
 
@@ -303,48 +303,52 @@ let one client ~topic ~body =
 
 mTLS endpoints are not supported.
 
-{1 Per-call settings}
+{1 Client settings}
 
-[run client op], [fold_pages client f acc op], [all client op] and [items client op] take these options, the page functions for each page's request:
+[run client op], [fold_pages client f acc op], [all client op] and [items client op] send their requests with the client's settings, the page functions each page's request. [Client.with_ c] is the client [c] with other settings for the calls that need them; it shares the credentials, the cache and the connections of [c]:
 
 {ul
-{- [?timeout]: per attempt, in seconds (default: the client's);}
-{- [?retry]: the retry policy (default: the client's);}
-{- [?idempotent]: whether the request may be sent again after a failure (default: the operation's, else by method; [true] for pages);}
+{- [?timeout]: per attempt, in seconds;}
+{- [?retry]: the retry policy;}
 {- [?follow_redirects] (default: yes);}
 {- [?headers]: added, replacing the operation's and the client's of the same name;}
 {- [?on_response]: the status and headers of every response;}
 {- [?on_retry]: called before each retry with the attempt that failed (from 1), the delay before the next one and the runner's error ([Openapi_runner.error]; [Gcloud_runtime.of_runner_error] gives the [Gcloud_runtime.error] the call would fail with);}
-{- [?credentials]: with [~credentials:false], the request carries none of the client's credentials (no token, which is not fetched, no API key, no quota project), for a URL that carries its own authorization, such as a signed URL; plain [http] is then not refused. The request goes where any other goes (the client's [base_url] if it has one).}}
+{- [?verdict]: how a failure is retried, given the runner's error and the verdict of [Gcloud_runtime.retry_rules];}
+{- [?credentials]: with [~credentials:false], the requests carry none of the client's credentials (no token, which is not fetched, no API key, no quota project), for a URL that carries its own authorization, such as a signed URL; plain [http] is then not refused. The requests go where any other goes (the client's [base_url] if it has one).}}
 
-The calling form (the names, the order of the arguments, the options) is the same in every SDK built on openapi-gen: [Openapi_lwt.CALLS] and [Openapi_lwt.PAGES] state it (and Eio's and Async's), with each SDK's own client and pages, and [Gcloud_lwt], [Gcloud_eio] and [Gcloud_async] satisfy them, [poll] and [stream_with] included. [bound client] gives these functions bound to a client ([let g = Gcloud_lwt.bound client in g.all op]), with their options.
+The settings not given are those of [c], and the callbacks are called after those of [c]. Whether a request may be sent again after a failure belongs to the operation: [Gcloud_runtime.with_idempotent true op] for a [POST] that changes nothing, such as Pub/Sub's [pull] (by default, its HTTP method says; pages are requested as idempotent unless the operation says otherwise).
+
+The calling form (the names and the order of the arguments) is the same in every SDK built on openapi-gen: [Openapi_lwt.CALLS] and [Openapi_lwt.PAGES] state it (and Eio's and Async's), with each SDK's own client and pages, and [Gcloud_lwt], [Gcloud_eio] and [Gcloud_async] satisfy them, [poll], [stream_with] and [fold_pages_until] included.
 
 [Client.make ?cache] keeps [ETag]ged answers and sends [If-None-Match] (entries keyed by the request's headers, the token included).
 
-[Client.make], [of_credentials] and [default] take [?headers], sent with every request of the client: calls, pages, the polls of long-running operations, media requests, those to an upload's session URI included (whatever its host, and although they carry no credentials). They replace the operation's headers of the same names, in any case: those it was generated with and those of [Gcloud_runtime.with_headers]; a call's [run ~headers] replace them in turn. Credentials and the quota project are not client headers: [Authorization], [x-goog-api-key] and [x-goog-user-project] fail with [Invalid_argument] (give them as the client's [auth], credentials or [~quota_project]); a [User-Agent] or [Content-Type] is ignored ([~user_agent]). Client headers are not sent to token endpoints. Put no secret in them.
+[Client.make], [of_credentials] and [default] take [?headers], sent with every request of the client: calls, pages, the polls of long-running operations, media requests, those to an upload's session URI included (whatever its host, and although they carry no credentials). They replace the operation's headers of the same names, in any case: those it was generated with and those of [Gcloud_runtime.with_headers]; those of [Client.with_ ~headers] replace them in turn. Credentials and the quota project are not client headers: [Authorization], [x-goog-api-key] and [x-goog-user-project] fail with [Invalid_argument] (give them as the client's [auth], credentials or [~quota_project]); a [User-Agent] or [Content-Type] is ignored ([~user_agent]). Client headers are not sent to token endpoints. Put no secret in them.
 
-<!-- example: generated_api.ml per-call -->
+<!-- example: generated_api.ml client-settings -->
 
 {@ocaml[
 let get client ~bucket =
-  Gcloud_lwt.run ~timeout:5. ~idempotent:true
-    ~headers:[ ("x-goog-request-params", "bucket=" ^ bucket) ]
-    ~on_response:(fun ~status ~headers:_ -> Printf.eprintf "%d\n" status)
-    ~on_retry:(fun ~attempt ~delay _ ->
-      Printf.eprintf "attempt %d failed, next in %.1f s\n" attempt delay)
-    client
-    (Gcloud_storage_v1.Buckets.get ~bucket ())
+  let client =
+    Gcloud_lwt.Client.with_ ~timeout:5.
+      ~headers:[ ("x-goog-request-params", "bucket=" ^ bucket) ]
+      ~on_response:(fun ~status ~headers:_ -> Printf.eprintf "%d\n" status)
+      ~on_retry:(fun ~attempt ~delay _ ->
+        Printf.eprintf "attempt %d failed, next in %.1f s\n" attempt delay)
+      client
+  in
+  Gcloud_lwt.run client (Gcloud_storage_v1.Buckets.get ~bucket ())
 ]}
 
-[GCLOUD_LOG=info] logs retries and failures on stderr, [GCLOUD_LOG=debug] every request; API keys, upload session URIs and other secrets in URLs are redacted ([Gcloud_runtime.log_redact]).
+[GCLOUD_LOG=info] logs retries and failures on stderr, [GCLOUD_LOG=debug] every request; API keys, upload session URIs and other secrets in URLs are redacted ([Gcloud_runtime.log_redact]). [GCLOUD_LOG=trace] adds the bodies of requests and responses, which may hold tokens: for debugging only.
 
 {1 API versions}
 
 A Discovery document may name, for each method, the dated interface it describes ([apiVersion]): each method of Compute's [v1], whose document is the interface [2026-11-01]. Its operation sends it as the header [x-goog-api-version], as Google's own clients do; without it Compute answers as its legacy [v1], whose members differ and which lacks some of the document's methods. The method's docs say it ("Sends", "API version"). The polls of a long-running operation it starts send the same version, as do its media requests (but those to a resumable upload's session URI, which Google's clients send without it).
 
-A header of that name given with the call replaces it, in any case, and only one is sent: [Gcloud_runtime.with_headers [ ("x-goog-api-version", "2026-09-01") ] op], or the runner's [run ~headers] (which replaces both). The polls of an operation keep the version of the method that started it, whatever its call sent; to poll under another, run [Gcloud_runtime.Operation.get o] with [with_headers].
+A header of that name given with the call replaces it, in any case, and only one is sent: [Gcloud_runtime.with_headers [ ("x-goog-api-version", "2026-09-01") ] op], or the client's [Client.with_ ~headers] (which replaces both). The polls of an operation keep the version of the method that started it, whatever its call sent; to poll under another, run [Gcloud_runtime.Operation.get o] with [with_headers].
 
-To choose a version for every call of a client that calls Compute only, give it as a client header ({{:#per-call-settings} Per-call settings}): it replaces the operation's on every request of the client, the polls of its operations included, and so does it replace [with_headers]' (a call's [run ~headers] still replaces it):
+To choose a version for every call of a client that calls Compute only, give it as a client header ({{:#client-settings} Client settings}): it replaces the operation's on every request of the client, the polls of its operations included, and so does it replace [with_headers]' ([Client.with_ ~headers] still replaces it):
 
 <!-- example: generated_api.ml client-headers -->
 
@@ -357,6 +361,6 @@ let client () =
     ()
 ]}
 
-A client header goes to every API called with that client (one client serves every API): this client sends Compute's version to Cloud Storage, Pub/Sub or any other API it calls as well. To give a version to Compute only, give it per call ([run ~headers], [Gcloud_runtime.with_headers]), or keep a client for Compute alone.
+A client header goes to every API called with that client (one client serves every API): this client sends Compute's version to Cloud Storage, Pub/Sub or any other API it calls as well. To give a version to Compute only, give it per call ([Gcloud_runtime.with_headers]), or keep a client for Compute alone ([Client.with_ ~headers]).
 
 Compute lists the versions it accepts when given one it does not know (400 [INVALID_ARGUMENT]); [v1] is its legacy one.

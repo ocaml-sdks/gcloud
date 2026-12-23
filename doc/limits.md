@@ -123,7 +123,7 @@ answers server-sent events with `alt=sse`, reads it with the runners'
   chosen per call (an operation's polls then keep the version of the
   method that started it) or per client (a client header, which reaches
   every request, polls included); a client's version replaces
-  `with_headers`' too, only a call's `run ~headers` replaces it
+  `with_headers`' too, only `Client.with_ ~headers` replaces it
   ([API versions](generated-api.md#api-versions)).
 - **Batch requests** (`batchPath`): not supported (concurrency does the
   same job).

@@ -389,7 +389,7 @@ each chunk (above); with a policy's `max_elapsed`, an attempt's timeout
 is cut to what is left of it when the attempt starts (for a stream, the
 wait for each chunk too). Nothing bounds a whole stream that keeps
 moving. `count_tokens` and the embeddings take the client's timeout
-(60 s by default), or `?timeout`. A timeout is `Other (Transport "timed
+(60 s by default; `Client.with_ ~timeout` for another). A timeout is `Other (Transport "timed
 out after ...")`.
 
 **403 `PERMISSION_DENIED`, "Access requires an eligible paid billing

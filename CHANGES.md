@@ -337,11 +337,12 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
 - `GCLOUD_LOG=trace` logs each API request with its body and the
   response's (openapi-gen's `trace` level): for debugging only, since
   they may hold secrets (Secret Manager's payloads, IAM Credentials'
-  generated tokens and signatures). The token clients (the runners'
-  `http`) log at `debug` instead, without bodies
-  (`Gcloud_runtime.token_log`): no client secret, assertion or token
-  reaches stderr through `GCLOUD_LOG`. A `~log` of one's own is used as
-  given, and sees the token endpoints' bodies if it reads them.
+  generated tokens and signatures). The token clients' requests (the
+  runners' `http`: token endpoints, the metadata server, IAM Credentials
+  as a credentials source) are secret operations (openapi-gen's
+  `Openapi_runtime.op.secret`): their log events carry no body, whatever
+  the logger, so that no client secret, assertion or token reaches a log,
+  through `GCLOUD_LOG=trace` or a `~log` of one's own.
 
 ### Since openapi-gen `48d60e9`
 

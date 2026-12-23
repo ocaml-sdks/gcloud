@@ -547,8 +547,8 @@ every request; API keys, upload session URIs and other secrets in URLs are
 redacted (`Gcloud_runtime.log_redact`). `GCLOUD_LOG=trace` adds the
 bodies of API requests and responses, which may hold secrets (Secret
 Manager's payloads, IAM Credentials' generated tokens and signatures):
-for debugging only. Token endpoints' requests and responses are logged
-without their bodies ([Authentication](authentication.md#tokens-in-logs)).
+for debugging only. The token endpoints' requests carry no body in any
+log event ([Authentication](authentication.md#tokens-in-logs)).
 
 ## API versions
 

@@ -24,7 +24,9 @@ val http :
   Auth.http
 (** How providers reach token endpoints: the runner's [run], with
     [timeout] per attempt (default 60 s) and [now] (default: the backend's
-    clock). *)
+    clock). Its log is [log], else
+    {!Gcloud_runtime.token_log}'s: with [GCLOUD_LOG=trace], the token
+    endpoints' requests and responses without their bodies. *)
 
 (** {1 OAuth 2.0}
 
@@ -74,7 +76,9 @@ module Client : sig
       (default {!Openapi_runner.Retry.default}: 2 retries); what is retried
       is {!Gcloud_runtime.retry_rules}'s. Logs ([log], or
       [GCLOUD_LOG=debug|trace|info] by default) report URLs, API key
-      included; [trace] prints the bodies too, tokens included.
+      included; [trace] prints the bodies of API requests and responses
+      too, which may hold secrets (the token endpoints' requests, those
+      of {!http}, are logged without their bodies).
 
       [cache] (none by default; e.g. [Openapi_runner.Cache.lru ()]): {!val-run}
       and the page functions send a [GET] answered before with an [ETag]

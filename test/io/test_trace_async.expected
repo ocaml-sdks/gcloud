@@ -1,0 +1,21 @@
+async, GCLOUD_LOG=trace: 11 lines on stderr
+  authorization code: in no line
+  PKCE verifier: in no line
+  client secret: in no line
+  refresh token: in no line
+  first access token: in no line
+  refreshed access token: in no line
+  token requests: 4 lines
+  API request body: in 1 lines
+  API response body: in 2 lines
+  | [gcloud] POST <fake>/token
+  | [gcloud] POST <fake>/token: 200 in <t>
+  | [gcloud] GET <fake>/v1/projects/p/topics/t
+  | [gcloud] GET <fake>/v1/projects/p/topics/t: 200 in <t>
+  | [gcloud]   body: {"name":"projects/p/topics/t","labels":{"k":"RESPONSE-BODY-MARKER"}}
+  | [gcloud] PATCH <fake>/v1/projects/p/topics/t
+  | [gcloud]   body: {"topic":{"labels":{"k":"REQUEST-BODY-MARKER"},"name":"projects/p/topics/t"},"updateMask":"labels"}
+  | [gcloud] PATCH <fake>/v1/projects/p/topics/t: 200 in <t>
+  | [gcloud]   body: {"name":"projects/p/topics/t","labels":{"k":"RESPONSE-BODY-MARKER"}}
+  | [gcloud] POST <fake>/token
+  | [gcloud] POST <fake>/token: 200 in <t>

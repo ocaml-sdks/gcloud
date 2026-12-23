@@ -22,7 +22,11 @@ let result p =
 
 (* Token endpoints: a client of its own, without credentials. *)
 let http ?timeout ?log ?user_agent ?(now = R.now) () =
-  let client = R.Client.make ?log ?user_agent (Openapi_runner.Headers []) in
+  let client =
+    R.Client.make
+      ?log:(Gcloud_runtime.token_log log)
+      ?user_agent (Openapi_runner.Headers [])
+  in
   Auth.make_http ~now ~run:(fun ~timeout:t ~retry op ->
       let timeout = match t with Some _ -> t | None -> timeout in
       result (R.run (R.Client.with_ ?timeout ~retry client) op))

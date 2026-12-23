@@ -25,7 +25,9 @@ let result f = try Ok (f ()) with Openapi_runner.Error e -> Error e
 let http ?timeout ?log ?user_agent ?now conn =
   let now = match now with Some f -> f | None -> fun () -> R.now conn in
   let client =
-    R.Client.make ?log ?user_agent (Openapi_runner.Headers []) conn
+    R.Client.make
+      ?log:(Gcloud_runtime.token_log log)
+      ?user_agent (Openapi_runner.Headers []) conn
   in
   Auth.make_http ~now ~run:(fun ~timeout:t ~retry op ->
       let timeout = match t with Some _ -> t | None -> timeout in

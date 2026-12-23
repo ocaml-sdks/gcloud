@@ -137,3 +137,75 @@
   async_kernel
   async_unix
   openapi-async-curl))
+
+; GCLOUD_LOG=trace, from the environment: the token endpoints' requests on
+; stderr without their bodies (no secret, no token), the API calls' with
+; theirs (Trace_check).
+
+(library
+ (name trace_check)
+ (modules trace_check)
+ (optional)
+ (libraries logs_check unix))
+
+(test
+ (name test_trace_lwt)
+ (modules test_trace_lwt)
+ (package gcloud-lwt)
+ (enabled_if %{lib-available:logs})
+ (action
+  (setenv
+   GCLOUD_LOG
+   trace
+   (run %{test})))
+ (libraries
+  trace_check
+  logs_check
+  fake_api
+  gcloud.runtime
+  gcloud.auth
+  gcloud-lwt
+  openapi-lwt-curl
+  lwt
+  lwt.unix))
+
+(test
+ (name test_trace_eio)
+ (modules test_trace_eio)
+ (package gcloud-eio)
+ (enabled_if %{lib-available:logs})
+ (action
+  (setenv
+   GCLOUD_LOG
+   trace
+   (run %{test})))
+ (libraries
+  trace_check
+  logs_check
+  fake_api
+  gcloud.runtime
+  gcloud.auth
+  gcloud-eio
+  eio
+  eio_main))
+
+(test
+ (name test_trace_async)
+ (modules test_trace_async)
+ (package gcloud-async)
+ (enabled_if %{lib-available:logs})
+ (action
+  (setenv
+   GCLOUD_LOG
+   trace
+   (run %{test})))
+ (libraries
+  trace_check
+  logs_check
+  fake_api
+  gcloud.runtime
+  gcloud.auth
+  gcloud-async
+  async_kernel
+  async_unix
+  openapi-async-curl))

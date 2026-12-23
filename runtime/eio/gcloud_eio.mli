@@ -37,7 +37,9 @@ val http :
   Auth.http
 (** How providers reach token endpoints: the runner's [run], with
     [timeout] per attempt (default 60 s) and [now] (default: the
-    context's clock). *)
+    context's clock). Its log is [log], else
+    {!Gcloud_runtime.token_log}'s: with [GCLOUD_LOG=trace], the token
+    endpoints' requests and responses without their bodies. *)
 
 (** {1 OAuth 2.0}
 

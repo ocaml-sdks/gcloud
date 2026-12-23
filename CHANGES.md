@@ -334,9 +334,14 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   program links its backend too, `openapi-async-curl` (libcurl in Async's
   thread pool), as it links `openapi-lwt-curl` or another backend with
   Lwt.
-- `GCLOUD_LOG=trace` logs each request with its body and the response's
-  (openapi-gen's `trace` level): for debugging only, since a token
-  endpoint's are secrets.
+- `GCLOUD_LOG=trace` logs each API request with its body and the
+  response's (openapi-gen's `trace` level): for debugging only, since
+  they may hold secrets (Secret Manager's payloads, IAM Credentials'
+  generated tokens and signatures). The token clients (the runners'
+  `http`) log at `debug` instead, without bodies
+  (`Gcloud_runtime.token_log`): no client secret, assertion or token
+  reaches stderr through `GCLOUD_LOG`. A `~log` of one's own is used as
+  given, and sees the token endpoints' bodies if it reads them.
 
 ### Since openapi-gen `48d60e9`
 

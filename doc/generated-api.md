@@ -545,8 +545,10 @@ let get client ~bucket =
 `GCLOUD_LOG=info` logs retries and failures on stderr, `GCLOUD_LOG=debug`
 every request; API keys, upload session URIs and other secrets in URLs are
 redacted (`Gcloud_runtime.log_redact`). `GCLOUD_LOG=trace` adds the
-bodies of requests and responses, which may hold tokens: for debugging
-only.
+bodies of API requests and responses, which may hold secrets (Secret
+Manager's payloads, IAM Credentials' generated tokens and signatures):
+for debugging only. Token endpoints' requests and responses are logged
+without their bodies ([Authentication](authentication.md#tokens-in-logs)).
 
 ## API versions
 

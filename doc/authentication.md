@@ -250,7 +250,10 @@ web page cannot end the sign-in; with it, the user refusing
 read as untrusted input, as credential files are: its URLs must be Google's (`~trust_urls:true` accepts others, which
 are not used anyway), and only `googleapis.com` is supported. The code,
 the PKCE verifier, the client secret and the tokens are in no error
-message, no log event of the runner and no message of its own to `Logs`
+message, no line that `GCLOUD_LOG` prints (`trace` included), no log
+event as `Openapi_runner.Log.pp` prints it (an event's body, which a
+`~log` of one's own may read, has them) and no message of its own to
+`Logs`
 (but Eio's TLS library hex-dumps requests at `Debug`: [Tokens in
 logs](#tokens-in-logs)).
 
@@ -451,11 +454,18 @@ refused (`Unsupported`), as is delegation in another universe.
 gcloud's own request log (`GCLOUD_LOG`, a client's `~log`) has methods,
 URLs (secret query parameters redacted: `Gcloud_runtime.log_redact`),
 statuses and errors, never headers. Its events carry the bodies too,
-which `GCLOUD_LOG=debug` and `info` do not print; `GCLOUD_LOG=trace` does,
-and a token endpoint's are secrets: the signed assertion sent, the access
-token received. `trace` is for debugging, never for logs that are kept,
-and a `~log` of one's own that prints bodies (`Openapi_runner.Log.body`)
-should be as careful. What reaches `Logs`
+which `GCLOUD_LOG=debug` and `info` do not print. `GCLOUD_LOG=trace`
+prints the bodies of API requests and responses, which may hold secrets
+(Secret Manager's payloads, the tokens and signatures that IAM
+Credentials generates): it is for debugging, never for logs that are
+kept. The token endpoints' requests and responses (the metadata server,
+OAuth 2.0 and STS token endpoints, IAM Credentials as a credentials
+source) are logged without their bodies, `trace` or not
+(`Gcloud_runtime.token_log`): their bodies are the secrets themselves,
+client secrets, signed assertions, refresh and access tokens. A `~log`
+of one's own given to `http` or `Client.default` that reads bodies
+(`Openapi_runner.Log.body`) sees the token endpoints' too. What reaches
+`Logs`
 depends on the runner's HTTP stack (measured with a reporter recording
 every message at `Debug`):
 

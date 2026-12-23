@@ -205,8 +205,9 @@ let exists client ~bucket =
 
 `GCLOUD_LOG=info` logs retries and failures on stderr, `GCLOUD_LOG=debug`
 every request (secrets in URLs redacted), and `GCLOUD_LOG=trace` every
-request with its body and the response's, which may hold tokens: for
-debugging only.
+API request with its body and the response's, which may hold secrets:
+for debugging only. Token endpoints' requests are logged without their
+bodies.
 
 ## Next
 

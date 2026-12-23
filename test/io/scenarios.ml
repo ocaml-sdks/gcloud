@@ -1132,9 +1132,9 @@ module Make (R : RUNNER) = struct
     shown ();
     R.return ()
 
-  (* The options of every SDK built on openapi-gen (Openapi_*.CALLS and
+  (* The settings of every SDK built on openapi-gen (Openapi_*.CALLS and
      PAGES): a call without credentials, redirects, the retries seen, and
-     the options of each page's request. *)
+     the settings of each page's request. *)
   let calls server =
     pr "== calls without credentials";
     let get = P.Projects.Topics.get ~topic:"projects/p/topics/t" () in

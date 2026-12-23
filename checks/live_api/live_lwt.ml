@@ -10,7 +10,7 @@ let () =
     let bind = Lwt.bind
     let catch = Lwt.catch
     let fail = Lwt.fail
-    let run ?idempotent op = Gcloud_lwt.run ?idempotent client op
+    let run op = Gcloud_lwt.run client op
     let all op = Gcloud_lwt.all client op
     let fold_pages f acc op = Gcloud_lwt.fold_pages client f acc op
 

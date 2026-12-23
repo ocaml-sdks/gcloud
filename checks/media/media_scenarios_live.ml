@@ -25,7 +25,7 @@ module type RUNNER = sig
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
   val fail : exn -> 'a io
-  val run : ?idempotent:bool -> 'a G.op -> 'a io
+  val run : 'a G.op -> 'a io
   val all : ('r, 'i) G.Page.t G.op -> 'i list io
 
   module Media : Gm.S with type 'a io = 'a io and type client = client

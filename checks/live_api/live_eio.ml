@@ -15,7 +15,7 @@ let () =
       let bind x f = f x
       let catch = Gcloud_eio.Io.catch
       let fail = raise
-      let run ?idempotent op = Gcloud_eio.run ?idempotent client op
+      let run op = Gcloud_eio.run client op
       let all op = Gcloud_eio.all client op
       let fold_pages f acc op = Gcloud_eio.fold_pages client f acc op
 

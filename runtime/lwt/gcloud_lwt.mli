@@ -24,9 +24,9 @@ val http :
   Auth.http
 (** How providers reach token endpoints: the runner's [run], with
     [timeout] per attempt (default 60 s) and [now] (default: the backend's
-    clock). Its log is [log], else
-    {!Gcloud_runtime.token_log}'s: with [GCLOUD_LOG=trace], the token
-    endpoints' requests and responses without their bodies. *)
+    clock). Its requests are secret operations
+    ({!Openapi_runtime.op.secret}): their log events, [log]'s or
+    [GCLOUD_LOG]'s, carry no body. *)
 
 (** {1 OAuth 2.0}
 
@@ -78,7 +78,7 @@ module Client : sig
       [GCLOUD_LOG=debug|trace|info] by default) report URLs, API key
       included; [trace] prints the bodies of API requests and responses
       too, which may hold secrets (the token endpoints' requests, those
-      of {!http}, are logged without their bodies).
+      of {!http}, carry no body in any log event).
 
       [cache] (none by default; e.g. [Openapi_runner.Cache.lru ()]): {!val-run}
       and the page functions send a [GET] answered before with an [ETag]

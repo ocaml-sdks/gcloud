@@ -1084,21 +1084,6 @@ module Api = struct
   let log_redact = google_log_redact
 end
 
-(* GCLOUD_LOG for the token clients: [trace] as [debug], so that no
-   token endpoint's body (client secrets, assertions, tokens) is printed;
-   read once, as Api's (Env_api: the variable and the name of its
-   logger). *)
-let token_log_from_env ?(getenv = Sys.getenv_opt) () =
-  let getenv v =
-    match getenv v with
-    | Some s when String.lowercase_ascii (String.trim s) = "trace" ->
-        Some "debug"
-    | s -> s
-  in
-  Openapi_runner.Log.from_env ~var:"GCLOUD_LOG" ~name:"gcloud" ~getenv ()
-
-let token_log = Openapi_runner.Log.resolver (fun () -> token_log_from_env ())
-
 (* Pages *)
 
 module Page = struct

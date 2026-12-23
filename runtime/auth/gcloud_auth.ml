@@ -1006,13 +1006,17 @@ module Make (Io : IO) = struct
           (* The URL as given: its origin, then its path and query (a base
              URL would lose a final /). Token requests are safe to repeat:
              retried after a 5xx or a transport error whatever their
-             method. *)
+             method. Their bodies hold secrets (client secrets, assertions,
+             refresh and access tokens), and so do some of the metadata
+             server's answers: every request of this client is secret,
+             its bodies in no log event. *)
           let op =
             Openapi_runtime.make ~meth
               ~base_url:(Gcloud_runtime.url_origin u)
               ~path:u.target
               ~headers:(List.filter (fun h -> not (is_ct h)) r.headers)
-              ?body ~idempotent:true ~response:Openapi_runtime.Raw ()
+              ?body ~idempotent:true ~secret:true ~response:Openapi_runtime.Raw
+              ()
           in
           let retry =
             Openapi_runner.Retry.make ~max_retries:(max 0 (attempts - 1)) ()

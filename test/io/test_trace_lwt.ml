@@ -1,11 +1,12 @@
-(* GCLOUD_LOG=trace with Gcloud_lwt (Trace_check): the token endpoints'
-   bodies on no line of stderr, the API calls' on some. *)
+(* The token endpoints' bodies on no line of stderr, the API calls' on
+   some, with Gcloud_lwt (Trace_check): GCLOUD_LOG=trace, then a ~log
+   printing every body. *)
 
-let () =
+let scenario name ?log () =
   let server = Fake_api.start () in
   Fake_api.set_handler server Logs_check.consent_handler;
   let base = Fake_api.base_url server in
-  let h = Gcloud_lwt.http ~timeout:10. () in
+  let h = Gcloud_lwt.http ~timeout:10. ?log () in
   let h =
     {
       h with
@@ -28,7 +29,7 @@ let () =
                    Lwt.return ()
                | Ok g ->
                    let c =
-                     Gcloud_lwt.Client.of_credentials ~base_url:base
+                     Gcloud_lwt.Client.of_credentials ~base_url:base ?log
                        (Gcloud_lwt.Auth.of_grant h g)
                    in
                    let refreshed =
@@ -39,5 +40,9 @@ let () =
                        Lwt.bind (Gcloud_lwt.run c Logs_check.post) (fun _ ->
                            Lwt.map ignore (Gcloud_lwt.Auth.token refreshed))))))
   in
-  Trace_check.report "lwt" ~base err;
+  Trace_check.report name ~base err;
   Fake_api.stop server
+
+let () =
+  scenario (Trace_check.from_env "lwt") ();
+  scenario (Trace_check.own "lwt") ?log:Trace_check.own_log ()

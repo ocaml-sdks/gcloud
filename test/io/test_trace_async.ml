@@ -1,13 +1,14 @@
-(* GCLOUD_LOG=trace with Gcloud_async (Trace_check): the token endpoints'
-   bodies on no line of stderr, the API calls' on some. *)
+(* The token endpoints' bodies on no line of stderr, the API calls' on
+   some, with Gcloud_async (Trace_check): GCLOUD_LOG=trace, then a ~log
+   printing every body. *)
 
 open Async_kernel
 
-let () =
+let scenario name ?log () =
   let server = Fake_api.start () in
   Fake_api.set_handler server Logs_check.consent_handler;
   let base = Fake_api.base_url server in
-  let h = Gcloud_async.http ~timeout:10. () in
+  let h = Gcloud_async.http ~timeout:10. ?log () in
   let h =
     {
       h with
@@ -32,7 +33,7 @@ let () =
                     Deferred.unit
                 | Ok g ->
                     let c =
-                      Gcloud_async.Client.of_credentials ~base_url:base
+                      Gcloud_async.Client.of_credentials ~base_url:base ?log
                         (Gcloud_async.Auth.of_grant h g)
                     in
                     let refreshed =
@@ -47,5 +48,9 @@ let () =
                             Deferred.ignore_m
                               (Gcloud_async.Auth.token refreshed))))))
   in
-  Trace_check.report "async" ~base err;
+  Trace_check.report name ~base err;
   Fake_api.stop server
+
+let () =
+  scenario (Trace_check.from_env "async") ();
+  scenario (Trace_check.own "async") ?log:Trace_check.own_log ()

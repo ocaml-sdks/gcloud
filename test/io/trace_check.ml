@@ -1,8 +1,20 @@
-(* GCLOUD_LOG=trace, from the environment (the test's action sets it):
-   what reaches stderr while a runner's token client (http, no ~log)
-   exchanges a consent code and refreshes, and an API client sends a GET
-   and a PATCH. The token endpoints' secrets must be in no line, the
-   token requests' lines must be there, and so must the API bodies. *)
+(* What reaches stderr while a runner's token client (http) exchanges a
+   consent code and refreshes, and an API client sends a GET and a
+   PATCH: with GCLOUD_LOG=trace from the environment (the test's action
+   sets it) and no ~log, then with a ~log of the test's own that prints
+   every event's body. The token endpoints' secrets must be in no line,
+   the token requests' lines must be there, and so must the API
+   bodies. *)
+
+(* The scenarios' names: the environment's level, the test's logger. *)
+let from_env name =
+  Printf.sprintf "%s, GCLOUD_LOG=%s" name
+    (Option.value (Sys.getenv_opt "GCLOUD_LOG") ~default:"(unset)")
+
+let own name = name ^ ", a ~log printing every body"
+
+let own_log : (Openapi_runner.Log.event -> unit) option =
+  Some (Openapi_runner.Log.to_stderr ~name:"own" ~bodies:true)
 
 (* stderr into a file while [f] runs. *)
 let capture f =
@@ -91,9 +103,7 @@ let report name ~base err =
          lines)
   in
   let count sub = count_any [ sub ] in
-  Printf.printf "%s, GCLOUD_LOG=%s: %d lines on stderr\n" name
-    (Option.value (Sys.getenv_opt "GCLOUD_LOG") ~default:"(unset)")
-    (List.length lines);
+  Printf.printf "%s: %d lines on stderr\n" name (List.length lines);
   List.iter
     (fun (what, s) ->
       match count_any s with

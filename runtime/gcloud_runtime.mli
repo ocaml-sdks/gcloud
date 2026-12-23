@@ -613,21 +613,10 @@ module Api : Openapi_runner.API
     bodies sent and received: for debugging only, since they may hold
     secrets, such as Secret Manager's payloads or the tokens and
     signatures of IAM Credentials) or [info] (retries and failures),
-    their URLs redacted ({!log_redact}: API keys, session URIs). The token
-    endpoints' requests are logged by {!token_log}'s logger, without their
-    bodies. *)
-
-val token_log :
-  (Openapi_runner.Log.event -> unit) option ->
-  (Openapi_runner.Log.event -> unit) option
-(** [token_log log] is the logger of the clients that get tokens (the
-    runners' [http]): [log] when given, else the one [GCLOUD_LOG] asks
-    for, [trace] giving [debug]'s, which prints no body. The token
-    endpoints' requests and responses (client secrets, signed assertions,
-    refresh and access tokens) are logged without their bodies; a logger
-    of one's own that reads bodies ({!Openapi_runner.Log.body}) sees
-    them. [GCLOUD_LOG] is read once, by the first call without a
-    logger. *)
+    their URLs redacted ({!log_redact}: API keys, session URIs). The
+    requests of the runners' token clients ([http]) are secret operations
+    ({!Openapi_runtime.op.secret}): their events carry no body, whatever
+    the logger. *)
 
 (** {1 The runners' settings}
 

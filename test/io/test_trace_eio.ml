@@ -1,7 +1,8 @@
-(* GCLOUD_LOG=trace with Gcloud_eio (Trace_check): the token endpoints'
-   bodies on no line of stderr, the API calls' on some. *)
+(* The token endpoints' bodies on no line of stderr, the API calls' on
+   some, with Gcloud_eio (Trace_check): GCLOUD_LOG=trace, then a ~log
+   printing every body. *)
 
-let () =
+let scenario name ?log () =
   let server = Fake_api.start () in
   Fake_api.set_handler server Logs_check.consent_handler;
   let base = Fake_api.base_url server in
@@ -12,7 +13,7 @@ let () =
               Gcloud_eio.make ~net:(Eio.Stdenv.net env)
                 ~clock:(Eio.Stdenv.clock env) ()
             in
-            let h = Gcloud_eio.http ~timeout:10. conn in
+            let h = Gcloud_eio.http ~timeout:10. ?log conn in
             let h =
               {
                 h with
@@ -30,7 +31,7 @@ let () =
             | Error e -> Format.printf "exchange: %a@." Gcloud_auth.pp_error e
             | Ok g ->
                 let c =
-                  Gcloud_eio.Client.of_credentials ~base_url:base
+                  Gcloud_eio.Client.of_credentials ~base_url:base ?log
                     (Gcloud_eio.Auth.of_grant h g)
                     conn
                 in
@@ -41,5 +42,9 @@ let () =
                      (Gcloud_eio.Auth.credentials ~now:h.now ~describe:"refresh"
                         (Gcloud_eio.Auth.authorized_user h g.user)))))
   in
-  Trace_check.report "eio" ~base err;
+  Trace_check.report name ~base err;
   Fake_api.stop server
+
+let () =
+  scenario (Trace_check.from_env "eio") ();
+  scenario (Trace_check.own "eio") ?log:Trace_check.own_log ()

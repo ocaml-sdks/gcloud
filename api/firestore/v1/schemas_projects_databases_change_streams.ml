@@ -6,12 +6,14 @@ module Collection_group_scope = struct
   type t = { collection_group_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Collection_group_scope" (fun collection_group_id ->
-        { collection_group_id })
-    |> Jsont.Object.mem "collectionGroupId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.collection_group_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Collection_group_scope"
+           (fun collection_group_id -> { collection_group_id })
+        |> Jsont.Object.mem "collectionGroupId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.collection_group_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?collection_group_id () = { collection_group_id }
 end
@@ -35,57 +37,59 @@ module Change_stream = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Change_stream"
-      (fun
-        collection_group_scope
-        create_time
-        database_scope
-        etag
-        name
-        retention_period
-        start_time
-        update_time
-      ->
-        {
-          collection_group_scope;
-          create_time;
-          database_scope;
-          etag;
-          name;
-          retention_period;
-          start_time;
-          update_time;
-        })
-    |> Jsont.Object.mem "collectionGroupScope"
-         (Jsont.option Collection_group_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.collection_group_scope)
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "databaseScope" (Jsont.option Database_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.database_scope)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "retentionPeriod"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_period)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Change_stream"
+           (fun
+             collection_group_scope
+             create_time
+             database_scope
+             etag
+             name
+             retention_period
+             start_time
+             update_time
+           ->
+             {
+               collection_group_scope;
+               create_time;
+               database_scope;
+               etag;
+               name;
+               retention_period;
+               start_time;
+               update_time;
+             })
+        |> Jsont.Object.mem "collectionGroupScope"
+             (Jsont.option Collection_group_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.collection_group_scope)
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "databaseScope" (Jsont.option Database_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.database_scope)
+        |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "retentionPeriod"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_period)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?collection_group_scope ?create_time ?database_scope ?etag ?name
       ?retention_period ?start_time ?update_time () =
@@ -105,13 +109,15 @@ module List_change_streams_response = struct
   type t = { change_streams : Change_stream.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_change_streams_response" (fun change_streams ->
-        { change_streams })
-    |> Jsont.Object.mem "changeStreams"
-         (Jsont.option (Jsont.list Change_stream.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.change_streams)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_change_streams_response"
+           (fun change_streams -> { change_streams })
+        |> Jsont.Object.mem "changeStreams"
+             (Jsont.option (Jsont.list Change_stream.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.change_streams)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?change_streams () = { change_streams }
 end

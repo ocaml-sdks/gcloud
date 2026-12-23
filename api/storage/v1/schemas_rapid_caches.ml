@@ -21,84 +21,87 @@ module Rapid_cache = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rapid_cache"
-      (fun
-        admission_policy
-        bucket
-        cache_type
-        create_time
-        id
-        ingest_on_write
-        kind
-        pending_update
-        rapid_cache_id
-        self_link
-        state
-        ttl
-        update_time
-        zone
-      ->
-        {
-          admission_policy;
-          bucket;
-          cache_type;
-          create_time;
-          id;
-          ingest_on_write;
-          kind;
-          pending_update;
-          rapid_cache_id;
-          self_link;
-          state;
-          ttl;
-          update_time;
-          zone;
-        })
-    |> Jsont.Object.mem "admissionPolicy" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.admission_policy)
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "cacheType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_type)
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ingestOnWrite" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ingest_on_write)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "pendingUpdate" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pending_update)
-    |> Jsont.Object.mem "rapidCacheId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rapid_cache_id)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "ttl" (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rapid_cache"
+           (fun
+             admission_policy
+             bucket
+             cache_type
+             create_time
+             id
+             ingest_on_write
+             kind
+             pending_update
+             rapid_cache_id
+             self_link
+             state
+             ttl
+             update_time
+             zone
+           ->
+             {
+               admission_policy;
+               bucket;
+               cache_type;
+               create_time;
+               id;
+               ingest_on_write;
+               kind;
+               pending_update;
+               rapid_cache_id;
+               self_link;
+               state;
+               ttl;
+               update_time;
+               zone;
+             })
+        |> Jsont.Object.mem "admissionPolicy" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.admission_policy)
+        |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "cacheType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_type)
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "ingestOnWrite" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ingest_on_write)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "pendingUpdate" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pending_update)
+        |> Jsont.Object.mem "rapidCacheId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rapid_cache_id)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "ttl"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?admission_policy ?bucket ?cache_type ?create_time ?id
       ?ingest_on_write ?kind ?pending_update ?rapid_cache_id ?self_link ?state
@@ -159,19 +162,21 @@ module Rapid_caches_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rapid_caches_schema"
-      (fun items kind next_page_token -> { items; kind; next_page_token })
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Rapid_cache.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rapid_caches_schema"
+           (fun items kind next_page_token -> { items; kind; next_page_token })
+        |> Jsont.Object.mem "items"
+             (Jsont.option (Jsont.list Rapid_cache.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?items ?kind ?next_page_token () = { items; kind; next_page_token }
 end

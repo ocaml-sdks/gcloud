@@ -18,8 +18,10 @@ module Saved_query_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Saved_query_visibility" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Saved_query_visibility" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Saved_query = struct
@@ -35,56 +37,59 @@ module Saved_query = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Saved_query"
-      (fun
-        create_time
-        description
-        display_name
-        logging_query
-        name
-        ops_analytics_query
-        update_time
-        visibility
-      ->
-        {
-          create_time;
-          description;
-          display_name;
-          logging_query;
-          name;
-          ops_analytics_query;
-          update_time;
-          visibility;
-        })
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "loggingQuery"
-         (Jsont.option Schemas_4ae6cbc8.Logging_query.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logging_query)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "opsAnalyticsQuery"
-         (Jsont.option Schemas_4ae6cbc8.Ops_analytics_query.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ops_analytics_query)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.mem "visibility" (Jsont.option Saved_query_visibility.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Saved_query"
+           (fun
+             create_time
+             description
+             display_name
+             logging_query
+             name
+             ops_analytics_query
+             update_time
+             visibility
+           ->
+             {
+               create_time;
+               description;
+               display_name;
+               logging_query;
+               name;
+               ops_analytics_query;
+               update_time;
+               visibility;
+             })
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "loggingQuery"
+             (Jsont.option Schemas_4ae6cbc8.Logging_query.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging_query)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "opsAnalyticsQuery"
+             (Jsont.option Schemas_4ae6cbc8.Ops_analytics_query.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ops_analytics_query)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.mem "visibility"
+             (Jsont.option Saved_query_visibility.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?create_time ?description ?display_name ?logging_query ?name
       ?ops_analytics_query ?update_time ?visibility () =
@@ -108,21 +113,23 @@ module List_saved_queries_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_saved_queries_response"
-      (fun next_page_token saved_queries unreachable ->
-        { next_page_token; saved_queries; unreachable })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "savedQueries"
-         (Jsont.option (Jsont.list Saved_query.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saved_queries)
-    |> Jsont.Object.mem "unreachable"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unreachable)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_saved_queries_response"
+           (fun next_page_token saved_queries unreachable ->
+             { next_page_token; saved_queries; unreachable })
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "savedQueries"
+             (Jsont.option (Jsont.list Saved_query.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saved_queries)
+        |> Jsont.Object.mem "unreachable"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unreachable)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?next_page_token ?saved_queries ?unreachable () =
     { next_page_token; saved_queries; unreachable }

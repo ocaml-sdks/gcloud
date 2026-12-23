@@ -11,34 +11,36 @@ module Bucket_autoclass = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_autoclass"
-      (fun
-        enabled
-        terminal_storage_class
-        terminal_storage_class_update_time
-        toggle_time
-      ->
-        {
-          enabled;
-          terminal_storage_class;
-          terminal_storage_class_update_time;
-          toggle_time;
-        })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "terminalStorageClass" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.terminal_storage_class)
-    |> Jsont.Object.mem "terminalStorageClassUpdateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.terminal_storage_class_update_time)
-    |> Jsont.Object.mem "toggleTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.toggle_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_autoclass"
+           (fun
+             enabled
+             terminal_storage_class
+             terminal_storage_class_update_time
+             toggle_time
+           ->
+             {
+               enabled;
+               terminal_storage_class;
+               terminal_storage_class_update_time;
+               toggle_time;
+             })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "terminalStorageClass" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.terminal_storage_class)
+        |> Jsont.Object.mem "terminalStorageClassUpdateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.terminal_storage_class_update_time)
+        |> Jsont.Object.mem "toggleTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.toggle_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?terminal_storage_class ?terminal_storage_class_update_time
       ?toggle_time () =
@@ -73,12 +75,14 @@ module Bucket_billing = struct
   type t = { requester_pays : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_billing" (fun requester_pays ->
-        { requester_pays })
-    |> Jsont.Object.mem "requesterPays" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requester_pays)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_billing" (fun requester_pays ->
+             { requester_pays })
+        |> Jsont.Object.mem "requesterPays" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requester_pays)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?requester_pays () = { requester_pays }
 
@@ -102,25 +106,27 @@ module Bucket_cors_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_cors_item"
-      (fun max_age_seconds method_ origin response_header ->
-        { max_age_seconds; method_; origin; response_header })
-    |> Jsont.Object.mem "maxAgeSeconds" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_age_seconds)
-    |> Jsont.Object.mem "method"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "origin"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "responseHeader"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response_header)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_cors_item"
+           (fun max_age_seconds method_ origin response_header ->
+             { max_age_seconds; method_; origin; response_header })
+        |> Jsont.Object.mem "maxAgeSeconds" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_age_seconds)
+        |> Jsont.Object.mem "method"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.method_)
+        |> Jsont.Object.mem "origin"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "responseHeader"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response_header)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_age_seconds ?method_ ?origin ?response_header () =
     { max_age_seconds; method_; origin; response_header }
@@ -130,13 +136,15 @@ module Bucket_custom_placement_config = struct
   type t = { data_locations : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_custom_placement_config"
-      (fun data_locations -> { data_locations })
-    |> Jsont.Object.mem "dataLocations"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_locations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_custom_placement_config"
+           (fun data_locations -> { data_locations })
+        |> Jsont.Object.mem "dataLocations"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_locations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_locations () = { data_locations }
 
@@ -170,10 +178,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Bucket_encryption_customer_managed_encryption_enforcement_config_restriction_mode"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Bucket_encryption_customer_managed_encryption_enforcement_config_restriction_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Bucket_encryption_customer_managed_encryption_enforcement_config = struct
@@ -186,21 +196,24 @@ module Bucket_encryption_customer_managed_encryption_enforcement_config = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Bucket_encryption_customer_managed_encryption_enforcement_config"
-      (fun effective_time restriction_mode ->
-        { effective_time; restriction_mode })
-    |> Jsont.Object.mem "effectiveTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_time)
-    |> Jsont.Object.mem "restrictionMode"
-         (Jsont.option
-            Bucket_encryption_customer_managed_encryption_enforcement_config_restriction_mode
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restriction_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Bucket_encryption_customer_managed_encryption_enforcement_config"
+           (fun effective_time restriction_mode ->
+             { effective_time; restriction_mode })
+        |> Jsont.Object.mem "effectiveTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_time)
+        |> Jsont.Object.mem "restrictionMode"
+             (Jsont.option
+                Bucket_encryption_customer_managed_encryption_enforcement_config_restriction_mode
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restriction_mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_time ?restriction_mode () =
     { effective_time; restriction_mode }
@@ -238,10 +251,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Bucket_encryption_customer_supplied_encryption_enforcement_config_restriction_mode"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Bucket_encryption_customer_supplied_encryption_enforcement_config_restriction_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Bucket_encryption_customer_supplied_encryption_enforcement_config =
@@ -255,21 +270,24 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Bucket_encryption_customer_supplied_encryption_enforcement_config"
-      (fun effective_time restriction_mode ->
-        { effective_time; restriction_mode })
-    |> Jsont.Object.mem "effectiveTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_time)
-    |> Jsont.Object.mem "restrictionMode"
-         (Jsont.option
-            Bucket_encryption_customer_supplied_encryption_enforcement_config_restriction_mode
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restriction_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Bucket_encryption_customer_supplied_encryption_enforcement_config"
+           (fun effective_time restriction_mode ->
+             { effective_time; restriction_mode })
+        |> Jsont.Object.mem "effectiveTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_time)
+        |> Jsont.Object.mem "restrictionMode"
+             (Jsont.option
+                Bucket_encryption_customer_supplied_encryption_enforcement_config_restriction_mode
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restriction_mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_time ?restriction_mode () =
     { effective_time; restriction_mode }
@@ -307,10 +325,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Bucket_encryption_google_managed_encryption_enforcement_config_restriction_mode"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Bucket_encryption_google_managed_encryption_enforcement_config_restriction_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Bucket_encryption_google_managed_encryption_enforcement_config = struct
@@ -323,21 +343,24 @@ module Bucket_encryption_google_managed_encryption_enforcement_config = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Bucket_encryption_google_managed_encryption_enforcement_config"
-      (fun effective_time restriction_mode ->
-        { effective_time; restriction_mode })
-    |> Jsont.Object.mem "effectiveTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_time)
-    |> Jsont.Object.mem "restrictionMode"
-         (Jsont.option
-            Bucket_encryption_google_managed_encryption_enforcement_config_restriction_mode
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restriction_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Bucket_encryption_google_managed_encryption_enforcement_config"
+           (fun effective_time restriction_mode ->
+             { effective_time; restriction_mode })
+        |> Jsont.Object.mem "effectiveTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_time)
+        |> Jsont.Object.mem "restrictionMode"
+             (Jsont.option
+                Bucket_encryption_google_managed_encryption_enforcement_config_restriction_mode
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restriction_mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_time ?restriction_mode () =
     { effective_time; restriction_mode }
@@ -371,40 +394,46 @@ module Bucket_encryption = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_encryption"
-      (fun
-        customer_managed_encryption_enforcement_config
-        customer_supplied_encryption_enforcement_config
-        default_kms_key_name
-        google_managed_encryption_enforcement_config
-      ->
-        {
-          customer_managed_encryption_enforcement_config;
-          customer_supplied_encryption_enforcement_config;
-          default_kms_key_name;
-          google_managed_encryption_enforcement_config;
-        })
-    |> Jsont.Object.mem "customerManagedEncryptionEnforcementConfig"
-         (Jsont.option
-            Bucket_encryption_customer_managed_encryption_enforcement_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_managed_encryption_enforcement_config)
-    |> Jsont.Object.mem "customerSuppliedEncryptionEnforcementConfig"
-         (Jsont.option
-            Bucket_encryption_customer_supplied_encryption_enforcement_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_supplied_encryption_enforcement_config)
-    |> Jsont.Object.mem "defaultKmsKeyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_kms_key_name)
-    |> Jsont.Object.mem "googleManagedEncryptionEnforcementConfig"
-         (Jsont.option
-            Bucket_encryption_google_managed_encryption_enforcement_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.google_managed_encryption_enforcement_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_encryption"
+           (fun
+             customer_managed_encryption_enforcement_config
+             customer_supplied_encryption_enforcement_config
+             default_kms_key_name
+             google_managed_encryption_enforcement_config
+           ->
+             {
+               customer_managed_encryption_enforcement_config;
+               customer_supplied_encryption_enforcement_config;
+               default_kms_key_name;
+               google_managed_encryption_enforcement_config;
+             })
+        |> Jsont.Object.mem "customerManagedEncryptionEnforcementConfig"
+             (Jsont.option
+                Bucket_encryption_customer_managed_encryption_enforcement_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               r.customer_managed_encryption_enforcement_config)
+        |> Jsont.Object.mem "customerSuppliedEncryptionEnforcementConfig"
+             (Jsont.option
+                Bucket_encryption_customer_supplied_encryption_enforcement_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               r.customer_supplied_encryption_enforcement_config)
+        |> Jsont.Object.mem "defaultKmsKeyName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_kms_key_name)
+        |> Jsont.Object.mem "googleManagedEncryptionEnforcementConfig"
+             (Jsont.option
+                Bucket_encryption_google_managed_encryption_enforcement_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               r.google_managed_encryption_enforcement_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?customer_managed_encryption_enforcement_config
       ?customer_supplied_encryption_enforcement_config ?default_kms_key_name
@@ -445,12 +474,14 @@ module Bucket_hierarchical_namespace = struct
   type t = { enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_hierarchical_namespace" (fun enabled ->
-        { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_hierarchical_namespace" (fun enabled ->
+             { enabled })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled () = { enabled }
 
@@ -469,16 +500,18 @@ module Bucket_iam_configuration_bucket_policy_only = struct
   type t = { enabled : bool option; locked_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_iam_configuration_bucket_policy_only"
-      (fun enabled locked_time -> { enabled; locked_time })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "lockedTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.locked_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_iam_configuration_bucket_policy_only"
+           (fun enabled locked_time -> { enabled; locked_time })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "lockedTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.locked_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?locked_time () = { enabled; locked_time }
 
@@ -501,17 +534,19 @@ module Bucket_iam_configuration_uniform_bucket_level_access = struct
   type t = { enabled : bool option; locked_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Bucket_iam_configuration_uniform_bucket_level_access"
-      (fun enabled locked_time -> { enabled; locked_time })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "lockedTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.locked_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Bucket_iam_configuration_uniform_bucket_level_access"
+           (fun enabled locked_time -> { enabled; locked_time })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "lockedTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.locked_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?locked_time () = { enabled; locked_time }
 
@@ -539,30 +574,32 @@ module Bucket_iam_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_iam_configuration"
-      (fun
-        bucket_policy_only
-        public_access_prevention
-        uniform_bucket_level_access
-      ->
-        {
-          bucket_policy_only;
-          public_access_prevention;
-          uniform_bucket_level_access;
-        })
-    |> Jsont.Object.mem "bucketPolicyOnly"
-         (Jsont.option Bucket_iam_configuration_bucket_policy_only.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket_policy_only)
-    |> Jsont.Object.mem "publicAccessPrevention" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_access_prevention)
-    |> Jsont.Object.mem "uniformBucketLevelAccess"
-         (Jsont.option
-            Bucket_iam_configuration_uniform_bucket_level_access.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uniform_bucket_level_access)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_iam_configuration"
+           (fun
+             bucket_policy_only
+             public_access_prevention
+             uniform_bucket_level_access
+           ->
+             {
+               bucket_policy_only;
+               public_access_prevention;
+               uniform_bucket_level_access;
+             })
+        |> Jsont.Object.mem "bucketPolicyOnly"
+             (Jsont.option Bucket_iam_configuration_bucket_policy_only.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket_policy_only)
+        |> Jsont.Object.mem "publicAccessPrevention" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_access_prevention)
+        |> Jsont.Object.mem "uniformBucketLevelAccess"
+             (Jsont.option
+                Bucket_iam_configuration_uniform_bucket_level_access.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uniform_bucket_level_access)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bucket_policy_only ?public_access_prevention
       ?uniform_bucket_level_access () =
@@ -597,13 +634,15 @@ module Bucket_ip_filter_public_network_source = struct
   type t = { allowed_ip_cidr_ranges : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_ip_filter_public_network_source"
-      (fun allowed_ip_cidr_ranges -> { allowed_ip_cidr_ranges })
-    |> Jsont.Object.mem "allowedIpCidrRanges"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_ip_cidr_ranges)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_ip_filter_public_network_source"
+           (fun allowed_ip_cidr_ranges -> { allowed_ip_cidr_ranges })
+        |> Jsont.Object.mem "allowedIpCidrRanges"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_ip_cidr_ranges)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_ip_cidr_ranges () = { allowed_ip_cidr_ranges }
 
@@ -628,17 +667,19 @@ module Bucket_ip_filter_vpc_network_sources_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_ip_filter_vpc_network_sources_item"
-      (fun allowed_ip_cidr_ranges network ->
-        { allowed_ip_cidr_ranges; network })
-    |> Jsont.Object.mem "allowedIpCidrRanges"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_ip_cidr_ranges)
-    |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_ip_filter_vpc_network_sources_item"
+           (fun allowed_ip_cidr_ranges network ->
+             { allowed_ip_cidr_ranges; network })
+        |> Jsont.Object.mem "allowedIpCidrRanges"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_ip_cidr_ranges)
+        |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_ip_cidr_ranges ?network () =
     { allowed_ip_cidr_ranges; network }
@@ -655,40 +696,43 @@ module Bucket_ip_filter = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_ip_filter"
-      (fun
-        allow_all_service_agent_access
-        allow_cross_org_vpcs
-        mode
-        public_network_source
-        vpc_network_sources
-      ->
-        {
-          allow_all_service_agent_access;
-          allow_cross_org_vpcs;
-          mode;
-          public_network_source;
-          vpc_network_sources;
-        })
-    |> Jsont.Object.mem "allowAllServiceAgentAccess" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_all_service_agent_access)
-    |> Jsont.Object.mem "allowCrossOrgVpcs" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_cross_org_vpcs)
-    |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "publicNetworkSource"
-         (Jsont.option Bucket_ip_filter_public_network_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_network_source)
-    |> Jsont.Object.mem "vpcNetworkSources"
-         (Jsont.option
-            (Jsont.list Bucket_ip_filter_vpc_network_sources_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vpc_network_sources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_ip_filter"
+           (fun
+             allow_all_service_agent_access
+             allow_cross_org_vpcs
+             mode
+             public_network_source
+             vpc_network_sources
+           ->
+             {
+               allow_all_service_agent_access;
+               allow_cross_org_vpcs;
+               mode;
+               public_network_source;
+               vpc_network_sources;
+             })
+        |> Jsont.Object.mem "allowAllServiceAgentAccess"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.allow_all_service_agent_access)
+        |> Jsont.Object.mem "allowCrossOrgVpcs" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_cross_org_vpcs)
+        |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "publicNetworkSource"
+             (Jsont.option Bucket_ip_filter_public_network_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_network_source)
+        |> Jsont.Object.mem "vpcNetworkSources"
+             (Jsont.option
+                (Jsont.list Bucket_ip_filter_vpc_network_sources_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vpc_network_sources)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_all_service_agent_access ?allow_cross_org_vpcs ?mode
       ?public_network_source ?vpc_network_sources () =
@@ -728,15 +772,17 @@ module Bucket_lifecycle_rule_item_action = struct
   type t = { storage_class : string option; type_ : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_lifecycle_rule_item_action"
-      (fun storage_class type_ -> { storage_class; type_ })
-    |> Jsont.Object.mem "storageClass" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage_class)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_lifecycle_rule_item_action"
+           (fun storage_class type_ -> { storage_class; type_ })
+        |> Jsont.Object.mem "storageClass" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.storage_class)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?storage_class ?type_ () = { storage_class; type_ }
 end
@@ -760,90 +806,92 @@ module Bucket_lifecycle_rule_item_condition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_lifecycle_rule_item_condition"
-      (fun
-        age
-        created_before
-        custom_time_before
-        days_since_custom_time
-        days_since_noncurrent_time
-        is_live
-        matches_pattern
-        matches_prefix
-        matches_storage_class
-        matches_suffix
-        noncurrent_time_before
-        num_newer_versions
-        size_above_bytes
-        size_below_bytes
-      ->
-        {
-          age;
-          created_before;
-          custom_time_before;
-          days_since_custom_time;
-          days_since_noncurrent_time;
-          is_live;
-          matches_pattern;
-          matches_prefix;
-          matches_storage_class;
-          matches_suffix;
-          noncurrent_time_before;
-          num_newer_versions;
-          size_above_bytes;
-          size_below_bytes;
-        })
-    |> Jsont.Object.mem "age" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.age)
-    |> Jsont.Object.mem "createdBefore"
-         (Gcloud_runtime.optional Gcloud_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_before)
-    |> Jsont.Object.mem "customTimeBefore"
-         (Gcloud_runtime.optional Gcloud_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_time_before)
-    |> Jsont.Object.mem "daysSinceCustomTime" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.days_since_custom_time)
-    |> Jsont.Object.mem "daysSinceNoncurrentTime" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.days_since_noncurrent_time)
-    |> Jsont.Object.mem "isLive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_live)
-    |> Jsont.Object.mem "matchesPattern" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.matches_pattern)
-    |> Jsont.Object.mem "matchesPrefix"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.matches_prefix)
-    |> Jsont.Object.mem "matchesStorageClass"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.matches_storage_class)
-    |> Jsont.Object.mem "matchesSuffix"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.matches_suffix)
-    |> Jsont.Object.mem "noncurrentTimeBefore"
-         (Gcloud_runtime.optional Gcloud_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.noncurrent_time_before)
-    |> Jsont.Object.mem "numNewerVersions" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_newer_versions)
-    |> Jsont.Object.mem "sizeAboveBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.size_above_bytes)
-    |> Jsont.Object.mem "sizeBelowBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.size_below_bytes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_lifecycle_rule_item_condition"
+           (fun
+             age
+             created_before
+             custom_time_before
+             days_since_custom_time
+             days_since_noncurrent_time
+             is_live
+             matches_pattern
+             matches_prefix
+             matches_storage_class
+             matches_suffix
+             noncurrent_time_before
+             num_newer_versions
+             size_above_bytes
+             size_below_bytes
+           ->
+             {
+               age;
+               created_before;
+               custom_time_before;
+               days_since_custom_time;
+               days_since_noncurrent_time;
+               is_live;
+               matches_pattern;
+               matches_prefix;
+               matches_storage_class;
+               matches_suffix;
+               noncurrent_time_before;
+               num_newer_versions;
+               size_above_bytes;
+               size_below_bytes;
+             })
+        |> Jsont.Object.mem "age" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.age)
+        |> Jsont.Object.mem "createdBefore"
+             (Gcloud_runtime.optional Gcloud_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_before)
+        |> Jsont.Object.mem "customTimeBefore"
+             (Gcloud_runtime.optional Gcloud_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_time_before)
+        |> Jsont.Object.mem "daysSinceCustomTime" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.days_since_custom_time)
+        |> Jsont.Object.mem "daysSinceNoncurrentTime" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.days_since_noncurrent_time)
+        |> Jsont.Object.mem "isLive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_live)
+        |> Jsont.Object.mem "matchesPattern" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.matches_pattern)
+        |> Jsont.Object.mem "matchesPrefix"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.matches_prefix)
+        |> Jsont.Object.mem "matchesStorageClass"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.matches_storage_class)
+        |> Jsont.Object.mem "matchesSuffix"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.matches_suffix)
+        |> Jsont.Object.mem "noncurrentTimeBefore"
+             (Gcloud_runtime.optional Gcloud_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.noncurrent_time_before)
+        |> Jsont.Object.mem "numNewerVersions" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_newer_versions)
+        |> Jsont.Object.mem "sizeAboveBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.size_above_bytes)
+        |> Jsont.Object.mem "sizeBelowBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.size_below_bytes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?age ?created_before ?custom_time_before ?days_since_custom_time
       ?days_since_noncurrent_time ?is_live ?matches_pattern ?matches_prefix
@@ -874,17 +922,19 @@ module Bucket_lifecycle_rule_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_lifecycle_rule_item" (fun action condition ->
-        { action; condition })
-    |> Jsont.Object.mem "action"
-         (Jsont.option Bucket_lifecycle_rule_item_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "condition"
-         (Jsont.option Bucket_lifecycle_rule_item_condition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_lifecycle_rule_item"
+           (fun action condition -> { action; condition })
+        |> Jsont.Object.mem "action"
+             (Jsont.option Bucket_lifecycle_rule_item_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "condition"
+             (Jsont.option Bucket_lifecycle_rule_item_condition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?action ?condition () = { action; condition }
 end
@@ -893,12 +943,14 @@ module Bucket_lifecycle = struct
   type t = { rule : Bucket_lifecycle_rule_item.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_lifecycle" (fun rule -> { rule })
-    |> Jsont.Object.mem "rule"
-         (Jsont.option (Jsont.list Bucket_lifecycle_rule_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rule)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_lifecycle" (fun rule -> { rule })
+        |> Jsont.Object.mem "rule"
+             (Jsont.option (Jsont.list Bucket_lifecycle_rule_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rule)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?rule () = { rule }
 
@@ -921,15 +973,18 @@ module Bucket_logging = struct
   type t = { log_bucket : string option; log_object_prefix : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_logging" (fun log_bucket log_object_prefix ->
-        { log_bucket; log_object_prefix })
-    |> Jsont.Object.mem "logBucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_bucket)
-    |> Jsont.Object.mem "logObjectPrefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_object_prefix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_logging"
+           (fun log_bucket log_object_prefix ->
+             { log_bucket; log_object_prefix })
+        |> Jsont.Object.mem "logBucket" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_bucket)
+        |> Jsont.Object.mem "logObjectPrefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_object_prefix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?log_bucket ?log_object_prefix () = { log_bucket; log_object_prefix }
 
@@ -952,11 +1007,13 @@ module Bucket_object_retention = struct
   type t = { mode : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_object_retention" (fun mode -> { mode })
-    |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_object_retention" (fun mode -> { mode })
+        |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mode () = { mode }
 
@@ -975,15 +1032,17 @@ module Bucket_owner = struct
   type t = { entity : string option; entity_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_owner" (fun entity entity_id ->
-        { entity; entity_id })
-    |> Jsont.Object.mem "entity" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity)
-    |> Jsont.Object.mem "entityId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_owner" (fun entity entity_id ->
+             { entity; entity_id })
+        |> Jsont.Object.mem "entity" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entity)
+        |> Jsont.Object.mem "entityId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entity_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?entity ?entity_id () = { entity; entity_id }
 
@@ -1009,21 +1068,23 @@ module Bucket_retention_policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_retention_policy"
-      (fun effective_time is_locked retention_period ->
-        { effective_time; is_locked; retention_period })
-    |> Jsont.Object.mem "effectiveTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_time)
-    |> Jsont.Object.mem "isLocked" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_locked)
-    |> Jsont.Object.mem "retentionPeriod"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_period)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_retention_policy"
+           (fun effective_time is_locked retention_period ->
+             { effective_time; is_locked; retention_period })
+        |> Jsont.Object.mem "effectiveTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_time)
+        |> Jsont.Object.mem "isLocked" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_locked)
+        |> Jsont.Object.mem "retentionPeriod"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_period)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_time ?is_locked ?retention_period () =
     { effective_time; is_locked; retention_period }
@@ -1049,16 +1110,18 @@ module Bucket_soft_delete_policy_hard_delete_pause = struct
   type t = { effective_time : Ptime.t option; enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_soft_delete_policy_hard_delete_pause"
-      (fun effective_time enabled -> { effective_time; enabled })
-    |> Jsont.Object.mem "effectiveTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_time)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_soft_delete_policy_hard_delete_pause"
+           (fun effective_time enabled -> { effective_time; enabled })
+        |> Jsont.Object.mem "effectiveTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_time)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_time ?enabled () = { effective_time; enabled }
 
@@ -1085,22 +1148,24 @@ module Bucket_soft_delete_policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_soft_delete_policy"
-      (fun effective_time hard_delete_pause retention_duration_seconds ->
-        { effective_time; hard_delete_pause; retention_duration_seconds })
-    |> Jsont.Object.mem "effectiveTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_time)
-    |> Jsont.Object.mem "hardDeletePause"
-         (Jsont.option Bucket_soft_delete_policy_hard_delete_pause.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hard_delete_pause)
-    |> Jsont.Object.mem "retentionDurationSeconds"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_duration_seconds)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_soft_delete_policy"
+           (fun effective_time hard_delete_pause retention_duration_seconds ->
+             { effective_time; hard_delete_pause; retention_duration_seconds })
+        |> Jsont.Object.mem "effectiveTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_time)
+        |> Jsont.Object.mem "hardDeletePause"
+             (Jsont.option Bucket_soft_delete_policy_hard_delete_pause.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hard_delete_pause)
+        |> Jsont.Object.mem "retentionDurationSeconds"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_duration_seconds)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_time ?hard_delete_pause ?retention_duration_seconds () =
     { effective_time; hard_delete_pause; retention_duration_seconds }
@@ -1128,11 +1193,13 @@ module Bucket_versioning = struct
   type t = { enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_versioning" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_versioning" (fun enabled -> { enabled })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled () = { enabled }
 
@@ -1151,16 +1218,18 @@ module Bucket_website = struct
   type t = { main_page_suffix : string option; not_found_page : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_website"
-      (fun main_page_suffix not_found_page ->
-        { main_page_suffix; not_found_page })
-    |> Jsont.Object.mem "mainPageSuffix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.main_page_suffix)
-    |> Jsont.Object.mem "notFoundPage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.not_found_page)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_website"
+           (fun main_page_suffix not_found_page ->
+             { main_page_suffix; not_found_page })
+        |> Jsont.Object.mem "mainPageSuffix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.main_page_suffix)
+        |> Jsont.Object.mem "notFoundPage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.not_found_page)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?main_page_suffix ?not_found_page () =
     { main_page_suffix; not_found_page }
@@ -1223,220 +1292,223 @@ module Bucket = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket"
-      (fun
-        acl
-        autoclass
-        billing
-        cors
-        custom_placement_config
-        default_event_based_hold
-        default_object_acl
-        encryption
-        etag
-        generation
-        hard_delete_time
-        hierarchical_namespace
-        iam_configuration
-        id
-        ip_filter
-        kind
-        labels
-        lifecycle
-        location
-        location_type
-        logging
-        metageneration
-        name
-        object_retention
-        owner
-        project_number
-        retention_policy
-        rpo
-        satisfies_pzi
-        satisfies_pzs
-        self_link
-        soft_delete_policy
-        soft_delete_time
-        storage_class
-        time_created
-        updated
-        versioning
-        website
-      ->
-        {
-          acl;
-          autoclass;
-          billing;
-          cors;
-          custom_placement_config;
-          default_event_based_hold;
-          default_object_acl;
-          encryption;
-          etag;
-          generation;
-          hard_delete_time;
-          hierarchical_namespace;
-          iam_configuration;
-          id;
-          ip_filter;
-          kind;
-          labels;
-          lifecycle;
-          location;
-          location_type;
-          logging;
-          metageneration;
-          name;
-          object_retention;
-          owner;
-          project_number;
-          retention_policy;
-          rpo;
-          satisfies_pzi;
-          satisfies_pzs;
-          self_link;
-          soft_delete_policy;
-          soft_delete_time;
-          storage_class;
-          time_created;
-          updated;
-          versioning;
-          website;
-        })
-    |> Jsont.Object.mem "acl"
-         (Jsont.option
-            (Jsont.list Schemas_c4722c14.Bucket_access_control.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.acl)
-    |> Jsont.Object.mem "autoclass" (Jsont.option Bucket_autoclass.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.autoclass)
-    |> Jsont.Object.mem "billing" (Jsont.option Bucket_billing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing)
-    |> Jsont.Object.mem "cors"
-         (Jsont.option (Jsont.list Bucket_cors_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cors)
-    |> Jsont.Object.mem "customPlacementConfig"
-         (Jsont.option Bucket_custom_placement_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_placement_config)
-    |> Jsont.Object.mem "defaultEventBasedHold" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_event_based_hold)
-    |> Jsont.Object.mem "defaultObjectAcl"
-         (Jsont.option
-            (Jsont.list Schemas_84ff86a7.Object_access_control.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_object_acl)
-    |> Jsont.Object.mem "encryption" (Jsont.option Bucket_encryption.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encryption)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "generation" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.generation)
-    |> Jsont.Object.mem "hardDeleteTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hard_delete_time)
-    |> Jsont.Object.mem "hierarchicalNamespace"
-         (Jsont.option Bucket_hierarchical_namespace.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hierarchical_namespace)
-    |> Jsont.Object.mem "iamConfiguration"
-         (Jsont.option Bucket_iam_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.iam_configuration)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ipFilter" (Jsont.option Bucket_ip_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_filter)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "lifecycle" (Jsont.option Bucket_lifecycle.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lifecycle)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "locationType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location_type)
-    |> Jsont.Object.mem "logging" (Jsont.option Bucket_logging.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logging)
-    |> Jsont.Object.mem "metageneration"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metageneration)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "objectRetention"
-         (Jsont.option Bucket_object_retention.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.object_retention)
-    |> Jsont.Object.mem "owner" (Jsont.option Bucket_owner.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "projectNumber"
-         (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_number)
-    |> Jsont.Object.mem "retentionPolicy"
-         (Jsont.option Bucket_retention_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_policy)
-    |> Jsont.Object.mem "rpo" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rpo)
-    |> Jsont.Object.mem "satisfiesPZI" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.satisfies_pzi)
-    |> Jsont.Object.mem "satisfiesPZS" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.satisfies_pzs)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "softDeletePolicy"
-         (Jsont.option Bucket_soft_delete_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.soft_delete_policy)
-    |> Jsont.Object.mem "softDeleteTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.soft_delete_time)
-    |> Jsont.Object.mem "storageClass" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage_class)
-    |> Jsont.Object.mem "timeCreated"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_created)
-    |> Jsont.Object.mem "updated"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated)
-    |> Jsont.Object.mem "versioning" (Jsont.option Bucket_versioning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.versioning)
-    |> Jsont.Object.mem "website" (Jsont.option Bucket_website.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.website)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket"
+           (fun
+             acl
+             autoclass
+             billing
+             cors
+             custom_placement_config
+             default_event_based_hold
+             default_object_acl
+             encryption
+             etag
+             generation
+             hard_delete_time
+             hierarchical_namespace
+             iam_configuration
+             id
+             ip_filter
+             kind
+             labels
+             lifecycle
+             location
+             location_type
+             logging
+             metageneration
+             name
+             object_retention
+             owner
+             project_number
+             retention_policy
+             rpo
+             satisfies_pzi
+             satisfies_pzs
+             self_link
+             soft_delete_policy
+             soft_delete_time
+             storage_class
+             time_created
+             updated
+             versioning
+             website
+           ->
+             {
+               acl;
+               autoclass;
+               billing;
+               cors;
+               custom_placement_config;
+               default_event_based_hold;
+               default_object_acl;
+               encryption;
+               etag;
+               generation;
+               hard_delete_time;
+               hierarchical_namespace;
+               iam_configuration;
+               id;
+               ip_filter;
+               kind;
+               labels;
+               lifecycle;
+               location;
+               location_type;
+               logging;
+               metageneration;
+               name;
+               object_retention;
+               owner;
+               project_number;
+               retention_policy;
+               rpo;
+               satisfies_pzi;
+               satisfies_pzs;
+               self_link;
+               soft_delete_policy;
+               soft_delete_time;
+               storage_class;
+               time_created;
+               updated;
+               versioning;
+               website;
+             })
+        |> Jsont.Object.mem "acl"
+             (Jsont.option
+                (Jsont.list Schemas_c4722c14.Bucket_access_control.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.acl)
+        |> Jsont.Object.mem "autoclass" (Jsont.option Bucket_autoclass.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.autoclass)
+        |> Jsont.Object.mem "billing" (Jsont.option Bucket_billing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing)
+        |> Jsont.Object.mem "cors"
+             (Jsont.option (Jsont.list Bucket_cors_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cors)
+        |> Jsont.Object.mem "customPlacementConfig"
+             (Jsont.option Bucket_custom_placement_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_placement_config)
+        |> Jsont.Object.mem "defaultEventBasedHold" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_event_based_hold)
+        |> Jsont.Object.mem "defaultObjectAcl"
+             (Jsont.option
+                (Jsont.list Schemas_84ff86a7.Object_access_control.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_object_acl)
+        |> Jsont.Object.mem "encryption" (Jsont.option Bucket_encryption.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encryption)
+        |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "generation"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.generation)
+        |> Jsont.Object.mem "hardDeleteTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hard_delete_time)
+        |> Jsont.Object.mem "hierarchicalNamespace"
+             (Jsont.option Bucket_hierarchical_namespace.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hierarchical_namespace)
+        |> Jsont.Object.mem "iamConfiguration"
+             (Jsont.option Bucket_iam_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.iam_configuration)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "ipFilter" (Jsont.option Bucket_ip_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_filter)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "lifecycle" (Jsont.option Bucket_lifecycle.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lifecycle)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "locationType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location_type)
+        |> Jsont.Object.mem "logging" (Jsont.option Bucket_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "metageneration"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metageneration)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "objectRetention"
+             (Jsont.option Bucket_object_retention.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.object_retention)
+        |> Jsont.Object.mem "owner" (Jsont.option Bucket_owner.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "projectNumber"
+             (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.project_number)
+        |> Jsont.Object.mem "retentionPolicy"
+             (Jsont.option Bucket_retention_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_policy)
+        |> Jsont.Object.mem "rpo" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rpo)
+        |> Jsont.Object.mem "satisfiesPZI" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.satisfies_pzi)
+        |> Jsont.Object.mem "satisfiesPZS" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.satisfies_pzs)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "softDeletePolicy"
+             (Jsont.option Bucket_soft_delete_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.soft_delete_policy)
+        |> Jsont.Object.mem "softDeleteTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.soft_delete_time)
+        |> Jsont.Object.mem "storageClass" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.storage_class)
+        |> Jsont.Object.mem "timeCreated"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_created)
+        |> Jsont.Object.mem "updated"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated)
+        |> Jsont.Object.mem "versioning" (Jsont.option Bucket_versioning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.versioning)
+        |> Jsont.Object.mem "website" (Jsont.option Bucket_website.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.website)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?acl ?autoclass ?billing ?cors ?custom_placement_config
       ?default_event_based_hold ?default_object_acl ?encryption ?etag
@@ -1572,13 +1644,15 @@ module Bucket_storage_layout_custom_placement_config = struct
   type t = { data_locations : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_storage_layout_custom_placement_config"
-      (fun data_locations -> { data_locations })
-    |> Jsont.Object.mem "dataLocations"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_locations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_storage_layout_custom_placement_config"
+           (fun data_locations -> { data_locations })
+        |> Jsont.Object.mem "dataLocations"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_locations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_locations () = { data_locations }
 end
@@ -1587,12 +1661,14 @@ module Bucket_storage_layout_hierarchical_namespace = struct
   type t = { enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_storage_layout_hierarchical_namespace"
-      (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_storage_layout_hierarchical_namespace"
+           (fun enabled -> { enabled })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled () = { enabled }
 end
@@ -1601,12 +1677,14 @@ module Bucket_storage_layout_rapid_cache_info = struct
   type t = { cache_type : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_storage_layout_rapid_cache_info"
-      (fun cache_type -> { cache_type })
-    |> Jsont.Object.mem "cacheType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_storage_layout_rapid_cache_info"
+           (fun cache_type -> { cache_type })
+        |> Jsont.Object.mem "cacheType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cache_type () = { cache_type }
 end
@@ -1625,50 +1703,52 @@ module Bucket_storage_layout = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_storage_layout"
-      (fun
-        bucket
-        custom_placement_config
-        hierarchical_namespace
-        kind
-        location
-        location_type
-        rapid_cache_info
-      ->
-        {
-          bucket;
-          custom_placement_config;
-          hierarchical_namespace;
-          kind;
-          location;
-          location_type;
-          rapid_cache_info;
-        })
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "customPlacementConfig"
-         (Jsont.option Bucket_storage_layout_custom_placement_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_placement_config)
-    |> Jsont.Object.mem "hierarchicalNamespace"
-         (Jsont.option Bucket_storage_layout_hierarchical_namespace.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hierarchical_namespace)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "locationType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location_type)
-    |> Jsont.Object.mem "rapidCacheInfo"
-         (Jsont.option Bucket_storage_layout_rapid_cache_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rapid_cache_info)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_storage_layout"
+           (fun
+             bucket
+             custom_placement_config
+             hierarchical_namespace
+             kind
+             location
+             location_type
+             rapid_cache_info
+           ->
+             {
+               bucket;
+               custom_placement_config;
+               hierarchical_namespace;
+               kind;
+               location;
+               location_type;
+               rapid_cache_info;
+             })
+        |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "customPlacementConfig"
+             (Jsont.option Bucket_storage_layout_custom_placement_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_placement_config)
+        |> Jsont.Object.mem "hierarchicalNamespace"
+             (Jsont.option Bucket_storage_layout_hierarchical_namespace.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hierarchical_namespace)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "locationType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location_type)
+        |> Jsont.Object.mem "rapidCacheInfo"
+             (Jsont.option Bucket_storage_layout_rapid_cache_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rapid_cache_info)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bucket ?custom_placement_config ?hierarchical_namespace ?kind
       ?location ?location_type ?rapid_cache_info () =
@@ -1692,24 +1772,26 @@ module Buckets_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Buckets_schema"
-      (fun items kind next_page_token unreachable ->
-        { items; kind; next_page_token; unreachable })
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Bucket.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "unreachable"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unreachable)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Buckets_schema"
+           (fun items kind next_page_token unreachable ->
+             { items; kind; next_page_token; unreachable })
+        |> Jsont.Object.mem "items"
+             (Jsont.option (Jsont.list Bucket.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "unreachable"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unreachable)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?items ?kind ?next_page_token ?unreachable () =
     { items; kind; next_page_token; unreachable }
@@ -1719,14 +1801,16 @@ module Relocate_bucket_request_destination_custom_placement_config = struct
   type t = { data_locations : string list option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Relocate_bucket_request_destination_custom_placement_config"
-      (fun data_locations -> { data_locations })
-    |> Jsont.Object.mem "dataLocations"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_locations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Relocate_bucket_request_destination_custom_placement_config"
+           (fun data_locations -> { data_locations })
+        |> Jsont.Object.mem "dataLocations"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_locations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_locations () = { data_locations }
 end
@@ -1741,34 +1825,37 @@ module Relocate_bucket_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Relocate_bucket_request"
-      (fun
-        destination_custom_placement_config
-        destination_kms_key_name
-        destination_location
-        validate_only
-      ->
-        {
-          destination_custom_placement_config;
-          destination_kms_key_name;
-          destination_location;
-          validate_only;
-        })
-    |> Jsont.Object.mem "destinationCustomPlacementConfig"
-         (Jsont.option
-            Relocate_bucket_request_destination_custom_placement_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination_custom_placement_config)
-    |> Jsont.Object.mem "destinationKmsKeyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination_kms_key_name)
-    |> Jsont.Object.mem "destinationLocation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination_location)
-    |> Jsont.Object.mem "validateOnly" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validate_only)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Relocate_bucket_request"
+           (fun
+             destination_custom_placement_config
+             destination_kms_key_name
+             destination_location
+             validate_only
+           ->
+             {
+               destination_custom_placement_config;
+               destination_kms_key_name;
+               destination_location;
+               validate_only;
+             })
+        |> Jsont.Object.mem "destinationCustomPlacementConfig"
+             (Jsont.option
+                Relocate_bucket_request_destination_custom_placement_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination_custom_placement_config)
+        |> Jsont.Object.mem "destinationKmsKeyName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination_kms_key_name)
+        |> Jsont.Object.mem "destinationLocation" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination_location)
+        |> Jsont.Object.mem "validateOnly" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validate_only)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?destination_custom_placement_config ?destination_kms_key_name
       ?destination_location ?validate_only () =

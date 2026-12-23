@@ -10,19 +10,21 @@ module Status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Status" (fun code details message ->
-        { code; details; message })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "details"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.details)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Status" (fun code details message ->
+             { code; details; message })
+        |> Jsont.Object.mem "code" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "details"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.details)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?details ?message () = { code; details; message }
 end
@@ -39,33 +41,35 @@ module Operation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Operation"
-      (fun done_ error kind metadata name response self_link ->
-        { done_; error; kind; metadata; name; response; self_link })
-    |> Jsont.Object.mem "done" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.done_)
-    |> Jsont.Object.mem "error" (Jsont.option Status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "response"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Operation"
+           (fun done_ error kind metadata name response self_link ->
+             { done_; error; kind; metadata; name; response; self_link })
+        |> Jsont.Object.mem "done" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.done_)
+        |> Jsont.Object.mem "error" (Jsont.option Status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "response"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?done_ ?error ?kind ?metadata ?name ?response ?self_link () =
     { done_; error; kind; metadata; name; response; self_link }

@@ -37,27 +37,31 @@ module Bulk_delete_documents_metadata_operation_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bulk_delete_documents_metadata_operation_state"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Bulk_delete_documents_metadata_operation_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Progress = struct
   type t = { completed_work : int64; estimated_work : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Progress" (fun completed_work estimated_work ->
-        { completed_work; estimated_work })
-    |> Jsont.Object.mem "completedWork"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.completed_work)
-    |> Jsont.Object.mem "estimatedWork"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.estimated_work)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Progress" (fun completed_work estimated_work ->
+             { completed_work; estimated_work })
+        |> Jsont.Object.mem "completedWork"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.completed_work)
+        |> Jsont.Object.mem "estimatedWork"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.estimated_work)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(completed_work = 0L) ?(estimated_work = 0L) () =
     { completed_work; estimated_work }
@@ -76,69 +80,71 @@ module Bulk_delete_documents_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_delete_documents_metadata"
-      (fun
-        collection_ids
-        end_time
-        namespace_ids
-        operation_state
-        progress_bytes
-        progress_documents
-        snapshot_time
-        start_time
-      ->
-        {
-          collection_ids;
-          end_time;
-          namespace_ids;
-          operation_state;
-          progress_bytes;
-          progress_documents;
-          snapshot_time;
-          start_time;
-        })
-    |> Jsont.Object.mem "collectionIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.collection_ids)
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "namespaceIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.namespace_ids)
-    |> Jsont.Object.mem "operationState"
-         (Gcloud_runtime.lenient
-            Bulk_delete_documents_metadata_operation_state
-            .OPERATION_STATE_UNSPECIFIED
-            Bulk_delete_documents_metadata_operation_state.jsont)
-         ~dec_absent:
-           Bulk_delete_documents_metadata_operation_state
-           .OPERATION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Bulk_delete_documents_metadata_operation_state
-             .OPERATION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.operation_state)
-    |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_bytes)
-    |> Jsont.Object.mem "progressDocuments" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_documents)
-    |> Jsont.Object.mem "snapshotTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_time)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_delete_documents_metadata"
+           (fun
+             collection_ids
+             end_time
+             namespace_ids
+             operation_state
+             progress_bytes
+             progress_documents
+             snapshot_time
+             start_time
+           ->
+             {
+               collection_ids;
+               end_time;
+               namespace_ids;
+               operation_state;
+               progress_bytes;
+               progress_documents;
+               snapshot_time;
+               start_time;
+             })
+        |> Jsont.Object.mem "collectionIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.collection_ids)
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "namespaceIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.namespace_ids)
+        |> Jsont.Object.mem "operationState"
+             (Gcloud_runtime.lenient
+                Bulk_delete_documents_metadata_operation_state
+                .OPERATION_STATE_UNSPECIFIED
+                Bulk_delete_documents_metadata_operation_state.jsont)
+             ~dec_absent:
+               Bulk_delete_documents_metadata_operation_state
+               .OPERATION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Bulk_delete_documents_metadata_operation_state
+                 .OPERATION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.operation_state)
+        |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_bytes)
+        |> Jsont.Object.mem "progressDocuments" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_documents)
+        |> Jsont.Object.mem "snapshotTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_time)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(collection_ids = []) ?end_time ?(namespace_ids = [])
       ?(operation_state =
@@ -192,8 +198,10 @@ module Clone_database_metadata_operation_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Clone_database_metadata_operation_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Clone_database_metadata_operation_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Clone_database_metadata = struct
@@ -207,54 +215,59 @@ module Clone_database_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Clone_database_metadata"
-      (fun
-        database
-        end_time
-        operation_state
-        pitr_snapshot
-        progress_percentage
-        start_time
-      ->
-        {
-          database;
-          end_time;
-          operation_state;
-          pitr_snapshot;
-          progress_percentage;
-          start_time;
-        })
-    |> Jsont.Object.mem "database"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database)
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "operationState"
-         (Gcloud_runtime.lenient
-            Clone_database_metadata_operation_state.OPERATION_STATE_UNSPECIFIED
-            Clone_database_metadata_operation_state.jsont)
-         ~dec_absent:
-           Clone_database_metadata_operation_state.OPERATION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Clone_database_metadata_operation_state.OPERATION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.operation_state)
-    |> Jsont.Object.mem "pitrSnapshot"
-         (Jsont.option Schemas_projects_databases.Pitr_snapshot.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pitr_snapshot)
-    |> Jsont.Object.mem "progressPercentage" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_percentage)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Clone_database_metadata"
+           (fun
+             database
+             end_time
+             operation_state
+             pitr_snapshot
+             progress_percentage
+             start_time
+           ->
+             {
+               database;
+               end_time;
+               operation_state;
+               pitr_snapshot;
+               progress_percentage;
+               start_time;
+             })
+        |> Jsont.Object.mem "database"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database)
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "operationState"
+             (Gcloud_runtime.lenient
+                Clone_database_metadata_operation_state
+                .OPERATION_STATE_UNSPECIFIED
+                Clone_database_metadata_operation_state.jsont)
+             ~dec_absent:
+               Clone_database_metadata_operation_state
+               .OPERATION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Clone_database_metadata_operation_state
+                 .OPERATION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.operation_state)
+        |> Jsont.Object.mem "pitrSnapshot"
+             (Jsont.option Schemas_projects_databases.Pitr_snapshot.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pitr_snapshot)
+        |> Jsont.Object.mem "progressPercentage" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_percentage)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database = "") ?end_time
       ?(operation_state =
@@ -317,8 +330,10 @@ module Export_documents_metadata_operation_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Export_documents_metadata_operation_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Export_documents_metadata_operation_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Export_documents_metadata = struct
@@ -335,75 +350,78 @@ module Export_documents_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Export_documents_metadata"
-      (fun
-        collection_ids
-        end_time
-        namespace_ids
-        operation_state
-        output_uri_prefix
-        progress_bytes
-        progress_documents
-        snapshot_time
-        start_time
-      ->
-        {
-          collection_ids;
-          end_time;
-          namespace_ids;
-          operation_state;
-          output_uri_prefix;
-          progress_bytes;
-          progress_documents;
-          snapshot_time;
-          start_time;
-        })
-    |> Jsont.Object.mem "collectionIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.collection_ids)
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "namespaceIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.namespace_ids)
-    |> Jsont.Object.mem "operationState"
-         (Gcloud_runtime.lenient
-            Export_documents_metadata_operation_state
-            .OPERATION_STATE_UNSPECIFIED
-            Export_documents_metadata_operation_state.jsont)
-         ~dec_absent:
-           Export_documents_metadata_operation_state.OPERATION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Export_documents_metadata_operation_state
-             .OPERATION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.operation_state)
-    |> Jsont.Object.mem "outputUriPrefix"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.output_uri_prefix)
-    |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_bytes)
-    |> Jsont.Object.mem "progressDocuments" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_documents)
-    |> Jsont.Object.mem "snapshotTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_time)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Export_documents_metadata"
+           (fun
+             collection_ids
+             end_time
+             namespace_ids
+             operation_state
+             output_uri_prefix
+             progress_bytes
+             progress_documents
+             snapshot_time
+             start_time
+           ->
+             {
+               collection_ids;
+               end_time;
+               namespace_ids;
+               operation_state;
+               output_uri_prefix;
+               progress_bytes;
+               progress_documents;
+               snapshot_time;
+               start_time;
+             })
+        |> Jsont.Object.mem "collectionIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.collection_ids)
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "namespaceIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.namespace_ids)
+        |> Jsont.Object.mem "operationState"
+             (Gcloud_runtime.lenient
+                Export_documents_metadata_operation_state
+                .OPERATION_STATE_UNSPECIFIED
+                Export_documents_metadata_operation_state.jsont)
+             ~dec_absent:
+               Export_documents_metadata_operation_state
+               .OPERATION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Export_documents_metadata_operation_state
+                 .OPERATION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.operation_state)
+        |> Jsont.Object.mem "outputUriPrefix"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.output_uri_prefix)
+        |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_bytes)
+        |> Jsont.Object.mem "progressDocuments" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_documents)
+        |> Jsont.Object.mem "snapshotTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_time)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(collection_ids = []) ?end_time ?(namespace_ids = [])
       ?(operation_state =
@@ -439,8 +457,10 @@ module Index_config_delta_change_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_config_delta_change_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_config_delta_change_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Index_config_delta = struct
@@ -450,20 +470,22 @@ module Index_config_delta = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Index_config_delta" (fun change_type index ->
-        { change_type; index })
-    |> Jsont.Object.mem "changeType"
-         (Gcloud_runtime.lenient
-            Index_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED
-            Index_config_delta_change_type.jsont)
-         ~dec_absent:Index_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Index_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.change_type)
-    |> Jsont.Object.mem "index" (Jsont.option Schemas_2356b5f0.Index.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Index_config_delta" (fun change_type index ->
+             { change_type; index })
+        |> Jsont.Object.mem "changeType"
+             (Gcloud_runtime.lenient
+                Index_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED
+                Index_config_delta_change_type.jsont)
+             ~dec_absent:Index_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Index_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.change_type)
+        |> Jsont.Object.mem "index" (Jsont.option Schemas_2356b5f0.Index.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.index)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make
       ?(change_type = Index_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED)
@@ -506,8 +528,10 @@ module Field_operation_metadata_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Field_operation_metadata_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Field_operation_metadata_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Ttl_config_delta_change_type = struct
@@ -526,8 +550,10 @@ module Ttl_config_delta_change_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ttl_config_delta_change_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ttl_config_delta_change_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Ttl_config_delta = struct
@@ -537,21 +563,24 @@ module Ttl_config_delta = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ttl_config_delta"
-      (fun change_type expiration_offset -> { change_type; expiration_offset })
-    |> Jsont.Object.mem "changeType"
-         (Gcloud_runtime.lenient
-            Ttl_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED
-            Ttl_config_delta_change_type.jsont)
-         ~dec_absent:Ttl_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Ttl_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.change_type)
-    |> Jsont.Object.mem "expirationOffset"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiration_offset)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ttl_config_delta"
+           (fun change_type expiration_offset ->
+             { change_type; expiration_offset })
+        |> Jsont.Object.mem "changeType"
+             (Gcloud_runtime.lenient
+                Ttl_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED
+                Ttl_config_delta_change_type.jsont)
+             ~dec_absent:Ttl_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Ttl_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.change_type)
+        |> Jsont.Object.mem "expirationOffset"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiration_offset)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(change_type = Ttl_config_delta_change_type.CHANGE_TYPE_UNSPECIFIED)
       ?expiration_offset () =
@@ -571,63 +600,67 @@ module Field_operation_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Field_operation_metadata"
-      (fun
-        end_time
-        field
-        index_config_deltas
-        progress_bytes
-        progress_documents
-        start_time
-        state
-        ttl_config_delta
-      ->
-        {
-          end_time;
-          field;
-          index_config_deltas;
-          progress_bytes;
-          progress_documents;
-          start_time;
-          state;
-          ttl_config_delta;
-        })
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "field"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "indexConfigDeltas"
-         (Gcloud_runtime.lenient [] (Jsont.list Index_config_delta.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.index_config_deltas)
-    |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_bytes)
-    |> Jsont.Object.mem "progressDocuments" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_documents)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "state"
-         (Gcloud_runtime.lenient
-            Field_operation_metadata_state.OPERATION_STATE_UNSPECIFIED
-            Field_operation_metadata_state.jsont)
-         ~dec_absent:Field_operation_metadata_state.OPERATION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Field_operation_metadata_state.OPERATION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "ttlConfigDelta" (Jsont.option Ttl_config_delta.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl_config_delta)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Field_operation_metadata"
+           (fun
+             end_time
+             field
+             index_config_deltas
+             progress_bytes
+             progress_documents
+             start_time
+             state
+             ttl_config_delta
+           ->
+             {
+               end_time;
+               field;
+               index_config_deltas;
+               progress_bytes;
+               progress_documents;
+               start_time;
+               state;
+               ttl_config_delta;
+             })
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "field"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "indexConfigDeltas"
+             (Gcloud_runtime.lenient [] (Jsont.list Index_config_delta.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.index_config_deltas)
+        |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_bytes)
+        |> Jsont.Object.mem "progressDocuments" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_documents)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "state"
+             (Gcloud_runtime.lenient
+                Field_operation_metadata_state.OPERATION_STATE_UNSPECIFIED
+                Field_operation_metadata_state.jsont)
+             ~dec_absent:
+               Field_operation_metadata_state.OPERATION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Field_operation_metadata_state.OPERATION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "ttlConfigDelta"
+             (Jsont.option Ttl_config_delta.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl_config_delta)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_time ?(field = "") ?(index_config_deltas = []) ?progress_bytes
       ?progress_documents ?start_time
@@ -680,8 +713,10 @@ module Import_documents_metadata_operation_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Import_documents_metadata_operation_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Import_documents_metadata_operation_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Import_documents_metadata = struct
@@ -697,69 +732,72 @@ module Import_documents_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Import_documents_metadata"
-      (fun
-        collection_ids
-        end_time
-        input_uri_prefix
-        namespace_ids
-        operation_state
-        progress_bytes
-        progress_documents
-        start_time
-      ->
-        {
-          collection_ids;
-          end_time;
-          input_uri_prefix;
-          namespace_ids;
-          operation_state;
-          progress_bytes;
-          progress_documents;
-          start_time;
-        })
-    |> Jsont.Object.mem "collectionIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.collection_ids)
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "inputUriPrefix"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.input_uri_prefix)
-    |> Jsont.Object.mem "namespaceIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.namespace_ids)
-    |> Jsont.Object.mem "operationState"
-         (Gcloud_runtime.lenient
-            Import_documents_metadata_operation_state
-            .OPERATION_STATE_UNSPECIFIED
-            Import_documents_metadata_operation_state.jsont)
-         ~dec_absent:
-           Import_documents_metadata_operation_state.OPERATION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Import_documents_metadata_operation_state
-             .OPERATION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.operation_state)
-    |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_bytes)
-    |> Jsont.Object.mem "progressDocuments" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_documents)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Import_documents_metadata"
+           (fun
+             collection_ids
+             end_time
+             input_uri_prefix
+             namespace_ids
+             operation_state
+             progress_bytes
+             progress_documents
+             start_time
+           ->
+             {
+               collection_ids;
+               end_time;
+               input_uri_prefix;
+               namespace_ids;
+               operation_state;
+               progress_bytes;
+               progress_documents;
+               start_time;
+             })
+        |> Jsont.Object.mem "collectionIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.collection_ids)
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "inputUriPrefix"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.input_uri_prefix)
+        |> Jsont.Object.mem "namespaceIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.namespace_ids)
+        |> Jsont.Object.mem "operationState"
+             (Gcloud_runtime.lenient
+                Import_documents_metadata_operation_state
+                .OPERATION_STATE_UNSPECIFIED
+                Import_documents_metadata_operation_state.jsont)
+             ~dec_absent:
+               Import_documents_metadata_operation_state
+               .OPERATION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Import_documents_metadata_operation_state
+                 .OPERATION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.operation_state)
+        |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_bytes)
+        |> Jsont.Object.mem "progressDocuments" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_documents)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(collection_ids = []) ?end_time ?(input_uri_prefix = "")
       ?(namespace_ids = [])
@@ -813,8 +851,10 @@ module Index_operation_metadata_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_operation_metadata_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_operation_metadata_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Index_operation_metadata = struct
@@ -828,44 +868,54 @@ module Index_operation_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Index_operation_metadata"
-      (fun end_time index progress_bytes progress_documents start_time state ->
-        {
-          end_time;
-          index;
-          progress_bytes;
-          progress_documents;
-          start_time;
-          state;
-        })
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "index"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_bytes)
-    |> Jsont.Object.mem "progressDocuments" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_documents)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "state"
-         (Gcloud_runtime.lenient
-            Index_operation_metadata_state.OPERATION_STATE_UNSPECIFIED
-            Index_operation_metadata_state.jsont)
-         ~dec_absent:Index_operation_metadata_state.OPERATION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Index_operation_metadata_state.OPERATION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Index_operation_metadata"
+           (fun
+             end_time
+             index
+             progress_bytes
+             progress_documents
+             start_time
+             state
+           ->
+             {
+               end_time;
+               index;
+               progress_bytes;
+               progress_documents;
+               start_time;
+               state;
+             })
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "index"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.index)
+        |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_bytes)
+        |> Jsont.Object.mem "progressDocuments" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_documents)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "state"
+             (Gcloud_runtime.lenient
+                Index_operation_metadata_state.OPERATION_STATE_UNSPECIFIED
+                Index_operation_metadata_state.jsont)
+             ~dec_absent:
+               Index_operation_metadata_state.OPERATION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Index_operation_metadata_state.OPERATION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_time ?(index = "") ?progress_bytes ?progress_documents
       ?start_time
@@ -914,8 +964,10 @@ module Restore_database_metadata_operation_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Restore_database_metadata_operation_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Restore_database_metadata_operation_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Restore_database_metadata = struct
@@ -929,57 +981,60 @@ module Restore_database_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Restore_database_metadata"
-      (fun
-        backup
-        database
-        end_time
-        operation_state
-        progress_percentage
-        start_time
-      ->
-        {
-          backup;
-          database;
-          end_time;
-          operation_state;
-          progress_percentage;
-          start_time;
-        })
-    |> Jsont.Object.mem "backup"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.backup)
-    |> Jsont.Object.mem "database"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database)
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "operationState"
-         (Gcloud_runtime.lenient
-            Restore_database_metadata_operation_state
-            .OPERATION_STATE_UNSPECIFIED
-            Restore_database_metadata_operation_state.jsont)
-         ~dec_absent:
-           Restore_database_metadata_operation_state.OPERATION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Restore_database_metadata_operation_state
-             .OPERATION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.operation_state)
-    |> Jsont.Object.mem "progressPercentage" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_percentage)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Restore_database_metadata"
+           (fun
+             backup
+             database
+             end_time
+             operation_state
+             progress_percentage
+             start_time
+           ->
+             {
+               backup;
+               database;
+               end_time;
+               operation_state;
+               progress_percentage;
+               start_time;
+             })
+        |> Jsont.Object.mem "backup"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.backup)
+        |> Jsont.Object.mem "database"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database)
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "operationState"
+             (Gcloud_runtime.lenient
+                Restore_database_metadata_operation_state
+                .OPERATION_STATE_UNSPECIFIED
+                Restore_database_metadata_operation_state.jsont)
+             ~dec_absent:
+               Restore_database_metadata_operation_state
+               .OPERATION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Restore_database_metadata_operation_state
+                 .OPERATION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.operation_state)
+        |> Jsont.Object.mem "progressPercentage" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_percentage)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(backup = "") ?(database = "") ?end_time
       ?(operation_state =
@@ -1030,8 +1085,10 @@ module Update_database_metadata_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_database_metadata_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_database_metadata_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_database_metadata = struct
@@ -1042,21 +1099,23 @@ module Update_database_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_database_metadata"
-      (fun end_time start_time state -> { end_time; start_time; state })
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Update_database_metadata_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_database_metadata"
+           (fun end_time start_time state -> { end_time; start_time; state })
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "state"
+             (Jsont.option Update_database_metadata_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_time ?start_time ?state () = { end_time; start_time; state }
 end

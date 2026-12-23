@@ -10,23 +10,25 @@ module Create_bucket_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_bucket_request"
-      (fun bucket bucket_id parent -> { bucket; bucket_id; parent })
-    |> Jsont.Object.mem "bucket"
-         (Jsont.option Schemas_5b535a4b.Log_bucket.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "bucketId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.bucket_id)
-    |> Jsont.Object.mem "parent"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_bucket_request"
+           (fun bucket bucket_id parent -> { bucket; bucket_id; parent })
+        |> Jsont.Object.mem "bucket"
+             (Jsont.option Schemas_5b535a4b.Log_bucket.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "bucketId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.bucket_id)
+        |> Jsont.Object.mem "parent"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bucket ?(bucket_id = "") ?(parent = "") () =
     { bucket; bucket_id; parent }
@@ -69,8 +71,10 @@ module Bucket_metadata_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bucket_metadata_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Bucket_metadata_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Update_bucket_request = struct
@@ -81,22 +85,24 @@ module Update_bucket_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_bucket_request"
-      (fun bucket name update_mask -> { bucket; name; update_mask })
-    |> Jsont.Object.mem "bucket"
-         (Jsont.option Schemas_5b535a4b.Log_bucket.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "updateMask"
-         (Gcloud_runtime.optional Gcloud_runtime.field_mask)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_mask)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_bucket_request"
+           (fun bucket name update_mask -> { bucket; name; update_mask })
+        |> Jsont.Object.mem "bucket"
+             (Jsont.option Schemas_5b535a4b.Log_bucket.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "updateMask"
+             (Gcloud_runtime.optional Gcloud_runtime.field_mask)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_mask)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bucket ?(name = "") ?update_mask () = { bucket; name; update_mask }
 end
@@ -114,57 +120,64 @@ module Bucket_metadata = struct
     | Update_bucket_request of Update_bucket_request.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_metadata"
-      (fun
-        create_bucket_request end_time start_time state update_bucket_request ->
-        {
-          request =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map
-                  (fun v -> Create_bucket_request v)
-                  create_bucket_request;
-                Stdlib.Option.map
-                  (fun v -> Update_bucket_request v)
-                  update_bucket_request;
-              ];
-          end_time;
-          start_time;
-          state;
-        })
-    |> Jsont.Object.mem "createBucketRequest"
-         (Jsont.option Create_bucket_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.request with
-           | Stdlib.Option.Some (Create_bucket_request v) ->
-               Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "state"
-         (Gcloud_runtime.lenient
-            Bucket_metadata_state.OPERATION_STATE_UNSPECIFIED
-            Bucket_metadata_state.jsont)
-         ~dec_absent:Bucket_metadata_state.OPERATION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Bucket_metadata_state.OPERATION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "updateBucketRequest"
-         (Jsont.option Update_bucket_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.request with
-           | Stdlib.Option.Some (Update_bucket_request v) ->
-               Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_metadata"
+           (fun
+             create_bucket_request
+             end_time
+             start_time
+             state
+             update_bucket_request
+           ->
+             {
+               request =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map
+                       (fun v -> Create_bucket_request v)
+                       create_bucket_request;
+                     Stdlib.Option.map
+                       (fun v -> Update_bucket_request v)
+                       update_bucket_request;
+                   ];
+               end_time;
+               start_time;
+               state;
+             })
+        |> Jsont.Object.mem "createBucketRequest"
+             (Jsont.option Create_bucket_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.request with
+               | Stdlib.Option.Some (Create_bucket_request v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "state"
+             (Gcloud_runtime.lenient
+                Bucket_metadata_state.OPERATION_STATE_UNSPECIFIED
+                Bucket_metadata_state.jsont)
+             ~dec_absent:Bucket_metadata_state.OPERATION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Bucket_metadata_state.OPERATION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "updateBucketRequest"
+             (Jsont.option Update_bucket_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.request with
+               | Stdlib.Option.Some (Update_bucket_request v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?request ?end_time ?start_time
       ?(state = Bucket_metadata_state.OPERATION_STATE_UNSPECIFIED) () =
@@ -208,8 +221,10 @@ module Copy_log_entries_metadata_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Copy_log_entries_metadata_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Copy_log_entries_metadata_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Copy_log_entries_metadata = struct
@@ -227,76 +242,79 @@ module Copy_log_entries_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Copy_log_entries_metadata"
-      (fun
-        cancellation_requested
-        destination
-        end_time
-        progress
-        request
-        source
-        start_time
-        state
-        verb
-        writer_identity
-      ->
-        {
-          cancellation_requested;
-          destination;
-          end_time;
-          progress;
-          request;
-          source;
-          start_time;
-          state;
-          verb;
-          writer_identity;
-        })
-    |> Jsont.Object.mem "cancellationRequested"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.cancellation_requested)
-    |> Jsont.Object.mem "destination" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "progress"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.progress)
-    |> Jsont.Object.mem "request"
-         (Jsont.option Schemas_entries.Copy_log_entries_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request)
-    |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "state"
-         (Gcloud_runtime.lenient
-            Copy_log_entries_metadata_state.OPERATION_STATE_UNSPECIFIED
-            Copy_log_entries_metadata_state.jsont)
-         ~dec_absent:Copy_log_entries_metadata_state.OPERATION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Copy_log_entries_metadata_state.OPERATION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "verb" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verb)
-    |> Jsont.Object.mem "writerIdentity"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.writer_identity)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Copy_log_entries_metadata"
+           (fun
+             cancellation_requested
+             destination
+             end_time
+             progress
+             request
+             source
+             start_time
+             state
+             verb
+             writer_identity
+           ->
+             {
+               cancellation_requested;
+               destination;
+               end_time;
+               progress;
+               request;
+               source;
+               start_time;
+               state;
+               verb;
+               writer_identity;
+             })
+        |> Jsont.Object.mem "cancellationRequested"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.cancellation_requested)
+        |> Jsont.Object.mem "destination" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "progress"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.progress)
+        |> Jsont.Object.mem "request"
+             (Jsont.option Schemas_entries.Copy_log_entries_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request)
+        |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "state"
+             (Gcloud_runtime.lenient
+                Copy_log_entries_metadata_state.OPERATION_STATE_UNSPECIFIED
+                Copy_log_entries_metadata_state.jsont)
+             ~dec_absent:
+               Copy_log_entries_metadata_state.OPERATION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Copy_log_entries_metadata_state.OPERATION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "verb" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verb)
+        |> Jsont.Object.mem "writerIdentity"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.writer_identity)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(cancellation_requested = false) ?destination ?end_time
       ?(progress = 0) ?request ?source ?start_time
@@ -324,22 +342,24 @@ module Create_link_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_link_request" (fun link link_id parent ->
-        { link; link_id; parent })
-    |> Jsont.Object.mem "link" (Jsont.option Schemas_4da8ee71.Link.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.link)
-    |> Jsont.Object.mem "linkId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.link_id)
-    |> Jsont.Object.mem "parent"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_link_request"
+           (fun link link_id parent -> { link; link_id; parent })
+        |> Jsont.Object.mem "link" (Jsont.option Schemas_4da8ee71.Link.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.link)
+        |> Jsont.Object.mem "linkId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.link_id)
+        |> Jsont.Object.mem "parent"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?link ?(link_id = "") ?(parent = "") () = { link; link_id; parent }
 end
@@ -348,13 +368,15 @@ module Delete_link_request = struct
   type t = { name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_link_request" (fun name -> { name })
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_link_request" (fun name -> { name })
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(name = "") () = { name }
 end
@@ -396,8 +418,10 @@ module Link_metadata_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Link_metadata_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Link_metadata_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Link_metadata = struct
@@ -413,53 +437,64 @@ module Link_metadata = struct
     | Delete_link_request of Delete_link_request.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Link_metadata"
-      (fun create_link_request delete_link_request end_time start_time state ->
-        {
-          request =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map
-                  (fun v -> Create_link_request v)
-                  create_link_request;
-                Stdlib.Option.map
-                  (fun v -> Delete_link_request v)
-                  delete_link_request;
-              ];
-          end_time;
-          start_time;
-          state;
-        })
-    |> Jsont.Object.mem "createLinkRequest"
-         (Jsont.option Create_link_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.request with
-           | Stdlib.Option.Some (Create_link_request v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "deleteLinkRequest"
-         (Jsont.option Delete_link_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.request with
-           | Stdlib.Option.Some (Delete_link_request v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "state"
-         (Gcloud_runtime.lenient Link_metadata_state.OPERATION_STATE_UNSPECIFIED
-            Link_metadata_state.jsont)
-         ~dec_absent:Link_metadata_state.OPERATION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Link_metadata_state.OPERATION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Link_metadata"
+           (fun
+             create_link_request
+             delete_link_request
+             end_time
+             start_time
+             state
+           ->
+             {
+               request =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map
+                       (fun v -> Create_link_request v)
+                       create_link_request;
+                     Stdlib.Option.map
+                       (fun v -> Delete_link_request v)
+                       delete_link_request;
+                   ];
+               end_time;
+               start_time;
+               state;
+             })
+        |> Jsont.Object.mem "createLinkRequest"
+             (Jsont.option Create_link_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.request with
+               | Stdlib.Option.Some (Create_link_request v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "deleteLinkRequest"
+             (Jsont.option Delete_link_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.request with
+               | Stdlib.Option.Some (Delete_link_request v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "state"
+             (Gcloud_runtime.lenient
+                Link_metadata_state.OPERATION_STATE_UNSPECIFIED
+                Link_metadata_state.jsont)
+             ~dec_absent:Link_metadata_state.OPERATION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Link_metadata_state.OPERATION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?request ?end_time ?start_time
       ?(state = Link_metadata_state.OPERATION_STATE_UNSPECIFIED) () =
@@ -470,14 +505,16 @@ module Location_metadata = struct
   type t = { log_analytics_enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Location_metadata" (fun log_analytics_enabled ->
-        { log_analytics_enabled })
-    |> Jsont.Object.mem "logAnalyticsEnabled"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.log_analytics_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Location_metadata"
+           (fun log_analytics_enabled -> { log_analytics_enabled })
+        |> Jsont.Object.mem "logAnalyticsEnabled"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.log_analytics_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(log_analytics_enabled = false) () = { log_analytics_enabled }
 end
@@ -520,32 +557,36 @@ module Log_line_severity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Log_line_severity" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Log_line_severity" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Source_location = struct
   type t = { file : string; function_name : string; line : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Source_location" (fun file function_name line ->
-        { file; function_name; line })
-    |> Jsont.Object.mem "file"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.file)
-    |> Jsont.Object.mem "functionName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.function_name)
-    |> Jsont.Object.mem "line"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.line)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Source_location"
+           (fun file function_name line -> { file; function_name; line })
+        |> Jsont.Object.mem "file"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.file)
+        |> Jsont.Object.mem "functionName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.function_name)
+        |> Jsont.Object.mem "line"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.line)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(file = "") ?(function_name = "") ?(line = 0L) () =
     { file; function_name; line }
@@ -560,28 +601,31 @@ module Log_line = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Log_line"
-      (fun log_message severity source_location time ->
-        { log_message; severity; source_location; time })
-    |> Jsont.Object.mem "logMessage"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.log_message)
-    |> Jsont.Object.mem "severity"
-         (Gcloud_runtime.lenient Log_line_severity.DEFAULT
-            Log_line_severity.jsont)
-         ~dec_absent:Log_line_severity.DEFAULT
-         ~enc_omit:(fun v -> v = Log_line_severity.DEFAULT)
-         ~enc:(fun (r : t) -> r.severity)
-    |> Jsont.Object.mem "sourceLocation" (Jsont.option Source_location.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_location)
-    |> Jsont.Object.mem "time"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Log_line"
+           (fun log_message severity source_location time ->
+             { log_message; severity; source_location; time })
+        |> Jsont.Object.mem "logMessage"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.log_message)
+        |> Jsont.Object.mem "severity"
+             (Gcloud_runtime.lenient Log_line_severity.DEFAULT
+                Log_line_severity.jsont)
+             ~dec_absent:Log_line_severity.DEFAULT
+             ~enc_omit:(fun v -> v = Log_line_severity.DEFAULT)
+             ~enc:(fun (r : t) -> r.severity)
+        |> Jsont.Object.mem "sourceLocation"
+             (Jsont.option Source_location.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_location)
+        |> Jsont.Object.mem "time"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(log_message = "") ?(severity = Log_line_severity.DEFAULT)
       ?source_location ?time () =
@@ -592,19 +636,21 @@ module Source_reference = struct
   type t = { repository : string; revision_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Source_reference" (fun repository revision_id ->
-        { repository; revision_id })
-    |> Jsont.Object.mem "repository"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "revisionId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.revision_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Source_reference"
+           (fun repository revision_id -> { repository; revision_id })
+        |> Jsont.Object.mem "repository"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "revisionId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.revision_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(repository = "") ?(revision_id = "") () =
     { repository; revision_id }
@@ -649,244 +695,246 @@ module Request_log = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Request_log"
-      (fun
-        app_engine_release
-        app_id
-        cost
-        end_time
-        finished
-        first
-        host
-        http_version
-        instance_id
-        instance_index
-        ip
-        latency
-        line
-        mega_cycles
-        method_
-        module_id
-        nickname
-        pending_time
-        referrer
-        request_id
-        resource
-        response_size
-        source_reference
-        span_id
-        start_time
-        status
-        task_name
-        task_queue_name
-        trace_id
-        trace_sampled
-        url_map_entry
-        user_agent
-        version_id
-        was_loading_request
-      ->
-        {
-          app_engine_release;
-          app_id;
-          cost;
-          end_time;
-          finished;
-          first;
-          host;
-          http_version;
-          instance_id;
-          instance_index;
-          ip;
-          latency;
-          line;
-          mega_cycles;
-          method_;
-          module_id;
-          nickname;
-          pending_time;
-          referrer;
-          request_id;
-          resource;
-          response_size;
-          source_reference;
-          span_id;
-          start_time;
-          status;
-          task_name;
-          task_queue_name;
-          trace_id;
-          trace_sampled;
-          url_map_entry;
-          user_agent;
-          version_id;
-          was_loading_request;
-        })
-    |> Jsont.Object.mem "appEngineRelease"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.app_engine_release)
-    |> Jsont.Object.mem "appId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.app_id)
-    |> Jsont.Object.mem "cost"
-         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-         ~dec_absent:0.
-         ~enc_omit:(fun v -> v = 0.)
-         ~enc:(fun (r : t) -> r.cost)
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "finished"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.finished)
-    |> Jsont.Object.mem "first"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.first)
-    |> Jsont.Object.mem "host"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "httpVersion"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.http_version)
-    |> Jsont.Object.mem "instanceId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.instance_id)
-    |> Jsont.Object.mem "instanceIndex"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.instance_index)
-    |> Jsont.Object.mem "ip"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "latency"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.latency)
-    |> Jsont.Object.mem "line"
-         (Gcloud_runtime.lenient [] (Jsont.list Log_line.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.line)
-    |> Jsont.Object.mem "megaCycles"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.mega_cycles)
-    |> Jsont.Object.mem "method"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "moduleId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.module_id)
-    |> Jsont.Object.mem "nickname"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.nickname)
-    |> Jsont.Object.mem "pendingTime"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pending_time)
-    |> Jsont.Object.mem "referrer"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.referrer)
-    |> Jsont.Object.mem "requestId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.request_id)
-    |> Jsont.Object.mem "resource"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.resource)
-    |> Jsont.Object.mem "responseSize"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.response_size)
-    |> Jsont.Object.mem "sourceReference"
-         (Gcloud_runtime.lenient [] (Jsont.list Source_reference.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.source_reference)
-    |> Jsont.Object.mem "spanId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.span_id)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "status"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "taskName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.task_name)
-    |> Jsont.Object.mem "taskQueueName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.task_queue_name)
-    |> Jsont.Object.mem "traceId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.trace_id)
-    |> Jsont.Object.mem "traceSampled"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.trace_sampled)
-    |> Jsont.Object.mem "urlMapEntry"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.url_map_entry)
-    |> Jsont.Object.mem "userAgent"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.user_agent)
-    |> Jsont.Object.mem "versionId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.version_id)
-    |> Jsont.Object.mem "wasLoadingRequest"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.was_loading_request)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Request_log"
+           (fun
+             app_engine_release
+             app_id
+             cost
+             end_time
+             finished
+             first
+             host
+             http_version
+             instance_id
+             instance_index
+             ip
+             latency
+             line
+             mega_cycles
+             method_
+             module_id
+             nickname
+             pending_time
+             referrer
+             request_id
+             resource
+             response_size
+             source_reference
+             span_id
+             start_time
+             status
+             task_name
+             task_queue_name
+             trace_id
+             trace_sampled
+             url_map_entry
+             user_agent
+             version_id
+             was_loading_request
+           ->
+             {
+               app_engine_release;
+               app_id;
+               cost;
+               end_time;
+               finished;
+               first;
+               host;
+               http_version;
+               instance_id;
+               instance_index;
+               ip;
+               latency;
+               line;
+               mega_cycles;
+               method_;
+               module_id;
+               nickname;
+               pending_time;
+               referrer;
+               request_id;
+               resource;
+               response_size;
+               source_reference;
+               span_id;
+               start_time;
+               status;
+               task_name;
+               task_queue_name;
+               trace_id;
+               trace_sampled;
+               url_map_entry;
+               user_agent;
+               version_id;
+               was_loading_request;
+             })
+        |> Jsont.Object.mem "appEngineRelease"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.app_engine_release)
+        |> Jsont.Object.mem "appId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.app_id)
+        |> Jsont.Object.mem "cost"
+             (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
+             ~dec_absent:0.
+             ~enc_omit:(fun v -> v = 0.)
+             ~enc:(fun (r : t) -> r.cost)
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "finished"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.finished)
+        |> Jsont.Object.mem "first"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.first)
+        |> Jsont.Object.mem "host"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "httpVersion"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.http_version)
+        |> Jsont.Object.mem "instanceId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.instance_id)
+        |> Jsont.Object.mem "instanceIndex"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.instance_index)
+        |> Jsont.Object.mem "ip"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "latency"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.latency)
+        |> Jsont.Object.mem "line"
+             (Gcloud_runtime.lenient [] (Jsont.list Log_line.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.line)
+        |> Jsont.Object.mem "megaCycles"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.mega_cycles)
+        |> Jsont.Object.mem "method"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.method_)
+        |> Jsont.Object.mem "moduleId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.module_id)
+        |> Jsont.Object.mem "nickname"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.nickname)
+        |> Jsont.Object.mem "pendingTime"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pending_time)
+        |> Jsont.Object.mem "referrer"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.referrer)
+        |> Jsont.Object.mem "requestId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.request_id)
+        |> Jsont.Object.mem "resource"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.resource)
+        |> Jsont.Object.mem "responseSize"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.response_size)
+        |> Jsont.Object.mem "sourceReference"
+             (Gcloud_runtime.lenient [] (Jsont.list Source_reference.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.source_reference)
+        |> Jsont.Object.mem "spanId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.span_id)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "status"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "taskName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.task_name)
+        |> Jsont.Object.mem "taskQueueName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.task_queue_name)
+        |> Jsont.Object.mem "traceId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.trace_id)
+        |> Jsont.Object.mem "traceSampled"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.trace_sampled)
+        |> Jsont.Object.mem "urlMapEntry"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.url_map_entry)
+        |> Jsont.Object.mem "userAgent"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.user_agent)
+        |> Jsont.Object.mem "versionId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version_id)
+        |> Jsont.Object.mem "wasLoadingRequest"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.was_loading_request)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(app_engine_release = "") ?(app_id = "") ?(cost = 0.) ?end_time
       ?(finished = false) ?(first = false) ?(host = "") ?(http_version = "")

@@ -28,7 +28,10 @@ module Backup_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Backup_state" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Backup_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Backup = struct
@@ -45,61 +48,63 @@ module Backup = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Backup"
-      (fun
-        create_time
-        etag
-        labels
-        name
-        source_secret
-        source_secret_create_time
-        state
-        update_time
-        version_count
-      ->
-        {
-          create_time;
-          etag;
-          labels;
-          name;
-          source_secret;
-          source_secret_create_time;
-          state;
-          update_time;
-          version_count;
-        })
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "sourceSecret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_secret)
-    |> Jsont.Object.mem "sourceSecretCreateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_secret_create_time)
-    |> Jsont.Object.mem "state" (Jsont.option Backup_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.mem "versionCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Backup"
+           (fun
+             create_time
+             etag
+             labels
+             name
+             source_secret
+             source_secret_create_time
+             state
+             update_time
+             version_count
+           ->
+             {
+               create_time;
+               etag;
+               labels;
+               name;
+               source_secret;
+               source_secret_create_time;
+               state;
+               update_time;
+               version_count;
+             })
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "sourceSecret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_secret)
+        |> Jsont.Object.mem "sourceSecretCreateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_secret_create_time)
+        |> Jsont.Object.mem "state" (Jsont.option Backup_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.mem "versionCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?create_time ?etag ?labels ?name ?source_secret
       ?source_secret_create_time ?state ?update_time ?version_count () =
@@ -124,21 +129,23 @@ module List_backups_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_backups_response"
-      (fun backups next_page_token unreachable ->
-        { backups; next_page_token; unreachable })
-    |> Jsont.Object.mem "backups"
-         (Jsont.option (Jsont.list Backup.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.backups)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "unreachable"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unreachable)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_backups_response"
+           (fun backups next_page_token unreachable ->
+             { backups; next_page_token; unreachable })
+        |> Jsont.Object.mem "backups"
+             (Jsont.option (Jsont.list Backup.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.backups)
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "unreachable"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unreachable)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?backups ?next_page_token ?unreachable () =
     { backups; next_page_token; unreachable }
@@ -152,19 +159,22 @@ module Restore_backup_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Restore_backup_request"
-      (fun destination_secret_id destination_secret_parent kms_key_name ->
-        { destination_secret_id; destination_secret_parent; kms_key_name })
-    |> Jsont.Object.mem "destinationSecretId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination_secret_id)
-    |> Jsont.Object.mem "destinationSecretParent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination_secret_parent)
-    |> Jsont.Object.mem "kmsKeyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kms_key_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Restore_backup_request"
+           (fun destination_secret_id destination_secret_parent kms_key_name ->
+             { destination_secret_id; destination_secret_parent; kms_key_name })
+        |> Jsont.Object.mem "destinationSecretId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination_secret_id)
+        |> Jsont.Object.mem "destinationSecretParent"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination_secret_parent)
+        |> Jsont.Object.mem "kmsKeyName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kms_key_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?destination_secret_id ?destination_secret_parent ?kms_key_name () =
     { destination_secret_id; destination_secret_parent; kms_key_name }

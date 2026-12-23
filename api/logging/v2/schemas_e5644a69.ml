@@ -22,8 +22,10 @@ module Default_sink_config_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Default_sink_config_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Default_sink_config_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Default_sink_config = struct
@@ -34,19 +36,21 @@ module Default_sink_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Default_sink_config" (fun exclusions filter mode ->
-        { exclusions; filter; mode })
-    |> Jsont.Object.mem "exclusions"
-         (Jsont.option (Jsont.list Schemas_f57f222b.Log_exclusion.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclusions)
-    |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "mode" (Jsont.option Default_sink_config_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Default_sink_config"
+           (fun exclusions filter mode -> { exclusions; filter; mode })
+        |> Jsont.Object.mem "exclusions"
+             (Jsont.option (Jsont.list Schemas_f57f222b.Log_exclusion.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclusions)
+        |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "mode" (Jsont.option Default_sink_config_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?exclusions ?filter ?mode () = { exclusions; filter; mode }
 end
@@ -63,58 +67,61 @@ module Settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Settings"
-      (fun
-        default_sink_config
-        disable_default_sink
-        kms_key_name
-        kms_service_account_id
-        logging_service_account_id
-        name
-        storage_location
-      ->
-        {
-          default_sink_config;
-          disable_default_sink;
-          kms_key_name;
-          kms_service_account_id;
-          logging_service_account_id;
-          name;
-          storage_location;
-        })
-    |> Jsont.Object.mem "defaultSinkConfig"
-         (Jsont.option Default_sink_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_sink_config)
-    |> Jsont.Object.mem "disableDefaultSink"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.disable_default_sink)
-    |> Jsont.Object.mem "kmsKeyName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.kms_key_name)
-    |> Jsont.Object.mem "kmsServiceAccountId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.kms_service_account_id)
-    |> Jsont.Object.mem "loggingServiceAccountId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logging_service_account_id)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "storageLocation"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.storage_location)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Settings"
+           (fun
+             default_sink_config
+             disable_default_sink
+             kms_key_name
+             kms_service_account_id
+             logging_service_account_id
+             name
+             storage_location
+           ->
+             {
+               default_sink_config;
+               disable_default_sink;
+               kms_key_name;
+               kms_service_account_id;
+               logging_service_account_id;
+               name;
+               storage_location;
+             })
+        |> Jsont.Object.mem "defaultSinkConfig"
+             (Jsont.option Default_sink_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_sink_config)
+        |> Jsont.Object.mem "disableDefaultSink"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.disable_default_sink)
+        |> Jsont.Object.mem "kmsKeyName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.kms_key_name)
+        |> Jsont.Object.mem "kmsServiceAccountId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.kms_service_account_id)
+        |> Jsont.Object.mem "loggingServiceAccountId"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging_service_account_id)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "storageLocation"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.storage_location)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_sink_config ?(disable_default_sink = false)
       ?(kms_key_name = "") ?(kms_service_account_id = "")

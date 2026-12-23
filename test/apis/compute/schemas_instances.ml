@@ -6,16 +6,18 @@ module Accelerator_config = struct
   type t = { accelerator_count : int option; accelerator_type : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Accelerator_config"
-      (fun accelerator_count accelerator_type ->
-        { accelerator_count; accelerator_type })
-    |> Jsont.Object.mem "acceleratorCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accelerator_count)
-    |> Jsont.Object.mem "acceleratorType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accelerator_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Accelerator_config"
+           (fun accelerator_count accelerator_type ->
+             { accelerator_count; accelerator_type })
+        |> Jsont.Object.mem "acceleratorCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accelerator_count)
+        |> Jsont.Object.mem "acceleratorType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accelerator_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?accelerator_count ?accelerator_type () =
     { accelerator_count; accelerator_type }
@@ -44,8 +46,10 @@ module Access_config_network_tier = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Access_config_network_tier" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Access_config_network_tier" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Access_config_type = struct
@@ -62,8 +66,10 @@ module Access_config_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Access_config_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Access_config_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Access_config = struct
@@ -82,68 +88,70 @@ module Access_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Access_config"
-      (fun
-        external_ipv6
-        external_ipv6_prefix_length
-        ip_collection
-        kind
-        name
-        nat_ip
-        network_tier
-        public_ptr_domain_name
-        security_policy
-        set_public_ptr
-        type_
-      ->
-        {
-          external_ipv6;
-          external_ipv6_prefix_length;
-          ip_collection;
-          kind;
-          name;
-          nat_ip;
-          network_tier;
-          public_ptr_domain_name;
-          security_policy;
-          set_public_ptr;
-          type_;
-        })
-    |> Jsont.Object.mem "externalIpv6" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_ipv6)
-    |> Jsont.Object.mem "externalIpv6PrefixLength" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_ipv6_prefix_length)
-    |> Jsont.Object.mem "ipCollection" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_collection)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "natIP" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nat_ip)
-    |> Jsont.Object.mem "networkTier"
-         (Jsont.option Access_config_network_tier.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_tier)
-    |> Jsont.Object.mem "publicPtrDomainName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_ptr_domain_name)
-    |> Jsont.Object.mem "securityPolicy" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.security_policy)
-    |> Jsont.Object.mem "setPublicPtr" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.set_public_ptr)
-    |> Jsont.Object.mem "type" (Jsont.option Access_config_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Access_config"
+           (fun
+             external_ipv6
+             external_ipv6_prefix_length
+             ip_collection
+             kind
+             name
+             nat_ip
+             network_tier
+             public_ptr_domain_name
+             security_policy
+             set_public_ptr
+             type_
+           ->
+             {
+               external_ipv6;
+               external_ipv6_prefix_length;
+               ip_collection;
+               kind;
+               name;
+               nat_ip;
+               network_tier;
+               public_ptr_domain_name;
+               security_policy;
+               set_public_ptr;
+               type_;
+             })
+        |> Jsont.Object.mem "externalIpv6" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_ipv6)
+        |> Jsont.Object.mem "externalIpv6PrefixLength" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_ipv6_prefix_length)
+        |> Jsont.Object.mem "ipCollection" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_collection)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "natIP" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nat_ip)
+        |> Jsont.Object.mem "networkTier"
+             (Jsont.option Access_config_network_tier.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_tier)
+        |> Jsont.Object.mem "publicPtrDomainName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_ptr_domain_name)
+        |> Jsont.Object.mem "securityPolicy" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.security_policy)
+        |> Jsont.Object.mem "setPublicPtr" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.set_public_ptr)
+        |> Jsont.Object.mem "type" (Jsont.option Access_config_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?external_ipv6 ?external_ipv6_prefix_length ?ip_collection ?kind
       ?name ?nat_ip ?network_tier ?public_ptr_domain_name ?security_policy
@@ -188,8 +196,10 @@ module Advanced_machine_features_performance_monitoring_unit = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Advanced_machine_features_performance_monitoring_unit"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Advanced_machine_features_performance_monitoring_unit"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Advanced_machine_features = struct
@@ -204,44 +214,47 @@ module Advanced_machine_features = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Advanced_machine_features"
-      (fun
-        enable_nested_virtualization
-        enable_uefi_networking
-        performance_monitoring_unit
-        threads_per_core
-        turbo_mode
-        visible_core_count
-      ->
-        {
-          enable_nested_virtualization;
-          enable_uefi_networking;
-          performance_monitoring_unit;
-          threads_per_core;
-          turbo_mode;
-          visible_core_count;
-        })
-    |> Jsont.Object.mem "enableNestedVirtualization" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_nested_virtualization)
-    |> Jsont.Object.mem "enableUefiNetworking" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_uefi_networking)
-    |> Jsont.Object.mem "performanceMonitoringUnit"
-         (Jsont.option
-            Advanced_machine_features_performance_monitoring_unit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.performance_monitoring_unit)
-    |> Jsont.Object.mem "threadsPerCore" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.threads_per_core)
-    |> Jsont.Object.mem "turboMode" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.turbo_mode)
-    |> Jsont.Object.mem "visibleCoreCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visible_core_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Advanced_machine_features"
+           (fun
+             enable_nested_virtualization
+             enable_uefi_networking
+             performance_monitoring_unit
+             threads_per_core
+             turbo_mode
+             visible_core_count
+           ->
+             {
+               enable_nested_virtualization;
+               enable_uefi_networking;
+               performance_monitoring_unit;
+               threads_per_core;
+               turbo_mode;
+               visible_core_count;
+             })
+        |> Jsont.Object.mem "enableNestedVirtualization"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.enable_nested_virtualization)
+        |> Jsont.Object.mem "enableUefiNetworking" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_uefi_networking)
+        |> Jsont.Object.mem "performanceMonitoringUnit"
+             (Jsont.option
+                Advanced_machine_features_performance_monitoring_unit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.performance_monitoring_unit)
+        |> Jsont.Object.mem "threadsPerCore" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.threads_per_core)
+        |> Jsont.Object.mem "turboMode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.turbo_mode)
+        |> Jsont.Object.mem "visibleCoreCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visible_core_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enable_nested_virtualization ?enable_uefi_networking
       ?performance_monitoring_unit ?threads_per_core ?turbo_mode
@@ -263,16 +276,18 @@ module Alias_ip_range = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Alias_ip_range"
-      (fun ip_cidr_range subnetwork_range_name ->
-        { ip_cidr_range; subnetwork_range_name })
-    |> Jsont.Object.mem "ipCidrRange" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_cidr_range)
-    |> Jsont.Object.mem "subnetworkRangeName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subnetwork_range_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Alias_ip_range"
+           (fun ip_cidr_range subnetwork_range_name ->
+             { ip_cidr_range; subnetwork_range_name })
+        |> Jsont.Object.mem "ipCidrRange" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_cidr_range)
+        |> Jsont.Object.mem "subnetworkRangeName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subnetwork_range_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ip_cidr_range ?subnetwork_range_name () =
     { ip_cidr_range; subnetwork_range_name }
@@ -294,8 +309,10 @@ module Attached_disk_architecture = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Attached_disk_architecture" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Attached_disk_architecture" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Attached_disk_initialize_params_architecture = struct
@@ -314,8 +331,10 @@ module Attached_disk_initialize_params_architecture = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Attached_disk_initialize_params_architecture"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Attached_disk_initialize_params_architecture"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Attached_disk_initialize_params_on_update_action = struct
@@ -338,8 +357,10 @@ module Attached_disk_initialize_params_on_update_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Attached_disk_initialize_params_on_update_action"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Attached_disk_initialize_params_on_update_action"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Attached_disk_initialize_params = struct
@@ -369,118 +390,123 @@ module Attached_disk_initialize_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Attached_disk_initialize_params"
-      (fun
-        architecture
-        description
-        disk_name
-        disk_size_gb
-        disk_type
-        enable_confidential_compute
-        labels
-        licenses
-        on_update_action
-        provisioned_iops
-        provisioned_throughput
-        replica_zones
-        resource_manager_tags
-        resource_policies
-        source_image
-        source_image_encryption_key
-        source_snapshot
-        source_snapshot_encryption_key
-        storage_pool
-      ->
-        {
-          architecture;
-          description;
-          disk_name;
-          disk_size_gb;
-          disk_type;
-          enable_confidential_compute;
-          labels;
-          licenses;
-          on_update_action;
-          provisioned_iops;
-          provisioned_throughput;
-          replica_zones;
-          resource_manager_tags;
-          resource_policies;
-          source_image;
-          source_image_encryption_key;
-          source_snapshot;
-          source_snapshot_encryption_key;
-          storage_pool;
-        })
-    |> Jsont.Object.mem "architecture"
-         (Jsont.option Attached_disk_initialize_params_architecture.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.architecture)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "diskName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disk_name)
-    |> Jsont.Object.mem "diskSizeGb" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disk_size_gb)
-    |> Jsont.Object.mem "diskType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disk_type)
-    |> Jsont.Object.mem "enableConfidentialCompute" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_confidential_compute)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "licenses"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.licenses)
-    |> Jsont.Object.mem "onUpdateAction"
-         (Jsont.option Attached_disk_initialize_params_on_update_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_update_action)
-    |> Jsont.Object.mem "provisionedIops"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provisioned_iops)
-    |> Jsont.Object.mem "provisionedThroughput"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provisioned_throughput)
-    |> Jsont.Object.mem "replicaZones"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replica_zones)
-    |> Jsont.Object.mem "resourceManagerTags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_manager_tags)
-    |> Jsont.Object.mem "resourcePolicies"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_policies)
-    |> Jsont.Object.mem "sourceImage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_image)
-    |> Jsont.Object.mem "sourceImageEncryptionKey"
-         (Jsont.option Schemas_4c4ec8f8.Customer_encryption_key.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_image_encryption_key)
-    |> Jsont.Object.mem "sourceSnapshot" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_snapshot)
-    |> Jsont.Object.mem "sourceSnapshotEncryptionKey"
-         (Jsont.option Schemas_4c4ec8f8.Customer_encryption_key.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_snapshot_encryption_key)
-    |> Jsont.Object.mem "storagePool" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage_pool)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Attached_disk_initialize_params"
+           (fun
+             architecture
+             description
+             disk_name
+             disk_size_gb
+             disk_type
+             enable_confidential_compute
+             labels
+             licenses
+             on_update_action
+             provisioned_iops
+             provisioned_throughput
+             replica_zones
+             resource_manager_tags
+             resource_policies
+             source_image
+             source_image_encryption_key
+             source_snapshot
+             source_snapshot_encryption_key
+             storage_pool
+           ->
+             {
+               architecture;
+               description;
+               disk_name;
+               disk_size_gb;
+               disk_type;
+               enable_confidential_compute;
+               labels;
+               licenses;
+               on_update_action;
+               provisioned_iops;
+               provisioned_throughput;
+               replica_zones;
+               resource_manager_tags;
+               resource_policies;
+               source_image;
+               source_image_encryption_key;
+               source_snapshot;
+               source_snapshot_encryption_key;
+               storage_pool;
+             })
+        |> Jsont.Object.mem "architecture"
+             (Jsont.option Attached_disk_initialize_params_architecture.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.architecture)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "diskName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disk_name)
+        |> Jsont.Object.mem "diskSizeGb"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disk_size_gb)
+        |> Jsont.Object.mem "diskType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disk_type)
+        |> Jsont.Object.mem "enableConfidentialCompute"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.enable_confidential_compute)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "licenses"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.licenses)
+        |> Jsont.Object.mem "onUpdateAction"
+             (Jsont.option
+                Attached_disk_initialize_params_on_update_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.on_update_action)
+        |> Jsont.Object.mem "provisionedIops"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provisioned_iops)
+        |> Jsont.Object.mem "provisionedThroughput"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provisioned_throughput)
+        |> Jsont.Object.mem "replicaZones"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replica_zones)
+        |> Jsont.Object.mem "resourceManagerTags"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_manager_tags)
+        |> Jsont.Object.mem "resourcePolicies"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_policies)
+        |> Jsont.Object.mem "sourceImage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_image)
+        |> Jsont.Object.mem "sourceImageEncryptionKey"
+             (Jsont.option Schemas_4c4ec8f8.Customer_encryption_key.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_image_encryption_key)
+        |> Jsont.Object.mem "sourceSnapshot" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_snapshot)
+        |> Jsont.Object.mem "sourceSnapshotEncryptionKey"
+             (Jsont.option Schemas_4c4ec8f8.Customer_encryption_key.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_snapshot_encryption_key)
+        |> Jsont.Object.mem "storagePool" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.storage_pool)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?architecture ?description ?disk_name ?disk_size_gb ?disk_type
       ?enable_confidential_compute ?labels ?licenses ?on_update_action
@@ -518,8 +544,10 @@ module Attached_disk_interface = struct
   let to_string = function NVME -> "NVME" | SCSI -> "SCSI" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Attached_disk_interface" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Attached_disk_interface" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Attached_disk_mode = struct
@@ -536,8 +564,10 @@ module Attached_disk_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Attached_disk_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Attached_disk_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Attached_disk_saved_state = struct
@@ -554,8 +584,10 @@ module Attached_disk_saved_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Attached_disk_saved_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Attached_disk_saved_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module File_content_buffer_file_type = struct
@@ -574,8 +606,10 @@ module File_content_buffer_file_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"File_content_buffer_file_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"File_content_buffer_file_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module File_content_buffer = struct
@@ -585,16 +619,18 @@ module File_content_buffer = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"File_content_buffer" (fun content file_type ->
-        { content; file_type })
-    |> Jsont.Object.mem "content" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "fileType"
-         (Jsont.option File_content_buffer_file_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File_content_buffer" (fun content file_type ->
+             { content; file_type })
+        |> Jsont.Object.mem "content" (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "fileType"
+             (Jsont.option File_content_buffer_file_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content ?file_type () = { content; file_type }
 end
@@ -608,24 +644,26 @@ module Initial_state_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Initial_state_config" (fun dbs dbxs keks pk ->
-        { dbs; dbxs; keks; pk })
-    |> Jsont.Object.mem "dbs"
-         (Jsont.option (Jsont.list File_content_buffer.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dbs)
-    |> Jsont.Object.mem "dbxs"
-         (Jsont.option (Jsont.list File_content_buffer.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dbxs)
-    |> Jsont.Object.mem "keks"
-         (Jsont.option (Jsont.list File_content_buffer.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.keks)
-    |> Jsont.Object.mem "pk" (Jsont.option File_content_buffer.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pk)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Initial_state_config" (fun dbs dbxs keks pk ->
+             { dbs; dbxs; keks; pk })
+        |> Jsont.Object.mem "dbs"
+             (Jsont.option (Jsont.list File_content_buffer.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dbs)
+        |> Jsont.Object.mem "dbxs"
+             (Jsont.option (Jsont.list File_content_buffer.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dbxs)
+        |> Jsont.Object.mem "keks"
+             (Jsont.option (Jsont.list File_content_buffer.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.keks)
+        |> Jsont.Object.mem "pk" (Jsont.option File_content_buffer.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pk)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dbs ?dbxs ?keks ?pk () = { dbs; dbxs; keks; pk }
 end
@@ -644,8 +682,10 @@ module Attached_disk_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Attached_disk_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Attached_disk_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Attached_disk = struct
@@ -671,109 +711,113 @@ module Attached_disk = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Attached_disk"
-      (fun
-        architecture
-        auto_delete
-        boot
-        device_name
-        disk_encryption_key
-        disk_size_gb
-        force_attach
-        guest_os_features
-        index
-        initialize_params
-        interface
-        kind
-        licenses
-        mode
-        saved_state
-        shielded_instance_initial_state
-        source
-        type_
-      ->
-        {
-          architecture;
-          auto_delete;
-          boot;
-          device_name;
-          disk_encryption_key;
-          disk_size_gb;
-          force_attach;
-          guest_os_features;
-          index;
-          initialize_params;
-          interface;
-          kind;
-          licenses;
-          mode;
-          saved_state;
-          shielded_instance_initial_state;
-          source;
-          type_;
-        })
-    |> Jsont.Object.mem "architecture"
-         (Jsont.option Attached_disk_architecture.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.architecture)
-    |> Jsont.Object.mem "autoDelete" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_delete)
-    |> Jsont.Object.mem "boot" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.boot)
-    |> Jsont.Object.mem "deviceName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_name)
-    |> Jsont.Object.mem "diskEncryptionKey"
-         (Jsont.option Schemas_4c4ec8f8.Customer_encryption_key.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disk_encryption_key)
-    |> Jsont.Object.mem "diskSizeGb" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disk_size_gb)
-    |> Jsont.Object.mem "forceAttach" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.force_attach)
-    |> Jsont.Object.mem "guestOsFeatures"
-         (Jsont.option (Jsont.list Schemas_4c4ec8f8.Guest_os_feature.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.guest_os_features)
-    |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.mem "initializeParams"
-         (Jsont.option Attached_disk_initialize_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.initialize_params)
-    |> Jsont.Object.mem "interface" (Jsont.option Attached_disk_interface.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interface)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "licenses"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.licenses)
-    |> Jsont.Object.mem "mode" (Jsont.option Attached_disk_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "savedState"
-         (Jsont.option Attached_disk_saved_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saved_state)
-    |> Jsont.Object.mem "shieldedInstanceInitialState"
-         (Jsont.option Initial_state_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shielded_instance_initial_state)
-    |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "type" (Jsont.option Attached_disk_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Attached_disk"
+           (fun
+             architecture
+             auto_delete
+             boot
+             device_name
+             disk_encryption_key
+             disk_size_gb
+             force_attach
+             guest_os_features
+             index
+             initialize_params
+             interface
+             kind
+             licenses
+             mode
+             saved_state
+             shielded_instance_initial_state
+             source
+             type_
+           ->
+             {
+               architecture;
+               auto_delete;
+               boot;
+               device_name;
+               disk_encryption_key;
+               disk_size_gb;
+               force_attach;
+               guest_os_features;
+               index;
+               initialize_params;
+               interface;
+               kind;
+               licenses;
+               mode;
+               saved_state;
+               shielded_instance_initial_state;
+               source;
+               type_;
+             })
+        |> Jsont.Object.mem "architecture"
+             (Jsont.option Attached_disk_architecture.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.architecture)
+        |> Jsont.Object.mem "autoDelete" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_delete)
+        |> Jsont.Object.mem "boot" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.boot)
+        |> Jsont.Object.mem "deviceName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_name)
+        |> Jsont.Object.mem "diskEncryptionKey"
+             (Jsont.option Schemas_4c4ec8f8.Customer_encryption_key.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disk_encryption_key)
+        |> Jsont.Object.mem "diskSizeGb"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disk_size_gb)
+        |> Jsont.Object.mem "forceAttach" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.force_attach)
+        |> Jsont.Object.mem "guestOsFeatures"
+             (Jsont.option (Jsont.list Schemas_4c4ec8f8.Guest_os_feature.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.guest_os_features)
+        |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.index)
+        |> Jsont.Object.mem "initializeParams"
+             (Jsont.option Attached_disk_initialize_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.initialize_params)
+        |> Jsont.Object.mem "interface"
+             (Jsont.option Attached_disk_interface.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interface)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "licenses"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.licenses)
+        |> Jsont.Object.mem "mode" (Jsont.option Attached_disk_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "savedState"
+             (Jsont.option Attached_disk_saved_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saved_state)
+        |> Jsont.Object.mem "shieldedInstanceInitialState"
+             (Jsont.option Initial_state_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shielded_instance_initial_state)
+        |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "type" (Jsont.option Attached_disk_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?architecture ?auto_delete ?boot ?device_name ?disk_encryption_key
       ?disk_size_gb ?force_attach ?guest_os_features ?index ?initialize_params
@@ -832,8 +876,11 @@ module Confidential_instance_config_confidential_instance_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Confidential_instance_config_confidential_instance_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Confidential_instance_config_confidential_instance_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Confidential_paravisor_config_confidential_tpm_type = struct
@@ -856,8 +903,10 @@ module Confidential_paravisor_config_confidential_tpm_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Confidential_paravisor_config_confidential_tpm_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Confidential_paravisor_config_confidential_tpm_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Confidential_paravisor_config_sev_snp_irq_mode = struct
@@ -880,8 +929,10 @@ module Confidential_paravisor_config_sev_snp_irq_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Confidential_paravisor_config_sev_snp_irq_mode"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Confidential_paravisor_config_sev_snp_irq_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Confidential_paravisor_config = struct
@@ -892,18 +943,21 @@ module Confidential_paravisor_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Confidential_paravisor_config"
-      (fun confidential_tpm_type sev_snp_irq_mode ->
-        { confidential_tpm_type; sev_snp_irq_mode })
-    |> Jsont.Object.mem "confidentialTpmType"
-         (Jsont.option Confidential_paravisor_config_confidential_tpm_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidential_tpm_type)
-    |> Jsont.Object.mem "sevSnpIrqMode"
-         (Jsont.option Confidential_paravisor_config_sev_snp_irq_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sev_snp_irq_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Confidential_paravisor_config"
+           (fun confidential_tpm_type sev_snp_irq_mode ->
+             { confidential_tpm_type; sev_snp_irq_mode })
+        |> Jsont.Object.mem "confidentialTpmType"
+             (Jsont.option
+                Confidential_paravisor_config_confidential_tpm_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidential_tpm_type)
+        |> Jsont.Object.mem "sevSnpIrqMode"
+             (Jsont.option Confidential_paravisor_config_sev_snp_irq_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sev_snp_irq_mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?confidential_tpm_type ?sev_snp_irq_mode () =
     { confidential_tpm_type; sev_snp_irq_mode }
@@ -918,30 +972,33 @@ module Confidential_instance_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Confidential_instance_config"
-      (fun
-        confidential_instance_type
-        confidential_paravisor_config
-        enable_confidential_compute
-      ->
-        {
-          confidential_instance_type;
-          confidential_paravisor_config;
-          enable_confidential_compute;
-        })
-    |> Jsont.Object.mem "confidentialInstanceType"
-         (Jsont.option
-            Confidential_instance_config_confidential_instance_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidential_instance_type)
-    |> Jsont.Object.mem "confidentialParavisorConfig"
-         (Jsont.option Confidential_paravisor_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidential_paravisor_config)
-    |> Jsont.Object.mem "enableConfidentialCompute" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_confidential_compute)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Confidential_instance_config"
+           (fun
+             confidential_instance_type
+             confidential_paravisor_config
+             enable_confidential_compute
+           ->
+             {
+               confidential_instance_type;
+               confidential_paravisor_config;
+               enable_confidential_compute;
+             })
+        |> Jsont.Object.mem "confidentialInstanceType"
+             (Jsont.option
+                Confidential_instance_config_confidential_instance_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidential_instance_type)
+        |> Jsont.Object.mem "confidentialParavisorConfig"
+             (Jsont.option Confidential_paravisor_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidential_paravisor_config)
+        |> Jsont.Object.mem "enableConfidentialCompute"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.enable_confidential_compute)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?confidential_instance_type ?confidential_paravisor_config
       ?enable_confidential_compute () =
@@ -956,12 +1013,14 @@ module Display_device = struct
   type t = { enable_display : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Display_device" (fun enable_display ->
-        { enable_display })
-    |> Jsont.Object.mem "enableDisplay" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_display)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Display_device" (fun enable_display ->
+             { enable_display })
+        |> Jsont.Object.mem "enableDisplay" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_display)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enable_display () = { enable_display }
 end
@@ -970,14 +1029,17 @@ module Duration = struct
   type t = { nanos : int option; seconds : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Duration" (fun nanos seconds -> { nanos; seconds })
-    |> Jsont.Object.mem "nanos" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nanos)
-    |> Jsont.Object.mem "seconds" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.seconds)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Duration" (fun nanos seconds ->
+             { nanos; seconds })
+        |> Jsont.Object.mem "nanos" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nanos)
+        |> Jsont.Object.mem "seconds" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.seconds)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?nanos ?seconds () = { nanos; seconds }
 end
@@ -1004,8 +1066,10 @@ module Instance_key_revocation_action_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Instance_key_revocation_action_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Instance_key_revocation_action_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Instance_local_ssd_encryption_mode = struct
@@ -1030,8 +1094,10 @@ module Instance_local_ssd_encryption_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Instance_local_ssd_encryption_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Instance_local_ssd_encryption_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Network_interface_igmp_query = struct
@@ -1048,8 +1114,10 @@ module Network_interface_igmp_query = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_interface_igmp_query" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_interface_igmp_query" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Network_interface_ipv6_access_type = struct
@@ -1066,8 +1134,10 @@ module Network_interface_ipv6_access_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_interface_ipv6_access_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_interface_ipv6_access_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Network_interface_nic_type = struct
@@ -1099,8 +1169,10 @@ module Network_interface_nic_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_interface_nic_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_interface_nic_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Network_interface_stack_type = struct
@@ -1119,8 +1191,10 @@ module Network_interface_stack_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_interface_stack_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_interface_stack_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Network_interface = struct
@@ -1150,130 +1224,132 @@ module Network_interface = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network_interface"
-      (fun
-        access_configs
-        alias_ip_ranges
-        alias_ipv6_ranges
-        enable_vpc_scoped_dns
-        fingerprint
-        igmp_query
-        internal_ipv6_prefix_length
-        ipv6_access_configs
-        ipv6_access_type
-        ipv6_address
-        kind
-        name
-        network
-        network_attachment
-        network_ip
-        nic_type
-        parent_nic_name
-        queue_count
-        service_class_id
-        stack_type
-        subnetwork
-        vlan
-      ->
-        {
-          access_configs;
-          alias_ip_ranges;
-          alias_ipv6_ranges;
-          enable_vpc_scoped_dns;
-          fingerprint;
-          igmp_query;
-          internal_ipv6_prefix_length;
-          ipv6_access_configs;
-          ipv6_access_type;
-          ipv6_address;
-          kind;
-          name;
-          network;
-          network_attachment;
-          network_ip;
-          nic_type;
-          parent_nic_name;
-          queue_count;
-          service_class_id;
-          stack_type;
-          subnetwork;
-          vlan;
-        })
-    |> Jsont.Object.mem "accessConfigs"
-         (Jsont.option (Jsont.list Access_config.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.access_configs)
-    |> Jsont.Object.mem "aliasIpRanges"
-         (Jsont.option (Jsont.list Alias_ip_range.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alias_ip_ranges)
-    |> Jsont.Object.mem "aliasIpv6Ranges"
-         (Jsont.option (Jsont.list Alias_ip_range.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alias_ipv6_ranges)
-    |> Jsont.Object.mem "enableVpcScopedDns" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_vpc_scoped_dns)
-    |> Jsont.Object.mem "fingerprint" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fingerprint)
-    |> Jsont.Object.mem "igmpQuery"
-         (Jsont.option Network_interface_igmp_query.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.igmp_query)
-    |> Jsont.Object.mem "internalIpv6PrefixLength" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_ipv6_prefix_length)
-    |> Jsont.Object.mem "ipv6AccessConfigs"
-         (Jsont.option (Jsont.list Access_config.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv6_access_configs)
-    |> Jsont.Object.mem "ipv6AccessType"
-         (Jsont.option Network_interface_ipv6_access_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv6_access_type)
-    |> Jsont.Object.mem "ipv6Address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv6_address)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.mem "networkAttachment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_attachment)
-    |> Jsont.Object.mem "networkIP" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_ip)
-    |> Jsont.Object.mem "nicType"
-         (Jsont.option Network_interface_nic_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nic_type)
-    |> Jsont.Object.mem "parentNicName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_nic_name)
-    |> Jsont.Object.mem "queueCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.queue_count)
-    |> Jsont.Object.mem "serviceClassId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_class_id)
-    |> Jsont.Object.mem "stackType"
-         (Jsont.option Network_interface_stack_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stack_type)
-    |> Jsont.Object.mem "subnetwork" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subnetwork)
-    |> Jsont.Object.mem "vlan" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vlan)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network_interface"
+           (fun
+             access_configs
+             alias_ip_ranges
+             alias_ipv6_ranges
+             enable_vpc_scoped_dns
+             fingerprint
+             igmp_query
+             internal_ipv6_prefix_length
+             ipv6_access_configs
+             ipv6_access_type
+             ipv6_address
+             kind
+             name
+             network
+             network_attachment
+             network_ip
+             nic_type
+             parent_nic_name
+             queue_count
+             service_class_id
+             stack_type
+             subnetwork
+             vlan
+           ->
+             {
+               access_configs;
+               alias_ip_ranges;
+               alias_ipv6_ranges;
+               enable_vpc_scoped_dns;
+               fingerprint;
+               igmp_query;
+               internal_ipv6_prefix_length;
+               ipv6_access_configs;
+               ipv6_access_type;
+               ipv6_address;
+               kind;
+               name;
+               network;
+               network_attachment;
+               network_ip;
+               nic_type;
+               parent_nic_name;
+               queue_count;
+               service_class_id;
+               stack_type;
+               subnetwork;
+               vlan;
+             })
+        |> Jsont.Object.mem "accessConfigs"
+             (Jsont.option (Jsont.list Access_config.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.access_configs)
+        |> Jsont.Object.mem "aliasIpRanges"
+             (Jsont.option (Jsont.list Alias_ip_range.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alias_ip_ranges)
+        |> Jsont.Object.mem "aliasIpv6Ranges"
+             (Jsont.option (Jsont.list Alias_ip_range.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alias_ipv6_ranges)
+        |> Jsont.Object.mem "enableVpcScopedDns" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_vpc_scoped_dns)
+        |> Jsont.Object.mem "fingerprint" (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fingerprint)
+        |> Jsont.Object.mem "igmpQuery"
+             (Jsont.option Network_interface_igmp_query.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.igmp_query)
+        |> Jsont.Object.mem "internalIpv6PrefixLength" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_ipv6_prefix_length)
+        |> Jsont.Object.mem "ipv6AccessConfigs"
+             (Jsont.option (Jsont.list Access_config.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv6_access_configs)
+        |> Jsont.Object.mem "ipv6AccessType"
+             (Jsont.option Network_interface_ipv6_access_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv6_access_type)
+        |> Jsont.Object.mem "ipv6Address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv6_address)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network)
+        |> Jsont.Object.mem "networkAttachment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_attachment)
+        |> Jsont.Object.mem "networkIP" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_ip)
+        |> Jsont.Object.mem "nicType"
+             (Jsont.option Network_interface_nic_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nic_type)
+        |> Jsont.Object.mem "parentNicName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_nic_name)
+        |> Jsont.Object.mem "queueCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queue_count)
+        |> Jsont.Object.mem "serviceClassId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_class_id)
+        |> Jsont.Object.mem "stackType"
+             (Jsont.option Network_interface_stack_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stack_type)
+        |> Jsont.Object.mem "subnetwork" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subnetwork)
+        |> Jsont.Object.mem "vlan" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vlan)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?access_configs ?alias_ip_ranges ?alias_ipv6_ranges
       ?enable_vpc_scoped_dns ?fingerprint ?igmp_query
@@ -1321,8 +1397,11 @@ module Network_performance_config_total_egress_bandwidth_tier = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_performance_config_total_egress_bandwidth_tier"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Network_performance_config_total_egress_bandwidth_tier"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Network_performance_config = struct
@@ -1332,14 +1411,16 @@ module Network_performance_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network_performance_config"
-      (fun total_egress_bandwidth_tier -> { total_egress_bandwidth_tier })
-    |> Jsont.Object.mem "totalEgressBandwidthTier"
-         (Jsont.option
-            Network_performance_config_total_egress_bandwidth_tier.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_egress_bandwidth_tier)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network_performance_config"
+           (fun total_egress_bandwidth_tier -> { total_egress_bandwidth_tier })
+        |> Jsont.Object.mem "totalEgressBandwidthTier"
+             (Jsont.option
+                Network_performance_config_total_egress_bandwidth_tier.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_egress_bandwidth_tier)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?total_egress_bandwidth_tier () = { total_egress_bandwidth_tier }
 end
@@ -1351,17 +1432,20 @@ module Instance_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Instance_params"
-      (fun request_valid_for_duration resource_manager_tags ->
-        { request_valid_for_duration; resource_manager_tags })
-    |> Jsont.Object.mem "requestValidForDuration" (Jsont.option Duration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_valid_for_duration)
-    |> Jsont.Object.mem "resourceManagerTags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_manager_tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Instance_params"
+           (fun request_valid_for_duration resource_manager_tags ->
+             { request_valid_for_duration; resource_manager_tags })
+        |> Jsont.Object.mem "requestValidForDuration"
+             (Jsont.option Duration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_valid_for_duration)
+        |> Jsont.Object.mem "resourceManagerTags"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_manager_tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?request_valid_for_duration ?resource_manager_tags () =
     { request_valid_for_duration; resource_manager_tags }
@@ -1391,8 +1475,10 @@ module Instance_private_ipv6_google_access = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Instance_private_ipv6_google_access" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Instance_private_ipv6_google_access" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Reservation_affinity_consume_reservation_type = struct
@@ -1418,8 +1504,10 @@ module Reservation_affinity_consume_reservation_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Reservation_affinity_consume_reservation_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Reservation_affinity_consume_reservation_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Reservation_affinity = struct
@@ -1431,21 +1519,23 @@ module Reservation_affinity = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Reservation_affinity"
-      (fun consume_reservation_type key values ->
-        { consume_reservation_type; key; values })
-    |> Jsont.Object.mem "consumeReservationType"
-         (Jsont.option Reservation_affinity_consume_reservation_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consume_reservation_type)
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "values"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Reservation_affinity"
+           (fun consume_reservation_type key values ->
+             { consume_reservation_type; key; values })
+        |> Jsont.Object.mem "consumeReservationType"
+             (Jsont.option Reservation_affinity_consume_reservation_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consume_reservation_type)
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "values"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?consume_reservation_type ?key ?values () =
     { consume_reservation_type; key; values }
@@ -1465,63 +1555,68 @@ module Resource_status_effective_instance_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Resource_status_effective_instance_metadata"
-      (fun
-        block_project_ssh_keys_metadata_value
-        enable_guest_attributes_metadata_value
-        enable_os_inventory_metadata_value
-        enable_osconfig_metadata_value
-        enable_oslogin_metadata_value
-        gce_container_declaration_metadata_value
-        serial_port_enable_metadata_value
-        serial_port_logging_enable_metadata_value
-        vm_dns_setting_metadata_value
-      ->
-        {
-          block_project_ssh_keys_metadata_value;
-          enable_guest_attributes_metadata_value;
-          enable_os_inventory_metadata_value;
-          enable_osconfig_metadata_value;
-          enable_oslogin_metadata_value;
-          gce_container_declaration_metadata_value;
-          serial_port_enable_metadata_value;
-          serial_port_logging_enable_metadata_value;
-          vm_dns_setting_metadata_value;
-        })
-    |> Jsont.Object.mem "blockProjectSshKeysMetadataValue"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.block_project_ssh_keys_metadata_value)
-    |> Jsont.Object.mem "enableGuestAttributesMetadataValue"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enable_guest_attributes_metadata_value)
-    |> Jsont.Object.mem "enableOsInventoryMetadataValue"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enable_os_inventory_metadata_value)
-    |> Jsont.Object.mem "enableOsconfigMetadataValue" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_osconfig_metadata_value)
-    |> Jsont.Object.mem "enableOsloginMetadataValue" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_oslogin_metadata_value)
-    |> Jsont.Object.mem "gceContainerDeclarationMetadataValue"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.gce_container_declaration_metadata_value)
-    |> Jsont.Object.mem "serialPortEnableMetadataValue"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.serial_port_enable_metadata_value)
-    |> Jsont.Object.mem "serialPortLoggingEnableMetadataValue"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.serial_port_logging_enable_metadata_value)
-    |> Jsont.Object.mem "vmDnsSettingMetadataValue" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vm_dns_setting_metadata_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Resource_status_effective_instance_metadata"
+           (fun
+             block_project_ssh_keys_metadata_value
+             enable_guest_attributes_metadata_value
+             enable_os_inventory_metadata_value
+             enable_osconfig_metadata_value
+             enable_oslogin_metadata_value
+             gce_container_declaration_metadata_value
+             serial_port_enable_metadata_value
+             serial_port_logging_enable_metadata_value
+             vm_dns_setting_metadata_value
+           ->
+             {
+               block_project_ssh_keys_metadata_value;
+               enable_guest_attributes_metadata_value;
+               enable_os_inventory_metadata_value;
+               enable_osconfig_metadata_value;
+               enable_oslogin_metadata_value;
+               gce_container_declaration_metadata_value;
+               serial_port_enable_metadata_value;
+               serial_port_logging_enable_metadata_value;
+               vm_dns_setting_metadata_value;
+             })
+        |> Jsont.Object.mem "blockProjectSshKeysMetadataValue"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.block_project_ssh_keys_metadata_value)
+        |> Jsont.Object.mem "enableGuestAttributesMetadataValue"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.enable_guest_attributes_metadata_value)
+        |> Jsont.Object.mem "enableOsInventoryMetadataValue"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.enable_os_inventory_metadata_value)
+        |> Jsont.Object.mem "enableOsconfigMetadataValue"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.enable_osconfig_metadata_value)
+        |> Jsont.Object.mem "enableOsloginMetadataValue"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.enable_oslogin_metadata_value)
+        |> Jsont.Object.mem "gceContainerDeclarationMetadataValue"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.gce_container_declaration_metadata_value)
+        |> Jsont.Object.mem "serialPortEnableMetadataValue"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.serial_port_enable_metadata_value)
+        |> Jsont.Object.mem "serialPortLoggingEnableMetadataValue"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.serial_port_logging_enable_metadata_value)
+        |> Jsont.Object.mem "vmDnsSettingMetadataValue"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vm_dns_setting_metadata_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?block_project_ssh_keys_metadata_value
       ?enable_guest_attributes_metadata_value
@@ -1549,14 +1644,16 @@ module Resource_status_physical_host_topology_additional_attributes = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Resource_status_physical_host_topology_additional_attributes"
-      (fun accelerator_topology_ids -> { accelerator_topology_ids })
-    |> Jsont.Object.mem "acceleratorTopologyIds"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accelerator_topology_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Resource_status_physical_host_topology_additional_attributes"
+           (fun accelerator_topology_ids -> { accelerator_topology_ids })
+        |> Jsont.Object.mem "acceleratorTopologyIds"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accelerator_topology_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?accelerator_topology_ids () = { accelerator_topology_ids }
 end
@@ -1572,27 +1669,30 @@ module Resource_status_physical_host_topology = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Resource_status_physical_host_topology"
-      (fun additional_attributes block cluster host subblock ->
-        { additional_attributes; block; cluster; host; subblock })
-    |> Jsont.Object.mem "additionalAttributes"
-         (Jsont.option
-            Resource_status_physical_host_topology_additional_attributes.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.additional_attributes)
-    |> Jsont.Object.mem "block" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.block)
-    |> Jsont.Object.mem "cluster" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cluster)
-    |> Jsont.Object.mem "host" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "subblock" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subblock)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Resource_status_physical_host_topology"
+           (fun additional_attributes block cluster host subblock ->
+             { additional_attributes; block; cluster; host; subblock })
+        |> Jsont.Object.mem "additionalAttributes"
+             (Jsont.option
+                Resource_status_physical_host_topology_additional_attributes
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.additional_attributes)
+        |> Jsont.Object.mem "block" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.block)
+        |> Jsont.Object.mem "cluster" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cluster)
+        |> Jsont.Object.mem "host" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "subblock" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subblock)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?additional_attributes ?block ?cluster ?host ?subblock () =
     { additional_attributes; block; cluster; host; subblock }
@@ -1606,28 +1706,31 @@ module Resource_status_reservation_consumption_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Resource_status_reservation_consumption_info"
-      (fun
-        consumed_reservation
-        consumed_reservation_block
-        consumed_reservation_sub_block
-      ->
-        {
-          consumed_reservation;
-          consumed_reservation_block;
-          consumed_reservation_sub_block;
-        })
-    |> Jsont.Object.mem "consumedReservation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consumed_reservation)
-    |> Jsont.Object.mem "consumedReservationBlock" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consumed_reservation_block)
-    |> Jsont.Object.mem "consumedReservationSubBlock"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consumed_reservation_sub_block)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Resource_status_reservation_consumption_info"
+           (fun
+             consumed_reservation
+             consumed_reservation_block
+             consumed_reservation_sub_block
+           ->
+             {
+               consumed_reservation;
+               consumed_reservation_block;
+               consumed_reservation_sub_block;
+             })
+        |> Jsont.Object.mem "consumedReservation" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consumed_reservation)
+        |> Jsont.Object.mem "consumedReservationBlock"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consumed_reservation_block)
+        |> Jsont.Object.mem "consumedReservationSubBlock"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consumed_reservation_sub_block)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?consumed_reservation ?consumed_reservation_block
       ?consumed_reservation_sub_block () =
@@ -1658,8 +1761,10 @@ module Resource_status_scheduling_protection_tier = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Resource_status_scheduling_protection_tier" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Resource_status_scheduling_protection_tier"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Resource_status_scheduling = struct
@@ -1671,33 +1776,36 @@ module Resource_status_scheduling = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Resource_status_scheduling"
-      (fun
-        availability_domain
-        graceful_shutdown_timestamp
-        protection_tier
-        termination_timestamp
-      ->
-        {
-          availability_domain;
-          graceful_shutdown_timestamp;
-          protection_tier;
-          termination_timestamp;
-        })
-    |> Jsont.Object.mem "availabilityDomain" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.availability_domain)
-    |> Jsont.Object.mem "gracefulShutdownTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.graceful_shutdown_timestamp)
-    |> Jsont.Object.mem "protectionTier"
-         (Jsont.option Resource_status_scheduling_protection_tier.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protection_tier)
-    |> Jsont.Object.mem "terminationTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.termination_timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Resource_status_scheduling"
+           (fun
+             availability_domain
+             graceful_shutdown_timestamp
+             protection_tier
+             termination_timestamp
+           ->
+             {
+               availability_domain;
+               graceful_shutdown_timestamp;
+               protection_tier;
+               termination_timestamp;
+             })
+        |> Jsont.Object.mem "availabilityDomain" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.availability_domain)
+        |> Jsont.Object.mem "gracefulShutdownTimestamp"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.graceful_shutdown_timestamp)
+        |> Jsont.Object.mem "protectionTier"
+             (Jsont.option Resource_status_scheduling_protection_tier.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protection_tier)
+        |> Jsont.Object.mem "terminationTimestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.termination_timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?availability_domain ?graceful_shutdown_timestamp ?protection_tier
       ?termination_timestamp () =
@@ -1723,8 +1831,10 @@ module Resource_status_shutdown_details_stop_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Resource_status_shutdown_details_stop_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Resource_status_shutdown_details_stop_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Resource_status_shutdown_details_target_state = struct
@@ -1741,8 +1851,10 @@ module Resource_status_shutdown_details_target_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Resource_status_shutdown_details_target_state"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Resource_status_shutdown_details_target_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Resource_status_shutdown_details = struct
@@ -1754,24 +1866,26 @@ module Resource_status_shutdown_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Resource_status_shutdown_details"
-      (fun max_duration request_timestamp stop_state target_state ->
-        { max_duration; request_timestamp; stop_state; target_state })
-    |> Jsont.Object.mem "maxDuration" (Jsont.option Duration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_duration)
-    |> Jsont.Object.mem "requestTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_timestamp)
-    |> Jsont.Object.mem "stopState"
-         (Jsont.option Resource_status_shutdown_details_stop_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stop_state)
-    |> Jsont.Object.mem "targetState"
-         (Jsont.option Resource_status_shutdown_details_target_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Resource_status_shutdown_details"
+           (fun max_duration request_timestamp stop_state target_state ->
+             { max_duration; request_timestamp; stop_state; target_state })
+        |> Jsont.Object.mem "maxDuration" (Jsont.option Duration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_duration)
+        |> Jsont.Object.mem "requestTimestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_timestamp)
+        |> Jsont.Object.mem "stopState"
+             (Jsont.option Resource_status_shutdown_details_stop_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stop_state)
+        |> Jsont.Object.mem "targetState"
+             (Jsont.option Resource_status_shutdown_details_target_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_duration ?request_timestamp ?stop_state ?target_state () =
     { max_duration; request_timestamp; stop_state; target_state }
@@ -1846,8 +1960,10 @@ module Upcoming_maintenance_maintenance_reasons_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Upcoming_maintenance_maintenance_reasons_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Upcoming_maintenance_maintenance_reasons_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Upcoming_maintenance_maintenance_status = struct
@@ -1866,8 +1982,10 @@ module Upcoming_maintenance_maintenance_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Upcoming_maintenance_maintenance_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Upcoming_maintenance_maintenance_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Upcoming_maintenance_type = struct
@@ -1888,8 +2006,10 @@ module Upcoming_maintenance_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Upcoming_maintenance_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Upcoming_maintenance_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Upcoming_maintenance = struct
@@ -1906,55 +2026,58 @@ module Upcoming_maintenance = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Upcoming_maintenance"
-      (fun
-        can_reschedule
-        latest_window_start_time
-        maintenance_on_shutdown
-        maintenance_reasons
-        maintenance_status
-        type_
-        window_end_time
-        window_start_time
-      ->
-        {
-          can_reschedule;
-          latest_window_start_time;
-          maintenance_on_shutdown;
-          maintenance_reasons;
-          maintenance_status;
-          type_;
-          window_end_time;
-          window_start_time;
-        })
-    |> Jsont.Object.mem "canReschedule" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_reschedule)
-    |> Jsont.Object.mem "latestWindowStartTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.latest_window_start_time)
-    |> Jsont.Object.mem "maintenanceOnShutdown" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maintenance_on_shutdown)
-    |> Jsont.Object.mem "maintenanceReasons"
-         (Jsont.option
-            (Jsont.list Upcoming_maintenance_maintenance_reasons_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maintenance_reasons)
-    |> Jsont.Object.mem "maintenanceStatus"
-         (Jsont.option Upcoming_maintenance_maintenance_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maintenance_status)
-    |> Jsont.Object.mem "type" (Jsont.option Upcoming_maintenance_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "windowEndTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.window_end_time)
-    |> Jsont.Object.mem "windowStartTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.window_start_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Upcoming_maintenance"
+           (fun
+             can_reschedule
+             latest_window_start_time
+             maintenance_on_shutdown
+             maintenance_reasons
+             maintenance_status
+             type_
+             window_end_time
+             window_start_time
+           ->
+             {
+               can_reschedule;
+               latest_window_start_time;
+               maintenance_on_shutdown;
+               maintenance_reasons;
+               maintenance_status;
+               type_;
+               window_end_time;
+               window_start_time;
+             })
+        |> Jsont.Object.mem "canReschedule" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_reschedule)
+        |> Jsont.Object.mem "latestWindowStartTime" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.latest_window_start_time)
+        |> Jsont.Object.mem "maintenanceOnShutdown" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maintenance_on_shutdown)
+        |> Jsont.Object.mem "maintenanceReasons"
+             (Jsont.option
+                (Jsont.list Upcoming_maintenance_maintenance_reasons_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maintenance_reasons)
+        |> Jsont.Object.mem "maintenanceStatus"
+             (Jsont.option Upcoming_maintenance_maintenance_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maintenance_status)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Upcoming_maintenance_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "windowEndTime" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.window_end_time)
+        |> Jsont.Object.mem "windowStartTime" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.window_start_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_reschedule ?latest_window_start_time ?maintenance_on_shutdown
       ?maintenance_reasons ?maintenance_status ?type_ ?window_end_time
@@ -1985,53 +2108,55 @@ module Resource_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Resource_status"
-      (fun
-        effective_instance_metadata
-        physical_host
-        physical_host_topology
-        reservation_consumption_info
-        scheduling
-        shutdown_details
-        upcoming_maintenance
-      ->
-        {
-          effective_instance_metadata;
-          physical_host;
-          physical_host_topology;
-          reservation_consumption_info;
-          scheduling;
-          shutdown_details;
-          upcoming_maintenance;
-        })
-    |> Jsont.Object.mem "effectiveInstanceMetadata"
-         (Jsont.option Resource_status_effective_instance_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_instance_metadata)
-    |> Jsont.Object.mem "physicalHost" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.physical_host)
-    |> Jsont.Object.mem "physicalHostTopology"
-         (Jsont.option Resource_status_physical_host_topology.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.physical_host_topology)
-    |> Jsont.Object.mem "reservationConsumptionInfo"
-         (Jsont.option Resource_status_reservation_consumption_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reservation_consumption_info)
-    |> Jsont.Object.mem "scheduling"
-         (Jsont.option Resource_status_scheduling.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheduling)
-    |> Jsont.Object.mem "shutdownDetails"
-         (Jsont.option Resource_status_shutdown_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shutdown_details)
-    |> Jsont.Object.mem "upcomingMaintenance"
-         (Jsont.option Upcoming_maintenance.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.upcoming_maintenance)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Resource_status"
+           (fun
+             effective_instance_metadata
+             physical_host
+             physical_host_topology
+             reservation_consumption_info
+             scheduling
+             shutdown_details
+             upcoming_maintenance
+           ->
+             {
+               effective_instance_metadata;
+               physical_host;
+               physical_host_topology;
+               reservation_consumption_info;
+               scheduling;
+               shutdown_details;
+               upcoming_maintenance;
+             })
+        |> Jsont.Object.mem "effectiveInstanceMetadata"
+             (Jsont.option Resource_status_effective_instance_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_instance_metadata)
+        |> Jsont.Object.mem "physicalHost" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.physical_host)
+        |> Jsont.Object.mem "physicalHostTopology"
+             (Jsont.option Resource_status_physical_host_topology.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.physical_host_topology)
+        |> Jsont.Object.mem "reservationConsumptionInfo"
+             (Jsont.option Resource_status_reservation_consumption_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reservation_consumption_info)
+        |> Jsont.Object.mem "scheduling"
+             (Jsont.option Resource_status_scheduling.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheduling)
+        |> Jsont.Object.mem "shutdownDetails"
+             (Jsont.option Resource_status_shutdown_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shutdown_details)
+        |> Jsont.Object.mem "upcomingMaintenance"
+             (Jsont.option Upcoming_maintenance.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.upcoming_maintenance)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_instance_metadata ?physical_host ?physical_host_topology
       ?reservation_consumption_info ?scheduling ?shutdown_details
@@ -2051,15 +2176,17 @@ module Scheduling_graceful_shutdown = struct
   type t = { enabled : bool option; max_duration : Duration.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scheduling_graceful_shutdown"
-      (fun enabled max_duration -> { enabled; max_duration })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "maxDuration" (Jsont.option Duration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_duration)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scheduling_graceful_shutdown"
+           (fun enabled max_duration -> { enabled; max_duration })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "maxDuration" (Jsont.option Duration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_duration)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?max_duration () = { enabled; max_duration }
 end
@@ -2086,8 +2213,10 @@ module Scheduling_instance_termination_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scheduling_instance_termination_action" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scheduling_instance_termination_action" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Scheduling_node_affinity_operator = struct
@@ -2106,8 +2235,10 @@ module Scheduling_node_affinity_operator = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scheduling_node_affinity_operator" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scheduling_node_affinity_operator" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Scheduling_node_affinity = struct
@@ -2118,20 +2249,22 @@ module Scheduling_node_affinity = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scheduling_node_affinity"
-      (fun key operator values -> { key; operator; values })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "operator"
-         (Jsont.option Scheduling_node_affinity_operator.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.operator)
-    |> Jsont.Object.mem "values"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scheduling_node_affinity"
+           (fun key operator values -> { key; operator; values })
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "operator"
+             (Jsont.option Scheduling_node_affinity_operator.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.operator)
+        |> Jsont.Object.mem "values"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?key ?operator ?values () = { key; operator; values }
 end
@@ -2150,20 +2283,24 @@ module Scheduling_on_host_maintenance = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scheduling_on_host_maintenance" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scheduling_on_host_maintenance" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Scheduling_on_instance_stop_action = struct
   type t = { discard_local_ssd : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scheduling_on_instance_stop_action"
-      (fun discard_local_ssd -> { discard_local_ssd })
-    |> Jsont.Object.mem "discardLocalSsd" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discard_local_ssd)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scheduling_on_instance_stop_action"
+           (fun discard_local_ssd -> { discard_local_ssd })
+        |> Jsont.Object.mem "discardLocalSsd" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discard_local_ssd)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?discard_local_ssd () = { discard_local_ssd }
 end
@@ -2188,8 +2325,10 @@ module Scheduling_protection_tier = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scheduling_protection_tier" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scheduling_protection_tier" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Scheduling_provisioning_model = struct
@@ -2210,8 +2349,10 @@ module Scheduling_provisioning_model = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scheduling_provisioning_model" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scheduling_provisioning_model" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Scheduling = struct
@@ -2239,114 +2380,118 @@ module Scheduling = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scheduling"
-      (fun
-        automatic_restart
-        availability_domain
-        expose_host_topology
-        graceful_shutdown
-        host_error_timeout_seconds
-        instance_termination_action
-        local_ssd_recovery_timeout
-        location_hint
-        max_run_duration
-        min_node_cpus
-        node_affinities
-        on_host_maintenance
-        on_instance_stop_action
-        preemptible
-        preemption_notice_duration
-        protection_tier
-        provisioning_model
-        skip_guest_os_shutdown
-        termination_time
-      ->
-        {
-          automatic_restart;
-          availability_domain;
-          expose_host_topology;
-          graceful_shutdown;
-          host_error_timeout_seconds;
-          instance_termination_action;
-          local_ssd_recovery_timeout;
-          location_hint;
-          max_run_duration;
-          min_node_cpus;
-          node_affinities;
-          on_host_maintenance;
-          on_instance_stop_action;
-          preemptible;
-          preemption_notice_duration;
-          protection_tier;
-          provisioning_model;
-          skip_guest_os_shutdown;
-          termination_time;
-        })
-    |> Jsont.Object.mem "automaticRestart" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.automatic_restart)
-    |> Jsont.Object.mem "availabilityDomain" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.availability_domain)
-    |> Jsont.Object.mem "exposeHostTopology" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expose_host_topology)
-    |> Jsont.Object.mem "gracefulShutdown"
-         (Jsont.option Scheduling_graceful_shutdown.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.graceful_shutdown)
-    |> Jsont.Object.mem "hostErrorTimeoutSeconds" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.host_error_timeout_seconds)
-    |> Jsont.Object.mem "instanceTerminationAction"
-         (Jsont.option Scheduling_instance_termination_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instance_termination_action)
-    |> Jsont.Object.mem "localSsdRecoveryTimeout" (Jsont.option Duration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.local_ssd_recovery_timeout)
-    |> Jsont.Object.mem "locationHint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location_hint)
-    |> Jsont.Object.mem "maxRunDuration" (Jsont.option Duration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_run_duration)
-    |> Jsont.Object.mem "minNodeCpus" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_node_cpus)
-    |> Jsont.Object.mem "nodeAffinities"
-         (Jsont.option (Jsont.list Scheduling_node_affinity.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_affinities)
-    |> Jsont.Object.mem "onHostMaintenance"
-         (Jsont.option Scheduling_on_host_maintenance.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_host_maintenance)
-    |> Jsont.Object.mem "onInstanceStopAction"
-         (Jsont.option Scheduling_on_instance_stop_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_instance_stop_action)
-    |> Jsont.Object.mem "preemptible" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preemptible)
-    |> Jsont.Object.mem "preemptionNoticeDuration" (Jsont.option Duration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preemption_notice_duration)
-    |> Jsont.Object.mem "protectionTier"
-         (Jsont.option Scheduling_protection_tier.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protection_tier)
-    |> Jsont.Object.mem "provisioningModel"
-         (Jsont.option Scheduling_provisioning_model.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provisioning_model)
-    |> Jsont.Object.mem "skipGuestOsShutdown" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skip_guest_os_shutdown)
-    |> Jsont.Object.mem "terminationTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.termination_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scheduling"
+           (fun
+             automatic_restart
+             availability_domain
+             expose_host_topology
+             graceful_shutdown
+             host_error_timeout_seconds
+             instance_termination_action
+             local_ssd_recovery_timeout
+             location_hint
+             max_run_duration
+             min_node_cpus
+             node_affinities
+             on_host_maintenance
+             on_instance_stop_action
+             preemptible
+             preemption_notice_duration
+             protection_tier
+             provisioning_model
+             skip_guest_os_shutdown
+             termination_time
+           ->
+             {
+               automatic_restart;
+               availability_domain;
+               expose_host_topology;
+               graceful_shutdown;
+               host_error_timeout_seconds;
+               instance_termination_action;
+               local_ssd_recovery_timeout;
+               location_hint;
+               max_run_duration;
+               min_node_cpus;
+               node_affinities;
+               on_host_maintenance;
+               on_instance_stop_action;
+               preemptible;
+               preemption_notice_duration;
+               protection_tier;
+               provisioning_model;
+               skip_guest_os_shutdown;
+               termination_time;
+             })
+        |> Jsont.Object.mem "automaticRestart" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.automatic_restart)
+        |> Jsont.Object.mem "availabilityDomain" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.availability_domain)
+        |> Jsont.Object.mem "exposeHostTopology" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expose_host_topology)
+        |> Jsont.Object.mem "gracefulShutdown"
+             (Jsont.option Scheduling_graceful_shutdown.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.graceful_shutdown)
+        |> Jsont.Object.mem "hostErrorTimeoutSeconds" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.host_error_timeout_seconds)
+        |> Jsont.Object.mem "instanceTerminationAction"
+             (Jsont.option Scheduling_instance_termination_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instance_termination_action)
+        |> Jsont.Object.mem "localSsdRecoveryTimeout"
+             (Jsont.option Duration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.local_ssd_recovery_timeout)
+        |> Jsont.Object.mem "locationHint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location_hint)
+        |> Jsont.Object.mem "maxRunDuration" (Jsont.option Duration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_run_duration)
+        |> Jsont.Object.mem "minNodeCpus" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_node_cpus)
+        |> Jsont.Object.mem "nodeAffinities"
+             (Jsont.option (Jsont.list Scheduling_node_affinity.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_affinities)
+        |> Jsont.Object.mem "onHostMaintenance"
+             (Jsont.option Scheduling_on_host_maintenance.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.on_host_maintenance)
+        |> Jsont.Object.mem "onInstanceStopAction"
+             (Jsont.option Scheduling_on_instance_stop_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.on_instance_stop_action)
+        |> Jsont.Object.mem "preemptible" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preemptible)
+        |> Jsont.Object.mem "preemptionNoticeDuration"
+             (Jsont.option Duration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preemption_notice_duration)
+        |> Jsont.Object.mem "protectionTier"
+             (Jsont.option Scheduling_protection_tier.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protection_tier)
+        |> Jsont.Object.mem "provisioningModel"
+             (Jsont.option Scheduling_provisioning_model.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provisioning_model)
+        |> Jsont.Object.mem "skipGuestOsShutdown" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skip_guest_os_shutdown)
+        |> Jsont.Object.mem "terminationTime" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.termination_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?automatic_restart ?availability_domain ?expose_host_topology
       ?graceful_shutdown ?host_error_timeout_seconds
@@ -2382,16 +2527,18 @@ module Service_account = struct
   type t = { email : string option; scopes : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Service_account" (fun email scopes ->
-        { email; scopes })
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Service_account" (fun email scopes ->
+             { email; scopes })
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?email ?scopes () = { email; scopes }
 end
@@ -2404,19 +2551,22 @@ module Shielded_instance_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Shielded_instance_config"
-      (fun enable_integrity_monitoring enable_secure_boot enable_vtpm ->
-        { enable_integrity_monitoring; enable_secure_boot; enable_vtpm })
-    |> Jsont.Object.mem "enableIntegrityMonitoring" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_integrity_monitoring)
-    |> Jsont.Object.mem "enableSecureBoot" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_secure_boot)
-    |> Jsont.Object.mem "enableVtpm" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_vtpm)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Shielded_instance_config"
+           (fun enable_integrity_monitoring enable_secure_boot enable_vtpm ->
+             { enable_integrity_monitoring; enable_secure_boot; enable_vtpm })
+        |> Jsont.Object.mem "enableIntegrityMonitoring"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.enable_integrity_monitoring)
+        |> Jsont.Object.mem "enableSecureBoot" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_secure_boot)
+        |> Jsont.Object.mem "enableVtpm" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_vtpm)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enable_integrity_monitoring ?enable_secure_boot ?enable_vtpm () =
     { enable_integrity_monitoring; enable_secure_boot; enable_vtpm }
@@ -2426,12 +2576,14 @@ module Shielded_instance_integrity_policy = struct
   type t = { update_auto_learn_policy : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Shielded_instance_integrity_policy"
-      (fun update_auto_learn_policy -> { update_auto_learn_policy })
-    |> Jsont.Object.mem "updateAutoLearnPolicy" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_auto_learn_policy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Shielded_instance_integrity_policy"
+           (fun update_auto_learn_policy -> { update_auto_learn_policy })
+        |> Jsont.Object.mem "updateAutoLearnPolicy" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_auto_learn_policy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?update_auto_learn_policy () = { update_auto_learn_policy }
 end
@@ -2483,23 +2635,28 @@ module Instance_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Instance_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Instance_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Tags = struct
   type t = { fingerprint : string option; items : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tags" (fun fingerprint items ->
-        { fingerprint; items })
-    |> Jsont.Object.mem "fingerprint" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fingerprint)
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tags" (fun fingerprint items ->
+             { fingerprint; items })
+        |> Jsont.Object.mem "fingerprint" (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fingerprint)
+        |> Jsont.Object.mem "items"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fingerprint ?items () = { fingerprint; items }
 end
@@ -2524,8 +2681,10 @@ module Workload_identity_config_identity_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Workload_identity_config_identity_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Workload_identity_config_identity_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Workload_identity_config = struct
@@ -2536,20 +2695,23 @@ module Workload_identity_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workload_identity_config"
-      (fun identity identity_certificate_enabled identity_type ->
-        { identity; identity_certificate_enabled; identity_type })
-    |> Jsont.Object.mem "identity" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.identity)
-    |> Jsont.Object.mem "identityCertificateEnabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.identity_certificate_enabled)
-    |> Jsont.Object.mem "identityType"
-         (Jsont.option Workload_identity_config_identity_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.identity_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workload_identity_config"
+           (fun identity identity_certificate_enabled identity_type ->
+             { identity; identity_certificate_enabled; identity_type })
+        |> Jsont.Object.mem "identity" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.identity)
+        |> Jsont.Object.mem "identityCertificateEnabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.identity_certificate_enabled)
+        |> Jsont.Object.mem "identityType"
+             (Jsont.option Workload_identity_config_identity_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.identity_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?identity ?identity_certificate_enabled ?identity_type () =
     { identity; identity_certificate_enabled; identity_type }
@@ -2610,271 +2772,275 @@ module Instance = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Instance"
-      (fun
-        advanced_machine_features
-        can_ip_forward
-        confidential_instance_config
-        cpu_platform
-        creation_timestamp
-        deletion_protection
-        description
-        disks
-        display_device
-        fingerprint
-        guest_accelerators
-        hostname
-        id
-        instance_encryption_key
-        key_revocation_action_type
-        kind
-        label_fingerprint
-        labels
-        last_start_timestamp
-        last_stop_timestamp
-        last_suspended_timestamp
-        local_ssd_encryption_mode
-        machine_type
-        metadata
-        min_cpu_platform
-        name
-        network_interfaces
-        network_performance_config
-        params
-        private_ipv6_google_access
-        reservation_affinity
-        resource_policies
-        resource_status
-        satisfies_pzi
-        satisfies_pzs
-        scheduling
-        self_link
-        service_accounts
-        shielded_instance_config
-        shielded_instance_integrity_policy
-        source_machine_image
-        source_machine_image_encryption_key
-        start_restricted
-        status
-        status_message
-        tags
-        workload_identity_config
-        zone
-      ->
-        {
-          advanced_machine_features;
-          can_ip_forward;
-          confidential_instance_config;
-          cpu_platform;
-          creation_timestamp;
-          deletion_protection;
-          description;
-          disks;
-          display_device;
-          fingerprint;
-          guest_accelerators;
-          hostname;
-          id;
-          instance_encryption_key;
-          key_revocation_action_type;
-          kind;
-          label_fingerprint;
-          labels;
-          last_start_timestamp;
-          last_stop_timestamp;
-          last_suspended_timestamp;
-          local_ssd_encryption_mode;
-          machine_type;
-          metadata;
-          min_cpu_platform;
-          name;
-          network_interfaces;
-          network_performance_config;
-          params;
-          private_ipv6_google_access;
-          reservation_affinity;
-          resource_policies;
-          resource_status;
-          satisfies_pzi;
-          satisfies_pzs;
-          scheduling;
-          self_link;
-          service_accounts;
-          shielded_instance_config;
-          shielded_instance_integrity_policy;
-          source_machine_image;
-          source_machine_image_encryption_key;
-          start_restricted;
-          status;
-          status_message;
-          tags;
-          workload_identity_config;
-          zone;
-        })
-    |> Jsont.Object.mem "advancedMachineFeatures"
-         (Jsont.option Advanced_machine_features.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.advanced_machine_features)
-    |> Jsont.Object.mem "canIpForward" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_ip_forward)
-    |> Jsont.Object.mem "confidentialInstanceConfig"
-         (Jsont.option Confidential_instance_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidential_instance_config)
-    |> Jsont.Object.mem "cpuPlatform" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cpu_platform)
-    |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_timestamp)
-    |> Jsont.Object.mem "deletionProtection" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deletion_protection)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disks"
-         (Jsont.option (Jsont.list Attached_disk.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disks)
-    |> Jsont.Object.mem "displayDevice" (Jsont.option Display_device.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_device)
-    |> Jsont.Object.mem "fingerprint" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fingerprint)
-    |> Jsont.Object.mem "guestAccelerators"
-         (Jsont.option (Jsont.list Accelerator_config.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.guest_accelerators)
-    |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "instanceEncryptionKey"
-         (Jsont.option Schemas_4c4ec8f8.Customer_encryption_key.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instance_encryption_key)
-    |> Jsont.Object.mem "keyRevocationActionType"
-         (Jsont.option Instance_key_revocation_action_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_revocation_action_type)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "labelFingerprint" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label_fingerprint)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "lastStartTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_start_timestamp)
-    |> Jsont.Object.mem "lastStopTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_stop_timestamp)
-    |> Jsont.Object.mem "lastSuspendedTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_suspended_timestamp)
-    |> Jsont.Object.mem "localSsdEncryptionMode"
-         (Jsont.option Instance_local_ssd_encryption_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.local_ssd_encryption_mode)
-    |> Jsont.Object.mem "machineType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.machine_type)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option Schemas_35fa31f8.Metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "minCpuPlatform" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_cpu_platform)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "networkInterfaces"
-         (Jsont.option (Jsont.list Network_interface.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_interfaces)
-    |> Jsont.Object.mem "networkPerformanceConfig"
-         (Jsont.option Network_performance_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_performance_config)
-    |> Jsont.Object.mem "params" (Jsont.option Instance_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.params)
-    |> Jsont.Object.mem "privateIpv6GoogleAccess"
-         (Jsont.option Instance_private_ipv6_google_access.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.private_ipv6_google_access)
-    |> Jsont.Object.mem "reservationAffinity"
-         (Jsont.option Reservation_affinity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reservation_affinity)
-    |> Jsont.Object.mem "resourcePolicies"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_policies)
-    |> Jsont.Object.mem "resourceStatus" (Jsont.option Resource_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_status)
-    |> Jsont.Object.mem "satisfiesPzi" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.satisfies_pzi)
-    |> Jsont.Object.mem "satisfiesPzs" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.satisfies_pzs)
-    |> Jsont.Object.mem "scheduling" (Jsont.option Scheduling.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheduling)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "serviceAccounts"
-         (Jsont.option (Jsont.list Service_account.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_accounts)
-    |> Jsont.Object.mem "shieldedInstanceConfig"
-         (Jsont.option Shielded_instance_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shielded_instance_config)
-    |> Jsont.Object.mem "shieldedInstanceIntegrityPolicy"
-         (Jsont.option Shielded_instance_integrity_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shielded_instance_integrity_policy)
-    |> Jsont.Object.mem "sourceMachineImage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_machine_image)
-    |> Jsont.Object.mem "sourceMachineImageEncryptionKey"
-         (Jsont.option Schemas_4c4ec8f8.Customer_encryption_key.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_machine_image_encryption_key)
-    |> Jsont.Object.mem "startRestricted" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_restricted)
-    |> Jsont.Object.mem "status" (Jsont.option Instance_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "statusMessage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_message)
-    |> Jsont.Object.mem "tags" (Jsont.option Tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "workloadIdentityConfig"
-         (Jsont.option Workload_identity_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workload_identity_config)
-    |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Instance"
+           (fun
+             advanced_machine_features
+             can_ip_forward
+             confidential_instance_config
+             cpu_platform
+             creation_timestamp
+             deletion_protection
+             description
+             disks
+             display_device
+             fingerprint
+             guest_accelerators
+             hostname
+             id
+             instance_encryption_key
+             key_revocation_action_type
+             kind
+             label_fingerprint
+             labels
+             last_start_timestamp
+             last_stop_timestamp
+             last_suspended_timestamp
+             local_ssd_encryption_mode
+             machine_type
+             metadata
+             min_cpu_platform
+             name
+             network_interfaces
+             network_performance_config
+             params
+             private_ipv6_google_access
+             reservation_affinity
+             resource_policies
+             resource_status
+             satisfies_pzi
+             satisfies_pzs
+             scheduling
+             self_link
+             service_accounts
+             shielded_instance_config
+             shielded_instance_integrity_policy
+             source_machine_image
+             source_machine_image_encryption_key
+             start_restricted
+             status
+             status_message
+             tags
+             workload_identity_config
+             zone
+           ->
+             {
+               advanced_machine_features;
+               can_ip_forward;
+               confidential_instance_config;
+               cpu_platform;
+               creation_timestamp;
+               deletion_protection;
+               description;
+               disks;
+               display_device;
+               fingerprint;
+               guest_accelerators;
+               hostname;
+               id;
+               instance_encryption_key;
+               key_revocation_action_type;
+               kind;
+               label_fingerprint;
+               labels;
+               last_start_timestamp;
+               last_stop_timestamp;
+               last_suspended_timestamp;
+               local_ssd_encryption_mode;
+               machine_type;
+               metadata;
+               min_cpu_platform;
+               name;
+               network_interfaces;
+               network_performance_config;
+               params;
+               private_ipv6_google_access;
+               reservation_affinity;
+               resource_policies;
+               resource_status;
+               satisfies_pzi;
+               satisfies_pzs;
+               scheduling;
+               self_link;
+               service_accounts;
+               shielded_instance_config;
+               shielded_instance_integrity_policy;
+               source_machine_image;
+               source_machine_image_encryption_key;
+               start_restricted;
+               status;
+               status_message;
+               tags;
+               workload_identity_config;
+               zone;
+             })
+        |> Jsont.Object.mem "advancedMachineFeatures"
+             (Jsont.option Advanced_machine_features.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.advanced_machine_features)
+        |> Jsont.Object.mem "canIpForward" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_ip_forward)
+        |> Jsont.Object.mem "confidentialInstanceConfig"
+             (Jsont.option Confidential_instance_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidential_instance_config)
+        |> Jsont.Object.mem "cpuPlatform" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cpu_platform)
+        |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_timestamp)
+        |> Jsont.Object.mem "deletionProtection" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deletion_protection)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "disks"
+             (Jsont.option (Jsont.list Attached_disk.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disks)
+        |> Jsont.Object.mem "displayDevice" (Jsont.option Display_device.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_device)
+        |> Jsont.Object.mem "fingerprint" (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fingerprint)
+        |> Jsont.Object.mem "guestAccelerators"
+             (Jsont.option (Jsont.list Accelerator_config.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.guest_accelerators)
+        |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "instanceEncryptionKey"
+             (Jsont.option Schemas_4c4ec8f8.Customer_encryption_key.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instance_encryption_key)
+        |> Jsont.Object.mem "keyRevocationActionType"
+             (Jsont.option Instance_key_revocation_action_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_revocation_action_type)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "labelFingerprint"
+             (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label_fingerprint)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "lastStartTimestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_start_timestamp)
+        |> Jsont.Object.mem "lastStopTimestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_stop_timestamp)
+        |> Jsont.Object.mem "lastSuspendedTimestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_suspended_timestamp)
+        |> Jsont.Object.mem "localSsdEncryptionMode"
+             (Jsont.option Instance_local_ssd_encryption_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.local_ssd_encryption_mode)
+        |> Jsont.Object.mem "machineType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.machine_type)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option Schemas_35fa31f8.Metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "minCpuPlatform" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_cpu_platform)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "networkInterfaces"
+             (Jsont.option (Jsont.list Network_interface.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_interfaces)
+        |> Jsont.Object.mem "networkPerformanceConfig"
+             (Jsont.option Network_performance_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_performance_config)
+        |> Jsont.Object.mem "params" (Jsont.option Instance_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.params)
+        |> Jsont.Object.mem "privateIpv6GoogleAccess"
+             (Jsont.option Instance_private_ipv6_google_access.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.private_ipv6_google_access)
+        |> Jsont.Object.mem "reservationAffinity"
+             (Jsont.option Reservation_affinity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reservation_affinity)
+        |> Jsont.Object.mem "resourcePolicies"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_policies)
+        |> Jsont.Object.mem "resourceStatus"
+             (Jsont.option Resource_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_status)
+        |> Jsont.Object.mem "satisfiesPzi" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.satisfies_pzi)
+        |> Jsont.Object.mem "satisfiesPzs" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.satisfies_pzs)
+        |> Jsont.Object.mem "scheduling" (Jsont.option Scheduling.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheduling)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "serviceAccounts"
+             (Jsont.option (Jsont.list Service_account.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_accounts)
+        |> Jsont.Object.mem "shieldedInstanceConfig"
+             (Jsont.option Shielded_instance_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shielded_instance_config)
+        |> Jsont.Object.mem "shieldedInstanceIntegrityPolicy"
+             (Jsont.option Shielded_instance_integrity_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shielded_instance_integrity_policy)
+        |> Jsont.Object.mem "sourceMachineImage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_machine_image)
+        |> Jsont.Object.mem "sourceMachineImageEncryptionKey"
+             (Jsont.option Schemas_4c4ec8f8.Customer_encryption_key.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_machine_image_encryption_key)
+        |> Jsont.Object.mem "startRestricted" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_restricted)
+        |> Jsont.Object.mem "status" (Jsont.option Instance_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "statusMessage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status_message)
+        |> Jsont.Object.mem "tags" (Jsont.option Tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "workloadIdentityConfig"
+             (Jsont.option Workload_identity_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workload_identity_config)
+        |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?advanced_machine_features ?can_ip_forward
       ?confidential_instance_config ?cpu_platform ?creation_timestamp
@@ -3046,23 +3212,27 @@ module Instances_scoped_list_warning_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Instances_scoped_list_warning_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Instances_scoped_list_warning_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Instances_scoped_list_warning_data_item = struct
   type t = { key : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Instances_scoped_list_warning_data_item"
-      (fun key value -> { key; value })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Instances_scoped_list_warning_data_item"
+           (fun key value -> { key; value })
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?key ?value () = { key; value }
 end
@@ -3075,21 +3245,23 @@ module Instances_scoped_list_warning = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Instances_scoped_list_warning"
-      (fun code data message -> { code; data; message })
-    |> Jsont.Object.mem "code"
-         (Jsont.option Instances_scoped_list_warning_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "data"
-         (Jsont.option
-            (Jsont.list Instances_scoped_list_warning_data_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Instances_scoped_list_warning"
+           (fun code data message -> { code; data; message })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Instances_scoped_list_warning_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "data"
+             (Jsont.option
+                (Jsont.list Instances_scoped_list_warning_data_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?data ?message () = { code; data; message }
 end
@@ -3101,17 +3273,19 @@ module Instances_scoped_list = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Instances_scoped_list" (fun instances warning ->
-        { instances; warning })
-    |> Jsont.Object.mem "instances"
-         (Jsont.option (Jsont.list Instance.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instances)
-    |> Jsont.Object.mem "warning"
-         (Jsont.option Instances_scoped_list_warning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warning)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Instances_scoped_list"
+           (fun instances warning -> { instances; warning })
+        |> Jsont.Object.mem "instances"
+             (Jsont.option (Jsont.list Instance.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instances)
+        |> Jsont.Object.mem "warning"
+             (Jsont.option Instances_scoped_list_warning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warning)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?instances ?warning () = { instances; warning }
 end
@@ -3220,23 +3394,27 @@ module Instance_aggregated_list_warning_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Instance_aggregated_list_warning_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Instance_aggregated_list_warning_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Instance_aggregated_list_warning_data_item = struct
   type t = { key : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Instance_aggregated_list_warning_data_item"
-      (fun key value -> { key; value })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Instance_aggregated_list_warning_data_item"
+           (fun key value -> { key; value })
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?key ?value () = { key; value }
 end
@@ -3249,21 +3427,23 @@ module Instance_aggregated_list_warning = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Instance_aggregated_list_warning"
-      (fun code data message -> { code; data; message })
-    |> Jsont.Object.mem "code"
-         (Jsont.option Instance_aggregated_list_warning_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "data"
-         (Jsont.option
-            (Jsont.list Instance_aggregated_list_warning_data_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Instance_aggregated_list_warning"
+           (fun code data message -> { code; data; message })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Instance_aggregated_list_warning_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "data"
+             (Jsont.option
+                (Jsont.list Instance_aggregated_list_warning_data_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?data ?message () = { code; data; message }
 end
@@ -3280,34 +3460,45 @@ module Instance_aggregated_list = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Instance_aggregated_list"
-      (fun id items kind next_page_token self_link unreachables warning ->
-        { id; items; kind; next_page_token; self_link; unreachables; warning })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.Object.as_string_map Instances_scoped_list.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "unreachables"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unreachables)
-    |> Jsont.Object.mem "warning"
-         (Jsont.option Instance_aggregated_list_warning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warning)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Instance_aggregated_list"
+           (fun id items kind next_page_token self_link unreachables warning ->
+             {
+               id;
+               items;
+               kind;
+               next_page_token;
+               self_link;
+               unreachables;
+               warning;
+             })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "items"
+             (Jsont.option
+                (Jsont.Object.as_string_map Instances_scoped_list.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "unreachables"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unreachables)
+        |> Jsont.Object.mem "warning"
+             (Jsont.option Instance_aggregated_list_warning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warning)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?items ?kind ?next_page_token ?self_link ?unreachables ?warning
       () =

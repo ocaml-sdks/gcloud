@@ -37,8 +37,10 @@ module Monitored_resource_descriptor_launch_stage = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Monitored_resource_descriptor_launch_stage" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Monitored_resource_descriptor_launch_stage"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Monitored_resource_descriptor = struct
@@ -52,46 +54,51 @@ module Monitored_resource_descriptor = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Monitored_resource_descriptor"
-      (fun description display_name labels launch_stage name type_ ->
-        { description; display_name; labels; launch_stage; name; type_ })
-    |> Jsont.Object.mem "description"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "displayName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "labels"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Schemas_118973f3.Label_descriptor.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "launchStage"
-         (Gcloud_runtime.lenient
-            Monitored_resource_descriptor_launch_stage.LAUNCH_STAGE_UNSPECIFIED
-            Monitored_resource_descriptor_launch_stage.jsont)
-         ~dec_absent:
-           Monitored_resource_descriptor_launch_stage.LAUNCH_STAGE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Monitored_resource_descriptor_launch_stage.LAUNCH_STAGE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.launch_stage)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Monitored_resource_descriptor"
+           (fun description display_name labels launch_stage name type_ ->
+             { description; display_name; labels; launch_stage; name; type_ })
+        |> Jsont.Object.mem "description"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "displayName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "labels"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Schemas_118973f3.Label_descriptor.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "launchStage"
+             (Gcloud_runtime.lenient
+                Monitored_resource_descriptor_launch_stage
+                .LAUNCH_STAGE_UNSPECIFIED
+                Monitored_resource_descriptor_launch_stage.jsont)
+             ~dec_absent:
+               Monitored_resource_descriptor_launch_stage
+               .LAUNCH_STAGE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Monitored_resource_descriptor_launch_stage
+                 .LAUNCH_STAGE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.launch_stage)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(description = "") ?(display_name = "") ?(labels = [])
       ?(launch_stage =
@@ -107,21 +114,23 @@ module List_monitored_resource_descriptors_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_monitored_resource_descriptors_response"
-      (fun next_page_token resource_descriptors ->
-        { next_page_token; resource_descriptors })
-    |> Jsont.Object.mem "nextPageToken"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "resourceDescriptors"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Monitored_resource_descriptor.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.resource_descriptors)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_monitored_resource_descriptors_response"
+           (fun next_page_token resource_descriptors ->
+             { next_page_token; resource_descriptors })
+        |> Jsont.Object.mem "nextPageToken"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "resourceDescriptors"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Monitored_resource_descriptor.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.resource_descriptors)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(next_page_token = "") ?(resource_descriptors = []) () =
     { next_page_token; resource_descriptors }

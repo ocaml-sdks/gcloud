@@ -11,7 +11,9 @@ module Corpus = struct
   let to_string = function Domain -> "domain" | User -> "user" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Corpus" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Corpus" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let create ?enforce_single_parent ?ignore_default_visibility ?include_labels

@@ -9,17 +9,19 @@ module Object_access_controls_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Object_access_controls_schema" (fun items kind ->
-        { items; kind })
-    |> Jsont.Object.mem "items"
-         (Jsont.option
-            (Jsont.list Schemas_84ff86a7.Object_access_control.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Object_access_controls_schema"
+           (fun items kind -> { items; kind })
+        |> Jsont.Object.mem "items"
+             (Jsont.option
+                (Jsont.list Schemas_84ff86a7.Object_access_control.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?items ?kind () = { items; kind }
 end

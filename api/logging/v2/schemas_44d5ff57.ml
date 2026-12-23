@@ -9,20 +9,22 @@ module Big_query_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Big_query_options"
-      (fun use_partitioned_tables uses_timestamp_column_partitioning ->
-        { use_partitioned_tables; uses_timestamp_column_partitioning })
-    |> Jsont.Object.mem "usePartitionedTables"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.use_partitioned_tables)
-    |> Jsont.Object.mem "usesTimestampColumnPartitioning"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.uses_timestamp_column_partitioning)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Big_query_options"
+           (fun use_partitioned_tables uses_timestamp_column_partitioning ->
+             { use_partitioned_tables; uses_timestamp_column_partitioning })
+        |> Jsont.Object.mem "usePartitionedTables"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.use_partitioned_tables)
+        |> Jsont.Object.mem "usesTimestampColumnPartitioning"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.uses_timestamp_column_partitioning)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(use_partitioned_tables = false)
       ?(uses_timestamp_column_partitioning = false) () =
@@ -45,8 +47,10 @@ module Log_sink_output_version_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Log_sink_output_version_format" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Log_sink_output_version_format" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Log_sink = struct
@@ -68,106 +72,110 @@ module Log_sink = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Log_sink"
-      (fun
-        bigquery_options
-        create_time
-        description
-        destination
-        disabled
-        exclusions
-        filter
-        include_children
-        intercept_children
-        name
-        output_version_format
-        resource_name
-        update_time
-        writer_identity
-      ->
-        {
-          bigquery_options;
-          create_time;
-          description;
-          destination;
-          disabled;
-          exclusions;
-          filter;
-          include_children;
-          intercept_children;
-          name;
-          output_version_format;
-          resource_name;
-          update_time;
-          writer_identity;
-        })
-    |> Jsont.Object.mem "bigqueryOptions" (Jsont.option Big_query_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bigquery_options)
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "description"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "destination"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "disabled"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "exclusions"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Schemas_f57f222b.Log_exclusion.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.exclusions)
-    |> Jsont.Object.mem "filter"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "includeChildren"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.include_children)
-    |> Jsont.Object.mem "interceptChildren" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intercept_children)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "outputVersionFormat"
-         (Gcloud_runtime.lenient
-            Log_sink_output_version_format.VERSION_FORMAT_UNSPECIFIED
-            Log_sink_output_version_format.jsont)
-         ~dec_absent:Log_sink_output_version_format.VERSION_FORMAT_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Log_sink_output_version_format.VERSION_FORMAT_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.output_version_format)
-    |> Jsont.Object.mem "resourceName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_name)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.mem "writerIdentity"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.writer_identity)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Log_sink"
+           (fun
+             bigquery_options
+             create_time
+             description
+             destination
+             disabled
+             exclusions
+             filter
+             include_children
+             intercept_children
+             name
+             output_version_format
+             resource_name
+             update_time
+             writer_identity
+           ->
+             {
+               bigquery_options;
+               create_time;
+               description;
+               destination;
+               disabled;
+               exclusions;
+               filter;
+               include_children;
+               intercept_children;
+               name;
+               output_version_format;
+               resource_name;
+               update_time;
+               writer_identity;
+             })
+        |> Jsont.Object.mem "bigqueryOptions"
+             (Jsont.option Big_query_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bigquery_options)
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "description"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "destination"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.mem "disabled"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "exclusions"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Schemas_f57f222b.Log_exclusion.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.exclusions)
+        |> Jsont.Object.mem "filter"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "includeChildren"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.include_children)
+        |> Jsont.Object.mem "interceptChildren" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intercept_children)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "outputVersionFormat"
+             (Gcloud_runtime.lenient
+                Log_sink_output_version_format.VERSION_FORMAT_UNSPECIFIED
+                Log_sink_output_version_format.jsont)
+             ~dec_absent:
+               Log_sink_output_version_format.VERSION_FORMAT_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Log_sink_output_version_format.VERSION_FORMAT_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.output_version_format)
+        |> Jsont.Object.mem "resourceName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_name)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.mem "writerIdentity"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.writer_identity)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bigquery_options ?create_time ?(description = "")
       ?(destination = "") ?(disabled = false) ?(exclusions = []) ?(filter = "")
@@ -197,19 +205,21 @@ module List_sinks_response = struct
   type t = { next_page_token : string; sinks : Log_sink.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_sinks_response" (fun next_page_token sinks ->
-        { next_page_token; sinks })
-    |> Jsont.Object.mem "nextPageToken"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "sinks"
-         (Gcloud_runtime.lenient [] (Jsont.list Log_sink.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.sinks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_sinks_response"
+           (fun next_page_token sinks -> { next_page_token; sinks })
+        |> Jsont.Object.mem "nextPageToken"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "sinks"
+             (Gcloud_runtime.lenient [] (Jsont.list Log_sink.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.sinks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(next_page_token = "") ?(sinks = []) () = { next_page_token; sinks }
 end

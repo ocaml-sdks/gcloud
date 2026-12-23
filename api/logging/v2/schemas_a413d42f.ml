@@ -6,19 +6,21 @@ module List_logs_response = struct
   type t = { log_names : string list; next_page_token : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_logs_response"
-      (fun log_names next_page_token -> { log_names; next_page_token })
-    |> Jsont.Object.mem "logNames"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.log_names)
-    |> Jsont.Object.mem "nextPageToken"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_logs_response"
+           (fun log_names next_page_token -> { log_names; next_page_token })
+        |> Jsont.Object.mem "logNames"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.log_names)
+        |> Jsont.Object.mem "nextPageToken"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(log_names = []) ?(next_page_token = "") () =
     { log_names; next_page_token }

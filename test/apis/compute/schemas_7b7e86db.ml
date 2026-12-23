@@ -20,8 +20,10 @@ module Deprecation_status_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Deprecation_status_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Deprecation_status_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Deprecation_status = struct
@@ -34,25 +36,28 @@ module Deprecation_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deprecation_status"
-      (fun deleted deprecated obsolete replacement state ->
-        { deleted; deprecated; obsolete; replacement; state })
-    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "deprecated" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deprecated)
-    |> Jsont.Object.mem "obsolete" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.obsolete)
-    |> Jsont.Object.mem "replacement" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replacement)
-    |> Jsont.Object.mem "state" (Jsont.option Deprecation_status_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deprecation_status"
+           (fun deleted deprecated obsolete replacement state ->
+             { deleted; deprecated; obsolete; replacement; state })
+        |> Jsont.Object.mem "deleted" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "deprecated" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deprecated)
+        |> Jsont.Object.mem "obsolete" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.obsolete)
+        |> Jsont.Object.mem "replacement" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replacement)
+        |> Jsont.Object.mem "state"
+             (Jsont.option Deprecation_status_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?deleted ?deprecated ?obsolete ?replacement ?state () =
     { deleted; deprecated; obsolete; replacement; state }

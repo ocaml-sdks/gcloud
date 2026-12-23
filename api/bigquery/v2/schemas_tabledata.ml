@@ -9,16 +9,18 @@ module Table_data_insert_all_request_rows_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_data_insert_all_request_rows_item"
-      (fun insert_id json -> { insert_id; json })
-    |> Jsont.Object.mem "insertId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.insert_id)
-    |> Jsont.Object.mem "json"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.json)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_data_insert_all_request_rows_item"
+           (fun insert_id json -> { insert_id; json })
+        |> Jsont.Object.mem "insertId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.insert_id)
+        |> Jsont.Object.mem "json"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.json)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?insert_id ?json () = { insert_id; json }
 end
@@ -34,44 +36,46 @@ module Table_data_insert_all_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_data_insert_all_request"
-      (fun
-        ignore_unknown_values
-        kind
-        rows
-        skip_invalid_rows
-        template_suffix
-        trace_id
-      ->
-        {
-          ignore_unknown_values;
-          kind;
-          rows;
-          skip_invalid_rows;
-          template_suffix;
-          trace_id;
-        })
-    |> Jsont.Object.mem "ignoreUnknownValues" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ignore_unknown_values)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "rows"
-         (Jsont.option
-            (Jsont.list Table_data_insert_all_request_rows_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows)
-    |> Jsont.Object.mem "skipInvalidRows" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skip_invalid_rows)
-    |> Jsont.Object.mem "templateSuffix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.template_suffix)
-    |> Jsont.Object.mem "traceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trace_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_data_insert_all_request"
+           (fun
+             ignore_unknown_values
+             kind
+             rows
+             skip_invalid_rows
+             template_suffix
+             trace_id
+           ->
+             {
+               ignore_unknown_values;
+               kind;
+               rows;
+               skip_invalid_rows;
+               template_suffix;
+               trace_id;
+             })
+        |> Jsont.Object.mem "ignoreUnknownValues" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ignore_unknown_values)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "rows"
+             (Jsont.option
+                (Jsont.list Table_data_insert_all_request_rows_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows)
+        |> Jsont.Object.mem "skipInvalidRows" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skip_invalid_rows)
+        |> Jsont.Object.mem "templateSuffix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.template_suffix)
+        |> Jsont.Object.mem "traceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trace_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ignore_unknown_values ?kind ?rows ?skip_invalid_rows
       ?template_suffix ?trace_id () =
@@ -92,16 +96,19 @@ module Table_data_insert_all_response_insert_errors_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_data_insert_all_response_insert_errors_item"
-      (fun errors index -> { errors; index })
-    |> Jsont.Object.mem "errors"
-         (Jsont.option (Jsont.list Schemas_b4653649.Error_proto.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "index" (Jsont.option Gcloud_runtime.Uint32.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Table_data_insert_all_response_insert_errors_item"
+           (fun errors index -> { errors; index })
+        |> Jsont.Object.mem "errors"
+             (Jsont.option (Jsont.list Schemas_b4653649.Error_proto.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "index" (Jsont.option Gcloud_runtime.Uint32.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.index)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?errors ?index () = { errors; index }
 end
@@ -114,17 +121,20 @@ module Table_data_insert_all_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_data_insert_all_response"
-      (fun insert_errors kind -> { insert_errors; kind })
-    |> Jsont.Object.mem "insertErrors"
-         (Jsont.option
-            (Jsont.list Table_data_insert_all_response_insert_errors_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.insert_errors)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_data_insert_all_response"
+           (fun insert_errors kind -> { insert_errors; kind })
+        |> Jsont.Object.mem "insertErrors"
+             (Jsont.option
+                (Jsont.list
+                   Table_data_insert_all_response_insert_errors_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.insert_errors)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?insert_errors ?kind () = { insert_errors; kind }
 end
@@ -139,26 +149,29 @@ module Table_data_list = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_data_list"
-      (fun etag kind page_token rows total_rows ->
-        { etag; kind; page_token; rows; total_rows })
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "pageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.page_token)
-    |> Jsont.Object.mem "rows"
-         (Jsont.option (Jsont.list Schemas_fa9806f4.Table_row.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows)
-    |> Jsont.Object.mem "totalRows" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_rows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_data_list"
+           (fun etag kind page_token rows total_rows ->
+             { etag; kind; page_token; rows; total_rows })
+        |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "pageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.page_token)
+        |> Jsont.Object.mem "rows"
+             (Jsont.option (Jsont.list Schemas_fa9806f4.Table_row.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows)
+        |> Jsont.Object.mem "totalRows"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_rows)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?etag ?kind ?page_token ?rows ?total_rows () =
     { etag; kind; page_token; rows; total_rows }

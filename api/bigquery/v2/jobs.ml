@@ -29,8 +29,10 @@ module Format_options_timestamp_output_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Format_options_timestamp_output_format" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Format_options_timestamp_output_format" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Projection = struct
@@ -47,7 +49,9 @@ module Projection = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Projection" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Projection" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module State_filter = struct
@@ -66,7 +70,10 @@ module State_filter = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"State_filter" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"State_filter" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let cancel ~project_id ~job_id ?location () =

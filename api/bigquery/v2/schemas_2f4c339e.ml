@@ -11,22 +11,24 @@ module Row_access_policy_reference = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Row_access_policy_reference"
-      (fun dataset_id policy_id project_id table_id ->
-        { dataset_id; policy_id; project_id; table_id })
-    |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "policyId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_id)
-    |> Jsont.Object.mem "projectId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Row_access_policy_reference"
+           (fun dataset_id policy_id project_id table_id ->
+             { dataset_id; policy_id; project_id; table_id })
+        |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dataset_id)
+        |> Jsont.Object.mem "policyId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_id)
+        |> Jsont.Object.mem "projectId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.project_id)
+        |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dataset_id ?policy_id ?project_id ?table_id () =
     { dataset_id; policy_id; project_id; table_id }

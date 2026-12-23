@@ -26,7 +26,9 @@ module View = struct
     | PUBLISHER_MODEL_VERSION_VIEW_BASIC -> "PUBLISHER_MODEL_VERSION_VIEW_BASIC"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"View" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"View" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let compute_tokens ~endpoint ~body () =

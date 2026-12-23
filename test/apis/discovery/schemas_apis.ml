@@ -6,15 +6,17 @@ module Directory_list_items_item_icons = struct
   type t = { x16 : string option; x32 : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Directory_list_items_item_icons" (fun x16 x32 ->
-        { x16; x32 })
-    |> Jsont.Object.mem "x16" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.x16)
-    |> Jsont.Object.mem "x32" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.x32)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Directory_list_items_item_icons"
+           (fun x16 x32 -> { x16; x32 })
+        |> Jsont.Object.mem "x16" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.x16)
+        |> Jsont.Object.mem "x32" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.x32)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?x16 ?x32 () = { x16; x32 }
 end
@@ -36,74 +38,76 @@ module Directory_list_items_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Directory_list_items_item"
-      (fun
-        description
-        discovery_link
-        discovery_rest_url
-        documentation_link
-        icons
-        id
-        kind
-        labels
-        name
-        preferred
-        title
-        version
-      ->
-        {
-          description;
-          discovery_link;
-          discovery_rest_url;
-          documentation_link;
-          icons;
-          id;
-          kind;
-          labels;
-          name;
-          preferred;
-          title;
-          version;
-        })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "discoveryLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discovery_link)
-    |> Jsont.Object.mem "discoveryRestUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discovery_rest_url)
-    |> Jsont.Object.mem "documentationLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.documentation_link)
-    |> Jsont.Object.mem "icons"
-         (Jsont.option Directory_list_items_item_icons.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.icons)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "preferred" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preferred)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Directory_list_items_item"
+           (fun
+             description
+             discovery_link
+             discovery_rest_url
+             documentation_link
+             icons
+             id
+             kind
+             labels
+             name
+             preferred
+             title
+             version
+           ->
+             {
+               description;
+               discovery_link;
+               discovery_rest_url;
+               documentation_link;
+               icons;
+               id;
+               kind;
+               labels;
+               name;
+               preferred;
+               title;
+               version;
+             })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "discoveryLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discovery_link)
+        |> Jsont.Object.mem "discoveryRestUrl" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discovery_rest_url)
+        |> Jsont.Object.mem "documentationLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.documentation_link)
+        |> Jsont.Object.mem "icons"
+             (Jsont.option Directory_list_items_item_icons.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.icons)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "preferred" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preferred)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?discovery_link ?discovery_rest_url ?documentation_link
       ?icons ?id ?kind ?labels ?name ?preferred ?title ?version () =
@@ -131,19 +135,22 @@ module Directory_list = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Directory_list" (fun discovery_version items kind ->
-        { discovery_version; items; kind })
-    |> Jsont.Object.mem "discoveryVersion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discovery_version)
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Directory_list_items_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Directory_list"
+           (fun discovery_version items kind ->
+             { discovery_version; items; kind })
+        |> Jsont.Object.mem "discoveryVersion" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discovery_version)
+        |> Jsont.Object.mem "items"
+             (Jsont.option (Jsont.list Directory_list_items_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?discovery_version ?items ?kind () =
     { discovery_version; items; kind }
@@ -153,13 +160,15 @@ module Json_schema_annotations = struct
   type t = { required : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Json_schema_annotations" (fun required ->
-        { required })
-    |> Jsont.Object.mem "required"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Json_schema_annotations" (fun required ->
+             { required })
+        |> Jsont.Object.mem "required"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.required)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?required () = { required }
 end
@@ -168,15 +177,17 @@ module Json_schema_variant_map_item = struct
   type t = { ref : string option; type_value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Json_schema_variant_map_item" (fun ref type_value ->
-        { ref; type_value })
-    |> Jsont.Object.mem "$ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "type_value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Json_schema_variant_map_item"
+           (fun ref type_value -> { ref; type_value })
+        |> Jsont.Object.mem "$ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "type_value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ref ?type_value () = { ref; type_value }
 end
@@ -188,16 +199,18 @@ module Json_schema_variant = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Json_schema_variant" (fun discriminant map ->
-        { discriminant; map })
-    |> Jsont.Object.mem "discriminant" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discriminant)
-    |> Jsont.Object.mem "map"
-         (Jsont.option (Jsont.list Json_schema_variant_map_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.map)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Json_schema_variant" (fun discriminant map ->
+             { discriminant; map })
+        |> Jsont.Object.mem "discriminant" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discriminant)
+        |> Jsont.Object.mem "map"
+             (Jsont.option (Jsont.list Json_schema_variant_map_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.map)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?discriminant ?map () = { discriminant; map }
 end
@@ -354,7 +367,7 @@ module Json_schema = struct
            ~enc:(fun (r : t) -> r.variant)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?ref ?additional_properties ?annotations ?default ?deprecated
       ?description ?enum ?enum_deprecated ?enum_descriptions ?format ?id ?items
@@ -390,12 +403,14 @@ module Rest_description_auth_oauth2_scopes_value = struct
   type t = { description : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_description_auth_oauth2_scopes_value"
-      (fun description -> { description })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_description_auth_oauth2_scopes_value"
+           (fun description -> { description })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description () = { description }
 end
@@ -408,15 +423,17 @@ module Rest_description_auth_oauth2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_description_auth_oauth2" (fun scopes ->
-        { scopes })
-    |> Jsont.Object.mem "scopes"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Rest_description_auth_oauth2_scopes_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_description_auth_oauth2" (fun scopes ->
+             { scopes })
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Rest_description_auth_oauth2_scopes_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?scopes () = { scopes }
 end
@@ -425,12 +442,15 @@ module Rest_description_auth = struct
   type t = { oauth2 : Rest_description_auth_oauth2.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_description_auth" (fun oauth2 -> { oauth2 })
-    |> Jsont.Object.mem "oauth2"
-         (Jsont.option Rest_description_auth_oauth2.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.oauth2)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_description_auth" (fun oauth2 ->
+             { oauth2 })
+        |> Jsont.Object.mem "oauth2"
+             (Jsont.option Rest_description_auth_oauth2.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.oauth2)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?oauth2 () = { oauth2 }
 end
@@ -444,22 +464,24 @@ module Rest_description_endpoints_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_description_endpoints_item"
-      (fun deprecated description endpoint_url location ->
-        { deprecated; description; endpoint_url; location })
-    |> Jsont.Object.mem "deprecated" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deprecated)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "endpointUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.endpoint_url)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_description_endpoints_item"
+           (fun deprecated description endpoint_url location ->
+             { deprecated; description; endpoint_url; location })
+        |> Jsont.Object.mem "deprecated" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deprecated)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "endpointUrl" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.endpoint_url)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?deprecated ?description ?endpoint_url ?location () =
     { deprecated; description; endpoint_url; location }
@@ -469,15 +491,17 @@ module Rest_description_icons = struct
   type t = { x16 : string option; x32 : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_description_icons" (fun x16 x32 ->
-        { x16; x32 })
-    |> Jsont.Object.mem "x16" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.x16)
-    |> Jsont.Object.mem "x32" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.x32)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_description_icons" (fun x16 x32 ->
+             { x16; x32 })
+        |> Jsont.Object.mem "x16" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.x16)
+        |> Jsont.Object.mem "x32" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.x32)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?x16 ?x32 () = { x16; x32 }
 end
@@ -486,15 +510,17 @@ module Rest_method_media_upload_protocols_resumable = struct
   type t = { multipart : bool option; path : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_method_media_upload_protocols_resumable"
-      (fun multipart path -> { multipart; path })
-    |> Jsont.Object.mem "multipart" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multipart)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_method_media_upload_protocols_resumable"
+           (fun multipart path -> { multipart; path })
+        |> Jsont.Object.mem "multipart" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multipart)
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?multipart ?path () = { multipart; path }
 end
@@ -503,15 +529,17 @@ module Rest_method_media_upload_protocols_simple = struct
   type t = { multipart : bool option; path : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_method_media_upload_protocols_simple"
-      (fun multipart path -> { multipart; path })
-    |> Jsont.Object.mem "multipart" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multipart)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_method_media_upload_protocols_simple"
+           (fun multipart path -> { multipart; path })
+        |> Jsont.Object.mem "multipart" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multipart)
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?multipart ?path () = { multipart; path }
 end
@@ -523,17 +551,19 @@ module Rest_method_media_upload_protocols = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_method_media_upload_protocols"
-      (fun resumable simple -> { resumable; simple })
-    |> Jsont.Object.mem "resumable"
-         (Jsont.option Rest_method_media_upload_protocols_resumable.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resumable)
-    |> Jsont.Object.mem "simple"
-         (Jsont.option Rest_method_media_upload_protocols_simple.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.simple)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_method_media_upload_protocols"
+           (fun resumable simple -> { resumable; simple })
+        |> Jsont.Object.mem "resumable"
+             (Jsont.option Rest_method_media_upload_protocols_resumable.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resumable)
+        |> Jsont.Object.mem "simple"
+             (Jsont.option Rest_method_media_upload_protocols_simple.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.simple)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?resumable ?simple () = { resumable; simple }
 end
@@ -546,20 +576,22 @@ module Rest_method_media_upload = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_method_media_upload"
-      (fun accept max_size protocols -> { accept; max_size; protocols })
-    |> Jsont.Object.mem "accept"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accept)
-    |> Jsont.Object.mem "maxSize" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_size)
-    |> Jsont.Object.mem "protocols"
-         (Jsont.option Rest_method_media_upload_protocols.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protocols)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_method_media_upload"
+           (fun accept max_size protocols -> { accept; max_size; protocols })
+        |> Jsont.Object.mem "accept"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accept)
+        |> Jsont.Object.mem "maxSize" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_size)
+        |> Jsont.Object.mem "protocols"
+             (Jsont.option Rest_method_media_upload_protocols.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protocols)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?accept ?max_size ?protocols () = { accept; max_size; protocols }
 end
@@ -568,15 +600,17 @@ module Rest_method_request = struct
   type t = { ref : string option; parameter_name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_method_request" (fun ref parameter_name ->
-        { ref; parameter_name })
-    |> Jsont.Object.mem "$ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "parameterName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameter_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_method_request" (fun ref parameter_name ->
+             { ref; parameter_name })
+        |> Jsont.Object.mem "$ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "parameterName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameter_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ref ?parameter_name () = { ref; parameter_name }
 end
@@ -585,11 +619,13 @@ module Rest_method_response = struct
   type t = { ref : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_method_response" (fun ref -> { ref })
-    |> Jsont.Object.mem "$ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_method_response" (fun ref -> { ref })
+        |> Jsont.Object.mem "$ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ref () = { ref }
 end
@@ -617,106 +653,108 @@ module Rest_method = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_method"
-      (fun
-        api_version
-        deprecated
-        description
-        etag_required
-        flat_path
-        http_method
-        id
-        media_upload
-        parameter_order
-        parameters
-        path
-        request
-        response
-        scopes
-        supports_media_download
-        supports_media_upload
-        supports_subscription
-        use_media_download_service
-      ->
-        {
-          api_version;
-          deprecated;
-          description;
-          etag_required;
-          flat_path;
-          http_method;
-          id;
-          media_upload;
-          parameter_order;
-          parameters;
-          path;
-          request;
-          response;
-          scopes;
-          supports_media_download;
-          supports_media_upload;
-          supports_subscription;
-          use_media_download_service;
-        })
-    |> Jsont.Object.mem "apiVersion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.api_version)
-    |> Jsont.Object.mem "deprecated" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deprecated)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "etagRequired" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag_required)
-    |> Jsont.Object.mem "flatPath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flat_path)
-    |> Jsont.Object.mem "httpMethod" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_method)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "mediaUpload"
-         (Jsont.option Rest_method_media_upload.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.media_upload)
-    |> Jsont.Object.mem "parameterOrder"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameter_order)
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option (Jsont.Object.as_string_map Json_schema.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "request" (Jsont.option Rest_method_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request)
-    |> Jsont.Object.mem "response" (Jsont.option Rest_method_response.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response)
-    |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "supportsMediaDownload" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.supports_media_download)
-    |> Jsont.Object.mem "supportsMediaUpload" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.supports_media_upload)
-    |> Jsont.Object.mem "supportsSubscription" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.supports_subscription)
-    |> Jsont.Object.mem "useMediaDownloadService" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_media_download_service)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_method"
+           (fun
+             api_version
+             deprecated
+             description
+             etag_required
+             flat_path
+             http_method
+             id
+             media_upload
+             parameter_order
+             parameters
+             path
+             request
+             response
+             scopes
+             supports_media_download
+             supports_media_upload
+             supports_subscription
+             use_media_download_service
+           ->
+             {
+               api_version;
+               deprecated;
+               description;
+               etag_required;
+               flat_path;
+               http_method;
+               id;
+               media_upload;
+               parameter_order;
+               parameters;
+               path;
+               request;
+               response;
+               scopes;
+               supports_media_download;
+               supports_media_upload;
+               supports_subscription;
+               use_media_download_service;
+             })
+        |> Jsont.Object.mem "apiVersion" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.api_version)
+        |> Jsont.Object.mem "deprecated" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deprecated)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "etagRequired" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag_required)
+        |> Jsont.Object.mem "flatPath" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flat_path)
+        |> Jsont.Object.mem "httpMethod" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_method)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "mediaUpload"
+             (Jsont.option Rest_method_media_upload.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.media_upload)
+        |> Jsont.Object.mem "parameterOrder"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameter_order)
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option (Jsont.Object.as_string_map Json_schema.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "request" (Jsont.option Rest_method_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request)
+        |> Jsont.Object.mem "response" (Jsont.option Rest_method_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.mem "supportsMediaDownload" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.supports_media_download)
+        |> Jsont.Object.mem "supportsMediaUpload" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.supports_media_upload)
+        |> Jsont.Object.mem "supportsSubscription" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.supports_subscription)
+        |> Jsont.Object.mem "useMediaDownloadService" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_media_download_service)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?api_version ?deprecated ?description ?etag_required ?flat_path
       ?http_method ?id ?media_upload ?parameter_order ?parameters ?path ?request
@@ -769,7 +807,7 @@ module Rest_resource = struct
            ~enc:(fun (r : t) -> r.resources)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?deprecated ?methods ?resources () =
     { deprecated; methods; resources }
@@ -811,174 +849,177 @@ module Rest_description = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rest_description"
-      (fun
-        auth
-        base_path
-        base_url
-        batch_path
-        canonical_name
-        description
-        discovery_version
-        documentation_link
-        endpoints
-        etag
-        exponential_backoff_default
-        features
-        icons
-        id
-        kind
-        labels
-        methods
-        name
-        owner_domain
-        owner_name
-        package_path
-        parameters
-        protocol
-        resources
-        revision
-        root_url
-        schemas
-        service_path
-        title
-        version
-        version_module
-      ->
-        {
-          auth;
-          base_path;
-          base_url;
-          batch_path;
-          canonical_name;
-          description;
-          discovery_version;
-          documentation_link;
-          endpoints;
-          etag;
-          exponential_backoff_default;
-          features;
-          icons;
-          id;
-          kind;
-          labels;
-          methods;
-          name;
-          owner_domain;
-          owner_name;
-          package_path;
-          parameters;
-          protocol;
-          resources;
-          revision;
-          root_url;
-          schemas;
-          service_path;
-          title;
-          version;
-          version_module;
-        })
-    |> Jsont.Object.mem "auth" (Jsont.option Rest_description_auth.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth)
-    |> Jsont.Object.mem "basePath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_path)
-    |> Jsont.Object.mem "baseUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_url)
-    |> Jsont.Object.mem "batchPath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.batch_path)
-    |> Jsont.Object.mem "canonicalName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.canonical_name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "discoveryVersion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discovery_version)
-    |> Jsont.Object.mem "documentationLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.documentation_link)
-    |> Jsont.Object.mem "endpoints"
-         (Jsont.option (Jsont.list Rest_description_endpoints_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.endpoints)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "exponentialBackoffDefault" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exponential_backoff_default)
-    |> Jsont.Object.mem "features"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.mem "icons" (Jsont.option Rest_description_icons.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.icons)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "methods"
-         (Jsont.option (Jsont.Object.as_string_map Rest_method.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.methods)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "ownerDomain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner_domain)
-    |> Jsont.Object.mem "ownerName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner_name)
-    |> Jsont.Object.mem "packagePath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.package_path)
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option (Jsont.Object.as_string_map Json_schema.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.mem "protocol" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protocol)
-    |> Jsont.Object.mem "resources"
-         (Jsont.option (Jsont.Object.as_string_map Rest_resource.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.mem "revision" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revision)
-    |> Jsont.Object.mem "rootUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.root_url)
-    |> Jsont.Object.mem "schemas"
-         (Jsont.option (Jsont.Object.as_string_map Json_schema.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.mem "servicePath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_path)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "version_module" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version_module)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rest_description"
+           (fun
+             auth
+             base_path
+             base_url
+             batch_path
+             canonical_name
+             description
+             discovery_version
+             documentation_link
+             endpoints
+             etag
+             exponential_backoff_default
+             features
+             icons
+             id
+             kind
+             labels
+             methods
+             name
+             owner_domain
+             owner_name
+             package_path
+             parameters
+             protocol
+             resources
+             revision
+             root_url
+             schemas
+             service_path
+             title
+             version
+             version_module
+           ->
+             {
+               auth;
+               base_path;
+               base_url;
+               batch_path;
+               canonical_name;
+               description;
+               discovery_version;
+               documentation_link;
+               endpoints;
+               etag;
+               exponential_backoff_default;
+               features;
+               icons;
+               id;
+               kind;
+               labels;
+               methods;
+               name;
+               owner_domain;
+               owner_name;
+               package_path;
+               parameters;
+               protocol;
+               resources;
+               revision;
+               root_url;
+               schemas;
+               service_path;
+               title;
+               version;
+               version_module;
+             })
+        |> Jsont.Object.mem "auth" (Jsont.option Rest_description_auth.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth)
+        |> Jsont.Object.mem "basePath" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base_path)
+        |> Jsont.Object.mem "baseUrl" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base_url)
+        |> Jsont.Object.mem "batchPath" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.batch_path)
+        |> Jsont.Object.mem "canonicalName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.canonical_name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "discoveryVersion" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discovery_version)
+        |> Jsont.Object.mem "documentationLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.documentation_link)
+        |> Jsont.Object.mem "endpoints"
+             (Jsont.option (Jsont.list Rest_description_endpoints_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.endpoints)
+        |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "exponentialBackoffDefault"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.exponential_backoff_default)
+        |> Jsont.Object.mem "features"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.mem "icons" (Jsont.option Rest_description_icons.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.icons)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "methods"
+             (Jsont.option (Jsont.Object.as_string_map Rest_method.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.methods)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "ownerDomain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner_domain)
+        |> Jsont.Object.mem "ownerName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner_name)
+        |> Jsont.Object.mem "packagePath" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.package_path)
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option (Jsont.Object.as_string_map Json_schema.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "protocol" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protocol)
+        |> Jsont.Object.mem "resources"
+             (Jsont.option (Jsont.Object.as_string_map Rest_resource.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resources)
+        |> Jsont.Object.mem "revision" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.revision)
+        |> Jsont.Object.mem "rootUrl" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.root_url)
+        |> Jsont.Object.mem "schemas"
+             (Jsont.option (Jsont.Object.as_string_map Json_schema.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schemas)
+        |> Jsont.Object.mem "servicePath" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_path)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "version_module" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version_module)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auth ?base_path ?base_url ?batch_path ?canonical_name ?description
       ?discovery_version ?documentation_link ?endpoints ?etag

@@ -28,8 +28,10 @@ module Common_metadata_operation_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Common_metadata_operation_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Common_metadata_operation_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Common_metadata_state = struct
@@ -67,8 +69,10 @@ module Common_metadata_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Common_metadata_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Common_metadata_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Common_metadata = struct
@@ -81,38 +85,41 @@ module Common_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Common_metadata"
-      (fun end_time labels operation_type start_time state ->
-        { end_time; labels; operation_type; start_time; state })
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "labels"
-         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Gcloud_runtime.String_map.empty
-         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "operationType"
-         (Gcloud_runtime.lenient
-            Common_metadata_operation_type.OPERATION_TYPE_UNSPECIFIED
-            Common_metadata_operation_type.jsont)
-         ~dec_absent:Common_metadata_operation_type.OPERATION_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Common_metadata_operation_type.OPERATION_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.operation_type)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "state"
-         (Gcloud_runtime.lenient Common_metadata_state.STATE_UNSPECIFIED
-            Common_metadata_state.jsont)
-         ~dec_absent:Common_metadata_state.STATE_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Common_metadata_state.STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Common_metadata"
+           (fun end_time labels operation_type start_time state ->
+             { end_time; labels; operation_type; start_time; state })
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "labels"
+             (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Gcloud_runtime.String_map.empty
+             ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "operationType"
+             (Gcloud_runtime.lenient
+                Common_metadata_operation_type.OPERATION_TYPE_UNSPECIFIED
+                Common_metadata_operation_type.jsont)
+             ~dec_absent:
+               Common_metadata_operation_type.OPERATION_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Common_metadata_operation_type.OPERATION_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.operation_type)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "state"
+             (Gcloud_runtime.lenient Common_metadata_state.STATE_UNSPECIFIED
+                Common_metadata_state.jsont)
+             ~dec_absent:Common_metadata_state.STATE_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Common_metadata_state.STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_time ?(labels = Gcloud_runtime.String_map.empty)
       ?(operation_type =
@@ -144,8 +151,11 @@ module Datastore_firestore_migration_metadata_migration_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Datastore_firestore_migration_metadata_migration_state"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Datastore_firestore_migration_metadata_migration_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Datastore_firestore_migration_metadata_migration_step = struct
@@ -185,8 +195,10 @@ module Datastore_firestore_migration_metadata_migration_step = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Datastore_firestore_migration_metadata_migration_step"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Datastore_firestore_migration_metadata_migration_step"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Datastore_firestore_migration_metadata = struct
@@ -196,36 +208,38 @@ module Datastore_firestore_migration_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Datastore_firestore_migration_metadata"
-      (fun migration_state migration_step ->
-        { migration_state; migration_step })
-    |> Jsont.Object.mem "migrationState"
-         (Gcloud_runtime.lenient
-            Datastore_firestore_migration_metadata_migration_state
-            .MIGRATION_STATE_UNSPECIFIED
-            Datastore_firestore_migration_metadata_migration_state.jsont)
-         ~dec_absent:
-           Datastore_firestore_migration_metadata_migration_state
-           .MIGRATION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Datastore_firestore_migration_metadata_migration_state
-             .MIGRATION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.migration_state)
-    |> Jsont.Object.mem "migrationStep"
-         (Gcloud_runtime.lenient
-            Datastore_firestore_migration_metadata_migration_step
-            .MIGRATION_STEP_UNSPECIFIED
-            Datastore_firestore_migration_metadata_migration_step.jsont)
-         ~dec_absent:
-           Datastore_firestore_migration_metadata_migration_step
-           .MIGRATION_STEP_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Datastore_firestore_migration_metadata_migration_step
-             .MIGRATION_STEP_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.migration_step)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Datastore_firestore_migration_metadata"
+           (fun migration_state migration_step ->
+             { migration_state; migration_step })
+        |> Jsont.Object.mem "migrationState"
+             (Gcloud_runtime.lenient
+                Datastore_firestore_migration_metadata_migration_state
+                .MIGRATION_STATE_UNSPECIFIED
+                Datastore_firestore_migration_metadata_migration_state.jsont)
+             ~dec_absent:
+               Datastore_firestore_migration_metadata_migration_state
+               .MIGRATION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Datastore_firestore_migration_metadata_migration_state
+                 .MIGRATION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.migration_state)
+        |> Jsont.Object.mem "migrationStep"
+             (Gcloud_runtime.lenient
+                Datastore_firestore_migration_metadata_migration_step
+                .MIGRATION_STEP_UNSPECIFIED
+                Datastore_firestore_migration_metadata_migration_step.jsont)
+             ~dec_absent:
+               Datastore_firestore_migration_metadata_migration_step
+               .MIGRATION_STEP_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Datastore_firestore_migration_metadata_migration_step
+                 .MIGRATION_STEP_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.migration_step)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make
       ?(migration_state =
@@ -241,19 +255,21 @@ module Progress = struct
   type t = { work_completed : int64; work_estimated : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Progress" (fun work_completed work_estimated ->
-        { work_completed; work_estimated })
-    |> Jsont.Object.mem "workCompleted"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.work_completed)
-    |> Jsont.Object.mem "workEstimated"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.work_estimated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Progress" (fun work_completed work_estimated ->
+             { work_completed; work_estimated })
+        |> Jsont.Object.mem "workCompleted"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.work_completed)
+        |> Jsont.Object.mem "workEstimated"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.work_estimated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(work_completed = 0L) ?(work_estimated = 0L) () =
     { work_completed; work_estimated }
@@ -269,40 +285,42 @@ module Export_entities_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Export_entities_metadata"
-      (fun
-        common
-        entity_filter
-        output_url_prefix
-        progress_bytes
-        progress_entities
-      ->
-        {
-          common;
-          entity_filter;
-          output_url_prefix;
-          progress_bytes;
-          progress_entities;
-        })
-    |> Jsont.Object.mem "common" (Jsont.option Common_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.common)
-    |> Jsont.Object.mem "entityFilter"
-         (Jsont.option Schemas_projects.Entity_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity_filter)
-    |> Jsont.Object.mem "outputUrlPrefix"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.output_url_prefix)
-    |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_bytes)
-    |> Jsont.Object.mem "progressEntities" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_entities)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Export_entities_metadata"
+           (fun
+             common
+             entity_filter
+             output_url_prefix
+             progress_bytes
+             progress_entities
+           ->
+             {
+               common;
+               entity_filter;
+               output_url_prefix;
+               progress_bytes;
+               progress_entities;
+             })
+        |> Jsont.Object.mem "common" (Jsont.option Common_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.common)
+        |> Jsont.Object.mem "entityFilter"
+             (Jsont.option Schemas_projects.Entity_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entity_filter)
+        |> Jsont.Object.mem "outputUrlPrefix"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.output_url_prefix)
+        |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_bytes)
+        |> Jsont.Object.mem "progressEntities" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_entities)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?common ?entity_filter ?(output_url_prefix = "") ?progress_bytes
       ?progress_entities () =
@@ -325,28 +343,37 @@ module Import_entities_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Import_entities_metadata"
-      (fun common entity_filter input_url progress_bytes progress_entities ->
-        { common; entity_filter; input_url; progress_bytes; progress_entities })
-    |> Jsont.Object.mem "common" (Jsont.option Common_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.common)
-    |> Jsont.Object.mem "entityFilter"
-         (Jsont.option Schemas_projects.Entity_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity_filter)
-    |> Jsont.Object.mem "inputUrl"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.input_url)
-    |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_bytes)
-    |> Jsont.Object.mem "progressEntities" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_entities)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Import_entities_metadata"
+           (fun
+             common entity_filter input_url progress_bytes progress_entities ->
+             {
+               common;
+               entity_filter;
+               input_url;
+               progress_bytes;
+               progress_entities;
+             })
+        |> Jsont.Object.mem "common" (Jsont.option Common_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.common)
+        |> Jsont.Object.mem "entityFilter"
+             (Jsont.option Schemas_projects.Entity_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entity_filter)
+        |> Jsont.Object.mem "inputUrl"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.input_url)
+        |> Jsont.Object.mem "progressBytes" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_bytes)
+        |> Jsont.Object.mem "progressEntities" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_entities)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?common ?entity_filter ?(input_url = "") ?progress_bytes
       ?progress_entities () =
@@ -361,21 +388,23 @@ module Index_operation_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Index_operation_metadata"
-      (fun common index_id progress_entities ->
-        { common; index_id; progress_entities })
-    |> Jsont.Object.mem "common" (Jsont.option Common_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.common)
-    |> Jsont.Object.mem "indexId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.index_id)
-    |> Jsont.Object.mem "progressEntities" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_entities)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Index_operation_metadata"
+           (fun common index_id progress_entities ->
+             { common; index_id; progress_entities })
+        |> Jsont.Object.mem "common" (Jsont.option Common_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.common)
+        |> Jsont.Object.mem "indexId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.index_id)
+        |> Jsont.Object.mem "progressEntities" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_entities)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?common ?(index_id = "") ?progress_entities () =
     { common; index_id; progress_entities }
@@ -404,27 +433,34 @@ module Prepare_step_details_concurrency_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Prepare_step_details_concurrency_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Prepare_step_details_concurrency_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Prepare_step_details = struct
   type t = { concurrency_mode : Prepare_step_details_concurrency_mode.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Prepare_step_details" (fun concurrency_mode ->
-        { concurrency_mode })
-    |> Jsont.Object.mem "concurrencyMode"
-         (Gcloud_runtime.lenient
-            Prepare_step_details_concurrency_mode.CONCURRENCY_MODE_UNSPECIFIED
-            Prepare_step_details_concurrency_mode.jsont)
-         ~dec_absent:
-           Prepare_step_details_concurrency_mode.CONCURRENCY_MODE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Prepare_step_details_concurrency_mode.CONCURRENCY_MODE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.concurrency_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Prepare_step_details" (fun concurrency_mode ->
+             { concurrency_mode })
+        |> Jsont.Object.mem "concurrencyMode"
+             (Gcloud_runtime.lenient
+                Prepare_step_details_concurrency_mode
+                .CONCURRENCY_MODE_UNSPECIFIED
+                Prepare_step_details_concurrency_mode.jsont)
+             ~dec_absent:
+               Prepare_step_details_concurrency_mode
+               .CONCURRENCY_MODE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Prepare_step_details_concurrency_mode
+                 .CONCURRENCY_MODE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.concurrency_mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make
       ?(concurrency_mode =
@@ -455,8 +491,10 @@ module Redirect_writes_step_details_concurrency_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Redirect_writes_step_details_concurrency_mode"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Redirect_writes_step_details_concurrency_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Redirect_writes_step_details = struct
@@ -465,22 +503,24 @@ module Redirect_writes_step_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Redirect_writes_step_details"
-      (fun concurrency_mode -> { concurrency_mode })
-    |> Jsont.Object.mem "concurrencyMode"
-         (Gcloud_runtime.lenient
-            Redirect_writes_step_details_concurrency_mode
-            .CONCURRENCY_MODE_UNSPECIFIED
-            Redirect_writes_step_details_concurrency_mode.jsont)
-         ~dec_absent:
-           Redirect_writes_step_details_concurrency_mode
-           .CONCURRENCY_MODE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Redirect_writes_step_details_concurrency_mode
-             .CONCURRENCY_MODE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.concurrency_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Redirect_writes_step_details"
+           (fun concurrency_mode -> { concurrency_mode })
+        |> Jsont.Object.mem "concurrencyMode"
+             (Gcloud_runtime.lenient
+                Redirect_writes_step_details_concurrency_mode
+                .CONCURRENCY_MODE_UNSPECIFIED
+                Redirect_writes_step_details_concurrency_mode.jsont)
+             ~dec_absent:
+               Redirect_writes_step_details_concurrency_mode
+               .CONCURRENCY_MODE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Redirect_writes_step_details_concurrency_mode
+                 .CONCURRENCY_MODE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.concurrency_mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make
       ?(concurrency_mode =
@@ -526,8 +566,10 @@ module Migration_progress_event_step = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Migration_progress_event_step" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Migration_progress_event_step" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Migration_progress_event = struct
@@ -541,45 +583,49 @@ module Migration_progress_event = struct
     | Redirect_writes_step_details of Redirect_writes_step_details.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Migration_progress_event"
-      (fun prepare_step_details redirect_writes_step_details step ->
-        {
-          step_details =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map
-                  (fun v -> Prepare_step_details v)
-                  prepare_step_details;
-                Stdlib.Option.map
-                  (fun v -> Redirect_writes_step_details v)
-                  redirect_writes_step_details;
-              ];
-          step;
-        })
-    |> Jsont.Object.mem "prepareStepDetails"
-         (Jsont.option Prepare_step_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.step_details with
-           | Stdlib.Option.Some (Prepare_step_details v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "redirectWritesStepDetails"
-         (Jsont.option Redirect_writes_step_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.step_details with
-           | Stdlib.Option.Some (Redirect_writes_step_details v) ->
-               Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "step"
-         (Gcloud_runtime.lenient
-            Migration_progress_event_step.MIGRATION_STEP_UNSPECIFIED
-            Migration_progress_event_step.jsont)
-         ~dec_absent:Migration_progress_event_step.MIGRATION_STEP_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Migration_progress_event_step.MIGRATION_STEP_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.step)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Migration_progress_event"
+           (fun prepare_step_details redirect_writes_step_details step ->
+             {
+               step_details =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map
+                       (fun v -> Prepare_step_details v)
+                       prepare_step_details;
+                     Stdlib.Option.map
+                       (fun v -> Redirect_writes_step_details v)
+                       redirect_writes_step_details;
+                   ];
+               step;
+             })
+        |> Jsont.Object.mem "prepareStepDetails"
+             (Jsont.option Prepare_step_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.step_details with
+               | Stdlib.Option.Some (Prepare_step_details v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "redirectWritesStepDetails"
+             (Jsont.option Redirect_writes_step_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.step_details with
+               | Stdlib.Option.Some (Redirect_writes_step_details v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "step"
+             (Gcloud_runtime.lenient
+                Migration_progress_event_step.MIGRATION_STEP_UNSPECIFIED
+                Migration_progress_event_step.jsont)
+             ~dec_absent:
+               Migration_progress_event_step.MIGRATION_STEP_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Migration_progress_event_step.MIGRATION_STEP_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.step)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?step_details
       ?(step = Migration_progress_event_step.MIGRATION_STEP_UNSPECIFIED) () =
@@ -609,24 +655,28 @@ module Migration_state_event_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Migration_state_event_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Migration_state_event_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Migration_state_event = struct
   type t = { state : Migration_state_event_state.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Migration_state_event" (fun state -> { state })
-    |> Jsont.Object.mem "state"
-         (Gcloud_runtime.lenient
-            Migration_state_event_state.MIGRATION_STATE_UNSPECIFIED
-            Migration_state_event_state.jsont)
-         ~dec_absent:Migration_state_event_state.MIGRATION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Migration_state_event_state.MIGRATION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Migration_state_event" (fun state -> { state })
+        |> Jsont.Object.mem "state"
+             (Gcloud_runtime.lenient
+                Migration_state_event_state.MIGRATION_STATE_UNSPECIFIED
+                Migration_state_event_state.jsont)
+             ~dec_absent:Migration_state_event_state.MIGRATION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Migration_state_event_state.MIGRATION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(state = Migration_state_event_state.MIGRATION_STATE_UNSPECIFIED) ()
       =
@@ -653,8 +703,10 @@ module Common_metadata_v1beta1_operation_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Common_metadata_v1beta1_operation_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Common_metadata_v1beta1_operation_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Common_metadata_v1beta1_state = struct
@@ -692,8 +744,10 @@ module Common_metadata_v1beta1_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Common_metadata_v1beta1_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Common_metadata_v1beta1_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Common_metadata_v1beta1 = struct
@@ -706,40 +760,46 @@ module Common_metadata_v1beta1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Common_metadata_v1beta1"
-      (fun end_time labels operation_type start_time state ->
-        { end_time; labels; operation_type; start_time; state })
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "labels"
-         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Gcloud_runtime.String_map.empty
-         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "operationType"
-         (Gcloud_runtime.lenient
-            Common_metadata_v1beta1_operation_type.OPERATION_TYPE_UNSPECIFIED
-            Common_metadata_v1beta1_operation_type.jsont)
-         ~dec_absent:
-           Common_metadata_v1beta1_operation_type.OPERATION_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Common_metadata_v1beta1_operation_type.OPERATION_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.operation_type)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "state"
-         (Gcloud_runtime.lenient Common_metadata_v1beta1_state.STATE_UNSPECIFIED
-            Common_metadata_v1beta1_state.jsont)
-         ~dec_absent:Common_metadata_v1beta1_state.STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Common_metadata_v1beta1_state.STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Common_metadata_v1beta1"
+           (fun end_time labels operation_type start_time state ->
+             { end_time; labels; operation_type; start_time; state })
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "labels"
+             (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Gcloud_runtime.String_map.empty
+             ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "operationType"
+             (Gcloud_runtime.lenient
+                Common_metadata_v1beta1_operation_type
+                .OPERATION_TYPE_UNSPECIFIED
+                Common_metadata_v1beta1_operation_type.jsont)
+             ~dec_absent:
+               Common_metadata_v1beta1_operation_type.OPERATION_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Common_metadata_v1beta1_operation_type
+                 .OPERATION_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.operation_type)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "state"
+             (Gcloud_runtime.lenient
+                Common_metadata_v1beta1_state.STATE_UNSPECIFIED
+                Common_metadata_v1beta1_state.jsont)
+             ~dec_absent:Common_metadata_v1beta1_state.STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Common_metadata_v1beta1_state.STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_time ?(labels = Gcloud_runtime.String_map.empty)
       ?(operation_type =
@@ -753,19 +813,21 @@ module Entity_filter_v1beta1 = struct
   type t = { kinds : string list; namespace_ids : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Entity_filter_v1beta1" (fun kinds namespace_ids ->
-        { kinds; namespace_ids })
-    |> Jsont.Object.mem "kinds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.kinds)
-    |> Jsont.Object.mem "namespaceIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.namespace_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Entity_filter_v1beta1"
+           (fun kinds namespace_ids -> { kinds; namespace_ids })
+        |> Jsont.Object.mem "kinds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.kinds)
+        |> Jsont.Object.mem "namespaceIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.namespace_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(kinds = []) ?(namespace_ids = []) () = { kinds; namespace_ids }
 end
@@ -774,19 +836,22 @@ module Progress_v1beta1 = struct
   type t = { work_completed : int64; work_estimated : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Progress_v1beta1"
-      (fun work_completed work_estimated -> { work_completed; work_estimated })
-    |> Jsont.Object.mem "workCompleted"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.work_completed)
-    |> Jsont.Object.mem "workEstimated"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.work_estimated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Progress_v1beta1"
+           (fun work_completed work_estimated ->
+             { work_completed; work_estimated })
+        |> Jsont.Object.mem "workCompleted"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.work_completed)
+        |> Jsont.Object.mem "workEstimated"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.work_estimated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(work_completed = 0L) ?(work_estimated = 0L) () =
     { work_completed; work_estimated }
@@ -802,40 +867,45 @@ module Export_entities_metadata_v1beta1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Export_entities_metadata_v1beta1"
-      (fun
-        common
-        entity_filter
-        output_url_prefix
-        progress_bytes
-        progress_entities
-      ->
-        {
-          common;
-          entity_filter;
-          output_url_prefix;
-          progress_bytes;
-          progress_entities;
-        })
-    |> Jsont.Object.mem "common" (Jsont.option Common_metadata_v1beta1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.common)
-    |> Jsont.Object.mem "entityFilter"
-         (Jsont.option Entity_filter_v1beta1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity_filter)
-    |> Jsont.Object.mem "outputUrlPrefix"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.output_url_prefix)
-    |> Jsont.Object.mem "progressBytes" (Jsont.option Progress_v1beta1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_bytes)
-    |> Jsont.Object.mem "progressEntities" (Jsont.option Progress_v1beta1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_entities)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Export_entities_metadata_v1beta1"
+           (fun
+             common
+             entity_filter
+             output_url_prefix
+             progress_bytes
+             progress_entities
+           ->
+             {
+               common;
+               entity_filter;
+               output_url_prefix;
+               progress_bytes;
+               progress_entities;
+             })
+        |> Jsont.Object.mem "common"
+             (Jsont.option Common_metadata_v1beta1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.common)
+        |> Jsont.Object.mem "entityFilter"
+             (Jsont.option Entity_filter_v1beta1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entity_filter)
+        |> Jsont.Object.mem "outputUrlPrefix"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.output_url_prefix)
+        |> Jsont.Object.mem "progressBytes"
+             (Jsont.option Progress_v1beta1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_bytes)
+        |> Jsont.Object.mem "progressEntities"
+             (Jsont.option Progress_v1beta1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_entities)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?common ?entity_filter ?(output_url_prefix = "") ?progress_bytes
       ?progress_entities () =
@@ -852,14 +922,16 @@ module Export_entities_response_v1beta1 = struct
   type t = { output_url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Export_entities_response_v1beta1" (fun output_url ->
-        { output_url })
-    |> Jsont.Object.mem "outputUrl"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.output_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Export_entities_response_v1beta1"
+           (fun output_url -> { output_url })
+        |> Jsont.Object.mem "outputUrl"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.output_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(output_url = "") () = { output_url }
 end
@@ -874,28 +946,40 @@ module Import_entities_metadata_v1beta1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Import_entities_metadata_v1beta1"
-      (fun common entity_filter input_url progress_bytes progress_entities ->
-        { common; entity_filter; input_url; progress_bytes; progress_entities })
-    |> Jsont.Object.mem "common" (Jsont.option Common_metadata_v1beta1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.common)
-    |> Jsont.Object.mem "entityFilter"
-         (Jsont.option Entity_filter_v1beta1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity_filter)
-    |> Jsont.Object.mem "inputUrl"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.input_url)
-    |> Jsont.Object.mem "progressBytes" (Jsont.option Progress_v1beta1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_bytes)
-    |> Jsont.Object.mem "progressEntities" (Jsont.option Progress_v1beta1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress_entities)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Import_entities_metadata_v1beta1"
+           (fun
+             common entity_filter input_url progress_bytes progress_entities ->
+             {
+               common;
+               entity_filter;
+               input_url;
+               progress_bytes;
+               progress_entities;
+             })
+        |> Jsont.Object.mem "common"
+             (Jsont.option Common_metadata_v1beta1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.common)
+        |> Jsont.Object.mem "entityFilter"
+             (Jsont.option Entity_filter_v1beta1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entity_filter)
+        |> Jsont.Object.mem "inputUrl"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.input_url)
+        |> Jsont.Object.mem "progressBytes"
+             (Jsont.option Progress_v1beta1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_bytes)
+        |> Jsont.Object.mem "progressEntities"
+             (Jsont.option Progress_v1beta1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress_entities)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?common ?entity_filter ?(input_url = "") ?progress_bytes
       ?progress_entities () =

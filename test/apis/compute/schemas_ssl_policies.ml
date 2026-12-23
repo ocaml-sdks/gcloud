@@ -25,8 +25,10 @@ module Audit_log_config_log_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Audit_log_config_log_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Audit_log_config_log_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Audit_log_config = struct
@@ -36,16 +38,19 @@ module Audit_log_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_log_config" (fun exempted_members log_type ->
-        { exempted_members; log_type })
-    |> Jsont.Object.mem "exemptedMembers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exempted_members)
-    |> Jsont.Object.mem "logType" (Jsont.option Audit_log_config_log_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audit_log_config"
+           (fun exempted_members log_type -> { exempted_members; log_type })
+        |> Jsont.Object.mem "exemptedMembers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exempted_members)
+        |> Jsont.Object.mem "logType"
+             (Jsont.option Audit_log_config_log_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?exempted_members ?log_type () = { exempted_members; log_type }
 end
@@ -57,16 +62,18 @@ module Audit_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_config" (fun audit_log_configs service ->
-        { audit_log_configs; service })
-    |> Jsont.Object.mem "auditLogConfigs"
-         (Jsont.option (Jsont.list Audit_log_config.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audit_log_configs)
-    |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audit_config" (fun audit_log_configs service ->
+             { audit_log_configs; service })
+        |> Jsont.Object.mem "auditLogConfigs"
+             (Jsont.option (Jsont.list Audit_log_config.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audit_log_configs)
+        |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?audit_log_configs ?service () = { audit_log_configs; service }
 end
@@ -79,19 +86,22 @@ module Binding = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Binding" (fun condition members role ->
-        { condition; members; role })
-    |> Jsont.Object.mem "condition" (Jsont.option Schemas_a5a8949a.Expr.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "members"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.members)
-    |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Binding" (fun condition members role ->
+             { condition; members; role })
+        |> Jsont.Object.mem "condition"
+             (Jsont.option Schemas_a5a8949a.Expr.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.mem "members"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.members)
+        |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?condition ?members ?role () = { condition; members; role }
 end
@@ -105,23 +115,26 @@ module Policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Policy" (fun audit_configs bindings etag version ->
-        { audit_configs; bindings; etag; version })
-    |> Jsont.Object.mem "auditConfigs"
-         (Jsont.option (Jsont.list Audit_config.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audit_configs)
-    |> Jsont.Object.mem "bindings"
-         (Jsont.option (Jsont.list Binding.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bindings)
-    |> Jsont.Object.mem "etag" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Policy"
+           (fun audit_configs bindings etag version ->
+             { audit_configs; bindings; etag; version })
+        |> Jsont.Object.mem "auditConfigs"
+             (Jsont.option (Jsont.list Audit_config.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audit_configs)
+        |> Jsont.Object.mem "bindings"
+             (Jsont.option (Jsont.list Binding.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bindings)
+        |> Jsont.Object.mem "etag" (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?audit_configs ?bindings ?etag ?version () =
     { audit_configs; bindings; etag; version }

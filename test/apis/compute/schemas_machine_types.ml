@@ -6,16 +6,18 @@ module Bundled_local_ssds = struct
   type t = { default_interface : string option; partition_count : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bundled_local_ssds"
-      (fun default_interface partition_count ->
-        { default_interface; partition_count })
-    |> Jsont.Object.mem "defaultInterface" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_interface)
-    |> Jsont.Object.mem "partitionCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.partition_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bundled_local_ssds"
+           (fun default_interface partition_count ->
+             { default_interface; partition_count })
+        |> Jsont.Object.mem "defaultInterface" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_interface)
+        |> Jsont.Object.mem "partitionCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.partition_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_interface ?partition_count () =
     { default_interface; partition_count }
@@ -28,16 +30,18 @@ module Machine_type_accelerators_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Machine_type_accelerators_item"
-      (fun guest_accelerator_count guest_accelerator_type ->
-        { guest_accelerator_count; guest_accelerator_type })
-    |> Jsont.Object.mem "guestAcceleratorCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.guest_accelerator_count)
-    |> Jsont.Object.mem "guestAcceleratorType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.guest_accelerator_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Machine_type_accelerators_item"
+           (fun guest_accelerator_count guest_accelerator_type ->
+             { guest_accelerator_count; guest_accelerator_type })
+        |> Jsont.Object.mem "guestAcceleratorCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.guest_accelerator_count)
+        |> Jsont.Object.mem "guestAcceleratorType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.guest_accelerator_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?guest_accelerator_count ?guest_accelerator_type () =
     { guest_accelerator_count; guest_accelerator_type }
@@ -59,8 +63,10 @@ module Machine_type_architecture = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Machine_type_architecture" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Machine_type_architecture" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Machine_type = struct
@@ -85,102 +91,104 @@ module Machine_type = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Machine_type"
-      (fun
-        accelerators
-        architecture
-        bundled_local_ssds
-        creation_timestamp
-        deprecated
-        description
-        guest_cpus
-        id
-        image_space_gb
-        is_shared_cpu
-        kind
-        maximum_persistent_disks
-        maximum_persistent_disks_size_gb
-        memory_mb
-        name
-        self_link
-        zone
-      ->
-        {
-          accelerators;
-          architecture;
-          bundled_local_ssds;
-          creation_timestamp;
-          deprecated;
-          description;
-          guest_cpus;
-          id;
-          image_space_gb;
-          is_shared_cpu;
-          kind;
-          maximum_persistent_disks;
-          maximum_persistent_disks_size_gb;
-          memory_mb;
-          name;
-          self_link;
-          zone;
-        })
-    |> Jsont.Object.mem "accelerators"
-         (Jsont.option (Jsont.list Machine_type_accelerators_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accelerators)
-    |> Jsont.Object.mem "architecture"
-         (Jsont.option Machine_type_architecture.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.architecture)
-    |> Jsont.Object.mem "bundledLocalSsds"
-         (Jsont.option Bundled_local_ssds.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bundled_local_ssds)
-    |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_timestamp)
-    |> Jsont.Object.mem "deprecated"
-         (Jsont.option Schemas_7b7e86db.Deprecation_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deprecated)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "guestCpus" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.guest_cpus)
-    |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "imageSpaceGb" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image_space_gb)
-    |> Jsont.Object.mem "isSharedCpu" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_shared_cpu)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "maximumPersistentDisks" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maximum_persistent_disks)
-    |> Jsont.Object.mem "maximumPersistentDisksSizeGb"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maximum_persistent_disks_size_gb)
-    |> Jsont.Object.mem "memoryMb" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.memory_mb)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Machine_type"
+           (fun
+             accelerators
+             architecture
+             bundled_local_ssds
+             creation_timestamp
+             deprecated
+             description
+             guest_cpus
+             id
+             image_space_gb
+             is_shared_cpu
+             kind
+             maximum_persistent_disks
+             maximum_persistent_disks_size_gb
+             memory_mb
+             name
+             self_link
+             zone
+           ->
+             {
+               accelerators;
+               architecture;
+               bundled_local_ssds;
+               creation_timestamp;
+               deprecated;
+               description;
+               guest_cpus;
+               id;
+               image_space_gb;
+               is_shared_cpu;
+               kind;
+               maximum_persistent_disks;
+               maximum_persistent_disks_size_gb;
+               memory_mb;
+               name;
+               self_link;
+               zone;
+             })
+        |> Jsont.Object.mem "accelerators"
+             (Jsont.option (Jsont.list Machine_type_accelerators_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accelerators)
+        |> Jsont.Object.mem "architecture"
+             (Jsont.option Machine_type_architecture.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.architecture)
+        |> Jsont.Object.mem "bundledLocalSsds"
+             (Jsont.option Bundled_local_ssds.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bundled_local_ssds)
+        |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_timestamp)
+        |> Jsont.Object.mem "deprecated"
+             (Jsont.option Schemas_7b7e86db.Deprecation_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deprecated)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "guestCpus" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.guest_cpus)
+        |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "imageSpaceGb" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_space_gb)
+        |> Jsont.Object.mem "isSharedCpu" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_shared_cpu)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "maximumPersistentDisks" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maximum_persistent_disks)
+        |> Jsont.Object.mem "maximumPersistentDisksSizeGb"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maximum_persistent_disks_size_gb)
+        |> Jsont.Object.mem "memoryMb" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.memory_mb)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?accelerators ?architecture ?bundled_local_ssds ?creation_timestamp
       ?deprecated ?description ?guest_cpus ?id ?image_space_gb ?is_shared_cpu
@@ -311,23 +319,27 @@ module Machine_types_scoped_list_warning_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Machine_types_scoped_list_warning_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Machine_types_scoped_list_warning_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Machine_types_scoped_list_warning_data_item = struct
   type t = { key : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Machine_types_scoped_list_warning_data_item"
-      (fun key value -> { key; value })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Machine_types_scoped_list_warning_data_item"
+           (fun key value -> { key; value })
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?key ?value () = { key; value }
 end
@@ -340,21 +352,23 @@ module Machine_types_scoped_list_warning = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Machine_types_scoped_list_warning"
-      (fun code data message -> { code; data; message })
-    |> Jsont.Object.mem "code"
-         (Jsont.option Machine_types_scoped_list_warning_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "data"
-         (Jsont.option
-            (Jsont.list Machine_types_scoped_list_warning_data_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Machine_types_scoped_list_warning"
+           (fun code data message -> { code; data; message })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Machine_types_scoped_list_warning_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "data"
+             (Jsont.option
+                (Jsont.list Machine_types_scoped_list_warning_data_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?data ?message () = { code; data; message }
 end
@@ -366,17 +380,19 @@ module Machine_types_scoped_list = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Machine_types_scoped_list"
-      (fun machine_types warning -> { machine_types; warning })
-    |> Jsont.Object.mem "machineTypes"
-         (Jsont.option (Jsont.list Machine_type.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.machine_types)
-    |> Jsont.Object.mem "warning"
-         (Jsont.option Machine_types_scoped_list_warning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warning)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Machine_types_scoped_list"
+           (fun machine_types warning -> { machine_types; warning })
+        |> Jsont.Object.mem "machineTypes"
+             (Jsont.option (Jsont.list Machine_type.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.machine_types)
+        |> Jsont.Object.mem "warning"
+             (Jsont.option Machine_types_scoped_list_warning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warning)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?machine_types ?warning () = { machine_types; warning }
 end
@@ -485,23 +501,27 @@ module Machine_type_aggregated_list_warning_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Machine_type_aggregated_list_warning_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Machine_type_aggregated_list_warning_code"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Machine_type_aggregated_list_warning_data_item = struct
   type t = { key : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Machine_type_aggregated_list_warning_data_item"
-      (fun key value -> { key; value })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Machine_type_aggregated_list_warning_data_item"
+           (fun key value -> { key; value })
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?key ?value () = { key; value }
 end
@@ -514,21 +534,23 @@ module Machine_type_aggregated_list_warning = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Machine_type_aggregated_list_warning"
-      (fun code data message -> { code; data; message })
-    |> Jsont.Object.mem "code"
-         (Jsont.option Machine_type_aggregated_list_warning_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "data"
-         (Jsont.option
-            (Jsont.list Machine_type_aggregated_list_warning_data_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Machine_type_aggregated_list_warning"
+           (fun code data message -> { code; data; message })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Machine_type_aggregated_list_warning_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "data"
+             (Jsont.option
+                (Jsont.list Machine_type_aggregated_list_warning_data_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?data ?message () = { code; data; message }
 end
@@ -545,35 +567,45 @@ module Machine_type_aggregated_list = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Machine_type_aggregated_list"
-      (fun id items kind next_page_token self_link unreachables warning ->
-        { id; items; kind; next_page_token; self_link; unreachables; warning })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "items"
-         (Jsont.option
-            (Jsont.Object.as_string_map Machine_types_scoped_list.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "unreachables"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unreachables)
-    |> Jsont.Object.mem "warning"
-         (Jsont.option Machine_type_aggregated_list_warning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warning)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Machine_type_aggregated_list"
+           (fun id items kind next_page_token self_link unreachables warning ->
+             {
+               id;
+               items;
+               kind;
+               next_page_token;
+               self_link;
+               unreachables;
+               warning;
+             })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "items"
+             (Jsont.option
+                (Jsont.Object.as_string_map Machine_types_scoped_list.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "unreachables"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unreachables)
+        |> Jsont.Object.mem "warning"
+             (Jsont.option Machine_type_aggregated_list_warning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warning)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?items ?kind ?next_page_token ?self_link ?unreachables ?warning
       () =

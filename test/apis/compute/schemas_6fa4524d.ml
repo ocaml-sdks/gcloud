@@ -25,8 +25,10 @@ module Bulk_insert_operation_status_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bulk_insert_operation_status_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Bulk_insert_operation_status_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Bulk_insert_operation_status = struct
@@ -39,38 +41,40 @@ module Bulk_insert_operation_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_insert_operation_status"
-      (fun
-        created_vm_count
-        deleted_vm_count
-        failed_to_create_vm_count
-        status
-        target_vm_count
-      ->
-        {
-          created_vm_count;
-          deleted_vm_count;
-          failed_to_create_vm_count;
-          status;
-          target_vm_count;
-        })
-    |> Jsont.Object.mem "createdVmCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_vm_count)
-    |> Jsont.Object.mem "deletedVmCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_vm_count)
-    |> Jsont.Object.mem "failedToCreateVmCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failed_to_create_vm_count)
-    |> Jsont.Object.mem "status"
-         (Jsont.option Bulk_insert_operation_status_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "targetVmCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_vm_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_insert_operation_status"
+           (fun
+             created_vm_count
+             deleted_vm_count
+             failed_to_create_vm_count
+             status
+             target_vm_count
+           ->
+             {
+               created_vm_count;
+               deleted_vm_count;
+               failed_to_create_vm_count;
+               status;
+               target_vm_count;
+             })
+        |> Jsont.Object.mem "createdVmCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_vm_count)
+        |> Jsont.Object.mem "deletedVmCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted_vm_count)
+        |> Jsont.Object.mem "failedToCreateVmCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failed_to_create_vm_count)
+        |> Jsont.Object.mem "status"
+             (Jsont.option Bulk_insert_operation_status_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "targetVmCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_vm_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_vm_count ?deleted_vm_count ?failed_to_create_vm_count
       ?status ?target_vm_count () =
@@ -91,19 +95,21 @@ module Error_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Error_info" (fun domain metadatas reason ->
-        { domain; metadatas; reason })
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "metadatas"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadatas)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Error_info" (fun domain metadatas reason ->
+             { domain; metadatas; reason })
+        |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "metadatas"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadatas)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?domain ?metadatas ?reason () = { domain; metadatas; reason }
 end
@@ -136,9 +142,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Get_health_operation_metadata_health_info_availability_slo_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Get_health_operation_metadata_health_info_availability_slo_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_health_operation_metadata_health_info_health_status = struct
@@ -161,8 +170,11 @@ module Get_health_operation_metadata_health_info_health_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_health_operation_metadata_health_info_health_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Get_health_operation_metadata_health_info_health_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_health_operation_metadata_health_info_repair_category = struct
@@ -197,8 +209,11 @@ module Get_health_operation_metadata_health_info_repair_category = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_health_operation_metadata_health_info_repair_category"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Get_health_operation_metadata_health_info_repair_category"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_health_operation_metadata_health_info_unhealthy_reason = struct
@@ -226,8 +241,11 @@ module Get_health_operation_metadata_health_info_unhealthy_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_health_operation_metadata_health_info_unhealthy_reason"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Get_health_operation_metadata_health_info_unhealthy_reason"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_health_operation_metadata_health_info = struct
@@ -244,47 +262,49 @@ module Get_health_operation_metadata_health_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_health_operation_metadata_health_info"
-      (fun
-        availability_slo_status
-        health_status
-        repair_category
-        unhealthy_reason
-        update_time
-      ->
-        {
-          availability_slo_status;
-          health_status;
-          repair_category;
-          unhealthy_reason;
-          update_time;
-        })
-    |> Jsont.Object.mem "availabilitySloStatus"
-         (Jsont.option
-            Get_health_operation_metadata_health_info_availability_slo_status
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.availability_slo_status)
-    |> Jsont.Object.mem "healthStatus"
-         (Jsont.option
-            Get_health_operation_metadata_health_info_health_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_status)
-    |> Jsont.Object.mem "repairCategory"
-         (Jsont.option
-            Get_health_operation_metadata_health_info_repair_category.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repair_category)
-    |> Jsont.Object.mem "unhealthyReason"
-         (Jsont.option
-            Get_health_operation_metadata_health_info_unhealthy_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unhealthy_reason)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_health_operation_metadata_health_info"
+           (fun
+             availability_slo_status
+             health_status
+             repair_category
+             unhealthy_reason
+             update_time
+           ->
+             {
+               availability_slo_status;
+               health_status;
+               repair_category;
+               unhealthy_reason;
+               update_time;
+             })
+        |> Jsont.Object.mem "availabilitySloStatus"
+             (Jsont.option
+                Get_health_operation_metadata_health_info_availability_slo_status
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.availability_slo_status)
+        |> Jsont.Object.mem "healthStatus"
+             (Jsont.option
+                Get_health_operation_metadata_health_info_health_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_status)
+        |> Jsont.Object.mem "repairCategory"
+             (Jsont.option
+                Get_health_operation_metadata_health_info_repair_category.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repair_category)
+        |> Jsont.Object.mem "unhealthyReason"
+             (Jsont.option
+                Get_health_operation_metadata_health_info_unhealthy_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unhealthy_reason)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?availability_slo_status ?health_status ?repair_category
       ?unhealthy_reason ?update_time () =
@@ -301,13 +321,15 @@ module Get_health_operation_metadata = struct
   type t = { health_info : Get_health_operation_metadata_health_info.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_health_operation_metadata" (fun health_info ->
-        { health_info })
-    |> Jsont.Object.mem "healthInfo"
-         (Jsont.option Get_health_operation_metadata_health_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_info)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_health_operation_metadata"
+           (fun health_info -> { health_info })
+        |> Jsont.Object.mem "healthInfo"
+             (Jsont.option Get_health_operation_metadata_health_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_info)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?health_info () = { health_info }
 end
@@ -319,18 +341,20 @@ module Get_version_operation_metadata_sbom_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_version_operation_metadata_sbom_info"
-      (fun current_component_versions target_component_versions ->
-        { current_component_versions; target_component_versions })
-    |> Jsont.Object.mem "currentComponentVersions"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_component_versions)
-    |> Jsont.Object.mem "targetComponentVersions"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_component_versions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_version_operation_metadata_sbom_info"
+           (fun current_component_versions target_component_versions ->
+             { current_component_versions; target_component_versions })
+        |> Jsont.Object.mem "currentComponentVersions"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current_component_versions)
+        |> Jsont.Object.mem "targetComponentVersions"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_component_versions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?current_component_versions ?target_component_versions () =
     { current_component_versions; target_component_versions }
@@ -342,13 +366,15 @@ module Get_version_operation_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_version_operation_metadata"
-      (fun inline_sbom_info -> { inline_sbom_info })
-    |> Jsont.Object.mem "inlineSbomInfo"
-         (Jsont.option Get_version_operation_metadata_sbom_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inline_sbom_info)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_version_operation_metadata"
+           (fun inline_sbom_info -> { inline_sbom_info })
+        |> Jsont.Object.mem "inlineSbomInfo"
+             (Jsont.option Get_version_operation_metadata_sbom_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inline_sbom_info)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?inline_sbom_info () = { inline_sbom_info }
 end
@@ -357,15 +383,17 @@ module Help_link = struct
   type t = { description : string option; url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Help_link" (fun description url ->
-        { description; url })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Help_link" (fun description url ->
+             { description; url })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?url () = { description; url }
 end
@@ -374,12 +402,14 @@ module Help = struct
   type t = { links : Help_link.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Help" (fun links -> { links })
-    |> Jsont.Object.mem "links"
-         (Jsont.option (Jsont.list Help_link.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.links)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Help" (fun links -> { links })
+        |> Jsont.Object.mem "links"
+             (Jsont.option (Jsont.list Help_link.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.links)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?links () = { links }
 end
@@ -391,14 +421,16 @@ module Instances_bulk_insert_operation_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Instances_bulk_insert_operation_metadata"
-      (fun per_location_status -> { per_location_status })
-    |> Jsont.Object.mem "perLocationStatus"
-         (Jsont.option
-            (Jsont.Object.as_string_map Bulk_insert_operation_status.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.per_location_status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Instances_bulk_insert_operation_metadata"
+           (fun per_location_status -> { per_location_status })
+        |> Jsont.Object.mem "perLocationStatus"
+             (Jsont.option
+                (Jsont.Object.as_string_map Bulk_insert_operation_status.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.per_location_status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?per_location_status () = { per_location_status }
 end
@@ -407,15 +439,17 @@ module Localized_message = struct
   type t = { locale : string option; message : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Localized_message" (fun locale message ->
-        { locale; message })
-    |> Jsont.Object.mem "locale" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.locale)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Localized_message" (fun locale message ->
+             { locale; message })
+        |> Jsont.Object.mem "locale" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.locale)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?locale ?message () = { locale; message }
 end
@@ -434,8 +468,10 @@ module Quota_exceeded_info_rollout_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Quota_exceeded_info_rollout_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Quota_exceeded_info_rollout_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Quota_exceeded_info = struct
@@ -449,38 +485,46 @@ module Quota_exceeded_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quota_exceeded_info"
-      (fun
-        dimensions future_limit limit limit_name metric_name rollout_status ->
-        {
-          dimensions;
-          future_limit;
-          limit;
-          limit_name;
-          metric_name;
-          rollout_status;
-        })
-    |> Jsont.Object.mem "dimensions"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dimensions)
-    |> Jsont.Object.mem "futureLimit" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.future_limit)
-    |> Jsont.Object.mem "limit" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "limitName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limit_name)
-    |> Jsont.Object.mem "metricName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metric_name)
-    |> Jsont.Object.mem "rolloutStatus"
-         (Jsont.option Quota_exceeded_info_rollout_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rollout_status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Quota_exceeded_info"
+           (fun
+             dimensions
+             future_limit
+             limit
+             limit_name
+             metric_name
+             rollout_status
+           ->
+             {
+               dimensions;
+               future_limit;
+               limit;
+               limit_name;
+               metric_name;
+               rollout_status;
+             })
+        |> Jsont.Object.mem "dimensions"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dimensions)
+        |> Jsont.Object.mem "futureLimit" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.future_limit)
+        |> Jsont.Object.mem "limit" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "limitName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limit_name)
+        |> Jsont.Object.mem "metricName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metric_name)
+        |> Jsont.Object.mem "rolloutStatus"
+             (Jsont.option Quota_exceeded_info_rollout_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rollout_status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dimensions ?future_limit ?limit ?limit_name ?metric_name
       ?rollout_status () =
@@ -496,23 +540,25 @@ module Operation_error_errors_item_error_details_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Operation_error_errors_item_error_details_item"
-      (fun error_info help localized_message quota_info ->
-        { error_info; help; localized_message; quota_info })
-    |> Jsont.Object.mem "errorInfo" (Jsont.option Error_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_info)
-    |> Jsont.Object.mem "help" (Jsont.option Help.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.help)
-    |> Jsont.Object.mem "localizedMessage"
-         (Jsont.option Localized_message.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.localized_message)
-    |> Jsont.Object.mem "quotaInfo" (Jsont.option Quota_exceeded_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quota_info)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Operation_error_errors_item_error_details_item"
+           (fun error_info help localized_message quota_info ->
+             { error_info; help; localized_message; quota_info })
+        |> Jsont.Object.mem "errorInfo" (Jsont.option Error_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_info)
+        |> Jsont.Object.mem "help" (Jsont.option Help.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.help)
+        |> Jsont.Object.mem "localizedMessage"
+             (Jsont.option Localized_message.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.localized_message)
+        |> Jsont.Object.mem "quotaInfo" (Jsont.option Quota_exceeded_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quota_info)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error_info ?help ?localized_message ?quota_info () =
     { error_info; help; localized_message; quota_info }
@@ -528,24 +574,26 @@ module Operation_error_errors_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Operation_error_errors_item"
-      (fun code error_details location message ->
-        { code; error_details; location; message })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "errorDetails"
-         (Jsont.option
-            (Jsont.list Operation_error_errors_item_error_details_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_details)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Operation_error_errors_item"
+           (fun code error_details location message ->
+             { code; error_details; location; message })
+        |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "errorDetails"
+             (Jsont.option
+                (Jsont.list Operation_error_errors_item_error_details_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_details)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?error_details ?location ?message () =
     { code; error_details; location; message }
@@ -555,12 +603,14 @@ module Operation_error = struct
   type t = { errors : Operation_error_errors_item.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Operation_error" (fun errors -> { errors })
-    |> Jsont.Object.mem "errors"
-         (Jsont.option (Jsont.list Operation_error_errors_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Operation_error" (fun errors -> { errors })
+        |> Jsont.Object.mem "errors"
+             (Jsont.option (Jsont.list Operation_error_errors_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?errors () = { errors }
 end
@@ -573,19 +623,21 @@ module Status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Status" (fun code details message ->
-        { code; details; message })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "details"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.details)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Status" (fun code details message ->
+             { code; details; message })
+        |> Jsont.Object.mem "code" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "details"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.details)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?details ?message () = { code; details; message }
 end
@@ -621,10 +673,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Set_common_instance_metadata_operation_metadata_per_location_operation_info_state"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Set_common_instance_metadata_operation_metadata_per_location_operation_info_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -639,20 +693,22 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Set_common_instance_metadata_operation_metadata_per_location_operation_info"
-      (fun error state -> { error; state })
-    |> Jsont.Object.mem "error" (Jsont.option Status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "state"
-         (Jsont.option
-            Set_common_instance_metadata_operation_metadata_per_location_operation_info_state
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Set_common_instance_metadata_operation_metadata_per_location_operation_info"
+           (fun error state -> { error; state })
+        |> Jsont.Object.mem "error" (Jsont.option Status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "state"
+             (Jsont.option
+                Set_common_instance_metadata_operation_metadata_per_location_operation_info_state
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error ?state () = { error; state }
 end
@@ -668,20 +724,23 @@ module Set_common_instance_metadata_operation_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_common_instance_metadata_operation_metadata"
-      (fun client_operation_id per_location_operations ->
-        { client_operation_id; per_location_operations })
-    |> Jsont.Object.mem "clientOperationId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_operation_id)
-    |> Jsont.Object.mem "perLocationOperations"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Set_common_instance_metadata_operation_metadata_per_location_operation_info
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.per_location_operations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Set_common_instance_metadata_operation_metadata"
+           (fun client_operation_id per_location_operations ->
+             { client_operation_id; per_location_operations })
+        |> Jsont.Object.mem "clientOperationId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_operation_id)
+        |> Jsont.Object.mem "perLocationOperations"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Set_common_instance_metadata_operation_metadata_per_location_operation_info
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.per_location_operations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_operation_id ?per_location_operations () =
     { client_operation_id; per_location_operations }
@@ -703,8 +762,10 @@ module Operation_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Operation_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Operation_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Operation_warnings_item_code = struct
@@ -811,23 +872,27 @@ module Operation_warnings_item_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Operation_warnings_item_code" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Operation_warnings_item_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Operation_warnings_item_data_item = struct
   type t = { key : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Operation_warnings_item_data_item" (fun key value ->
-        { key; value })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Operation_warnings_item_data_item"
+           (fun key value -> { key; value })
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?key ?value () = { key; value }
 end
@@ -840,19 +905,22 @@ module Operation_warnings_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Operation_warnings_item" (fun code data message ->
-        { code; data; message })
-    |> Jsont.Object.mem "code" (Jsont.option Operation_warnings_item_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "data"
-         (Jsont.option (Jsont.list Operation_warnings_item_data_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Operation_warnings_item"
+           (fun code data message -> { code; data; message })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Operation_warnings_item_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "data"
+             (Jsont.option (Jsont.list Operation_warnings_item_data_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?data ?message () = { code; data; message }
 end
@@ -892,157 +960,161 @@ module Operation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Operation"
-      (fun
-        client_operation_id
-        creation_timestamp
-        description
-        end_time
-        error
-        get_health_operation_metadata
-        get_version_operation_metadata
-        http_error_message
-        http_error_status_code
-        id
-        insert_time
-        instances_bulk_insert_operation_metadata
-        kind
-        name
-        operation_group_id
-        operation_type
-        progress
-        region
-        self_link
-        set_common_instance_metadata_operation_metadata
-        start_time
-        status
-        status_message
-        target_id
-        target_link
-        user
-        warnings
-        zone
-      ->
-        {
-          client_operation_id;
-          creation_timestamp;
-          description;
-          end_time;
-          error;
-          get_health_operation_metadata;
-          get_version_operation_metadata;
-          http_error_message;
-          http_error_status_code;
-          id;
-          insert_time;
-          instances_bulk_insert_operation_metadata;
-          kind;
-          name;
-          operation_group_id;
-          operation_type;
-          progress;
-          region;
-          self_link;
-          set_common_instance_metadata_operation_metadata;
-          start_time;
-          status;
-          status_message;
-          target_id;
-          target_link;
-          user;
-          warnings;
-          zone;
-        })
-    |> Jsont.Object.mem "clientOperationId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_operation_id)
-    |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_timestamp)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "error" (Jsont.option Operation_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "getHealthOperationMetadata"
-         (Jsont.option Get_health_operation_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.get_health_operation_metadata)
-    |> Jsont.Object.mem "getVersionOperationMetadata"
-         (Jsont.option Get_version_operation_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.get_version_operation_metadata)
-    |> Jsont.Object.mem "httpErrorMessage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_error_message)
-    |> Jsont.Object.mem "httpErrorStatusCode" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_error_status_code)
-    |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "insertTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.insert_time)
-    |> Jsont.Object.mem "instancesBulkInsertOperationMetadata"
-         (Jsont.option Instances_bulk_insert_operation_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instances_bulk_insert_operation_metadata)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "operationGroupId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.operation_group_id)
-    |> Jsont.Object.mem "operationType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.operation_type)
-    |> Jsont.Object.mem "progress" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress)
-    |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "setCommonInstanceMetadataOperationMetadata"
-         (Jsont.option Set_common_instance_metadata_operation_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.set_common_instance_metadata_operation_metadata)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "status" (Jsont.option Operation_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "statusMessage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_message)
-    |> Jsont.Object.mem "targetId" (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_id)
-    |> Jsont.Object.mem "targetLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_link)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "warnings"
-         (Jsont.option (Jsont.list Operation_warnings_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warnings)
-    |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Operation"
+           (fun
+             client_operation_id
+             creation_timestamp
+             description
+             end_time
+             error
+             get_health_operation_metadata
+             get_version_operation_metadata
+             http_error_message
+             http_error_status_code
+             id
+             insert_time
+             instances_bulk_insert_operation_metadata
+             kind
+             name
+             operation_group_id
+             operation_type
+             progress
+             region
+             self_link
+             set_common_instance_metadata_operation_metadata
+             start_time
+             status
+             status_message
+             target_id
+             target_link
+             user
+             warnings
+             zone
+           ->
+             {
+               client_operation_id;
+               creation_timestamp;
+               description;
+               end_time;
+               error;
+               get_health_operation_metadata;
+               get_version_operation_metadata;
+               http_error_message;
+               http_error_status_code;
+               id;
+               insert_time;
+               instances_bulk_insert_operation_metadata;
+               kind;
+               name;
+               operation_group_id;
+               operation_type;
+               progress;
+               region;
+               self_link;
+               set_common_instance_metadata_operation_metadata;
+               start_time;
+               status;
+               status_message;
+               target_id;
+               target_link;
+               user;
+               warnings;
+               zone;
+             })
+        |> Jsont.Object.mem "clientOperationId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_operation_id)
+        |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_timestamp)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "error" (Jsont.option Operation_error.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "getHealthOperationMetadata"
+             (Jsont.option Get_health_operation_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.get_health_operation_metadata)
+        |> Jsont.Object.mem "getVersionOperationMetadata"
+             (Jsont.option Get_version_operation_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.get_version_operation_metadata)
+        |> Jsont.Object.mem "httpErrorMessage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_error_message)
+        |> Jsont.Object.mem "httpErrorStatusCode" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_error_status_code)
+        |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "insertTime" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.insert_time)
+        |> Jsont.Object.mem "instancesBulkInsertOperationMetadata"
+             (Jsont.option Instances_bulk_insert_operation_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instances_bulk_insert_operation_metadata)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "operationGroupId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.operation_group_id)
+        |> Jsont.Object.mem "operationType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.operation_type)
+        |> Jsont.Object.mem "progress" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress)
+        |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "setCommonInstanceMetadataOperationMetadata"
+             (Jsont.option Set_common_instance_metadata_operation_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               r.set_common_instance_metadata_operation_metadata)
+        |> Jsont.Object.mem "startTime" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "status" (Jsont.option Operation_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "statusMessage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status_message)
+        |> Jsont.Object.mem "targetId"
+             (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_id)
+        |> Jsont.Object.mem "targetLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_link)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "warnings"
+             (Jsont.option (Jsont.list Operation_warnings_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warnings)
+        |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_operation_id ?creation_timestamp ?description ?end_time
       ?error ?get_health_operation_metadata ?get_version_operation_metadata

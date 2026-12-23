@@ -6,15 +6,17 @@ module Metadata_items_item = struct
   type t = { key : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Metadata_items_item" (fun key value ->
-        { key; value })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Metadata_items_item" (fun key value ->
+             { key; value })
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?key ?value () = { key; value }
 end
@@ -27,19 +29,21 @@ module Metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Metadata" (fun fingerprint items kind ->
-        { fingerprint; items; kind })
-    |> Jsont.Object.mem "fingerprint" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fingerprint)
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Metadata_items_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Metadata" (fun fingerprint items kind ->
+             { fingerprint; items; kind })
+        |> Jsont.Object.mem "fingerprint" (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fingerprint)
+        |> Jsont.Object.mem "items"
+             (Jsont.option (Jsont.list Metadata_items_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fingerprint ?items ?kind () = { fingerprint; items; kind }
 end

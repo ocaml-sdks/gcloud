@@ -6,19 +6,22 @@ module List_indexes_response = struct
   type t = { indexes : Schemas_2356b5f0.Index.t list; next_page_token : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_indexes_response"
-      (fun indexes next_page_token -> { indexes; next_page_token })
-    |> Jsont.Object.mem "indexes"
-         (Gcloud_runtime.lenient [] (Jsont.list Schemas_2356b5f0.Index.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.indexes)
-    |> Jsont.Object.mem "nextPageToken"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_indexes_response"
+           (fun indexes next_page_token -> { indexes; next_page_token })
+        |> Jsont.Object.mem "indexes"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Schemas_2356b5f0.Index.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.indexes)
+        |> Jsont.Object.mem "nextPageToken"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(indexes = []) ?(next_page_token = "") () =
     { indexes; next_page_token }

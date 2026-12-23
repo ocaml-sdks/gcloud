@@ -16,8 +16,10 @@ module Rapid_cache_policy_ingest_on_write = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rapid_cache_policy_ingest_on_write" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rapid_cache_policy_ingest_on_write" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Rapid_cache_policy = struct
@@ -27,17 +29,19 @@ module Rapid_cache_policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rapid_cache_policy"
-      (fun ingest_on_write rapid_cache_id ->
-        { ingest_on_write; rapid_cache_id })
-    |> Jsont.Object.mem "ingestOnWrite"
-         (Jsont.option Rapid_cache_policy_ingest_on_write.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ingest_on_write)
-    |> Jsont.Object.mem "rapidCacheId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rapid_cache_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rapid_cache_policy"
+           (fun ingest_on_write rapid_cache_id ->
+             { ingest_on_write; rapid_cache_id })
+        |> Jsont.Object.mem "ingestOnWrite"
+             (Jsont.option Rapid_cache_policy_ingest_on_write.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ingest_on_write)
+        |> Jsont.Object.mem "rapidCacheId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rapid_cache_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ingest_on_write ?rapid_cache_id () =
     { ingest_on_write; rapid_cache_id }
@@ -49,12 +53,16 @@ module Rapid_cache_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rapid_cache_config" (fun policies -> { policies })
-    |> Jsont.Object.mem "policies"
-         (Jsont.option (Jsont.Object.as_string_map Rapid_cache_policy.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policies)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rapid_cache_config" (fun policies ->
+             { policies })
+        |> Jsont.Object.mem "policies"
+             (Jsont.option
+                (Jsont.Object.as_string_map Rapid_cache_policy.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policies)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?policies () = { policies }
 
@@ -83,61 +91,63 @@ module Managed_folder = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Managed_folder"
-      (fun
-        bucket
-        create_time
-        id
-        kind
-        metageneration
-        name
-        rapid_cache_config
-        self_link
-        update_time
-      ->
-        {
-          bucket;
-          create_time;
-          id;
-          kind;
-          metageneration;
-          name;
-          rapid_cache_config;
-          self_link;
-          update_time;
-        })
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "metageneration"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metageneration)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "rapidCacheConfig"
-         (Jsont.option Rapid_cache_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rapid_cache_config)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Managed_folder"
+           (fun
+             bucket
+             create_time
+             id
+             kind
+             metageneration
+             name
+             rapid_cache_config
+             self_link
+             update_time
+           ->
+             {
+               bucket;
+               create_time;
+               id;
+               kind;
+               metageneration;
+               name;
+               rapid_cache_config;
+               self_link;
+               update_time;
+             })
+        |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "metageneration"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metageneration)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "rapidCacheConfig"
+             (Jsont.option Rapid_cache_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rapid_cache_config)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bucket ?create_time ?id ?kind ?metageneration ?name
       ?rapid_cache_config ?self_link ?update_time () =
@@ -187,19 +197,21 @@ module Managed_folders_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Managed_folders_schema"
-      (fun items kind next_page_token -> { items; kind; next_page_token })
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Managed_folder.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Managed_folders_schema"
+           (fun items kind next_page_token -> { items; kind; next_page_token })
+        |> Jsont.Object.mem "items"
+             (Jsont.option (Jsont.list Managed_folder.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?items ?kind ?next_page_token () = { items; kind; next_page_token }
 end

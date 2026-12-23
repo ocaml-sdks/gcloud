@@ -19,7 +19,9 @@ module View = struct
     | FULL -> "FULL"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"View" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"View" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let commit ~name ~body () =

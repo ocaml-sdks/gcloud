@@ -11,30 +11,33 @@ module Index_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Index_config"
-      (fun ancestor_field indexes reverting uses_ancestor_config ->
-        { ancestor_field; indexes; reverting; uses_ancestor_config })
-    |> Jsont.Object.mem "ancestorField"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.ancestor_field)
-    |> Jsont.Object.mem "indexes"
-         (Gcloud_runtime.lenient [] (Jsont.list Schemas_2356b5f0.Index.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.indexes)
-    |> Jsont.Object.mem "reverting"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.reverting)
-    |> Jsont.Object.mem "usesAncestorConfig"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.uses_ancestor_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Index_config"
+           (fun ancestor_field indexes reverting uses_ancestor_config ->
+             { ancestor_field; indexes; reverting; uses_ancestor_config })
+        |> Jsont.Object.mem "ancestorField"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.ancestor_field)
+        |> Jsont.Object.mem "indexes"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Schemas_2356b5f0.Index.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.indexes)
+        |> Jsont.Object.mem "reverting"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.reverting)
+        |> Jsont.Object.mem "usesAncestorConfig"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.uses_ancestor_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(ancestor_field = "") ?(indexes = []) ?(reverting = false)
       ?(uses_ancestor_config = false) () =
@@ -64,8 +67,10 @@ module Ttl_config_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ttl_config_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ttl_config_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Ttl_config = struct
@@ -75,19 +80,21 @@ module Ttl_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ttl_config" (fun expiration_offset state ->
-        { expiration_offset; state })
-    |> Jsont.Object.mem "expirationOffset"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiration_offset)
-    |> Jsont.Object.mem "state"
-         (Gcloud_runtime.lenient Ttl_config_state.STATE_UNSPECIFIED
-            Ttl_config_state.jsont)
-         ~dec_absent:Ttl_config_state.STATE_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Ttl_config_state.STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ttl_config" (fun expiration_offset state ->
+             { expiration_offset; state })
+        |> Jsont.Object.mem "expirationOffset"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiration_offset)
+        |> Jsont.Object.mem "state"
+             (Gcloud_runtime.lenient Ttl_config_state.STATE_UNSPECIFIED
+                Ttl_config_state.jsont)
+             ~dec_absent:Ttl_config_state.STATE_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Ttl_config_state.STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?expiration_offset ?(state = Ttl_config_state.STATE_UNSPECIFIED) () =
     { expiration_offset; state }
@@ -101,20 +108,22 @@ module Field = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Field" (fun index_config name ttl_config ->
-        { index_config; name; ttl_config })
-    |> Jsont.Object.mem "indexConfig" (Jsont.option Index_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.index_config)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "ttlConfig" (Jsont.option Ttl_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Field" (fun index_config name ttl_config ->
+             { index_config; name; ttl_config })
+        |> Jsont.Object.mem "indexConfig" (Jsont.option Index_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.index_config)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "ttlConfig" (Jsont.option Ttl_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?index_config ?(name = "") ?ttl_config () =
     { index_config; name; ttl_config }
@@ -124,19 +133,21 @@ module List_fields_response = struct
   type t = { fields : Field.t list; next_page_token : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_fields_response" (fun fields next_page_token ->
-        { fields; next_page_token })
-    |> Jsont.Object.mem "fields"
-         (Gcloud_runtime.lenient [] (Jsont.list Field.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "nextPageToken"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_fields_response"
+           (fun fields next_page_token -> { fields; next_page_token })
+        |> Jsont.Object.mem "fields"
+             (Gcloud_runtime.lenient [] (Jsont.list Field.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "nextPageToken"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(fields = []) ?(next_page_token = "") () =
     { fields; next_page_token }

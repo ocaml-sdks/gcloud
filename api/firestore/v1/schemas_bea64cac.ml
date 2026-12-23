@@ -10,25 +10,27 @@ module Status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Status" (fun code details message ->
-        { code; details; message })
-    |> Jsont.Object.mem "code"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "details"
-         (Gcloud_runtime.lenient []
-            (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.details)
-    |> Jsont.Object.mem "message"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Status" (fun code details message ->
+             { code; details; message })
+        |> Jsont.Object.mem "code"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "details"
+             (Gcloud_runtime.lenient []
+                (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.details)
+        |> Jsont.Object.mem "message"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(code = 0) ?(details = []) ?(message = "") () =
     { code; details; message }

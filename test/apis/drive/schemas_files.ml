@@ -14,47 +14,50 @@ module Decryption_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Decryption_metadata"
-      (fun
-        aes256_gcm_chunk_size
-        encryption_resource_key_hash
-        jwt
-        kacls_id
-        kacls_name
-        key_format
-        wrapped_key
-      ->
-        {
-          aes256_gcm_chunk_size;
-          encryption_resource_key_hash;
-          jwt;
-          kacls_id;
-          kacls_name;
-          key_format;
-          wrapped_key;
-        })
-    |> Jsont.Object.mem "aes256GcmChunkSize" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aes256_gcm_chunk_size)
-    |> Jsont.Object.mem "encryptionResourceKeyHash" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encryption_resource_key_hash)
-    |> Jsont.Object.mem "jwt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jwt)
-    |> Jsont.Object.mem "kaclsId" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kacls_id)
-    |> Jsont.Object.mem "kaclsName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kacls_name)
-    |> Jsont.Object.mem "keyFormat" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_format)
-    |> Jsont.Object.mem "wrappedKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wrapped_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Decryption_metadata"
+           (fun
+             aes256_gcm_chunk_size
+             encryption_resource_key_hash
+             jwt
+             kacls_id
+             kacls_name
+             key_format
+             wrapped_key
+           ->
+             {
+               aes256_gcm_chunk_size;
+               encryption_resource_key_hash;
+               jwt;
+               kacls_id;
+               kacls_name;
+               key_format;
+               wrapped_key;
+             })
+        |> Jsont.Object.mem "aes256GcmChunkSize" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aes256_gcm_chunk_size)
+        |> Jsont.Object.mem "encryptionResourceKeyHash"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encryption_resource_key_hash)
+        |> Jsont.Object.mem "jwt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jwt)
+        |> Jsont.Object.mem "kaclsId" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kacls_id)
+        |> Jsont.Object.mem "kaclsName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kacls_name)
+        |> Jsont.Object.mem "keyFormat" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_format)
+        |> Jsont.Object.mem "wrappedKey" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wrapped_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aes256_gcm_chunk_size ?encryption_resource_key_hash ?jwt ?kacls_id
       ?kacls_name ?key_format ?wrapped_key () =
@@ -76,17 +79,19 @@ module Client_encryption_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Client_encryption_details"
-      (fun decryption_metadata encryption_state ->
-        { decryption_metadata; encryption_state })
-    |> Jsont.Object.mem "decryptionMetadata"
-         (Jsont.option Decryption_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.decryption_metadata)
-    |> Jsont.Object.mem "encryptionState" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encryption_state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Client_encryption_details"
+           (fun decryption_metadata encryption_state ->
+             { decryption_metadata; encryption_state })
+        |> Jsont.Object.mem "decryptionMetadata"
+             (Jsont.option Decryption_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.decryption_metadata)
+        |> Jsont.Object.mem "encryptionState" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encryption_state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?decryption_metadata ?encryption_state () =
     { decryption_metadata; encryption_state }
@@ -103,28 +108,37 @@ module User = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User"
-      (fun display_name email_address kind me permission_id photo_link ->
-        { display_name; email_address; kind; me; permission_id; photo_link })
-    |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "emailAddress" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_address)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "me" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.me)
-    |> Jsont.Object.mem "permissionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permission_id)
-    |> Jsont.Object.mem "photoLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.photo_link)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User"
+           (fun display_name email_address kind me permission_id photo_link ->
+             {
+               display_name;
+               email_address;
+               kind;
+               me;
+               permission_id;
+               photo_link;
+             })
+        |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "emailAddress" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_address)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "me" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.me)
+        |> Jsont.Object.mem "permissionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permission_id)
+        |> Jsont.Object.mem "photoLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.photo_link)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_name ?email_address ?kind ?me ?permission_id ?photo_link ()
       =
@@ -143,48 +157,50 @@ module Content_restriction = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Content_restriction"
-      (fun
-        owner_restricted
-        read_only
-        reason
-        restricting_user
-        restriction_time
-        system_restricted
-        type_
-      ->
-        {
-          owner_restricted;
-          read_only;
-          reason;
-          restricting_user;
-          restriction_time;
-          system_restricted;
-          type_;
-        })
-    |> Jsont.Object.mem "ownerRestricted" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner_restricted)
-    |> Jsont.Object.mem "readOnly" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "restrictingUser" (Jsont.option User.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restricting_user)
-    |> Jsont.Object.mem "restrictionTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restriction_time)
-    |> Jsont.Object.mem "systemRestricted" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.system_restricted)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Content_restriction"
+           (fun
+             owner_restricted
+             read_only
+             reason
+             restricting_user
+             restriction_time
+             system_restricted
+             type_
+           ->
+             {
+               owner_restricted;
+               read_only;
+               reason;
+               restricting_user;
+               restriction_time;
+               system_restricted;
+               type_;
+             })
+        |> Jsont.Object.mem "ownerRestricted" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner_restricted)
+        |> Jsont.Object.mem "readOnly" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "restrictingUser" (Jsont.option User.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restricting_user)
+        |> Jsont.Object.mem "restrictionTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restriction_time)
+        |> Jsont.Object.mem "systemRestricted" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.system_restricted)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?owner_restricted ?read_only ?reason ?restricting_user
       ?restriction_time ?system_restricted ?type_ () =
@@ -206,16 +222,18 @@ module Download_restriction = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Download_restriction"
-      (fun restricted_for_readers restricted_for_writers ->
-        { restricted_for_readers; restricted_for_writers })
-    |> Jsont.Object.mem "restrictedForReaders" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restricted_for_readers)
-    |> Jsont.Object.mem "restrictedForWriters" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restricted_for_writers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Download_restriction"
+           (fun restricted_for_readers restricted_for_writers ->
+             { restricted_for_readers; restricted_for_writers })
+        |> Jsont.Object.mem "restrictedForReaders" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restricted_for_readers)
+        |> Jsont.Object.mem "restrictedForWriters" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restricted_for_writers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?restricted_for_readers ?restricted_for_writers () =
     { restricted_for_readers; restricted_for_writers }
@@ -228,22 +246,26 @@ module Download_restrictions_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Download_restrictions_metadata"
-      (fun
-        effective_download_restriction_with_context item_download_restriction ->
-        {
-          effective_download_restriction_with_context;
-          item_download_restriction;
-        })
-    |> Jsont.Object.mem "effectiveDownloadRestrictionWithContext"
-         (Jsont.option Download_restriction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_download_restriction_with_context)
-    |> Jsont.Object.mem "itemDownloadRestriction"
-         (Jsont.option Download_restriction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.item_download_restriction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Download_restrictions_metadata"
+           (fun
+             effective_download_restriction_with_context
+             item_download_restriction
+           ->
+             {
+               effective_download_restriction_with_context;
+               item_download_restriction;
+             })
+        |> Jsont.Object.mem "effectiveDownloadRestrictionWithContext"
+             (Jsont.option Download_restriction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_download_restriction_with_context)
+        |> Jsont.Object.mem "itemDownloadRestriction"
+             (Jsont.option Download_restriction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.item_download_restriction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_download_restriction_with_context
       ?item_download_restriction () =
@@ -301,252 +323,261 @@ module File_capabilities = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"File_capabilities"
-      (fun
-        can_accept_ownership
-        can_access_via_gen_ai
-        can_add_children
-        can_add_folder_from_another_drive
-        can_add_my_drive_parent
-        can_change_copy_requires_writer_permission
-        can_change_item_download_restriction
-        can_change_security_update_enabled
-        can_change_viewers_can_copy_content
-        can_comment
-        can_copy
-        can_delete
-        can_delete_children
-        can_disable_inherited_permissions
-        can_download
-        can_edit
-        can_enable_inherited_permissions
-        can_list_children
-        can_modify_content
-        can_modify_content_restriction
-        can_modify_editor_content_restriction
-        can_modify_labels
-        can_modify_owner_content_restriction
-        can_move_children_out_of_drive
-        can_move_children_out_of_team_drive
-        can_move_children_within_drive
-        can_move_children_within_team_drive
-        can_move_item_into_team_drive
-        can_move_item_out_of_drive
-        can_move_item_out_of_team_drive
-        can_move_item_within_drive
-        can_move_item_within_team_drive
-        can_move_team_drive_item
-        can_read_drive
-        can_read_labels
-        can_read_revisions
-        can_read_team_drive
-        can_remove_children
-        can_remove_content_restriction
-        can_remove_my_drive_parent
-        can_rename
-        can_share
-        can_start_approval
-        can_trash
-        can_trash_children
-        can_untrash
-      ->
-        {
-          can_accept_ownership;
-          can_access_via_gen_ai;
-          can_add_children;
-          can_add_folder_from_another_drive;
-          can_add_my_drive_parent;
-          can_change_copy_requires_writer_permission;
-          can_change_item_download_restriction;
-          can_change_security_update_enabled;
-          can_change_viewers_can_copy_content;
-          can_comment;
-          can_copy;
-          can_delete;
-          can_delete_children;
-          can_disable_inherited_permissions;
-          can_download;
-          can_edit;
-          can_enable_inherited_permissions;
-          can_list_children;
-          can_modify_content;
-          can_modify_content_restriction;
-          can_modify_editor_content_restriction;
-          can_modify_labels;
-          can_modify_owner_content_restriction;
-          can_move_children_out_of_drive;
-          can_move_children_out_of_team_drive;
-          can_move_children_within_drive;
-          can_move_children_within_team_drive;
-          can_move_item_into_team_drive;
-          can_move_item_out_of_drive;
-          can_move_item_out_of_team_drive;
-          can_move_item_within_drive;
-          can_move_item_within_team_drive;
-          can_move_team_drive_item;
-          can_read_drive;
-          can_read_labels;
-          can_read_revisions;
-          can_read_team_drive;
-          can_remove_children;
-          can_remove_content_restriction;
-          can_remove_my_drive_parent;
-          can_rename;
-          can_share;
-          can_start_approval;
-          can_trash;
-          can_trash_children;
-          can_untrash;
-        })
-    |> Jsont.Object.mem "canAcceptOwnership" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_accept_ownership)
-    |> Jsont.Object.mem "canAccessViaGenAi" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_access_via_gen_ai)
-    |> Jsont.Object.mem "canAddChildren" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_add_children)
-    |> Jsont.Object.mem "canAddFolderFromAnotherDrive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_add_folder_from_another_drive)
-    |> Jsont.Object.mem "canAddMyDriveParent" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_add_my_drive_parent)
-    |> Jsont.Object.mem "canChangeCopyRequiresWriterPermission"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_change_copy_requires_writer_permission)
-    |> Jsont.Object.mem "canChangeItemDownloadRestriction"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_change_item_download_restriction)
-    |> Jsont.Object.mem "canChangeSecurityUpdateEnabled"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_change_security_update_enabled)
-    |> Jsont.Object.mem "canChangeViewersCanCopyContent"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_change_viewers_can_copy_content)
-    |> Jsont.Object.mem "canComment" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_comment)
-    |> Jsont.Object.mem "canCopy" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_copy)
-    |> Jsont.Object.mem "canDelete" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_delete)
-    |> Jsont.Object.mem "canDeleteChildren" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_delete_children)
-    |> Jsont.Object.mem "canDisableInheritedPermissions"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_disable_inherited_permissions)
-    |> Jsont.Object.mem "canDownload" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_download)
-    |> Jsont.Object.mem "canEdit" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_edit)
-    |> Jsont.Object.mem "canEnableInheritedPermissions"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_enable_inherited_permissions)
-    |> Jsont.Object.mem "canListChildren" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_list_children)
-    |> Jsont.Object.mem "canModifyContent" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_modify_content)
-    |> Jsont.Object.mem "canModifyContentRestriction" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_modify_content_restriction)
-    |> Jsont.Object.mem "canModifyEditorContentRestriction"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_modify_editor_content_restriction)
-    |> Jsont.Object.mem "canModifyLabels" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_modify_labels)
-    |> Jsont.Object.mem "canModifyOwnerContentRestriction"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_modify_owner_content_restriction)
-    |> Jsont.Object.mem "canMoveChildrenOutOfDrive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_move_children_out_of_drive)
-    |> Jsont.Object.mem "canMoveChildrenOutOfTeamDrive"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_move_children_out_of_team_drive)
-    |> Jsont.Object.mem "canMoveChildrenWithinDrive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_move_children_within_drive)
-    |> Jsont.Object.mem "canMoveChildrenWithinTeamDrive"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_move_children_within_team_drive)
-    |> Jsont.Object.mem "canMoveItemIntoTeamDrive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_move_item_into_team_drive)
-    |> Jsont.Object.mem "canMoveItemOutOfDrive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_move_item_out_of_drive)
-    |> Jsont.Object.mem "canMoveItemOutOfTeamDrive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_move_item_out_of_team_drive)
-    |> Jsont.Object.mem "canMoveItemWithinDrive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_move_item_within_drive)
-    |> Jsont.Object.mem "canMoveItemWithinTeamDrive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_move_item_within_team_drive)
-    |> Jsont.Object.mem "canMoveTeamDriveItem" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_move_team_drive_item)
-    |> Jsont.Object.mem "canReadDrive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_read_drive)
-    |> Jsont.Object.mem "canReadLabels" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_read_labels)
-    |> Jsont.Object.mem "canReadRevisions" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_read_revisions)
-    |> Jsont.Object.mem "canReadTeamDrive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_read_team_drive)
-    |> Jsont.Object.mem "canRemoveChildren" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_remove_children)
-    |> Jsont.Object.mem "canRemoveContentRestriction" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_remove_content_restriction)
-    |> Jsont.Object.mem "canRemoveMyDriveParent" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_remove_my_drive_parent)
-    |> Jsont.Object.mem "canRename" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_rename)
-    |> Jsont.Object.mem "canShare" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_share)
-    |> Jsont.Object.mem "canStartApproval" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_start_approval)
-    |> Jsont.Object.mem "canTrash" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_trash)
-    |> Jsont.Object.mem "canTrashChildren" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_trash_children)
-    |> Jsont.Object.mem "canUntrash" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_untrash)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File_capabilities"
+           (fun
+             can_accept_ownership
+             can_access_via_gen_ai
+             can_add_children
+             can_add_folder_from_another_drive
+             can_add_my_drive_parent
+             can_change_copy_requires_writer_permission
+             can_change_item_download_restriction
+             can_change_security_update_enabled
+             can_change_viewers_can_copy_content
+             can_comment
+             can_copy
+             can_delete
+             can_delete_children
+             can_disable_inherited_permissions
+             can_download
+             can_edit
+             can_enable_inherited_permissions
+             can_list_children
+             can_modify_content
+             can_modify_content_restriction
+             can_modify_editor_content_restriction
+             can_modify_labels
+             can_modify_owner_content_restriction
+             can_move_children_out_of_drive
+             can_move_children_out_of_team_drive
+             can_move_children_within_drive
+             can_move_children_within_team_drive
+             can_move_item_into_team_drive
+             can_move_item_out_of_drive
+             can_move_item_out_of_team_drive
+             can_move_item_within_drive
+             can_move_item_within_team_drive
+             can_move_team_drive_item
+             can_read_drive
+             can_read_labels
+             can_read_revisions
+             can_read_team_drive
+             can_remove_children
+             can_remove_content_restriction
+             can_remove_my_drive_parent
+             can_rename
+             can_share
+             can_start_approval
+             can_trash
+             can_trash_children
+             can_untrash
+           ->
+             {
+               can_accept_ownership;
+               can_access_via_gen_ai;
+               can_add_children;
+               can_add_folder_from_another_drive;
+               can_add_my_drive_parent;
+               can_change_copy_requires_writer_permission;
+               can_change_item_download_restriction;
+               can_change_security_update_enabled;
+               can_change_viewers_can_copy_content;
+               can_comment;
+               can_copy;
+               can_delete;
+               can_delete_children;
+               can_disable_inherited_permissions;
+               can_download;
+               can_edit;
+               can_enable_inherited_permissions;
+               can_list_children;
+               can_modify_content;
+               can_modify_content_restriction;
+               can_modify_editor_content_restriction;
+               can_modify_labels;
+               can_modify_owner_content_restriction;
+               can_move_children_out_of_drive;
+               can_move_children_out_of_team_drive;
+               can_move_children_within_drive;
+               can_move_children_within_team_drive;
+               can_move_item_into_team_drive;
+               can_move_item_out_of_drive;
+               can_move_item_out_of_team_drive;
+               can_move_item_within_drive;
+               can_move_item_within_team_drive;
+               can_move_team_drive_item;
+               can_read_drive;
+               can_read_labels;
+               can_read_revisions;
+               can_read_team_drive;
+               can_remove_children;
+               can_remove_content_restriction;
+               can_remove_my_drive_parent;
+               can_rename;
+               can_share;
+               can_start_approval;
+               can_trash;
+               can_trash_children;
+               can_untrash;
+             })
+        |> Jsont.Object.mem "canAcceptOwnership" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_accept_ownership)
+        |> Jsont.Object.mem "canAccessViaGenAi" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_access_via_gen_ai)
+        |> Jsont.Object.mem "canAddChildren" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_add_children)
+        |> Jsont.Object.mem "canAddFolderFromAnotherDrive"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_add_folder_from_another_drive)
+        |> Jsont.Object.mem "canAddMyDriveParent" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_add_my_drive_parent)
+        |> Jsont.Object.mem "canChangeCopyRequiresWriterPermission"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_change_copy_requires_writer_permission)
+        |> Jsont.Object.mem "canChangeItemDownloadRestriction"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_change_item_download_restriction)
+        |> Jsont.Object.mem "canChangeSecurityUpdateEnabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_change_security_update_enabled)
+        |> Jsont.Object.mem "canChangeViewersCanCopyContent"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_change_viewers_can_copy_content)
+        |> Jsont.Object.mem "canComment" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_comment)
+        |> Jsont.Object.mem "canCopy" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_copy)
+        |> Jsont.Object.mem "canDelete" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_delete)
+        |> Jsont.Object.mem "canDeleteChildren" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_delete_children)
+        |> Jsont.Object.mem "canDisableInheritedPermissions"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_disable_inherited_permissions)
+        |> Jsont.Object.mem "canDownload" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_download)
+        |> Jsont.Object.mem "canEdit" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_edit)
+        |> Jsont.Object.mem "canEnableInheritedPermissions"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_enable_inherited_permissions)
+        |> Jsont.Object.mem "canListChildren" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_list_children)
+        |> Jsont.Object.mem "canModifyContent" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_modify_content)
+        |> Jsont.Object.mem "canModifyContentRestriction"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_modify_content_restriction)
+        |> Jsont.Object.mem "canModifyEditorContentRestriction"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_modify_editor_content_restriction)
+        |> Jsont.Object.mem "canModifyLabels" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_modify_labels)
+        |> Jsont.Object.mem "canModifyOwnerContentRestriction"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_modify_owner_content_restriction)
+        |> Jsont.Object.mem "canMoveChildrenOutOfDrive"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_move_children_out_of_drive)
+        |> Jsont.Object.mem "canMoveChildrenOutOfTeamDrive"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_move_children_out_of_team_drive)
+        |> Jsont.Object.mem "canMoveChildrenWithinDrive"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_move_children_within_drive)
+        |> Jsont.Object.mem "canMoveChildrenWithinTeamDrive"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_move_children_within_team_drive)
+        |> Jsont.Object.mem "canMoveItemIntoTeamDrive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_move_item_into_team_drive)
+        |> Jsont.Object.mem "canMoveItemOutOfDrive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_move_item_out_of_drive)
+        |> Jsont.Object.mem "canMoveItemOutOfTeamDrive"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_move_item_out_of_team_drive)
+        |> Jsont.Object.mem "canMoveItemWithinDrive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_move_item_within_drive)
+        |> Jsont.Object.mem "canMoveItemWithinTeamDrive"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_move_item_within_team_drive)
+        |> Jsont.Object.mem "canMoveTeamDriveItem" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_move_team_drive_item)
+        |> Jsont.Object.mem "canReadDrive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_read_drive)
+        |> Jsont.Object.mem "canReadLabels" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_read_labels)
+        |> Jsont.Object.mem "canReadRevisions" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_read_revisions)
+        |> Jsont.Object.mem "canReadTeamDrive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_read_team_drive)
+        |> Jsont.Object.mem "canRemoveChildren" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_remove_children)
+        |> Jsont.Object.mem "canRemoveContentRestriction"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_remove_content_restriction)
+        |> Jsont.Object.mem "canRemoveMyDriveParent" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_remove_my_drive_parent)
+        |> Jsont.Object.mem "canRename" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_rename)
+        |> Jsont.Object.mem "canShare" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_share)
+        |> Jsont.Object.mem "canStartApproval" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_start_approval)
+        |> Jsont.Object.mem "canTrash" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_trash)
+        |> Jsont.Object.mem "canTrashChildren" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_trash_children)
+        |> Jsont.Object.mem "canUntrash" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_untrash)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_accept_ownership ?can_access_via_gen_ai ?can_add_children
       ?can_add_folder_from_another_drive ?can_add_my_drive_parent
@@ -621,15 +652,17 @@ module File_content_hints_thumbnail = struct
   type t = { image : string option; mime_type : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"File_content_hints_thumbnail"
-      (fun image mime_type -> { image; mime_type })
-    |> Jsont.Object.mem "image" (Jsont.option Gcloud_runtime.base64url)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "mimeType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mime_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File_content_hints_thumbnail"
+           (fun image mime_type -> { image; mime_type })
+        |> Jsont.Object.mem "image" (Jsont.option Gcloud_runtime.base64url)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image)
+        |> Jsont.Object.mem "mimeType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mime_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?image ?mime_type () = { image; mime_type }
 end
@@ -641,16 +674,18 @@ module File_content_hints = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"File_content_hints" (fun indexable_text thumbnail ->
-        { indexable_text; thumbnail })
-    |> Jsont.Object.mem "indexableText" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.indexable_text)
-    |> Jsont.Object.mem "thumbnail"
-         (Jsont.option File_content_hints_thumbnail.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.thumbnail)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File_content_hints"
+           (fun indexable_text thumbnail -> { indexable_text; thumbnail })
+        |> Jsont.Object.mem "indexableText" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.indexable_text)
+        |> Jsont.Object.mem "thumbnail"
+             (Jsont.option File_content_hints_thumbnail.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.thumbnail)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?indexable_text ?thumbnail () = { indexable_text; thumbnail }
 end
@@ -663,18 +698,21 @@ module File_image_media_metadata_location = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"File_image_media_metadata_location"
-      (fun altitude latitude longitude -> { altitude; latitude; longitude })
-    |> Jsont.Object.mem "altitude" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.altitude)
-    |> Jsont.Object.mem "latitude" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "longitude" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File_image_media_metadata_location"
+           (fun altitude latitude longitude ->
+             { altitude; latitude; longitude })
+        |> Jsont.Object.mem "altitude" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.altitude)
+        |> Jsont.Object.mem "latitude" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "longitude" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?altitude ?latitude ?longitude () = { altitude; latitude; longitude }
 end
@@ -705,118 +743,121 @@ module File_image_media_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"File_image_media_metadata"
-      (fun
-        aperture
-        camera_make
-        camera_model
-        color_space
-        exposure_bias
-        exposure_mode
-        exposure_time
-        flash_used
-        focal_length
-        height
-        iso_speed
-        lens
-        location
-        max_aperture_value
-        metering_mode
-        rotation
-        sensor
-        subject_distance
-        time
-        white_balance
-        width
-      ->
-        {
-          aperture;
-          camera_make;
-          camera_model;
-          color_space;
-          exposure_bias;
-          exposure_mode;
-          exposure_time;
-          flash_used;
-          focal_length;
-          height;
-          iso_speed;
-          lens;
-          location;
-          max_aperture_value;
-          metering_mode;
-          rotation;
-          sensor;
-          subject_distance;
-          time;
-          white_balance;
-          width;
-        })
-    |> Jsont.Object.mem "aperture" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aperture)
-    |> Jsont.Object.mem "cameraMake" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.camera_make)
-    |> Jsont.Object.mem "cameraModel" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.camera_model)
-    |> Jsont.Object.mem "colorSpace" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color_space)
-    |> Jsont.Object.mem "exposureBias" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exposure_bias)
-    |> Jsont.Object.mem "exposureMode" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exposure_mode)
-    |> Jsont.Object.mem "exposureTime" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exposure_time)
-    |> Jsont.Object.mem "flashUsed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flash_used)
-    |> Jsont.Object.mem "focalLength" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.focal_length)
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "isoSpeed" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.iso_speed)
-    |> Jsont.Object.mem "lens" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lens)
-    |> Jsont.Object.mem "location"
-         (Jsont.option File_image_media_metadata_location.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "maxApertureValue" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_aperture_value)
-    |> Jsont.Object.mem "meteringMode" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metering_mode)
-    |> Jsont.Object.mem "rotation" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rotation)
-    |> Jsont.Object.mem "sensor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sensor)
-    |> Jsont.Object.mem "subjectDistance" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subject_distance)
-    |> Jsont.Object.mem "time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time)
-    |> Jsont.Object.mem "whiteBalance" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.white_balance)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File_image_media_metadata"
+           (fun
+             aperture
+             camera_make
+             camera_model
+             color_space
+             exposure_bias
+             exposure_mode
+             exposure_time
+             flash_used
+             focal_length
+             height
+             iso_speed
+             lens
+             location
+             max_aperture_value
+             metering_mode
+             rotation
+             sensor
+             subject_distance
+             time
+             white_balance
+             width
+           ->
+             {
+               aperture;
+               camera_make;
+               camera_model;
+               color_space;
+               exposure_bias;
+               exposure_mode;
+               exposure_time;
+               flash_used;
+               focal_length;
+               height;
+               iso_speed;
+               lens;
+               location;
+               max_aperture_value;
+               metering_mode;
+               rotation;
+               sensor;
+               subject_distance;
+               time;
+               white_balance;
+               width;
+             })
+        |> Jsont.Object.mem "aperture" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aperture)
+        |> Jsont.Object.mem "cameraMake" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.camera_make)
+        |> Jsont.Object.mem "cameraModel" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.camera_model)
+        |> Jsont.Object.mem "colorSpace" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color_space)
+        |> Jsont.Object.mem "exposureBias" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposure_bias)
+        |> Jsont.Object.mem "exposureMode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposure_mode)
+        |> Jsont.Object.mem "exposureTime" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposure_time)
+        |> Jsont.Object.mem "flashUsed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flash_used)
+        |> Jsont.Object.mem "focalLength" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.focal_length)
+        |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.height)
+        |> Jsont.Object.mem "isoSpeed" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.iso_speed)
+        |> Jsont.Object.mem "lens" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lens)
+        |> Jsont.Object.mem "location"
+             (Jsont.option File_image_media_metadata_location.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "maxApertureValue"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_aperture_value)
+        |> Jsont.Object.mem "meteringMode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metering_mode)
+        |> Jsont.Object.mem "rotation" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rotation)
+        |> Jsont.Object.mem "sensor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sensor)
+        |> Jsont.Object.mem "subjectDistance" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subject_distance)
+        |> Jsont.Object.mem "time" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time)
+        |> Jsont.Object.mem "whiteBalance" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.white_balance)
+        |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aperture ?camera_make ?camera_model ?color_space ?exposure_bias
       ?exposure_mode ?exposure_time ?flash_used ?focal_length ?height ?iso_speed
@@ -860,39 +901,50 @@ module Label_field = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Label_field"
-      (fun date_string id integer kind selection text user value_type ->
-        { date_string; id; integer; kind; selection; text; user; value_type })
-    |> Jsont.Object.mem "dateString"
-         (Jsont.option (Jsont.list Gcloud_runtime.date))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date_string)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "integer"
-         (Jsont.option (Jsont.list Gcloud_runtime.int64_string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.integer)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "selection"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selection)
-    |> Jsont.Object.mem "text"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "user"
-         (Jsont.option (Jsont.list User.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "valueType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Label_field"
+           (fun date_string id integer kind selection text user value_type ->
+             {
+               date_string;
+               id;
+               integer;
+               kind;
+               selection;
+               text;
+               user;
+               value_type;
+             })
+        |> Jsont.Object.mem "dateString"
+             (Jsont.option (Jsont.list Gcloud_runtime.date))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date_string)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "integer"
+             (Jsont.option (Jsont.list Gcloud_runtime.int64_string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.integer)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "selection"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selection)
+        |> Jsont.Object.mem "text"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "user"
+             (Jsont.option (Jsont.list User.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "valueType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?date_string ?id ?integer ?kind ?selection ?text ?user ?value_type ()
       =
@@ -908,22 +960,24 @@ module Label = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Label" (fun fields id kind revision_id ->
-        { fields; id; kind; revision_id })
-    |> Jsont.Object.mem "fields"
-         (Jsont.option (Jsont.Object.as_string_map Label_field.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "revisionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revision_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Label" (fun fields id kind revision_id ->
+             { fields; id; kind; revision_id })
+        |> Jsont.Object.mem "fields"
+             (Jsont.option (Jsont.Object.as_string_map Label_field.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "revisionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.revision_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fields ?id ?kind ?revision_id () = { fields; id; kind; revision_id }
 end
@@ -932,12 +986,14 @@ module File_label_info = struct
   type t = { labels : Label.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"File_label_info" (fun labels -> { labels })
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.list Label.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File_label_info" (fun labels -> { labels })
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.list Label.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?labels () = { labels }
 end
@@ -949,16 +1005,18 @@ module File_link_share_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"File_link_share_metadata"
-      (fun security_update_eligible security_update_enabled ->
-        { security_update_eligible; security_update_enabled })
-    |> Jsont.Object.mem "securityUpdateEligible" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.security_update_eligible)
-    |> Jsont.Object.mem "securityUpdateEnabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.security_update_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File_link_share_metadata"
+           (fun security_update_eligible security_update_enabled ->
+             { security_update_eligible; security_update_enabled })
+        |> Jsont.Object.mem "securityUpdateEligible" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.security_update_eligible)
+        |> Jsont.Object.mem "securityUpdateEnabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.security_update_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?security_update_eligible ?security_update_enabled () =
     { security_update_eligible; security_update_enabled }
@@ -973,22 +1031,24 @@ module Permission_permission_details_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Permission_permission_details_item"
-      (fun inherited inherited_from permission_type role ->
-        { inherited; inherited_from; permission_type; role })
-    |> Jsont.Object.mem "inherited" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inherited)
-    |> Jsont.Object.mem "inheritedFrom" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inherited_from)
-    |> Jsont.Object.mem "permissionType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permission_type)
-    |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Permission_permission_details_item"
+           (fun inherited inherited_from permission_type role ->
+             { inherited; inherited_from; permission_type; role })
+        |> Jsont.Object.mem "inherited" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inherited)
+        |> Jsont.Object.mem "inheritedFrom" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inherited_from)
+        |> Jsont.Object.mem "permissionType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permission_type)
+        |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?inherited ?inherited_from ?permission_type ?role () =
     { inherited; inherited_from; permission_type; role }
@@ -1003,22 +1063,25 @@ module Permission_team_drive_permission_details_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Permission_team_drive_permission_details_item"
-      (fun inherited inherited_from role team_drive_permission_type ->
-        { inherited; inherited_from; role; team_drive_permission_type })
-    |> Jsont.Object.mem "inherited" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inherited)
-    |> Jsont.Object.mem "inheritedFrom" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inherited_from)
-    |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.mem "teamDrivePermissionType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.team_drive_permission_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Permission_team_drive_permission_details_item"
+           (fun inherited inherited_from role team_drive_permission_type ->
+             { inherited; inherited_from; role; team_drive_permission_type })
+        |> Jsont.Object.mem "inherited" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inherited)
+        |> Jsont.Object.mem "inheritedFrom" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inherited_from)
+        |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.mem "teamDrivePermissionType"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.team_drive_permission_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?inherited ?inherited_from ?role ?team_drive_permission_type () =
     { inherited; inherited_from; role; team_drive_permission_type }
@@ -1046,96 +1109,100 @@ module Permission = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Permission"
-      (fun
-        allow_file_discovery
-        deleted
-        display_name
-        domain
-        email_address
-        expiration_time
-        id
-        inherited_permissions_disabled
-        kind
-        pending_owner
-        permission_details
-        photo_link
-        role
-        team_drive_permission_details
-        type_
-        view
-      ->
-        {
-          allow_file_discovery;
-          deleted;
-          display_name;
-          domain;
-          email_address;
-          expiration_time;
-          id;
-          inherited_permissions_disabled;
-          kind;
-          pending_owner;
-          permission_details;
-          photo_link;
-          role;
-          team_drive_permission_details;
-          type_;
-          view;
-        })
-    |> Jsont.Object.mem "allowFileDiscovery" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_file_discovery)
-    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "emailAddress" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_address)
-    |> Jsont.Object.mem "expirationTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiration_time)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "inheritedPermissionsDisabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inherited_permissions_disabled)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "pendingOwner" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pending_owner)
-    |> Jsont.Object.mem "permissionDetails"
-         (Jsont.option (Jsont.list Permission_permission_details_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permission_details)
-    |> Jsont.Object.mem "photoLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.photo_link)
-    |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.mem "teamDrivePermissionDetails"
-         (Jsont.option
-            (Jsont.list Permission_team_drive_permission_details_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.team_drive_permission_details)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "view" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.view)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Permission"
+           (fun
+             allow_file_discovery
+             deleted
+             display_name
+             domain
+             email_address
+             expiration_time
+             id
+             inherited_permissions_disabled
+             kind
+             pending_owner
+             permission_details
+             photo_link
+             role
+             team_drive_permission_details
+             type_
+             view
+           ->
+             {
+               allow_file_discovery;
+               deleted;
+               display_name;
+               domain;
+               email_address;
+               expiration_time;
+               id;
+               inherited_permissions_disabled;
+               kind;
+               pending_owner;
+               permission_details;
+               photo_link;
+               role;
+               team_drive_permission_details;
+               type_;
+               view;
+             })
+        |> Jsont.Object.mem "allowFileDiscovery" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_file_discovery)
+        |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "emailAddress" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_address)
+        |> Jsont.Object.mem "expirationTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiration_time)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "inheritedPermissionsDisabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.inherited_permissions_disabled)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "pendingOwner" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pending_owner)
+        |> Jsont.Object.mem "permissionDetails"
+             (Jsont.option
+                (Jsont.list Permission_permission_details_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permission_details)
+        |> Jsont.Object.mem "photoLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.photo_link)
+        |> Jsont.Object.mem "role" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.mem "teamDrivePermissionDetails"
+             (Jsont.option
+                (Jsont.list Permission_team_drive_permission_details_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.team_drive_permission_details)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "view" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.view)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_file_discovery ?deleted ?display_name ?domain ?email_address
       ?expiration_time ?id ?inherited_permissions_disabled ?kind ?pending_owner
@@ -1169,19 +1236,21 @@ module File_shortcut_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"File_shortcut_details"
-      (fun target_id target_mime_type target_resource_key ->
-        { target_id; target_mime_type; target_resource_key })
-    |> Jsont.Object.mem "targetId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_id)
-    |> Jsont.Object.mem "targetMimeType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_mime_type)
-    |> Jsont.Object.mem "targetResourceKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_resource_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File_shortcut_details"
+           (fun target_id target_mime_type target_resource_key ->
+             { target_id; target_mime_type; target_resource_key })
+        |> Jsont.Object.mem "targetId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_id)
+        |> Jsont.Object.mem "targetMimeType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_mime_type)
+        |> Jsont.Object.mem "targetResourceKey" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_resource_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?target_id ?target_mime_type ?target_resource_key () =
     { target_id; target_mime_type; target_resource_key }
@@ -1195,19 +1264,22 @@ module File_video_media_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"File_video_media_metadata"
-      (fun duration_millis height width -> { duration_millis; height; width })
-    |> Jsont.Object.mem "durationMillis"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duration_millis)
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File_video_media_metadata"
+           (fun duration_millis height width ->
+             { duration_millis; height; width })
+        |> Jsont.Object.mem "durationMillis"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duration_millis)
+        |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.height)
+        |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?duration_millis ?height ?width () =
     { duration_millis; height; width }
@@ -1283,360 +1355,366 @@ module File = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"File"
-      (fun
-        app_properties
-        capabilities
-        client_encryption_details
-        content_hints
-        content_restrictions
-        copy_requires_writer_permission
-        created_time
-        description
-        download_restrictions
-        drive_id
-        explicitly_trashed
-        export_links
-        file_extension
-        folder_color_rgb
-        full_file_extension
-        has_augmented_permissions
-        has_thumbnail
-        head_revision_id
-        icon_link
-        id
-        image_media_metadata
-        inherited_permissions_disabled
-        is_app_authorized
-        kind
-        label_info
-        last_modifying_user
-        link_share_metadata
-        md5_checksum
-        mime_type
-        modified_by_me
-        modified_by_me_time
-        modified_time
-        name
-        original_filename
-        owned_by_me
-        owners
-        parents
-        permission_ids
-        permissions
-        properties
-        quota_bytes_used
-        resource_key
-        sha1_checksum
-        sha256_checksum
-        shared
-        shared_with_me_time
-        sharing_user
-        shortcut_details
-        size
-        spaces
-        starred
-        team_drive_id
-        thumbnail_link
-        thumbnail_version
-        trashed
-        trashed_time
-        trashing_user
-        version
-        video_media_metadata
-        viewed_by_me
-        viewed_by_me_time
-        viewers_can_copy_content
-        web_content_link
-        web_view_link
-        writers_can_share
-      ->
-        {
-          app_properties;
-          capabilities;
-          client_encryption_details;
-          content_hints;
-          content_restrictions;
-          copy_requires_writer_permission;
-          created_time;
-          description;
-          download_restrictions;
-          drive_id;
-          explicitly_trashed;
-          export_links;
-          file_extension;
-          folder_color_rgb;
-          full_file_extension;
-          has_augmented_permissions;
-          has_thumbnail;
-          head_revision_id;
-          icon_link;
-          id;
-          image_media_metadata;
-          inherited_permissions_disabled;
-          is_app_authorized;
-          kind;
-          label_info;
-          last_modifying_user;
-          link_share_metadata;
-          md5_checksum;
-          mime_type;
-          modified_by_me;
-          modified_by_me_time;
-          modified_time;
-          name;
-          original_filename;
-          owned_by_me;
-          owners;
-          parents;
-          permission_ids;
-          permissions;
-          properties;
-          quota_bytes_used;
-          resource_key;
-          sha1_checksum;
-          sha256_checksum;
-          shared;
-          shared_with_me_time;
-          sharing_user;
-          shortcut_details;
-          size;
-          spaces;
-          starred;
-          team_drive_id;
-          thumbnail_link;
-          thumbnail_version;
-          trashed;
-          trashed_time;
-          trashing_user;
-          version;
-          video_media_metadata;
-          viewed_by_me;
-          viewed_by_me_time;
-          viewers_can_copy_content;
-          web_content_link;
-          web_view_link;
-          writers_can_share;
-        })
-    |> Jsont.Object.mem "appProperties"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app_properties)
-    |> Jsont.Object.mem "capabilities" (Jsont.option File_capabilities.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.capabilities)
-    |> Jsont.Object.mem "clientEncryptionDetails"
-         (Jsont.option Client_encryption_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_encryption_details)
-    |> Jsont.Object.mem "contentHints" (Jsont.option File_content_hints.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_hints)
-    |> Jsont.Object.mem "contentRestrictions"
-         (Jsont.option (Jsont.list Content_restriction.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_restrictions)
-    |> Jsont.Object.mem "copyRequiresWriterPermission" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copy_requires_writer_permission)
-    |> Jsont.Object.mem "createdTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_time)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "downloadRestrictions"
-         (Jsont.option Download_restrictions_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.download_restrictions)
-    |> Jsont.Object.mem "driveId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.drive_id)
-    |> Jsont.Object.mem "explicitlyTrashed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.explicitly_trashed)
-    |> Jsont.Object.mem "exportLinks"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.export_links)
-    |> Jsont.Object.mem "fileExtension" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_extension)
-    |> Jsont.Object.mem "folderColorRgb" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.folder_color_rgb)
-    |> Jsont.Object.mem "fullFileExtension" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.full_file_extension)
-    |> Jsont.Object.mem "hasAugmentedPermissions" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_augmented_permissions)
-    |> Jsont.Object.mem "hasThumbnail" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_thumbnail)
-    |> Jsont.Object.mem "headRevisionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.head_revision_id)
-    |> Jsont.Object.mem "iconLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.icon_link)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "imageMediaMetadata"
-         (Jsont.option File_image_media_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image_media_metadata)
-    |> Jsont.Object.mem "inheritedPermissionsDisabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inherited_permissions_disabled)
-    |> Jsont.Object.mem "isAppAuthorized" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_app_authorized)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "labelInfo" (Jsont.option File_label_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label_info)
-    |> Jsont.Object.mem "lastModifyingUser" (Jsont.option User.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_modifying_user)
-    |> Jsont.Object.mem "linkShareMetadata"
-         (Jsont.option File_link_share_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.link_share_metadata)
-    |> Jsont.Object.mem "md5Checksum" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.md5_checksum)
-    |> Jsont.Object.mem "mimeType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mime_type)
-    |> Jsont.Object.mem "modifiedByMe" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_by_me)
-    |> Jsont.Object.mem "modifiedByMeTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_by_me_time)
-    |> Jsont.Object.mem "modifiedTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_time)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "originalFilename" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.original_filename)
-    |> Jsont.Object.mem "ownedByMe" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owned_by_me)
-    |> Jsont.Object.mem "owners"
-         (Jsont.option (Jsont.list User.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owners)
-    |> Jsont.Object.mem "parents"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parents)
-    |> Jsont.Object.mem "permissionIds"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permission_ids)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Permission.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "properties"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "quotaBytesUsed"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quota_bytes_used)
-    |> Jsont.Object.mem "resourceKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_key)
-    |> Jsont.Object.mem "sha1Checksum" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha1_checksum)
-    |> Jsont.Object.mem "sha256Checksum" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha256_checksum)
-    |> Jsont.Object.mem "shared" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shared)
-    |> Jsont.Object.mem "sharedWithMeTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shared_with_me_time)
-    |> Jsont.Object.mem "sharingUser" (Jsont.option User.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sharing_user)
-    |> Jsont.Object.mem "shortcutDetails"
-         (Jsont.option File_shortcut_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shortcut_details)
-    |> Jsont.Object.mem "size" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "spaces"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spaces)
-    |> Jsont.Object.mem "starred" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starred)
-    |> Jsont.Object.mem "teamDriveId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.team_drive_id)
-    |> Jsont.Object.mem "thumbnailLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.thumbnail_link)
-    |> Jsont.Object.mem "thumbnailVersion"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.thumbnail_version)
-    |> Jsont.Object.mem "trashed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trashed)
-    |> Jsont.Object.mem "trashedTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trashed_time)
-    |> Jsont.Object.mem "trashingUser" (Jsont.option User.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trashing_user)
-    |> Jsont.Object.mem "version" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "videoMediaMetadata"
-         (Jsont.option File_video_media_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.video_media_metadata)
-    |> Jsont.Object.mem "viewedByMe" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.viewed_by_me)
-    |> Jsont.Object.mem "viewedByMeTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.viewed_by_me_time)
-    |> Jsont.Object.mem "viewersCanCopyContent" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.viewers_can_copy_content)
-    |> Jsont.Object.mem "webContentLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.web_content_link)
-    |> Jsont.Object.mem "webViewLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.web_view_link)
-    |> Jsont.Object.mem "writersCanShare" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.writers_can_share)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File"
+           (fun
+             app_properties
+             capabilities
+             client_encryption_details
+             content_hints
+             content_restrictions
+             copy_requires_writer_permission
+             created_time
+             description
+             download_restrictions
+             drive_id
+             explicitly_trashed
+             export_links
+             file_extension
+             folder_color_rgb
+             full_file_extension
+             has_augmented_permissions
+             has_thumbnail
+             head_revision_id
+             icon_link
+             id
+             image_media_metadata
+             inherited_permissions_disabled
+             is_app_authorized
+             kind
+             label_info
+             last_modifying_user
+             link_share_metadata
+             md5_checksum
+             mime_type
+             modified_by_me
+             modified_by_me_time
+             modified_time
+             name
+             original_filename
+             owned_by_me
+             owners
+             parents
+             permission_ids
+             permissions
+             properties
+             quota_bytes_used
+             resource_key
+             sha1_checksum
+             sha256_checksum
+             shared
+             shared_with_me_time
+             sharing_user
+             shortcut_details
+             size
+             spaces
+             starred
+             team_drive_id
+             thumbnail_link
+             thumbnail_version
+             trashed
+             trashed_time
+             trashing_user
+             version
+             video_media_metadata
+             viewed_by_me
+             viewed_by_me_time
+             viewers_can_copy_content
+             web_content_link
+             web_view_link
+             writers_can_share
+           ->
+             {
+               app_properties;
+               capabilities;
+               client_encryption_details;
+               content_hints;
+               content_restrictions;
+               copy_requires_writer_permission;
+               created_time;
+               description;
+               download_restrictions;
+               drive_id;
+               explicitly_trashed;
+               export_links;
+               file_extension;
+               folder_color_rgb;
+               full_file_extension;
+               has_augmented_permissions;
+               has_thumbnail;
+               head_revision_id;
+               icon_link;
+               id;
+               image_media_metadata;
+               inherited_permissions_disabled;
+               is_app_authorized;
+               kind;
+               label_info;
+               last_modifying_user;
+               link_share_metadata;
+               md5_checksum;
+               mime_type;
+               modified_by_me;
+               modified_by_me_time;
+               modified_time;
+               name;
+               original_filename;
+               owned_by_me;
+               owners;
+               parents;
+               permission_ids;
+               permissions;
+               properties;
+               quota_bytes_used;
+               resource_key;
+               sha1_checksum;
+               sha256_checksum;
+               shared;
+               shared_with_me_time;
+               sharing_user;
+               shortcut_details;
+               size;
+               spaces;
+               starred;
+               team_drive_id;
+               thumbnail_link;
+               thumbnail_version;
+               trashed;
+               trashed_time;
+               trashing_user;
+               version;
+               video_media_metadata;
+               viewed_by_me;
+               viewed_by_me_time;
+               viewers_can_copy_content;
+               web_content_link;
+               web_view_link;
+               writers_can_share;
+             })
+        |> Jsont.Object.mem "appProperties"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.app_properties)
+        |> Jsont.Object.mem "capabilities"
+             (Jsont.option File_capabilities.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.capabilities)
+        |> Jsont.Object.mem "clientEncryptionDetails"
+             (Jsont.option Client_encryption_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_encryption_details)
+        |> Jsont.Object.mem "contentHints"
+             (Jsont.option File_content_hints.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_hints)
+        |> Jsont.Object.mem "contentRestrictions"
+             (Jsont.option (Jsont.list Content_restriction.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_restrictions)
+        |> Jsont.Object.mem "copyRequiresWriterPermission"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.copy_requires_writer_permission)
+        |> Jsont.Object.mem "createdTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_time)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "downloadRestrictions"
+             (Jsont.option Download_restrictions_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.download_restrictions)
+        |> Jsont.Object.mem "driveId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.drive_id)
+        |> Jsont.Object.mem "explicitlyTrashed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.explicitly_trashed)
+        |> Jsont.Object.mem "exportLinks"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.export_links)
+        |> Jsont.Object.mem "fileExtension" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_extension)
+        |> Jsont.Object.mem "folderColorRgb" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.folder_color_rgb)
+        |> Jsont.Object.mem "fullFileExtension" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.full_file_extension)
+        |> Jsont.Object.mem "hasAugmentedPermissions" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_augmented_permissions)
+        |> Jsont.Object.mem "hasThumbnail" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_thumbnail)
+        |> Jsont.Object.mem "headRevisionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.head_revision_id)
+        |> Jsont.Object.mem "iconLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.icon_link)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "imageMediaMetadata"
+             (Jsont.option File_image_media_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_media_metadata)
+        |> Jsont.Object.mem "inheritedPermissionsDisabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.inherited_permissions_disabled)
+        |> Jsont.Object.mem "isAppAuthorized" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_app_authorized)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "labelInfo" (Jsont.option File_label_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label_info)
+        |> Jsont.Object.mem "lastModifyingUser" (Jsont.option User.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_modifying_user)
+        |> Jsont.Object.mem "linkShareMetadata"
+             (Jsont.option File_link_share_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.link_share_metadata)
+        |> Jsont.Object.mem "md5Checksum" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.md5_checksum)
+        |> Jsont.Object.mem "mimeType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mime_type)
+        |> Jsont.Object.mem "modifiedByMe" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_by_me)
+        |> Jsont.Object.mem "modifiedByMeTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_by_me_time)
+        |> Jsont.Object.mem "modifiedTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_time)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "originalFilename" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.original_filename)
+        |> Jsont.Object.mem "ownedByMe" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owned_by_me)
+        |> Jsont.Object.mem "owners"
+             (Jsont.option (Jsont.list User.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owners)
+        |> Jsont.Object.mem "parents"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parents)
+        |> Jsont.Object.mem "permissionIds"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permission_ids)
+        |> Jsont.Object.mem "permissions"
+             (Jsont.option (Jsont.list Permission.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "properties"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.mem "quotaBytesUsed"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quota_bytes_used)
+        |> Jsont.Object.mem "resourceKey" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_key)
+        |> Jsont.Object.mem "sha1Checksum" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha1_checksum)
+        |> Jsont.Object.mem "sha256Checksum" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha256_checksum)
+        |> Jsont.Object.mem "shared" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shared)
+        |> Jsont.Object.mem "sharedWithMeTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shared_with_me_time)
+        |> Jsont.Object.mem "sharingUser" (Jsont.option User.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sharing_user)
+        |> Jsont.Object.mem "shortcutDetails"
+             (Jsont.option File_shortcut_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shortcut_details)
+        |> Jsont.Object.mem "size" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.mem "spaces"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spaces)
+        |> Jsont.Object.mem "starred" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starred)
+        |> Jsont.Object.mem "teamDriveId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.team_drive_id)
+        |> Jsont.Object.mem "thumbnailLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.thumbnail_link)
+        |> Jsont.Object.mem "thumbnailVersion"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.thumbnail_version)
+        |> Jsont.Object.mem "trashed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trashed)
+        |> Jsont.Object.mem "trashedTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trashed_time)
+        |> Jsont.Object.mem "trashingUser" (Jsont.option User.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trashing_user)
+        |> Jsont.Object.mem "version" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "videoMediaMetadata"
+             (Jsont.option File_video_media_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.video_media_metadata)
+        |> Jsont.Object.mem "viewedByMe" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.viewed_by_me)
+        |> Jsont.Object.mem "viewedByMeTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.viewed_by_me_time)
+        |> Jsont.Object.mem "viewersCanCopyContent" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.viewers_can_copy_content)
+        |> Jsont.Object.mem "webContentLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.web_content_link)
+        |> Jsont.Object.mem "webViewLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.web_view_link)
+        |> Jsont.Object.mem "writersCanShare" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.writers_can_share)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?app_properties ?capabilities ?client_encryption_details
       ?content_hints ?content_restrictions ?copy_requires_writer_permission
@@ -1733,23 +1811,25 @@ module File_list = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"File_list"
-      (fun files incomplete_search kind next_page_token ->
-        { files; incomplete_search; kind; next_page_token })
-    |> Jsont.Object.mem "files"
-         (Jsont.option (Jsont.list File.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.files)
-    |> Jsont.Object.mem "incompleteSearch" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.incomplete_search)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File_list"
+           (fun files incomplete_search kind next_page_token ->
+             { files; incomplete_search; kind; next_page_token })
+        |> Jsont.Object.mem "files"
+             (Jsont.option (Jsont.list File.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.files)
+        |> Jsont.Object.mem "incompleteSearch" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.incomplete_search)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?files ?incomplete_search ?kind ?next_page_token () =
     { files; incomplete_search; kind; next_page_token }

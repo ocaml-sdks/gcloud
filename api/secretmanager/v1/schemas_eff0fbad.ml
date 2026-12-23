@@ -6,18 +6,20 @@ module Access_secret_version_response = struct
   type t = { name : string; payload : Schemas_f04a4414.Secret_payload.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Access_secret_version_response" (fun name payload ->
-        { name; payload })
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "payload"
-         (Jsont.option Schemas_f04a4414.Secret_payload.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payload)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Access_secret_version_response"
+           (fun name payload -> { name; payload })
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "payload"
+             (Jsont.option Schemas_f04a4414.Secret_payload.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payload)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(name = "") ?payload () = { name; payload }
 end
@@ -26,14 +28,16 @@ module Destroy_secret_version_request = struct
   type t = { etag : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Destroy_secret_version_request" (fun etag ->
-        { etag })
-    |> Jsont.Object.mem "etag"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Destroy_secret_version_request" (fun etag ->
+             { etag })
+        |> Jsont.Object.mem "etag"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(etag = "") () = { etag }
 end
@@ -42,14 +46,16 @@ module Disable_secret_version_request = struct
   type t = { etag : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Disable_secret_version_request" (fun etag ->
-        { etag })
-    |> Jsont.Object.mem "etag"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Disable_secret_version_request" (fun etag ->
+             { etag })
+        |> Jsont.Object.mem "etag"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(etag = "") () = { etag }
 end
@@ -58,14 +64,16 @@ module Enable_secret_version_request = struct
   type t = { etag : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Enable_secret_version_request" (fun etag ->
-        { etag })
-    |> Jsont.Object.mem "etag"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Enable_secret_version_request" (fun etag ->
+             { etag })
+        |> Jsont.Object.mem "etag"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(etag = "") () = { etag }
 end
@@ -78,26 +86,28 @@ module List_secret_versions_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_secret_versions_response"
-      (fun next_page_token total_size versions ->
-        { next_page_token; total_size; versions })
-    |> Jsont.Object.mem "nextPageToken"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "totalSize"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.total_size)
-    |> Jsont.Object.mem "versions"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Schemas_f04a4414.Secret_version.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.versions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_secret_versions_response"
+           (fun next_page_token total_size versions ->
+             { next_page_token; total_size; versions })
+        |> Jsont.Object.mem "nextPageToken"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "totalSize"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.total_size)
+        |> Jsont.Object.mem "versions"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Schemas_f04a4414.Secret_version.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.versions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(next_page_token = "") ?(total_size = 0) ?(versions = []) () =
     { next_page_token; total_size; versions }

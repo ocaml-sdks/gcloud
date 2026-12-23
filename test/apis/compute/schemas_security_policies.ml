@@ -18,10 +18,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Security_policy_adaptive_protection_config_layer7_ddos_defense_config_rule_visibility"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Security_policy_adaptive_protection_config_layer7_ddos_defense_config_rule_visibility"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -42,10 +44,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config_traffic_granularity_config_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config_traffic_granularity_config_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -61,24 +65,26 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config_traffic_granularity_config"
-      (fun enable_each_unique_value type_ value ->
-        { enable_each_unique_value; type_; value })
-    |> Jsont.Object.mem "enableEachUniqueValue" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_each_unique_value)
-    |> Jsont.Object.mem "type"
-         (Jsont.option
-            Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config_traffic_granularity_config_type
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config_traffic_granularity_config"
+           (fun enable_each_unique_value type_ value ->
+             { enable_each_unique_value; type_; value })
+        |> Jsont.Object.mem "enableEachUniqueValue" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_each_unique_value)
+        |> Jsont.Object.mem "type"
+             (Jsont.option
+                Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config_traffic_granularity_config_type
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enable_each_unique_value ?type_ ?value () =
     { enable_each_unique_value; type_; value }
@@ -104,69 +110,71 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config"
-      (fun
-        auto_deploy_confidence_threshold
-        auto_deploy_expiration_sec
-        auto_deploy_impacted_baseline_threshold
-        auto_deploy_load_threshold
-        detection_absolute_qps
-        detection_load_threshold
-        detection_relative_to_baseline_qps
-        name
-        traffic_granularity_configs
-      ->
-        {
-          auto_deploy_confidence_threshold;
-          auto_deploy_expiration_sec;
-          auto_deploy_impacted_baseline_threshold;
-          auto_deploy_load_threshold;
-          detection_absolute_qps;
-          detection_load_threshold;
-          detection_relative_to_baseline_qps;
-          name;
-          traffic_granularity_configs;
-        })
-    |> Jsont.Object.mem "autoDeployConfidenceThreshold"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_deploy_confidence_threshold)
-    |> Jsont.Object.mem "autoDeployExpirationSec" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_deploy_expiration_sec)
-    |> Jsont.Object.mem "autoDeployImpactedBaselineThreshold"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_deploy_impacted_baseline_threshold)
-    |> Jsont.Object.mem "autoDeployLoadThreshold"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_deploy_load_threshold)
-    |> Jsont.Object.mem "detectionAbsoluteQps"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.detection_absolute_qps)
-    |> Jsont.Object.mem "detectionLoadThreshold"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.detection_load_threshold)
-    |> Jsont.Object.mem "detectionRelativeToBaselineQps"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.detection_relative_to_baseline_qps)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "trafficGranularityConfigs"
-         (Jsont.option
-            (Jsont.list
-               Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config_traffic_granularity_config
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.traffic_granularity_configs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config"
+           (fun
+             auto_deploy_confidence_threshold
+             auto_deploy_expiration_sec
+             auto_deploy_impacted_baseline_threshold
+             auto_deploy_load_threshold
+             detection_absolute_qps
+             detection_load_threshold
+             detection_relative_to_baseline_qps
+             name
+             traffic_granularity_configs
+           ->
+             {
+               auto_deploy_confidence_threshold;
+               auto_deploy_expiration_sec;
+               auto_deploy_impacted_baseline_threshold;
+               auto_deploy_load_threshold;
+               detection_absolute_qps;
+               detection_load_threshold;
+               detection_relative_to_baseline_qps;
+               name;
+               traffic_granularity_configs;
+             })
+        |> Jsont.Object.mem "autoDeployConfidenceThreshold"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_deploy_confidence_threshold)
+        |> Jsont.Object.mem "autoDeployExpirationSec" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_deploy_expiration_sec)
+        |> Jsont.Object.mem "autoDeployImpactedBaselineThreshold"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_deploy_impacted_baseline_threshold)
+        |> Jsont.Object.mem "autoDeployLoadThreshold"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_deploy_load_threshold)
+        |> Jsont.Object.mem "detectionAbsoluteQps"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.detection_absolute_qps)
+        |> Jsont.Object.mem "detectionLoadThreshold"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.detection_load_threshold)
+        |> Jsont.Object.mem "detectionRelativeToBaselineQps"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.detection_relative_to_baseline_qps)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "trafficGranularityConfigs"
+             (Jsont.option
+                (Jsont.list
+                   Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config_traffic_granularity_config
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.traffic_granularity_configs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auto_deploy_confidence_threshold ?auto_deploy_expiration_sec
       ?auto_deploy_impacted_baseline_threshold ?auto_deploy_load_threshold
@@ -202,28 +210,30 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Security_policy_adaptive_protection_config_layer7_ddos_defense_config"
-      (fun enable rule_visibility threshold_configs ->
-        { enable; rule_visibility; threshold_configs })
-    |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable)
-    |> Jsont.Object.mem "ruleVisibility"
-         (Jsont.option
-            Security_policy_adaptive_protection_config_layer7_ddos_defense_config_rule_visibility
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rule_visibility)
-    |> Jsont.Object.mem "thresholdConfigs"
-         (Jsont.option
-            (Jsont.list
-               Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.threshold_configs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Security_policy_adaptive_protection_config_layer7_ddos_defense_config"
+           (fun enable rule_visibility threshold_configs ->
+             { enable; rule_visibility; threshold_configs })
+        |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable)
+        |> Jsont.Object.mem "ruleVisibility"
+             (Jsont.option
+                Security_policy_adaptive_protection_config_layer7_ddos_defense_config_rule_visibility
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rule_visibility)
+        |> Jsont.Object.mem "thresholdConfigs"
+             (Jsont.option
+                (Jsont.list
+                   Security_policy_adaptive_protection_config_layer7_ddos_defense_config_threshold_config
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.threshold_configs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enable ?rule_visibility ?threshold_configs () =
     { enable; rule_visibility; threshold_configs }
@@ -237,15 +247,17 @@ module Security_policy_adaptive_protection_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_adaptive_protection_config"
-      (fun layer7_ddos_defense_config -> { layer7_ddos_defense_config })
-    |> Jsont.Object.mem "layer7DdosDefenseConfig"
-         (Jsont.option
-            Security_policy_adaptive_protection_config_layer7_ddos_defense_config
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.layer7_ddos_defense_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_adaptive_protection_config"
+           (fun layer7_ddos_defense_config -> { layer7_ddos_defense_config })
+        |> Jsont.Object.mem "layer7DdosDefenseConfig"
+             (Jsont.option
+                Security_policy_adaptive_protection_config_layer7_ddos_defense_config
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.layer7_ddos_defense_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?layer7_ddos_defense_config () = { layer7_ddos_defense_config }
 end
@@ -254,14 +266,16 @@ module Security_policy_advanced_options_config_json_custom_config = struct
   type t = { content_types : string list option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Security_policy_advanced_options_config_json_custom_config"
-      (fun content_types -> { content_types })
-    |> Jsont.Object.mem "contentTypes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_types)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Security_policy_advanced_options_config_json_custom_config"
+           (fun content_types -> { content_types })
+        |> Jsont.Object.mem "contentTypes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_types)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content_types () = { content_types }
 end
@@ -282,8 +296,10 @@ module Security_policy_advanced_options_config_json_parsing = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Security_policy_advanced_options_config_json_parsing"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Security_policy_advanced_options_config_json_parsing"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Security_policy_advanced_options_config_log_level = struct
@@ -300,8 +316,10 @@ module Security_policy_advanced_options_config_log_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Security_policy_advanced_options_config_log_level"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Security_policy_advanced_options_config_log_level"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Security_policy_advanced_options_config = struct
@@ -316,43 +334,47 @@ module Security_policy_advanced_options_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_advanced_options_config"
-      (fun
-        json_custom_config
-        json_parsing
-        log_level
-        request_body_inspection_size
-        user_ip_request_headers
-      ->
-        {
-          json_custom_config;
-          json_parsing;
-          log_level;
-          request_body_inspection_size;
-          user_ip_request_headers;
-        })
-    |> Jsont.Object.mem "jsonCustomConfig"
-         (Jsont.option
-            Security_policy_advanced_options_config_json_custom_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.json_custom_config)
-    |> Jsont.Object.mem "jsonParsing"
-         (Jsont.option
-            Security_policy_advanced_options_config_json_parsing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.json_parsing)
-    |> Jsont.Object.mem "logLevel"
-         (Jsont.option Security_policy_advanced_options_config_log_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_level)
-    |> Jsont.Object.mem "requestBodyInspectionSize" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_body_inspection_size)
-    |> Jsont.Object.mem "userIpRequestHeaders"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_ip_request_headers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_advanced_options_config"
+           (fun
+             json_custom_config
+             json_parsing
+             log_level
+             request_body_inspection_size
+             user_ip_request_headers
+           ->
+             {
+               json_custom_config;
+               json_parsing;
+               log_level;
+               request_body_inspection_size;
+               user_ip_request_headers;
+             })
+        |> Jsont.Object.mem "jsonCustomConfig"
+             (Jsont.option
+                Security_policy_advanced_options_config_json_custom_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.json_custom_config)
+        |> Jsont.Object.mem "jsonParsing"
+             (Jsont.option
+                Security_policy_advanced_options_config_json_parsing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.json_parsing)
+        |> Jsont.Object.mem "logLevel"
+             (Jsont.option
+                Security_policy_advanced_options_config_log_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_level)
+        |> Jsont.Object.mem "requestBodyInspectionSize"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_body_inspection_size)
+        |> Jsont.Object.mem "userIpRequestHeaders"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_ip_request_headers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?json_custom_config ?json_parsing ?log_level
       ?request_body_inspection_size ?user_ip_request_headers () =
@@ -377,49 +399,51 @@ module Security_policy_association = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_association"
-      (fun
-        attachment_id
-        display_name
-        excluded_folders
-        excluded_projects
-        name
-        security_policy_id
-        short_name
-      ->
-        {
-          attachment_id;
-          display_name;
-          excluded_folders;
-          excluded_projects;
-          name;
-          security_policy_id;
-          short_name;
-        })
-    |> Jsont.Object.mem "attachmentId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attachment_id)
-    |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "excludedFolders"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.excluded_folders)
-    |> Jsont.Object.mem "excludedProjects"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.excluded_projects)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "securityPolicyId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.security_policy_id)
-    |> Jsont.Object.mem "shortName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.short_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_association"
+           (fun
+             attachment_id
+             display_name
+             excluded_folders
+             excluded_projects
+             name
+             security_policy_id
+             short_name
+           ->
+             {
+               attachment_id;
+               display_name;
+               excluded_folders;
+               excluded_projects;
+               name;
+               security_policy_id;
+               short_name;
+             })
+        |> Jsont.Object.mem "attachmentId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attachment_id)
+        |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "excludedFolders"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.excluded_folders)
+        |> Jsont.Object.mem "excludedProjects"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.excluded_projects)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "securityPolicyId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.security_policy_id)
+        |> Jsont.Object.mem "shortName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.short_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attachment_id ?display_name ?excluded_folders ?excluded_projects
       ?name ?security_policy_id ?short_name () =
@@ -462,9 +486,12 @@ module Security_policy_ddos_protection_config_ddos_adaptive_protection = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Security_policy_ddos_protection_config_ddos_adaptive_protection"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Security_policy_ddos_protection_config_ddos_adaptive_protection"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Security_policy_ddos_protection_config_ddos_protection = struct
@@ -483,8 +510,11 @@ module Security_policy_ddos_protection_config_ddos_protection = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Security_policy_ddos_protection_config_ddos_protection"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Security_policy_ddos_protection_config_ddos_protection"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Security_policy_ddos_protection_config = struct
@@ -497,33 +527,35 @@ module Security_policy_ddos_protection_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_ddos_protection_config"
-      (fun
-        ddos_adaptive_protection
-        ddos_impacted_baseline_threshold
-        ddos_protection
-      ->
-        {
-          ddos_adaptive_protection;
-          ddos_impacted_baseline_threshold;
-          ddos_protection;
-        })
-    |> Jsont.Object.mem "ddosAdaptiveProtection"
-         (Jsont.option
-            Security_policy_ddos_protection_config_ddos_adaptive_protection
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ddos_adaptive_protection)
-    |> Jsont.Object.mem "ddosImpactedBaselineThreshold"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ddos_impacted_baseline_threshold)
-    |> Jsont.Object.mem "ddosProtection"
-         (Jsont.option
-            Security_policy_ddos_protection_config_ddos_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ddos_protection)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_ddos_protection_config"
+           (fun
+             ddos_adaptive_protection
+             ddos_impacted_baseline_threshold
+             ddos_protection
+           ->
+             {
+               ddos_adaptive_protection;
+               ddos_impacted_baseline_threshold;
+               ddos_protection;
+             })
+        |> Jsont.Object.mem "ddosAdaptiveProtection"
+             (Jsont.option
+                Security_policy_ddos_protection_config_ddos_adaptive_protection
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ddos_adaptive_protection)
+        |> Jsont.Object.mem "ddosImpactedBaselineThreshold"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ddos_impacted_baseline_threshold)
+        |> Jsont.Object.mem "ddosProtection"
+             (Jsont.option
+                Security_policy_ddos_protection_config_ddos_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ddos_protection)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ddos_adaptive_protection ?ddos_impacted_baseline_threshold
       ?ddos_protection () =
@@ -538,12 +570,14 @@ module Security_policy_recaptcha_options_config = struct
   type t = { redirect_site_key : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_recaptcha_options_config"
-      (fun redirect_site_key -> { redirect_site_key })
-    |> Jsont.Object.mem "redirectSiteKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redirect_site_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_recaptcha_options_config"
+           (fun redirect_site_key -> { redirect_site_key })
+        |> Jsont.Object.mem "redirectSiteKey" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redirect_site_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?redirect_site_key () = { redirect_site_key }
 end
@@ -552,16 +586,18 @@ module Security_policy_rule_http_header_action_http_header_option = struct
   type t = { header_name : string option; header_value : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Security_policy_rule_http_header_action_http_header_option"
-      (fun header_name header_value -> { header_name; header_value })
-    |> Jsont.Object.mem "headerName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header_name)
-    |> Jsont.Object.mem "headerValue" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Security_policy_rule_http_header_action_http_header_option"
+           (fun header_name header_value -> { header_name; header_value })
+        |> Jsont.Object.mem "headerName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header_name)
+        |> Jsont.Object.mem "headerValue" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?header_name ?header_value () = { header_name; header_value }
 end
@@ -573,15 +609,18 @@ module Security_policy_rule_http_header_action = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_rule_http_header_action"
-      (fun request_headers_to_adds -> { request_headers_to_adds })
-    |> Jsont.Object.mem "requestHeadersToAdds"
-         (Jsont.option
-            (Jsont.list
-               Security_policy_rule_http_header_action_http_header_option.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_headers_to_adds)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_rule_http_header_action"
+           (fun request_headers_to_adds -> { request_headers_to_adds })
+        |> Jsont.Object.mem "requestHeadersToAdds"
+             (Jsont.option
+                (Jsont.list
+                   Security_policy_rule_http_header_action_http_header_option
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_headers_to_adds)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?request_headers_to_adds () = { request_headers_to_adds }
 end
@@ -590,13 +629,15 @@ module Security_policy_rule_matcher_config = struct
   type t = { src_ip_ranges : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_rule_matcher_config"
-      (fun src_ip_ranges -> { src_ip_ranges })
-    |> Jsont.Object.mem "srcIpRanges"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.src_ip_ranges)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_rule_matcher_config"
+           (fun src_ip_ranges -> { src_ip_ranges })
+        |> Jsont.Object.mem "srcIpRanges"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.src_ip_ranges)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?src_ip_ranges () = { src_ip_ranges }
 end
@@ -608,19 +649,21 @@ module Security_policy_rule_matcher_expr_options_recaptcha_options = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Security_policy_rule_matcher_expr_options_recaptcha_options"
-      (fun action_token_site_keys session_token_site_keys ->
-        { action_token_site_keys; session_token_site_keys })
-    |> Jsont.Object.mem "actionTokenSiteKeys"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.action_token_site_keys)
-    |> Jsont.Object.mem "sessionTokenSiteKeys"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_token_site_keys)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Security_policy_rule_matcher_expr_options_recaptcha_options"
+           (fun action_token_site_keys session_token_site_keys ->
+             { action_token_site_keys; session_token_site_keys })
+        |> Jsont.Object.mem "actionTokenSiteKeys"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_token_site_keys)
+        |> Jsont.Object.mem "sessionTokenSiteKeys"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_token_site_keys)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?action_token_site_keys ?session_token_site_keys () =
     { action_token_site_keys; session_token_site_keys }
@@ -633,14 +676,17 @@ module Security_policy_rule_matcher_expr_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_rule_matcher_expr_options"
-      (fun recaptcha_options -> { recaptcha_options })
-    |> Jsont.Object.mem "recaptchaOptions"
-         (Jsont.option
-            Security_policy_rule_matcher_expr_options_recaptcha_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recaptcha_options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_rule_matcher_expr_options"
+           (fun recaptcha_options -> { recaptcha_options })
+        |> Jsont.Object.mem "recaptchaOptions"
+             (Jsont.option
+                Security_policy_rule_matcher_expr_options_recaptcha_options
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recaptcha_options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?recaptcha_options () = { recaptcha_options }
 end
@@ -654,24 +700,26 @@ module Security_policy_rule_matcher = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_rule_matcher"
-      (fun config expr expr_options versioned_expr ->
-        { config; expr; expr_options; versioned_expr })
-    |> Jsont.Object.mem "config"
-         (Jsont.option Security_policy_rule_matcher_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "expr" (Jsont.option Schemas_a5a8949a.Expr.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expr)
-    |> Jsont.Object.mem "exprOptions"
-         (Jsont.option Security_policy_rule_matcher_expr_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expr_options)
-    |> Jsont.Object.mem "versionedExpr" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.versioned_expr)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_rule_matcher"
+           (fun config expr expr_options versioned_expr ->
+             { config; expr; expr_options; versioned_expr })
+        |> Jsont.Object.mem "config"
+             (Jsont.option Security_policy_rule_matcher_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "expr" (Jsont.option Schemas_a5a8949a.Expr.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expr)
+        |> Jsont.Object.mem "exprOptions"
+             (Jsont.option Security_policy_rule_matcher_expr_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expr_options)
+        |> Jsont.Object.mem "versionedExpr" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.versioned_expr)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ?expr ?expr_options ?versioned_expr () =
     { config; expr; expr_options; versioned_expr }
@@ -681,17 +729,19 @@ module Security_policy_rule_network_matcher_user_defined_field_match = struct
   type t = { name : string option; values : string list option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Security_policy_rule_network_matcher_user_defined_field_match"
-      (fun name values -> { name; values })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "values"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Security_policy_rule_network_matcher_user_defined_field_match"
+           (fun name values -> { name; values })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "values"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?values () = { name; values }
 end
@@ -711,63 +761,65 @@ module Security_policy_rule_network_matcher = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_rule_network_matcher"
-      (fun
-        dest_ip_ranges
-        dest_ports
-        ip_protocols
-        src_asns
-        src_ip_ranges
-        src_ports
-        src_region_codes
-        user_defined_fields
-      ->
-        {
-          dest_ip_ranges;
-          dest_ports;
-          ip_protocols;
-          src_asns;
-          src_ip_ranges;
-          src_ports;
-          src_region_codes;
-          user_defined_fields;
-        })
-    |> Jsont.Object.mem "destIpRanges"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dest_ip_ranges)
-    |> Jsont.Object.mem "destPorts"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dest_ports)
-    |> Jsont.Object.mem "ipProtocols"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_protocols)
-    |> Jsont.Object.mem "srcAsns"
-         (Jsont.option (Jsont.list Gcloud_runtime.Uint32.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.src_asns)
-    |> Jsont.Object.mem "srcIpRanges"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.src_ip_ranges)
-    |> Jsont.Object.mem "srcPorts"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.src_ports)
-    |> Jsont.Object.mem "srcRegionCodes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.src_region_codes)
-    |> Jsont.Object.mem "userDefinedFields"
-         (Jsont.option
-            (Jsont.list
-               Security_policy_rule_network_matcher_user_defined_field_match
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_defined_fields)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_rule_network_matcher"
+           (fun
+             dest_ip_ranges
+             dest_ports
+             ip_protocols
+             src_asns
+             src_ip_ranges
+             src_ports
+             src_region_codes
+             user_defined_fields
+           ->
+             {
+               dest_ip_ranges;
+               dest_ports;
+               ip_protocols;
+               src_asns;
+               src_ip_ranges;
+               src_ports;
+               src_region_codes;
+               user_defined_fields;
+             })
+        |> Jsont.Object.mem "destIpRanges"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dest_ip_ranges)
+        |> Jsont.Object.mem "destPorts"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dest_ports)
+        |> Jsont.Object.mem "ipProtocols"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_protocols)
+        |> Jsont.Object.mem "srcAsns"
+             (Jsont.option (Jsont.list Gcloud_runtime.Uint32.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.src_asns)
+        |> Jsont.Object.mem "srcIpRanges"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.src_ip_ranges)
+        |> Jsont.Object.mem "srcPorts"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.src_ports)
+        |> Jsont.Object.mem "srcRegionCodes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.src_region_codes)
+        |> Jsont.Object.mem "userDefinedFields"
+             (Jsont.option
+                (Jsont.list
+                   Security_policy_rule_network_matcher_user_defined_field_match
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_defined_fields)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dest_ip_ranges ?dest_ports ?ip_protocols ?src_asns ?src_ip_ranges
       ?src_ports ?src_region_codes ?user_defined_fields () =
@@ -810,10 +862,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Security_policy_rule_preconfigured_waf_config_exclusion_field_params_op"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Security_policy_rule_preconfigured_waf_config_exclusion_field_params_op"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Security_policy_rule_preconfigured_waf_config_exclusion_field_params =
@@ -826,20 +880,22 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Security_policy_rule_preconfigured_waf_config_exclusion_field_params"
-      (fun op val_ -> { op; val_ })
-    |> Jsont.Object.mem "op"
-         (Jsont.option
-            Security_policy_rule_preconfigured_waf_config_exclusion_field_params_op
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "val" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.val_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Security_policy_rule_preconfigured_waf_config_exclusion_field_params"
+           (fun op val_ -> { op; val_ })
+        |> Jsont.Object.mem "op"
+             (Jsont.option
+                Security_policy_rule_preconfigured_waf_config_exclusion_field_params_op
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "val" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.val_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?op ?val_ () = { op; val_ }
 end
@@ -871,69 +927,71 @@ module Security_policy_rule_preconfigured_waf_config_exclusion = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Security_policy_rule_preconfigured_waf_config_exclusion"
-      (fun
-        request_bodies_to_exclude
-        request_cookies_to_exclude
-        request_headers_to_exclude
-        request_query_params_to_exclude
-        request_uris_to_exclude
-        target_rule_ids
-        target_rule_set
-      ->
-        {
-          request_bodies_to_exclude;
-          request_cookies_to_exclude;
-          request_headers_to_exclude;
-          request_query_params_to_exclude;
-          request_uris_to_exclude;
-          target_rule_ids;
-          target_rule_set;
-        })
-    |> Jsont.Object.mem "requestBodiesToExclude"
-         (Jsont.option
-            (Jsont.list
-               Security_policy_rule_preconfigured_waf_config_exclusion_field_params
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_bodies_to_exclude)
-    |> Jsont.Object.mem "requestCookiesToExclude"
-         (Jsont.option
-            (Jsont.list
-               Security_policy_rule_preconfigured_waf_config_exclusion_field_params
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_cookies_to_exclude)
-    |> Jsont.Object.mem "requestHeadersToExclude"
-         (Jsont.option
-            (Jsont.list
-               Security_policy_rule_preconfigured_waf_config_exclusion_field_params
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_headers_to_exclude)
-    |> Jsont.Object.mem "requestQueryParamsToExclude"
-         (Jsont.option
-            (Jsont.list
-               Security_policy_rule_preconfigured_waf_config_exclusion_field_params
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_query_params_to_exclude)
-    |> Jsont.Object.mem "requestUrisToExclude"
-         (Jsont.option
-            (Jsont.list
-               Security_policy_rule_preconfigured_waf_config_exclusion_field_params
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_uris_to_exclude)
-    |> Jsont.Object.mem "targetRuleIds"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_rule_ids)
-    |> Jsont.Object.mem "targetRuleSet" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_rule_set)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Security_policy_rule_preconfigured_waf_config_exclusion"
+           (fun
+             request_bodies_to_exclude
+             request_cookies_to_exclude
+             request_headers_to_exclude
+             request_query_params_to_exclude
+             request_uris_to_exclude
+             target_rule_ids
+             target_rule_set
+           ->
+             {
+               request_bodies_to_exclude;
+               request_cookies_to_exclude;
+               request_headers_to_exclude;
+               request_query_params_to_exclude;
+               request_uris_to_exclude;
+               target_rule_ids;
+               target_rule_set;
+             })
+        |> Jsont.Object.mem "requestBodiesToExclude"
+             (Jsont.option
+                (Jsont.list
+                   Security_policy_rule_preconfigured_waf_config_exclusion_field_params
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_bodies_to_exclude)
+        |> Jsont.Object.mem "requestCookiesToExclude"
+             (Jsont.option
+                (Jsont.list
+                   Security_policy_rule_preconfigured_waf_config_exclusion_field_params
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_cookies_to_exclude)
+        |> Jsont.Object.mem "requestHeadersToExclude"
+             (Jsont.option
+                (Jsont.list
+                   Security_policy_rule_preconfigured_waf_config_exclusion_field_params
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_headers_to_exclude)
+        |> Jsont.Object.mem "requestQueryParamsToExclude"
+             (Jsont.option
+                (Jsont.list
+                   Security_policy_rule_preconfigured_waf_config_exclusion_field_params
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_query_params_to_exclude)
+        |> Jsont.Object.mem "requestUrisToExclude"
+             (Jsont.option
+                (Jsont.list
+                   Security_policy_rule_preconfigured_waf_config_exclusion_field_params
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_uris_to_exclude)
+        |> Jsont.Object.mem "targetRuleIds"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_rule_ids)
+        |> Jsont.Object.mem "targetRuleSet" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_rule_set)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?request_bodies_to_exclude ?request_cookies_to_exclude
       ?request_headers_to_exclude ?request_query_params_to_exclude
@@ -956,15 +1014,17 @@ module Security_policy_rule_preconfigured_waf_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_rule_preconfigured_waf_config"
-      (fun exclusions -> { exclusions })
-    |> Jsont.Object.mem "exclusions"
-         (Jsont.option
-            (Jsont.list
-               Security_policy_rule_preconfigured_waf_config_exclusion.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclusions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_rule_preconfigured_waf_config"
+           (fun exclusions -> { exclusions })
+        |> Jsont.Object.mem "exclusions"
+             (Jsont.option
+                (Jsont.list
+                   Security_policy_rule_preconfigured_waf_config_exclusion.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclusions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?exclusions () = { exclusions }
 end
@@ -973,15 +1033,18 @@ module Security_policy_rule_rate_limit_options_threshold = struct
   type t = { count : int option; interval_sec : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_rule_rate_limit_options_threshold"
-      (fun count interval_sec -> { count; interval_sec })
-    |> Jsont.Object.mem "count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "intervalSec" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval_sec)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Security_policy_rule_rate_limit_options_threshold"
+           (fun count interval_sec -> { count; interval_sec })
+        |> Jsont.Object.mem "count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "intervalSec" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval_sec)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?count ?interval_sec () = { count; interval_sec }
 end
@@ -1033,8 +1096,11 @@ module Security_policy_rule_rate_limit_options_enforce_on_key = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Security_policy_rule_rate_limit_options_enforce_on_key"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Security_policy_rule_rate_limit_options_enforce_on_key"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -1086,10 +1152,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Security_policy_rule_rate_limit_options_enforce_on_key_config_enforce_on_key_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Security_policy_rule_rate_limit_options_enforce_on_key_config_enforce_on_key_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Security_policy_rule_rate_limit_options_enforce_on_key_config = struct
@@ -1102,20 +1170,22 @@ module Security_policy_rule_rate_limit_options_enforce_on_key_config = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Security_policy_rule_rate_limit_options_enforce_on_key_config"
-      (fun enforce_on_key_name enforce_on_key_type ->
-        { enforce_on_key_name; enforce_on_key_type })
-    |> Jsont.Object.mem "enforceOnKeyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enforce_on_key_name)
-    |> Jsont.Object.mem "enforceOnKeyType"
-         (Jsont.option
-            Security_policy_rule_rate_limit_options_enforce_on_key_config_enforce_on_key_type
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enforce_on_key_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Security_policy_rule_rate_limit_options_enforce_on_key_config"
+           (fun enforce_on_key_name enforce_on_key_type ->
+             { enforce_on_key_name; enforce_on_key_type })
+        |> Jsont.Object.mem "enforceOnKeyName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enforce_on_key_name)
+        |> Jsont.Object.mem "enforceOnKeyType"
+             (Jsont.option
+                Security_policy_rule_rate_limit_options_enforce_on_key_config_enforce_on_key_type
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enforce_on_key_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enforce_on_key_name ?enforce_on_key_type () =
     { enforce_on_key_name; enforce_on_key_type }
@@ -1135,8 +1205,10 @@ module Security_policy_rule_redirect_options_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Security_policy_rule_redirect_options_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Security_policy_rule_redirect_options_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Security_policy_rule_redirect_options = struct
@@ -1146,16 +1218,18 @@ module Security_policy_rule_redirect_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_rule_redirect_options"
-      (fun target type_ -> { target; type_ })
-    |> Jsont.Object.mem "target" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Security_policy_rule_redirect_options_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_rule_redirect_options"
+           (fun target type_ -> { target; type_ })
+        |> Jsont.Object.mem "target" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Security_policy_rule_redirect_options_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?target ?type_ () = { target; type_ }
 end
@@ -1178,66 +1252,70 @@ module Security_policy_rule_rate_limit_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_rule_rate_limit_options"
-      (fun
-        ban_duration_sec
-        ban_threshold
-        conform_action
-        enforce_on_key
-        enforce_on_key_configs
-        enforce_on_key_name
-        exceed_action
-        exceed_redirect_options
-        rate_limit_threshold
-      ->
-        {
-          ban_duration_sec;
-          ban_threshold;
-          conform_action;
-          enforce_on_key;
-          enforce_on_key_configs;
-          enforce_on_key_name;
-          exceed_action;
-          exceed_redirect_options;
-          rate_limit_threshold;
-        })
-    |> Jsont.Object.mem "banDurationSec" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ban_duration_sec)
-    |> Jsont.Object.mem "banThreshold"
-         (Jsont.option Security_policy_rule_rate_limit_options_threshold.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ban_threshold)
-    |> Jsont.Object.mem "conformAction" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.conform_action)
-    |> Jsont.Object.mem "enforceOnKey"
-         (Jsont.option
-            Security_policy_rule_rate_limit_options_enforce_on_key.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enforce_on_key)
-    |> Jsont.Object.mem "enforceOnKeyConfigs"
-         (Jsont.option
-            (Jsont.list
-               Security_policy_rule_rate_limit_options_enforce_on_key_config
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enforce_on_key_configs)
-    |> Jsont.Object.mem "enforceOnKeyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enforce_on_key_name)
-    |> Jsont.Object.mem "exceedAction" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exceed_action)
-    |> Jsont.Object.mem "exceedRedirectOptions"
-         (Jsont.option Security_policy_rule_redirect_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exceed_redirect_options)
-    |> Jsont.Object.mem "rateLimitThreshold"
-         (Jsont.option Security_policy_rule_rate_limit_options_threshold.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate_limit_threshold)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_rule_rate_limit_options"
+           (fun
+             ban_duration_sec
+             ban_threshold
+             conform_action
+             enforce_on_key
+             enforce_on_key_configs
+             enforce_on_key_name
+             exceed_action
+             exceed_redirect_options
+             rate_limit_threshold
+           ->
+             {
+               ban_duration_sec;
+               ban_threshold;
+               conform_action;
+               enforce_on_key;
+               enforce_on_key_configs;
+               enforce_on_key_name;
+               exceed_action;
+               exceed_redirect_options;
+               rate_limit_threshold;
+             })
+        |> Jsont.Object.mem "banDurationSec" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ban_duration_sec)
+        |> Jsont.Object.mem "banThreshold"
+             (Jsont.option
+                Security_policy_rule_rate_limit_options_threshold.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ban_threshold)
+        |> Jsont.Object.mem "conformAction" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.conform_action)
+        |> Jsont.Object.mem "enforceOnKey"
+             (Jsont.option
+                Security_policy_rule_rate_limit_options_enforce_on_key.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enforce_on_key)
+        |> Jsont.Object.mem "enforceOnKeyConfigs"
+             (Jsont.option
+                (Jsont.list
+                   Security_policy_rule_rate_limit_options_enforce_on_key_config
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enforce_on_key_configs)
+        |> Jsont.Object.mem "enforceOnKeyName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enforce_on_key_name)
+        |> Jsont.Object.mem "exceedAction" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exceed_action)
+        |> Jsont.Object.mem "exceedRedirectOptions"
+             (Jsont.option Security_policy_rule_redirect_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exceed_redirect_options)
+        |> Jsont.Object.mem "rateLimitThreshold"
+             (Jsont.option
+                Security_policy_rule_rate_limit_options_threshold.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate_limit_threshold)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ban_duration_sec ?ban_threshold ?conform_action ?enforce_on_key
       ?enforce_on_key_configs ?enforce_on_key_name ?exceed_action
@@ -1272,73 +1350,75 @@ module Security_policy_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_rule"
-      (fun
-        action
-        description
-        header_action
-        kind
-        match_
-        network_match
-        preconfigured_waf_config
-        preview
-        priority
-        rate_limit_options
-        redirect_options
-      ->
-        {
-          action;
-          description;
-          header_action;
-          kind;
-          match_;
-          network_match;
-          preconfigured_waf_config;
-          preview;
-          priority;
-          rate_limit_options;
-          redirect_options;
-        })
-    |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "headerAction"
-         (Jsont.option Security_policy_rule_http_header_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header_action)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "match"
-         (Jsont.option Security_policy_rule_matcher.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_)
-    |> Jsont.Object.mem "networkMatch"
-         (Jsont.option Security_policy_rule_network_matcher.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_match)
-    |> Jsont.Object.mem "preconfiguredWafConfig"
-         (Jsont.option Security_policy_rule_preconfigured_waf_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preconfigured_waf_config)
-    |> Jsont.Object.mem "preview" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preview)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "rateLimitOptions"
-         (Jsont.option Security_policy_rule_rate_limit_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate_limit_options)
-    |> Jsont.Object.mem "redirectOptions"
-         (Jsont.option Security_policy_rule_redirect_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redirect_options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_rule"
+           (fun
+             action
+             description
+             header_action
+             kind
+             match_
+             network_match
+             preconfigured_waf_config
+             preview
+             priority
+             rate_limit_options
+             redirect_options
+           ->
+             {
+               action;
+               description;
+               header_action;
+               kind;
+               match_;
+               network_match;
+               preconfigured_waf_config;
+               preview;
+               priority;
+               rate_limit_options;
+               redirect_options;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "headerAction"
+             (Jsont.option Security_policy_rule_http_header_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header_action)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "match"
+             (Jsont.option Security_policy_rule_matcher.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_)
+        |> Jsont.Object.mem "networkMatch"
+             (Jsont.option Security_policy_rule_network_matcher.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_match)
+        |> Jsont.Object.mem "preconfiguredWafConfig"
+             (Jsont.option Security_policy_rule_preconfigured_waf_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preconfigured_waf_config)
+        |> Jsont.Object.mem "preview" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preview)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "rateLimitOptions"
+             (Jsont.option Security_policy_rule_rate_limit_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate_limit_options)
+        |> Jsont.Object.mem "redirectOptions"
+             (Jsont.option Security_policy_rule_redirect_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redirect_options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?action ?description ?header_action ?kind ?match_ ?network_match
       ?preconfigured_waf_config ?preview ?priority ?rate_limit_options
@@ -1378,8 +1458,10 @@ module Security_policy_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Security_policy_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Security_policy_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Security_policy_user_defined_field_base = struct
@@ -1400,8 +1482,10 @@ module Security_policy_user_defined_field_base = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Security_policy_user_defined_field_base" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Security_policy_user_defined_field_base"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Security_policy_user_defined_field = struct
@@ -1414,25 +1498,28 @@ module Security_policy_user_defined_field = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy_user_defined_field"
-      (fun base mask name offset size -> { base; mask; name; offset; size })
-    |> Jsont.Object.mem "base"
-         (Jsont.option Security_policy_user_defined_field_base.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base)
-    |> Jsont.Object.mem "mask" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mask)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "offset" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.offset)
-    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy_user_defined_field"
+           (fun base mask name offset size ->
+             { base; mask; name; offset; size })
+        |> Jsont.Object.mem "base"
+             (Jsont.option Security_policy_user_defined_field_base.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base)
+        |> Jsont.Object.mem "mask" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mask)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "offset" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.offset)
+        |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?base ?mask ?name ?offset ?size () =
     { base; mask; name; offset; size }
@@ -1465,120 +1552,124 @@ module Security_policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_policy"
-      (fun
-        adaptive_protection_config
-        advanced_options_config
-        associations
-        creation_timestamp
-        ddos_protection_config
-        description
-        fingerprint
-        id
-        kind
-        label_fingerprint
-        labels
-        name
-        parent
-        recaptcha_options_config
-        region
-        rules
-        self_link
-        short_name
-        type_
-        user_defined_fields
-      ->
-        {
-          adaptive_protection_config;
-          advanced_options_config;
-          associations;
-          creation_timestamp;
-          ddos_protection_config;
-          description;
-          fingerprint;
-          id;
-          kind;
-          label_fingerprint;
-          labels;
-          name;
-          parent;
-          recaptcha_options_config;
-          region;
-          rules;
-          self_link;
-          short_name;
-          type_;
-          user_defined_fields;
-        })
-    |> Jsont.Object.mem "adaptiveProtectionConfig"
-         (Jsont.option Security_policy_adaptive_protection_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.adaptive_protection_config)
-    |> Jsont.Object.mem "advancedOptionsConfig"
-         (Jsont.option Security_policy_advanced_options_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.advanced_options_config)
-    |> Jsont.Object.mem "associations"
-         (Jsont.option (Jsont.list Security_policy_association.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.associations)
-    |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_timestamp)
-    |> Jsont.Object.mem "ddosProtectionConfig"
-         (Jsont.option Security_policy_ddos_protection_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ddos_protection_config)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "fingerprint" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fingerprint)
-    |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "labelFingerprint" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label_fingerprint)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "recaptchaOptionsConfig"
-         (Jsont.option Security_policy_recaptcha_options_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recaptcha_options_config)
-    |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "rules"
-         (Jsont.option (Jsont.list Security_policy_rule.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "shortName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.short_name)
-    |> Jsont.Object.mem "type" (Jsont.option Security_policy_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "userDefinedFields"
-         (Jsont.option (Jsont.list Security_policy_user_defined_field.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_defined_fields)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_policy"
+           (fun
+             adaptive_protection_config
+             advanced_options_config
+             associations
+             creation_timestamp
+             ddos_protection_config
+             description
+             fingerprint
+             id
+             kind
+             label_fingerprint
+             labels
+             name
+             parent
+             recaptcha_options_config
+             region
+             rules
+             self_link
+             short_name
+             type_
+             user_defined_fields
+           ->
+             {
+               adaptive_protection_config;
+               advanced_options_config;
+               associations;
+               creation_timestamp;
+               ddos_protection_config;
+               description;
+               fingerprint;
+               id;
+               kind;
+               label_fingerprint;
+               labels;
+               name;
+               parent;
+               recaptcha_options_config;
+               region;
+               rules;
+               self_link;
+               short_name;
+               type_;
+               user_defined_fields;
+             })
+        |> Jsont.Object.mem "adaptiveProtectionConfig"
+             (Jsont.option Security_policy_adaptive_protection_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.adaptive_protection_config)
+        |> Jsont.Object.mem "advancedOptionsConfig"
+             (Jsont.option Security_policy_advanced_options_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.advanced_options_config)
+        |> Jsont.Object.mem "associations"
+             (Jsont.option (Jsont.list Security_policy_association.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.associations)
+        |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_timestamp)
+        |> Jsont.Object.mem "ddosProtectionConfig"
+             (Jsont.option Security_policy_ddos_protection_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ddos_protection_config)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "fingerprint" (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fingerprint)
+        |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "labelFingerprint"
+             (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label_fingerprint)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.mem "recaptchaOptionsConfig"
+             (Jsont.option Security_policy_recaptcha_options_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recaptcha_options_config)
+        |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "rules"
+             (Jsont.option (Jsont.list Security_policy_rule.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "shortName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.short_name)
+        |> Jsont.Object.mem "type" (Jsont.option Security_policy_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "userDefinedFields"
+             (Jsont.option
+                (Jsont.list Security_policy_user_defined_field.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_defined_fields)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?adaptive_protection_config ?advanced_options_config ?associations
       ?creation_timestamp ?ddos_protection_config ?description ?fingerprint ?id

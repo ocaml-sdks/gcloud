@@ -70,8 +70,10 @@ module Standard_sql_data_type_type_kind = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Standard_sql_data_type_type_kind" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Standard_sql_data_type_type_kind" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module rec Standard_sql_field_rec : sig
@@ -157,21 +159,21 @@ end
 module Standard_sql_field = struct
   include Standard_sql_field_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ?name ?type_ () = { name; type_ }
 end
 
 module Standard_sql_struct_type = struct
   include Standard_sql_struct_type_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ?fields () = { fields }
 end
 
 module Standard_sql_data_type = struct
   include Standard_sql_data_type_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?array_element_type ?range_element_type ?struct_type ?type_kind () =
     { array_element_type; range_element_type; struct_type; type_kind }

@@ -16,21 +16,25 @@ module Network_network_firewall_policy_enforcement_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_network_firewall_policy_enforcement_order"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_network_firewall_policy_enforcement_order"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Network_params = struct
   type t = { resource_manager_tags : string Gcloud_runtime.String_map.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network_params" (fun resource_manager_tags ->
-        { resource_manager_tags })
-    |> Jsont.Object.mem "resourceManagerTags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_manager_tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network_params" (fun resource_manager_tags ->
+             { resource_manager_tags })
+        |> Jsont.Object.mem "resourceManagerTags"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_manager_tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?resource_manager_tags () = { resource_manager_tags }
 end
@@ -64,9 +68,12 @@ module Network_peering_connection_status_consensus_state_delete_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Network_peering_connection_status_consensus_state_delete_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Network_peering_connection_status_consensus_state_delete_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Network_peering_connection_status_consensus_state_update_status = struct
@@ -92,9 +99,12 @@ module Network_peering_connection_status_consensus_state_update_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Network_peering_connection_status_consensus_state_update_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Network_peering_connection_status_consensus_state_update_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Network_peering_connection_status_consensus_state = struct
@@ -106,21 +116,24 @@ module Network_peering_connection_status_consensus_state = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network_peering_connection_status_consensus_state"
-      (fun delete_status update_status -> { delete_status; update_status })
-    |> Jsont.Object.mem "deleteStatus"
-         (Jsont.option
-            Network_peering_connection_status_consensus_state_delete_status
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_status)
-    |> Jsont.Object.mem "updateStatus"
-         (Jsont.option
-            Network_peering_connection_status_consensus_state_update_status
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Network_peering_connection_status_consensus_state"
+           (fun delete_status update_status -> { delete_status; update_status })
+        |> Jsont.Object.mem "deleteStatus"
+             (Jsont.option
+                Network_peering_connection_status_consensus_state_delete_status
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delete_status)
+        |> Jsont.Object.mem "updateStatus"
+             (Jsont.option
+                Network_peering_connection_status_consensus_state_update_status
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?delete_status ?update_status () = { delete_status; update_status }
 end
@@ -140,9 +153,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Network_peering_connection_status_traffic_configuration_stack_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Network_peering_connection_status_traffic_configuration_stack_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Network_peering_connection_status_traffic_configuration = struct
@@ -157,43 +173,46 @@ module Network_peering_connection_status_traffic_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Network_peering_connection_status_traffic_configuration"
-      (fun
-        export_custom_routes_to_peer
-        export_subnet_routes_with_public_ip_to_peer
-        import_custom_routes_from_peer
-        import_subnet_routes_with_public_ip_from_peer
-        stack_type
-      ->
-        {
-          export_custom_routes_to_peer;
-          export_subnet_routes_with_public_ip_to_peer;
-          import_custom_routes_from_peer;
-          import_subnet_routes_with_public_ip_from_peer;
-          stack_type;
-        })
-    |> Jsont.Object.mem "exportCustomRoutesToPeer" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.export_custom_routes_to_peer)
-    |> Jsont.Object.mem "exportSubnetRoutesWithPublicIpToPeer"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.export_subnet_routes_with_public_ip_to_peer)
-    |> Jsont.Object.mem "importCustomRoutesFromPeer" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.import_custom_routes_from_peer)
-    |> Jsont.Object.mem "importSubnetRoutesWithPublicIpFromPeer"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.import_subnet_routes_with_public_ip_from_peer)
-    |> Jsont.Object.mem "stackType"
-         (Jsont.option
-            Network_peering_connection_status_traffic_configuration_stack_type
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stack_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Network_peering_connection_status_traffic_configuration"
+           (fun
+             export_custom_routes_to_peer
+             export_subnet_routes_with_public_ip_to_peer
+             import_custom_routes_from_peer
+             import_subnet_routes_with_public_ip_from_peer
+             stack_type
+           ->
+             {
+               export_custom_routes_to_peer;
+               export_subnet_routes_with_public_ip_to_peer;
+               import_custom_routes_from_peer;
+               import_subnet_routes_with_public_ip_from_peer;
+               stack_type;
+             })
+        |> Jsont.Object.mem "exportCustomRoutesToPeer" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.export_custom_routes_to_peer)
+        |> Jsont.Object.mem "exportSubnetRoutesWithPublicIpToPeer"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.export_subnet_routes_with_public_ip_to_peer)
+        |> Jsont.Object.mem "importCustomRoutesFromPeer"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.import_custom_routes_from_peer)
+        |> Jsont.Object.mem "importSubnetRoutesWithPublicIpFromPeer"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.import_subnet_routes_with_public_ip_from_peer)
+        |> Jsont.Object.mem "stackType"
+             (Jsont.option
+                Network_peering_connection_status_traffic_configuration_stack_type
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stack_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?export_custom_routes_to_peer
       ?export_subnet_routes_with_public_ip_to_peer
@@ -224,8 +243,10 @@ module Network_peering_connection_status_update_strategy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_peering_connection_status_update_strategy"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_peering_connection_status_update_strategy"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Network_peering_connection_status = struct
@@ -238,23 +259,27 @@ module Network_peering_connection_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network_peering_connection_status"
-      (fun consensus_state traffic_configuration update_strategy ->
-        { consensus_state; traffic_configuration; update_strategy })
-    |> Jsont.Object.mem "consensusState"
-         (Jsont.option Network_peering_connection_status_consensus_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consensus_state)
-    |> Jsont.Object.mem "trafficConfiguration"
-         (Jsont.option
-            Network_peering_connection_status_traffic_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.traffic_configuration)
-    |> Jsont.Object.mem "updateStrategy"
-         (Jsont.option Network_peering_connection_status_update_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_strategy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network_peering_connection_status"
+           (fun consensus_state traffic_configuration update_strategy ->
+             { consensus_state; traffic_configuration; update_strategy })
+        |> Jsont.Object.mem "consensusState"
+             (Jsont.option
+                Network_peering_connection_status_consensus_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consensus_state)
+        |> Jsont.Object.mem "trafficConfiguration"
+             (Jsont.option
+                Network_peering_connection_status_traffic_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.traffic_configuration)
+        |> Jsont.Object.mem "updateStrategy"
+             (Jsont.option
+                Network_peering_connection_status_update_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_strategy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?consensus_state ?traffic_configuration ?update_strategy () =
     { consensus_state; traffic_configuration; update_strategy }
@@ -274,8 +299,10 @@ module Network_peering_stack_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_peering_stack_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_peering_stack_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Network_peering_state = struct
@@ -292,8 +319,10 @@ module Network_peering_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_peering_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_peering_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Network_peering_update_strategy = struct
@@ -312,8 +341,10 @@ module Network_peering_update_strategy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_peering_update_strategy" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_peering_update_strategy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Network_peering = struct
@@ -335,87 +366,89 @@ module Network_peering = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network_peering"
-      (fun
-        auto_create_routes
-        connection_status
-        exchange_subnet_routes
-        export_custom_routes
-        export_subnet_routes_with_public_ip
-        import_custom_routes
-        import_subnet_routes_with_public_ip
-        name
-        network
-        peer_mtu
-        stack_type
-        state
-        state_details
-        update_strategy
-      ->
-        {
-          auto_create_routes;
-          connection_status;
-          exchange_subnet_routes;
-          export_custom_routes;
-          export_subnet_routes_with_public_ip;
-          import_custom_routes;
-          import_subnet_routes_with_public_ip;
-          name;
-          network;
-          peer_mtu;
-          stack_type;
-          state;
-          state_details;
-          update_strategy;
-        })
-    |> Jsont.Object.mem "autoCreateRoutes" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_create_routes)
-    |> Jsont.Object.mem "connectionStatus"
-         (Jsont.option Network_peering_connection_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connection_status)
-    |> Jsont.Object.mem "exchangeSubnetRoutes" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exchange_subnet_routes)
-    |> Jsont.Object.mem "exportCustomRoutes" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.export_custom_routes)
-    |> Jsont.Object.mem "exportSubnetRoutesWithPublicIp"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.export_subnet_routes_with_public_ip)
-    |> Jsont.Object.mem "importCustomRoutes" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.import_custom_routes)
-    |> Jsont.Object.mem "importSubnetRoutesWithPublicIp"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.import_subnet_routes_with_public_ip)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.mem "peerMtu" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.peer_mtu)
-    |> Jsont.Object.mem "stackType"
-         (Jsont.option Network_peering_stack_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stack_type)
-    |> Jsont.Object.mem "state" (Jsont.option Network_peering_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "stateDetails" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state_details)
-    |> Jsont.Object.mem "updateStrategy"
-         (Jsont.option Network_peering_update_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_strategy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network_peering"
+           (fun
+             auto_create_routes
+             connection_status
+             exchange_subnet_routes
+             export_custom_routes
+             export_subnet_routes_with_public_ip
+             import_custom_routes
+             import_subnet_routes_with_public_ip
+             name
+             network
+             peer_mtu
+             stack_type
+             state
+             state_details
+             update_strategy
+           ->
+             {
+               auto_create_routes;
+               connection_status;
+               exchange_subnet_routes;
+               export_custom_routes;
+               export_subnet_routes_with_public_ip;
+               import_custom_routes;
+               import_subnet_routes_with_public_ip;
+               name;
+               network;
+               peer_mtu;
+               stack_type;
+               state;
+               state_details;
+               update_strategy;
+             })
+        |> Jsont.Object.mem "autoCreateRoutes" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_create_routes)
+        |> Jsont.Object.mem "connectionStatus"
+             (Jsont.option Network_peering_connection_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connection_status)
+        |> Jsont.Object.mem "exchangeSubnetRoutes" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exchange_subnet_routes)
+        |> Jsont.Object.mem "exportCustomRoutes" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.export_custom_routes)
+        |> Jsont.Object.mem "exportSubnetRoutesWithPublicIp"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.export_subnet_routes_with_public_ip)
+        |> Jsont.Object.mem "importCustomRoutes" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.import_custom_routes)
+        |> Jsont.Object.mem "importSubnetRoutesWithPublicIp"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.import_subnet_routes_with_public_ip)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network)
+        |> Jsont.Object.mem "peerMtu" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.peer_mtu)
+        |> Jsont.Object.mem "stackType"
+             (Jsont.option Network_peering_stack_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stack_type)
+        |> Jsont.Object.mem "state" (Jsont.option Network_peering_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "stateDetails" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state_details)
+        |> Jsont.Object.mem "updateStrategy"
+             (Jsont.option Network_peering_update_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_strategy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auto_create_routes ?connection_status ?exchange_subnet_routes
       ?export_custom_routes ?export_subnet_routes_with_public_ip
@@ -453,8 +486,10 @@ module Network_routing_config_bgp_best_path_selection_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_routing_config_bgp_best_path_selection_mode"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_routing_config_bgp_best_path_selection_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Network_routing_config_bgp_inter_region_cost = struct
@@ -471,8 +506,10 @@ module Network_routing_config_bgp_inter_region_cost = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_routing_config_bgp_inter_region_cost"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_routing_config_bgp_inter_region_cost"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Network_routing_config_effective_bgp_inter_region_cost = struct
@@ -489,8 +526,11 @@ module Network_routing_config_effective_bgp_inter_region_cost = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_routing_config_effective_bgp_inter_region_cost"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Network_routing_config_effective_bgp_inter_region_cost"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Network_routing_config_routing_mode = struct
@@ -507,8 +547,10 @@ module Network_routing_config_routing_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_routing_config_routing_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_routing_config_routing_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Network_routing_config = struct
@@ -525,47 +567,51 @@ module Network_routing_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network_routing_config"
-      (fun
-        bgp_always_compare_med
-        bgp_best_path_selection_mode
-        bgp_inter_region_cost
-        effective_bgp_always_compare_med
-        effective_bgp_inter_region_cost
-        routing_mode
-      ->
-        {
-          bgp_always_compare_med;
-          bgp_best_path_selection_mode;
-          bgp_inter_region_cost;
-          effective_bgp_always_compare_med;
-          effective_bgp_inter_region_cost;
-          routing_mode;
-        })
-    |> Jsont.Object.mem "bgpAlwaysCompareMed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp_always_compare_med)
-    |> Jsont.Object.mem "bgpBestPathSelectionMode"
-         (Jsont.option Network_routing_config_bgp_best_path_selection_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp_best_path_selection_mode)
-    |> Jsont.Object.mem "bgpInterRegionCost"
-         (Jsont.option Network_routing_config_bgp_inter_region_cost.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp_inter_region_cost)
-    |> Jsont.Object.mem "effectiveBgpAlwaysCompareMed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_bgp_always_compare_med)
-    |> Jsont.Object.mem "effectiveBgpInterRegionCost"
-         (Jsont.option
-            Network_routing_config_effective_bgp_inter_region_cost.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_bgp_inter_region_cost)
-    |> Jsont.Object.mem "routingMode"
-         (Jsont.option Network_routing_config_routing_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.routing_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network_routing_config"
+           (fun
+             bgp_always_compare_med
+             bgp_best_path_selection_mode
+             bgp_inter_region_cost
+             effective_bgp_always_compare_med
+             effective_bgp_inter_region_cost
+             routing_mode
+           ->
+             {
+               bgp_always_compare_med;
+               bgp_best_path_selection_mode;
+               bgp_inter_region_cost;
+               effective_bgp_always_compare_med;
+               effective_bgp_inter_region_cost;
+               routing_mode;
+             })
+        |> Jsont.Object.mem "bgpAlwaysCompareMed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp_always_compare_med)
+        |> Jsont.Object.mem "bgpBestPathSelectionMode"
+             (Jsont.option
+                Network_routing_config_bgp_best_path_selection_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp_best_path_selection_mode)
+        |> Jsont.Object.mem "bgpInterRegionCost"
+             (Jsont.option Network_routing_config_bgp_inter_region_cost.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp_inter_region_cost)
+        |> Jsont.Object.mem "effectiveBgpAlwaysCompareMed"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.effective_bgp_always_compare_med)
+        |> Jsont.Object.mem "effectiveBgpInterRegionCost"
+             (Jsont.option
+                Network_routing_config_effective_bgp_inter_region_cost.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_bgp_inter_region_cost)
+        |> Jsont.Object.mem "routingMode"
+             (Jsont.option Network_routing_config_routing_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.routing_mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bgp_always_compare_med ?bgp_best_path_selection_mode
       ?bgp_inter_region_cost ?effective_bgp_always_compare_med
@@ -607,122 +653,125 @@ module Network = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network"
-      (fun
-        ipv4_range
-        additional_tags
-        auto_create_subnetworks
-        creation_timestamp
-        description
-        enable_ula_internal_ipv6
-        firewall_policy
-        gateway_ipv4
-        id
-        internal_ipv6_range
-        kind
-        mtu
-        name
-        network_firewall_policy_enforcement_order
-        network_profile
-        params
-        peerings
-        routing_config
-        self_link
-        self_link_with_id
-        subnetworks
-      ->
-        {
-          ipv4_range;
-          additional_tags;
-          auto_create_subnetworks;
-          creation_timestamp;
-          description;
-          enable_ula_internal_ipv6;
-          firewall_policy;
-          gateway_ipv4;
-          id;
-          internal_ipv6_range;
-          kind;
-          mtu;
-          name;
-          network_firewall_policy_enforcement_order;
-          network_profile;
-          params;
-          peerings;
-          routing_config;
-          self_link;
-          self_link_with_id;
-          subnetworks;
-        })
-    |> Jsont.Object.mem "IPv4Range" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv4_range)
-    |> Jsont.Object.mem "additionalTags"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.additional_tags)
-    |> Jsont.Object.mem "autoCreateSubnetworks" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_create_subnetworks)
-    |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_timestamp)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enableUlaInternalIpv6" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_ula_internal_ipv6)
-    |> Jsont.Object.mem "firewallPolicy" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.firewall_policy)
-    |> Jsont.Object.mem "gatewayIPv4" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gateway_ipv4)
-    |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "internalIpv6Range" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_ipv6_range)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mtu)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "networkFirewallPolicyEnforcementOrder"
-         (Jsont.option Network_network_firewall_policy_enforcement_order.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_firewall_policy_enforcement_order)
-    |> Jsont.Object.mem "networkProfile" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_profile)
-    |> Jsont.Object.mem "params" (Jsont.option Network_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.params)
-    |> Jsont.Object.mem "peerings"
-         (Jsont.option (Jsont.list Network_peering.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.peerings)
-    |> Jsont.Object.mem "routingConfig"
-         (Jsont.option Network_routing_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.routing_config)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "selfLinkWithId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link_with_id)
-    |> Jsont.Object.mem "subnetworks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subnetworks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network"
+           (fun
+             ipv4_range
+             additional_tags
+             auto_create_subnetworks
+             creation_timestamp
+             description
+             enable_ula_internal_ipv6
+             firewall_policy
+             gateway_ipv4
+             id
+             internal_ipv6_range
+             kind
+             mtu
+             name
+             network_firewall_policy_enforcement_order
+             network_profile
+             params
+             peerings
+             routing_config
+             self_link
+             self_link_with_id
+             subnetworks
+           ->
+             {
+               ipv4_range;
+               additional_tags;
+               auto_create_subnetworks;
+               creation_timestamp;
+               description;
+               enable_ula_internal_ipv6;
+               firewall_policy;
+               gateway_ipv4;
+               id;
+               internal_ipv6_range;
+               kind;
+               mtu;
+               name;
+               network_firewall_policy_enforcement_order;
+               network_profile;
+               params;
+               peerings;
+               routing_config;
+               self_link;
+               self_link_with_id;
+               subnetworks;
+             })
+        |> Jsont.Object.mem "IPv4Range" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv4_range)
+        |> Jsont.Object.mem "additionalTags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.additional_tags)
+        |> Jsont.Object.mem "autoCreateSubnetworks" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_create_subnetworks)
+        |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_timestamp)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enableUlaInternalIpv6" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_ula_internal_ipv6)
+        |> Jsont.Object.mem "firewallPolicy" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.firewall_policy)
+        |> Jsont.Object.mem "gatewayIPv4" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gateway_ipv4)
+        |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "internalIpv6Range" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_ipv6_range)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mtu)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "networkFirewallPolicyEnforcementOrder"
+             (Jsont.option
+                Network_network_firewall_policy_enforcement_order.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_firewall_policy_enforcement_order)
+        |> Jsont.Object.mem "networkProfile" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_profile)
+        |> Jsont.Object.mem "params" (Jsont.option Network_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.params)
+        |> Jsont.Object.mem "peerings"
+             (Jsont.option (Jsont.list Network_peering.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.peerings)
+        |> Jsont.Object.mem "routingConfig"
+             (Jsont.option Network_routing_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.routing_config)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "selfLinkWithId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link_with_id)
+        |> Jsont.Object.mem "subnetworks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subnetworks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ipv4_range ?additional_tags ?auto_create_subnetworks
       ?creation_timestamp ?description ?enable_ula_internal_ipv6
@@ -858,23 +907,27 @@ module Network_list_warning_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_list_warning_code" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_list_warning_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Network_list_warning_data_item = struct
   type t = { key : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network_list_warning_data_item" (fun key value ->
-        { key; value })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network_list_warning_data_item"
+           (fun key value -> { key; value })
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?key ?value () = { key; value }
 end
@@ -887,19 +940,22 @@ module Network_list_warning = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network_list_warning" (fun code data message ->
-        { code; data; message })
-    |> Jsont.Object.mem "code" (Jsont.option Network_list_warning_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "data"
-         (Jsont.option (Jsont.list Network_list_warning_data_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network_list_warning" (fun code data message ->
+             { code; data; message })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Network_list_warning_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "data"
+             (Jsont.option (Jsont.list Network_list_warning_data_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?data ?message () = { code; data; message }
 end
@@ -915,29 +971,31 @@ module Network_list = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network_list"
-      (fun id items kind next_page_token self_link warning ->
-        { id; items; kind; next_page_token; self_link; warning })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Network.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "warning" (Jsont.option Network_list_warning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warning)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network_list"
+           (fun id items kind next_page_token self_link warning ->
+             { id; items; kind; next_page_token; self_link; warning })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "items"
+             (Jsont.option (Jsont.list Network.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "warning" (Jsont.option Network_list_warning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warning)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?items ?kind ?next_page_token ?self_link ?warning () =
     { id; items; kind; next_page_token; self_link; warning }

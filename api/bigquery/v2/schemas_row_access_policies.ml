@@ -6,16 +6,18 @@ module Batch_delete_row_access_policies_request = struct
   type t = { force : bool option; policy_ids : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Batch_delete_row_access_policies_request"
-      (fun force policy_ids -> { force; policy_ids })
-    |> Jsont.Object.mem "force" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.force)
-    |> Jsont.Object.mem "policyIds"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Batch_delete_row_access_policies_request"
+           (fun force policy_ids -> { force; policy_ids })
+        |> Jsont.Object.mem "force" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.force)
+        |> Jsont.Object.mem "policyIds"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?force ?policy_ids () = { force; policy_ids }
 end
@@ -32,46 +34,48 @@ module Row_access_policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Row_access_policy"
-      (fun
-        creation_time
-        etag
-        filter_predicate
-        grantees
-        last_modified_time
-        row_access_policy_reference
-      ->
-        {
-          creation_time;
-          etag;
-          filter_predicate;
-          grantees;
-          last_modified_time;
-          row_access_policy_reference;
-        })
-    |> Jsont.Object.mem "creationTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_time)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "filterPredicate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_predicate)
-    |> Jsont.Object.mem "grantees"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.grantees)
-    |> Jsont.Object.mem "lastModifiedTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_modified_time)
-    |> Jsont.Object.mem "rowAccessPolicyReference"
-         (Jsont.option Schemas_2f4c339e.Row_access_policy_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.row_access_policy_reference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Row_access_policy"
+           (fun
+             creation_time
+             etag
+             filter_predicate
+             grantees
+             last_modified_time
+             row_access_policy_reference
+           ->
+             {
+               creation_time;
+               etag;
+               filter_predicate;
+               grantees;
+               last_modified_time;
+               row_access_policy_reference;
+             })
+        |> Jsont.Object.mem "creationTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_time)
+        |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "filterPredicate" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_predicate)
+        |> Jsont.Object.mem "grantees"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.grantees)
+        |> Jsont.Object.mem "lastModifiedTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_modified_time)
+        |> Jsont.Object.mem "rowAccessPolicyReference"
+             (Jsont.option Schemas_2f4c339e.Row_access_policy_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.row_access_policy_reference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?creation_time ?etag ?filter_predicate ?grantees ?last_modified_time
       ?row_access_policy_reference () =
@@ -92,17 +96,19 @@ module List_row_access_policies_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_row_access_policies_response"
-      (fun next_page_token row_access_policies ->
-        { next_page_token; row_access_policies })
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "rowAccessPolicies"
-         (Jsont.option (Jsont.list Row_access_policy.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.row_access_policies)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_row_access_policies_response"
+           (fun next_page_token row_access_policies ->
+             { next_page_token; row_access_policies })
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "rowAccessPolicies"
+             (Jsont.option (Jsont.list Row_access_policy.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.row_access_policies)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?next_page_token ?row_access_policies () =
     { next_page_token; row_access_policies }

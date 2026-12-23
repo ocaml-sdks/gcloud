@@ -6,14 +6,16 @@ module Time_zone = struct
   type t = { id : string option; version : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Time_zone" (fun id version -> { id; version })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Time_zone" (fun id version -> { id; version })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?version () = { id; version }
 end
@@ -32,48 +34,51 @@ module Date_time = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Date_time"
-      (fun day hours minutes month nanos seconds time_zone utc_offset year ->
-        {
-          day;
-          hours;
-          minutes;
-          month;
-          nanos;
-          seconds;
-          time_zone;
-          utc_offset;
-          year;
-        })
-    |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.day)
-    |> Jsont.Object.mem "hours" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hours)
-    |> Jsont.Object.mem "minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minutes)
-    |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.month)
-    |> Jsont.Object.mem "nanos" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nanos)
-    |> Jsont.Object.mem "seconds" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.seconds)
-    |> Jsont.Object.mem "timeZone" (Jsont.option Time_zone.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_zone)
-    |> Jsont.Object.mem "utcOffset"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.utc_offset)
-    |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.year)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Date_time"
+           (fun
+             day hours minutes month nanos seconds time_zone utc_offset year ->
+             {
+               day;
+               hours;
+               minutes;
+               month;
+               nanos;
+               seconds;
+               time_zone;
+               utc_offset;
+               year;
+             })
+        |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.day)
+        |> Jsont.Object.mem "hours" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hours)
+        |> Jsont.Object.mem "minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.minutes)
+        |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.month)
+        |> Jsont.Object.mem "nanos" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nanos)
+        |> Jsont.Object.mem "seconds" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.seconds)
+        |> Jsont.Object.mem "timeZone" (Jsont.option Time_zone.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_zone)
+        |> Jsont.Object.mem "utcOffset"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.utc_offset)
+        |> Jsont.Object.mem "year" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.year)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?day ?hours ?minutes ?month ?nanos ?seconds ?time_zone ?utc_offset
       ?year () =
@@ -110,8 +115,10 @@ module Periodic_partial_maintenance_schedule_sub_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Periodic_partial_maintenance_schedule_sub_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Periodic_partial_maintenance_schedule_sub_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Periodic_partial_maintenance_schedule_type = struct
@@ -131,8 +138,10 @@ module Periodic_partial_maintenance_schedule_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Periodic_partial_maintenance_schedule_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Periodic_partial_maintenance_schedule_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Periodic_partial_maintenance_schedule = struct
@@ -145,27 +154,36 @@ module Periodic_partial_maintenance_schedule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Periodic_partial_maintenance_schedule"
-      (fun sub_type target_resource type_ window_end_time window_start_time ->
-        { sub_type; target_resource; type_; window_end_time; window_start_time })
-    |> Jsont.Object.mem "subType"
-         (Jsont.option Periodic_partial_maintenance_schedule_sub_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_type)
-    |> Jsont.Object.mem "targetResource" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_resource)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Periodic_partial_maintenance_schedule_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "windowEndTime" (Jsont.option Date_time.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.window_end_time)
-    |> Jsont.Object.mem "windowStartTime" (Jsont.option Date_time.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.window_start_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Periodic_partial_maintenance_schedule"
+           (fun
+             sub_type target_resource type_ window_end_time window_start_time ->
+             {
+               sub_type;
+               target_resource;
+               type_;
+               window_end_time;
+               window_start_time;
+             })
+        |> Jsont.Object.mem "subType"
+             (Jsont.option Periodic_partial_maintenance_schedule_sub_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sub_type)
+        |> Jsont.Object.mem "targetResource" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_resource)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Periodic_partial_maintenance_schedule_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "windowEndTime" (Jsont.option Date_time.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.window_end_time)
+        |> Jsont.Object.mem "windowStartTime" (Jsont.option Date_time.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.window_start_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?sub_type ?target_resource ?type_ ?window_end_time ?window_start_time
       () =
@@ -178,13 +196,16 @@ module Zone_resource_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone_resource_status" (fun upcoming_maintenances ->
-        { upcoming_maintenances })
-    |> Jsont.Object.mem "upcomingMaintenances"
-         (Jsont.option (Jsont.list Periodic_partial_maintenance_schedule.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.upcoming_maintenances)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zone_resource_status"
+           (fun upcoming_maintenances -> { upcoming_maintenances })
+        |> Jsont.Object.mem "upcomingMaintenances"
+             (Jsont.option
+                (Jsont.list Periodic_partial_maintenance_schedule.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.upcoming_maintenances)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?upcoming_maintenances () = { upcoming_maintenances }
 end
@@ -196,7 +217,10 @@ module Zone_status = struct
   let to_string = function DOWN -> "DOWN" | UP -> "UP" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Zone_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Zone_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Zone = struct
@@ -216,75 +240,77 @@ module Zone = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone"
-      (fun
-        available_cpu_platforms
-        creation_timestamp
-        deprecated
-        description
-        id
-        kind
-        name
-        region
-        resource_status
-        self_link
-        status
-        supports_pzs
-      ->
-        {
-          available_cpu_platforms;
-          creation_timestamp;
-          deprecated;
-          description;
-          id;
-          kind;
-          name;
-          region;
-          resource_status;
-          self_link;
-          status;
-          supports_pzs;
-        })
-    |> Jsont.Object.mem "availableCpuPlatforms"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.available_cpu_platforms)
-    |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_timestamp)
-    |> Jsont.Object.mem "deprecated"
-         (Jsont.option Schemas_7b7e86db.Deprecation_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deprecated)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "resourceStatus"
-         (Jsont.option Zone_resource_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_status)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "status" (Jsont.option Zone_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "supportsPzs" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.supports_pzs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zone"
+           (fun
+             available_cpu_platforms
+             creation_timestamp
+             deprecated
+             description
+             id
+             kind
+             name
+             region
+             resource_status
+             self_link
+             status
+             supports_pzs
+           ->
+             {
+               available_cpu_platforms;
+               creation_timestamp;
+               deprecated;
+               description;
+               id;
+               kind;
+               name;
+               region;
+               resource_status;
+               self_link;
+               status;
+               supports_pzs;
+             })
+        |> Jsont.Object.mem "availableCpuPlatforms"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.available_cpu_platforms)
+        |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_timestamp)
+        |> Jsont.Object.mem "deprecated"
+             (Jsont.option Schemas_7b7e86db.Deprecation_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deprecated)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "resourceStatus"
+             (Jsont.option Zone_resource_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_status)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "status" (Jsont.option Zone_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "supportsPzs" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.supports_pzs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?available_cpu_platforms ?creation_timestamp ?deprecated ?description
       ?id ?kind ?name ?region ?resource_status ?self_link ?status ?supports_pzs
@@ -409,23 +435,27 @@ module Zone_list_warning_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Zone_list_warning_code" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Zone_list_warning_code" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Zone_list_warning_data_item = struct
   type t = { key : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone_list_warning_data_item" (fun key value ->
-        { key; value })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zone_list_warning_data_item" (fun key value ->
+             { key; value })
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?key ?value () = { key; value }
 end
@@ -438,19 +468,21 @@ module Zone_list_warning = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone_list_warning" (fun code data message ->
-        { code; data; message })
-    |> Jsont.Object.mem "code" (Jsont.option Zone_list_warning_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "data"
-         (Jsont.option (Jsont.list Zone_list_warning_data_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zone_list_warning" (fun code data message ->
+             { code; data; message })
+        |> Jsont.Object.mem "code" (Jsont.option Zone_list_warning_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "data"
+             (Jsont.option (Jsont.list Zone_list_warning_data_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?data ?message () = { code; data; message }
 end
@@ -466,29 +498,31 @@ module Zone_list = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone_list"
-      (fun id items kind next_page_token self_link warning ->
-        { id; items; kind; next_page_token; self_link; warning })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Zone.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "warning" (Jsont.option Zone_list_warning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warning)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zone_list"
+           (fun id items kind next_page_token self_link warning ->
+             { id; items; kind; next_page_token; self_link; warning })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "items"
+             (Jsont.option (Jsont.list Zone.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "warning" (Jsont.option Zone_list_warning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warning)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?items ?kind ?next_page_token ?self_link ?warning () =
     { id; items; kind; next_page_token; self_link; warning }

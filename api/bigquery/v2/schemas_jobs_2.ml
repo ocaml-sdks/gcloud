@@ -11,23 +11,25 @@ module Vector_search_statistics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Vector_search_statistics"
-      (fun index_unused_reasons index_usage_mode stored_columns_usages ->
-        { index_unused_reasons; index_usage_mode; stored_columns_usages })
-    |> Jsont.Object.mem "indexUnusedReasons"
-         (Jsont.option (Jsont.list Schemas_jobs.Index_unused_reason.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.index_unused_reasons)
-    |> Jsont.Object.mem "indexUsageMode"
-         (Jsont.option
-            Schemas_jobs.Vector_search_statistics_index_usage_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.index_usage_mode)
-    |> Jsont.Object.mem "storedColumnsUsages"
-         (Jsont.option (Jsont.list Schemas_jobs.Stored_columns_usage.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stored_columns_usages)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Vector_search_statistics"
+           (fun index_unused_reasons index_usage_mode stored_columns_usages ->
+             { index_unused_reasons; index_usage_mode; stored_columns_usages })
+        |> Jsont.Object.mem "indexUnusedReasons"
+             (Jsont.option (Jsont.list Schemas_jobs.Index_unused_reason.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.index_unused_reasons)
+        |> Jsont.Object.mem "indexUsageMode"
+             (Jsont.option
+                Schemas_jobs.Vector_search_statistics_index_usage_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.index_usage_mode)
+        |> Jsont.Object.mem "storedColumnsUsages"
+             (Jsont.option (Jsont.list Schemas_jobs.Stored_columns_usage.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stored_columns_usages)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?index_unused_reasons ?index_usage_mode ?stored_columns_usages () =
     { index_unused_reasons; index_usage_mode; stored_columns_usages }
@@ -95,319 +97,328 @@ module Job_statistics2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_statistics2"
-      (fun
-        bi_engine_statistics
-        billing_tier
-        cache_hit
-        dcl_target_dataset
-        dcl_target_table
-        dcl_target_view
-        ddl_affected_row_access_policy_count
-        ddl_destination_table
-        ddl_operation_performed
-        ddl_target_dataset
-        ddl_target_routine
-        ddl_target_row_access_policy
-        ddl_target_table
-        dml_stats
-        estimated_bytes_processed
-        export_data_statistics
-        external_service_costs
-        gen_ai_stats
-        incremental_result_stats
-        load_query_statistics
-        materialized_view_statistics
-        metadata_cache_statistics
-        ml_statistics
-        model_training
-        model_training_current_iteration
-        model_training_expected_total_iteration
-        num_dml_affected_rows
-        object_storage_stats
-        performance_insights
-        query_info
-        query_plan
-        referenced_logical_views
-        referenced_property_graphs
-        referenced_routines
-        referenced_tables
-        reservation_usage
-        schema
-        search_indexing_stats
-        search_statistics
-        spark_statistics
-        statement_type
-        timeline
-        total_bytes_billed
-        total_bytes_processed
-        total_bytes_processed_accuracy
-        total_partitions_processed
-        total_services_sku_slot_ms
-        total_slot_ms
-        transferred_bytes
-        undeclared_query_parameters
-        vector_search_indexing_stats
-        vector_search_statistics
-      ->
-        {
-          bi_engine_statistics;
-          billing_tier;
-          cache_hit;
-          dcl_target_dataset;
-          dcl_target_table;
-          dcl_target_view;
-          ddl_affected_row_access_policy_count;
-          ddl_destination_table;
-          ddl_operation_performed;
-          ddl_target_dataset;
-          ddl_target_routine;
-          ddl_target_row_access_policy;
-          ddl_target_table;
-          dml_stats;
-          estimated_bytes_processed;
-          export_data_statistics;
-          external_service_costs;
-          gen_ai_stats;
-          incremental_result_stats;
-          load_query_statistics;
-          materialized_view_statistics;
-          metadata_cache_statistics;
-          ml_statistics;
-          model_training;
-          model_training_current_iteration;
-          model_training_expected_total_iteration;
-          num_dml_affected_rows;
-          object_storage_stats;
-          performance_insights;
-          query_info;
-          query_plan;
-          referenced_logical_views;
-          referenced_property_graphs;
-          referenced_routines;
-          referenced_tables;
-          reservation_usage;
-          schema;
-          search_indexing_stats;
-          search_statistics;
-          spark_statistics;
-          statement_type;
-          timeline;
-          total_bytes_billed;
-          total_bytes_processed;
-          total_bytes_processed_accuracy;
-          total_partitions_processed;
-          total_services_sku_slot_ms;
-          total_slot_ms;
-          transferred_bytes;
-          undeclared_query_parameters;
-          vector_search_indexing_stats;
-          vector_search_statistics;
-        })
-    |> Jsont.Object.mem "biEngineStatistics"
-         (Jsont.option Schemas_jobs.Bi_engine_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bi_engine_statistics)
-    |> Jsont.Object.mem "billingTier" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_tier)
-    |> Jsont.Object.mem "cacheHit" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_hit)
-    |> Jsont.Object.mem "dclTargetDataset"
-         (Jsont.option Schemas_772cd1af.Dataset_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dcl_target_dataset)
-    |> Jsont.Object.mem "dclTargetTable"
-         (Jsont.option Schemas_3602571c.Table_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dcl_target_table)
-    |> Jsont.Object.mem "dclTargetView"
-         (Jsont.option Schemas_3602571c.Table_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dcl_target_view)
-    |> Jsont.Object.mem "ddlAffectedRowAccessPolicyCount"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ddl_affected_row_access_policy_count)
-    |> Jsont.Object.mem "ddlDestinationTable"
-         (Jsont.option Schemas_3602571c.Table_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ddl_destination_table)
-    |> Jsont.Object.mem "ddlOperationPerformed" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ddl_operation_performed)
-    |> Jsont.Object.mem "ddlTargetDataset"
-         (Jsont.option Schemas_772cd1af.Dataset_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ddl_target_dataset)
-    |> Jsont.Object.mem "ddlTargetRoutine"
-         (Jsont.option Schemas_ac82f699.Routine_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ddl_target_routine)
-    |> Jsont.Object.mem "ddlTargetRowAccessPolicy"
-         (Jsont.option Schemas_2f4c339e.Row_access_policy_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ddl_target_row_access_policy)
-    |> Jsont.Object.mem "ddlTargetTable"
-         (Jsont.option Schemas_3602571c.Table_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ddl_target_table)
-    |> Jsont.Object.mem "dmlStats"
-         (Jsont.option Schemas_jobs.Dml_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dml_stats)
-    |> Jsont.Object.mem "estimatedBytesProcessed"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.estimated_bytes_processed)
-    |> Jsont.Object.mem "exportDataStatistics"
-         (Jsont.option Schemas_jobs.Export_data_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.export_data_statistics)
-    |> Jsont.Object.mem "externalServiceCosts"
-         (Jsont.option (Jsont.list Schemas_jobs.External_service_cost.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_service_costs)
-    |> Jsont.Object.mem "genAiStats"
-         (Jsont.option Schemas_jobs.Gen_ai_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gen_ai_stats)
-    |> Jsont.Object.mem "incrementalResultStats"
-         (Jsont.option Schemas_jobs.Incremental_result_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.incremental_result_stats)
-    |> Jsont.Object.mem "loadQueryStatistics"
-         (Jsont.option Schemas_jobs.Load_query_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.load_query_statistics)
-    |> Jsont.Object.mem "materializedViewStatistics"
-         (Jsont.option Schemas_jobs.Materialized_view_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.materialized_view_statistics)
-    |> Jsont.Object.mem "metadataCacheStatistics"
-         (Jsont.option Schemas_jobs.Metadata_cache_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata_cache_statistics)
-    |> Jsont.Object.mem "mlStatistics"
-         (Jsont.option Schemas_jobs.Ml_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ml_statistics)
-    |> Jsont.Object.mem "modelTraining"
-         (Jsont.option Schemas_jobs.Big_query_model_training.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_training)
-    |> Jsont.Object.mem "modelTrainingCurrentIteration" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_training_current_iteration)
-    |> Jsont.Object.mem "modelTrainingExpectedTotalIteration"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_training_expected_total_iteration)
-    |> Jsont.Object.mem "numDmlAffectedRows"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_dml_affected_rows)
-    |> Jsont.Object.mem "objectStorageStats"
-         (Jsont.option (Jsont.list Schemas_jobs.Object_storage_stats.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.object_storage_stats)
-    |> Jsont.Object.mem "performanceInsights"
-         (Jsont.option Schemas_jobs.Performance_insights.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.performance_insights)
-    |> Jsont.Object.mem "queryInfo" (Jsont.option Schemas_jobs.Query_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_info)
-    |> Jsont.Object.mem "queryPlan"
-         (Jsont.option (Jsont.list Schemas_jobs.Explain_query_stage.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_plan)
-    |> Jsont.Object.mem "referencedLogicalViews"
-         (Jsont.option (Jsont.list Schemas_3602571c.Table_reference.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.referenced_logical_views)
-    |> Jsont.Object.mem "referencedPropertyGraphs"
-         (Jsont.option (Jsont.list Schemas_jobs.Property_graph_reference.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.referenced_property_graphs)
-    |> Jsont.Object.mem "referencedRoutines"
-         (Jsont.option (Jsont.list Schemas_ac82f699.Routine_reference.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.referenced_routines)
-    |> Jsont.Object.mem "referencedTables"
-         (Jsont.option (Jsont.list Schemas_3602571c.Table_reference.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.referenced_tables)
-    |> Jsont.Object.mem "reservationUsage"
-         (Jsont.option
-            (Jsont.list
-               Schemas_jobs.Job_statistics2_reservation_usage_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reservation_usage)
-    |> Jsont.Object.mem "schema"
-         (Jsont.option Schemas_849f0641.Table_schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "searchIndexingStats"
-         (Jsont.option Schemas_jobs.Search_indexing_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search_indexing_stats)
-    |> Jsont.Object.mem "searchStatistics"
-         (Jsont.option Schemas_jobs.Search_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search_statistics)
-    |> Jsont.Object.mem "sparkStatistics"
-         (Jsont.option Schemas_jobs.Spark_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spark_statistics)
-    |> Jsont.Object.mem "statementType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.statement_type)
-    |> Jsont.Object.mem "timeline"
-         (Jsont.option (Jsont.list Schemas_jobs.Query_timeline_sample.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timeline)
-    |> Jsont.Object.mem "totalBytesBilled"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_bytes_billed)
-    |> Jsont.Object.mem "totalBytesProcessed"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_bytes_processed)
-    |> Jsont.Object.mem "totalBytesProcessedAccuracy"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_bytes_processed_accuracy)
-    |> Jsont.Object.mem "totalPartitionsProcessed"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_partitions_processed)
-    |> Jsont.Object.mem "totalServicesSkuSlotMs"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_services_sku_slot_ms)
-    |> Jsont.Object.mem "totalSlotMs" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_slot_ms)
-    |> Jsont.Object.mem "transferredBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transferred_bytes)
-    |> Jsont.Object.mem "undeclaredQueryParameters"
-         (Jsont.option (Jsont.list Schemas_jobs.Query_parameter.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.undeclared_query_parameters)
-    |> Jsont.Object.mem "vectorSearchIndexingStats"
-         (Jsont.option Schemas_jobs.Vector_search_indexing_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vector_search_indexing_stats)
-    |> Jsont.Object.mem "vectorSearchStatistics"
-         (Jsont.option Vector_search_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vector_search_statistics)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_statistics2"
+           (fun
+             bi_engine_statistics
+             billing_tier
+             cache_hit
+             dcl_target_dataset
+             dcl_target_table
+             dcl_target_view
+             ddl_affected_row_access_policy_count
+             ddl_destination_table
+             ddl_operation_performed
+             ddl_target_dataset
+             ddl_target_routine
+             ddl_target_row_access_policy
+             ddl_target_table
+             dml_stats
+             estimated_bytes_processed
+             export_data_statistics
+             external_service_costs
+             gen_ai_stats
+             incremental_result_stats
+             load_query_statistics
+             materialized_view_statistics
+             metadata_cache_statistics
+             ml_statistics
+             model_training
+             model_training_current_iteration
+             model_training_expected_total_iteration
+             num_dml_affected_rows
+             object_storage_stats
+             performance_insights
+             query_info
+             query_plan
+             referenced_logical_views
+             referenced_property_graphs
+             referenced_routines
+             referenced_tables
+             reservation_usage
+             schema
+             search_indexing_stats
+             search_statistics
+             spark_statistics
+             statement_type
+             timeline
+             total_bytes_billed
+             total_bytes_processed
+             total_bytes_processed_accuracy
+             total_partitions_processed
+             total_services_sku_slot_ms
+             total_slot_ms
+             transferred_bytes
+             undeclared_query_parameters
+             vector_search_indexing_stats
+             vector_search_statistics
+           ->
+             {
+               bi_engine_statistics;
+               billing_tier;
+               cache_hit;
+               dcl_target_dataset;
+               dcl_target_table;
+               dcl_target_view;
+               ddl_affected_row_access_policy_count;
+               ddl_destination_table;
+               ddl_operation_performed;
+               ddl_target_dataset;
+               ddl_target_routine;
+               ddl_target_row_access_policy;
+               ddl_target_table;
+               dml_stats;
+               estimated_bytes_processed;
+               export_data_statistics;
+               external_service_costs;
+               gen_ai_stats;
+               incremental_result_stats;
+               load_query_statistics;
+               materialized_view_statistics;
+               metadata_cache_statistics;
+               ml_statistics;
+               model_training;
+               model_training_current_iteration;
+               model_training_expected_total_iteration;
+               num_dml_affected_rows;
+               object_storage_stats;
+               performance_insights;
+               query_info;
+               query_plan;
+               referenced_logical_views;
+               referenced_property_graphs;
+               referenced_routines;
+               referenced_tables;
+               reservation_usage;
+               schema;
+               search_indexing_stats;
+               search_statistics;
+               spark_statistics;
+               statement_type;
+               timeline;
+               total_bytes_billed;
+               total_bytes_processed;
+               total_bytes_processed_accuracy;
+               total_partitions_processed;
+               total_services_sku_slot_ms;
+               total_slot_ms;
+               transferred_bytes;
+               undeclared_query_parameters;
+               vector_search_indexing_stats;
+               vector_search_statistics;
+             })
+        |> Jsont.Object.mem "biEngineStatistics"
+             (Jsont.option Schemas_jobs.Bi_engine_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bi_engine_statistics)
+        |> Jsont.Object.mem "billingTier" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_tier)
+        |> Jsont.Object.mem "cacheHit" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_hit)
+        |> Jsont.Object.mem "dclTargetDataset"
+             (Jsont.option Schemas_772cd1af.Dataset_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dcl_target_dataset)
+        |> Jsont.Object.mem "dclTargetTable"
+             (Jsont.option Schemas_3602571c.Table_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dcl_target_table)
+        |> Jsont.Object.mem "dclTargetView"
+             (Jsont.option Schemas_3602571c.Table_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dcl_target_view)
+        |> Jsont.Object.mem "ddlAffectedRowAccessPolicyCount"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ddl_affected_row_access_policy_count)
+        |> Jsont.Object.mem "ddlDestinationTable"
+             (Jsont.option Schemas_3602571c.Table_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ddl_destination_table)
+        |> Jsont.Object.mem "ddlOperationPerformed" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ddl_operation_performed)
+        |> Jsont.Object.mem "ddlTargetDataset"
+             (Jsont.option Schemas_772cd1af.Dataset_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ddl_target_dataset)
+        |> Jsont.Object.mem "ddlTargetRoutine"
+             (Jsont.option Schemas_ac82f699.Routine_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ddl_target_routine)
+        |> Jsont.Object.mem "ddlTargetRowAccessPolicy"
+             (Jsont.option Schemas_2f4c339e.Row_access_policy_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ddl_target_row_access_policy)
+        |> Jsont.Object.mem "ddlTargetTable"
+             (Jsont.option Schemas_3602571c.Table_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ddl_target_table)
+        |> Jsont.Object.mem "dmlStats"
+             (Jsont.option Schemas_jobs.Dml_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dml_stats)
+        |> Jsont.Object.mem "estimatedBytesProcessed"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.estimated_bytes_processed)
+        |> Jsont.Object.mem "exportDataStatistics"
+             (Jsont.option Schemas_jobs.Export_data_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.export_data_statistics)
+        |> Jsont.Object.mem "externalServiceCosts"
+             (Jsont.option
+                (Jsont.list Schemas_jobs.External_service_cost.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_service_costs)
+        |> Jsont.Object.mem "genAiStats"
+             (Jsont.option Schemas_jobs.Gen_ai_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gen_ai_stats)
+        |> Jsont.Object.mem "incrementalResultStats"
+             (Jsont.option Schemas_jobs.Incremental_result_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.incremental_result_stats)
+        |> Jsont.Object.mem "loadQueryStatistics"
+             (Jsont.option Schemas_jobs.Load_query_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.load_query_statistics)
+        |> Jsont.Object.mem "materializedViewStatistics"
+             (Jsont.option Schemas_jobs.Materialized_view_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.materialized_view_statistics)
+        |> Jsont.Object.mem "metadataCacheStatistics"
+             (Jsont.option Schemas_jobs.Metadata_cache_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata_cache_statistics)
+        |> Jsont.Object.mem "mlStatistics"
+             (Jsont.option Schemas_jobs.Ml_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ml_statistics)
+        |> Jsont.Object.mem "modelTraining"
+             (Jsont.option Schemas_jobs.Big_query_model_training.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_training)
+        |> Jsont.Object.mem "modelTrainingCurrentIteration"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.model_training_current_iteration)
+        |> Jsont.Object.mem "modelTrainingExpectedTotalIteration"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_training_expected_total_iteration)
+        |> Jsont.Object.mem "numDmlAffectedRows"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_dml_affected_rows)
+        |> Jsont.Object.mem "objectStorageStats"
+             (Jsont.option (Jsont.list Schemas_jobs.Object_storage_stats.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.object_storage_stats)
+        |> Jsont.Object.mem "performanceInsights"
+             (Jsont.option Schemas_jobs.Performance_insights.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.performance_insights)
+        |> Jsont.Object.mem "queryInfo"
+             (Jsont.option Schemas_jobs.Query_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_info)
+        |> Jsont.Object.mem "queryPlan"
+             (Jsont.option (Jsont.list Schemas_jobs.Explain_query_stage.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_plan)
+        |> Jsont.Object.mem "referencedLogicalViews"
+             (Jsont.option (Jsont.list Schemas_3602571c.Table_reference.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.referenced_logical_views)
+        |> Jsont.Object.mem "referencedPropertyGraphs"
+             (Jsont.option
+                (Jsont.list Schemas_jobs.Property_graph_reference.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.referenced_property_graphs)
+        |> Jsont.Object.mem "referencedRoutines"
+             (Jsont.option
+                (Jsont.list Schemas_ac82f699.Routine_reference.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.referenced_routines)
+        |> Jsont.Object.mem "referencedTables"
+             (Jsont.option (Jsont.list Schemas_3602571c.Table_reference.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.referenced_tables)
+        |> Jsont.Object.mem "reservationUsage"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_jobs.Job_statistics2_reservation_usage_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reservation_usage)
+        |> Jsont.Object.mem "schema"
+             (Jsont.option Schemas_849f0641.Table_schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.mem "searchIndexingStats"
+             (Jsont.option Schemas_jobs.Search_indexing_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.search_indexing_stats)
+        |> Jsont.Object.mem "searchStatistics"
+             (Jsont.option Schemas_jobs.Search_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.search_statistics)
+        |> Jsont.Object.mem "sparkStatistics"
+             (Jsont.option Schemas_jobs.Spark_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spark_statistics)
+        |> Jsont.Object.mem "statementType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.statement_type)
+        |> Jsont.Object.mem "timeline"
+             (Jsont.option
+                (Jsont.list Schemas_jobs.Query_timeline_sample.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timeline)
+        |> Jsont.Object.mem "totalBytesBilled"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_bytes_billed)
+        |> Jsont.Object.mem "totalBytesProcessed"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_bytes_processed)
+        |> Jsont.Object.mem "totalBytesProcessedAccuracy"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_bytes_processed_accuracy)
+        |> Jsont.Object.mem "totalPartitionsProcessed"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_partitions_processed)
+        |> Jsont.Object.mem "totalServicesSkuSlotMs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_services_sku_slot_ms)
+        |> Jsont.Object.mem "totalSlotMs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_slot_ms)
+        |> Jsont.Object.mem "transferredBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transferred_bytes)
+        |> Jsont.Object.mem "undeclaredQueryParameters"
+             (Jsont.option (Jsont.list Schemas_jobs.Query_parameter.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.undeclared_query_parameters)
+        |> Jsont.Object.mem "vectorSearchIndexingStats"
+             (Jsont.option Schemas_jobs.Vector_search_indexing_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vector_search_indexing_stats)
+        |> Jsont.Object.mem "vectorSearchStatistics"
+             (Jsont.option Vector_search_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vector_search_statistics)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bi_engine_statistics ?billing_tier ?cache_hit ?dcl_target_dataset
       ?dcl_target_table ?dcl_target_view ?ddl_affected_row_access_policy_count
@@ -487,15 +498,17 @@ module Job_statistics_reservation_usage_item = struct
   type t = { name : string option; slot_ms : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_statistics_reservation_usage_item"
-      (fun name slot_ms -> { name; slot_ms })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "slotMs" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.slot_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_statistics_reservation_usage_item"
+           (fun name slot_ms -> { name; slot_ms })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "slotMs" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.slot_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?slot_ms () = { name; slot_ms }
 end
@@ -504,12 +517,14 @@ module Row_level_security_statistics = struct
   type t = { row_level_security_applied : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Row_level_security_statistics"
-      (fun row_level_security_applied -> { row_level_security_applied })
-    |> Jsont.Object.mem "rowLevelSecurityApplied" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.row_level_security_applied)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Row_level_security_statistics"
+           (fun row_level_security_applied -> { row_level_security_applied })
+        |> Jsont.Object.mem "rowLevelSecurityApplied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.row_level_security_applied)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?row_level_security_applied () = { row_level_security_applied }
 end
@@ -534,8 +549,10 @@ module Script_statistics_evaluation_kind = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Script_statistics_evaluation_kind" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Script_statistics_evaluation_kind" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Script_stack_frame = struct
@@ -549,28 +566,37 @@ module Script_stack_frame = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Script_stack_frame"
-      (fun end_column end_line procedure_id start_column start_line text ->
-        { end_column; end_line; procedure_id; start_column; start_line; text })
-    |> Jsont.Object.mem "endColumn" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_column)
-    |> Jsont.Object.mem "endLine" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_line)
-    |> Jsont.Object.mem "procedureId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.procedure_id)
-    |> Jsont.Object.mem "startColumn" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_column)
-    |> Jsont.Object.mem "startLine" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_line)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Script_stack_frame"
+           (fun end_column end_line procedure_id start_column start_line text ->
+             {
+               end_column;
+               end_line;
+               procedure_id;
+               start_column;
+               start_line;
+               text;
+             })
+        |> Jsont.Object.mem "endColumn" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_column)
+        |> Jsont.Object.mem "endLine" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_line)
+        |> Jsont.Object.mem "procedureId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.procedure_id)
+        |> Jsont.Object.mem "startColumn" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_column)
+        |> Jsont.Object.mem "startLine" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_line)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_column ?end_line ?procedure_id ?start_column ?start_line ?text
       () =
@@ -584,17 +610,20 @@ module Script_statistics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Script_statistics"
-      (fun evaluation_kind stack_frames -> { evaluation_kind; stack_frames })
-    |> Jsont.Object.mem "evaluationKind"
-         (Jsont.option Script_statistics_evaluation_kind.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.evaluation_kind)
-    |> Jsont.Object.mem "stackFrames"
-         (Jsont.option (Jsont.list Script_stack_frame.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stack_frames)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Script_statistics"
+           (fun evaluation_kind stack_frames ->
+             { evaluation_kind; stack_frames })
+        |> Jsont.Object.mem "evaluationKind"
+             (Jsont.option Script_statistics_evaluation_kind.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.evaluation_kind)
+        |> Jsont.Object.mem "stackFrames"
+             (Jsont.option (Jsont.list Script_stack_frame.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stack_frames)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?evaluation_kind ?stack_frames () = { evaluation_kind; stack_frames }
 end
@@ -603,11 +632,14 @@ module Session_info = struct
   type t = { session_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Session_info" (fun session_id -> { session_id })
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Session_info" (fun session_id ->
+             { session_id })
+        |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?session_id () = { session_id }
 end
@@ -616,12 +648,14 @@ module Transaction_info = struct
   type t = { transaction_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transaction_info" (fun transaction_id ->
-        { transaction_id })
-    |> Jsont.Object.mem "transactionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transaction_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transaction_info" (fun transaction_id ->
+             { transaction_id })
+        |> Jsont.Object.mem "transactionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transaction_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?transaction_id () = { transaction_id }
 end
@@ -656,151 +690,160 @@ module Job_statistics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_statistics"
-      (fun
-        completion_ratio
-        copy
-        creation_time
-        data_masking_statistics
-        edition
-        end_time
-        extract
-        final_execution_duration_ms
-        global_query_remote_regions
-        load
-        num_child_jobs
-        parent_global_query_job
-        parent_job_id
-        query
-        quota_deferments
-        reservation_group_path
-        reservation_usage
-        reservation_id
-        row_level_security_statistics
-        script_statistics
-        session_info
-        start_time
-        total_bytes_processed
-        total_slot_ms
-        transaction_info
-      ->
-        {
-          completion_ratio;
-          copy;
-          creation_time;
-          data_masking_statistics;
-          edition;
-          end_time;
-          extract;
-          final_execution_duration_ms;
-          global_query_remote_regions;
-          load;
-          num_child_jobs;
-          parent_global_query_job;
-          parent_job_id;
-          query;
-          quota_deferments;
-          reservation_group_path;
-          reservation_usage;
-          reservation_id;
-          row_level_security_statistics;
-          script_statistics;
-          session_info;
-          start_time;
-          total_bytes_processed;
-          total_slot_ms;
-          transaction_info;
-        })
-    |> Jsont.Object.mem "completionRatio" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completion_ratio)
-    |> Jsont.Object.mem "copy" (Jsont.option Schemas_jobs.Job_statistics5.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copy)
-    |> Jsont.Object.mem "creationTime"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_time)
-    |> Jsont.Object.mem "dataMaskingStatistics"
-         (Jsont.option Schemas_jobs.Data_masking_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_masking_statistics)
-    |> Jsont.Object.mem "edition"
-         (Jsont.option Schemas_jobs.Job_statistics_edition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.edition)
-    |> Jsont.Object.mem "endTime" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "extract"
-         (Jsont.option Schemas_jobs.Job_statistics4.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.extract)
-    |> Jsont.Object.mem "finalExecutionDurationMs"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.final_execution_duration_ms)
-    |> Jsont.Object.mem "globalQueryRemoteRegions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.global_query_remote_regions)
-    |> Jsont.Object.mem "load" (Jsont.option Schemas_jobs.Job_statistics3.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.load)
-    |> Jsont.Object.mem "numChildJobs"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_child_jobs)
-    |> Jsont.Object.mem "parentGlobalQueryJob"
-         (Jsont.option Schemas_jobs.Job_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_global_query_job)
-    |> Jsont.Object.mem "parentJobId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_job_id)
-    |> Jsont.Object.mem "query" (Jsont.option Job_statistics2.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "quotaDeferments"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quota_deferments)
-    |> Jsont.Object.mem "reservationGroupPath"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reservation_group_path)
-    |> Jsont.Object.mem "reservationUsage"
-         (Jsont.option (Jsont.list Job_statistics_reservation_usage_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reservation_usage)
-    |> Jsont.Object.mem "reservation_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reservation_id)
-    |> Jsont.Object.mem "rowLevelSecurityStatistics"
-         (Jsont.option Row_level_security_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.row_level_security_statistics)
-    |> Jsont.Object.mem "scriptStatistics"
-         (Jsont.option Script_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.script_statistics)
-    |> Jsont.Object.mem "sessionInfo" (Jsont.option Session_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_info)
-    |> Jsont.Object.mem "startTime" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "totalBytesProcessed"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_bytes_processed)
-    |> Jsont.Object.mem "totalSlotMs" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_slot_ms)
-    |> Jsont.Object.mem "transactionInfo" (Jsont.option Transaction_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transaction_info)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_statistics"
+           (fun
+             completion_ratio
+             copy
+             creation_time
+             data_masking_statistics
+             edition
+             end_time
+             extract
+             final_execution_duration_ms
+             global_query_remote_regions
+             load
+             num_child_jobs
+             parent_global_query_job
+             parent_job_id
+             query
+             quota_deferments
+             reservation_group_path
+             reservation_usage
+             reservation_id
+             row_level_security_statistics
+             script_statistics
+             session_info
+             start_time
+             total_bytes_processed
+             total_slot_ms
+             transaction_info
+           ->
+             {
+               completion_ratio;
+               copy;
+               creation_time;
+               data_masking_statistics;
+               edition;
+               end_time;
+               extract;
+               final_execution_duration_ms;
+               global_query_remote_regions;
+               load;
+               num_child_jobs;
+               parent_global_query_job;
+               parent_job_id;
+               query;
+               quota_deferments;
+               reservation_group_path;
+               reservation_usage;
+               reservation_id;
+               row_level_security_statistics;
+               script_statistics;
+               session_info;
+               start_time;
+               total_bytes_processed;
+               total_slot_ms;
+               transaction_info;
+             })
+        |> Jsont.Object.mem "completionRatio"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completion_ratio)
+        |> Jsont.Object.mem "copy"
+             (Jsont.option Schemas_jobs.Job_statistics5.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.copy)
+        |> Jsont.Object.mem "creationTime"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_time)
+        |> Jsont.Object.mem "dataMaskingStatistics"
+             (Jsont.option Schemas_jobs.Data_masking_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_masking_statistics)
+        |> Jsont.Object.mem "edition"
+             (Jsont.option Schemas_jobs.Job_statistics_edition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.edition)
+        |> Jsont.Object.mem "endTime" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "extract"
+             (Jsont.option Schemas_jobs.Job_statistics4.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.extract)
+        |> Jsont.Object.mem "finalExecutionDurationMs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.final_execution_duration_ms)
+        |> Jsont.Object.mem "globalQueryRemoteRegions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.global_query_remote_regions)
+        |> Jsont.Object.mem "load"
+             (Jsont.option Schemas_jobs.Job_statistics3.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.load)
+        |> Jsont.Object.mem "numChildJobs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_child_jobs)
+        |> Jsont.Object.mem "parentGlobalQueryJob"
+             (Jsont.option Schemas_jobs.Job_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_global_query_job)
+        |> Jsont.Object.mem "parentJobId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_job_id)
+        |> Jsont.Object.mem "query" (Jsont.option Job_statistics2.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "quotaDeferments"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quota_deferments)
+        |> Jsont.Object.mem "reservationGroupPath"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reservation_group_path)
+        |> Jsont.Object.mem "reservationUsage"
+             (Jsont.option
+                (Jsont.list Job_statistics_reservation_usage_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reservation_usage)
+        |> Jsont.Object.mem "reservation_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reservation_id)
+        |> Jsont.Object.mem "rowLevelSecurityStatistics"
+             (Jsont.option Row_level_security_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.row_level_security_statistics)
+        |> Jsont.Object.mem "scriptStatistics"
+             (Jsont.option Script_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.script_statistics)
+        |> Jsont.Object.mem "sessionInfo" (Jsont.option Session_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_info)
+        |> Jsont.Object.mem "startTime"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "totalBytesProcessed"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_bytes_processed)
+        |> Jsont.Object.mem "totalSlotMs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_slot_ms)
+        |> Jsont.Object.mem "transactionInfo"
+             (Jsont.option Transaction_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transaction_info)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?completion_ratio ?copy ?creation_time ?data_masking_statistics
       ?edition ?end_time ?extract ?final_execution_duration_ms
@@ -846,20 +889,22 @@ module Job_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_status" (fun error_result errors state ->
-        { error_result; errors; state })
-    |> Jsont.Object.mem "errorResult"
-         (Jsont.option Schemas_b4653649.Error_proto.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_result)
-    |> Jsont.Object.mem "errors"
-         (Jsont.option (Jsont.list Schemas_b4653649.Error_proto.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_status" (fun error_result errors state ->
+             { error_result; errors; state })
+        |> Jsont.Object.mem "errorResult"
+             (Jsont.option Schemas_b4653649.Error_proto.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_result)
+        |> Jsont.Object.mem "errors"
+             (Jsont.option (Jsont.list Schemas_b4653649.Error_proto.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error_result ?errors ?state () = { error_result; errors; state }
 end
@@ -880,70 +925,72 @@ module Job = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job"
-      (fun
-        configuration
-        etag
-        id
-        job_creation_reason
-        job_reference
-        kind
-        principal_subject
-        self_link
-        statistics
-        status
-        user_email
-      ->
-        {
-          configuration;
-          etag;
-          id;
-          job_creation_reason;
-          job_reference;
-          kind;
-          principal_subject;
-          self_link;
-          statistics;
-          status;
-          user_email;
-        })
-    |> Jsont.Object.mem "configuration"
-         (Jsont.option Schemas_jobs.Job_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.configuration)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "jobCreationReason"
-         (Jsont.option Schemas_jobs.Job_creation_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_creation_reason)
-    |> Jsont.Object.mem "jobReference"
-         (Jsont.option Schemas_jobs.Job_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_reference)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "principal_subject" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.principal_subject)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "statistics" (Jsont.option Job_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.statistics)
-    |> Jsont.Object.mem "status" (Jsont.option Job_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "user_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job"
+           (fun
+             configuration
+             etag
+             id
+             job_creation_reason
+             job_reference
+             kind
+             principal_subject
+             self_link
+             statistics
+             status
+             user_email
+           ->
+             {
+               configuration;
+               etag;
+               id;
+               job_creation_reason;
+               job_reference;
+               kind;
+               principal_subject;
+               self_link;
+               statistics;
+               status;
+               user_email;
+             })
+        |> Jsont.Object.mem "configuration"
+             (Jsont.option Schemas_jobs.Job_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.configuration)
+        |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "jobCreationReason"
+             (Jsont.option Schemas_jobs.Job_creation_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_creation_reason)
+        |> Jsont.Object.mem "jobReference"
+             (Jsont.option Schemas_jobs.Job_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_reference)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "principal_subject" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.principal_subject)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "statistics" (Jsont.option Job_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.statistics)
+        |> Jsont.Object.mem "status" (Jsont.option Job_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "user_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?configuration ?etag ?id ?job_creation_reason ?job_reference ?kind
       ?principal_subject ?self_link ?statistics ?status ?user_email () =
@@ -966,14 +1013,17 @@ module Job_cancel_response = struct
   type t = { job : Job.t option; kind : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_cancel_response" (fun job kind -> { job; kind })
-    |> Jsont.Object.mem "job" (Jsont.option Job.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_cancel_response" (fun job kind ->
+             { job; kind })
+        |> Jsont.Object.mem "job" (Jsont.option Job.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?job ?kind () = { job; kind }
 end
@@ -993,65 +1043,67 @@ module Job_list_jobs_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_list_jobs_item"
-      (fun
-        configuration
-        error_result
-        id
-        job_reference
-        kind
-        principal_subject
-        state
-        statistics
-        status
-        user_email
-      ->
-        {
-          configuration;
-          error_result;
-          id;
-          job_reference;
-          kind;
-          principal_subject;
-          state;
-          statistics;
-          status;
-          user_email;
-        })
-    |> Jsont.Object.mem "configuration"
-         (Jsont.option Schemas_jobs.Job_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.configuration)
-    |> Jsont.Object.mem "errorResult"
-         (Jsont.option Schemas_b4653649.Error_proto.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_result)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "jobReference"
-         (Jsont.option Schemas_jobs.Job_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_reference)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "principal_subject" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.principal_subject)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "statistics" (Jsont.option Job_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.statistics)
-    |> Jsont.Object.mem "status" (Jsont.option Job_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "user_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_list_jobs_item"
+           (fun
+             configuration
+             error_result
+             id
+             job_reference
+             kind
+             principal_subject
+             state
+             statistics
+             status
+             user_email
+           ->
+             {
+               configuration;
+               error_result;
+               id;
+               job_reference;
+               kind;
+               principal_subject;
+               state;
+               statistics;
+               status;
+               user_email;
+             })
+        |> Jsont.Object.mem "configuration"
+             (Jsont.option Schemas_jobs.Job_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.configuration)
+        |> Jsont.Object.mem "errorResult"
+             (Jsont.option Schemas_b4653649.Error_proto.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_result)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "jobReference"
+             (Jsont.option Schemas_jobs.Job_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_reference)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "principal_subject" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.principal_subject)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "statistics" (Jsont.option Job_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.statistics)
+        |> Jsont.Object.mem "status" (Jsont.option Job_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "user_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?configuration ?error_result ?id ?job_reference ?kind
       ?principal_subject ?state ?statistics ?status ?user_email () =
@@ -1079,27 +1131,29 @@ module Job_list = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_list"
-      (fun etag jobs kind next_page_token unreachable ->
-        { etag; jobs; kind; next_page_token; unreachable })
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "jobs"
-         (Jsont.option (Jsont.list Job_list_jobs_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jobs)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "unreachable"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unreachable)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_list"
+           (fun etag jobs kind next_page_token unreachable ->
+             { etag; jobs; kind; next_page_token; unreachable })
+        |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "jobs"
+             (Jsont.option (Jsont.list Job_list_jobs_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jobs)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "unreachable"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unreachable)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?etag ?jobs ?kind ?next_page_token ?unreachable () =
     { etag; jobs; kind; next_page_token; unreachable }
@@ -1125,8 +1179,10 @@ module Query_request_job_creation_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Query_request_job_creation_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Query_request_job_creation_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Query_request_query_results_format = struct
@@ -1149,8 +1205,10 @@ module Query_request_query_results_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Query_request_query_results_format" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Query_request_query_results_format" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Query_request = struct
@@ -1188,164 +1246,168 @@ module Query_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query_request"
-      (fun
-        arrow_serialization_options
-        connection_properties
-        continuous
-        create_session
-        default_dataset
-        destination_encryption_configuration
-        dry_run
-        format_options
-        job_creation_mode
-        job_timeout_ms
-        kind
-        labels
-        location
-        max_results
-        max_slots
-        maximum_bytes_billed
-        parameter_mode
-        preserve_nulls
-        query
-        query_parameters
-        query_results_format
-        request_id
-        reservation
-        secure_context
-        timeout_ms
-        use_legacy_sql
-        use_query_cache
-        write_incremental_results
-      ->
-        {
-          arrow_serialization_options;
-          connection_properties;
-          continuous;
-          create_session;
-          default_dataset;
-          destination_encryption_configuration;
-          dry_run;
-          format_options;
-          job_creation_mode;
-          job_timeout_ms;
-          kind;
-          labels;
-          location;
-          max_results;
-          max_slots;
-          maximum_bytes_billed;
-          parameter_mode;
-          preserve_nulls;
-          query;
-          query_parameters;
-          query_results_format;
-          request_id;
-          reservation;
-          secure_context;
-          timeout_ms;
-          use_legacy_sql;
-          use_query_cache;
-          write_incremental_results;
-        })
-    |> Jsont.Object.mem "arrowSerializationOptions"
-         (Jsont.option Schemas_jobs.Arrow_serialization_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.arrow_serialization_options)
-    |> Jsont.Object.mem "connectionProperties"
-         (Jsont.option (Jsont.list Schemas_jobs.Connection_property.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connection_properties)
-    |> Jsont.Object.mem "continuous" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.continuous)
-    |> Jsont.Object.mem "createSession" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_session)
-    |> Jsont.Object.mem "defaultDataset"
-         (Jsont.option Schemas_772cd1af.Dataset_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_dataset)
-    |> Jsont.Object.mem "destinationEncryptionConfiguration"
-         (Jsont.option Schemas_3602571c.Encryption_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination_encryption_configuration)
-    |> Jsont.Object.mem "dryRun" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dry_run)
-    |> Jsont.Object.mem "formatOptions"
-         (Jsont.option Schemas_jobs.Data_format_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.format_options)
-    |> Jsont.Object.mem "jobCreationMode"
-         (Jsont.option Query_request_job_creation_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_creation_mode)
-    |> Jsont.Object.mem "jobTimeoutMs"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_timeout_ms)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "maxResults" (Jsont.option Gcloud_runtime.Uint32.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_results)
-    |> Jsont.Object.mem "maxSlots" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_slots)
-    |> Jsont.Object.mem "maximumBytesBilled"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maximum_bytes_billed)
-    |> Jsont.Object.mem "parameterMode" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameter_mode)
-    |> Jsont.Object.mem "preserveNulls" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preserve_nulls)
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "queryParameters"
-         (Jsont.option (Jsont.list Schemas_jobs.Query_parameter.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_parameters)
-    |> Jsont.Object.mem "queryResultsFormat"
-         (Jsont.option Query_request_query_results_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_results_format)
-    |> Jsont.Object.mem "requestId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_id)
-    |> Jsont.Object.mem "reservation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reservation)
-    |> Jsont.Object.mem "secureContext"
-         (Jsont.option Schemas_jobs.Secure_context.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secure_context)
-    |> Jsont.Object.mem "timeoutMs" (Jsont.option Gcloud_runtime.Uint32.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timeout_ms)
-    |> Jsont.Object.mem "useLegacySql" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_legacy_sql)
-    |> Jsont.Object.mem "useQueryCache" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_query_cache)
-    |> Jsont.Object.mem "writeIncrementalResults" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_incremental_results)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Query_request"
+           (fun
+             arrow_serialization_options
+             connection_properties
+             continuous
+             create_session
+             default_dataset
+             destination_encryption_configuration
+             dry_run
+             format_options
+             job_creation_mode
+             job_timeout_ms
+             kind
+             labels
+             location
+             max_results
+             max_slots
+             maximum_bytes_billed
+             parameter_mode
+             preserve_nulls
+             query
+             query_parameters
+             query_results_format
+             request_id
+             reservation
+             secure_context
+             timeout_ms
+             use_legacy_sql
+             use_query_cache
+             write_incremental_results
+           ->
+             {
+               arrow_serialization_options;
+               connection_properties;
+               continuous;
+               create_session;
+               default_dataset;
+               destination_encryption_configuration;
+               dry_run;
+               format_options;
+               job_creation_mode;
+               job_timeout_ms;
+               kind;
+               labels;
+               location;
+               max_results;
+               max_slots;
+               maximum_bytes_billed;
+               parameter_mode;
+               preserve_nulls;
+               query;
+               query_parameters;
+               query_results_format;
+               request_id;
+               reservation;
+               secure_context;
+               timeout_ms;
+               use_legacy_sql;
+               use_query_cache;
+               write_incremental_results;
+             })
+        |> Jsont.Object.mem "arrowSerializationOptions"
+             (Jsont.option Schemas_jobs.Arrow_serialization_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.arrow_serialization_options)
+        |> Jsont.Object.mem "connectionProperties"
+             (Jsont.option (Jsont.list Schemas_jobs.Connection_property.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connection_properties)
+        |> Jsont.Object.mem "continuous" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.continuous)
+        |> Jsont.Object.mem "createSession" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_session)
+        |> Jsont.Object.mem "defaultDataset"
+             (Jsont.option Schemas_772cd1af.Dataset_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_dataset)
+        |> Jsont.Object.mem "destinationEncryptionConfiguration"
+             (Jsont.option Schemas_3602571c.Encryption_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination_encryption_configuration)
+        |> Jsont.Object.mem "dryRun" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dry_run)
+        |> Jsont.Object.mem "formatOptions"
+             (Jsont.option Schemas_jobs.Data_format_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.format_options)
+        |> Jsont.Object.mem "jobCreationMode"
+             (Jsont.option Query_request_job_creation_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_creation_mode)
+        |> Jsont.Object.mem "jobTimeoutMs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_timeout_ms)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "maxResults"
+             (Jsont.option Gcloud_runtime.Uint32.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_results)
+        |> Jsont.Object.mem "maxSlots" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_slots)
+        |> Jsont.Object.mem "maximumBytesBilled"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maximum_bytes_billed)
+        |> Jsont.Object.mem "parameterMode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameter_mode)
+        |> Jsont.Object.mem "preserveNulls" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preserve_nulls)
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "queryParameters"
+             (Jsont.option (Jsont.list Schemas_jobs.Query_parameter.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_parameters)
+        |> Jsont.Object.mem "queryResultsFormat"
+             (Jsont.option Query_request_query_results_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_results_format)
+        |> Jsont.Object.mem "requestId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_id)
+        |> Jsont.Object.mem "reservation" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reservation)
+        |> Jsont.Object.mem "secureContext"
+             (Jsont.option Schemas_jobs.Secure_context.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secure_context)
+        |> Jsont.Object.mem "timeoutMs"
+             (Jsont.option Gcloud_runtime.Uint32.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timeout_ms)
+        |> Jsont.Object.mem "useLegacySql" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_legacy_sql)
+        |> Jsont.Object.mem "useQueryCache" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_query_cache)
+        |> Jsont.Object.mem "writeIncrementalResults" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_incremental_results)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?arrow_serialization_options ?connection_properties ?continuous
       ?create_session ?default_dataset ?destination_encryption_configuration
@@ -1416,150 +1478,155 @@ module Query_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query_response"
-      (fun
-        arrow_record_batch
-        arrow_schema
-        cache_hit
-        creation_time
-        dml_stats
-        end_time
-        errors
-        job_complete
-        job_creation_reason
-        job_reference
-        kind
-        location
-        num_dml_affected_rows
-        page_row_count
-        page_token
-        query_id
-        rows
-        schema
-        session_info
-        start_time
-        statement_type
-        total_bytes_billed
-        total_bytes_processed
-        total_rows
-        total_slot_ms
-      ->
-        {
-          arrow_record_batch;
-          arrow_schema;
-          cache_hit;
-          creation_time;
-          dml_stats;
-          end_time;
-          errors;
-          job_complete;
-          job_creation_reason;
-          job_reference;
-          kind;
-          location;
-          num_dml_affected_rows;
-          page_row_count;
-          page_token;
-          query_id;
-          rows;
-          schema;
-          session_info;
-          start_time;
-          statement_type;
-          total_bytes_billed;
-          total_bytes_processed;
-          total_rows;
-          total_slot_ms;
-        })
-    |> Jsont.Object.mem "arrowRecordBatch"
-         (Jsont.option Schemas_jobs.Arrow_record_batch.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.arrow_record_batch)
-    |> Jsont.Object.mem "arrowSchema"
-         (Jsont.option Schemas_jobs.Arrow_schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.arrow_schema)
-    |> Jsont.Object.mem "cacheHit" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_hit)
-    |> Jsont.Object.mem "creationTime"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_time)
-    |> Jsont.Object.mem "dmlStats"
-         (Jsont.option Schemas_jobs.Dml_statistics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dml_stats)
-    |> Jsont.Object.mem "endTime" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "errors"
-         (Jsont.option (Jsont.list Schemas_b4653649.Error_proto.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "jobComplete" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_complete)
-    |> Jsont.Object.mem "jobCreationReason"
-         (Jsont.option Schemas_jobs.Job_creation_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_creation_reason)
-    |> Jsont.Object.mem "jobReference"
-         (Jsont.option Schemas_jobs.Job_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_reference)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "numDmlAffectedRows"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_dml_affected_rows)
-    |> Jsont.Object.mem "pageRowCount"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.page_row_count)
-    |> Jsont.Object.mem "pageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.page_token)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "rows"
-         (Jsont.option (Jsont.list Schemas_fa9806f4.Table_row.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows)
-    |> Jsont.Object.mem "schema"
-         (Jsont.option Schemas_849f0641.Table_schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "sessionInfo" (Jsont.option Session_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_info)
-    |> Jsont.Object.mem "startTime" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "statementType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.statement_type)
-    |> Jsont.Object.mem "totalBytesBilled"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_bytes_billed)
-    |> Jsont.Object.mem "totalBytesProcessed"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_bytes_processed)
-    |> Jsont.Object.mem "totalRows" (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_rows)
-    |> Jsont.Object.mem "totalSlotMs" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_slot_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Query_response"
+           (fun
+             arrow_record_batch
+             arrow_schema
+             cache_hit
+             creation_time
+             dml_stats
+             end_time
+             errors
+             job_complete
+             job_creation_reason
+             job_reference
+             kind
+             location
+             num_dml_affected_rows
+             page_row_count
+             page_token
+             query_id
+             rows
+             schema
+             session_info
+             start_time
+             statement_type
+             total_bytes_billed
+             total_bytes_processed
+             total_rows
+             total_slot_ms
+           ->
+             {
+               arrow_record_batch;
+               arrow_schema;
+               cache_hit;
+               creation_time;
+               dml_stats;
+               end_time;
+               errors;
+               job_complete;
+               job_creation_reason;
+               job_reference;
+               kind;
+               location;
+               num_dml_affected_rows;
+               page_row_count;
+               page_token;
+               query_id;
+               rows;
+               schema;
+               session_info;
+               start_time;
+               statement_type;
+               total_bytes_billed;
+               total_bytes_processed;
+               total_rows;
+               total_slot_ms;
+             })
+        |> Jsont.Object.mem "arrowRecordBatch"
+             (Jsont.option Schemas_jobs.Arrow_record_batch.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.arrow_record_batch)
+        |> Jsont.Object.mem "arrowSchema"
+             (Jsont.option Schemas_jobs.Arrow_schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.arrow_schema)
+        |> Jsont.Object.mem "cacheHit" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_hit)
+        |> Jsont.Object.mem "creationTime"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_time)
+        |> Jsont.Object.mem "dmlStats"
+             (Jsont.option Schemas_jobs.Dml_statistics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dml_stats)
+        |> Jsont.Object.mem "endTime" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "errors"
+             (Jsont.option (Jsont.list Schemas_b4653649.Error_proto.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "jobComplete" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_complete)
+        |> Jsont.Object.mem "jobCreationReason"
+             (Jsont.option Schemas_jobs.Job_creation_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_creation_reason)
+        |> Jsont.Object.mem "jobReference"
+             (Jsont.option Schemas_jobs.Job_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_reference)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "numDmlAffectedRows"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_dml_affected_rows)
+        |> Jsont.Object.mem "pageRowCount"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.page_row_count)
+        |> Jsont.Object.mem "pageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.page_token)
+        |> Jsont.Object.mem "queryId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "rows"
+             (Jsont.option (Jsont.list Schemas_fa9806f4.Table_row.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows)
+        |> Jsont.Object.mem "schema"
+             (Jsont.option Schemas_849f0641.Table_schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.mem "sessionInfo" (Jsont.option Session_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_info)
+        |> Jsont.Object.mem "startTime"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "statementType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.statement_type)
+        |> Jsont.Object.mem "totalBytesBilled"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_bytes_billed)
+        |> Jsont.Object.mem "totalBytesProcessed"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_bytes_processed)
+        |> Jsont.Object.mem "totalRows"
+             (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_rows)
+        |> Jsont.Object.mem "totalSlotMs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_slot_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?arrow_record_batch ?arrow_schema ?cache_hit ?creation_time
       ?dml_stats ?end_time ?errors ?job_complete ?job_creation_reason

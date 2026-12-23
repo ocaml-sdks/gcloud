@@ -40,8 +40,10 @@ module Embed_content_request_embed_content_config_task_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Embed_content_request_embed_content_config_task_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Embed_content_request_embed_content_config_task_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Embed_content_request_embed_content_config = struct
@@ -55,44 +57,46 @@ module Embed_content_request_embed_content_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Embed_content_request_embed_content_config"
-      (fun
-        audio_track_extraction
-        auto_truncate
-        document_ocr
-        output_dimensionality
-        task_type
-        title
-      ->
-        {
-          audio_track_extraction;
-          auto_truncate;
-          document_ocr;
-          output_dimensionality;
-          task_type;
-          title;
-        })
-    |> Jsont.Object.mem "audioTrackExtraction" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audio_track_extraction)
-    |> Jsont.Object.mem "autoTruncate" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_truncate)
-    |> Jsont.Object.mem "documentOcr" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.document_ocr)
-    |> Jsont.Object.mem "outputDimensionality" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.output_dimensionality)
-    |> Jsont.Object.mem "taskType"
-         (Jsont.option
-            Embed_content_request_embed_content_config_task_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.task_type)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Embed_content_request_embed_content_config"
+           (fun
+             audio_track_extraction
+             auto_truncate
+             document_ocr
+             output_dimensionality
+             task_type
+             title
+           ->
+             {
+               audio_track_extraction;
+               auto_truncate;
+               document_ocr;
+               output_dimensionality;
+               task_type;
+               title;
+             })
+        |> Jsont.Object.mem "audioTrackExtraction" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audio_track_extraction)
+        |> Jsont.Object.mem "autoTruncate" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_truncate)
+        |> Jsont.Object.mem "documentOcr" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.document_ocr)
+        |> Jsont.Object.mem "outputDimensionality" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.output_dimensionality)
+        |> Jsont.Object.mem "taskType"
+             (Jsont.option
+                Embed_content_request_embed_content_config_task_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.task_type)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?audio_track_extraction ?auto_truncate ?document_ocr
       ?output_dimensionality ?task_type ?title () =
@@ -144,8 +148,10 @@ module Embed_content_request_task_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Embed_content_request_task_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Embed_content_request_task_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Embed_content_request = struct
@@ -160,49 +166,52 @@ module Embed_content_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Embed_content_request"
-      (fun
-        auto_truncate
-        content
-        embed_content_config
-        model
-        output_dimensionality
-        task_type
-        title
-      ->
-        {
-          auto_truncate;
-          content;
-          embed_content_config;
-          model;
-          output_dimensionality;
-          task_type;
-          title;
-        })
-    |> Jsont.Object.mem "autoTruncate" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_truncate)
-    |> Jsont.Object.mem "content" (Jsont.option Schemas_cc1f6281.Content.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "embedContentConfig"
-         (Jsont.option Embed_content_request_embed_content_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.embed_content_config)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "outputDimensionality" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.output_dimensionality)
-    |> Jsont.Object.mem "taskType"
-         (Jsont.option Embed_content_request_task_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.task_type)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Embed_content_request"
+           (fun
+             auto_truncate
+             content
+             embed_content_config
+             model
+             output_dimensionality
+             task_type
+             title
+           ->
+             {
+               auto_truncate;
+               content;
+               embed_content_config;
+               model;
+               output_dimensionality;
+               task_type;
+               title;
+             })
+        |> Jsont.Object.mem "autoTruncate" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_truncate)
+        |> Jsont.Object.mem "content"
+             (Jsont.option Schemas_cc1f6281.Content.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "embedContentConfig"
+             (Jsont.option Embed_content_request_embed_content_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.embed_content_config)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "outputDimensionality" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.output_dimensionality)
+        |> Jsont.Object.mem "taskType"
+             (Jsont.option Embed_content_request_task_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.task_type)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auto_truncate ?content ?embed_content_config ?model
       ?output_dimensionality ?task_type ?title () =
@@ -221,14 +230,16 @@ module Embed_content_response_embedding = struct
   type t = { values : float list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Embed_content_response_embedding" (fun values ->
-        { values })
-    |> Jsont.Object.mem "values"
-         (Gcloud_runtime.lenient [] (Jsont.list Gcloud_runtime.double))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Embed_content_response_embedding"
+           (fun values -> { values })
+        |> Jsont.Object.mem "values"
+             (Gcloud_runtime.lenient [] (Jsont.list Gcloud_runtime.double))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(values = []) () = { values }
 end
@@ -262,8 +273,10 @@ module Usage_metadata_traffic_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Usage_metadata_traffic_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Usage_metadata_traffic_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Usage_metadata = struct
@@ -283,96 +296,98 @@ module Usage_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Usage_metadata"
-      (fun
-        cache_tokens_details
-        cached_content_token_count
-        candidates_token_count
-        candidates_tokens_details
-        prompt_token_count
-        prompt_tokens_details
-        thoughts_token_count
-        tool_use_prompt_token_count
-        tool_use_prompt_tokens_details
-        total_token_count
-        traffic_type
-      ->
-        {
-          cache_tokens_details;
-          cached_content_token_count;
-          candidates_token_count;
-          candidates_tokens_details;
-          prompt_token_count;
-          prompt_tokens_details;
-          thoughts_token_count;
-          tool_use_prompt_token_count;
-          tool_use_prompt_tokens_details;
-          total_token_count;
-          traffic_type;
-        })
-    |> Jsont.Object.mem "cacheTokensDetails"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Schemas_cc1f6281_2.Modality_token_count.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.cache_tokens_details)
-    |> Jsont.Object.mem "cachedContentTokenCount"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.cached_content_token_count)
-    |> Jsont.Object.mem "candidatesTokenCount"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.candidates_token_count)
-    |> Jsont.Object.mem "candidatesTokensDetails"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Schemas_cc1f6281_2.Modality_token_count.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.candidates_tokens_details)
-    |> Jsont.Object.mem "promptTokenCount"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.prompt_token_count)
-    |> Jsont.Object.mem "promptTokensDetails"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Schemas_cc1f6281_2.Modality_token_count.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.prompt_tokens_details)
-    |> Jsont.Object.mem "thoughtsTokenCount"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.thoughts_token_count)
-    |> Jsont.Object.mem "toolUsePromptTokenCount"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.tool_use_prompt_token_count)
-    |> Jsont.Object.mem "toolUsePromptTokensDetails"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Schemas_cc1f6281_2.Modality_token_count.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.tool_use_prompt_tokens_details)
-    |> Jsont.Object.mem "totalTokenCount"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.total_token_count)
-    |> Jsont.Object.mem "trafficType"
-         (Gcloud_runtime.lenient
-            Usage_metadata_traffic_type.TRAFFIC_TYPE_UNSPECIFIED
-            Usage_metadata_traffic_type.jsont)
-         ~dec_absent:Usage_metadata_traffic_type.TRAFFIC_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Usage_metadata_traffic_type.TRAFFIC_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.traffic_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Usage_metadata"
+           (fun
+             cache_tokens_details
+             cached_content_token_count
+             candidates_token_count
+             candidates_tokens_details
+             prompt_token_count
+             prompt_tokens_details
+             thoughts_token_count
+             tool_use_prompt_token_count
+             tool_use_prompt_tokens_details
+             total_token_count
+             traffic_type
+           ->
+             {
+               cache_tokens_details;
+               cached_content_token_count;
+               candidates_token_count;
+               candidates_tokens_details;
+               prompt_token_count;
+               prompt_tokens_details;
+               thoughts_token_count;
+               tool_use_prompt_token_count;
+               tool_use_prompt_tokens_details;
+               total_token_count;
+               traffic_type;
+             })
+        |> Jsont.Object.mem "cacheTokensDetails"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Schemas_cc1f6281_2.Modality_token_count.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.cache_tokens_details)
+        |> Jsont.Object.mem "cachedContentTokenCount"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.cached_content_token_count)
+        |> Jsont.Object.mem "candidatesTokenCount"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.candidates_token_count)
+        |> Jsont.Object.mem "candidatesTokensDetails"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Schemas_cc1f6281_2.Modality_token_count.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.candidates_tokens_details)
+        |> Jsont.Object.mem "promptTokenCount"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.prompt_token_count)
+        |> Jsont.Object.mem "promptTokensDetails"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Schemas_cc1f6281_2.Modality_token_count.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.prompt_tokens_details)
+        |> Jsont.Object.mem "thoughtsTokenCount"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.thoughts_token_count)
+        |> Jsont.Object.mem "toolUsePromptTokenCount"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.tool_use_prompt_token_count)
+        |> Jsont.Object.mem "toolUsePromptTokensDetails"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Schemas_cc1f6281_2.Modality_token_count.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.tool_use_prompt_tokens_details)
+        |> Jsont.Object.mem "totalTokenCount"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.total_token_count)
+        |> Jsont.Object.mem "trafficType"
+             (Gcloud_runtime.lenient
+                Usage_metadata_traffic_type.TRAFFIC_TYPE_UNSPECIFIED
+                Usage_metadata_traffic_type.jsont)
+             ~dec_absent:Usage_metadata_traffic_type.TRAFFIC_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Usage_metadata_traffic_type.TRAFFIC_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.traffic_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(cache_tokens_details = []) ?(cached_content_token_count = 0)
       ?(candidates_token_count = 0) ?(candidates_tokens_details = [])
@@ -404,22 +419,24 @@ module Embed_content_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Embed_content_response"
-      (fun embedding truncated usage_metadata ->
-        { embedding; truncated; usage_metadata })
-    |> Jsont.Object.mem "embedding"
-         (Jsont.option Embed_content_response_embedding.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.embedding)
-    |> Jsont.Object.mem "truncated"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.truncated)
-    |> Jsont.Object.mem "usageMetadata" (Jsont.option Usage_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.usage_metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Embed_content_response"
+           (fun embedding truncated usage_metadata ->
+             { embedding; truncated; usage_metadata })
+        |> Jsont.Object.mem "embedding"
+             (Jsont.option Embed_content_response_embedding.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.embedding)
+        |> Jsont.Object.mem "truncated"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.truncated)
+        |> Jsont.Object.mem "usageMetadata" (Jsont.option Usage_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.usage_metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?embedding ?(truncated = false) ?usage_metadata () =
     { embedding; truncated; usage_metadata }

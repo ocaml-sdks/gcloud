@@ -22,8 +22,10 @@ module Index_config_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_config_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_config_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Index_config = struct
@@ -34,24 +36,27 @@ module Index_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Index_config" (fun create_time field_path type_ ->
-        { create_time; field_path; type_ })
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "fieldPath"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.field_path)
-    |> Jsont.Object.mem "type"
-         (Gcloud_runtime.lenient Index_config_type.INDEX_TYPE_UNSPECIFIED
-            Index_config_type.jsont)
-         ~dec_absent:Index_config_type.INDEX_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Index_config_type.INDEX_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Index_config"
+           (fun create_time field_path type_ ->
+             { create_time; field_path; type_ })
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "fieldPath"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.field_path)
+        |> Jsont.Object.mem "type"
+             (Gcloud_runtime.lenient Index_config_type.INDEX_TYPE_UNSPECIFIED
+                Index_config_type.jsont)
+             ~dec_absent:Index_config_type.INDEX_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Index_config_type.INDEX_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?create_time ?(field_path = "")
       ?(type_ = Index_config_type.INDEX_TYPE_UNSPECIFIED) () =
@@ -87,8 +92,10 @@ module Log_bucket_lifecycle_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Log_bucket_lifecycle_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Log_bucket_lifecycle_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Log_bucket = struct
@@ -107,89 +114,91 @@ module Log_bucket = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Log_bucket"
-      (fun
-        analytics_enabled
-        cmek_settings
-        create_time
-        description
-        index_configs
-        lifecycle_state
-        locked
-        name
-        restricted_fields
-        retention_days
-        update_time
-      ->
-        {
-          analytics_enabled;
-          cmek_settings;
-          create_time;
-          description;
-          index_configs;
-          lifecycle_state;
-          locked;
-          name;
-          restricted_fields;
-          retention_days;
-          update_time;
-        })
-    |> Jsont.Object.mem "analyticsEnabled"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.analytics_enabled)
-    |> Jsont.Object.mem "cmekSettings"
-         (Jsont.option Schemas_8b329916.Cmek_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cmek_settings)
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "description"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "indexConfigs"
-         (Gcloud_runtime.lenient [] (Jsont.list Index_config.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.index_configs)
-    |> Jsont.Object.mem "lifecycleState"
-         (Gcloud_runtime.lenient
-            Log_bucket_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED
-            Log_bucket_lifecycle_state.jsont)
-         ~dec_absent:Log_bucket_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Log_bucket_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.lifecycle_state)
-    |> Jsont.Object.mem "locked"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.locked)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "restrictedFields"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.restricted_fields)
-    |> Jsont.Object.mem "retentionDays"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.retention_days)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Log_bucket"
+           (fun
+             analytics_enabled
+             cmek_settings
+             create_time
+             description
+             index_configs
+             lifecycle_state
+             locked
+             name
+             restricted_fields
+             retention_days
+             update_time
+           ->
+             {
+               analytics_enabled;
+               cmek_settings;
+               create_time;
+               description;
+               index_configs;
+               lifecycle_state;
+               locked;
+               name;
+               restricted_fields;
+               retention_days;
+               update_time;
+             })
+        |> Jsont.Object.mem "analyticsEnabled"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.analytics_enabled)
+        |> Jsont.Object.mem "cmekSettings"
+             (Jsont.option Schemas_8b329916.Cmek_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cmek_settings)
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "description"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "indexConfigs"
+             (Gcloud_runtime.lenient [] (Jsont.list Index_config.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.index_configs)
+        |> Jsont.Object.mem "lifecycleState"
+             (Gcloud_runtime.lenient
+                Log_bucket_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED
+                Log_bucket_lifecycle_state.jsont)
+             ~dec_absent:Log_bucket_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Log_bucket_lifecycle_state.LIFECYCLE_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.lifecycle_state)
+        |> Jsont.Object.mem "locked"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.locked)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "restrictedFields"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.restricted_fields)
+        |> Jsont.Object.mem "retentionDays"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.retention_days)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(analytics_enabled = false) ?cmek_settings ?create_time
       ?(description = "") ?(index_configs = [])
@@ -216,19 +225,21 @@ module List_buckets_response = struct
   type t = { buckets : Log_bucket.t list; next_page_token : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_buckets_response"
-      (fun buckets next_page_token -> { buckets; next_page_token })
-    |> Jsont.Object.mem "buckets"
-         (Gcloud_runtime.lenient [] (Jsont.list Log_bucket.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.buckets)
-    |> Jsont.Object.mem "nextPageToken"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_buckets_response"
+           (fun buckets next_page_token -> { buckets; next_page_token })
+        |> Jsont.Object.mem "buckets"
+             (Gcloud_runtime.lenient [] (Jsont.list Log_bucket.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.buckets)
+        |> Jsont.Object.mem "nextPageToken"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(buckets = []) ?(next_page_token = "") () =
     { buckets; next_page_token }

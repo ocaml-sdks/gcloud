@@ -25,24 +25,28 @@ module Projected_field_operation = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Projected_field_operation" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Projected_field_operation" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Function_application = struct
   type t = { parameters : Jsont.json list option; type_ : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Function_application" (fun parameters type_ ->
-        { parameters; type_ })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Function_application" (fun parameters type_ ->
+             { parameters; type_ })
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option (Jsont.list Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?parameters ?type_ () = { parameters; type_ }
 end
@@ -61,8 +65,10 @@ module Virtual_field_virtual_field_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Virtual_field_virtual_field_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Virtual_field_virtual_field_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module rec Virtual_field_rec : sig
@@ -230,7 +236,7 @@ end
 module Virtual_field = struct
   include Virtual_field_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?underlying_field_sources ?virtual_field_type () =
     { underlying_field_sources; virtual_field_type }
@@ -239,7 +245,7 @@ end
 module Projected_field = struct
   include Projected_field_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?alias ?cast ?field ?operation ?regex_extraction
       ?sql_aggregation_function ?truncation_granularity ?virtual_field () =
@@ -258,7 +264,7 @@ end
 module Field_source = struct
   include Field_source_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?alias_ref ?column_type ?field ?is_json ?parent_path ?projected_field
       () =
@@ -306,8 +312,10 @@ module Filter_expression_comparator = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Filter_expression_comparator" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Filter_expression_comparator" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Filter_expression = struct
@@ -320,33 +328,40 @@ module Filter_expression = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Filter_expression"
-      (fun
-        comparator field_source field_source_value is_negation literal_value ->
-        {
-          comparator;
-          field_source;
-          field_source_value;
-          is_negation;
-          literal_value;
-        })
-    |> Jsont.Object.mem "comparator"
-         (Jsont.option Filter_expression_comparator.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comparator)
-    |> Jsont.Object.mem "fieldSource" (Jsont.option Field_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.field_source)
-    |> Jsont.Object.mem "fieldSourceValue" (Jsont.option Field_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.field_source_value)
-    |> Jsont.Object.mem "isNegation" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_negation)
-    |> Jsont.Object.mem "literalValue" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.literal_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Filter_expression"
+           (fun
+             comparator
+             field_source
+             field_source_value
+             is_negation
+             literal_value
+           ->
+             {
+               comparator;
+               field_source;
+               field_source_value;
+               is_negation;
+               literal_value;
+             })
+        |> Jsont.Object.mem "comparator"
+             (Jsont.option Filter_expression_comparator.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comparator)
+        |> Jsont.Object.mem "fieldSource" (Jsont.option Field_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.field_source)
+        |> Jsont.Object.mem "fieldSourceValue" (Jsont.option Field_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.field_source_value)
+        |> Jsont.Object.mem "isNegation" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_negation)
+        |> Jsont.Object.mem "literalValue" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.literal_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comparator ?field_source ?field_source_value ?is_negation
       ?literal_value () =
@@ -371,8 +386,10 @@ module Filter_predicate_operator_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Filter_predicate_operator_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Filter_predicate_operator_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Filter_predicate = struct
@@ -400,7 +417,7 @@ module Filter_predicate = struct
            ~enc:(fun (r : t) -> r.operator_type)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?child_predicates ?leaf_predicate ?operator_type () =
     { child_predicates; leaf_predicate; operator_type }
@@ -410,11 +427,13 @@ module Summary_field = struct
   type t = { field : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Summary_field" (fun field -> { field })
-    |> Jsont.Object.mem "field" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Summary_field" (fun field -> { field })
+        |> Jsont.Object.mem "field" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?field () = { field }
 end
@@ -428,23 +447,25 @@ module Logging_query = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Logging_query"
-      (fun filter summary_field_end summary_field_start summary_fields ->
-        { filter; summary_field_end; summary_field_start; summary_fields })
-    |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "summaryFieldEnd" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.summary_field_end)
-    |> Jsont.Object.mem "summaryFieldStart" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.summary_field_start)
-    |> Jsont.Object.mem "summaryFields"
-         (Jsont.option (Jsont.list Summary_field.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.summary_fields)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Logging_query"
+           (fun filter summary_field_end summary_field_start summary_fields ->
+             { filter; summary_field_end; summary_field_start; summary_fields })
+        |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "summaryFieldEnd" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.summary_field_end)
+        |> Jsont.Object.mem "summaryFieldStart" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.summary_field_start)
+        |> Jsont.Object.mem "summaryFields"
+             (Jsont.option (Jsont.list Summary_field.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.summary_fields)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?filter ?summary_field_end ?summary_field_start ?summary_fields () =
     { filter; summary_field_end; summary_field_start; summary_fields }
@@ -473,8 +494,10 @@ module Sort_order_parameter_sort_order_direction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sort_order_parameter_sort_order_direction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sort_order_parameter_sort_order_direction"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Sort_order_parameter = struct
@@ -484,17 +507,19 @@ module Sort_order_parameter = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sort_order_parameter"
-      (fun field_source sort_order_direction ->
-        { field_source; sort_order_direction })
-    |> Jsont.Object.mem "fieldSource" (Jsont.option Field_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.field_source)
-    |> Jsont.Object.mem "sortOrderDirection"
-         (Jsont.option Sort_order_parameter_sort_order_direction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sort_order_direction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sort_order_parameter"
+           (fun field_source sort_order_direction ->
+             { field_source; sort_order_direction })
+        |> Jsont.Object.mem "fieldSource" (Jsont.option Field_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.field_source)
+        |> Jsont.Object.mem "sortOrderDirection"
+             (Jsont.option Sort_order_parameter_sort_order_direction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort_order_direction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?field_source ?sort_order_direction () =
     { field_source; sort_order_direction }
@@ -511,31 +536,41 @@ module Query_builder_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query_builder_config"
-      (fun field_sources filter limit order_bys resource_names search_term ->
-        { field_sources; filter; limit; order_bys; resource_names; search_term })
-    |> Jsont.Object.mem "fieldSources"
-         (Jsont.option (Jsont.list Field_source.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.field_sources)
-    |> Jsont.Object.mem "filter" (Jsont.option Filter_predicate.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "limit" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "orderBys"
-         (Jsont.option (Jsont.list Sort_order_parameter.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.order_bys)
-    |> Jsont.Object.mem "resourceNames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_names)
-    |> Jsont.Object.mem "searchTerm" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search_term)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Query_builder_config"
+           (fun
+             field_sources filter limit order_bys resource_names search_term ->
+             {
+               field_sources;
+               filter;
+               limit;
+               order_bys;
+               resource_names;
+               search_term;
+             })
+        |> Jsont.Object.mem "fieldSources"
+             (Jsont.option (Jsont.list Field_source.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.field_sources)
+        |> Jsont.Object.mem "filter" (Jsont.option Filter_predicate.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "limit" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "orderBys"
+             (Jsont.option (Jsont.list Sort_order_parameter.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.order_bys)
+        |> Jsont.Object.mem "resourceNames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_names)
+        |> Jsont.Object.mem "searchTerm" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.search_term)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?field_sources ?filter ?limit ?order_bys ?resource_names ?search_term
       () =
@@ -549,15 +584,19 @@ module Ops_analytics_query = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ops_analytics_query"
-      (fun query_builder sql_query_text -> { query_builder; sql_query_text })
-    |> Jsont.Object.mem "queryBuilder" (Jsont.option Query_builder_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_builder)
-    |> Jsont.Object.mem "sqlQueryText" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sql_query_text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ops_analytics_query"
+           (fun query_builder sql_query_text ->
+             { query_builder; sql_query_text })
+        |> Jsont.Object.mem "queryBuilder"
+             (Jsont.option Query_builder_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_builder)
+        |> Jsont.Object.mem "sqlQueryText" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sql_query_text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?query_builder ?sql_query_text () = { query_builder; sql_query_text }
 end

@@ -29,8 +29,10 @@ module Format_options_timestamp_output_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Format_options_timestamp_output_format" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Format_options_timestamp_output_format" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 let insert_all ~project_id ~dataset_id ~table_id ~body () =

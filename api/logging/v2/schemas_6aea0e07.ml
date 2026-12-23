@@ -11,29 +11,32 @@ module Expr = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Expr" (fun description expression location title ->
-        { description; expression; location; title })
-    |> Jsont.Object.mem "description"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expression"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "location"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "title"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Expr"
+           (fun description expression location title ->
+             { description; expression; location; title })
+        |> Jsont.Object.mem "description"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "expression"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "location"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "title"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(description = "") ?(expression = "") ?(location = "") ?(title = "")
       () =
@@ -44,22 +47,24 @@ module Binding = struct
   type t = { condition : Expr.t option; members : string list; role : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Binding" (fun condition members role ->
-        { condition; members; role })
-    |> Jsont.Object.mem "condition" (Jsont.option Expr.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "members"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.members)
-    |> Jsont.Object.mem "role"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Binding" (fun condition members role ->
+             { condition; members; role })
+        |> Jsont.Object.mem "condition" (Jsont.option Expr.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.mem "members"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.members)
+        |> Jsont.Object.mem "role"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?condition ?(members = []) ?(role = "") () =
     { condition; members; role }
@@ -69,14 +74,16 @@ module Get_policy_options = struct
   type t = { requested_policy_version : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_policy_options" (fun requested_policy_version ->
-        { requested_policy_version })
-    |> Jsont.Object.mem "requestedPolicyVersion"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.requested_policy_version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_policy_options"
+           (fun requested_policy_version -> { requested_policy_version })
+        |> Jsont.Object.mem "requestedPolicyVersion"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.requested_policy_version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(requested_policy_version = 0) () = { requested_policy_version }
 end
@@ -85,11 +92,14 @@ module Get_iam_policy_request = struct
   type t = { options : Get_policy_options.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_iam_policy_request" (fun options -> { options })
-    |> Jsont.Object.mem "options" (Jsont.option Get_policy_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_iam_policy_request" (fun options ->
+             { options })
+        |> Jsont.Object.mem "options" (Jsont.option Get_policy_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?options () = { options }
 end
@@ -98,24 +108,26 @@ module Policy = struct
   type t = { bindings : Binding.t list; etag : string; version : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Policy" (fun bindings etag version ->
-        { bindings; etag; version })
-    |> Jsont.Object.mem "bindings"
-         (Gcloud_runtime.lenient [] (Jsont.list Binding.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.bindings)
-    |> Jsont.Object.mem "etag"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "version"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Policy" (fun bindings etag version ->
+             { bindings; etag; version })
+        |> Jsont.Object.mem "bindings"
+             (Gcloud_runtime.lenient [] (Jsont.list Binding.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.bindings)
+        |> Jsont.Object.mem "etag"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "version"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(bindings = []) ?(etag = "") ?(version = 0) () =
     { bindings; etag; version }
@@ -125,16 +137,18 @@ module Set_iam_policy_request = struct
   type t = { policy : Policy.t option; update_mask : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_iam_policy_request" (fun policy update_mask ->
-        { policy; update_mask })
-    |> Jsont.Object.mem "policy" (Jsont.option Policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy)
-    |> Jsont.Object.mem "updateMask"
-         (Gcloud_runtime.optional Gcloud_runtime.field_mask)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_mask)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_iam_policy_request"
+           (fun policy update_mask -> { policy; update_mask })
+        |> Jsont.Object.mem "policy" (Jsont.option Policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy)
+        |> Jsont.Object.mem "updateMask"
+             (Gcloud_runtime.optional Gcloud_runtime.field_mask)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_mask)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?policy ?update_mask () = { policy; update_mask }
 end
@@ -143,14 +157,16 @@ module Test_iam_permissions_request = struct
   type t = { permissions : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Test_iam_permissions_request" (fun permissions ->
-        { permissions })
-    |> Jsont.Object.mem "permissions"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Test_iam_permissions_request"
+           (fun permissions -> { permissions })
+        |> Jsont.Object.mem "permissions"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(permissions = []) () = { permissions }
 end
@@ -159,14 +175,16 @@ module Test_iam_permissions_response = struct
   type t = { permissions : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Test_iam_permissions_response" (fun permissions ->
-        { permissions })
-    |> Jsont.Object.mem "permissions"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Test_iam_permissions_response"
+           (fun permissions -> { permissions })
+        |> Jsont.Object.mem "permissions"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(permissions = []) () = { permissions }
 end

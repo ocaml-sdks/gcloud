@@ -18,8 +18,10 @@ module Label_descriptor_value_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Label_descriptor_value_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Label_descriptor_value_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Label_descriptor = struct
@@ -30,25 +32,27 @@ module Label_descriptor = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Label_descriptor" (fun description key value_type ->
-        { description; key; value_type })
-    |> Jsont.Object.mem "description"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "key"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "valueType"
-         (Gcloud_runtime.lenient Label_descriptor_value_type.STRING
-            Label_descriptor_value_type.jsont)
-         ~dec_absent:Label_descriptor_value_type.STRING
-         ~enc_omit:(fun v -> v = Label_descriptor_value_type.STRING)
-         ~enc:(fun (r : t) -> r.value_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Label_descriptor"
+           (fun description key value_type -> { description; key; value_type })
+        |> Jsont.Object.mem "description"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "key"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "valueType"
+             (Gcloud_runtime.lenient Label_descriptor_value_type.STRING
+                Label_descriptor_value_type.jsont)
+             ~dec_absent:Label_descriptor_value_type.STRING
+             ~enc_omit:(fun v -> v = Label_descriptor_value_type.STRING)
+             ~enc:(fun (r : t) -> r.value_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(description = "") ?(key = "")
       ?(value_type = Label_descriptor_value_type.STRING) () =

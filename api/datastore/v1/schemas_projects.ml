@@ -6,13 +6,15 @@ module Property_reference = struct
   type t = { name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Property_reference" (fun name -> { name })
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Property_reference" (fun name -> { name })
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(name = "") () = { name }
 end
@@ -21,11 +23,13 @@ module Avg = struct
   type t = { property : Property_reference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Avg" (fun property -> { property })
-    |> Jsont.Object.mem "property" (Jsont.option Property_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.property)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Avg" (fun property -> { property })
+        |> Jsont.Object.mem "property" (Jsont.option Property_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.property)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?property () = { property }
 end
@@ -34,11 +38,13 @@ module Count = struct
   type t = { up_to : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Count" (fun up_to -> { up_to })
-    |> Jsont.Object.mem "upTo" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.up_to)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Count" (fun up_to -> { up_to })
+        |> Jsont.Object.mem "upTo" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.up_to)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?up_to () = { up_to }
 end
@@ -47,11 +53,13 @@ module Sum = struct
   type t = { property : Property_reference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sum" (fun property -> { property })
-    |> Jsont.Object.mem "property" (Jsont.option Property_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.property)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sum" (fun property -> { property })
+        |> Jsont.Object.mem "property" (Jsont.option Property_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.property)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?property () = { property }
 end
@@ -61,41 +69,43 @@ module Aggregation = struct
   and operator = Avg of Avg.t | Count of Count.t | Sum of Sum.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregation" (fun alias avg count sum ->
-        {
-          alias;
-          operator =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Avg v) avg;
-                Stdlib.Option.map (fun v -> Count v) count;
-                Stdlib.Option.map (fun v -> Sum v) sum;
-              ];
-        })
-    |> Jsont.Object.mem "alias"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.alias)
-    |> Jsont.Object.mem "avg" (Jsont.option Avg.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.operator with
-           | Stdlib.Option.Some (Avg v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "count" (Jsont.option Count.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.operator with
-           | Stdlib.Option.Some (Count v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "sum" (Jsont.option Sum.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.operator with
-           | Stdlib.Option.Some (Sum v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregation" (fun alias avg count sum ->
+             {
+               alias;
+               operator =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map (fun v -> Avg v) avg;
+                     Stdlib.Option.map (fun v -> Count v) count;
+                     Stdlib.Option.map (fun v -> Sum v) sum;
+                   ];
+             })
+        |> Jsont.Object.mem "alias"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.alias)
+        |> Jsont.Object.mem "avg" (Jsont.option Avg.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.operator with
+               | Stdlib.Option.Some (Avg v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "count" (Jsont.option Count.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.operator with
+               | Stdlib.Option.Some (Count v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "sum" (Jsont.option Sum.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.operator with
+               | Stdlib.Option.Some (Sum v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(alias = "") ?operator () = { alias; operator }
 end
@@ -116,8 +126,10 @@ module Composite_filter_op = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Composite_filter_op" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Composite_filter_op" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Property_filter_op = struct
@@ -161,33 +173,37 @@ module Property_filter_op = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Property_filter_op" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Property_filter_op" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Partition_id = struct
   type t = { database_id : string; namespace_id : string; project_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Partition_id"
-      (fun database_id namespace_id project_id ->
-        { database_id; namespace_id; project_id })
-    |> Jsont.Object.mem "databaseId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "namespaceId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.namespace_id)
-    |> Jsont.Object.mem "projectId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Partition_id"
+           (fun database_id namespace_id project_id ->
+             { database_id; namespace_id; project_id })
+        |> Jsont.Object.mem "databaseId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "namespaceId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.namespace_id)
+        |> Jsont.Object.mem "projectId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.project_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database_id = "") ?(namespace_id = "") ?(project_id = "") () =
     { database_id; namespace_id; project_id }
@@ -198,34 +214,36 @@ module Path_element = struct
   and id_type = Id of int64 | Name of string
 
   let jsont =
-    Jsont.Object.map ~kind:"Path_element" (fun id kind name ->
-        {
-          id_type =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Id v) id;
-                Stdlib.Option.map (fun v -> Name v) name;
-              ];
-          kind;
-        })
-    |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.id_type with
-           | Stdlib.Option.Some (Id v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "kind"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.id_type with
-           | Stdlib.Option.Some (Name v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Path_element" (fun id kind name ->
+             {
+               id_type =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map (fun v -> Id v) id;
+                     Stdlib.Option.map (fun v -> Name v) name;
+                   ];
+               kind;
+             })
+        |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.id_type with
+               | Stdlib.Option.Some (Id v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "kind"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.id_type with
+               | Stdlib.Option.Some (Name v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id_type ?(kind = "") () = { id_type; kind }
 end
@@ -234,17 +252,19 @@ module Key = struct
   type t = { partition_id : Partition_id.t option; path : Path_element.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Key" (fun partition_id path ->
-        { partition_id; path })
-    |> Jsont.Object.mem "partitionId" (Jsont.option Partition_id.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.partition_id)
-    |> Jsont.Object.mem "path"
-         (Gcloud_runtime.lenient [] (Jsont.list Path_element.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Key" (fun partition_id path ->
+             { partition_id; path })
+        |> Jsont.Object.mem "partitionId" (Jsont.option Partition_id.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.partition_id)
+        |> Jsont.Object.mem "path"
+             (Gcloud_runtime.lenient [] (Jsont.list Path_element.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?partition_id ?(path = []) () = { partition_id; path }
 end
@@ -253,19 +273,21 @@ module Lat_lng = struct
   type t = { latitude : float; longitude : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Lat_lng" (fun latitude longitude ->
-        { latitude; longitude })
-    |> Jsont.Object.mem "latitude"
-         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-         ~dec_absent:0.
-         ~enc_omit:(fun v -> v = 0.)
-         ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "longitude"
-         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-         ~dec_absent:0.
-         ~enc_omit:(fun v -> v = 0.)
-         ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Lat_lng" (fun latitude longitude ->
+             { latitude; longitude })
+        |> Jsont.Object.mem "latitude"
+             (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
+             ~dec_absent:0.
+             ~enc_omit:(fun v -> v = 0.)
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "longitude"
+             (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
+             ~dec_absent:0.
+             ~enc_omit:(fun v -> v = 0.)
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(latitude = 0.) ?(longitude = 0.) () = { latitude; longitude }
 end
@@ -491,14 +513,14 @@ end
 module Array_value = struct
   include Array_value_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ?(values = []) () = { values }
 end
 
 module Entity = struct
   include Entity_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?key ?(properties = Gcloud_runtime.String_map.empty) () =
     { key; properties }
@@ -507,7 +529,7 @@ end
 module Value = struct
   include Value_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?value_type ?(exclude_from_indexes = false) ?(meaning = 0) () =
     { value_type; exclude_from_indexes; meaning }
@@ -521,21 +543,23 @@ module Property_filter = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Property_filter" (fun op property value ->
-        { op; property; value })
-    |> Jsont.Object.mem "op"
-         (Gcloud_runtime.lenient Property_filter_op.OPERATOR_UNSPECIFIED
-            Property_filter_op.jsont)
-         ~dec_absent:Property_filter_op.OPERATOR_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Property_filter_op.OPERATOR_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "property" (Jsont.option Property_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.property)
-    |> Jsont.Object.mem "value" (Jsont.option Value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Property_filter" (fun op property value ->
+             { op; property; value })
+        |> Jsont.Object.mem "op"
+             (Gcloud_runtime.lenient Property_filter_op.OPERATOR_UNSPECIFIED
+                Property_filter_op.jsont)
+             ~dec_absent:Property_filter_op.OPERATOR_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Property_filter_op.OPERATOR_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "property" (Jsont.option Property_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.property)
+        |> Jsont.Object.mem "value" (Jsont.option Value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(op = Property_filter_op.OPERATOR_UNSPECIFIED) ?property ?value () =
     { op; property; value }
@@ -615,7 +639,7 @@ end
 module Composite_filter = struct
   include Composite_filter_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?(filters = []) ?(op = Composite_filter_op.OPERATOR_UNSPECIFIED) () =
     { filters; op }
@@ -624,7 +648,7 @@ end
 module Filter = struct
   include Filter_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ?filter_type () = { filter_type }
 end
 
@@ -651,8 +675,10 @@ module Find_nearest_distance_measure = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Find_nearest_distance_measure" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Find_nearest_distance_measure" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Find_nearest = struct
@@ -666,49 +692,54 @@ module Find_nearest = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Find_nearest"
-      (fun
-        distance_measure
-        distance_result_property
-        distance_threshold
-        limit
-        query_vector
-        vector_property
-      ->
-        {
-          distance_measure;
-          distance_result_property;
-          distance_threshold;
-          limit;
-          query_vector;
-          vector_property;
-        })
-    |> Jsont.Object.mem "distanceMeasure"
-         (Gcloud_runtime.lenient
-            Find_nearest_distance_measure.DISTANCE_MEASURE_UNSPECIFIED
-            Find_nearest_distance_measure.jsont)
-         ~dec_absent:Find_nearest_distance_measure.DISTANCE_MEASURE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Find_nearest_distance_measure.DISTANCE_MEASURE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.distance_measure)
-    |> Jsont.Object.mem "distanceResultProperty"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.distance_result_property)
-    |> Jsont.Object.mem "distanceThreshold" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.distance_threshold)
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "queryVector" (Jsont.option Value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_vector)
-    |> Jsont.Object.mem "vectorProperty" (Jsont.option Property_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vector_property)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Find_nearest"
+           (fun
+             distance_measure
+             distance_result_property
+             distance_threshold
+             limit
+             query_vector
+             vector_property
+           ->
+             {
+               distance_measure;
+               distance_result_property;
+               distance_threshold;
+               limit;
+               query_vector;
+               vector_property;
+             })
+        |> Jsont.Object.mem "distanceMeasure"
+             (Gcloud_runtime.lenient
+                Find_nearest_distance_measure.DISTANCE_MEASURE_UNSPECIFIED
+                Find_nearest_distance_measure.jsont)
+             ~dec_absent:
+               Find_nearest_distance_measure.DISTANCE_MEASURE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Find_nearest_distance_measure.DISTANCE_MEASURE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.distance_measure)
+        |> Jsont.Object.mem "distanceResultProperty"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.distance_result_property)
+        |> Jsont.Object.mem "distanceThreshold"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.distance_threshold)
+        |> Jsont.Object.mem "limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "queryVector" (Jsont.option Value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_vector)
+        |> Jsont.Object.mem "vectorProperty"
+             (Jsont.option Property_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vector_property)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make
       ?(distance_measure =
@@ -729,13 +760,15 @@ module Kind_expression = struct
   type t = { name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Kind_expression" (fun name -> { name })
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Kind_expression" (fun name -> { name })
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(name = "") () = { name }
 end
@@ -756,8 +789,10 @@ module Property_order_direction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Property_order_direction" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Property_order_direction" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Property_order = struct
@@ -767,18 +802,22 @@ module Property_order = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Property_order" (fun direction property ->
-        { direction; property })
-    |> Jsont.Object.mem "direction"
-         (Gcloud_runtime.lenient Property_order_direction.DIRECTION_UNSPECIFIED
-            Property_order_direction.jsont)
-         ~dec_absent:Property_order_direction.DIRECTION_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Property_order_direction.DIRECTION_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.direction)
-    |> Jsont.Object.mem "property" (Jsont.option Property_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.property)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Property_order" (fun direction property ->
+             { direction; property })
+        |> Jsont.Object.mem "direction"
+             (Gcloud_runtime.lenient
+                Property_order_direction.DIRECTION_UNSPECIFIED
+                Property_order_direction.jsont)
+             ~dec_absent:Property_order_direction.DIRECTION_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Property_order_direction.DIRECTION_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.direction)
+        |> Jsont.Object.mem "property" (Jsont.option Property_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.property)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(direction = Property_order_direction.DIRECTION_UNSPECIFIED)
       ?property () =
@@ -789,11 +828,13 @@ module Projection = struct
   type t = { property : Property_reference.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Projection" (fun property -> { property })
-    |> Jsont.Object.mem "property" (Jsont.option Property_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.property)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Projection" (fun property -> { property })
+        |> Jsont.Object.mem "property" (Jsont.option Property_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.property)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?property () = { property }
 end
@@ -813,76 +854,78 @@ module Query = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query"
-      (fun
-        distinct_on
-        end_cursor
-        filter
-        find_nearest
-        kind
-        limit
-        offset
-        order
-        projection
-        start_cursor
-      ->
-        {
-          distinct_on;
-          end_cursor;
-          filter;
-          find_nearest;
-          kind;
-          limit;
-          offset;
-          order;
-          projection;
-          start_cursor;
-        })
-    |> Jsont.Object.mem "distinctOn"
-         (Gcloud_runtime.lenient [] (Jsont.list Property_reference.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.distinct_on)
-    |> Jsont.Object.mem "endCursor"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.end_cursor)
-    |> Jsont.Object.mem "filter" (Jsont.option Filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "findNearest" (Jsont.option Find_nearest.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.find_nearest)
-    |> Jsont.Object.mem "kind"
-         (Gcloud_runtime.lenient [] (Jsont.list Kind_expression.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "offset"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.offset)
-    |> Jsont.Object.mem "order"
-         (Gcloud_runtime.lenient [] (Jsont.list Property_order.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.order)
-    |> Jsont.Object.mem "projection"
-         (Gcloud_runtime.lenient [] (Jsont.list Projection.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.projection)
-    |> Jsont.Object.mem "startCursor"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.start_cursor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Query"
+           (fun
+             distinct_on
+             end_cursor
+             filter
+             find_nearest
+             kind
+             limit
+             offset
+             order
+             projection
+             start_cursor
+           ->
+             {
+               distinct_on;
+               end_cursor;
+               filter;
+               find_nearest;
+               kind;
+               limit;
+               offset;
+               order;
+               projection;
+               start_cursor;
+             })
+        |> Jsont.Object.mem "distinctOn"
+             (Gcloud_runtime.lenient [] (Jsont.list Property_reference.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.distinct_on)
+        |> Jsont.Object.mem "endCursor"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.end_cursor)
+        |> Jsont.Object.mem "filter" (Jsont.option Filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "findNearest" (Jsont.option Find_nearest.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.find_nearest)
+        |> Jsont.Object.mem "kind"
+             (Gcloud_runtime.lenient [] (Jsont.list Kind_expression.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "offset"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.offset)
+        |> Jsont.Object.mem "order"
+             (Gcloud_runtime.lenient [] (Jsont.list Property_order.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.order)
+        |> Jsont.Object.mem "projection"
+             (Gcloud_runtime.lenient [] (Jsont.list Projection.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.projection)
+        |> Jsont.Object.mem "startCursor"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.start_cursor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(distinct_on = []) ?(end_cursor = "") ?filter ?find_nearest
       ?(kind = []) ?limit ?(offset = 0) ?(order = []) ?(projection = [])
@@ -905,17 +948,19 @@ module Aggregation_query = struct
   type t = { aggregations : Aggregation.t list; nested_query : Query.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregation_query" (fun aggregations nested_query ->
-        { aggregations; nested_query })
-    |> Jsont.Object.mem "aggregations"
-         (Gcloud_runtime.lenient [] (Jsont.list Aggregation.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.aggregations)
-    |> Jsont.Object.mem "nestedQuery" (Jsont.option Query.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nested_query)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregation_query"
+           (fun aggregations nested_query -> { aggregations; nested_query })
+        |> Jsont.Object.mem "aggregations"
+             (Gcloud_runtime.lenient [] (Jsont.list Aggregation.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.aggregations)
+        |> Jsont.Object.mem "nestedQuery" (Jsont.option Query.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nested_query)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(aggregations = []) ?nested_query () =
     { aggregations; nested_query }
@@ -925,15 +970,17 @@ module Aggregation_result = struct
   type t = { aggregate_properties : Value.t Gcloud_runtime.String_map.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregation_result" (fun aggregate_properties ->
-        { aggregate_properties })
-    |> Jsont.Object.mem "aggregateProperties"
-         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
-            (Jsont.Object.as_string_map Value.jsont))
-         ~dec_absent:Gcloud_runtime.String_map.empty
-         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
-         ~enc:(fun (r : t) -> r.aggregate_properties)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregation_result"
+           (fun aggregate_properties -> { aggregate_properties })
+        |> Jsont.Object.mem "aggregateProperties"
+             (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+                (Jsont.Object.as_string_map Value.jsont))
+             ~dec_absent:Gcloud_runtime.String_map.empty
+             ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
+             ~enc:(fun (r : t) -> r.aggregate_properties)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(aggregate_properties = Gcloud_runtime.String_map.empty) () =
     { aggregate_properties }
@@ -965,8 +1012,10 @@ module Aggregation_result_batch_more_results = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Aggregation_result_batch_more_results" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Aggregation_result_batch_more_results" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Aggregation_result_batch = struct
@@ -977,29 +1026,34 @@ module Aggregation_result_batch = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregation_result_batch"
-      (fun aggregation_results more_results read_time ->
-        { aggregation_results; more_results; read_time })
-    |> Jsont.Object.mem "aggregationResults"
-         (Gcloud_runtime.lenient [] (Jsont.list Aggregation_result.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.aggregation_results)
-    |> Jsont.Object.mem "moreResults"
-         (Gcloud_runtime.lenient
-            Aggregation_result_batch_more_results.MORE_RESULTS_TYPE_UNSPECIFIED
-            Aggregation_result_batch_more_results.jsont)
-         ~dec_absent:
-           Aggregation_result_batch_more_results.MORE_RESULTS_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Aggregation_result_batch_more_results.MORE_RESULTS_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.more_results)
-    |> Jsont.Object.mem "readTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregation_result_batch"
+           (fun aggregation_results more_results read_time ->
+             { aggregation_results; more_results; read_time })
+        |> Jsont.Object.mem "aggregationResults"
+             (Gcloud_runtime.lenient [] (Jsont.list Aggregation_result.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.aggregation_results)
+        |> Jsont.Object.mem "moreResults"
+             (Gcloud_runtime.lenient
+                Aggregation_result_batch_more_results
+                .MORE_RESULTS_TYPE_UNSPECIFIED
+                Aggregation_result_batch_more_results.jsont)
+             ~dec_absent:
+               Aggregation_result_batch_more_results
+               .MORE_RESULTS_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Aggregation_result_batch_more_results
+                 .MORE_RESULTS_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.more_results)
+        |> Jsont.Object.mem "readTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(aggregation_results = [])
       ?(more_results =
@@ -1012,14 +1066,16 @@ module Request_options = struct
   type t = { request_tags : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Request_options" (fun request_tags ->
-        { request_tags })
-    |> Jsont.Object.mem "requestTags"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.request_tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Request_options" (fun request_tags ->
+             { request_tags })
+        |> Jsont.Object.mem "requestTags"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.request_tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(request_tags = []) () = { request_tags }
 end
@@ -1032,23 +1088,26 @@ module Allocate_ids_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Allocate_ids_request"
-      (fun database_id keys request_options ->
-        { database_id; keys; request_options })
-    |> Jsont.Object.mem "databaseId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "keys"
-         (Gcloud_runtime.lenient [] (Jsont.list Key.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.mem "requestOptions" (Jsont.option Request_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Allocate_ids_request"
+           (fun database_id keys request_options ->
+             { database_id; keys; request_options })
+        |> Jsont.Object.mem "databaseId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "keys"
+             (Gcloud_runtime.lenient [] (Jsont.list Key.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.mem "requestOptions"
+             (Jsont.option Request_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database_id = "") ?(keys = []) ?request_options () =
     { database_id; keys; request_options }
@@ -1058,13 +1117,15 @@ module Allocate_ids_response = struct
   type t = { keys : Key.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Allocate_ids_response" (fun keys -> { keys })
-    |> Jsont.Object.mem "keys"
-         (Gcloud_runtime.lenient [] (Jsont.list Key.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Allocate_ids_response" (fun keys -> { keys })
+        |> Jsont.Object.mem "keys"
+             (Gcloud_runtime.lenient [] (Jsont.list Key.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(keys = []) () = { keys }
 end
@@ -1073,12 +1134,14 @@ module Read_only = struct
   type t = { read_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Read_only" (fun read_time -> { read_time })
-    |> Jsont.Object.mem "readTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Read_only" (fun read_time -> { read_time })
+        |> Jsont.Object.mem "readTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?read_time () = { read_time }
 end
@@ -1087,14 +1150,16 @@ module Read_write = struct
   type t = { previous_transaction : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Read_write" (fun previous_transaction ->
-        { previous_transaction })
-    |> Jsont.Object.mem "previousTransaction"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.previous_transaction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Read_write" (fun previous_transaction ->
+             { previous_transaction })
+        |> Jsont.Object.mem "previousTransaction"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.previous_transaction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(previous_transaction = "") () = { previous_transaction }
 end
@@ -1104,28 +1169,31 @@ module Transaction_options = struct
   and mode = Read_only of Read_only.t | Read_write of Read_write.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Transaction_options" (fun read_only read_write ->
-        {
-          mode =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Read_only v) read_only;
-                Stdlib.Option.map (fun v -> Read_write v) read_write;
-              ];
-        })
-    |> Jsont.Object.mem "readOnly" (Jsont.option Read_only.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.mode with
-           | Stdlib.Option.Some (Read_only v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "readWrite" (Jsont.option Read_write.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.mode with
-           | Stdlib.Option.Some (Read_write v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transaction_options"
+           (fun read_only read_write ->
+             {
+               mode =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map (fun v -> Read_only v) read_only;
+                     Stdlib.Option.map (fun v -> Read_write v) read_write;
+                   ];
+             })
+        |> Jsont.Object.mem "readOnly" (Jsont.option Read_only.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.mode with
+               | Stdlib.Option.Some (Read_only v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "readWrite" (Jsont.option Read_write.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.mode with
+               | Stdlib.Option.Some (Read_write v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mode () = { mode }
 end
@@ -1138,22 +1206,25 @@ module Begin_transaction_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Begin_transaction_request"
-      (fun database_id request_options transaction_options ->
-        { database_id; request_options; transaction_options })
-    |> Jsont.Object.mem "databaseId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "requestOptions" (Jsont.option Request_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_options)
-    |> Jsont.Object.mem "transactionOptions"
-         (Jsont.option Transaction_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transaction_options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Begin_transaction_request"
+           (fun database_id request_options transaction_options ->
+             { database_id; request_options; transaction_options })
+        |> Jsont.Object.mem "databaseId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "requestOptions"
+             (Jsont.option Request_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_options)
+        |> Jsont.Object.mem "transactionOptions"
+             (Jsont.option Transaction_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transaction_options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database_id = "") ?request_options ?transaction_options () =
     { database_id; request_options; transaction_options }
@@ -1163,14 +1234,16 @@ module Begin_transaction_response = struct
   type t = { transaction : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Begin_transaction_response" (fun transaction ->
-        { transaction })
-    |> Jsont.Object.mem "transaction"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.transaction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Begin_transaction_response" (fun transaction ->
+             { transaction })
+        |> Jsont.Object.mem "transaction"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.transaction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(transaction = "") () = { transaction }
 end
@@ -1195,8 +1268,10 @@ module Commit_request_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Commit_request_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Commit_request_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Mutation_conflict_resolution_strategy = struct
@@ -1215,21 +1290,25 @@ module Mutation_conflict_resolution_strategy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Mutation_conflict_resolution_strategy" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Mutation_conflict_resolution_strategy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Property_mask = struct
   type t = { paths : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Property_mask" (fun paths -> { paths })
-    |> Jsont.Object.mem "paths"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.paths)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Property_mask" (fun paths -> { paths })
+        |> Jsont.Object.mem "paths"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.paths)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(paths = []) () = { paths }
 end
@@ -1248,8 +1327,10 @@ module Property_transform_set_to_server_value = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Property_transform_set_to_server_value" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Property_transform_set_to_server_value" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Property_transform = struct
@@ -1264,80 +1345,85 @@ module Property_transform = struct
     | Set_to_server_value of Property_transform_set_to_server_value.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Property_transform"
-      (fun
-        append_missing_elements
-        increment
-        maximum
-        minimum
-        property
-        remove_all_from_array
-        set_to_server_value
-      ->
-        {
-          transform_type =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map
-                  (fun v -> Append_missing_elements v)
-                  append_missing_elements;
-                Stdlib.Option.map (fun v -> Increment v) increment;
-                Stdlib.Option.map (fun v -> Maximum v) maximum;
-                Stdlib.Option.map (fun v -> Minimum v) minimum;
-                Stdlib.Option.map
-                  (fun v -> Remove_all_from_array v)
-                  remove_all_from_array;
-                Stdlib.Option.map
-                  (fun v -> Set_to_server_value v)
-                  set_to_server_value;
-              ];
-          property;
-        })
-    |> Jsont.Object.mem "appendMissingElements" (Jsont.option Array_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.transform_type with
-           | Stdlib.Option.Some (Append_missing_elements v) ->
-               Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "increment" (Jsont.option Value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.transform_type with
-           | Stdlib.Option.Some (Increment v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "maximum" (Jsont.option Value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.transform_type with
-           | Stdlib.Option.Some (Maximum v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "minimum" (Jsont.option Value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.transform_type with
-           | Stdlib.Option.Some (Minimum v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "property"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.property)
-    |> Jsont.Object.mem "removeAllFromArray" (Jsont.option Array_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.transform_type with
-           | Stdlib.Option.Some (Remove_all_from_array v) ->
-               Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "setToServerValue"
-         (Jsont.option Property_transform_set_to_server_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.transform_type with
-           | Stdlib.Option.Some (Set_to_server_value v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Property_transform"
+           (fun
+             append_missing_elements
+             increment
+             maximum
+             minimum
+             property
+             remove_all_from_array
+             set_to_server_value
+           ->
+             {
+               transform_type =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map
+                       (fun v -> Append_missing_elements v)
+                       append_missing_elements;
+                     Stdlib.Option.map (fun v -> Increment v) increment;
+                     Stdlib.Option.map (fun v -> Maximum v) maximum;
+                     Stdlib.Option.map (fun v -> Minimum v) minimum;
+                     Stdlib.Option.map
+                       (fun v -> Remove_all_from_array v)
+                       remove_all_from_array;
+                     Stdlib.Option.map
+                       (fun v -> Set_to_server_value v)
+                       set_to_server_value;
+                   ];
+               property;
+             })
+        |> Jsont.Object.mem "appendMissingElements"
+             (Jsont.option Array_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.transform_type with
+               | Stdlib.Option.Some (Append_missing_elements v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "increment" (Jsont.option Value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.transform_type with
+               | Stdlib.Option.Some (Increment v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "maximum" (Jsont.option Value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.transform_type with
+               | Stdlib.Option.Some (Maximum v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "minimum" (Jsont.option Value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.transform_type with
+               | Stdlib.Option.Some (Minimum v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "property"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.property)
+        |> Jsont.Object.mem "removeAllFromArray"
+             (Jsont.option Array_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.transform_type with
+               | Stdlib.Option.Some (Remove_all_from_array v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "setToServerValue"
+             (Jsont.option Property_transform_set_to_server_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.transform_type with
+               | Stdlib.Option.Some (Set_to_server_value v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?transform_type ?(property = "") () = { transform_type; property }
 end
@@ -1362,91 +1448,95 @@ module Mutation = struct
     | Upsert of Entity.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Mutation"
-      (fun
-        base_version
-        conflict_resolution_strategy
-        delete
-        insert
-        property_mask
-        property_transforms
-        update
-        update_time
-        upsert
-      ->
-        {
-          conflict_detection_strategy =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Base_version v) base_version;
-                Stdlib.Option.map (fun v -> Update_time v) update_time;
-              ];
-          conflict_resolution_strategy;
-          operation =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Delete v) delete;
-                Stdlib.Option.map (fun v -> Insert v) insert;
-                Stdlib.Option.map (fun v -> Update v) update;
-                Stdlib.Option.map (fun v -> Upsert v) upsert;
-              ];
-          property_mask;
-          property_transforms;
-        })
-    |> Jsont.Object.mem "baseVersion" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.conflict_detection_strategy with
-           | Stdlib.Option.Some (Base_version v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "conflictResolutionStrategy"
-         (Gcloud_runtime.lenient
-            Mutation_conflict_resolution_strategy.STRATEGY_UNSPECIFIED
-            Mutation_conflict_resolution_strategy.jsont)
-         ~dec_absent:Mutation_conflict_resolution_strategy.STRATEGY_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Mutation_conflict_resolution_strategy.STRATEGY_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.conflict_resolution_strategy)
-    |> Jsont.Object.mem "delete" (Jsont.option Key.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.operation with
-           | Stdlib.Option.Some (Delete v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "insert" (Jsont.option Entity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.operation with
-           | Stdlib.Option.Some (Insert v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "propertyMask" (Jsont.option Property_mask.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.property_mask)
-    |> Jsont.Object.mem "propertyTransforms"
-         (Gcloud_runtime.lenient [] (Jsont.list Property_transform.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.property_transforms)
-    |> Jsont.Object.mem "update" (Jsont.option Entity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.operation with
-           | Stdlib.Option.Some (Update v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.conflict_detection_strategy with
-           | Stdlib.Option.Some (Update_time v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "upsert" (Jsont.option Entity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.operation with
-           | Stdlib.Option.Some (Upsert v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mutation"
+           (fun
+             base_version
+             conflict_resolution_strategy
+             delete
+             insert
+             property_mask
+             property_transforms
+             update
+             update_time
+             upsert
+           ->
+             {
+               conflict_detection_strategy =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map (fun v -> Base_version v) base_version;
+                     Stdlib.Option.map (fun v -> Update_time v) update_time;
+                   ];
+               conflict_resolution_strategy;
+               operation =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map (fun v -> Delete v) delete;
+                     Stdlib.Option.map (fun v -> Insert v) insert;
+                     Stdlib.Option.map (fun v -> Update v) update;
+                     Stdlib.Option.map (fun v -> Upsert v) upsert;
+                   ];
+               property_mask;
+               property_transforms;
+             })
+        |> Jsont.Object.mem "baseVersion"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.conflict_detection_strategy with
+               | Stdlib.Option.Some (Base_version v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "conflictResolutionStrategy"
+             (Gcloud_runtime.lenient
+                Mutation_conflict_resolution_strategy.STRATEGY_UNSPECIFIED
+                Mutation_conflict_resolution_strategy.jsont)
+             ~dec_absent:
+               Mutation_conflict_resolution_strategy.STRATEGY_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Mutation_conflict_resolution_strategy.STRATEGY_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.conflict_resolution_strategy)
+        |> Jsont.Object.mem "delete" (Jsont.option Key.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.operation with
+               | Stdlib.Option.Some (Delete v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "insert" (Jsont.option Entity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.operation with
+               | Stdlib.Option.Some (Insert v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "propertyMask" (Jsont.option Property_mask.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.property_mask)
+        |> Jsont.Object.mem "propertyTransforms"
+             (Gcloud_runtime.lenient [] (Jsont.list Property_transform.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.property_transforms)
+        |> Jsont.Object.mem "update" (Jsont.option Entity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.operation with
+               | Stdlib.Option.Some (Update v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.conflict_detection_strategy with
+               | Stdlib.Option.Some (Update_time v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "upsert" (Jsont.option Entity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.operation with
+               | Stdlib.Option.Some (Upsert v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?conflict_detection_strategy
       ?(conflict_resolution_strategy =
@@ -1475,63 +1565,66 @@ module Commit_request = struct
     | Transaction of string
 
   let jsont =
-    Jsont.Object.map ~kind:"Commit_request"
-      (fun
-        database_id
-        mode
-        mutations
-        request_options
-        single_use_transaction
-        transaction
-      ->
-        {
-          database_id;
-          mode;
-          mutations;
-          request_options;
-          transaction_selector =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map
-                  (fun v -> Single_use_transaction v)
-                  single_use_transaction;
-                Stdlib.Option.map (fun v -> Transaction v) transaction;
-              ];
-        })
-    |> Jsont.Object.mem "databaseId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "mode"
-         (Gcloud_runtime.lenient Commit_request_mode.MODE_UNSPECIFIED
-            Commit_request_mode.jsont)
-         ~dec_absent:Commit_request_mode.MODE_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Commit_request_mode.MODE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "mutations"
-         (Gcloud_runtime.lenient [] (Jsont.list Mutation.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.mutations)
-    |> Jsont.Object.mem "requestOptions" (Jsont.option Request_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_options)
-    |> Jsont.Object.mem "singleUseTransaction"
-         (Jsont.option Transaction_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.transaction_selector with
-           | Stdlib.Option.Some (Single_use_transaction v) ->
-               Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "transaction" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.transaction_selector with
-           | Stdlib.Option.Some (Transaction v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commit_request"
+           (fun
+             database_id
+             mode
+             mutations
+             request_options
+             single_use_transaction
+             transaction
+           ->
+             {
+               database_id;
+               mode;
+               mutations;
+               request_options;
+               transaction_selector =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map
+                       (fun v -> Single_use_transaction v)
+                       single_use_transaction;
+                     Stdlib.Option.map (fun v -> Transaction v) transaction;
+                   ];
+             })
+        |> Jsont.Object.mem "databaseId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "mode"
+             (Gcloud_runtime.lenient Commit_request_mode.MODE_UNSPECIFIED
+                Commit_request_mode.jsont)
+             ~dec_absent:Commit_request_mode.MODE_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Commit_request_mode.MODE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "mutations"
+             (Gcloud_runtime.lenient [] (Jsont.list Mutation.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.mutations)
+        |> Jsont.Object.mem "requestOptions"
+             (Jsont.option Request_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_options)
+        |> Jsont.Object.mem "singleUseTransaction"
+             (Jsont.option Transaction_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.transaction_selector with
+               | Stdlib.Option.Some (Single_use_transaction v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "transaction" (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.transaction_selector with
+               | Stdlib.Option.Some (Transaction v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database_id = "") ?(mode = Commit_request_mode.MODE_UNSPECIFIED)
       ?(mutations = []) ?request_options ?transaction_selector () =
@@ -1549,50 +1642,52 @@ module Mutation_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mutation_result"
-      (fun
-        conflict_detected
-        create_time
-        key
-        transform_results
-        update_time
-        version
-      ->
-        {
-          conflict_detected;
-          create_time;
-          key;
-          transform_results;
-          update_time;
-          version;
-        })
-    |> Jsont.Object.mem "conflictDetected"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.conflict_detected)
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "key" (Jsont.option Key.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "transformResults"
-         (Gcloud_runtime.lenient [] (Jsont.list Value.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.transform_results)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.mem "version"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mutation_result"
+           (fun
+             conflict_detected
+             create_time
+             key
+             transform_results
+             update_time
+             version
+           ->
+             {
+               conflict_detected;
+               create_time;
+               key;
+               transform_results;
+               update_time;
+               version;
+             })
+        |> Jsont.Object.mem "conflictDetected"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.conflict_detected)
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "key" (Jsont.option Key.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "transformResults"
+             (Gcloud_runtime.lenient [] (Jsont.list Value.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.transform_results)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.mem "version"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(conflict_detected = false) ?create_time ?key
       ?(transform_results = []) ?update_time ?(version = 0L) () =
@@ -1614,24 +1709,26 @@ module Commit_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commit_response"
-      (fun commit_time index_updates mutation_results ->
-        { commit_time; index_updates; mutation_results })
-    |> Jsont.Object.mem "commitTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commit_time)
-    |> Jsont.Object.mem "indexUpdates"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.index_updates)
-    |> Jsont.Object.mem "mutationResults"
-         (Gcloud_runtime.lenient [] (Jsont.list Mutation_result.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.mutation_results)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commit_response"
+           (fun commit_time index_updates mutation_results ->
+             { commit_time; index_updates; mutation_results })
+        |> Jsont.Object.mem "commitTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.commit_time)
+        |> Jsont.Object.mem "indexUpdates"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.index_updates)
+        |> Jsont.Object.mem "mutationResults"
+             (Gcloud_runtime.lenient [] (Jsont.list Mutation_result.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.mutation_results)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?commit_time ?(index_updates = 0) ?(mutation_results = []) () =
     { commit_time; index_updates; mutation_results }
@@ -1647,31 +1744,33 @@ module Entity_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Entity_result"
-      (fun create_time cursor entity update_time version ->
-        { create_time; cursor; entity; update_time; version })
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "cursor"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.cursor)
-    |> Jsont.Object.mem "entity" (Jsont.option Entity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.mem "version"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Entity_result"
+           (fun create_time cursor entity update_time version ->
+             { create_time; cursor; entity; update_time; version })
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "cursor"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.cursor)
+        |> Jsont.Object.mem "entity" (Jsont.option Entity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entity)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.mem "version"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?create_time ?(cursor = "") ?entity ?update_time ?(version = 0L) () =
     { create_time; cursor; entity; update_time; version }
@@ -1686,28 +1785,36 @@ module Execution_stats = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Execution_stats"
-      (fun debug_stats execution_duration read_operations results_returned ->
-        { debug_stats; execution_duration; read_operations; results_returned })
-    |> Jsont.Object.mem "debugStats"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.debug_stats)
-    |> Jsont.Object.mem "executionDuration"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.execution_duration)
-    |> Jsont.Object.mem "readOperations"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.read_operations)
-    |> Jsont.Object.mem "resultsReturned"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.results_returned)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Execution_stats"
+           (fun
+             debug_stats execution_duration read_operations results_returned ->
+             {
+               debug_stats;
+               execution_duration;
+               read_operations;
+               results_returned;
+             })
+        |> Jsont.Object.mem "debugStats"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.debug_stats)
+        |> Jsont.Object.mem "executionDuration"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.execution_duration)
+        |> Jsont.Object.mem "readOperations"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.read_operations)
+        |> Jsont.Object.mem "resultsReturned"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.results_returned)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?debug_stats ?execution_duration ?(read_operations = 0L)
       ?(results_returned = 0L) () =
@@ -1718,14 +1825,17 @@ module Plan_summary = struct
   type t = { indexes_used : Jsont.json Gcloud_runtime.String_map.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Plan_summary" (fun indexes_used -> { indexes_used })
-    |> Jsont.Object.mem "indexesUsed"
-         (Gcloud_runtime.lenient []
-            (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.indexes_used)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Plan_summary" (fun indexes_used ->
+             { indexes_used })
+        |> Jsont.Object.mem "indexesUsed"
+             (Gcloud_runtime.lenient []
+                (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.indexes_used)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(indexes_used = []) () = { indexes_used }
 end
@@ -1737,15 +1847,19 @@ module Explain_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Explain_metrics"
-      (fun execution_stats plan_summary -> { execution_stats; plan_summary })
-    |> Jsont.Object.mem "executionStats" (Jsont.option Execution_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.execution_stats)
-    |> Jsont.Object.mem "planSummary" (Jsont.option Plan_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.plan_summary)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Explain_metrics"
+           (fun execution_stats plan_summary ->
+             { execution_stats; plan_summary })
+        |> Jsont.Object.mem "executionStats"
+             (Jsont.option Execution_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.execution_stats)
+        |> Jsont.Object.mem "planSummary" (Jsont.option Plan_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.plan_summary)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?execution_stats ?plan_summary () = { execution_stats; plan_summary }
 end
@@ -1754,13 +1868,15 @@ module Explain_options = struct
   type t = { analyze : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Explain_options" (fun analyze -> { analyze })
-    |> Jsont.Object.mem "analyze"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.analyze)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Explain_options" (fun analyze -> { analyze })
+        |> Jsont.Object.mem "analyze"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.analyze)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(analyze = false) () = { analyze }
 end
@@ -1769,19 +1885,21 @@ module Entity_filter = struct
   type t = { kinds : string list; namespace_ids : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Entity_filter" (fun kinds namespace_ids ->
-        { kinds; namespace_ids })
-    |> Jsont.Object.mem "kinds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.kinds)
-    |> Jsont.Object.mem "namespaceIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.namespace_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Entity_filter" (fun kinds namespace_ids ->
+             { kinds; namespace_ids })
+        |> Jsont.Object.mem "kinds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.kinds)
+        |> Jsont.Object.mem "namespaceIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.namespace_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(kinds = []) ?(namespace_ids = []) () = { kinds; namespace_ids }
 end
@@ -1794,24 +1912,26 @@ module Export_entities_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Export_entities_request"
-      (fun entity_filter labels output_url_prefix ->
-        { entity_filter; labels; output_url_prefix })
-    |> Jsont.Object.mem "entityFilter" (Jsont.option Entity_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity_filter)
-    |> Jsont.Object.mem "labels"
-         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Gcloud_runtime.String_map.empty
-         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "outputUrlPrefix"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.output_url_prefix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Export_entities_request"
+           (fun entity_filter labels output_url_prefix ->
+             { entity_filter; labels; output_url_prefix })
+        |> Jsont.Object.mem "entityFilter" (Jsont.option Entity_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entity_filter)
+        |> Jsont.Object.mem "labels"
+             (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Gcloud_runtime.String_map.empty
+             ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "outputUrlPrefix"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.output_url_prefix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?entity_filter ?(labels = Gcloud_runtime.String_map.empty)
       ?(output_url_prefix = "") () =
@@ -1822,14 +1942,16 @@ module Export_entities_response = struct
   type t = { output_url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Export_entities_response" (fun output_url ->
-        { output_url })
-    |> Jsont.Object.mem "outputUrl"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.output_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Export_entities_response" (fun output_url ->
+             { output_url })
+        |> Jsont.Object.mem "outputUrl"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.output_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(output_url = "") () = { output_url }
 end
@@ -1842,24 +1964,26 @@ module Import_entities_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Import_entities_request"
-      (fun entity_filter input_url labels ->
-        { entity_filter; input_url; labels })
-    |> Jsont.Object.mem "entityFilter" (Jsont.option Entity_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity_filter)
-    |> Jsont.Object.mem "inputUrl"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.input_url)
-    |> Jsont.Object.mem "labels"
-         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Gcloud_runtime.String_map.empty
-         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Import_entities_request"
+           (fun entity_filter input_url labels ->
+             { entity_filter; input_url; labels })
+        |> Jsont.Object.mem "entityFilter" (Jsont.option Entity_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entity_filter)
+        |> Jsont.Object.mem "inputUrl"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.input_url)
+        |> Jsont.Object.mem "labels"
+             (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Gcloud_runtime.String_map.empty
+             ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?entity_filter ?(input_url = "")
       ?(labels = Gcloud_runtime.String_map.empty) () =
@@ -1871,28 +1995,30 @@ module Gql_query_parameter = struct
   and parameter_type = Cursor of string | Value of Value.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Gql_query_parameter" (fun cursor value ->
-        {
-          parameter_type =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Cursor v) cursor;
-                Stdlib.Option.map (fun v -> Value v) value;
-              ];
-        })
-    |> Jsont.Object.mem "cursor" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.parameter_type with
-           | Stdlib.Option.Some (Cursor v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "value" (Jsont.option Value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.parameter_type with
-           | Stdlib.Option.Some (Value v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gql_query_parameter" (fun cursor value ->
+             {
+               parameter_type =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map (fun v -> Cursor v) cursor;
+                     Stdlib.Option.map (fun v -> Value v) value;
+                   ];
+             })
+        |> Jsont.Object.mem "cursor" (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.parameter_type with
+               | Stdlib.Option.Some (Cursor v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "value" (Jsont.option Value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.parameter_type with
+               | Stdlib.Option.Some (Value v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?parameter_type () = { parameter_type }
 end
@@ -1906,31 +2032,39 @@ module Gql_query = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gql_query"
-      (fun allow_literals named_bindings positional_bindings query_string ->
-        { allow_literals; named_bindings; positional_bindings; query_string })
-    |> Jsont.Object.mem "allowLiterals"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.allow_literals)
-    |> Jsont.Object.mem "namedBindings"
-         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
-            (Jsont.Object.as_string_map Gql_query_parameter.jsont))
-         ~dec_absent:Gcloud_runtime.String_map.empty
-         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
-         ~enc:(fun (r : t) -> r.named_bindings)
-    |> Jsont.Object.mem "positionalBindings"
-         (Gcloud_runtime.lenient [] (Jsont.list Gql_query_parameter.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.positional_bindings)
-    |> Jsont.Object.mem "queryString"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.query_string)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gql_query"
+           (fun
+             allow_literals named_bindings positional_bindings query_string ->
+             {
+               allow_literals;
+               named_bindings;
+               positional_bindings;
+               query_string;
+             })
+        |> Jsont.Object.mem "allowLiterals"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.allow_literals)
+        |> Jsont.Object.mem "namedBindings"
+             (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+                (Jsont.Object.as_string_map Gql_query_parameter.jsont))
+             ~dec_absent:Gcloud_runtime.String_map.empty
+             ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
+             ~enc:(fun (r : t) -> r.named_bindings)
+        |> Jsont.Object.mem "positionalBindings"
+             (Gcloud_runtime.lenient [] (Jsont.list Gql_query_parameter.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.positional_bindings)
+        |> Jsont.Object.mem "queryString"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.query_string)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(allow_literals = false)
       ?(named_bindings = Gcloud_runtime.String_map.empty)
@@ -1954,8 +2088,10 @@ module Read_options_read_consistency = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Read_options_read_consistency" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Read_options_read_consistency" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Read_options = struct
@@ -1968,46 +2104,52 @@ module Read_options = struct
     | Transaction of string
 
   let jsont =
-    Jsont.Object.map ~kind:"Read_options"
-      (fun new_transaction read_consistency read_time transaction ->
-        {
-          consistency_type =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> New_transaction v) new_transaction;
-                Stdlib.Option.map (fun v -> Read_consistency v) read_consistency;
-                Stdlib.Option.map (fun v -> Read_time v) read_time;
-                Stdlib.Option.map (fun v -> Transaction v) transaction;
-              ];
-        })
-    |> Jsont.Object.mem "newTransaction"
-         (Jsont.option Transaction_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.consistency_type with
-           | Stdlib.Option.Some (New_transaction v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "readConsistency"
-         (Jsont.option Read_options_read_consistency.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.consistency_type with
-           | Stdlib.Option.Some (Read_consistency v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "readTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.consistency_type with
-           | Stdlib.Option.Some (Read_time v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "transaction" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.consistency_type with
-           | Stdlib.Option.Some (Transaction v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Read_options"
+           (fun new_transaction read_consistency read_time transaction ->
+             {
+               consistency_type =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map
+                       (fun v -> New_transaction v)
+                       new_transaction;
+                     Stdlib.Option.map
+                       (fun v -> Read_consistency v)
+                       read_consistency;
+                     Stdlib.Option.map (fun v -> Read_time v) read_time;
+                     Stdlib.Option.map (fun v -> Transaction v) transaction;
+                   ];
+             })
+        |> Jsont.Object.mem "newTransaction"
+             (Jsont.option Transaction_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.consistency_type with
+               | Stdlib.Option.Some (New_transaction v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "readConsistency"
+             (Jsont.option Read_options_read_consistency.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.consistency_type with
+               | Stdlib.Option.Some (Read_consistency v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "readTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.consistency_type with
+               | Stdlib.Option.Some (Read_time v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "transaction" (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.consistency_type with
+               | Stdlib.Option.Some (Transaction v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?consistency_type () = { consistency_type }
 end
@@ -2022,29 +2164,32 @@ module Lookup_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Lookup_request"
-      (fun database_id keys property_mask read_options request_options ->
-        { database_id; keys; property_mask; read_options; request_options })
-    |> Jsont.Object.mem "databaseId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "keys"
-         (Gcloud_runtime.lenient [] (Jsont.list Key.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.mem "propertyMask" (Jsont.option Property_mask.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.property_mask)
-    |> Jsont.Object.mem "readOptions" (Jsont.option Read_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_options)
-    |> Jsont.Object.mem "requestOptions" (Jsont.option Request_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Lookup_request"
+           (fun database_id keys property_mask read_options request_options ->
+             { database_id; keys; property_mask; read_options; request_options })
+        |> Jsont.Object.mem "databaseId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "keys"
+             (Gcloud_runtime.lenient [] (Jsont.list Key.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.mem "propertyMask" (Jsont.option Property_mask.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.property_mask)
+        |> Jsont.Object.mem "readOptions" (Jsont.option Read_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_options)
+        |> Jsont.Object.mem "requestOptions"
+             (Jsont.option Request_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database_id = "") ?(keys = []) ?property_mask ?read_options
       ?request_options () =
@@ -2061,34 +2206,36 @@ module Lookup_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Lookup_response"
-      (fun deferred found missing read_time transaction ->
-        { deferred; found; missing; read_time; transaction })
-    |> Jsont.Object.mem "deferred"
-         (Gcloud_runtime.lenient [] (Jsont.list Key.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.deferred)
-    |> Jsont.Object.mem "found"
-         (Gcloud_runtime.lenient [] (Jsont.list Entity_result.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.found)
-    |> Jsont.Object.mem "missing"
-         (Gcloud_runtime.lenient [] (Jsont.list Entity_result.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.missing)
-    |> Jsont.Object.mem "readTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_time)
-    |> Jsont.Object.mem "transaction"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.transaction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Lookup_response"
+           (fun deferred found missing read_time transaction ->
+             { deferred; found; missing; read_time; transaction })
+        |> Jsont.Object.mem "deferred"
+             (Gcloud_runtime.lenient [] (Jsont.list Key.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.deferred)
+        |> Jsont.Object.mem "found"
+             (Gcloud_runtime.lenient [] (Jsont.list Entity_result.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.found)
+        |> Jsont.Object.mem "missing"
+             (Gcloud_runtime.lenient [] (Jsont.list Entity_result.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.missing)
+        |> Jsont.Object.mem "readTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_time)
+        |> Jsont.Object.mem "transaction"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.transaction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(deferred = []) ?(found = []) ?(missing = []) ?read_time
       ?(transaction = "") () =
@@ -2118,8 +2265,10 @@ module Query_result_batch_entity_result_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Query_result_batch_entity_result_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Query_result_batch_entity_result_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Query_result_batch_more_results = struct
@@ -2148,8 +2297,10 @@ module Query_result_batch_more_results = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Query_result_batch_more_results" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Query_result_batch_more_results" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Query_result_batch = struct
@@ -2165,75 +2316,77 @@ module Query_result_batch = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query_result_batch"
-      (fun
-        end_cursor
-        entity_result_type
-        entity_results
-        more_results
-        read_time
-        skipped_cursor
-        skipped_results
-        snapshot_version
-      ->
-        {
-          end_cursor;
-          entity_result_type;
-          entity_results;
-          more_results;
-          read_time;
-          skipped_cursor;
-          skipped_results;
-          snapshot_version;
-        })
-    |> Jsont.Object.mem "endCursor"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.end_cursor)
-    |> Jsont.Object.mem "entityResultType"
-         (Gcloud_runtime.lenient
-            Query_result_batch_entity_result_type.RESULT_TYPE_UNSPECIFIED
-            Query_result_batch_entity_result_type.jsont)
-         ~dec_absent:
-           Query_result_batch_entity_result_type.RESULT_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Query_result_batch_entity_result_type.RESULT_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.entity_result_type)
-    |> Jsont.Object.mem "entityResults"
-         (Gcloud_runtime.lenient [] (Jsont.list Entity_result.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.entity_results)
-    |> Jsont.Object.mem "moreResults"
-         (Gcloud_runtime.lenient
-            Query_result_batch_more_results.MORE_RESULTS_TYPE_UNSPECIFIED
-            Query_result_batch_more_results.jsont)
-         ~dec_absent:
-           Query_result_batch_more_results.MORE_RESULTS_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Query_result_batch_more_results.MORE_RESULTS_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.more_results)
-    |> Jsont.Object.mem "readTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_time)
-    |> Jsont.Object.mem "skippedCursor"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.skipped_cursor)
-    |> Jsont.Object.mem "skippedResults"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.skipped_results)
-    |> Jsont.Object.mem "snapshotVersion"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.snapshot_version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Query_result_batch"
+           (fun
+             end_cursor
+             entity_result_type
+             entity_results
+             more_results
+             read_time
+             skipped_cursor
+             skipped_results
+             snapshot_version
+           ->
+             {
+               end_cursor;
+               entity_result_type;
+               entity_results;
+               more_results;
+               read_time;
+               skipped_cursor;
+               skipped_results;
+               snapshot_version;
+             })
+        |> Jsont.Object.mem "endCursor"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.end_cursor)
+        |> Jsont.Object.mem "entityResultType"
+             (Gcloud_runtime.lenient
+                Query_result_batch_entity_result_type.RESULT_TYPE_UNSPECIFIED
+                Query_result_batch_entity_result_type.jsont)
+             ~dec_absent:
+               Query_result_batch_entity_result_type.RESULT_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Query_result_batch_entity_result_type.RESULT_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.entity_result_type)
+        |> Jsont.Object.mem "entityResults"
+             (Gcloud_runtime.lenient [] (Jsont.list Entity_result.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.entity_results)
+        |> Jsont.Object.mem "moreResults"
+             (Gcloud_runtime.lenient
+                Query_result_batch_more_results.MORE_RESULTS_TYPE_UNSPECIFIED
+                Query_result_batch_more_results.jsont)
+             ~dec_absent:
+               Query_result_batch_more_results.MORE_RESULTS_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Query_result_batch_more_results.MORE_RESULTS_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.more_results)
+        |> Jsont.Object.mem "readTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_time)
+        |> Jsont.Object.mem "skippedCursor"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.skipped_cursor)
+        |> Jsont.Object.mem "skippedResults"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.skipped_results)
+        |> Jsont.Object.mem "snapshotVersion"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.snapshot_version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(end_cursor = "")
       ?(entity_result_type =
@@ -2263,23 +2416,26 @@ module Reserve_ids_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Reserve_ids_request"
-      (fun database_id keys request_options ->
-        { database_id; keys; request_options })
-    |> Jsont.Object.mem "databaseId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "keys"
-         (Gcloud_runtime.lenient [] (Jsont.list Key.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.mem "requestOptions" (Jsont.option Request_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Reserve_ids_request"
+           (fun database_id keys request_options ->
+             { database_id; keys; request_options })
+        |> Jsont.Object.mem "databaseId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "keys"
+             (Gcloud_runtime.lenient [] (Jsont.list Key.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.mem "requestOptions"
+             (Jsont.option Request_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database_id = "") ?(keys = []) ?request_options () =
     { database_id; keys; request_options }
@@ -2299,23 +2455,26 @@ module Rollback_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rollback_request"
-      (fun database_id request_options transaction ->
-        { database_id; request_options; transaction })
-    |> Jsont.Object.mem "databaseId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "requestOptions" (Jsont.option Request_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_options)
-    |> Jsont.Object.mem "transaction"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.transaction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rollback_request"
+           (fun database_id request_options transaction ->
+             { database_id; request_options; transaction })
+        |> Jsont.Object.mem "databaseId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "requestOptions"
+             (Jsont.option Request_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_options)
+        |> Jsont.Object.mem "transaction"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.transaction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database_id = "") ?request_options ?(transaction = "") () =
     { database_id; request_options; transaction }
@@ -2342,62 +2501,67 @@ module Run_aggregation_query_request = struct
     | Gql_query of Gql_query.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_aggregation_query_request"
-      (fun
-        aggregation_query
-        database_id
-        explain_options
-        gql_query
-        partition_id
-        read_options
-        request_options
-      ->
-        {
-          query_type =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map
-                  (fun v -> Aggregation_query v)
-                  aggregation_query;
-                Stdlib.Option.map (fun v -> Gql_query v) gql_query;
-              ];
-          database_id;
-          explain_options;
-          partition_id;
-          read_options;
-          request_options;
-        })
-    |> Jsont.Object.mem "aggregationQuery"
-         (Jsont.option Aggregation_query.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.query_type with
-           | Stdlib.Option.Some (Aggregation_query v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "databaseId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "explainOptions" (Jsont.option Explain_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.explain_options)
-    |> Jsont.Object.mem "gqlQuery" (Jsont.option Gql_query.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.query_type with
-           | Stdlib.Option.Some (Gql_query v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "partitionId" (Jsont.option Partition_id.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.partition_id)
-    |> Jsont.Object.mem "readOptions" (Jsont.option Read_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_options)
-    |> Jsont.Object.mem "requestOptions" (Jsont.option Request_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Run_aggregation_query_request"
+           (fun
+             aggregation_query
+             database_id
+             explain_options
+             gql_query
+             partition_id
+             read_options
+             request_options
+           ->
+             {
+               query_type =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map
+                       (fun v -> Aggregation_query v)
+                       aggregation_query;
+                     Stdlib.Option.map (fun v -> Gql_query v) gql_query;
+                   ];
+               database_id;
+               explain_options;
+               partition_id;
+               read_options;
+               request_options;
+             })
+        |> Jsont.Object.mem "aggregationQuery"
+             (Jsont.option Aggregation_query.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.query_type with
+               | Stdlib.Option.Some (Aggregation_query v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "databaseId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "explainOptions"
+             (Jsont.option Explain_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.explain_options)
+        |> Jsont.Object.mem "gqlQuery" (Jsont.option Gql_query.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.query_type with
+               | Stdlib.Option.Some (Gql_query v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "partitionId" (Jsont.option Partition_id.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.partition_id)
+        |> Jsont.Object.mem "readOptions" (Jsont.option Read_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_options)
+        |> Jsont.Object.mem "requestOptions"
+             (Jsont.option Request_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?query_type ?(database_id = "") ?explain_options ?partition_id
       ?read_options ?request_options () =
@@ -2420,24 +2584,28 @@ module Run_aggregation_query_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_aggregation_query_response"
-      (fun batch explain_metrics query transaction ->
-        { batch; explain_metrics; query; transaction })
-    |> Jsont.Object.mem "batch" (Jsont.option Aggregation_result_batch.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.batch)
-    |> Jsont.Object.mem "explainMetrics" (Jsont.option Explain_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.explain_metrics)
-    |> Jsont.Object.mem "query" (Jsont.option Aggregation_query.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "transaction"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.transaction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Run_aggregation_query_response"
+           (fun batch explain_metrics query transaction ->
+             { batch; explain_metrics; query; transaction })
+        |> Jsont.Object.mem "batch"
+             (Jsont.option Aggregation_result_batch.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.batch)
+        |> Jsont.Object.mem "explainMetrics"
+             (Jsont.option Explain_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.explain_metrics)
+        |> Jsont.Object.mem "query" (Jsont.option Aggregation_query.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "transaction"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.transaction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?batch ?explain_metrics ?query ?(transaction = "") () =
     { batch; explain_metrics; query; transaction }
@@ -2457,64 +2625,68 @@ module Run_query_request = struct
   and query_type = Gql_query of Gql_query.t | Query of Query.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_query_request"
-      (fun
-        database_id
-        explain_options
-        gql_query
-        partition_id
-        property_mask
-        query
-        read_options
-        request_options
-      ->
-        {
-          database_id;
-          explain_options;
-          query_type =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Gql_query v) gql_query;
-                Stdlib.Option.map (fun v -> Query v) query;
-              ];
-          partition_id;
-          property_mask;
-          read_options;
-          request_options;
-        })
-    |> Jsont.Object.mem "databaseId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "explainOptions" (Jsont.option Explain_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.explain_options)
-    |> Jsont.Object.mem "gqlQuery" (Jsont.option Gql_query.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.query_type with
-           | Stdlib.Option.Some (Gql_query v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "partitionId" (Jsont.option Partition_id.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.partition_id)
-    |> Jsont.Object.mem "propertyMask" (Jsont.option Property_mask.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.property_mask)
-    |> Jsont.Object.mem "query" (Jsont.option Query.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.query_type with
-           | Stdlib.Option.Some (Query v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "readOptions" (Jsont.option Read_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_options)
-    |> Jsont.Object.mem "requestOptions" (Jsont.option Request_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Run_query_request"
+           (fun
+             database_id
+             explain_options
+             gql_query
+             partition_id
+             property_mask
+             query
+             read_options
+             request_options
+           ->
+             {
+               database_id;
+               explain_options;
+               query_type =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map (fun v -> Gql_query v) gql_query;
+                     Stdlib.Option.map (fun v -> Query v) query;
+                   ];
+               partition_id;
+               property_mask;
+               read_options;
+               request_options;
+             })
+        |> Jsont.Object.mem "databaseId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "explainOptions"
+             (Jsont.option Explain_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.explain_options)
+        |> Jsont.Object.mem "gqlQuery" (Jsont.option Gql_query.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.query_type with
+               | Stdlib.Option.Some (Gql_query v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "partitionId" (Jsont.option Partition_id.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.partition_id)
+        |> Jsont.Object.mem "propertyMask" (Jsont.option Property_mask.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.property_mask)
+        |> Jsont.Object.mem "query" (Jsont.option Query.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.query_type with
+               | Stdlib.Option.Some (Query v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "readOptions" (Jsont.option Read_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_options)
+        |> Jsont.Object.mem "requestOptions"
+             (Jsont.option Request_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database_id = "") ?explain_options ?query_type ?partition_id
       ?property_mask ?read_options ?request_options () =
@@ -2538,24 +2710,27 @@ module Run_query_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_query_response"
-      (fun batch explain_metrics query transaction ->
-        { batch; explain_metrics; query; transaction })
-    |> Jsont.Object.mem "batch" (Jsont.option Query_result_batch.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.batch)
-    |> Jsont.Object.mem "explainMetrics" (Jsont.option Explain_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.explain_metrics)
-    |> Jsont.Object.mem "query" (Jsont.option Query.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "transaction"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.transaction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Run_query_response"
+           (fun batch explain_metrics query transaction ->
+             { batch; explain_metrics; query; transaction })
+        |> Jsont.Object.mem "batch" (Jsont.option Query_result_batch.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.batch)
+        |> Jsont.Object.mem "explainMetrics"
+             (Jsont.option Explain_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.explain_metrics)
+        |> Jsont.Object.mem "query" (Jsont.option Query.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "transaction"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.transaction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?batch ?explain_metrics ?query ?(transaction = "") () =
     { batch; explain_metrics; query; transaction }

@@ -11,30 +11,32 @@ module Cmek_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cmek_settings"
-      (fun kms_key_name kms_key_version_name name service_account_id ->
-        { kms_key_name; kms_key_version_name; name; service_account_id })
-    |> Jsont.Object.mem "kmsKeyName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.kms_key_name)
-    |> Jsont.Object.mem "kmsKeyVersionName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.kms_key_version_name)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "serviceAccountId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.service_account_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cmek_settings"
+           (fun kms_key_name kms_key_version_name name service_account_id ->
+             { kms_key_name; kms_key_version_name; name; service_account_id })
+        |> Jsont.Object.mem "kmsKeyName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.kms_key_name)
+        |> Jsont.Object.mem "kmsKeyVersionName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.kms_key_version_name)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "serviceAccountId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.service_account_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(kms_key_name = "") ?(kms_key_version_name = "") ?(name = "")
       ?(service_account_id = "") () =

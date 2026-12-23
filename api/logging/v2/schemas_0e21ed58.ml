@@ -9,20 +9,22 @@ module List_exclusions_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_exclusions_response"
-      (fun exclusions next_page_token -> { exclusions; next_page_token })
-    |> Jsont.Object.mem "exclusions"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Schemas_f57f222b.Log_exclusion.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.exclusions)
-    |> Jsont.Object.mem "nextPageToken"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_exclusions_response"
+           (fun exclusions next_page_token -> { exclusions; next_page_token })
+        |> Jsont.Object.mem "exclusions"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Schemas_f57f222b.Log_exclusion.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.exclusions)
+        |> Jsont.Object.mem "nextPageToken"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(exclusions = []) ?(next_page_token = "") () =
     { exclusions; next_page_token }

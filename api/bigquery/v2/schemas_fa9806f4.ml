@@ -6,11 +6,13 @@ module Table_cell = struct
   type t = { v : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_cell" (fun v -> { v })
-    |> Jsont.Object.mem "v" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_cell" (fun v -> { v })
+        |> Jsont.Object.mem "v" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?v () = { v }
 end
@@ -19,12 +21,14 @@ module Table_row = struct
   type t = { f : Table_cell.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_row" (fun f -> { f })
-    |> Jsont.Object.mem "f"
-         (Jsont.option (Jsont.list Table_cell.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.f)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_row" (fun f -> { f })
+        |> Jsont.Object.mem "f"
+             (Jsont.option (Jsont.list Table_cell.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.f)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?f () = { f }
 end

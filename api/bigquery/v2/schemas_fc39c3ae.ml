@@ -19,19 +19,23 @@ module Restriction_config_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Restriction_config_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Restriction_config_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Restriction_config = struct
   type t = { type_ : Restriction_config_type.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Restriction_config" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Jsont.option Restriction_config_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Restriction_config" (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Jsont.option Restriction_config_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ () = { type_ }
 end

@@ -6,13 +6,15 @@ module Backup_source = struct
   type t = { backup : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Backup_source" (fun backup -> { backup })
-    |> Jsont.Object.mem "backup"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.backup)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Backup_source" (fun backup -> { backup })
+        |> Jsont.Object.mem "backup"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.backup)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(backup = "") () = { backup }
 end
@@ -21,19 +23,22 @@ module Bulk_delete_documents_request = struct
   type t = { collection_ids : string list; namespace_ids : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_delete_documents_request"
-      (fun collection_ids namespace_ids -> { collection_ids; namespace_ids })
-    |> Jsont.Object.mem "collectionIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.collection_ids)
-    |> Jsont.Object.mem "namespaceIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.namespace_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_delete_documents_request"
+           (fun collection_ids namespace_ids ->
+             { collection_ids; namespace_ids })
+        |> Jsont.Object.mem "collectionIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.collection_ids)
+        |> Jsont.Object.mem "namespaceIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.namespace_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(collection_ids = []) ?(namespace_ids = []) () =
     { collection_ids; namespace_ids }
@@ -47,24 +52,26 @@ module Pitr_snapshot = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pitr_snapshot"
-      (fun database database_uid snapshot_time ->
-        { database; database_uid; snapshot_time })
-    |> Jsont.Object.mem "database"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database)
-    |> Jsont.Object.mem "databaseUid"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_uid)
-    |> Jsont.Object.mem "snapshotTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pitr_snapshot"
+           (fun database database_uid snapshot_time ->
+             { database; database_uid; snapshot_time })
+        |> Jsont.Object.mem "database"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database)
+        |> Jsont.Object.mem "databaseUid"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_uid)
+        |> Jsont.Object.mem "snapshotTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database = "") ?(database_uid = "") ?snapshot_time () =
     { database; database_uid; snapshot_time }
@@ -74,14 +81,16 @@ module Customer_managed_encryption_options = struct
   type t = { kms_key_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Customer_managed_encryption_options"
-      (fun kms_key_name -> { kms_key_name })
-    |> Jsont.Object.mem "kmsKeyName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.kms_key_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Customer_managed_encryption_options"
+           (fun kms_key_name -> { kms_key_name })
+        |> Jsont.Object.mem "kmsKeyName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.kms_key_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(kms_key_name = "") () = { kms_key_name }
 end
@@ -107,52 +116,54 @@ module Encryption_config = struct
     | Use_source_encryption of Source_encryption_options.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Encryption_config"
-      (fun
-        customer_managed_encryption
-        google_default_encryption
-        use_source_encryption
-      ->
-        {
-          encryption_type =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map
-                  (fun v -> Customer_managed_encryption v)
-                  customer_managed_encryption;
-                Stdlib.Option.map
-                  (fun v -> Google_default_encryption v)
-                  google_default_encryption;
-                Stdlib.Option.map
-                  (fun v -> Use_source_encryption v)
-                  use_source_encryption;
-              ];
-        })
-    |> Jsont.Object.mem "customerManagedEncryption"
-         (Jsont.option Customer_managed_encryption_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.encryption_type with
-           | Stdlib.Option.Some (Customer_managed_encryption v) ->
-               Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "googleDefaultEncryption"
-         (Jsont.option Google_default_encryption_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.encryption_type with
-           | Stdlib.Option.Some (Google_default_encryption v) ->
-               Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "useSourceEncryption"
-         (Jsont.option Source_encryption_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.encryption_type with
-           | Stdlib.Option.Some (Use_source_encryption v) ->
-               Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Encryption_config"
+           (fun
+             customer_managed_encryption
+             google_default_encryption
+             use_source_encryption
+           ->
+             {
+               encryption_type =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map
+                       (fun v -> Customer_managed_encryption v)
+                       customer_managed_encryption;
+                     Stdlib.Option.map
+                       (fun v -> Google_default_encryption v)
+                       google_default_encryption;
+                     Stdlib.Option.map
+                       (fun v -> Use_source_encryption v)
+                       use_source_encryption;
+                   ];
+             })
+        |> Jsont.Object.mem "customerManagedEncryption"
+             (Jsont.option Customer_managed_encryption_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.encryption_type with
+               | Stdlib.Option.Some (Customer_managed_encryption v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "googleDefaultEncryption"
+             (Jsont.option Google_default_encryption_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.encryption_type with
+               | Stdlib.Option.Some (Google_default_encryption v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "useSourceEncryption"
+             (Jsont.option Source_encryption_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.encryption_type with
+               | Stdlib.Option.Some (Use_source_encryption v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?encryption_type () = { encryption_type }
 end
@@ -166,28 +177,30 @@ module Clone_database_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Clone_database_request"
-      (fun database_id encryption_config pitr_snapshot tags ->
-        { database_id; encryption_config; pitr_snapshot; tags })
-    |> Jsont.Object.mem "databaseId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "encryptionConfig"
-         (Jsont.option Encryption_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encryption_config)
-    |> Jsont.Object.mem "pitrSnapshot" (Jsont.option Pitr_snapshot.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pitr_snapshot)
-    |> Jsont.Object.mem "tags"
-         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Gcloud_runtime.String_map.empty
-         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Clone_database_request"
+           (fun database_id encryption_config pitr_snapshot tags ->
+             { database_id; encryption_config; pitr_snapshot; tags })
+        |> Jsont.Object.mem "databaseId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "encryptionConfig"
+             (Jsont.option Encryption_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encryption_config)
+        |> Jsont.Object.mem "pitrSnapshot" (Jsont.option Pitr_snapshot.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pitr_snapshot)
+        |> Jsont.Object.mem "tags"
+             (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Gcloud_runtime.String_map.empty
+             ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database_id = "") ?encryption_config ?pitr_snapshot
       ?(tags = Gcloud_runtime.String_map.empty) () =
@@ -198,19 +211,22 @@ module Cmek_config = struct
   type t = { active_key_version : string list; kms_key_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cmek_config" (fun active_key_version kms_key_name ->
-        { active_key_version; kms_key_name })
-    |> Jsont.Object.mem "activeKeyVersion"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.active_key_version)
-    |> Jsont.Object.mem "kmsKeyName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.kms_key_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cmek_config"
+           (fun active_key_version kms_key_name ->
+             { active_key_version; kms_key_name })
+        |> Jsont.Object.mem "activeKeyVersion"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.active_key_version)
+        |> Jsont.Object.mem "kmsKeyName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.kms_key_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(active_key_version = []) ?(kms_key_name = "") () =
     { active_key_version; kms_key_name }
@@ -238,8 +254,10 @@ module Database_app_engine_integration_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Database_app_engine_integration_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Database_app_engine_integration_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Database_concurrency_mode = struct
@@ -265,8 +283,10 @@ module Database_concurrency_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Database_concurrency_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Database_concurrency_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Database_database_edition = struct
@@ -289,8 +309,10 @@ module Database_database_edition = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Database_database_edition" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Database_database_edition" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Database_delete_protection_state = struct
@@ -315,8 +337,10 @@ module Database_delete_protection_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Database_delete_protection_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Database_delete_protection_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Database_firestore_data_access_mode = struct
@@ -339,8 +363,10 @@ module Database_firestore_data_access_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Database_firestore_data_access_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Database_firestore_data_access_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Database_mongodb_compatible_data_access_mode = struct
@@ -363,8 +389,10 @@ module Database_mongodb_compatible_data_access_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Database_mongodb_compatible_data_access_mode"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Database_mongodb_compatible_data_access_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Database_point_in_time_recovery_enablement = struct
@@ -389,8 +417,10 @@ module Database_point_in_time_recovery_enablement = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Database_point_in_time_recovery_enablement" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Database_point_in_time_recovery_enablement"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Database_realtime_updates_mode = struct
@@ -413,25 +443,29 @@ module Database_realtime_updates_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Database_realtime_updates_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Database_realtime_updates_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Source_info = struct
   type t = { backup : Backup_source.t option; operation : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Source_info" (fun backup operation ->
-        { backup; operation })
-    |> Jsont.Object.mem "backup" (Jsont.option Backup_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.backup)
-    |> Jsont.Object.mem "operation"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.operation)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Source_info" (fun backup operation ->
+             { backup; operation })
+        |> Jsont.Object.mem "backup" (Jsont.option Backup_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.backup)
+        |> Jsont.Object.mem "operation"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.operation)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?backup ?(operation = "") () = { backup; operation }
 end
@@ -456,7 +490,10 @@ module Database_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Database_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Database_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Database = struct
@@ -490,215 +527,223 @@ module Database = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Database"
-      (fun
-        app_engine_integration_mode
-        cmek_config
-        concurrency_mode
-        create_time
-        database_edition
-        delete_protection_state
-        delete_time
-        earliest_version_time
-        etag
-        firestore_data_access_mode
-        free_tier
-        key_prefix
-        location_id
-        mongodb_compatible_data_access_mode
-        name
-        point_in_time_recovery_enablement
-        previous_id
-        realtime_updates_mode
-        source_info
-        tags
-        type_
-        uid
-        update_time
-        version_retention_period
-      ->
-        {
-          app_engine_integration_mode;
-          cmek_config;
-          concurrency_mode;
-          create_time;
-          database_edition;
-          delete_protection_state;
-          delete_time;
-          earliest_version_time;
-          etag;
-          firestore_data_access_mode;
-          free_tier;
-          key_prefix;
-          location_id;
-          mongodb_compatible_data_access_mode;
-          name;
-          point_in_time_recovery_enablement;
-          previous_id;
-          realtime_updates_mode;
-          source_info;
-          tags;
-          type_;
-          uid;
-          update_time;
-          version_retention_period;
-        })
-    |> Jsont.Object.mem "appEngineIntegrationMode"
-         (Gcloud_runtime.lenient
-            Database_app_engine_integration_mode
-            .APP_ENGINE_INTEGRATION_MODE_UNSPECIFIED
-            Database_app_engine_integration_mode.jsont)
-         ~dec_absent:
-           Database_app_engine_integration_mode
-           .APP_ENGINE_INTEGRATION_MODE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Database_app_engine_integration_mode
-             .APP_ENGINE_INTEGRATION_MODE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.app_engine_integration_mode)
-    |> Jsont.Object.mem "cmekConfig" (Jsont.option Cmek_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cmek_config)
-    |> Jsont.Object.mem "concurrencyMode"
-         (Gcloud_runtime.lenient
-            Database_concurrency_mode.CONCURRENCY_MODE_UNSPECIFIED
-            Database_concurrency_mode.jsont)
-         ~dec_absent:Database_concurrency_mode.CONCURRENCY_MODE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Database_concurrency_mode.CONCURRENCY_MODE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.concurrency_mode)
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "databaseEdition"
-         (Gcloud_runtime.lenient
-            Database_database_edition.DATABASE_EDITION_UNSPECIFIED
-            Database_database_edition.jsont)
-         ~dec_absent:Database_database_edition.DATABASE_EDITION_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Database_database_edition.DATABASE_EDITION_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.database_edition)
-    |> Jsont.Object.mem "deleteProtectionState"
-         (Gcloud_runtime.lenient
-            Database_delete_protection_state.DELETE_PROTECTION_STATE_UNSPECIFIED
-            Database_delete_protection_state.jsont)
-         ~dec_absent:
-           Database_delete_protection_state.DELETE_PROTECTION_STATE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Database_delete_protection_state
-             .DELETE_PROTECTION_STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.delete_protection_state)
-    |> Jsont.Object.mem "deleteTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_time)
-    |> Jsont.Object.mem "earliestVersionTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.earliest_version_time)
-    |> Jsont.Object.mem "etag"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "firestoreDataAccessMode"
-         (Gcloud_runtime.lenient
-            Database_firestore_data_access_mode.DATA_ACCESS_MODE_UNSPECIFIED
-            Database_firestore_data_access_mode.jsont)
-         ~dec_absent:
-           Database_firestore_data_access_mode.DATA_ACCESS_MODE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Database_firestore_data_access_mode.DATA_ACCESS_MODE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.firestore_data_access_mode)
-    |> Jsont.Object.mem "freeTier" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.free_tier)
-    |> Jsont.Object.mem "keyPrefix"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.key_prefix)
-    |> Jsont.Object.mem "locationId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.location_id)
-    |> Jsont.Object.mem "mongodbCompatibleDataAccessMode"
-         (Gcloud_runtime.lenient
-            Database_mongodb_compatible_data_access_mode
-            .DATA_ACCESS_MODE_UNSPECIFIED
-            Database_mongodb_compatible_data_access_mode.jsont)
-         ~dec_absent:
-           Database_mongodb_compatible_data_access_mode
-           .DATA_ACCESS_MODE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Database_mongodb_compatible_data_access_mode
-             .DATA_ACCESS_MODE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.mongodb_compatible_data_access_mode)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "pointInTimeRecoveryEnablement"
-         (Gcloud_runtime.lenient
-            Database_point_in_time_recovery_enablement
-            .POINT_IN_TIME_RECOVERY_ENABLEMENT_UNSPECIFIED
-            Database_point_in_time_recovery_enablement.jsont)
-         ~dec_absent:
-           Database_point_in_time_recovery_enablement
-           .POINT_IN_TIME_RECOVERY_ENABLEMENT_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Database_point_in_time_recovery_enablement
-             .POINT_IN_TIME_RECOVERY_ENABLEMENT_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.point_in_time_recovery_enablement)
-    |> Jsont.Object.mem "previousId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.previous_id)
-    |> Jsont.Object.mem "realtimeUpdatesMode"
-         (Gcloud_runtime.lenient
-            Database_realtime_updates_mode.REALTIME_UPDATES_MODE_UNSPECIFIED
-            Database_realtime_updates_mode.jsont)
-         ~dec_absent:
-           Database_realtime_updates_mode.REALTIME_UPDATES_MODE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Database_realtime_updates_mode.REALTIME_UPDATES_MODE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.realtime_updates_mode)
-    |> Jsont.Object.mem "sourceInfo" (Jsont.option Source_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_info)
-    |> Jsont.Object.mem "tags"
-         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Gcloud_runtime.String_map.empty
-         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "type"
-         (Gcloud_runtime.lenient Database_type.DATABASE_TYPE_UNSPECIFIED
-            Database_type.jsont)
-         ~dec_absent:Database_type.DATABASE_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Database_type.DATABASE_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "uid"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.mem "versionRetentionPeriod"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version_retention_period)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Database"
+           (fun
+             app_engine_integration_mode
+             cmek_config
+             concurrency_mode
+             create_time
+             database_edition
+             delete_protection_state
+             delete_time
+             earliest_version_time
+             etag
+             firestore_data_access_mode
+             free_tier
+             key_prefix
+             location_id
+             mongodb_compatible_data_access_mode
+             name
+             point_in_time_recovery_enablement
+             previous_id
+             realtime_updates_mode
+             source_info
+             tags
+             type_
+             uid
+             update_time
+             version_retention_period
+           ->
+             {
+               app_engine_integration_mode;
+               cmek_config;
+               concurrency_mode;
+               create_time;
+               database_edition;
+               delete_protection_state;
+               delete_time;
+               earliest_version_time;
+               etag;
+               firestore_data_access_mode;
+               free_tier;
+               key_prefix;
+               location_id;
+               mongodb_compatible_data_access_mode;
+               name;
+               point_in_time_recovery_enablement;
+               previous_id;
+               realtime_updates_mode;
+               source_info;
+               tags;
+               type_;
+               uid;
+               update_time;
+               version_retention_period;
+             })
+        |> Jsont.Object.mem "appEngineIntegrationMode"
+             (Gcloud_runtime.lenient
+                Database_app_engine_integration_mode
+                .APP_ENGINE_INTEGRATION_MODE_UNSPECIFIED
+                Database_app_engine_integration_mode.jsont)
+             ~dec_absent:
+               Database_app_engine_integration_mode
+               .APP_ENGINE_INTEGRATION_MODE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Database_app_engine_integration_mode
+                 .APP_ENGINE_INTEGRATION_MODE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.app_engine_integration_mode)
+        |> Jsont.Object.mem "cmekConfig" (Jsont.option Cmek_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cmek_config)
+        |> Jsont.Object.mem "concurrencyMode"
+             (Gcloud_runtime.lenient
+                Database_concurrency_mode.CONCURRENCY_MODE_UNSPECIFIED
+                Database_concurrency_mode.jsont)
+             ~dec_absent:Database_concurrency_mode.CONCURRENCY_MODE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Database_concurrency_mode.CONCURRENCY_MODE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.concurrency_mode)
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "databaseEdition"
+             (Gcloud_runtime.lenient
+                Database_database_edition.DATABASE_EDITION_UNSPECIFIED
+                Database_database_edition.jsont)
+             ~dec_absent:Database_database_edition.DATABASE_EDITION_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Database_database_edition.DATABASE_EDITION_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.database_edition)
+        |> Jsont.Object.mem "deleteProtectionState"
+             (Gcloud_runtime.lenient
+                Database_delete_protection_state
+                .DELETE_PROTECTION_STATE_UNSPECIFIED
+                Database_delete_protection_state.jsont)
+             ~dec_absent:
+               Database_delete_protection_state
+               .DELETE_PROTECTION_STATE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Database_delete_protection_state
+                 .DELETE_PROTECTION_STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.delete_protection_state)
+        |> Jsont.Object.mem "deleteTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delete_time)
+        |> Jsont.Object.mem "earliestVersionTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.earliest_version_time)
+        |> Jsont.Object.mem "etag"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "firestoreDataAccessMode"
+             (Gcloud_runtime.lenient
+                Database_firestore_data_access_mode.DATA_ACCESS_MODE_UNSPECIFIED
+                Database_firestore_data_access_mode.jsont)
+             ~dec_absent:
+               Database_firestore_data_access_mode.DATA_ACCESS_MODE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Database_firestore_data_access_mode
+                 .DATA_ACCESS_MODE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.firestore_data_access_mode)
+        |> Jsont.Object.mem "freeTier" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.free_tier)
+        |> Jsont.Object.mem "keyPrefix"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.key_prefix)
+        |> Jsont.Object.mem "locationId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.location_id)
+        |> Jsont.Object.mem "mongodbCompatibleDataAccessMode"
+             (Gcloud_runtime.lenient
+                Database_mongodb_compatible_data_access_mode
+                .DATA_ACCESS_MODE_UNSPECIFIED
+                Database_mongodb_compatible_data_access_mode.jsont)
+             ~dec_absent:
+               Database_mongodb_compatible_data_access_mode
+               .DATA_ACCESS_MODE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Database_mongodb_compatible_data_access_mode
+                 .DATA_ACCESS_MODE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.mongodb_compatible_data_access_mode)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "pointInTimeRecoveryEnablement"
+             (Gcloud_runtime.lenient
+                Database_point_in_time_recovery_enablement
+                .POINT_IN_TIME_RECOVERY_ENABLEMENT_UNSPECIFIED
+                Database_point_in_time_recovery_enablement.jsont)
+             ~dec_absent:
+               Database_point_in_time_recovery_enablement
+               .POINT_IN_TIME_RECOVERY_ENABLEMENT_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Database_point_in_time_recovery_enablement
+                 .POINT_IN_TIME_RECOVERY_ENABLEMENT_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.point_in_time_recovery_enablement)
+        |> Jsont.Object.mem "previousId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.previous_id)
+        |> Jsont.Object.mem "realtimeUpdatesMode"
+             (Gcloud_runtime.lenient
+                Database_realtime_updates_mode.REALTIME_UPDATES_MODE_UNSPECIFIED
+                Database_realtime_updates_mode.jsont)
+             ~dec_absent:
+               Database_realtime_updates_mode.REALTIME_UPDATES_MODE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Database_realtime_updates_mode
+                 .REALTIME_UPDATES_MODE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.realtime_updates_mode)
+        |> Jsont.Object.mem "sourceInfo" (Jsont.option Source_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_info)
+        |> Jsont.Object.mem "tags"
+             (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Gcloud_runtime.String_map.empty
+             ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "type"
+             (Gcloud_runtime.lenient Database_type.DATABASE_TYPE_UNSPECIFIED
+                Database_type.jsont)
+             ~dec_absent:Database_type.DATABASE_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Database_type.DATABASE_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "uid"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.uid)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.mem "versionRetentionPeriod"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version_retention_period)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make
       ?(app_engine_integration_mode =
@@ -762,29 +807,31 @@ module Export_documents_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Export_documents_request"
-      (fun collection_ids namespace_ids output_uri_prefix snapshot_time ->
-        { collection_ids; namespace_ids; output_uri_prefix; snapshot_time })
-    |> Jsont.Object.mem "collectionIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.collection_ids)
-    |> Jsont.Object.mem "namespaceIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.namespace_ids)
-    |> Jsont.Object.mem "outputUriPrefix"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.output_uri_prefix)
-    |> Jsont.Object.mem "snapshotTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Export_documents_request"
+           (fun collection_ids namespace_ids output_uri_prefix snapshot_time ->
+             { collection_ids; namespace_ids; output_uri_prefix; snapshot_time })
+        |> Jsont.Object.mem "collectionIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.collection_ids)
+        |> Jsont.Object.mem "namespaceIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.namespace_ids)
+        |> Jsont.Object.mem "outputUriPrefix"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.output_uri_prefix)
+        |> Jsont.Object.mem "snapshotTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(collection_ids = []) ?(namespace_ids = [])
       ?(output_uri_prefix = "") ?snapshot_time () =
@@ -795,14 +842,16 @@ module Export_documents_response = struct
   type t = { output_uri_prefix : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Export_documents_response" (fun output_uri_prefix ->
-        { output_uri_prefix })
-    |> Jsont.Object.mem "outputUriPrefix"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.output_uri_prefix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Export_documents_response"
+           (fun output_uri_prefix -> { output_uri_prefix })
+        |> Jsont.Object.mem "outputUriPrefix"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.output_uri_prefix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(output_uri_prefix = "") () = { output_uri_prefix }
 end
@@ -815,25 +864,27 @@ module Import_documents_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Import_documents_request"
-      (fun collection_ids input_uri_prefix namespace_ids ->
-        { collection_ids; input_uri_prefix; namespace_ids })
-    |> Jsont.Object.mem "collectionIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.collection_ids)
-    |> Jsont.Object.mem "inputUriPrefix"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.input_uri_prefix)
-    |> Jsont.Object.mem "namespaceIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.namespace_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Import_documents_request"
+           (fun collection_ids input_uri_prefix namespace_ids ->
+             { collection_ids; input_uri_prefix; namespace_ids })
+        |> Jsont.Object.mem "collectionIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.collection_ids)
+        |> Jsont.Object.mem "inputUriPrefix"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.input_uri_prefix)
+        |> Jsont.Object.mem "namespaceIds"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.namespace_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(collection_ids = []) ?(input_uri_prefix = "") ?(namespace_ids = [])
       () =
@@ -844,19 +895,21 @@ module List_databases_response = struct
   type t = { databases : Database.t list; unreachable : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_databases_response"
-      (fun databases unreachable -> { databases; unreachable })
-    |> Jsont.Object.mem "databases"
-         (Gcloud_runtime.lenient [] (Jsont.list Database.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.databases)
-    |> Jsont.Object.mem "unreachable"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.unreachable)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_databases_response"
+           (fun databases unreachable -> { databases; unreachable })
+        |> Jsont.Object.mem "databases"
+             (Gcloud_runtime.lenient [] (Jsont.list Database.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.databases)
+        |> Jsont.Object.mem "unreachable"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.unreachable)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(databases = []) ?(unreachable = []) () = { databases; unreachable }
 end
@@ -870,30 +923,32 @@ module Restore_database_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Restore_database_request"
-      (fun backup database_id encryption_config tags ->
-        { backup; database_id; encryption_config; tags })
-    |> Jsont.Object.mem "backup"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.backup)
-    |> Jsont.Object.mem "databaseId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "encryptionConfig"
-         (Jsont.option Encryption_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encryption_config)
-    |> Jsont.Object.mem "tags"
-         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Gcloud_runtime.String_map.empty
-         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Restore_database_request"
+           (fun backup database_id encryption_config tags ->
+             { backup; database_id; encryption_config; tags })
+        |> Jsont.Object.mem "backup"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.backup)
+        |> Jsont.Object.mem "databaseId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "encryptionConfig"
+             (Jsont.option Encryption_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encryption_config)
+        |> Jsont.Object.mem "tags"
+             (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Gcloud_runtime.String_map.empty
+             ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(backup = "") ?(database_id = "") ?encryption_config
       ?(tags = Gcloud_runtime.String_map.empty) () =

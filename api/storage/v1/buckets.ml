@@ -11,7 +11,9 @@ module Projection = struct
   let to_string = function Full -> "full" | No_acl -> "noAcl" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Projection" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Projection" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Predefined_acl = struct
@@ -40,7 +42,10 @@ module Predefined_acl = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Predefined_acl" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Predefined_acl" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Predefined_default_object_acl = struct
@@ -72,8 +77,10 @@ module Predefined_default_object_acl = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Predefined_default_object_acl" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Predefined_default_object_acl" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 let delete ~bucket ?if_metageneration_match ?if_metageneration_not_match

@@ -33,8 +33,10 @@ module Destination_predefined_acl = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Destination_predefined_acl" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Destination_predefined_acl" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Projection = struct
@@ -44,7 +46,9 @@ module Projection = struct
   let to_string = function Full -> "full" | No_acl -> "noAcl" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Projection" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Projection" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Predefined_acl = struct
@@ -76,7 +80,10 @@ module Predefined_acl = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Predefined_acl" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Predefined_acl" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let bulk_restore ~bucket ~body () =

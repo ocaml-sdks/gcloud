@@ -9,16 +9,19 @@ module Set_iam_policy_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_iam_policy_request" (fun policy update_mask ->
-        { policy; update_mask })
-    |> Jsont.Object.mem "policy" (Jsont.option Schemas_5188448d.Policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy)
-    |> Jsont.Object.mem "updateMask"
-         (Gcloud_runtime.optional Gcloud_runtime.field_mask)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_mask)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_iam_policy_request"
+           (fun policy update_mask -> { policy; update_mask })
+        |> Jsont.Object.mem "policy"
+             (Jsont.option Schemas_5188448d.Policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy)
+        |> Jsont.Object.mem "updateMask"
+             (Gcloud_runtime.optional Gcloud_runtime.field_mask)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_mask)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?policy ?update_mask () = { policy; update_mask }
 end

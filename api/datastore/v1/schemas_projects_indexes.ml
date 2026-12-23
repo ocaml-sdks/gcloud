@@ -18,7 +18,10 @@ module Index_ancestor = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_ancestor" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_ancestor" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Indexed_property_direction = struct
@@ -37,30 +40,34 @@ module Indexed_property_direction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Indexed_property_direction" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Indexed_property_direction" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Indexed_property = struct
   type t = { direction : Indexed_property_direction.t; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Indexed_property" (fun direction name ->
-        { direction; name })
-    |> Jsont.Object.mem "direction"
-         (Gcloud_runtime.lenient
-            Indexed_property_direction.DIRECTION_UNSPECIFIED
-            Indexed_property_direction.jsont)
-         ~dec_absent:Indexed_property_direction.DIRECTION_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Indexed_property_direction.DIRECTION_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.direction)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Indexed_property" (fun direction name ->
+             { direction; name })
+        |> Jsont.Object.mem "direction"
+             (Gcloud_runtime.lenient
+                Indexed_property_direction.DIRECTION_UNSPECIFIED
+                Indexed_property_direction.jsont)
+             ~dec_absent:Indexed_property_direction.DIRECTION_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Indexed_property_direction.DIRECTION_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.direction)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(direction = Indexed_property_direction.DIRECTION_UNSPECIFIED)
       ?(name = "") () =
@@ -93,7 +100,10 @@ module Index_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_state" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Index = struct
@@ -107,41 +117,44 @@ module Index = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Index"
-      (fun ancestor index_id kind project_id properties state ->
-        { ancestor; index_id; kind; project_id; properties; state })
-    |> Jsont.Object.mem "ancestor"
-         (Gcloud_runtime.lenient Index_ancestor.ANCESTOR_MODE_UNSPECIFIED
-            Index_ancestor.jsont)
-         ~dec_absent:Index_ancestor.ANCESTOR_MODE_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Index_ancestor.ANCESTOR_MODE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.ancestor)
-    |> Jsont.Object.mem "indexId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.index_id)
-    |> Jsont.Object.mem "kind"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "projectId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.mem "properties"
-         (Gcloud_runtime.lenient [] (Jsont.list Indexed_property.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "state"
-         (Gcloud_runtime.lenient Index_state.STATE_UNSPECIFIED Index_state.jsont)
-         ~dec_absent:Index_state.STATE_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Index_state.STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Index"
+           (fun ancestor index_id kind project_id properties state ->
+             { ancestor; index_id; kind; project_id; properties; state })
+        |> Jsont.Object.mem "ancestor"
+             (Gcloud_runtime.lenient Index_ancestor.ANCESTOR_MODE_UNSPECIFIED
+                Index_ancestor.jsont)
+             ~dec_absent:Index_ancestor.ANCESTOR_MODE_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Index_ancestor.ANCESTOR_MODE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.ancestor)
+        |> Jsont.Object.mem "indexId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.index_id)
+        |> Jsont.Object.mem "kind"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "projectId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.project_id)
+        |> Jsont.Object.mem "properties"
+             (Gcloud_runtime.lenient [] (Jsont.list Indexed_property.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.mem "state"
+             (Gcloud_runtime.lenient Index_state.STATE_UNSPECIFIED
+                Index_state.jsont)
+             ~dec_absent:Index_state.STATE_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Index_state.STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(ancestor = Index_ancestor.ANCESTOR_MODE_UNSPECIFIED)
       ?(index_id = "") ?(kind = "") ?(project_id = "") ?(properties = [])
@@ -153,19 +166,21 @@ module List_indexes_response = struct
   type t = { indexes : Index.t list; next_page_token : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_indexes_response"
-      (fun indexes next_page_token -> { indexes; next_page_token })
-    |> Jsont.Object.mem "indexes"
-         (Gcloud_runtime.lenient [] (Jsont.list Index.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.indexes)
-    |> Jsont.Object.mem "nextPageToken"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_indexes_response"
+           (fun indexes next_page_token -> { indexes; next_page_token })
+        |> Jsont.Object.mem "indexes"
+             (Gcloud_runtime.lenient [] (Jsont.list Index.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.indexes)
+        |> Jsont.Object.mem "nextPageToken"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(indexes = []) ?(next_page_token = "") () =
     { indexes; next_page_token }

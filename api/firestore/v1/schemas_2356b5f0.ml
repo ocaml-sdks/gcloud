@@ -22,7 +22,10 @@ module Index_api_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_api_scope" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_api_scope" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Index_density = struct
@@ -48,7 +51,10 @@ module Index_density = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_density" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_density" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Index_field_array_config = struct
@@ -65,8 +71,10 @@ module Index_field_array_config = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_field_array_config" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_field_array_config" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Index_field_order = struct
@@ -85,22 +93,26 @@ module Index_field_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_field_order" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_field_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Search_geo_spec = struct
   type t = { geo_json_indexing_disabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_geo_spec" (fun geo_json_indexing_disabled ->
-        { geo_json_indexing_disabled })
-    |> Jsont.Object.mem "geoJsonIndexingDisabled"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.geo_json_indexing_disabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_geo_spec"
+           (fun geo_json_indexing_disabled -> { geo_json_indexing_disabled })
+        |> Jsont.Object.mem "geoJsonIndexingDisabled"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.geo_json_indexing_disabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(geo_json_indexing_disabled = false) () =
     { geo_json_indexing_disabled }
@@ -120,8 +132,10 @@ module Search_text_index_spec_index_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Search_text_index_spec_index_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Search_text_index_spec_index_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Search_text_index_spec_match_type = struct
@@ -138,8 +152,10 @@ module Search_text_index_spec_match_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Search_text_index_spec_match_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Search_text_index_spec_match_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Search_text_index_spec = struct
@@ -149,27 +165,29 @@ module Search_text_index_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_text_index_spec"
-      (fun index_type match_type -> { index_type; match_type })
-    |> Jsont.Object.mem "indexType"
-         (Gcloud_runtime.lenient
-            Search_text_index_spec_index_type.TEXT_INDEX_TYPE_UNSPECIFIED
-            Search_text_index_spec_index_type.jsont)
-         ~dec_absent:
-           Search_text_index_spec_index_type.TEXT_INDEX_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Search_text_index_spec_index_type.TEXT_INDEX_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.index_type)
-    |> Jsont.Object.mem "matchType"
-         (Gcloud_runtime.lenient
-            Search_text_index_spec_match_type.TEXT_MATCH_TYPE_UNSPECIFIED
-            Search_text_index_spec_match_type.jsont)
-         ~dec_absent:
-           Search_text_index_spec_match_type.TEXT_MATCH_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Search_text_index_spec_match_type.TEXT_MATCH_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.match_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_text_index_spec"
+           (fun index_type match_type -> { index_type; match_type })
+        |> Jsont.Object.mem "indexType"
+             (Gcloud_runtime.lenient
+                Search_text_index_spec_index_type.TEXT_INDEX_TYPE_UNSPECIFIED
+                Search_text_index_spec_index_type.jsont)
+             ~dec_absent:
+               Search_text_index_spec_index_type.TEXT_INDEX_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Search_text_index_spec_index_type.TEXT_INDEX_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.index_type)
+        |> Jsont.Object.mem "matchType"
+             (Gcloud_runtime.lenient
+                Search_text_index_spec_match_type.TEXT_MATCH_TYPE_UNSPECIFIED
+                Search_text_index_spec_match_type.jsont)
+             ~dec_absent:
+               Search_text_index_spec_match_type.TEXT_MATCH_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Search_text_index_spec_match_type.TEXT_MATCH_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.match_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make
       ?(index_type =
@@ -183,14 +201,17 @@ module Search_text_spec = struct
   type t = { index_specs : Search_text_index_spec.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_text_spec" (fun index_specs ->
-        { index_specs })
-    |> Jsont.Object.mem "indexSpecs"
-         (Gcloud_runtime.lenient [] (Jsont.list Search_text_index_spec.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.index_specs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_text_spec" (fun index_specs ->
+             { index_specs })
+        |> Jsont.Object.mem "indexSpecs"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Search_text_index_spec.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.index_specs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(index_specs = []) () = { index_specs }
 end
@@ -202,15 +223,17 @@ module Search_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_config" (fun geo_spec text_spec ->
-        { geo_spec; text_spec })
-    |> Jsont.Object.mem "geoSpec" (Jsont.option Search_geo_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.geo_spec)
-    |> Jsont.Object.mem "textSpec" (Jsont.option Search_text_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_spec)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_config" (fun geo_spec text_spec ->
+             { geo_spec; text_spec })
+        |> Jsont.Object.mem "geoSpec" (Jsont.option Search_geo_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.geo_spec)
+        |> Jsont.Object.mem "textSpec" (Jsont.option Search_text_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text_spec)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?geo_spec ?text_spec () = { geo_spec; text_spec }
 end
@@ -225,17 +248,19 @@ module Vector_config = struct
   type t = { dimension : int; flat : Flat_index.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Vector_config" (fun dimension flat ->
-        { dimension; flat })
-    |> Jsont.Object.mem "dimension"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.dimension)
-    |> Jsont.Object.mem "flat" (Jsont.option Flat_index.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flat)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Vector_config" (fun dimension flat ->
+             { dimension; flat })
+        |> Jsont.Object.mem "dimension"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.dimension)
+        |> Jsont.Object.mem "flat" (Jsont.option Flat_index.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flat)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(dimension = 0) ?flat () = { dimension; flat }
 end
@@ -250,50 +275,52 @@ module Index_field = struct
     | Vector_config of Vector_config.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Index_field"
-      (fun array_config field_path order search_config vector_config ->
-        {
-          value_mode =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Array_config v) array_config;
-                Stdlib.Option.map (fun v -> Order v) order;
-                Stdlib.Option.map (fun v -> Search_config v) search_config;
-                Stdlib.Option.map (fun v -> Vector_config v) vector_config;
-              ];
-          field_path;
-        })
-    |> Jsont.Object.mem "arrayConfig"
-         (Jsont.option Index_field_array_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.value_mode with
-           | Stdlib.Option.Some (Array_config v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "fieldPath"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.field_path)
-    |> Jsont.Object.mem "order" (Jsont.option Index_field_order.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.value_mode with
-           | Stdlib.Option.Some (Order v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "searchConfig" (Jsont.option Search_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.value_mode with
-           | Stdlib.Option.Some (Search_config v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "vectorConfig" (Jsont.option Vector_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.value_mode with
-           | Stdlib.Option.Some (Vector_config v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Index_field"
+           (fun array_config field_path order search_config vector_config ->
+             {
+               value_mode =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map (fun v -> Array_config v) array_config;
+                     Stdlib.Option.map (fun v -> Order v) order;
+                     Stdlib.Option.map (fun v -> Search_config v) search_config;
+                     Stdlib.Option.map (fun v -> Vector_config v) vector_config;
+                   ];
+               field_path;
+             })
+        |> Jsont.Object.mem "arrayConfig"
+             (Jsont.option Index_field_array_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.value_mode with
+               | Stdlib.Option.Some (Array_config v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "fieldPath"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.field_path)
+        |> Jsont.Object.mem "order" (Jsont.option Index_field_order.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.value_mode with
+               | Stdlib.Option.Some (Order v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "searchConfig" (Jsont.option Search_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.value_mode with
+               | Stdlib.Option.Some (Search_config v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "vectorConfig" (Jsont.option Vector_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.value_mode with
+               | Stdlib.Option.Some (Vector_config v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value_mode ?(field_path = "") () = { value_mode; field_path }
 end
@@ -321,8 +348,10 @@ module Index_query_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_query_scope" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_query_scope" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Search_index_options = struct
@@ -332,20 +361,22 @@ module Search_index_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_index_options"
-      (fun text_language text_language_override_field_path ->
-        { text_language; text_language_override_field_path })
-    |> Jsont.Object.mem "textLanguage"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.text_language)
-    |> Jsont.Object.mem "textLanguageOverrideFieldPath"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.text_language_override_field_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_index_options"
+           (fun text_language text_language_override_field_path ->
+             { text_language; text_language_override_field_path })
+        |> Jsont.Object.mem "textLanguage"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.text_language)
+        |> Jsont.Object.mem "textLanguageOverrideFieldPath"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.text_language_override_field_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(text_language = "") ?(text_language_override_field_path = "") () =
     { text_language; text_language_override_field_path }
@@ -374,7 +405,10 @@ module Index_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_state" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Index = struct
@@ -392,83 +426,87 @@ module Index = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Index"
-      (fun
-        api_scope
-        density
-        fields
-        multikey
-        name
-        query_scope
-        search_index_options
-        shard_count
-        state
-        unique
-      ->
-        {
-          api_scope;
-          density;
-          fields;
-          multikey;
-          name;
-          query_scope;
-          search_index_options;
-          shard_count;
-          state;
-          unique;
-        })
-    |> Jsont.Object.mem "apiScope"
-         (Gcloud_runtime.lenient Index_api_scope.ANY_API Index_api_scope.jsont)
-         ~dec_absent:Index_api_scope.ANY_API
-         ~enc_omit:(fun v -> v = Index_api_scope.ANY_API)
-         ~enc:(fun (r : t) -> r.api_scope)
-    |> Jsont.Object.mem "density"
-         (Gcloud_runtime.lenient Index_density.DENSITY_UNSPECIFIED
-            Index_density.jsont)
-         ~dec_absent:Index_density.DENSITY_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Index_density.DENSITY_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.density)
-    |> Jsont.Object.mem "fields"
-         (Gcloud_runtime.lenient [] (Jsont.list Index_field.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "multikey"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.multikey)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "queryScope"
-         (Gcloud_runtime.lenient Index_query_scope.QUERY_SCOPE_UNSPECIFIED
-            Index_query_scope.jsont)
-         ~dec_absent:Index_query_scope.QUERY_SCOPE_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Index_query_scope.QUERY_SCOPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.query_scope)
-    |> Jsont.Object.mem "searchIndexOptions"
-         (Jsont.option Search_index_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search_index_options)
-    |> Jsont.Object.mem "shardCount"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.shard_count)
-    |> Jsont.Object.mem "state"
-         (Gcloud_runtime.lenient Index_state.STATE_UNSPECIFIED Index_state.jsont)
-         ~dec_absent:Index_state.STATE_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Index_state.STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "unique"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.unique)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Index"
+           (fun
+             api_scope
+             density
+             fields
+             multikey
+             name
+             query_scope
+             search_index_options
+             shard_count
+             state
+             unique
+           ->
+             {
+               api_scope;
+               density;
+               fields;
+               multikey;
+               name;
+               query_scope;
+               search_index_options;
+               shard_count;
+               state;
+               unique;
+             })
+        |> Jsont.Object.mem "apiScope"
+             (Gcloud_runtime.lenient Index_api_scope.ANY_API
+                Index_api_scope.jsont)
+             ~dec_absent:Index_api_scope.ANY_API
+             ~enc_omit:(fun v -> v = Index_api_scope.ANY_API)
+             ~enc:(fun (r : t) -> r.api_scope)
+        |> Jsont.Object.mem "density"
+             (Gcloud_runtime.lenient Index_density.DENSITY_UNSPECIFIED
+                Index_density.jsont)
+             ~dec_absent:Index_density.DENSITY_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Index_density.DENSITY_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.density)
+        |> Jsont.Object.mem "fields"
+             (Gcloud_runtime.lenient [] (Jsont.list Index_field.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "multikey"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.multikey)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "queryScope"
+             (Gcloud_runtime.lenient Index_query_scope.QUERY_SCOPE_UNSPECIFIED
+                Index_query_scope.jsont)
+             ~dec_absent:Index_query_scope.QUERY_SCOPE_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Index_query_scope.QUERY_SCOPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.query_scope)
+        |> Jsont.Object.mem "searchIndexOptions"
+             (Jsont.option Search_index_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.search_index_options)
+        |> Jsont.Object.mem "shardCount"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.shard_count)
+        |> Jsont.Object.mem "state"
+             (Gcloud_runtime.lenient Index_state.STATE_UNSPECIFIED
+                Index_state.jsont)
+             ~dec_absent:Index_state.STATE_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Index_state.STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "unique"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.unique)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(api_scope = Index_api_scope.ANY_API)
       ?(density = Index_density.DENSITY_UNSPECIFIED) ?(fields = [])

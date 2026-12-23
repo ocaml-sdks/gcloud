@@ -25,31 +25,37 @@ module Backup_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Backup_state" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Backup_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Stats = struct
   type t = { document_count : int64; index_count : int64; size_bytes : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Stats" (fun document_count index_count size_bytes ->
-        { document_count; index_count; size_bytes })
-    |> Jsont.Object.mem "documentCount"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.document_count)
-    |> Jsont.Object.mem "indexCount"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.index_count)
-    |> Jsont.Object.mem "sizeBytes"
-         (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
-         ~dec_absent:0L
-         ~enc_omit:(fun v -> v = 0L)
-         ~enc:(fun (r : t) -> r.size_bytes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Stats"
+           (fun document_count index_count size_bytes ->
+             { document_count; index_count; size_bytes })
+        |> Jsont.Object.mem "documentCount"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.document_count)
+        |> Jsont.Object.mem "indexCount"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.index_count)
+        |> Jsont.Object.mem "sizeBytes"
+             (Gcloud_runtime.lenient 0L Gcloud_runtime.int64_string)
+             ~dec_absent:0L
+             ~enc_omit:(fun v -> v = 0L)
+             ~enc:(fun (r : t) -> r.size_bytes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(document_count = 0L) ?(index_count = 0L) ?(size_bytes = 0L) () =
     { document_count; index_count; size_bytes }
@@ -67,50 +73,53 @@ module Backup = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Backup"
-      (fun database database_uid expire_time name snapshot_time state stats ->
-        {
-          database;
-          database_uid;
-          expire_time;
-          name;
-          snapshot_time;
-          state;
-          stats;
-        })
-    |> Jsont.Object.mem "database"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database)
-    |> Jsont.Object.mem "databaseUid"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.database_uid)
-    |> Jsont.Object.mem "expireTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expire_time)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "snapshotTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_time)
-    |> Jsont.Object.mem "state"
-         (Gcloud_runtime.lenient Backup_state.STATE_UNSPECIFIED
-            Backup_state.jsont)
-         ~dec_absent:Backup_state.STATE_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Backup_state.STATE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "stats" (Jsont.option Stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stats)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Backup"
+           (fun
+             database database_uid expire_time name snapshot_time state stats ->
+             {
+               database;
+               database_uid;
+               expire_time;
+               name;
+               snapshot_time;
+               state;
+               stats;
+             })
+        |> Jsont.Object.mem "database"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database)
+        |> Jsont.Object.mem "databaseUid"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.database_uid)
+        |> Jsont.Object.mem "expireTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expire_time)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "snapshotTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_time)
+        |> Jsont.Object.mem "state"
+             (Gcloud_runtime.lenient Backup_state.STATE_UNSPECIFIED
+                Backup_state.jsont)
+             ~dec_absent:Backup_state.STATE_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Backup_state.STATE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "stats" (Jsont.option Stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stats)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database = "") ?(database_uid = "") ?expire_time ?(name = "")
       ?snapshot_time ?(state = Backup_state.STATE_UNSPECIFIED) ?stats () =
@@ -121,19 +130,21 @@ module List_backups_response = struct
   type t = { backups : Backup.t list; unreachable : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_backups_response" (fun backups unreachable ->
-        { backups; unreachable })
-    |> Jsont.Object.mem "backups"
-         (Gcloud_runtime.lenient [] (Jsont.list Backup.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.backups)
-    |> Jsont.Object.mem "unreachable"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.unreachable)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_backups_response"
+           (fun backups unreachable -> { backups; unreachable })
+        |> Jsont.Object.mem "backups"
+             (Gcloud_runtime.lenient [] (Jsont.list Backup.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.backups)
+        |> Jsont.Object.mem "unreachable"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.unreachable)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(backups = []) ?(unreachable = []) () = { backups; unreachable }
 end

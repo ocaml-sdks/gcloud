@@ -22,8 +22,10 @@ module Project_cloud_armor_tier = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Project_cloud_armor_tier" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Project_cloud_armor_tier" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Project_default_network_tier = struct
@@ -49,24 +51,28 @@ module Project_default_network_tier = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Project_default_network_tier" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Project_default_network_tier" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Usage_export_location = struct
   type t = { bucket_name : string option; report_name_prefix : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Usage_export_location"
-      (fun bucket_name report_name_prefix ->
-        { bucket_name; report_name_prefix })
-    |> Jsont.Object.mem "bucketName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket_name)
-    |> Jsont.Object.mem "reportNamePrefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.report_name_prefix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Usage_export_location"
+           (fun bucket_name report_name_prefix ->
+             { bucket_name; report_name_prefix })
+        |> Jsont.Object.mem "bucketName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket_name)
+        |> Jsont.Object.mem "reportNamePrefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.report_name_prefix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bucket_name ?report_name_prefix () =
     { bucket_name; report_name_prefix }
@@ -95,8 +101,10 @@ module Project_vm_dns_setting = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Project_vm_dns_setting" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Project_vm_dns_setting" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Project_xpn_project_status = struct
@@ -113,8 +121,10 @@ module Project_xpn_project_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Project_xpn_project_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Project_xpn_project_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Project = struct
@@ -137,95 +147,97 @@ module Project = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Project"
-      (fun
-        cloud_armor_tier
-        common_instance_metadata
-        creation_timestamp
-        default_network_tier
-        default_service_account
-        description
-        enabled_features
-        id
-        kind
-        name
-        quotas
-        self_link
-        usage_export_location
-        vm_dns_setting
-        xpn_project_status
-      ->
-        {
-          cloud_armor_tier;
-          common_instance_metadata;
-          creation_timestamp;
-          default_network_tier;
-          default_service_account;
-          description;
-          enabled_features;
-          id;
-          kind;
-          name;
-          quotas;
-          self_link;
-          usage_export_location;
-          vm_dns_setting;
-          xpn_project_status;
-        })
-    |> Jsont.Object.mem "cloudArmorTier"
-         (Jsont.option Project_cloud_armor_tier.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloud_armor_tier)
-    |> Jsont.Object.mem "commonInstanceMetadata"
-         (Jsont.option Schemas_35fa31f8.Metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.common_instance_metadata)
-    |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_timestamp)
-    |> Jsont.Object.mem "defaultNetworkTier"
-         (Jsont.option Project_default_network_tier.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_network_tier)
-    |> Jsont.Object.mem "defaultServiceAccount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_service_account)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabledFeatures"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled_features)
-    |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "quotas"
-         (Jsont.option (Jsont.list Schemas_b1115d00.Quota.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quotas)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "usageExportLocation"
-         (Jsont.option Usage_export_location.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.usage_export_location)
-    |> Jsont.Object.mem "vmDnsSetting"
-         (Jsont.option Project_vm_dns_setting.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vm_dns_setting)
-    |> Jsont.Object.mem "xpnProjectStatus"
-         (Jsont.option Project_xpn_project_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.xpn_project_status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Project"
+           (fun
+             cloud_armor_tier
+             common_instance_metadata
+             creation_timestamp
+             default_network_tier
+             default_service_account
+             description
+             enabled_features
+             id
+             kind
+             name
+             quotas
+             self_link
+             usage_export_location
+             vm_dns_setting
+             xpn_project_status
+           ->
+             {
+               cloud_armor_tier;
+               common_instance_metadata;
+               creation_timestamp;
+               default_network_tier;
+               default_service_account;
+               description;
+               enabled_features;
+               id;
+               kind;
+               name;
+               quotas;
+               self_link;
+               usage_export_location;
+               vm_dns_setting;
+               xpn_project_status;
+             })
+        |> Jsont.Object.mem "cloudArmorTier"
+             (Jsont.option Project_cloud_armor_tier.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cloud_armor_tier)
+        |> Jsont.Object.mem "commonInstanceMetadata"
+             (Jsont.option Schemas_35fa31f8.Metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.common_instance_metadata)
+        |> Jsont.Object.mem "creationTimestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_timestamp)
+        |> Jsont.Object.mem "defaultNetworkTier"
+             (Jsont.option Project_default_network_tier.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_network_tier)
+        |> Jsont.Object.mem "defaultServiceAccount" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_service_account)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabledFeatures"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled_features)
+        |> Jsont.Object.mem "id" (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "quotas"
+             (Jsont.option (Jsont.list Schemas_b1115d00.Quota.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quotas)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "usageExportLocation"
+             (Jsont.option Usage_export_location.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.usage_export_location)
+        |> Jsont.Object.mem "vmDnsSetting"
+             (Jsont.option Project_vm_dns_setting.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vm_dns_setting)
+        |> Jsont.Object.mem "xpnProjectStatus"
+             (Jsont.option Project_xpn_project_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.xpn_project_status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cloud_armor_tier ?common_instance_metadata ?creation_timestamp
       ?default_network_tier ?default_service_account ?description

@@ -6,18 +6,20 @@ module Api_auth_api_key_config = struct
   type t = { api_key_secret_version : string; api_key_string : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Api_auth_api_key_config"
-      (fun api_key_secret_version api_key_string ->
-        { api_key_secret_version; api_key_string })
-    |> Jsont.Object.mem "apiKeySecretVersion"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.api_key_secret_version)
-    |> Jsont.Object.mem "apiKeyString" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.api_key_string)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Api_auth_api_key_config"
+           (fun api_key_secret_version api_key_string ->
+             { api_key_secret_version; api_key_string })
+        |> Jsont.Object.mem "apiKeySecretVersion"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.api_key_secret_version)
+        |> Jsont.Object.mem "apiKeyString" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.api_key_string)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(api_key_secret_version = "") ?api_key_string () =
     { api_key_secret_version; api_key_string }
@@ -27,12 +29,15 @@ module Api_auth = struct
   type t = { api_key_config : Api_auth_api_key_config.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Api_auth" (fun api_key_config -> { api_key_config })
-    |> Jsont.Object.mem "apiKeyConfig"
-         (Jsont.option Api_auth_api_key_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.api_key_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Api_auth" (fun api_key_config ->
+             { api_key_config })
+        |> Jsont.Object.mem "apiKeyConfig"
+             (Jsont.option Api_auth_api_key_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.api_key_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?api_key_config () = { api_key_config }
 end
@@ -44,17 +49,19 @@ module Audio_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audio_metadata" (fun end_offset start_offset ->
-        { end_offset; start_offset })
-    |> Jsont.Object.mem "endOffset"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_offset)
-    |> Jsont.Object.mem "startOffset"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_offset)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audio_metadata" (fun end_offset start_offset ->
+             { end_offset; start_offset })
+        |> Jsont.Object.mem "endOffset"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_offset)
+        |> Jsont.Object.mem "startOffset"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_offset)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_offset ?start_offset () = { end_offset; start_offset }
 end
@@ -75,8 +82,10 @@ module Audio_response_format_delivery = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Audio_response_format_delivery" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Audio_response_format_delivery" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Audio_response_format_mime_type = struct
@@ -111,8 +120,10 @@ module Audio_response_format_mime_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Audio_response_format_mime_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Audio_response_format_mime_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Audio_response_format = struct
@@ -124,24 +135,26 @@ module Audio_response_format = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audio_response_format"
-      (fun bit_rate delivery mime_type sample_rate ->
-        { bit_rate; delivery; mime_type; sample_rate })
-    |> Jsont.Object.mem "bitRate" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bit_rate)
-    |> Jsont.Object.mem "delivery"
-         (Jsont.option Audio_response_format_delivery.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delivery)
-    |> Jsont.Object.mem "mimeType"
-         (Jsont.option Audio_response_format_mime_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mime_type)
-    |> Jsont.Object.mem "sampleRate" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sample_rate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audio_response_format"
+           (fun bit_rate delivery mime_type sample_rate ->
+             { bit_rate; delivery; mime_type; sample_rate })
+        |> Jsont.Object.mem "bitRate" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bit_rate)
+        |> Jsont.Object.mem "delivery"
+             (Jsont.option Audio_response_format_delivery.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delivery)
+        |> Jsont.Object.mem "mimeType"
+             (Jsont.option Audio_response_format_mime_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mime_type)
+        |> Jsont.Object.mem "sampleRate" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sample_rate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bit_rate ?delivery ?mime_type ?sample_rate () =
     { bit_rate; delivery; mime_type; sample_rate }
@@ -155,20 +168,23 @@ module Audio_transcription_word_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audio_transcription_word_info"
-      (fun end_offset start_offset word -> { end_offset; start_offset; word })
-    |> Jsont.Object.mem "endOffset"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_offset)
-    |> Jsont.Object.mem "startOffset"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_offset)
-    |> Jsont.Object.mem "word" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.word)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audio_transcription_word_info"
+           (fun end_offset start_offset word ->
+             { end_offset; start_offset; word })
+        |> Jsont.Object.mem "endOffset"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_offset)
+        |> Jsont.Object.mem "startOffset"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_offset)
+        |> Jsont.Object.mem "word" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.word)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_offset ?start_offset ?word () =
     { end_offset; start_offset; word }
@@ -182,19 +198,21 @@ module Audio_transcription = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audio_transcription"
-      (fun speaker_label text words -> { speaker_label; text; words })
-    |> Jsont.Object.mem "speakerLabel" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.speaker_label)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "words"
-         (Jsont.option (Jsont.list Audio_transcription_word_info.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.words)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audio_transcription"
+           (fun speaker_label text words -> { speaker_label; text; words })
+        |> Jsont.Object.mem "speakerLabel" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.speaker_label)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "words"
+             (Jsont.option (Jsont.list Audio_transcription_word_info.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.words)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?speaker_label ?text ?words () = { speaker_label; text; words }
 end
@@ -209,13 +227,15 @@ module Audio_transcription_config_language_hints = struct
   type t = { language_codes : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audio_transcription_config_language_hints"
-      (fun language_codes -> { language_codes })
-    |> Jsont.Object.mem "languageCodes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.language_codes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audio_transcription_config_language_hints"
+           (fun language_codes -> { language_codes })
+        |> Jsont.Object.mem "languageCodes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.language_codes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?language_codes () = { language_codes }
 end
@@ -236,8 +256,10 @@ module Audio_transcription_config_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Audio_transcription_config_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Audio_transcription_config_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Audio_transcription_config = struct
@@ -254,63 +276,65 @@ module Audio_transcription_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audio_transcription_config"
-      (fun
-        adaptation_phrases
-        custom_vocabulary
-        diarization
-        language_auto
-        language_codes
-        language_hints
-        mode
-        source_text
-        word_timestamp
-      ->
-        {
-          adaptation_phrases;
-          custom_vocabulary;
-          diarization;
-          language_auto;
-          language_codes;
-          language_hints;
-          mode;
-          source_text;
-          word_timestamp;
-        })
-    |> Jsont.Object.mem "adaptationPhrases"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.adaptation_phrases)
-    |> Jsont.Object.mem "customVocabulary"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_vocabulary)
-    |> Jsont.Object.mem "diarization" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.diarization)
-    |> Jsont.Object.mem "languageAuto"
-         (Jsont.option Audio_transcription_config_language_auto.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.language_auto)
-    |> Jsont.Object.mem "languageCodes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.language_codes)
-    |> Jsont.Object.mem "languageHints"
-         (Jsont.option Audio_transcription_config_language_hints.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.language_hints)
-    |> Jsont.Object.mem "mode"
-         (Jsont.option Audio_transcription_config_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "sourceText" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_text)
-    |> Jsont.Object.mem "wordTimestamp" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.word_timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audio_transcription_config"
+           (fun
+             adaptation_phrases
+             custom_vocabulary
+             diarization
+             language_auto
+             language_codes
+             language_hints
+             mode
+             source_text
+             word_timestamp
+           ->
+             {
+               adaptation_phrases;
+               custom_vocabulary;
+               diarization;
+               language_auto;
+               language_codes;
+               language_hints;
+               mode;
+               source_text;
+               word_timestamp;
+             })
+        |> Jsont.Object.mem "adaptationPhrases"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.adaptation_phrases)
+        |> Jsont.Object.mem "customVocabulary"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_vocabulary)
+        |> Jsont.Object.mem "diarization" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.diarization)
+        |> Jsont.Object.mem "languageAuto"
+             (Jsont.option Audio_transcription_config_language_auto.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.language_auto)
+        |> Jsont.Object.mem "languageCodes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.language_codes)
+        |> Jsont.Object.mem "languageHints"
+             (Jsont.option Audio_transcription_config_language_hints.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.language_hints)
+        |> Jsont.Object.mem "mode"
+             (Jsont.option Audio_transcription_config_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "sourceText" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_text)
+        |> Jsont.Object.mem "wordTimestamp" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.word_timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?adaptation_phrases ?custom_vocabulary ?diarization ?language_auto
       ?language_codes ?language_hints ?mode ?source_text ?word_timestamp () =
@@ -356,8 +380,10 @@ module Auth_config_api_key_config_http_element_location = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Auth_config_api_key_config_http_element_location"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Auth_config_api_key_config_http_element_location"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Auth_config_api_key_config = struct
@@ -370,23 +396,26 @@ module Auth_config_api_key_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auth_config_api_key_config"
-      (fun api_key_secret api_key_string http_element_location name ->
-        { api_key_secret; api_key_string; http_element_location; name })
-    |> Jsont.Object.mem "apiKeySecret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.api_key_secret)
-    |> Jsont.Object.mem "apiKeyString" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.api_key_string)
-    |> Jsont.Object.mem "httpElementLocation"
-         (Jsont.option Auth_config_api_key_config_http_element_location.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_element_location)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auth_config_api_key_config"
+           (fun api_key_secret api_key_string http_element_location name ->
+             { api_key_secret; api_key_string; http_element_location; name })
+        |> Jsont.Object.mem "apiKeySecret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.api_key_secret)
+        |> Jsont.Object.mem "apiKeyString" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.api_key_string)
+        |> Jsont.Object.mem "httpElementLocation"
+             (Jsont.option
+                Auth_config_api_key_config_http_element_location.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_element_location)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?api_key_secret ?api_key_string ?http_element_location ?name () =
     { api_key_secret; api_key_string; http_element_location; name }
@@ -424,20 +453,24 @@ module Auth_config_auth_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Auth_config_auth_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Auth_config_auth_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Auth_config_google_service_account_config = struct
   type t = { service_account : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auth_config_google_service_account_config"
-      (fun service_account -> { service_account })
-    |> Jsont.Object.mem "serviceAccount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_account)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auth_config_google_service_account_config"
+           (fun service_account -> { service_account })
+        |> Jsont.Object.mem "serviceAccount" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_account)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?service_account () = { service_account }
 end
@@ -446,12 +479,14 @@ module Auth_config_http_basic_auth_config = struct
   type t = { credential_secret : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auth_config_http_basic_auth_config"
-      (fun credential_secret -> { credential_secret })
-    |> Jsont.Object.mem "credentialSecret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.credential_secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auth_config_http_basic_auth_config"
+           (fun credential_secret -> { credential_secret })
+        |> Jsont.Object.mem "credentialSecret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.credential_secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?credential_secret () = { credential_secret }
 end
@@ -460,15 +495,18 @@ module Auth_config_oauth_config = struct
   type t = { access_token : string option; service_account : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auth_config_oauth_config"
-      (fun access_token service_account -> { access_token; service_account })
-    |> Jsont.Object.mem "accessToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.access_token)
-    |> Jsont.Object.mem "serviceAccount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_account)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auth_config_oauth_config"
+           (fun access_token service_account ->
+             { access_token; service_account })
+        |> Jsont.Object.mem "accessToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.access_token)
+        |> Jsont.Object.mem "serviceAccount" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_account)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?access_token ?service_account () = { access_token; service_account }
 end
@@ -477,15 +515,17 @@ module Auth_config_oidc_config = struct
   type t = { id_token : string option; service_account : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auth_config_oidc_config"
-      (fun id_token service_account -> { id_token; service_account })
-    |> Jsont.Object.mem "idToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id_token)
-    |> Jsont.Object.mem "serviceAccount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_account)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auth_config_oidc_config"
+           (fun id_token service_account -> { id_token; service_account })
+        |> Jsont.Object.mem "idToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id_token)
+        |> Jsont.Object.mem "serviceAccount" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_account)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id_token ?service_account () = { id_token; service_account }
 end
@@ -502,47 +542,50 @@ module Auth_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auth_config"
-      (fun
-        api_key_config
-        auth_type
-        google_service_account_config
-        http_basic_auth_config
-        oauth_config
-        oidc_config
-      ->
-        {
-          api_key_config;
-          auth_type;
-          google_service_account_config;
-          http_basic_auth_config;
-          oauth_config;
-          oidc_config;
-        })
-    |> Jsont.Object.mem "apiKeyConfig"
-         (Jsont.option Auth_config_api_key_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.api_key_config)
-    |> Jsont.Object.mem "authType" (Jsont.option Auth_config_auth_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_type)
-    |> Jsont.Object.mem "googleServiceAccountConfig"
-         (Jsont.option Auth_config_google_service_account_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.google_service_account_config)
-    |> Jsont.Object.mem "httpBasicAuthConfig"
-         (Jsont.option Auth_config_http_basic_auth_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_basic_auth_config)
-    |> Jsont.Object.mem "oauthConfig"
-         (Jsont.option Auth_config_oauth_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.oauth_config)
-    |> Jsont.Object.mem "oidcConfig"
-         (Jsont.option Auth_config_oidc_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.oidc_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auth_config"
+           (fun
+             api_key_config
+             auth_type
+             google_service_account_config
+             http_basic_auth_config
+             oauth_config
+             oidc_config
+           ->
+             {
+               api_key_config;
+               auth_type;
+               google_service_account_config;
+               http_basic_auth_config;
+               oauth_config;
+               oidc_config;
+             })
+        |> Jsont.Object.mem "apiKeyConfig"
+             (Jsont.option Auth_config_api_key_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.api_key_config)
+        |> Jsont.Object.mem "authType"
+             (Jsont.option Auth_config_auth_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_type)
+        |> Jsont.Object.mem "googleServiceAccountConfig"
+             (Jsont.option Auth_config_google_service_account_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.google_service_account_config)
+        |> Jsont.Object.mem "httpBasicAuthConfig"
+             (Jsont.option Auth_config_http_basic_auth_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_basic_auth_config)
+        |> Jsont.Object.mem "oauthConfig"
+             (Jsont.option Auth_config_oauth_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.oauth_config)
+        |> Jsont.Object.mem "oidcConfig"
+             (Jsont.option Auth_config_oidc_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.oidc_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?api_key_config ?auth_type ?google_service_account_config
       ?http_basic_auth_config ?oauth_config ?oidc_config () =
@@ -560,22 +603,24 @@ module Blob = struct
   type t = { data : string; display_name : string option; mime_type : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Blob" (fun data display_name mime_type ->
-        { data; display_name; mime_type })
-    |> Jsont.Object.mem "data"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "mimeType"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.mime_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Blob" (fun data display_name mime_type ->
+             { data; display_name; mime_type })
+        |> Jsont.Object.mem "data"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "mimeType"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.mime_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(data = "") ?display_name ?(mime_type = "") () =
     { data; display_name; mime_type }
@@ -585,23 +630,26 @@ module Date = struct
   type t = { day : int; month : int; year : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Date" (fun day month year -> { day; month; year })
-    |> Jsont.Object.mem "day"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.day)
-    |> Jsont.Object.mem "month"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.month)
-    |> Jsont.Object.mem "year"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.year)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Date" (fun day month year ->
+             { day; month; year })
+        |> Jsont.Object.mem "day"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.day)
+        |> Jsont.Object.mem "month"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.month)
+        |> Jsont.Object.mem "year"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.year)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(day = 0) ?(month = 0) ?(year = 0) () = { day; month; year }
 end
@@ -617,38 +665,40 @@ module Citation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Citation"
-      (fun end_index license publication_date start_index title uri ->
-        { end_index; license; publication_date; start_index; title; uri })
-    |> Jsont.Object.mem "endIndex"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.end_index)
-    |> Jsont.Object.mem "license"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.license)
-    |> Jsont.Object.mem "publicationDate" (Jsont.option Date.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.publication_date)
-    |> Jsont.Object.mem "startIndex"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.start_index)
-    |> Jsont.Object.mem "title"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "uri"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Citation"
+           (fun end_index license publication_date start_index title uri ->
+             { end_index; license; publication_date; start_index; title; uri })
+        |> Jsont.Object.mem "endIndex"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.end_index)
+        |> Jsont.Object.mem "license"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.license)
+        |> Jsont.Object.mem "publicationDate" (Jsont.option Date.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.publication_date)
+        |> Jsont.Object.mem "startIndex"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.start_index)
+        |> Jsont.Object.mem "title"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "uri"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(end_index = 0) ?(license = "") ?publication_date ?(start_index = 0)
       ?(title = "") ?(uri = "") () =
@@ -659,13 +709,16 @@ module Citation_metadata = struct
   type t = { citations : Citation.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Citation_metadata" (fun citations -> { citations })
-    |> Jsont.Object.mem "citations"
-         (Gcloud_runtime.lenient [] (Jsont.list Citation.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.citations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Citation_metadata" (fun citations ->
+             { citations })
+        |> Jsont.Object.mem "citations"
+             (Gcloud_runtime.lenient [] (Jsont.list Citation.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.citations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(citations = []) () = { citations }
 end
@@ -693,8 +746,10 @@ module Code_execution_result_outcome = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_execution_result_outcome" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_execution_result_outcome" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Code_execution_result = struct
@@ -705,25 +760,27 @@ module Code_execution_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_execution_result" (fun id outcome output ->
-        { id; outcome; output })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "outcome"
-         (Gcloud_runtime.lenient
-            Code_execution_result_outcome.OUTCOME_UNSPECIFIED
-            Code_execution_result_outcome.jsont)
-         ~dec_absent:Code_execution_result_outcome.OUTCOME_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Code_execution_result_outcome.OUTCOME_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.outcome)
-    |> Jsont.Object.mem "output"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.output)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_execution_result"
+           (fun id outcome output -> { id; outcome; output })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "outcome"
+             (Gcloud_runtime.lenient
+                Code_execution_result_outcome.OUTCOME_UNSPECIFIED
+                Code_execution_result_outcome.jsont)
+             ~dec_absent:Code_execution_result_outcome.OUTCOME_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Code_execution_result_outcome.OUTCOME_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.outcome)
+        |> Jsont.Object.mem "output"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.output)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?(outcome = Code_execution_result_outcome.OUTCOME_UNSPECIFIED)
       ?(output = "") () =
@@ -750,8 +807,10 @@ module Document_media_metadata_content_layers_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Document_media_metadata_content_layers_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Document_media_metadata_content_layers_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Document_media_metadata = struct
@@ -762,21 +821,23 @@ module Document_media_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Document_media_metadata"
-      (fun content_layers end_page start_page ->
-        { content_layers; end_page; start_page })
-    |> Jsont.Object.mem "contentLayers"
-         (Jsont.option
-            (Jsont.list Document_media_metadata_content_layers_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_layers)
-    |> Jsont.Object.mem "endPage" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_page)
-    |> Jsont.Object.mem "startPage" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_page)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Document_media_metadata"
+           (fun content_layers end_page start_page ->
+             { content_layers; end_page; start_page })
+        |> Jsont.Object.mem "contentLayers"
+             (Jsont.option
+                (Jsont.list Document_media_metadata_content_layers_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_layers)
+        |> Jsont.Object.mem "endPage" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_page)
+        |> Jsont.Object.mem "startPage" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_page)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content_layers ?end_page ?start_page () =
     { content_layers; end_page; start_page }
@@ -796,8 +857,10 @@ module Executable_code_language = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Executable_code_language" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Executable_code_language" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Executable_code = struct
@@ -808,23 +871,27 @@ module Executable_code = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Executable_code" (fun code id language ->
-        { code; id; language })
-    |> Jsont.Object.mem "code"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "language"
-         (Gcloud_runtime.lenient Executable_code_language.LANGUAGE_UNSPECIFIED
-            Executable_code_language.jsont)
-         ~dec_absent:Executable_code_language.LANGUAGE_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Executable_code_language.LANGUAGE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.language)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Executable_code" (fun code id language ->
+             { code; id; language })
+        |> Jsont.Object.mem "code"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "language"
+             (Gcloud_runtime.lenient
+                Executable_code_language.LANGUAGE_UNSPECIFIED
+                Executable_code_language.jsont)
+             ~dec_absent:Executable_code_language.LANGUAGE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Executable_code_language.LANGUAGE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.language)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(code = "") ?id
       ?(language = Executable_code_language.LANGUAGE_UNSPECIFIED) () =
@@ -839,22 +906,25 @@ module File_data = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"File_data" (fun display_name file_uri mime_type ->
-        { display_name; file_uri; mime_type })
-    |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "fileUri"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.file_uri)
-    |> Jsont.Object.mem "mimeType"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.mime_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"File_data"
+           (fun display_name file_uri mime_type ->
+             { display_name; file_uri; mime_type })
+        |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "fileUri"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.file_uri)
+        |> Jsont.Object.mem "mimeType"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.mime_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_name ?(file_uri = "") ?(mime_type = "") () =
     { display_name; file_uri; mime_type }
@@ -870,68 +940,70 @@ module Partial_arg = struct
     | String_value of string
 
   let jsont =
-    Jsont.Object.map ~kind:"Partial_arg"
-      (fun
-        bool_value
-        json_path
-        null_value
-        number_value
-        string_value
-        will_continue
-      ->
-        {
-          delta =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Bool_value v) bool_value;
-                Stdlib.Option.map (fun () -> Null_value) null_value;
-                Stdlib.Option.map (fun v -> Number_value v) number_value;
-                Stdlib.Option.map (fun v -> String_value v) string_value;
-              ];
-          json_path;
-          will_continue;
-        })
-    |> Jsont.Object.mem "boolValue" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.delta with
-           | Stdlib.Option.Some (Bool_value v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "jsonPath"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.json_path)
-    |> Jsont.Object.mem "nullValue"
-         (Jsont.any ~kind:"null"
-            ~dec_null:(Jsont.null (Stdlib.Option.Some ()))
-            ~dec_string:
-              (Jsont.map ~dec:(fun _ -> Stdlib.Option.Some ()) Jsont.string)
-            ~enc:(fun _ -> Jsont.null (Stdlib.Option.Some ()))
-            ())
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.delta with
-           | Stdlib.Option.Some Null_value -> Stdlib.Option.Some ()
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "numberValue" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.delta with
-           | Stdlib.Option.Some (Number_value v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "stringValue" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.delta with
-           | Stdlib.Option.Some (String_value v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "willContinue"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.will_continue)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Partial_arg"
+           (fun
+             bool_value
+             json_path
+             null_value
+             number_value
+             string_value
+             will_continue
+           ->
+             {
+               delta =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map (fun v -> Bool_value v) bool_value;
+                     Stdlib.Option.map (fun () -> Null_value) null_value;
+                     Stdlib.Option.map (fun v -> Number_value v) number_value;
+                     Stdlib.Option.map (fun v -> String_value v) string_value;
+                   ];
+               json_path;
+               will_continue;
+             })
+        |> Jsont.Object.mem "boolValue" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.delta with
+               | Stdlib.Option.Some (Bool_value v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "jsonPath"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.json_path)
+        |> Jsont.Object.mem "nullValue"
+             (Jsont.any ~kind:"null"
+                ~dec_null:(Jsont.null (Stdlib.Option.Some ()))
+                ~dec_string:
+                  (Jsont.map ~dec:(fun _ -> Stdlib.Option.Some ()) Jsont.string)
+                ~enc:(fun _ -> Jsont.null (Stdlib.Option.Some ()))
+                ())
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.delta with
+               | Stdlib.Option.Some Null_value -> Stdlib.Option.Some ()
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "numberValue" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.delta with
+               | Stdlib.Option.Some (Number_value v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "stringValue" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.delta with
+               | Stdlib.Option.Some (String_value v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "willContinue"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.will_continue)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?delta ?(json_path = "") ?(will_continue = false) () =
     { delta; json_path; will_continue }
@@ -947,32 +1019,34 @@ module Function_call = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Function_call"
-      (fun args id name partial_args will_continue ->
-        { args; id; name; partial_args; will_continue })
-    |> Jsont.Object.mem "args"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.args)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "partialArgs"
-         (Gcloud_runtime.lenient [] (Jsont.list Partial_arg.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.partial_args)
-    |> Jsont.Object.mem "willContinue"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.will_continue)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Function_call"
+           (fun args id name partial_args will_continue ->
+             { args; id; name; partial_args; will_continue })
+        |> Jsont.Object.mem "args"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.args)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "partialArgs"
+             (Gcloud_runtime.lenient [] (Jsont.list Partial_arg.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.partial_args)
+        |> Jsont.Object.mem "willContinue"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.will_continue)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?args ?id ?(name = "") ?(partial_args = []) ?(will_continue = false)
       () =
@@ -983,25 +1057,27 @@ module Function_response_file_data = struct
   type t = { display_name : string; file_uri : string; mime_type : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Function_response_file_data"
-      (fun display_name file_uri mime_type ->
-        { display_name; file_uri; mime_type })
-    |> Jsont.Object.mem "displayName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "fileUri"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.file_uri)
-    |> Jsont.Object.mem "mimeType"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.mime_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Function_response_file_data"
+           (fun display_name file_uri mime_type ->
+             { display_name; file_uri; mime_type })
+        |> Jsont.Object.mem "displayName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "fileUri"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.file_uri)
+        |> Jsont.Object.mem "mimeType"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.mime_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(display_name = "") ?(file_uri = "") ?(mime_type = "") () =
     { display_name; file_uri; mime_type }
@@ -1011,24 +1087,27 @@ module Function_response_blob = struct
   type t = { data : string; display_name : string; mime_type : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Function_response_blob"
-      (fun data display_name mime_type -> { data; display_name; mime_type })
-    |> Jsont.Object.mem "data"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "displayName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "mimeType"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.mime_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Function_response_blob"
+           (fun data display_name mime_type ->
+             { data; display_name; mime_type })
+        |> Jsont.Object.mem "data"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "displayName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "mimeType"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.mime_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(data = "") ?(display_name = "") ?(mime_type = "") () =
     { data; display_name; mime_type }
@@ -1050,8 +1129,10 @@ module Function_response_part_media_processing = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Function_response_part_media_processing" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Function_response_part_media_processing"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Function_response_media_resolution_level = struct
@@ -1080,21 +1161,25 @@ module Function_response_media_resolution_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Function_response_media_resolution_level" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Function_response_media_resolution_level"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Function_response_media_resolution = struct
   type t = { level : Function_response_media_resolution_level.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Function_response_media_resolution" (fun level ->
-        { level })
-    |> Jsont.Object.mem "level"
-         (Jsont.option Function_response_media_resolution_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.level)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Function_response_media_resolution"
+           (fun level -> { level })
+        |> Jsont.Object.mem "level"
+             (Jsont.option Function_response_media_resolution_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.level)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?level () = { level }
 end
@@ -1122,8 +1207,10 @@ module Spreadsheet_metadata_content_layers_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Spreadsheet_metadata_content_layers_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Spreadsheet_metadata_content_layers_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Spreadsheet_metadata = struct
@@ -1134,21 +1221,23 @@ module Spreadsheet_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Spreadsheet_metadata"
-      (fun content_layers sheet_index visible_cells ->
-        { content_layers; sheet_index; visible_cells })
-    |> Jsont.Object.mem "contentLayers"
-         (Jsont.option
-            (Jsont.list Spreadsheet_metadata_content_layers_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_layers)
-    |> Jsont.Object.mem "sheetIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sheet_index)
-    |> Jsont.Object.mem "visibleCells" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visible_cells)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Spreadsheet_metadata"
+           (fun content_layers sheet_index visible_cells ->
+             { content_layers; sheet_index; visible_cells })
+        |> Jsont.Object.mem "contentLayers"
+             (Jsont.option
+                (Jsont.list Spreadsheet_metadata_content_layers_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_layers)
+        |> Jsont.Object.mem "sheetIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sheet_index)
+        |> Jsont.Object.mem "visibleCells" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visible_cells)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content_layers ?sheet_index ?visible_cells () =
     { content_layers; sheet_index; visible_cells }
@@ -1177,8 +1266,10 @@ module Function_response_video_metadata_content_layers_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Function_response_video_metadata_content_layers_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Function_response_video_metadata_content_layers_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Function_response_video_metadata = struct
@@ -1191,27 +1282,29 @@ module Function_response_video_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Function_response_video_metadata"
-      (fun content_layers end_offset fps start_offset ->
-        { content_layers; end_offset; fps; start_offset })
-    |> Jsont.Object.mem "contentLayers"
-         (Jsont.option
-            (Jsont.list
-               Function_response_video_metadata_content_layers_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_layers)
-    |> Jsont.Object.mem "endOffset"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_offset)
-    |> Jsont.Object.mem "fps" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fps)
-    |> Jsont.Object.mem "startOffset"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_offset)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Function_response_video_metadata"
+           (fun content_layers end_offset fps start_offset ->
+             { content_layers; end_offset; fps; start_offset })
+        |> Jsont.Object.mem "contentLayers"
+             (Jsont.option
+                (Jsont.list
+                   Function_response_video_metadata_content_layers_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_layers)
+        |> Jsont.Object.mem "endOffset"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_offset)
+        |> Jsont.Object.mem "fps" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fps)
+        |> Jsont.Object.mem "startOffset"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_offset)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content_layers ?end_offset ?fps ?start_offset () =
     { content_layers; end_offset; fps; start_offset }
@@ -1233,68 +1326,71 @@ module Function_response_part = struct
     | Inline_data of Function_response_blob.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Function_response_part"
-      (fun
-        audio_metadata
-        document_metadata
-        file_data
-        inline_data
-        media_processing
-        media_resolution
-        spreadsheet_metadata
-        video_metadata
-      ->
-        {
-          audio_metadata;
-          document_metadata;
-          data =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> File_data v) file_data;
-                Stdlib.Option.map (fun v -> Inline_data v) inline_data;
-              ];
-          media_processing;
-          media_resolution;
-          spreadsheet_metadata;
-          video_metadata;
-        })
-    |> Jsont.Object.mem "audioMetadata" (Jsont.option Audio_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audio_metadata)
-    |> Jsont.Object.mem "documentMetadata"
-         (Jsont.option Document_media_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.document_metadata)
-    |> Jsont.Object.mem "fileData"
-         (Jsont.option Function_response_file_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.data with
-           | Stdlib.Option.Some (File_data v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "inlineData" (Jsont.option Function_response_blob.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.data with
-           | Stdlib.Option.Some (Inline_data v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "mediaProcessing"
-         (Jsont.option Function_response_part_media_processing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.media_processing)
-    |> Jsont.Object.mem "mediaResolution"
-         (Jsont.option Function_response_media_resolution.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.media_resolution)
-    |> Jsont.Object.mem "spreadsheetMetadata"
-         (Jsont.option Spreadsheet_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spreadsheet_metadata)
-    |> Jsont.Object.mem "videoMetadata"
-         (Jsont.option Function_response_video_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.video_metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Function_response_part"
+           (fun
+             audio_metadata
+             document_metadata
+             file_data
+             inline_data
+             media_processing
+             media_resolution
+             spreadsheet_metadata
+             video_metadata
+           ->
+             {
+               audio_metadata;
+               document_metadata;
+               data =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map (fun v -> File_data v) file_data;
+                     Stdlib.Option.map (fun v -> Inline_data v) inline_data;
+                   ];
+               media_processing;
+               media_resolution;
+               spreadsheet_metadata;
+               video_metadata;
+             })
+        |> Jsont.Object.mem "audioMetadata" (Jsont.option Audio_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audio_metadata)
+        |> Jsont.Object.mem "documentMetadata"
+             (Jsont.option Document_media_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.document_metadata)
+        |> Jsont.Object.mem "fileData"
+             (Jsont.option Function_response_file_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.data with
+               | Stdlib.Option.Some (File_data v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "inlineData"
+             (Jsont.option Function_response_blob.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.data with
+               | Stdlib.Option.Some (Inline_data v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "mediaProcessing"
+             (Jsont.option Function_response_part_media_processing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.media_processing)
+        |> Jsont.Object.mem "mediaResolution"
+             (Jsont.option Function_response_media_resolution.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.media_resolution)
+        |> Jsont.Object.mem "spreadsheetMetadata"
+             (Jsont.option Spreadsheet_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spreadsheet_metadata)
+        |> Jsont.Object.mem "videoMetadata"
+             (Jsont.option Function_response_video_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.video_metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?audio_metadata ?document_metadata ?data ?media_processing
       ?media_resolution ?spreadsheet_metadata ?video_metadata () =
@@ -1332,8 +1428,10 @@ module Function_response_scheduling = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Function_response_scheduling" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Function_response_scheduling" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Function_response = struct
@@ -1346,31 +1444,34 @@ module Function_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Function_response"
-      (fun id name parts response scheduling ->
-        { id; name; parts; response; scheduling })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "parts"
-         (Gcloud_runtime.lenient [] (Jsont.list Function_response_part.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.parts)
-    |> Jsont.Object.mem "response"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response)
-    |> Jsont.Object.mem "scheduling"
-         (Jsont.option Function_response_scheduling.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheduling)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Function_response"
+           (fun id name parts response scheduling ->
+             { id; name; parts; response; scheduling })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "parts"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Function_response_part.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.parts)
+        |> Jsont.Object.mem "response"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response)
+        |> Jsont.Object.mem "scheduling"
+             (Jsont.option Function_response_scheduling.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheduling)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?(name = "") ?(parts = []) ?response ?scheduling () =
     { id; name; parts; response; scheduling }
@@ -1392,8 +1493,10 @@ module Part_media_processing = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Part_media_processing" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Part_media_processing" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Part_media_resolution_level = struct
@@ -1422,19 +1525,24 @@ module Part_media_resolution_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Part_media_resolution_level" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Part_media_resolution_level" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Part_media_resolution = struct
   type t = { level : Part_media_resolution_level.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Part_media_resolution" (fun level -> { level })
-    |> Jsont.Object.mem "level" (Jsont.option Part_media_resolution_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.level)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Part_media_resolution" (fun level -> { level })
+        |> Jsont.Object.mem "level"
+             (Jsont.option Part_media_resolution_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.level)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?level () = { level }
 end
@@ -1443,15 +1551,17 @@ module Speech_metadata = struct
   type t = { speaker : string option; style : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Speech_metadata" (fun speaker style ->
-        { speaker; style })
-    |> Jsont.Object.mem "speaker" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.speaker)
-    |> Jsont.Object.mem "style" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.style)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Speech_metadata" (fun speaker style ->
+             { speaker; style })
+        |> Jsont.Object.mem "speaker" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.speaker)
+        |> Jsont.Object.mem "style" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.style)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?speaker ?style () = { speaker; style }
 end
@@ -1485,8 +1595,10 @@ module Part_tool_call_tool_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Part_tool_call_tool_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Part_tool_call_tool_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Part_tool_call = struct
@@ -1497,19 +1609,22 @@ module Part_tool_call = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Part_tool_call" (fun args id tool_type ->
-        { args; id; tool_type })
-    |> Jsont.Object.mem "args"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.args)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "toolType" (Jsont.option Part_tool_call_tool_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tool_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Part_tool_call" (fun args id tool_type ->
+             { args; id; tool_type })
+        |> Jsont.Object.mem "args"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.args)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "toolType"
+             (Jsont.option Part_tool_call_tool_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tool_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?args ?id ?tool_type () = { args; id; tool_type }
 end
@@ -1543,8 +1658,10 @@ module Part_tool_response_tool_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Part_tool_response_tool_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Part_tool_response_tool_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Part_tool_response = struct
@@ -1555,20 +1672,22 @@ module Part_tool_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Part_tool_response" (fun id response tool_type ->
-        { id; response; tool_type })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "response"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response)
-    |> Jsont.Object.mem "toolType"
-         (Jsont.option Part_tool_response_tool_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tool_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Part_tool_response"
+           (fun id response tool_type -> { id; response; tool_type })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "response"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response)
+        |> Jsont.Object.mem "toolType"
+             (Jsont.option Part_tool_response_tool_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tool_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?response ?tool_type () = { id; response; tool_type }
 end
@@ -1596,8 +1715,10 @@ module Video_metadata_content_layers_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Video_metadata_content_layers_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Video_metadata_content_layers_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Video_metadata = struct
@@ -1609,27 +1730,30 @@ module Video_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Video_metadata"
-      (fun content_layers end_offset fps start_offset ->
-        { content_layers; end_offset; fps; start_offset })
-    |> Jsont.Object.mem "contentLayers"
-         (Jsont.option (Jsont.list Video_metadata_content_layers_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_layers)
-    |> Jsont.Object.mem "endOffset"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_offset)
-    |> Jsont.Object.mem "fps"
-         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-         ~dec_absent:0.
-         ~enc_omit:(fun v -> v = 0.)
-         ~enc:(fun (r : t) -> r.fps)
-    |> Jsont.Object.mem "startOffset"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_offset)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Video_metadata"
+           (fun content_layers end_offset fps start_offset ->
+             { content_layers; end_offset; fps; start_offset })
+        |> Jsont.Object.mem "contentLayers"
+             (Jsont.option
+                (Jsont.list Video_metadata_content_layers_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_layers)
+        |> Jsont.Object.mem "endOffset"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_offset)
+        |> Jsont.Object.mem "fps"
+             (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
+             ~dec_absent:0.
+             ~enc_omit:(fun v -> v = 0.)
+             ~enc:(fun (r : t) -> r.fps)
+        |> Jsont.Object.mem "startOffset"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_offset)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content_layers ?end_offset ?(fps = 0.) ?start_offset () =
     { content_layers; end_offset; fps; start_offset }
@@ -1662,148 +1786,156 @@ module Part = struct
     | Text of string
 
   let jsont =
-    Jsont.Object.map ~kind:"Part"
-      (fun
-        audio_metadata
-        audio_transcription
-        code_execution_result
-        document_metadata
-        executable_code
-        file_data
-        function_call
-        function_response
-        inline_data
-        media_processing
-        media_resolution
-        speech_metadata
-        spreadsheet_metadata
-        text
-        thought
-        thought_signature
-        tool_call
-        tool_response
-        video_metadata
-      ->
-        {
-          audio_metadata;
-          audio_transcription;
-          data =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map
-                  (fun v -> Code_execution_result v)
-                  code_execution_result;
-                Stdlib.Option.map (fun v -> Executable_code v) executable_code;
-                Stdlib.Option.map (fun v -> File_data v) file_data;
-                Stdlib.Option.map (fun v -> Function_call v) function_call;
-                Stdlib.Option.map
-                  (fun v -> Function_response v)
-                  function_response;
-                Stdlib.Option.map (fun v -> Inline_data v) inline_data;
-                Stdlib.Option.map (fun v -> Text v) text;
-              ];
-          document_metadata;
-          media_processing;
-          media_resolution;
-          speech_metadata;
-          spreadsheet_metadata;
-          thought;
-          thought_signature;
-          tool_call;
-          tool_response;
-          video_metadata;
-        })
-    |> Jsont.Object.mem "audioMetadata" (Jsont.option Audio_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audio_metadata)
-    |> Jsont.Object.mem "audioTranscription"
-         (Jsont.option Audio_transcription.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audio_transcription)
-    |> Jsont.Object.mem "codeExecutionResult"
-         (Jsont.option Code_execution_result.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.data with
-           | Stdlib.Option.Some (Code_execution_result v) ->
-               Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "documentMetadata"
-         (Jsont.option Document_media_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.document_metadata)
-    |> Jsont.Object.mem "executableCode" (Jsont.option Executable_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.data with
-           | Stdlib.Option.Some (Executable_code v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "fileData" (Jsont.option File_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.data with
-           | Stdlib.Option.Some (File_data v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "functionCall" (Jsont.option Function_call.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.data with
-           | Stdlib.Option.Some (Function_call v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "functionResponse"
-         (Jsont.option Function_response.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.data with
-           | Stdlib.Option.Some (Function_response v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "inlineData" (Jsont.option Blob.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.data with
-           | Stdlib.Option.Some (Inline_data v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "mediaProcessing"
-         (Jsont.option Part_media_processing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.media_processing)
-    |> Jsont.Object.mem "mediaResolution"
-         (Jsont.option Part_media_resolution.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.media_resolution)
-    |> Jsont.Object.mem "speechMetadata" (Jsont.option Speech_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.speech_metadata)
-    |> Jsont.Object.mem "spreadsheetMetadata"
-         (Jsont.option Spreadsheet_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spreadsheet_metadata)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.data with
-           | Stdlib.Option.Some (Text v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "thought"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.thought)
-    |> Jsont.Object.mem "thoughtSignature"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.thought_signature)
-    |> Jsont.Object.mem "toolCall" (Jsont.option Part_tool_call.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tool_call)
-    |> Jsont.Object.mem "toolResponse" (Jsont.option Part_tool_response.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tool_response)
-    |> Jsont.Object.mem "videoMetadata" (Jsont.option Video_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.video_metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Part"
+           (fun
+             audio_metadata
+             audio_transcription
+             code_execution_result
+             document_metadata
+             executable_code
+             file_data
+             function_call
+             function_response
+             inline_data
+             media_processing
+             media_resolution
+             speech_metadata
+             spreadsheet_metadata
+             text
+             thought
+             thought_signature
+             tool_call
+             tool_response
+             video_metadata
+           ->
+             {
+               audio_metadata;
+               audio_transcription;
+               data =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map
+                       (fun v -> Code_execution_result v)
+                       code_execution_result;
+                     Stdlib.Option.map
+                       (fun v -> Executable_code v)
+                       executable_code;
+                     Stdlib.Option.map (fun v -> File_data v) file_data;
+                     Stdlib.Option.map (fun v -> Function_call v) function_call;
+                     Stdlib.Option.map
+                       (fun v -> Function_response v)
+                       function_response;
+                     Stdlib.Option.map (fun v -> Inline_data v) inline_data;
+                     Stdlib.Option.map (fun v -> Text v) text;
+                   ];
+               document_metadata;
+               media_processing;
+               media_resolution;
+               speech_metadata;
+               spreadsheet_metadata;
+               thought;
+               thought_signature;
+               tool_call;
+               tool_response;
+               video_metadata;
+             })
+        |> Jsont.Object.mem "audioMetadata" (Jsont.option Audio_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audio_metadata)
+        |> Jsont.Object.mem "audioTranscription"
+             (Jsont.option Audio_transcription.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audio_transcription)
+        |> Jsont.Object.mem "codeExecutionResult"
+             (Jsont.option Code_execution_result.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.data with
+               | Stdlib.Option.Some (Code_execution_result v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "documentMetadata"
+             (Jsont.option Document_media_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.document_metadata)
+        |> Jsont.Object.mem "executableCode"
+             (Jsont.option Executable_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.data with
+               | Stdlib.Option.Some (Executable_code v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "fileData" (Jsont.option File_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.data with
+               | Stdlib.Option.Some (File_data v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "functionCall" (Jsont.option Function_call.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.data with
+               | Stdlib.Option.Some (Function_call v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "functionResponse"
+             (Jsont.option Function_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.data with
+               | Stdlib.Option.Some (Function_response v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "inlineData" (Jsont.option Blob.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.data with
+               | Stdlib.Option.Some (Inline_data v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "mediaProcessing"
+             (Jsont.option Part_media_processing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.media_processing)
+        |> Jsont.Object.mem "mediaResolution"
+             (Jsont.option Part_media_resolution.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.media_resolution)
+        |> Jsont.Object.mem "speechMetadata"
+             (Jsont.option Speech_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.speech_metadata)
+        |> Jsont.Object.mem "spreadsheetMetadata"
+             (Jsont.option Spreadsheet_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spreadsheet_metadata)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.data with
+               | Stdlib.Option.Some (Text v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "thought"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.thought)
+        |> Jsont.Object.mem "thoughtSignature"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.thought_signature)
+        |> Jsont.Object.mem "toolCall" (Jsont.option Part_tool_call.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tool_call)
+        |> Jsont.Object.mem "toolResponse"
+             (Jsont.option Part_tool_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tool_response)
+        |> Jsont.Object.mem "videoMetadata" (Jsont.option Video_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.video_metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?audio_metadata ?audio_transcription ?data ?document_metadata
       ?media_processing ?media_resolution ?speech_metadata ?spreadsheet_metadata
@@ -1830,18 +1962,20 @@ module Content = struct
   type t = { parts : Part.t list; role : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Content" (fun parts role -> { parts; role })
-    |> Jsont.Object.mem "parts"
-         (Gcloud_runtime.lenient [] (Jsont.list Part.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.parts)
-    |> Jsont.Object.mem "role"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Content" (fun parts role -> { parts; role })
+        |> Jsont.Object.mem "parts"
+             (Gcloud_runtime.lenient [] (Jsont.list Part.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.parts)
+        |> Jsont.Object.mem "role"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(parts = []) ?(role = "") () = { parts; role }
 end
@@ -1917,8 +2051,10 @@ module Candidate_finish_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Candidate_finish_reason" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Candidate_finish_reason" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Grounding_chunk_image = struct
@@ -1930,22 +2066,24 @@ module Grounding_chunk_image = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grounding_chunk_image"
-      (fun domain image_uri source_uri title ->
-        { domain; image_uri; source_uri; title })
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "imageUri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image_uri)
-    |> Jsont.Object.mem "sourceUri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_uri)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grounding_chunk_image"
+           (fun domain image_uri source_uri title ->
+             { domain; image_uri; source_uri; title })
+        |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "imageUri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_uri)
+        |> Jsont.Object.mem "sourceUri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_uri)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?domain ?image_uri ?source_uri ?title () =
     { domain; image_uri; source_uri; title }
@@ -1955,26 +2093,28 @@ module Grounding_chunk_maps_place_answer_sources_review_snippet = struct
   type t = { google_maps_uri : string; review_id : string; title : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Grounding_chunk_maps_place_answer_sources_review_snippet"
-      (fun google_maps_uri review_id title ->
-        { google_maps_uri; review_id; title })
-    |> Jsont.Object.mem "googleMapsUri"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.google_maps_uri)
-    |> Jsont.Object.mem "reviewId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.review_id)
-    |> Jsont.Object.mem "title"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Grounding_chunk_maps_place_answer_sources_review_snippet"
+           (fun google_maps_uri review_id title ->
+             { google_maps_uri; review_id; title })
+        |> Jsont.Object.mem "googleMapsUri"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.google_maps_uri)
+        |> Jsont.Object.mem "reviewId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.review_id)
+        |> Jsont.Object.mem "title"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(google_maps_uri = "") ?(review_id = "") ?(title = "") () =
     { google_maps_uri; review_id; title }
@@ -1987,16 +2127,19 @@ module Grounding_chunk_maps_place_answer_sources = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grounding_chunk_maps_place_answer_sources"
-      (fun review_snippets -> { review_snippets })
-    |> Jsont.Object.mem "reviewSnippets"
-         (Gcloud_runtime.lenient []
-            (Jsont.list
-               Grounding_chunk_maps_place_answer_sources_review_snippet.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.review_snippets)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grounding_chunk_maps_place_answer_sources"
+           (fun review_snippets -> { review_snippets })
+        |> Jsont.Object.mem "reviewSnippets"
+             (Gcloud_runtime.lenient []
+                (Jsont.list
+                   Grounding_chunk_maps_place_answer_sources_review_snippet
+                   .jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.review_snippets)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(review_snippets = []) () = { review_snippets }
 end
@@ -2009,24 +2152,26 @@ module Grounding_chunk_maps_route = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grounding_chunk_maps_route"
-      (fun distance_meters duration encoded_polyline ->
-        { distance_meters; duration; encoded_polyline })
-    |> Jsont.Object.mem "distanceMeters"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.distance_meters)
-    |> Jsont.Object.mem "duration"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "encodedPolyline"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.encoded_polyline)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grounding_chunk_maps_route"
+           (fun distance_meters duration encoded_polyline ->
+             { distance_meters; duration; encoded_polyline })
+        |> Jsont.Object.mem "distanceMeters"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.distance_meters)
+        |> Jsont.Object.mem "duration"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "encodedPolyline"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.encoded_polyline)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(distance_meters = 0) ?duration ?(encoded_polyline = "") () =
     { distance_meters; duration; encoded_polyline }
@@ -2043,29 +2188,32 @@ module Grounding_chunk_maps = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grounding_chunk_maps"
-      (fun place_answer_sources place_id route text title uri ->
-        { place_answer_sources; place_id; route; text; title; uri })
-    |> Jsont.Object.mem "placeAnswerSources"
-         (Jsont.option Grounding_chunk_maps_place_answer_sources.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.place_answer_sources)
-    |> Jsont.Object.mem "placeId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.place_id)
-    |> Jsont.Object.mem "route" (Jsont.option Grounding_chunk_maps_route.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.route)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grounding_chunk_maps"
+           (fun place_answer_sources place_id route text title uri ->
+             { place_answer_sources; place_id; route; text; title; uri })
+        |> Jsont.Object.mem "placeAnswerSources"
+             (Jsont.option Grounding_chunk_maps_place_answer_sources.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.place_answer_sources)
+        |> Jsont.Object.mem "placeId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.place_id)
+        |> Jsont.Object.mem "route"
+             (Jsont.option Grounding_chunk_maps_route.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.route)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?place_answer_sources ?place_id ?route ?text ?title ?uri () =
     { place_answer_sources; place_id; route; text; title; uri }
@@ -2075,19 +2223,21 @@ module Rag_chunk_page_span = struct
   type t = { first_page : int; last_page : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rag_chunk_page_span" (fun first_page last_page ->
-        { first_page; last_page })
-    |> Jsont.Object.mem "firstPage"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.first_page)
-    |> Jsont.Object.mem "lastPage"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.last_page)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rag_chunk_page_span"
+           (fun first_page last_page -> { first_page; last_page })
+        |> Jsont.Object.mem "firstPage"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.first_page)
+        |> Jsont.Object.mem "lastPage"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.last_page)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(first_page = 0) ?(last_page = 0) () = { first_page; last_page }
 end
@@ -2101,23 +2251,26 @@ module Rag_chunk = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rag_chunk" (fun chunk_id file_id page_span text ->
-        { chunk_id; file_id; page_span; text })
-    |> Jsont.Object.mem "chunkId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chunk_id)
-    |> Jsont.Object.mem "fileId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_id)
-    |> Jsont.Object.mem "pageSpan" (Jsont.option Rag_chunk_page_span.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.page_span)
-    |> Jsont.Object.mem "text"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rag_chunk"
+           (fun chunk_id file_id page_span text ->
+             { chunk_id; file_id; page_span; text })
+        |> Jsont.Object.mem "chunkId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chunk_id)
+        |> Jsont.Object.mem "fileId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_id)
+        |> Jsont.Object.mem "pageSpan" (Jsont.option Rag_chunk_page_span.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.page_span)
+        |> Jsont.Object.mem "text"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?chunk_id ?file_id ?page_span ?(text = "") () =
     { chunk_id; file_id; page_span; text }
@@ -2133,25 +2286,27 @@ module Grounding_chunk_retrieved_context = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grounding_chunk_retrieved_context"
-      (fun document_name rag_chunk text title uri ->
-        { document_name; rag_chunk; text; title; uri })
-    |> Jsont.Object.mem "documentName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.document_name)
-    |> Jsont.Object.mem "ragChunk" (Jsont.option Rag_chunk.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rag_chunk)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grounding_chunk_retrieved_context"
+           (fun document_name rag_chunk text title uri ->
+             { document_name; rag_chunk; text; title; uri })
+        |> Jsont.Object.mem "documentName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.document_name)
+        |> Jsont.Object.mem "ragChunk" (Jsont.option Rag_chunk.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rag_chunk)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?document_name ?rag_chunk ?text ?title ?uri () =
     { document_name; rag_chunk; text; title; uri }
@@ -2165,18 +2320,20 @@ module Grounding_chunk_web = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grounding_chunk_web" (fun domain title uri ->
-        { domain; title; uri })
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grounding_chunk_web" (fun domain title uri ->
+             { domain; title; uri })
+        |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?domain ?title ?uri () = { domain; title; uri }
 end
@@ -2193,43 +2350,46 @@ module Grounding_chunk = struct
     | Web of Grounding_chunk_web.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Grounding_chunk"
-      (fun image maps retrieved_context web ->
-        {
-          image;
-          chunk_type =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Maps v) maps;
-                Stdlib.Option.map
-                  (fun v -> Retrieved_context v)
-                  retrieved_context;
-                Stdlib.Option.map (fun v -> Web v) web;
-              ];
-        })
-    |> Jsont.Object.mem "image" (Jsont.option Grounding_chunk_image.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "maps" (Jsont.option Grounding_chunk_maps.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.chunk_type with
-           | Stdlib.Option.Some (Maps v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "retrievedContext"
-         (Jsont.option Grounding_chunk_retrieved_context.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.chunk_type with
-           | Stdlib.Option.Some (Retrieved_context v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "web" (Jsont.option Grounding_chunk_web.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.chunk_type with
-           | Stdlib.Option.Some (Web v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grounding_chunk"
+           (fun image maps retrieved_context web ->
+             {
+               image;
+               chunk_type =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map (fun v -> Maps v) maps;
+                     Stdlib.Option.map
+                       (fun v -> Retrieved_context v)
+                       retrieved_context;
+                     Stdlib.Option.map (fun v -> Web v) web;
+                   ];
+             })
+        |> Jsont.Object.mem "image" (Jsont.option Grounding_chunk_image.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image)
+        |> Jsont.Object.mem "maps" (Jsont.option Grounding_chunk_maps.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.chunk_type with
+               | Stdlib.Option.Some (Maps v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "retrievedContext"
+             (Jsont.option Grounding_chunk_retrieved_context.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.chunk_type with
+               | Stdlib.Option.Some (Retrieved_context v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "web" (Jsont.option Grounding_chunk_web.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.chunk_type with
+               | Stdlib.Option.Some (Web v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?image ?chunk_type () = { image; chunk_type }
 end
@@ -2243,30 +2403,32 @@ module Segment = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Segment"
-      (fun end_index part_index start_index text ->
-        { end_index; part_index; start_index; text })
-    |> Jsont.Object.mem "endIndex"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.end_index)
-    |> Jsont.Object.mem "partIndex"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.part_index)
-    |> Jsont.Object.mem "startIndex"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.start_index)
-    |> Jsont.Object.mem "text"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Segment"
+           (fun end_index part_index start_index text ->
+             { end_index; part_index; start_index; text })
+        |> Jsont.Object.mem "endIndex"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.end_index)
+        |> Jsont.Object.mem "partIndex"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.part_index)
+        |> Jsont.Object.mem "startIndex"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.start_index)
+        |> Jsont.Object.mem "text"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(end_index = 0) ?(part_index = 0) ?(start_index = 0) ?(text = "") ()
       =
@@ -2282,27 +2444,35 @@ module Grounding_support = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grounding_support"
-      (fun confidence_scores grounding_chunk_indices rendered_parts segment ->
-        { confidence_scores; grounding_chunk_indices; rendered_parts; segment })
-    |> Jsont.Object.mem "confidenceScores"
-         (Gcloud_runtime.lenient [] (Jsont.list Gcloud_runtime.double))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.confidence_scores)
-    |> Jsont.Object.mem "groundingChunkIndices"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.int))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.grounding_chunk_indices)
-    |> Jsont.Object.mem "renderedParts"
-         (Jsont.option (Jsont.list Jsont.int))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rendered_parts)
-    |> Jsont.Object.mem "segment" (Jsont.option Segment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.segment)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grounding_support"
+           (fun
+             confidence_scores grounding_chunk_indices rendered_parts segment ->
+             {
+               confidence_scores;
+               grounding_chunk_indices;
+               rendered_parts;
+               segment;
+             })
+        |> Jsont.Object.mem "confidenceScores"
+             (Gcloud_runtime.lenient [] (Jsont.list Gcloud_runtime.double))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.confidence_scores)
+        |> Jsont.Object.mem "groundingChunkIndices"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.int))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.grounding_chunk_indices)
+        |> Jsont.Object.mem "renderedParts"
+             (Jsont.option (Jsont.list Jsont.int))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rendered_parts)
+        |> Jsont.Object.mem "segment" (Jsont.option Segment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.segment)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(confidence_scores = []) ?(grounding_chunk_indices = [])
       ?rendered_parts ?segment () =
@@ -2313,15 +2483,17 @@ module Retrieval_metadata = struct
   type t = { google_search_dynamic_retrieval_score : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Retrieval_metadata"
-      (fun google_search_dynamic_retrieval_score ->
-        { google_search_dynamic_retrieval_score })
-    |> Jsont.Object.mem "googleSearchDynamicRetrievalScore"
-         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-         ~dec_absent:0.
-         ~enc_omit:(fun v -> v = 0.)
-         ~enc:(fun (r : t) -> r.google_search_dynamic_retrieval_score)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Retrieval_metadata"
+           (fun google_search_dynamic_retrieval_score ->
+             { google_search_dynamic_retrieval_score })
+        |> Jsont.Object.mem "googleSearchDynamicRetrievalScore"
+             (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
+             ~dec_absent:0.
+             ~enc_omit:(fun v -> v = 0.)
+             ~enc:(fun (r : t) -> r.google_search_dynamic_retrieval_score)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(google_search_dynamic_retrieval_score = 0.) () =
     { google_search_dynamic_retrieval_score }
@@ -2331,19 +2503,21 @@ module Search_entry_point = struct
   type t = { rendered_content : string; sdk_blob : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_entry_point"
-      (fun rendered_content sdk_blob -> { rendered_content; sdk_blob })
-    |> Jsont.Object.mem "renderedContent"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.rendered_content)
-    |> Jsont.Object.mem "sdkBlob"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.sdk_blob)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_entry_point"
+           (fun rendered_content sdk_blob -> { rendered_content; sdk_blob })
+        |> Jsont.Object.mem "renderedContent"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.rendered_content)
+        |> Jsont.Object.mem "sdkBlob"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.sdk_blob)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(rendered_content = "") ?(sdk_blob = "") () =
     { rendered_content; sdk_blob }
@@ -2353,19 +2527,21 @@ module Grounding_metadata_source_flagging_uri = struct
   type t = { flag_content_uri : string; source_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grounding_metadata_source_flagging_uri"
-      (fun flag_content_uri source_id -> { flag_content_uri; source_id })
-    |> Jsont.Object.mem "flagContentUri"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.flag_content_uri)
-    |> Jsont.Object.mem "sourceId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.source_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grounding_metadata_source_flagging_uri"
+           (fun flag_content_uri source_id -> { flag_content_uri; source_id })
+        |> Jsont.Object.mem "flagContentUri"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.flag_content_uri)
+        |> Jsont.Object.mem "sourceId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.source_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(flag_content_uri = "") ?(source_id = "") () =
     { flag_content_uri; source_id }
@@ -2385,72 +2561,74 @@ module Grounding_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grounding_metadata"
-      (fun
-        google_maps_widget_context_token
-        grounding_chunks
-        grounding_supports
-        image_search_queries
-        retrieval_metadata
-        retrieval_queries
-        search_entry_point
-        source_flagging_uris
-        web_search_queries
-      ->
-        {
-          google_maps_widget_context_token;
-          grounding_chunks;
-          grounding_supports;
-          image_search_queries;
-          retrieval_metadata;
-          retrieval_queries;
-          search_entry_point;
-          source_flagging_uris;
-          web_search_queries;
-        })
-    |> Jsont.Object.mem "googleMapsWidgetContextToken"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.google_maps_widget_context_token)
-    |> Jsont.Object.mem "groundingChunks"
-         (Gcloud_runtime.lenient [] (Jsont.list Grounding_chunk.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.grounding_chunks)
-    |> Jsont.Object.mem "groundingSupports"
-         (Gcloud_runtime.lenient [] (Jsont.list Grounding_support.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.grounding_supports)
-    |> Jsont.Object.mem "imageSearchQueries"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image_search_queries)
-    |> Jsont.Object.mem "retrievalMetadata"
-         (Jsont.option Retrieval_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retrieval_metadata)
-    |> Jsont.Object.mem "retrievalQueries"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.retrieval_queries)
-    |> Jsont.Object.mem "searchEntryPoint"
-         (Jsont.option Search_entry_point.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search_entry_point)
-    |> Jsont.Object.mem "sourceFlaggingUris"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Grounding_metadata_source_flagging_uri.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.source_flagging_uris)
-    |> Jsont.Object.mem "webSearchQueries"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.web_search_queries)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grounding_metadata"
+           (fun
+             google_maps_widget_context_token
+             grounding_chunks
+             grounding_supports
+             image_search_queries
+             retrieval_metadata
+             retrieval_queries
+             search_entry_point
+             source_flagging_uris
+             web_search_queries
+           ->
+             {
+               google_maps_widget_context_token;
+               grounding_chunks;
+               grounding_supports;
+               image_search_queries;
+               retrieval_metadata;
+               retrieval_queries;
+               search_entry_point;
+               source_flagging_uris;
+               web_search_queries;
+             })
+        |> Jsont.Object.mem "googleMapsWidgetContextToken"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.google_maps_widget_context_token)
+        |> Jsont.Object.mem "groundingChunks"
+             (Gcloud_runtime.lenient [] (Jsont.list Grounding_chunk.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.grounding_chunks)
+        |> Jsont.Object.mem "groundingSupports"
+             (Gcloud_runtime.lenient [] (Jsont.list Grounding_support.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.grounding_supports)
+        |> Jsont.Object.mem "imageSearchQueries"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_search_queries)
+        |> Jsont.Object.mem "retrievalMetadata"
+             (Jsont.option Retrieval_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retrieval_metadata)
+        |> Jsont.Object.mem "retrievalQueries"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.retrieval_queries)
+        |> Jsont.Object.mem "searchEntryPoint"
+             (Jsont.option Search_entry_point.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.search_entry_point)
+        |> Jsont.Object.mem "sourceFlaggingUris"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Grounding_metadata_source_flagging_uri.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.source_flagging_uris)
+        |> Jsont.Object.mem "webSearchQueries"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.web_search_queries)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?google_maps_widget_context_token ?(grounding_chunks = [])
       ?(grounding_supports = []) ?image_search_queries ?retrieval_metadata
@@ -2477,19 +2655,22 @@ module Logprobs_result_candidate = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Logprobs_result_candidate"
-      (fun log_probability token token_id ->
-        { log_probability; token; token_id })
-    |> Jsont.Object.mem "logProbability" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_probability)
-    |> Jsont.Object.mem "token" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.mem "tokenId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Logprobs_result_candidate"
+           (fun log_probability token token_id ->
+             { log_probability; token; token_id })
+        |> Jsont.Object.mem "logProbability"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_probability)
+        |> Jsont.Object.mem "token" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.mem "tokenId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?log_probability ?token ?token_id () =
     { log_probability; token; token_id }
@@ -2499,15 +2680,17 @@ module Logprobs_result_top_candidates = struct
   type t = { candidates : Logprobs_result_candidate.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Logprobs_result_top_candidates" (fun candidates ->
-        { candidates })
-    |> Jsont.Object.mem "candidates"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Logprobs_result_candidate.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.candidates)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Logprobs_result_top_candidates"
+           (fun candidates -> { candidates })
+        |> Jsont.Object.mem "candidates"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Logprobs_result_candidate.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.candidates)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(candidates = []) () = { candidates }
 end
@@ -2519,22 +2702,24 @@ module Logprobs_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Logprobs_result"
-      (fun chosen_candidates top_candidates ->
-        { chosen_candidates; top_candidates })
-    |> Jsont.Object.mem "chosenCandidates"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Logprobs_result_candidate.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.chosen_candidates)
-    |> Jsont.Object.mem "topCandidates"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Logprobs_result_top_candidates.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.top_candidates)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Logprobs_result"
+           (fun chosen_candidates top_candidates ->
+             { chosen_candidates; top_candidates })
+        |> Jsont.Object.mem "chosenCandidates"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Logprobs_result_candidate.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.chosen_candidates)
+        |> Jsont.Object.mem "topCandidates"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Logprobs_result_top_candidates.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.top_candidates)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(chosen_candidates = []) ?(top_candidates = []) () =
     { chosen_candidates; top_candidates }
@@ -2588,8 +2773,10 @@ module Safety_rating_category = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Safety_rating_category" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Safety_rating_category" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Safety_rating_overwritten_threshold = struct
@@ -2621,8 +2808,10 @@ module Safety_rating_overwritten_threshold = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Safety_rating_overwritten_threshold" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Safety_rating_overwritten_threshold" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Safety_rating_probability = struct
@@ -2651,8 +2840,10 @@ module Safety_rating_probability = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Safety_rating_probability" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Safety_rating_probability" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Safety_rating_severity = struct
@@ -2681,8 +2872,10 @@ module Safety_rating_severity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Safety_rating_severity" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Safety_rating_severity" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Safety_rating = struct
@@ -2697,69 +2890,71 @@ module Safety_rating = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Safety_rating"
-      (fun
-        blocked
-        category
-        overwritten_threshold
-        probability
-        probability_score
-        severity
-        severity_score
-      ->
-        {
-          blocked;
-          category;
-          overwritten_threshold;
-          probability;
-          probability_score;
-          severity;
-          severity_score;
-        })
-    |> Jsont.Object.mem "blocked"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.blocked)
-    |> Jsont.Object.mem "category"
-         (Gcloud_runtime.lenient
-            Safety_rating_category.HARM_CATEGORY_UNSPECIFIED
-            Safety_rating_category.jsont)
-         ~dec_absent:Safety_rating_category.HARM_CATEGORY_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Safety_rating_category.HARM_CATEGORY_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "overwrittenThreshold"
-         (Jsont.option Safety_rating_overwritten_threshold.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.overwritten_threshold)
-    |> Jsont.Object.mem "probability"
-         (Gcloud_runtime.lenient
-            Safety_rating_probability.HARM_PROBABILITY_UNSPECIFIED
-            Safety_rating_probability.jsont)
-         ~dec_absent:Safety_rating_probability.HARM_PROBABILITY_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Safety_rating_probability.HARM_PROBABILITY_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.probability)
-    |> Jsont.Object.mem "probabilityScore"
-         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-         ~dec_absent:0.
-         ~enc_omit:(fun v -> v = 0.)
-         ~enc:(fun (r : t) -> r.probability_score)
-    |> Jsont.Object.mem "severity"
-         (Gcloud_runtime.lenient
-            Safety_rating_severity.HARM_SEVERITY_UNSPECIFIED
-            Safety_rating_severity.jsont)
-         ~dec_absent:Safety_rating_severity.HARM_SEVERITY_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Safety_rating_severity.HARM_SEVERITY_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.severity)
-    |> Jsont.Object.mem "severityScore"
-         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-         ~dec_absent:0.
-         ~enc_omit:(fun v -> v = 0.)
-         ~enc:(fun (r : t) -> r.severity_score)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Safety_rating"
+           (fun
+             blocked
+             category
+             overwritten_threshold
+             probability
+             probability_score
+             severity
+             severity_score
+           ->
+             {
+               blocked;
+               category;
+               overwritten_threshold;
+               probability;
+               probability_score;
+               severity;
+               severity_score;
+             })
+        |> Jsont.Object.mem "blocked"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.blocked)
+        |> Jsont.Object.mem "category"
+             (Gcloud_runtime.lenient
+                Safety_rating_category.HARM_CATEGORY_UNSPECIFIED
+                Safety_rating_category.jsont)
+             ~dec_absent:Safety_rating_category.HARM_CATEGORY_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Safety_rating_category.HARM_CATEGORY_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.category)
+        |> Jsont.Object.mem "overwrittenThreshold"
+             (Jsont.option Safety_rating_overwritten_threshold.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.overwritten_threshold)
+        |> Jsont.Object.mem "probability"
+             (Gcloud_runtime.lenient
+                Safety_rating_probability.HARM_PROBABILITY_UNSPECIFIED
+                Safety_rating_probability.jsont)
+             ~dec_absent:Safety_rating_probability.HARM_PROBABILITY_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Safety_rating_probability.HARM_PROBABILITY_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.probability)
+        |> Jsont.Object.mem "probabilityScore"
+             (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
+             ~dec_absent:0.
+             ~enc_omit:(fun v -> v = 0.)
+             ~enc:(fun (r : t) -> r.probability_score)
+        |> Jsont.Object.mem "severity"
+             (Gcloud_runtime.lenient
+                Safety_rating_severity.HARM_SEVERITY_UNSPECIFIED
+                Safety_rating_severity.jsont)
+             ~dec_absent:Safety_rating_severity.HARM_SEVERITY_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Safety_rating_severity.HARM_SEVERITY_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.severity)
+        |> Jsont.Object.mem "severityScore"
+             (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
+             ~dec_absent:0.
+             ~enc_omit:(fun v -> v = 0.)
+             ~enc:(fun (r : t) -> r.severity_score)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(blocked = false)
       ?(category = Safety_rating_category.HARM_CATEGORY_UNSPECIFIED)
@@ -2799,8 +2994,10 @@ module Url_metadata_url_retrieval_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Url_metadata_url_retrieval_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Url_metadata_url_retrieval_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Url_metadata = struct
@@ -2810,25 +3007,30 @@ module Url_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Url_metadata"
-      (fun retrieved_url url_retrieval_status ->
-        { retrieved_url; url_retrieval_status })
-    |> Jsont.Object.mem "retrievedUrl"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.retrieved_url)
-    |> Jsont.Object.mem "urlRetrievalStatus"
-         (Gcloud_runtime.lenient
-            Url_metadata_url_retrieval_status.URL_RETRIEVAL_STATUS_UNSPECIFIED
-            Url_metadata_url_retrieval_status.jsont)
-         ~dec_absent:
-           Url_metadata_url_retrieval_status.URL_RETRIEVAL_STATUS_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v
-           = Url_metadata_url_retrieval_status.URL_RETRIEVAL_STATUS_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.url_retrieval_status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Url_metadata"
+           (fun retrieved_url url_retrieval_status ->
+             { retrieved_url; url_retrieval_status })
+        |> Jsont.Object.mem "retrievedUrl"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.retrieved_url)
+        |> Jsont.Object.mem "urlRetrievalStatus"
+             (Gcloud_runtime.lenient
+                Url_metadata_url_retrieval_status
+                .URL_RETRIEVAL_STATUS_UNSPECIFIED
+                Url_metadata_url_retrieval_status.jsont)
+             ~dec_absent:
+               Url_metadata_url_retrieval_status
+               .URL_RETRIEVAL_STATUS_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Url_metadata_url_retrieval_status
+                 .URL_RETRIEVAL_STATUS_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.url_retrieval_status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(retrieved_url = "")
       ?(url_retrieval_status =
@@ -2840,14 +3042,16 @@ module Url_context_metadata = struct
   type t = { url_metadata : Url_metadata.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Url_context_metadata" (fun url_metadata ->
-        { url_metadata })
-    |> Jsont.Object.mem "urlMetadata"
-         (Gcloud_runtime.lenient [] (Jsont.list Url_metadata.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.url_metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Url_context_metadata" (fun url_metadata ->
+             { url_metadata })
+        |> Jsont.Object.mem "urlMetadata"
+             (Gcloud_runtime.lenient [] (Jsont.list Url_metadata.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.url_metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(url_metadata = []) () = { url_metadata }
 end
@@ -2868,81 +3072,85 @@ module Candidate = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Candidate"
-      (fun
-        avg_logprobs
-        citation_metadata
-        content
-        continuation_token
-        finish_message
-        finish_reason
-        grounding_metadata
-        index
-        logprobs_result
-        safety_ratings
-        url_context_metadata
-      ->
-        {
-          avg_logprobs;
-          citation_metadata;
-          content;
-          continuation_token;
-          finish_message;
-          finish_reason;
-          grounding_metadata;
-          index;
-          logprobs_result;
-          safety_ratings;
-          url_context_metadata;
-        })
-    |> Jsont.Object.mem "avgLogprobs"
-         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-         ~dec_absent:0.
-         ~enc_omit:(fun v -> v = 0.)
-         ~enc:(fun (r : t) -> r.avg_logprobs)
-    |> Jsont.Object.mem "citationMetadata"
-         (Jsont.option Citation_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.citation_metadata)
-    |> Jsont.Object.mem "content" (Jsont.option Content.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "continuationToken" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.continuation_token)
-    |> Jsont.Object.mem "finishMessage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.finish_message)
-    |> Jsont.Object.mem "finishReason"
-         (Gcloud_runtime.lenient
-            Candidate_finish_reason.FINISH_REASON_UNSPECIFIED
-            Candidate_finish_reason.jsont)
-         ~dec_absent:Candidate_finish_reason.FINISH_REASON_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Candidate_finish_reason.FINISH_REASON_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.finish_reason)
-    |> Jsont.Object.mem "groundingMetadata"
-         (Jsont.option Grounding_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.grounding_metadata)
-    |> Jsont.Object.mem "index"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.mem "logprobsResult" (Jsont.option Logprobs_result.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logprobs_result)
-    |> Jsont.Object.mem "safetyRatings"
-         (Gcloud_runtime.lenient [] (Jsont.list Safety_rating.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.safety_ratings)
-    |> Jsont.Object.mem "urlContextMetadata"
-         (Jsont.option Url_context_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url_context_metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Candidate"
+           (fun
+             avg_logprobs
+             citation_metadata
+             content
+             continuation_token
+             finish_message
+             finish_reason
+             grounding_metadata
+             index
+             logprobs_result
+             safety_ratings
+             url_context_metadata
+           ->
+             {
+               avg_logprobs;
+               citation_metadata;
+               content;
+               continuation_token;
+               finish_message;
+               finish_reason;
+               grounding_metadata;
+               index;
+               logprobs_result;
+               safety_ratings;
+               url_context_metadata;
+             })
+        |> Jsont.Object.mem "avgLogprobs"
+             (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
+             ~dec_absent:0.
+             ~enc_omit:(fun v -> v = 0.)
+             ~enc:(fun (r : t) -> r.avg_logprobs)
+        |> Jsont.Object.mem "citationMetadata"
+             (Jsont.option Citation_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.citation_metadata)
+        |> Jsont.Object.mem "content" (Jsont.option Content.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "continuationToken"
+             (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.continuation_token)
+        |> Jsont.Object.mem "finishMessage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.finish_message)
+        |> Jsont.Object.mem "finishReason"
+             (Gcloud_runtime.lenient
+                Candidate_finish_reason.FINISH_REASON_UNSPECIFIED
+                Candidate_finish_reason.jsont)
+             ~dec_absent:Candidate_finish_reason.FINISH_REASON_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Candidate_finish_reason.FINISH_REASON_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.finish_reason)
+        |> Jsont.Object.mem "groundingMetadata"
+             (Jsont.option Grounding_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.grounding_metadata)
+        |> Jsont.Object.mem "index"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.index)
+        |> Jsont.Object.mem "logprobsResult"
+             (Jsont.option Logprobs_result.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logprobs_result)
+        |> Jsont.Object.mem "safetyRatings"
+             (Gcloud_runtime.lenient [] (Jsont.list Safety_rating.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.safety_ratings)
+        |> Jsont.Object.mem "urlContextMetadata"
+             (Jsont.option Url_context_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url_context_metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(avg_logprobs = 0.) ?citation_metadata ?content ?continuation_token
       ?finish_message
@@ -2972,24 +3180,26 @@ module Compute_tokens_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Compute_tokens_request"
-      (fun contents instances model -> { contents; instances; model })
-    |> Jsont.Object.mem "contents"
-         (Gcloud_runtime.lenient [] (Jsont.list Content.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.contents)
-    |> Jsont.Object.mem "instances"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.instances)
-    |> Jsont.Object.mem "model"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Compute_tokens_request"
+           (fun contents instances model -> { contents; instances; model })
+        |> Jsont.Object.mem "contents"
+             (Gcloud_runtime.lenient [] (Jsont.list Content.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.contents)
+        |> Jsont.Object.mem "instances"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.instances)
+        |> Jsont.Object.mem "model"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(contents = []) ?(instances = []) ?(model = "") () =
     { contents; instances; model }
@@ -2999,24 +3209,27 @@ module Tokens_info = struct
   type t = { role : string; token_ids : int64 list; tokens : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tokens_info" (fun role token_ids tokens ->
-        { role; token_ids; tokens })
-    |> Jsont.Object.mem "role"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.mem "tokenIds"
-         (Gcloud_runtime.lenient [] (Jsont.list Gcloud_runtime.int64_string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.token_ids)
-    |> Jsont.Object.mem "tokens"
-         (Gcloud_runtime.lenient [] (Jsont.list Gcloud_runtime.base64))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.tokens)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tokens_info" (fun role token_ids tokens ->
+             { role; token_ids; tokens })
+        |> Jsont.Object.mem "role"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.mem "tokenIds"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Gcloud_runtime.int64_string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.token_ids)
+        |> Jsont.Object.mem "tokens"
+             (Gcloud_runtime.lenient [] (Jsont.list Gcloud_runtime.base64))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.tokens)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(role = "") ?(token_ids = []) ?(tokens = []) () =
     { role; token_ids; tokens }
@@ -3026,14 +3239,16 @@ module Compute_tokens_response = struct
   type t = { tokens_info : Tokens_info.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Compute_tokens_response" (fun tokens_info ->
-        { tokens_info })
-    |> Jsont.Object.mem "tokensInfo"
-         (Gcloud_runtime.lenient [] (Jsont.list Tokens_info.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.tokens_info)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Compute_tokens_response" (fun tokens_info ->
+             { tokens_info })
+        |> Jsont.Object.mem "tokensInfo"
+             (Gcloud_runtime.lenient [] (Jsont.list Tokens_info.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.tokens_info)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(tokens_info = []) () = { tokens_info }
 end
@@ -3042,15 +3257,18 @@ module Image_config_image_output_options = struct
   type t = { compression_quality : int option; mime_type : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Image_config_image_output_options"
-      (fun compression_quality mime_type -> { compression_quality; mime_type })
-    |> Jsont.Object.mem "compressionQuality" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compression_quality)
-    |> Jsont.Object.mem "mimeType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mime_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Image_config_image_output_options"
+           (fun compression_quality mime_type ->
+             { compression_quality; mime_type })
+        |> Jsont.Object.mem "compressionQuality" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.compression_quality)
+        |> Jsont.Object.mem "mimeType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mime_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?compression_quality ?mime_type () =
     { compression_quality; mime_type }
@@ -3079,8 +3297,10 @@ module Image_config_person_generation = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Image_config_person_generation" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_config_person_generation" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Image_config_prominent_people = struct
@@ -3103,8 +3323,10 @@ module Image_config_prominent_people = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Image_config_prominent_people" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_config_prominent_people" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Image_config = struct
@@ -3117,40 +3339,42 @@ module Image_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Image_config"
-      (fun
-        aspect_ratio
-        image_output_options
-        image_size
-        person_generation
-        prominent_people
-      ->
-        {
-          aspect_ratio;
-          image_output_options;
-          image_size;
-          person_generation;
-          prominent_people;
-        })
-    |> Jsont.Object.mem "aspectRatio" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aspect_ratio)
-    |> Jsont.Object.mem "imageOutputOptions"
-         (Jsont.option Image_config_image_output_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image_output_options)
-    |> Jsont.Object.mem "imageSize" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image_size)
-    |> Jsont.Object.mem "personGeneration"
-         (Jsont.option Image_config_person_generation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.person_generation)
-    |> Jsont.Object.mem "prominentPeople"
-         (Jsont.option Image_config_prominent_people.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prominent_people)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Image_config"
+           (fun
+             aspect_ratio
+             image_output_options
+             image_size
+             person_generation
+             prominent_people
+           ->
+             {
+               aspect_ratio;
+               image_output_options;
+               image_size;
+               person_generation;
+               prominent_people;
+             })
+        |> Jsont.Object.mem "aspectRatio" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aspect_ratio)
+        |> Jsont.Object.mem "imageOutputOptions"
+             (Jsont.option Image_config_image_output_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_output_options)
+        |> Jsont.Object.mem "imageSize" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_size)
+        |> Jsont.Object.mem "personGeneration"
+             (Jsont.option Image_config_person_generation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.person_generation)
+        |> Jsont.Object.mem "prominentPeople"
+             (Jsont.option Image_config_prominent_people.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prominent_people)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aspect_ratio ?image_output_options ?image_size ?person_generation
       ?prominent_people () =
@@ -3186,8 +3410,10 @@ module Generation_config_media_resolution = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generation_config_media_resolution" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Generation_config_media_resolution" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Image_response_format_aspect_ratio = struct
@@ -3246,8 +3472,10 @@ module Image_response_format_aspect_ratio = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Image_response_format_aspect_ratio" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_response_format_aspect_ratio" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Image_response_format_delivery = struct
@@ -3266,8 +3494,10 @@ module Image_response_format_delivery = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Image_response_format_delivery" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_response_format_delivery" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Image_response_format_image_size = struct
@@ -3296,8 +3526,10 @@ module Image_response_format_image_size = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Image_response_format_image_size" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_response_format_image_size" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Image_response_format_mime_type = struct
@@ -3314,8 +3546,10 @@ module Image_response_format_mime_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Image_response_format_mime_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_response_format_mime_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Image_response_format = struct
@@ -3327,26 +3561,28 @@ module Image_response_format = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Image_response_format"
-      (fun aspect_ratio delivery image_size mime_type ->
-        { aspect_ratio; delivery; image_size; mime_type })
-    |> Jsont.Object.mem "aspectRatio"
-         (Jsont.option Image_response_format_aspect_ratio.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aspect_ratio)
-    |> Jsont.Object.mem "delivery"
-         (Jsont.option Image_response_format_delivery.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delivery)
-    |> Jsont.Object.mem "imageSize"
-         (Jsont.option Image_response_format_image_size.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image_size)
-    |> Jsont.Object.mem "mimeType"
-         (Jsont.option Image_response_format_mime_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mime_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Image_response_format"
+           (fun aspect_ratio delivery image_size mime_type ->
+             { aspect_ratio; delivery; image_size; mime_type })
+        |> Jsont.Object.mem "aspectRatio"
+             (Jsont.option Image_response_format_aspect_ratio.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aspect_ratio)
+        |> Jsont.Object.mem "delivery"
+             (Jsont.option Image_response_format_delivery.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delivery)
+        |> Jsont.Object.mem "imageSize"
+             (Jsont.option Image_response_format_image_size.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_size)
+        |> Jsont.Object.mem "mimeType"
+             (Jsont.option Image_response_format_mime_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mime_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aspect_ratio ?delivery ?image_size ?mime_type () =
     { aspect_ratio; delivery; image_size; mime_type }
@@ -3372,6 +3608,8 @@ module Text_response_format_mime_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Text_response_format_mime_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Text_response_format_mime_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end

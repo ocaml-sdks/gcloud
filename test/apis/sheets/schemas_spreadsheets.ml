@@ -11,21 +11,23 @@ module Color = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Color" (fun alpha blue green red ->
-        { alpha; blue; green; red })
-    |> Jsont.Object.mem "alpha" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alpha)
-    |> Jsont.Object.mem "blue" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blue)
-    |> Jsont.Object.mem "green" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.green)
-    |> Jsont.Object.mem "red" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.red)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Color" (fun alpha blue green red ->
+             { alpha; blue; green; red })
+        |> Jsont.Object.mem "alpha" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alpha)
+        |> Jsont.Object.mem "blue" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blue)
+        |> Jsont.Object.mem "green" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.green)
+        |> Jsont.Object.mem "red" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.red)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?alpha ?blue ?green ?red () = { alpha; blue; green; red }
 end
@@ -71,8 +73,10 @@ module Color_style_theme_color = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Color_style_theme_color" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Color_style_theme_color" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Color_style = struct
@@ -82,16 +86,18 @@ module Color_style = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Color_style" (fun rgb_color theme_color ->
-        { rgb_color; theme_color })
-    |> Jsont.Object.mem "rgbColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rgb_color)
-    |> Jsont.Object.mem "themeColor"
-         (Jsont.option Color_style_theme_color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.theme_color)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Color_style" (fun rgb_color theme_color ->
+             { rgb_color; theme_color })
+        |> Jsont.Object.mem "rgbColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rgb_color)
+        |> Jsont.Object.mem "themeColor"
+             (Jsont.option Color_style_theme_color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.theme_color)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?rgb_color ?theme_color () = { rgb_color; theme_color }
 end
@@ -109,52 +115,56 @@ module Banding_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Banding_properties"
-      (fun
-        first_band_color
-        first_band_color_style
-        footer_color
-        footer_color_style
-        header_color
-        header_color_style
-        second_band_color
-        second_band_color_style
-      ->
-        {
-          first_band_color;
-          first_band_color_style;
-          footer_color;
-          footer_color_style;
-          header_color;
-          header_color_style;
-          second_band_color;
-          second_band_color_style;
-        })
-    |> Jsont.Object.mem "firstBandColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_band_color)
-    |> Jsont.Object.mem "firstBandColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_band_color_style)
-    |> Jsont.Object.mem "footerColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.footer_color)
-    |> Jsont.Object.mem "footerColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.footer_color_style)
-    |> Jsont.Object.mem "headerColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header_color)
-    |> Jsont.Object.mem "headerColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header_color_style)
-    |> Jsont.Object.mem "secondBandColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.second_band_color)
-    |> Jsont.Object.mem "secondBandColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.second_band_color_style)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Banding_properties"
+           (fun
+             first_band_color
+             first_band_color_style
+             footer_color
+             footer_color_style
+             header_color
+             header_color_style
+             second_band_color
+             second_band_color_style
+           ->
+             {
+               first_band_color;
+               first_band_color_style;
+               footer_color;
+               footer_color_style;
+               header_color;
+               header_color_style;
+               second_band_color;
+               second_band_color_style;
+             })
+        |> Jsont.Object.mem "firstBandColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_band_color)
+        |> Jsont.Object.mem "firstBandColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_band_color_style)
+        |> Jsont.Object.mem "footerColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.footer_color)
+        |> Jsont.Object.mem "footerColorStyle" (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.footer_color_style)
+        |> Jsont.Object.mem "headerColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header_color)
+        |> Jsont.Object.mem "headerColorStyle" (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header_color_style)
+        |> Jsont.Object.mem "secondBandColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.second_band_color)
+        |> Jsont.Object.mem "secondBandColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.second_band_color_style)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?first_band_color ?first_band_color_style ?footer_color
       ?footer_color_style ?header_color ?header_color_style ?second_band_color
@@ -181,37 +191,39 @@ module Grid_range = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grid_range"
-      (fun
-        end_column_index
-        end_row_index
-        sheet_id
-        start_column_index
-        start_row_index
-      ->
-        {
-          end_column_index;
-          end_row_index;
-          sheet_id;
-          start_column_index;
-          start_row_index;
-        })
-    |> Jsont.Object.mem "endColumnIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_column_index)
-    |> Jsont.Object.mem "endRowIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_row_index)
-    |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sheet_id)
-    |> Jsont.Object.mem "startColumnIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_column_index)
-    |> Jsont.Object.mem "startRowIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_row_index)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grid_range"
+           (fun
+             end_column_index
+             end_row_index
+             sheet_id
+             start_column_index
+             start_row_index
+           ->
+             {
+               end_column_index;
+               end_row_index;
+               sheet_id;
+               start_column_index;
+               start_row_index;
+             })
+        |> Jsont.Object.mem "endColumnIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_column_index)
+        |> Jsont.Object.mem "endRowIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_row_index)
+        |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sheet_id)
+        |> Jsont.Object.mem "startColumnIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_column_index)
+        |> Jsont.Object.mem "startRowIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_row_index)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_column_index ?end_row_index ?sheet_id ?start_column_index
       ?start_row_index () =
@@ -234,38 +246,41 @@ module Banded_range = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Banded_range"
-      (fun
-        banded_range_id
-        banded_range_reference
-        column_properties
-        range
-        row_properties
-      ->
-        {
-          banded_range_id;
-          banded_range_reference;
-          column_properties;
-          range;
-          row_properties;
-        })
-    |> Jsont.Object.mem "bandedRangeId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.banded_range_id)
-    |> Jsont.Object.mem "bandedRangeReference" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.banded_range_reference)
-    |> Jsont.Object.mem "columnProperties"
-         (Jsont.option Banding_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_properties)
-    |> Jsont.Object.mem "range" (Jsont.option Grid_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range)
-    |> Jsont.Object.mem "rowProperties" (Jsont.option Banding_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.row_properties)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Banded_range"
+           (fun
+             banded_range_id
+             banded_range_reference
+             column_properties
+             range
+             row_properties
+           ->
+             {
+               banded_range_id;
+               banded_range_reference;
+               column_properties;
+               range;
+               row_properties;
+             })
+        |> Jsont.Object.mem "bandedRangeId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.banded_range_id)
+        |> Jsont.Object.mem "bandedRangeReference" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.banded_range_reference)
+        |> Jsont.Object.mem "columnProperties"
+             (Jsont.option Banding_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_properties)
+        |> Jsont.Object.mem "range" (Jsont.option Grid_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.mem "rowProperties"
+             (Jsont.option Banding_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.row_properties)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?banded_range_id ?banded_range_reference ?column_properties ?range
       ?row_properties () =
@@ -282,12 +297,14 @@ module Add_banding_request = struct
   type t = { banded_range : Banded_range.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_banding_request" (fun banded_range ->
-        { banded_range })
-    |> Jsont.Object.mem "bandedRange" (Jsont.option Banded_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.banded_range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_banding_request" (fun banded_range ->
+             { banded_range })
+        |> Jsont.Object.mem "bandedRange" (Jsont.option Banded_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.banded_range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?banded_range () = { banded_range }
 end
@@ -296,12 +313,14 @@ module Add_banding_response = struct
   type t = { banded_range : Banded_range.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_banding_response" (fun banded_range ->
-        { banded_range })
-    |> Jsont.Object.mem "bandedRange" (Jsont.option Banded_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.banded_range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_banding_response" (fun banded_range ->
+             { banded_range })
+        |> Jsont.Object.mem "bandedRange" (Jsont.option Banded_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.banded_range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?banded_range () = { banded_range }
 end
@@ -310,15 +329,17 @@ module Embedded_object_border = struct
   type t = { color : Color.t option; color_style : Color_style.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Embedded_object_border" (fun color color_style ->
-        { color; color_style })
-    |> Jsont.Object.mem "color" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "colorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color_style)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Embedded_object_border"
+           (fun color color_style -> { color; color_style })
+        |> Jsont.Object.mem "color" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.mem "colorStyle" (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color_style)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?color ?color_style () = { color; color_style }
 end
@@ -331,19 +352,21 @@ module Grid_coordinate = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grid_coordinate"
-      (fun column_index row_index sheet_id ->
-        { column_index; row_index; sheet_id })
-    |> Jsont.Object.mem "columnIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_index)
-    |> Jsont.Object.mem "rowIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.row_index)
-    |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sheet_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grid_coordinate"
+           (fun column_index row_index sheet_id ->
+             { column_index; row_index; sheet_id })
+        |> Jsont.Object.mem "columnIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_index)
+        |> Jsont.Object.mem "rowIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.row_index)
+        |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sheet_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?column_index ?row_index ?sheet_id () =
     { column_index; row_index; sheet_id }
@@ -359,37 +382,39 @@ module Overlay_position = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Overlay_position"
-      (fun
-        anchor_cell
-        height_pixels
-        offset_x_pixels
-        offset_y_pixels
-        width_pixels
-      ->
-        {
-          anchor_cell;
-          height_pixels;
-          offset_x_pixels;
-          offset_y_pixels;
-          width_pixels;
-        })
-    |> Jsont.Object.mem "anchorCell" (Jsont.option Grid_coordinate.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.anchor_cell)
-    |> Jsont.Object.mem "heightPixels" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.height_pixels)
-    |> Jsont.Object.mem "offsetXPixels" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.offset_x_pixels)
-    |> Jsont.Object.mem "offsetYPixels" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.offset_y_pixels)
-    |> Jsont.Object.mem "widthPixels" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width_pixels)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Overlay_position"
+           (fun
+             anchor_cell
+             height_pixels
+             offset_x_pixels
+             offset_y_pixels
+             width_pixels
+           ->
+             {
+               anchor_cell;
+               height_pixels;
+               offset_x_pixels;
+               offset_y_pixels;
+               width_pixels;
+             })
+        |> Jsont.Object.mem "anchorCell" (Jsont.option Grid_coordinate.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.anchor_cell)
+        |> Jsont.Object.mem "heightPixels" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.height_pixels)
+        |> Jsont.Object.mem "offsetXPixels" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.offset_x_pixels)
+        |> Jsont.Object.mem "offsetYPixels" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.offset_y_pixels)
+        |> Jsont.Object.mem "widthPixels" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width_pixels)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?anchor_cell ?height_pixels ?offset_x_pixels ?offset_y_pixels
       ?width_pixels () =
@@ -410,19 +435,22 @@ module Embedded_object_position = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Embedded_object_position"
-      (fun new_sheet overlay_position sheet_id ->
-        { new_sheet; overlay_position; sheet_id })
-    |> Jsont.Object.mem "newSheet" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.new_sheet)
-    |> Jsont.Object.mem "overlayPosition" (Jsont.option Overlay_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.overlay_position)
-    |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sheet_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Embedded_object_position"
+           (fun new_sheet overlay_position sheet_id ->
+             { new_sheet; overlay_position; sheet_id })
+        |> Jsont.Object.mem "newSheet" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.new_sheet)
+        |> Jsont.Object.mem "overlayPosition"
+             (Jsont.option Overlay_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.overlay_position)
+        |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sheet_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?new_sheet ?overlay_position ?sheet_id () =
     { new_sheet; overlay_position; sheet_id }
@@ -432,11 +460,13 @@ module Link = struct
   type t = { uri : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Link" (fun uri -> { uri })
-    |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Link" (fun uri -> { uri })
+        |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?uri () = { uri }
 end
@@ -455,57 +485,60 @@ module Text_format = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Text_format"
-      (fun
-        bold
-        font_family
-        font_size
-        foreground_color
-        foreground_color_style
-        italic
-        link
-        strikethrough
-        underline
-      ->
-        {
-          bold;
-          font_family;
-          font_size;
-          foreground_color;
-          foreground_color_style;
-          italic;
-          link;
-          strikethrough;
-          underline;
-        })
-    |> Jsont.Object.mem "bold" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bold)
-    |> Jsont.Object.mem "fontFamily" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.font_family)
-    |> Jsont.Object.mem "fontSize" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.font_size)
-    |> Jsont.Object.mem "foregroundColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.foreground_color)
-    |> Jsont.Object.mem "foregroundColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.foreground_color_style)
-    |> Jsont.Object.mem "italic" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.italic)
-    |> Jsont.Object.mem "link" (Jsont.option Link.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.link)
-    |> Jsont.Object.mem "strikethrough" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strikethrough)
-    |> Jsont.Object.mem "underline" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.underline)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Text_format"
+           (fun
+             bold
+             font_family
+             font_size
+             foreground_color
+             foreground_color_style
+             italic
+             link
+             strikethrough
+             underline
+           ->
+             {
+               bold;
+               font_family;
+               font_size;
+               foreground_color;
+               foreground_color_style;
+               italic;
+               link;
+               strikethrough;
+               underline;
+             })
+        |> Jsont.Object.mem "bold" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bold)
+        |> Jsont.Object.mem "fontFamily" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.font_family)
+        |> Jsont.Object.mem "fontSize" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.font_size)
+        |> Jsont.Object.mem "foregroundColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.foreground_color)
+        |> Jsont.Object.mem "foregroundColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.foreground_color_style)
+        |> Jsont.Object.mem "italic" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.italic)
+        |> Jsont.Object.mem "link" (Jsont.option Link.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.link)
+        |> Jsont.Object.mem "strikethrough" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strikethrough)
+        |> Jsont.Object.mem "underline" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.underline)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bold ?font_family ?font_size ?foreground_color
       ?foreground_color_style ?italic ?link ?strikethrough ?underline () =
@@ -547,8 +580,10 @@ module Basic_chart_axis_position = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Basic_chart_axis_position" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Basic_chart_axis_position" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Text_position_horizontal_alignment = struct
@@ -574,8 +609,10 @@ module Text_position_horizontal_alignment = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Text_position_horizontal_alignment" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Text_position_horizontal_alignment" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Text_position = struct
@@ -584,13 +621,15 @@ module Text_position = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Text_position" (fun horizontal_alignment ->
-        { horizontal_alignment })
-    |> Jsont.Object.mem "horizontalAlignment"
-         (Jsont.option Text_position_horizontal_alignment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.horizontal_alignment)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Text_position" (fun horizontal_alignment ->
+             { horizontal_alignment })
+        |> Jsont.Object.mem "horizontalAlignment"
+             (Jsont.option Text_position_horizontal_alignment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.horizontal_alignment)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?horizontal_alignment () = { horizontal_alignment }
 end
@@ -618,8 +657,10 @@ module Chart_axis_view_window_options_view_window_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Chart_axis_view_window_options_view_window_mode"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Chart_axis_view_window_options_view_window_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Chart_axis_view_window_options = struct
@@ -630,20 +671,22 @@ module Chart_axis_view_window_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chart_axis_view_window_options"
-      (fun view_window_max view_window_min view_window_mode ->
-        { view_window_max; view_window_min; view_window_mode })
-    |> Jsont.Object.mem "viewWindowMax" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.view_window_max)
-    |> Jsont.Object.mem "viewWindowMin" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.view_window_min)
-    |> Jsont.Object.mem "viewWindowMode"
-         (Jsont.option Chart_axis_view_window_options_view_window_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.view_window_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Chart_axis_view_window_options"
+           (fun view_window_max view_window_min view_window_mode ->
+             { view_window_max; view_window_min; view_window_mode })
+        |> Jsont.Object.mem "viewWindowMax" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.view_window_max)
+        |> Jsont.Object.mem "viewWindowMin" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.view_window_min)
+        |> Jsont.Object.mem "viewWindowMode"
+             (Jsont.option Chart_axis_view_window_options_view_window_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.view_window_mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?view_window_max ?view_window_min ?view_window_mode () =
     { view_window_max; view_window_min; view_window_mode }
@@ -659,27 +702,36 @@ module Basic_chart_axis = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Basic_chart_axis"
-      (fun format position title title_text_position view_window_options ->
-        { format; position; title; title_text_position; view_window_options })
-    |> Jsont.Object.mem "format" (Jsont.option Text_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "position"
-         (Jsont.option Basic_chart_axis_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "titleTextPosition" (Jsont.option Text_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title_text_position)
-    |> Jsont.Object.mem "viewWindowOptions"
-         (Jsont.option Chart_axis_view_window_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.view_window_options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Basic_chart_axis"
+           (fun format position title title_text_position view_window_options ->
+             {
+               format;
+               position;
+               title;
+               title_text_position;
+               view_window_options;
+             })
+        |> Jsont.Object.mem "format" (Jsont.option Text_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "position"
+             (Jsont.option Basic_chart_axis_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.position)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "titleTextPosition"
+             (Jsont.option Text_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title_text_position)
+        |> Jsont.Object.mem "viewWindowOptions"
+             (Jsont.option Chart_axis_view_window_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.view_window_options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?format ?position ?title ?title_text_position ?view_window_options ()
       =
@@ -721,8 +773,10 @@ module Basic_chart_spec_chart_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Basic_chart_spec_chart_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Basic_chart_spec_chart_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Basic_chart_spec_compare_mode = struct
@@ -747,8 +801,10 @@ module Basic_chart_spec_compare_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Basic_chart_spec_compare_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Basic_chart_spec_compare_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Chart_data_aggregate_type = struct
@@ -783,19 +839,24 @@ module Chart_data_aggregate_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Chart_data_aggregate_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Chart_data_aggregate_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Data_source_column_reference = struct
   type t = { name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_source_column_reference" (fun name -> { name })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_source_column_reference" (fun name ->
+             { name })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name () = { name }
 end
@@ -861,19 +922,24 @@ module Chart_date_time_rule_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Chart_date_time_rule_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Chart_date_time_rule_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Chart_date_time_rule = struct
   type t = { type_ : Chart_date_time_rule_type.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chart_date_time_rule" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Jsont.option Chart_date_time_rule_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Chart_date_time_rule" (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             (Jsont.option Chart_date_time_rule_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ () = { type_ }
 end
@@ -886,19 +952,21 @@ module Chart_histogram_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chart_histogram_rule"
-      (fun interval_size max_value min_value ->
-        { interval_size; max_value; min_value })
-    |> Jsont.Object.mem "intervalSize" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval_size)
-    |> Jsont.Object.mem "maxValue" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_value)
-    |> Jsont.Object.mem "minValue" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Chart_histogram_rule"
+           (fun interval_size max_value min_value ->
+             { interval_size; max_value; min_value })
+        |> Jsont.Object.mem "intervalSize" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval_size)
+        |> Jsont.Object.mem "maxValue" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_value)
+        |> Jsont.Object.mem "minValue" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?interval_size ?max_value ?min_value () =
     { interval_size; max_value; min_value }
@@ -911,16 +979,20 @@ module Chart_group_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chart_group_rule"
-      (fun date_time_rule histogram_rule -> { date_time_rule; histogram_rule })
-    |> Jsont.Object.mem "dateTimeRule" (Jsont.option Chart_date_time_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date_time_rule)
-    |> Jsont.Object.mem "histogramRule"
-         (Jsont.option Chart_histogram_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.histogram_rule)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Chart_group_rule"
+           (fun date_time_rule histogram_rule ->
+             { date_time_rule; histogram_rule })
+        |> Jsont.Object.mem "dateTimeRule"
+             (Jsont.option Chart_date_time_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date_time_rule)
+        |> Jsont.Object.mem "histogramRule"
+             (Jsont.option Chart_histogram_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.histogram_rule)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?date_time_rule ?histogram_rule () =
     { date_time_rule; histogram_rule }
@@ -930,12 +1002,15 @@ module Chart_source_range = struct
   type t = { sources : Grid_range.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chart_source_range" (fun sources -> { sources })
-    |> Jsont.Object.mem "sources"
-         (Jsont.option (Jsont.list Grid_range.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Chart_source_range" (fun sources ->
+             { sources })
+        |> Jsont.Object.mem "sources"
+             (Jsont.option (Jsont.list Grid_range.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sources)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?sources () = { sources }
 end
@@ -949,24 +1024,27 @@ module Chart_data = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chart_data"
-      (fun aggregate_type column_reference group_rule source_range ->
-        { aggregate_type; column_reference; group_rule; source_range })
-    |> Jsont.Object.mem "aggregateType"
-         (Jsont.option Chart_data_aggregate_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aggregate_type)
-    |> Jsont.Object.mem "columnReference"
-         (Jsont.option Data_source_column_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_reference)
-    |> Jsont.Object.mem "groupRule" (Jsont.option Chart_group_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.group_rule)
-    |> Jsont.Object.mem "sourceRange" (Jsont.option Chart_source_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Chart_data"
+           (fun aggregate_type column_reference group_rule source_range ->
+             { aggregate_type; column_reference; group_rule; source_range })
+        |> Jsont.Object.mem "aggregateType"
+             (Jsont.option Chart_data_aggregate_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aggregate_type)
+        |> Jsont.Object.mem "columnReference"
+             (Jsont.option Data_source_column_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_reference)
+        |> Jsont.Object.mem "groupRule" (Jsont.option Chart_group_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.group_rule)
+        |> Jsont.Object.mem "sourceRange"
+             (Jsont.option Chart_source_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aggregate_type ?column_reference ?group_rule ?source_range () =
     { aggregate_type; column_reference; group_rule; source_range }
@@ -976,15 +1054,17 @@ module Basic_chart_domain = struct
   type t = { domain : Chart_data.t option; reversed : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Basic_chart_domain" (fun domain reversed ->
-        { domain; reversed })
-    |> Jsont.Object.mem "domain" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "reversed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reversed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Basic_chart_domain" (fun domain reversed ->
+             { domain; reversed })
+        |> Jsont.Object.mem "domain" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "reversed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reversed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?domain ?reversed () = { domain; reversed }
 end
@@ -1020,8 +1100,10 @@ module Basic_chart_spec_legend_position = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Basic_chart_spec_legend_position" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Basic_chart_spec_legend_position" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Data_label_placement = struct
@@ -1062,8 +1144,10 @@ module Data_label_placement = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Data_label_placement" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Data_label_placement" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Data_label_type = struct
@@ -1089,7 +1173,10 @@ module Data_label_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Data_label_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Data_label_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Data_label = struct
@@ -1101,22 +1188,25 @@ module Data_label = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_label"
-      (fun custom_label_data placement text_format type_ ->
-        { custom_label_data; placement; text_format; type_ })
-    |> Jsont.Object.mem "customLabelData" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_label_data)
-    |> Jsont.Object.mem "placement" (Jsont.option Data_label_placement.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.placement)
-    |> Jsont.Object.mem "textFormat" (Jsont.option Text_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_format)
-    |> Jsont.Object.mem "type" (Jsont.option Data_label_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_label"
+           (fun custom_label_data placement text_format type_ ->
+             { custom_label_data; placement; text_format; type_ })
+        |> Jsont.Object.mem "customLabelData" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_label_data)
+        |> Jsont.Object.mem "placement"
+             (Jsont.option Data_label_placement.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.placement)
+        |> Jsont.Object.mem "textFormat" (Jsont.option Text_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text_format)
+        |> Jsont.Object.mem "type" (Jsont.option Data_label_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?custom_label_data ?placement ?text_format ?type_ () =
     { custom_label_data; placement; text_format; type_ }
@@ -1160,21 +1250,27 @@ module Line_style_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Line_style_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Line_style_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Line_style = struct
   type t = { type_ : Line_style_type.t option; width : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Line_style" (fun type_ width -> { type_; width })
-    |> Jsont.Object.mem "type" (Jsont.option Line_style_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Line_style" (fun type_ width ->
+             { type_; width })
+        |> Jsont.Object.mem "type" (Jsont.option Line_style_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ ?width () = { type_; width }
 end
@@ -1217,22 +1313,27 @@ module Point_style_shape = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Point_style_shape" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Point_style_shape" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Point_style = struct
   type t = { shape : Point_style_shape.t option; size : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Point_style" (fun shape size -> { shape; size })
-    |> Jsont.Object.mem "shape" (Jsont.option Point_style_shape.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shape)
-    |> Jsont.Object.mem "size" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Point_style" (fun shape size ->
+             { shape; size })
+        |> Jsont.Object.mem "shape" (Jsont.option Point_style_shape.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shape)
+        |> Jsont.Object.mem "size" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?shape ?size () = { shape; size }
 end
@@ -1246,22 +1347,24 @@ module Basic_series_data_point_style_override = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Basic_series_data_point_style_override"
-      (fun color color_style index point_style ->
-        { color; color_style; index; point_style })
-    |> Jsont.Object.mem "color" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "colorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color_style)
-    |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.mem "pointStyle" (Jsont.option Point_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.point_style)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Basic_series_data_point_style_override"
+           (fun color color_style index point_style ->
+             { color; color_style; index; point_style })
+        |> Jsont.Object.mem "color" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.mem "colorStyle" (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color_style)
+        |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.index)
+        |> Jsont.Object.mem "pointStyle" (Jsont.option Point_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.point_style)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?color ?color_style ?index ?point_style () =
     { color; color_style; index; point_style }
@@ -1292,8 +1395,10 @@ module Basic_chart_series_target_axis = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Basic_chart_series_target_axis" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Basic_chart_series_target_axis" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Basic_chart_series_type = struct
@@ -1331,8 +1436,10 @@ module Basic_chart_series_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Basic_chart_series_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Basic_chart_series_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Basic_chart_series = struct
@@ -1349,60 +1456,62 @@ module Basic_chart_series = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Basic_chart_series"
-      (fun
-        color
-        color_style
-        data_label
-        line_style
-        point_style
-        series
-        style_overrides
-        target_axis
-        type_
-      ->
-        {
-          color;
-          color_style;
-          data_label;
-          line_style;
-          point_style;
-          series;
-          style_overrides;
-          target_axis;
-          type_;
-        })
-    |> Jsont.Object.mem "color" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "colorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color_style)
-    |> Jsont.Object.mem "dataLabel" (Jsont.option Data_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_label)
-    |> Jsont.Object.mem "lineStyle" (Jsont.option Line_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line_style)
-    |> Jsont.Object.mem "pointStyle" (Jsont.option Point_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.point_style)
-    |> Jsont.Object.mem "series" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.series)
-    |> Jsont.Object.mem "styleOverrides"
-         (Jsont.option
-            (Jsont.list Basic_series_data_point_style_override.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.style_overrides)
-    |> Jsont.Object.mem "targetAxis"
-         (Jsont.option Basic_chart_series_target_axis.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_axis)
-    |> Jsont.Object.mem "type" (Jsont.option Basic_chart_series_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Basic_chart_series"
+           (fun
+             color
+             color_style
+             data_label
+             line_style
+             point_style
+             series
+             style_overrides
+             target_axis
+             type_
+           ->
+             {
+               color;
+               color_style;
+               data_label;
+               line_style;
+               point_style;
+               series;
+               style_overrides;
+               target_axis;
+               type_;
+             })
+        |> Jsont.Object.mem "color" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.mem "colorStyle" (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color_style)
+        |> Jsont.Object.mem "dataLabel" (Jsont.option Data_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_label)
+        |> Jsont.Object.mem "lineStyle" (Jsont.option Line_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line_style)
+        |> Jsont.Object.mem "pointStyle" (Jsont.option Point_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.point_style)
+        |> Jsont.Object.mem "series" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.series)
+        |> Jsont.Object.mem "styleOverrides"
+             (Jsont.option
+                (Jsont.list Basic_series_data_point_style_override.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.style_overrides)
+        |> Jsont.Object.mem "targetAxis"
+             (Jsont.option Basic_chart_series_target_axis.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_axis)
+        |> Jsont.Object.mem "type" (Jsont.option Basic_chart_series_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?color ?color_style ?data_label ?line_style ?point_style ?series
       ?style_overrides ?target_axis ?type_ () =
@@ -1444,8 +1553,10 @@ module Basic_chart_spec_stacked_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Basic_chart_spec_stacked_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Basic_chart_spec_stacked_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Basic_chart_spec = struct
@@ -1465,79 +1576,81 @@ module Basic_chart_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Basic_chart_spec"
-      (fun
-        axis
-        chart_type
-        compare_mode
-        domains
-        header_count
-        interpolate_nulls
-        legend_position
-        line_smoothing
-        series
-        stacked_type
-        three_dimensional
-        total_data_label
-      ->
-        {
-          axis;
-          chart_type;
-          compare_mode;
-          domains;
-          header_count;
-          interpolate_nulls;
-          legend_position;
-          line_smoothing;
-          series;
-          stacked_type;
-          three_dimensional;
-          total_data_label;
-        })
-    |> Jsont.Object.mem "axis"
-         (Jsont.option (Jsont.list Basic_chart_axis.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.axis)
-    |> Jsont.Object.mem "chartType"
-         (Jsont.option Basic_chart_spec_chart_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chart_type)
-    |> Jsont.Object.mem "compareMode"
-         (Jsont.option Basic_chart_spec_compare_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compare_mode)
-    |> Jsont.Object.mem "domains"
-         (Jsont.option (Jsont.list Basic_chart_domain.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.mem "headerCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header_count)
-    |> Jsont.Object.mem "interpolateNulls" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interpolate_nulls)
-    |> Jsont.Object.mem "legendPosition"
-         (Jsont.option Basic_chart_spec_legend_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.legend_position)
-    |> Jsont.Object.mem "lineSmoothing" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line_smoothing)
-    |> Jsont.Object.mem "series"
-         (Jsont.option (Jsont.list Basic_chart_series.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.series)
-    |> Jsont.Object.mem "stackedType"
-         (Jsont.option Basic_chart_spec_stacked_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stacked_type)
-    |> Jsont.Object.mem "threeDimensional" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.three_dimensional)
-    |> Jsont.Object.mem "totalDataLabel" (Jsont.option Data_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_data_label)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Basic_chart_spec"
+           (fun
+             axis
+             chart_type
+             compare_mode
+             domains
+             header_count
+             interpolate_nulls
+             legend_position
+             line_smoothing
+             series
+             stacked_type
+             three_dimensional
+             total_data_label
+           ->
+             {
+               axis;
+               chart_type;
+               compare_mode;
+               domains;
+               header_count;
+               interpolate_nulls;
+               legend_position;
+               line_smoothing;
+               series;
+               stacked_type;
+               three_dimensional;
+               total_data_label;
+             })
+        |> Jsont.Object.mem "axis"
+             (Jsont.option (Jsont.list Basic_chart_axis.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.axis)
+        |> Jsont.Object.mem "chartType"
+             (Jsont.option Basic_chart_spec_chart_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chart_type)
+        |> Jsont.Object.mem "compareMode"
+             (Jsont.option Basic_chart_spec_compare_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.compare_mode)
+        |> Jsont.Object.mem "domains"
+             (Jsont.option (Jsont.list Basic_chart_domain.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domains)
+        |> Jsont.Object.mem "headerCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header_count)
+        |> Jsont.Object.mem "interpolateNulls" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interpolate_nulls)
+        |> Jsont.Object.mem "legendPosition"
+             (Jsont.option Basic_chart_spec_legend_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.legend_position)
+        |> Jsont.Object.mem "lineSmoothing" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line_smoothing)
+        |> Jsont.Object.mem "series"
+             (Jsont.option (Jsont.list Basic_chart_series.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.series)
+        |> Jsont.Object.mem "stackedType"
+             (Jsont.option Basic_chart_spec_stacked_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stacked_type)
+        |> Jsont.Object.mem "threeDimensional" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.three_dimensional)
+        |> Jsont.Object.mem "totalDataLabel" (Jsont.option Data_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_data_label)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?axis ?chart_type ?compare_mode ?domains ?header_count
       ?interpolate_nulls ?legend_position ?line_smoothing ?series ?stacked_type
@@ -1592,8 +1705,10 @@ module Bubble_chart_spec_legend_position = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bubble_chart_spec_legend_position" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Bubble_chart_spec_legend_position" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Bubble_chart_spec = struct
@@ -1613,74 +1728,76 @@ module Bubble_chart_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bubble_chart_spec"
-      (fun
-        bubble_border_color
-        bubble_border_color_style
-        bubble_labels
-        bubble_max_radius_size
-        bubble_min_radius_size
-        bubble_opacity
-        bubble_sizes
-        bubble_text_style
-        domain
-        group_ids
-        legend_position
-        series
-      ->
-        {
-          bubble_border_color;
-          bubble_border_color_style;
-          bubble_labels;
-          bubble_max_radius_size;
-          bubble_min_radius_size;
-          bubble_opacity;
-          bubble_sizes;
-          bubble_text_style;
-          domain;
-          group_ids;
-          legend_position;
-          series;
-        })
-    |> Jsont.Object.mem "bubbleBorderColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bubble_border_color)
-    |> Jsont.Object.mem "bubbleBorderColorStyle"
-         (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bubble_border_color_style)
-    |> Jsont.Object.mem "bubbleLabels" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bubble_labels)
-    |> Jsont.Object.mem "bubbleMaxRadiusSize" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bubble_max_radius_size)
-    |> Jsont.Object.mem "bubbleMinRadiusSize" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bubble_min_radius_size)
-    |> Jsont.Object.mem "bubbleOpacity" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bubble_opacity)
-    |> Jsont.Object.mem "bubbleSizes" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bubble_sizes)
-    |> Jsont.Object.mem "bubbleTextStyle" (Jsont.option Text_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bubble_text_style)
-    |> Jsont.Object.mem "domain" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "groupIds" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.group_ids)
-    |> Jsont.Object.mem "legendPosition"
-         (Jsont.option Bubble_chart_spec_legend_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.legend_position)
-    |> Jsont.Object.mem "series" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.series)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bubble_chart_spec"
+           (fun
+             bubble_border_color
+             bubble_border_color_style
+             bubble_labels
+             bubble_max_radius_size
+             bubble_min_radius_size
+             bubble_opacity
+             bubble_sizes
+             bubble_text_style
+             domain
+             group_ids
+             legend_position
+             series
+           ->
+             {
+               bubble_border_color;
+               bubble_border_color_style;
+               bubble_labels;
+               bubble_max_radius_size;
+               bubble_min_radius_size;
+               bubble_opacity;
+               bubble_sizes;
+               bubble_text_style;
+               domain;
+               group_ids;
+               legend_position;
+               series;
+             })
+        |> Jsont.Object.mem "bubbleBorderColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bubble_border_color)
+        |> Jsont.Object.mem "bubbleBorderColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bubble_border_color_style)
+        |> Jsont.Object.mem "bubbleLabels" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bubble_labels)
+        |> Jsont.Object.mem "bubbleMaxRadiusSize" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bubble_max_radius_size)
+        |> Jsont.Object.mem "bubbleMinRadiusSize" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bubble_min_radius_size)
+        |> Jsont.Object.mem "bubbleOpacity" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bubble_opacity)
+        |> Jsont.Object.mem "bubbleSizes" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bubble_sizes)
+        |> Jsont.Object.mem "bubbleTextStyle" (Jsont.option Text_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bubble_text_style)
+        |> Jsont.Object.mem "domain" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "groupIds" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.group_ids)
+        |> Jsont.Object.mem "legendPosition"
+             (Jsont.option Bubble_chart_spec_legend_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.legend_position)
+        |> Jsont.Object.mem "series" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.series)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bubble_border_color ?bubble_border_color_style ?bubble_labels
       ?bubble_max_radius_size ?bubble_min_radius_size ?bubble_opacity
@@ -1706,11 +1823,13 @@ module Candlestick_series = struct
   type t = { data : Chart_data.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Candlestick_series" (fun data -> { data })
-    |> Jsont.Object.mem "data" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Candlestick_series" (fun data -> { data })
+        |> Jsont.Object.mem "data" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data () = { data }
 end
@@ -1724,22 +1843,25 @@ module Candlestick_data = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Candlestick_data"
-      (fun close_series high_series low_series open_series ->
-        { close_series; high_series; low_series; open_series })
-    |> Jsont.Object.mem "closeSeries" (Jsont.option Candlestick_series.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.close_series)
-    |> Jsont.Object.mem "highSeries" (Jsont.option Candlestick_series.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.high_series)
-    |> Jsont.Object.mem "lowSeries" (Jsont.option Candlestick_series.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.low_series)
-    |> Jsont.Object.mem "openSeries" (Jsont.option Candlestick_series.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.open_series)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Candlestick_data"
+           (fun close_series high_series low_series open_series ->
+             { close_series; high_series; low_series; open_series })
+        |> Jsont.Object.mem "closeSeries"
+             (Jsont.option Candlestick_series.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.close_series)
+        |> Jsont.Object.mem "highSeries" (Jsont.option Candlestick_series.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.high_series)
+        |> Jsont.Object.mem "lowSeries" (Jsont.option Candlestick_series.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.low_series)
+        |> Jsont.Object.mem "openSeries" (Jsont.option Candlestick_series.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.open_series)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?close_series ?high_series ?low_series ?open_series () =
     { close_series; high_series; low_series; open_series }
@@ -1749,15 +1871,17 @@ module Candlestick_domain = struct
   type t = { data : Chart_data.t option; reversed : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Candlestick_domain" (fun data reversed ->
-        { data; reversed })
-    |> Jsont.Object.mem "data" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "reversed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reversed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Candlestick_domain" (fun data reversed ->
+             { data; reversed })
+        |> Jsont.Object.mem "data" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "reversed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reversed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data ?reversed () = { data; reversed }
 end
@@ -1769,16 +1893,18 @@ module Candlestick_chart_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Candlestick_chart_spec" (fun data domain ->
-        { data; domain })
-    |> Jsont.Object.mem "data"
-         (Jsont.option (Jsont.list Candlestick_data.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "domain" (Jsont.option Candlestick_domain.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Candlestick_chart_spec" (fun data domain ->
+             { data; domain })
+        |> Jsont.Object.mem "data"
+             (Jsont.option (Jsont.list Candlestick_data.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "domain" (Jsont.option Candlestick_domain.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data ?domain () = { data; domain }
 end
@@ -1856,8 +1982,10 @@ module Data_execution_status_error_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Data_execution_status_error_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Data_execution_status_error_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Data_execution_status_state = struct
@@ -1889,8 +2017,10 @@ module Data_execution_status_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Data_execution_status_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Data_execution_status_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Data_execution_status = struct
@@ -1902,24 +2032,27 @@ module Data_execution_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_execution_status"
-      (fun error_code error_message last_refresh_time state ->
-        { error_code; error_message; last_refresh_time; state })
-    |> Jsont.Object.mem "errorCode"
-         (Jsont.option Data_execution_status_error_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_code)
-    |> Jsont.Object.mem "errorMessage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_message)
-    |> Jsont.Object.mem "lastRefreshTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_refresh_time)
-    |> Jsont.Object.mem "state" (Jsont.option Data_execution_status_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_execution_status"
+           (fun error_code error_message last_refresh_time state ->
+             { error_code; error_message; last_refresh_time; state })
+        |> Jsont.Object.mem "errorCode"
+             (Jsont.option Data_execution_status_error_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_code)
+        |> Jsont.Object.mem "errorMessage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_message)
+        |> Jsont.Object.mem "lastRefreshTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_refresh_time)
+        |> Jsont.Object.mem "state"
+             (Jsont.option Data_execution_status_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error_code ?error_message ?last_refresh_time ?state () =
     { error_code; error_message; last_refresh_time; state }
@@ -1932,17 +2065,19 @@ module Data_source_chart_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_source_chart_properties"
-      (fun data_execution_status data_source_id ->
-        { data_execution_status; data_source_id })
-    |> Jsont.Object.mem "dataExecutionStatus"
-         (Jsont.option Data_execution_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_execution_status)
-    |> Jsont.Object.mem "dataSourceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_source_chart_properties"
+           (fun data_execution_status data_source_id ->
+             { data_execution_status; data_source_id })
+        |> Jsont.Object.mem "dataExecutionStatus"
+             (Jsont.option Data_execution_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_execution_status)
+        |> Jsont.Object.mem "dataSourceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_execution_status ?data_source_id () =
     { data_execution_status; data_source_id }
@@ -2058,8 +2193,10 @@ module Boolean_condition_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Boolean_condition_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Boolean_condition_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Condition_value_relative_date = struct
@@ -2094,8 +2231,10 @@ module Condition_value_relative_date = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Condition_value_relative_date" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Condition_value_relative_date" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Condition_value = struct
@@ -2105,17 +2244,19 @@ module Condition_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Condition_value"
-      (fun relative_date user_entered_value ->
-        { relative_date; user_entered_value })
-    |> Jsont.Object.mem "relativeDate"
-         (Jsont.option Condition_value_relative_date.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.relative_date)
-    |> Jsont.Object.mem "userEnteredValue" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_entered_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Condition_value"
+           (fun relative_date user_entered_value ->
+             { relative_date; user_entered_value })
+        |> Jsont.Object.mem "relativeDate"
+             (Jsont.option Condition_value_relative_date.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.relative_date)
+        |> Jsont.Object.mem "userEnteredValue" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_entered_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?relative_date ?user_entered_value () =
     { relative_date; user_entered_value }
@@ -2128,16 +2269,18 @@ module Boolean_condition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Boolean_condition" (fun type_ values ->
-        { type_; values })
-    |> Jsont.Object.mem "type" (Jsont.option Boolean_condition_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "values"
-         (Jsont.option (Jsont.list Condition_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Boolean_condition" (fun type_ values ->
+             { type_; values })
+        |> Jsont.Object.mem "type" (Jsont.option Boolean_condition_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "values"
+             (Jsont.option (Jsont.list Condition_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ ?values () = { type_; values }
 end
@@ -2153,45 +2296,47 @@ module Filter_criteria = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Filter_criteria"
-      (fun
-        condition
-        hidden_values
-        visible_background_color
-        visible_background_color_style
-        visible_foreground_color
-        visible_foreground_color_style
-      ->
-        {
-          condition;
-          hidden_values;
-          visible_background_color;
-          visible_background_color_style;
-          visible_foreground_color;
-          visible_foreground_color_style;
-        })
-    |> Jsont.Object.mem "condition" (Jsont.option Boolean_condition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "hiddenValues"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hidden_values)
-    |> Jsont.Object.mem "visibleBackgroundColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visible_background_color)
-    |> Jsont.Object.mem "visibleBackgroundColorStyle"
-         (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visible_background_color_style)
-    |> Jsont.Object.mem "visibleForegroundColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visible_foreground_color)
-    |> Jsont.Object.mem "visibleForegroundColorStyle"
-         (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visible_foreground_color_style)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Filter_criteria"
+           (fun
+             condition
+             hidden_values
+             visible_background_color
+             visible_background_color_style
+             visible_foreground_color
+             visible_foreground_color_style
+           ->
+             {
+               condition;
+               hidden_values;
+               visible_background_color;
+               visible_background_color_style;
+               visible_foreground_color;
+               visible_foreground_color_style;
+             })
+        |> Jsont.Object.mem "condition" (Jsont.option Boolean_condition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.mem "hiddenValues"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hidden_values)
+        |> Jsont.Object.mem "visibleBackgroundColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visible_background_color)
+        |> Jsont.Object.mem "visibleBackgroundColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visible_background_color_style)
+        |> Jsont.Object.mem "visibleForegroundColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visible_foreground_color)
+        |> Jsont.Object.mem "visibleForegroundColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visible_foreground_color_style)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?condition ?hidden_values ?visible_background_color
       ?visible_background_color_style ?visible_foreground_color
@@ -2214,20 +2359,23 @@ module Filter_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Filter_spec"
-      (fun column_index data_source_column_reference filter_criteria ->
-        { column_index; data_source_column_reference; filter_criteria })
-    |> Jsont.Object.mem "columnIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_index)
-    |> Jsont.Object.mem "dataSourceColumnReference"
-         (Jsont.option Data_source_column_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_column_reference)
-    |> Jsont.Object.mem "filterCriteria" (Jsont.option Filter_criteria.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_criteria)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Filter_spec"
+           (fun column_index data_source_column_reference filter_criteria ->
+             { column_index; data_source_column_reference; filter_criteria })
+        |> Jsont.Object.mem "columnIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_index)
+        |> Jsont.Object.mem "dataSourceColumnReference"
+             (Jsont.option Data_source_column_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_column_reference)
+        |> Jsont.Object.mem "filterCriteria"
+             (Jsont.option Filter_criteria.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_criteria)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?column_index ?data_source_column_reference ?filter_criteria () =
     { column_index; data_source_column_reference; filter_criteria }
@@ -2261,8 +2409,10 @@ module Chart_spec_hidden_dimension_strategy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Chart_spec_hidden_dimension_strategy" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Chart_spec_hidden_dimension_strategy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Histogram_chart_spec_legend_position = struct
@@ -2299,8 +2449,10 @@ module Histogram_chart_spec_legend_position = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Histogram_chart_spec_legend_position" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Histogram_chart_spec_legend_position" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Histogram_series = struct
@@ -2311,19 +2463,21 @@ module Histogram_series = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Histogram_series"
-      (fun bar_color bar_color_style data ->
-        { bar_color; bar_color_style; data })
-    |> Jsont.Object.mem "barColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bar_color)
-    |> Jsont.Object.mem "barColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bar_color_style)
-    |> Jsont.Object.mem "data" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Histogram_series"
+           (fun bar_color bar_color_style data ->
+             { bar_color; bar_color_style; data })
+        |> Jsont.Object.mem "barColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bar_color)
+        |> Jsont.Object.mem "barColorStyle" (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bar_color_style)
+        |> Jsont.Object.mem "data" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bar_color ?bar_color_style ?data () =
     { bar_color; bar_color_style; data }
@@ -2339,39 +2493,42 @@ module Histogram_chart_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Histogram_chart_spec"
-      (fun
-        bucket_size
-        legend_position
-        outlier_percentile
-        series
-        show_item_dividers
-      ->
-        {
-          bucket_size;
-          legend_position;
-          outlier_percentile;
-          series;
-          show_item_dividers;
-        })
-    |> Jsont.Object.mem "bucketSize" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket_size)
-    |> Jsont.Object.mem "legendPosition"
-         (Jsont.option Histogram_chart_spec_legend_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.legend_position)
-    |> Jsont.Object.mem "outlierPercentile" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.outlier_percentile)
-    |> Jsont.Object.mem "series"
-         (Jsont.option (Jsont.list Histogram_series.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.series)
-    |> Jsont.Object.mem "showItemDividers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.show_item_dividers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Histogram_chart_spec"
+           (fun
+             bucket_size
+             legend_position
+             outlier_percentile
+             series
+             show_item_dividers
+           ->
+             {
+               bucket_size;
+               legend_position;
+               outlier_percentile;
+               series;
+               show_item_dividers;
+             })
+        |> Jsont.Object.mem "bucketSize" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket_size)
+        |> Jsont.Object.mem "legendPosition"
+             (Jsont.option Histogram_chart_spec_legend_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.legend_position)
+        |> Jsont.Object.mem "outlierPercentile"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.outlier_percentile)
+        |> Jsont.Object.mem "series"
+             (Jsont.option (Jsont.list Histogram_series.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.series)
+        |> Jsont.Object.mem "showItemDividers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.show_item_dividers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bucket_size ?legend_position ?outlier_percentile ?series
       ?show_item_dividers () =
@@ -2407,8 +2564,10 @@ module Org_chart_spec_node_size = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Org_chart_spec_node_size" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Org_chart_spec_node_size" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Org_chart_spec = struct
@@ -2424,53 +2583,56 @@ module Org_chart_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Org_chart_spec"
-      (fun
-        labels
-        node_color
-        node_color_style
-        node_size
-        parent_labels
-        selected_node_color
-        selected_node_color_style
-        tooltips
-      ->
-        {
-          labels;
-          node_color;
-          node_color_style;
-          node_size;
-          parent_labels;
-          selected_node_color;
-          selected_node_color_style;
-          tooltips;
-        })
-    |> Jsont.Object.mem "labels" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "nodeColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_color)
-    |> Jsont.Object.mem "nodeColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_color_style)
-    |> Jsont.Object.mem "nodeSize" (Jsont.option Org_chart_spec_node_size.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_size)
-    |> Jsont.Object.mem "parentLabels" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_labels)
-    |> Jsont.Object.mem "selectedNodeColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_node_color)
-    |> Jsont.Object.mem "selectedNodeColorStyle"
-         (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_node_color_style)
-    |> Jsont.Object.mem "tooltips" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tooltips)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Org_chart_spec"
+           (fun
+             labels
+             node_color
+             node_color_style
+             node_size
+             parent_labels
+             selected_node_color
+             selected_node_color_style
+             tooltips
+           ->
+             {
+               labels;
+               node_color;
+               node_color_style;
+               node_size;
+               parent_labels;
+               selected_node_color;
+               selected_node_color_style;
+               tooltips;
+             })
+        |> Jsont.Object.mem "labels" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "nodeColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_color)
+        |> Jsont.Object.mem "nodeColorStyle" (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_color_style)
+        |> Jsont.Object.mem "nodeSize"
+             (Jsont.option Org_chart_spec_node_size.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_size)
+        |> Jsont.Object.mem "parentLabels" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_labels)
+        |> Jsont.Object.mem "selectedNodeColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_node_color)
+        |> Jsont.Object.mem "selectedNodeColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_node_color_style)
+        |> Jsont.Object.mem "tooltips" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tooltips)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?labels ?node_color ?node_color_style ?node_size ?parent_labels
       ?selected_node_color ?selected_node_color_style ?tooltips () =
@@ -2520,8 +2682,10 @@ module Pie_chart_spec_legend_position = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pie_chart_spec_legend_position" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pie_chart_spec_legend_position" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pie_chart_spec = struct
@@ -2534,26 +2698,28 @@ module Pie_chart_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pie_chart_spec"
-      (fun domain legend_position pie_hole series three_dimensional ->
-        { domain; legend_position; pie_hole; series; three_dimensional })
-    |> Jsont.Object.mem "domain" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "legendPosition"
-         (Jsont.option Pie_chart_spec_legend_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.legend_position)
-    |> Jsont.Object.mem "pieHole" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pie_hole)
-    |> Jsont.Object.mem "series" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.series)
-    |> Jsont.Object.mem "threeDimensional" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.three_dimensional)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pie_chart_spec"
+           (fun domain legend_position pie_hole series three_dimensional ->
+             { domain; legend_position; pie_hole; series; three_dimensional })
+        |> Jsont.Object.mem "domain" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "legendPosition"
+             (Jsont.option Pie_chart_spec_legend_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.legend_position)
+        |> Jsont.Object.mem "pieHole" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pie_hole)
+        |> Jsont.Object.mem "series" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.series)
+        |> Jsont.Object.mem "threeDimensional" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.three_dimensional)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?domain ?legend_position ?pie_hole ?series ?three_dimensional () =
     { domain; legend_position; pie_hole; series; three_dimensional }
@@ -2591,8 +2757,10 @@ module Scorecard_chart_spec_aggregate_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scorecard_chart_spec_aggregate_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scorecard_chart_spec_aggregate_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Baseline_value_format_comparison_type = struct
@@ -2615,8 +2783,10 @@ module Baseline_value_format_comparison_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Baseline_value_format_comparison_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Baseline_value_format_comparison_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Baseline_value_format = struct
@@ -2632,53 +2802,57 @@ module Baseline_value_format = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Baseline_value_format"
-      (fun
-        comparison_type
-        description
-        negative_color
-        negative_color_style
-        position
-        positive_color
-        positive_color_style
-        text_format
-      ->
-        {
-          comparison_type;
-          description;
-          negative_color;
-          negative_color_style;
-          position;
-          positive_color;
-          positive_color_style;
-          text_format;
-        })
-    |> Jsont.Object.mem "comparisonType"
-         (Jsont.option Baseline_value_format_comparison_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comparison_type)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "negativeColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.negative_color)
-    |> Jsont.Object.mem "negativeColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.negative_color_style)
-    |> Jsont.Object.mem "position" (Jsont.option Text_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "positiveColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.positive_color)
-    |> Jsont.Object.mem "positiveColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.positive_color_style)
-    |> Jsont.Object.mem "textFormat" (Jsont.option Text_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_format)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Baseline_value_format"
+           (fun
+             comparison_type
+             description
+             negative_color
+             negative_color_style
+             position
+             positive_color
+             positive_color_style
+             text_format
+           ->
+             {
+               comparison_type;
+               description;
+               negative_color;
+               negative_color_style;
+               position;
+               positive_color;
+               positive_color_style;
+               text_format;
+             })
+        |> Jsont.Object.mem "comparisonType"
+             (Jsont.option Baseline_value_format_comparison_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comparison_type)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "negativeColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.negative_color)
+        |> Jsont.Object.mem "negativeColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.negative_color_style)
+        |> Jsont.Object.mem "position" (Jsont.option Text_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.position)
+        |> Jsont.Object.mem "positiveColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.positive_color)
+        |> Jsont.Object.mem "positiveColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.positive_color_style)
+        |> Jsont.Object.mem "textFormat" (Jsont.option Text_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text_format)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comparison_type ?description ?negative_color ?negative_color_style
       ?position ?positive_color ?positive_color_style ?text_format () =
@@ -2698,15 +2872,17 @@ module Chart_custom_number_format_options = struct
   type t = { prefix : string option; suffix : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chart_custom_number_format_options"
-      (fun prefix suffix -> { prefix; suffix })
-    |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.mem "suffix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suffix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Chart_custom_number_format_options"
+           (fun prefix suffix -> { prefix; suffix })
+        |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.mem "suffix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suffix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?prefix ?suffix () = { prefix; suffix }
 end
@@ -2718,15 +2894,17 @@ module Key_value_format = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Key_value_format" (fun position text_format ->
-        { position; text_format })
-    |> Jsont.Object.mem "position" (Jsont.option Text_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "textFormat" (Jsont.option Text_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_format)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Key_value_format" (fun position text_format ->
+             { position; text_format })
+        |> Jsont.Object.mem "position" (Jsont.option Text_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.position)
+        |> Jsont.Object.mem "textFormat" (Jsont.option Text_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text_format)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?position ?text_format () = { position; text_format }
 end
@@ -2753,8 +2931,10 @@ module Scorecard_chart_spec_number_format_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scorecard_chart_spec_number_format_source" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scorecard_chart_spec_number_format_source"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Scorecard_chart_spec = struct
@@ -2770,56 +2950,59 @@ module Scorecard_chart_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scorecard_chart_spec"
-      (fun
-        aggregate_type
-        baseline_value_data
-        baseline_value_format
-        custom_format_options
-        key_value_data
-        key_value_format
-        number_format_source
-        scale_factor
-      ->
-        {
-          aggregate_type;
-          baseline_value_data;
-          baseline_value_format;
-          custom_format_options;
-          key_value_data;
-          key_value_format;
-          number_format_source;
-          scale_factor;
-        })
-    |> Jsont.Object.mem "aggregateType"
-         (Jsont.option Scorecard_chart_spec_aggregate_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aggregate_type)
-    |> Jsont.Object.mem "baselineValueData" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.baseline_value_data)
-    |> Jsont.Object.mem "baselineValueFormat"
-         (Jsont.option Baseline_value_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.baseline_value_format)
-    |> Jsont.Object.mem "customFormatOptions"
-         (Jsont.option Chart_custom_number_format_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_format_options)
-    |> Jsont.Object.mem "keyValueData" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_value_data)
-    |> Jsont.Object.mem "keyValueFormat" (Jsont.option Key_value_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_value_format)
-    |> Jsont.Object.mem "numberFormatSource"
-         (Jsont.option Scorecard_chart_spec_number_format_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.number_format_source)
-    |> Jsont.Object.mem "scaleFactor" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scale_factor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scorecard_chart_spec"
+           (fun
+             aggregate_type
+             baseline_value_data
+             baseline_value_format
+             custom_format_options
+             key_value_data
+             key_value_format
+             number_format_source
+             scale_factor
+           ->
+             {
+               aggregate_type;
+               baseline_value_data;
+               baseline_value_format;
+               custom_format_options;
+               key_value_data;
+               key_value_format;
+               number_format_source;
+               scale_factor;
+             })
+        |> Jsont.Object.mem "aggregateType"
+             (Jsont.option Scorecard_chart_spec_aggregate_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aggregate_type)
+        |> Jsont.Object.mem "baselineValueData" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.baseline_value_data)
+        |> Jsont.Object.mem "baselineValueFormat"
+             (Jsont.option Baseline_value_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.baseline_value_format)
+        |> Jsont.Object.mem "customFormatOptions"
+             (Jsont.option Chart_custom_number_format_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_format_options)
+        |> Jsont.Object.mem "keyValueData" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_value_data)
+        |> Jsont.Object.mem "keyValueFormat"
+             (Jsont.option Key_value_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_value_format)
+        |> Jsont.Object.mem "numberFormatSource"
+             (Jsont.option Scorecard_chart_spec_number_format_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.number_format_source)
+        |> Jsont.Object.mem "scaleFactor" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scale_factor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aggregate_type ?baseline_value_data ?baseline_value_format
       ?custom_format_options ?key_value_data ?key_value_format
@@ -2852,8 +3035,10 @@ module Sort_spec_sort_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sort_spec_sort_order" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sort_spec_sort_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Sort_spec = struct
@@ -2868,48 +3053,53 @@ module Sort_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sort_spec"
-      (fun
-        background_color
-        background_color_style
-        data_source_column_reference
-        dimension_index
-        foreground_color
-        foreground_color_style
-        sort_order
-      ->
-        {
-          background_color;
-          background_color_style;
-          data_source_column_reference;
-          dimension_index;
-          foreground_color;
-          foreground_color_style;
-          sort_order;
-        })
-    |> Jsont.Object.mem "backgroundColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.background_color)
-    |> Jsont.Object.mem "backgroundColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.background_color_style)
-    |> Jsont.Object.mem "dataSourceColumnReference"
-         (Jsont.option Data_source_column_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_column_reference)
-    |> Jsont.Object.mem "dimensionIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dimension_index)
-    |> Jsont.Object.mem "foregroundColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.foreground_color)
-    |> Jsont.Object.mem "foregroundColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.foreground_color_style)
-    |> Jsont.Object.mem "sortOrder" (Jsont.option Sort_spec_sort_order.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sort_order)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sort_spec"
+           (fun
+             background_color
+             background_color_style
+             data_source_column_reference
+             dimension_index
+             foreground_color
+             foreground_color_style
+             sort_order
+           ->
+             {
+               background_color;
+               background_color_style;
+               data_source_column_reference;
+               dimension_index;
+               foreground_color;
+               foreground_color_style;
+               sort_order;
+             })
+        |> Jsont.Object.mem "backgroundColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background_color)
+        |> Jsont.Object.mem "backgroundColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background_color_style)
+        |> Jsont.Object.mem "dataSourceColumnReference"
+             (Jsont.option Data_source_column_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_column_reference)
+        |> Jsont.Object.mem "dimensionIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dimension_index)
+        |> Jsont.Object.mem "foregroundColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.foreground_color)
+        |> Jsont.Object.mem "foregroundColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.foreground_color_style)
+        |> Jsont.Object.mem "sortOrder"
+             (Jsont.option Sort_spec_sort_order.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort_order)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?background_color ?background_color_style
       ?data_source_column_reference ?dimension_index ?foreground_color
@@ -2938,52 +3128,57 @@ module Treemap_chart_color_scale = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Treemap_chart_color_scale"
-      (fun
-        max_value_color
-        max_value_color_style
-        mid_value_color
-        mid_value_color_style
-        min_value_color
-        min_value_color_style
-        no_data_color
-        no_data_color_style
-      ->
-        {
-          max_value_color;
-          max_value_color_style;
-          mid_value_color;
-          mid_value_color_style;
-          min_value_color;
-          min_value_color_style;
-          no_data_color;
-          no_data_color_style;
-        })
-    |> Jsont.Object.mem "maxValueColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_value_color)
-    |> Jsont.Object.mem "maxValueColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_value_color_style)
-    |> Jsont.Object.mem "midValueColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mid_value_color)
-    |> Jsont.Object.mem "midValueColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mid_value_color_style)
-    |> Jsont.Object.mem "minValueColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_value_color)
-    |> Jsont.Object.mem "minValueColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_value_color_style)
-    |> Jsont.Object.mem "noDataColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.no_data_color)
-    |> Jsont.Object.mem "noDataColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.no_data_color_style)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Treemap_chart_color_scale"
+           (fun
+             max_value_color
+             max_value_color_style
+             mid_value_color
+             mid_value_color_style
+             min_value_color
+             min_value_color_style
+             no_data_color
+             no_data_color_style
+           ->
+             {
+               max_value_color;
+               max_value_color_style;
+               mid_value_color;
+               mid_value_color_style;
+               min_value_color;
+               min_value_color_style;
+               no_data_color;
+               no_data_color_style;
+             })
+        |> Jsont.Object.mem "maxValueColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_value_color)
+        |> Jsont.Object.mem "maxValueColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_value_color_style)
+        |> Jsont.Object.mem "midValueColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mid_value_color)
+        |> Jsont.Object.mem "midValueColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mid_value_color_style)
+        |> Jsont.Object.mem "minValueColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_value_color)
+        |> Jsont.Object.mem "minValueColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_value_color_style)
+        |> Jsont.Object.mem "noDataColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.no_data_color)
+        |> Jsont.Object.mem "noDataColorStyle" (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.no_data_color_style)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_value_color ?max_value_color_style ?mid_value_color
       ?mid_value_color_style ?min_value_color ?min_value_color_style
@@ -3018,78 +3213,80 @@ module Treemap_chart_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Treemap_chart_spec"
-      (fun
-        color_data
-        color_scale
-        header_color
-        header_color_style
-        hide_tooltips
-        hinted_levels
-        labels
-        levels
-        max_value
-        min_value
-        parent_labels
-        size_data
-        text_format
-      ->
-        {
-          color_data;
-          color_scale;
-          header_color;
-          header_color_style;
-          hide_tooltips;
-          hinted_levels;
-          labels;
-          levels;
-          max_value;
-          min_value;
-          parent_labels;
-          size_data;
-          text_format;
-        })
-    |> Jsont.Object.mem "colorData" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color_data)
-    |> Jsont.Object.mem "colorScale"
-         (Jsont.option Treemap_chart_color_scale.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color_scale)
-    |> Jsont.Object.mem "headerColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header_color)
-    |> Jsont.Object.mem "headerColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header_color_style)
-    |> Jsont.Object.mem "hideTooltips" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hide_tooltips)
-    |> Jsont.Object.mem "hintedLevels" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hinted_levels)
-    |> Jsont.Object.mem "labels" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "levels" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.levels)
-    |> Jsont.Object.mem "maxValue" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_value)
-    |> Jsont.Object.mem "minValue" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_value)
-    |> Jsont.Object.mem "parentLabels" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_labels)
-    |> Jsont.Object.mem "sizeData" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.size_data)
-    |> Jsont.Object.mem "textFormat" (Jsont.option Text_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_format)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Treemap_chart_spec"
+           (fun
+             color_data
+             color_scale
+             header_color
+             header_color_style
+             hide_tooltips
+             hinted_levels
+             labels
+             levels
+             max_value
+             min_value
+             parent_labels
+             size_data
+             text_format
+           ->
+             {
+               color_data;
+               color_scale;
+               header_color;
+               header_color_style;
+               hide_tooltips;
+               hinted_levels;
+               labels;
+               levels;
+               max_value;
+               min_value;
+               parent_labels;
+               size_data;
+               text_format;
+             })
+        |> Jsont.Object.mem "colorData" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color_data)
+        |> Jsont.Object.mem "colorScale"
+             (Jsont.option Treemap_chart_color_scale.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color_scale)
+        |> Jsont.Object.mem "headerColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header_color)
+        |> Jsont.Object.mem "headerColorStyle" (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header_color_style)
+        |> Jsont.Object.mem "hideTooltips" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hide_tooltips)
+        |> Jsont.Object.mem "hintedLevels" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hinted_levels)
+        |> Jsont.Object.mem "labels" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "levels" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.levels)
+        |> Jsont.Object.mem "maxValue" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_value)
+        |> Jsont.Object.mem "minValue" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_value)
+        |> Jsont.Object.mem "parentLabels" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_labels)
+        |> Jsont.Object.mem "sizeData" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.size_data)
+        |> Jsont.Object.mem "textFormat" (Jsont.option Text_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text_format)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?color_data ?color_scale ?header_color ?header_color_style
       ?hide_tooltips ?hinted_levels ?labels ?levels ?max_value ?min_value
@@ -3115,15 +3312,17 @@ module Waterfall_chart_domain = struct
   type t = { data : Chart_data.t option; reversed : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Waterfall_chart_domain" (fun data reversed ->
-        { data; reversed })
-    |> Jsont.Object.mem "data" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "reversed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reversed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Waterfall_chart_domain" (fun data reversed ->
+             { data; reversed })
+        |> Jsont.Object.mem "data" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "reversed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reversed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data ?reversed () = { data; reversed }
 end
@@ -3136,19 +3335,21 @@ module Waterfall_chart_custom_subtotal = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Waterfall_chart_custom_subtotal"
-      (fun data_is_subtotal label subtotal_index ->
-        { data_is_subtotal; label; subtotal_index })
-    |> Jsont.Object.mem "dataIsSubtotal" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_is_subtotal)
-    |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "subtotalIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subtotal_index)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Waterfall_chart_custom_subtotal"
+           (fun data_is_subtotal label subtotal_index ->
+             { data_is_subtotal; label; subtotal_index })
+        |> Jsont.Object.mem "dataIsSubtotal" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_is_subtotal)
+        |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "subtotalIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subtotal_index)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_is_subtotal ?label ?subtotal_index () =
     { data_is_subtotal; label; subtotal_index }
@@ -3162,18 +3363,20 @@ module Waterfall_chart_column_style = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Waterfall_chart_column_style"
-      (fun color color_style label -> { color; color_style; label })
-    |> Jsont.Object.mem "color" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "colorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color_style)
-    |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Waterfall_chart_column_style"
+           (fun color color_style label -> { color; color_style; label })
+        |> Jsont.Object.mem "color" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.mem "colorStyle" (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color_style)
+        |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?color ?color_style ?label () = { color; color_style; label }
 end
@@ -3190,51 +3393,53 @@ module Waterfall_chart_series = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Waterfall_chart_series"
-      (fun
-        custom_subtotals
-        data
-        data_label
-        hide_trailing_subtotal
-        negative_columns_style
-        positive_columns_style
-        subtotal_columns_style
-      ->
-        {
-          custom_subtotals;
-          data;
-          data_label;
-          hide_trailing_subtotal;
-          negative_columns_style;
-          positive_columns_style;
-          subtotal_columns_style;
-        })
-    |> Jsont.Object.mem "customSubtotals"
-         (Jsont.option (Jsont.list Waterfall_chart_custom_subtotal.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_subtotals)
-    |> Jsont.Object.mem "data" (Jsont.option Chart_data.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "dataLabel" (Jsont.option Data_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_label)
-    |> Jsont.Object.mem "hideTrailingSubtotal" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hide_trailing_subtotal)
-    |> Jsont.Object.mem "negativeColumnsStyle"
-         (Jsont.option Waterfall_chart_column_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.negative_columns_style)
-    |> Jsont.Object.mem "positiveColumnsStyle"
-         (Jsont.option Waterfall_chart_column_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.positive_columns_style)
-    |> Jsont.Object.mem "subtotalColumnsStyle"
-         (Jsont.option Waterfall_chart_column_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subtotal_columns_style)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Waterfall_chart_series"
+           (fun
+             custom_subtotals
+             data
+             data_label
+             hide_trailing_subtotal
+             negative_columns_style
+             positive_columns_style
+             subtotal_columns_style
+           ->
+             {
+               custom_subtotals;
+               data;
+               data_label;
+               hide_trailing_subtotal;
+               negative_columns_style;
+               positive_columns_style;
+               subtotal_columns_style;
+             })
+        |> Jsont.Object.mem "customSubtotals"
+             (Jsont.option (Jsont.list Waterfall_chart_custom_subtotal.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_subtotals)
+        |> Jsont.Object.mem "data" (Jsont.option Chart_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "dataLabel" (Jsont.option Data_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_label)
+        |> Jsont.Object.mem "hideTrailingSubtotal" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hide_trailing_subtotal)
+        |> Jsont.Object.mem "negativeColumnsStyle"
+             (Jsont.option Waterfall_chart_column_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.negative_columns_style)
+        |> Jsont.Object.mem "positiveColumnsStyle"
+             (Jsont.option Waterfall_chart_column_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.positive_columns_style)
+        |> Jsont.Object.mem "subtotalColumnsStyle"
+             (Jsont.option Waterfall_chart_column_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subtotal_columns_style)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?custom_subtotals ?data ?data_label ?hide_trailing_subtotal
       ?negative_columns_style ?positive_columns_style ?subtotal_columns_style ()
@@ -3270,8 +3475,10 @@ module Waterfall_chart_spec_stacked_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Waterfall_chart_spec_stacked_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Waterfall_chart_spec_stacked_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Waterfall_chart_spec = struct
@@ -3286,49 +3493,51 @@ module Waterfall_chart_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Waterfall_chart_spec"
-      (fun
-        connector_line_style
-        domain
-        first_value_is_total
-        hide_connector_lines
-        series
-        stacked_type
-        total_data_label
-      ->
-        {
-          connector_line_style;
-          domain;
-          first_value_is_total;
-          hide_connector_lines;
-          series;
-          stacked_type;
-          total_data_label;
-        })
-    |> Jsont.Object.mem "connectorLineStyle" (Jsont.option Line_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connector_line_style)
-    |> Jsont.Object.mem "domain" (Jsont.option Waterfall_chart_domain.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "firstValueIsTotal" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_value_is_total)
-    |> Jsont.Object.mem "hideConnectorLines" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hide_connector_lines)
-    |> Jsont.Object.mem "series"
-         (Jsont.option (Jsont.list Waterfall_chart_series.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.series)
-    |> Jsont.Object.mem "stackedType"
-         (Jsont.option Waterfall_chart_spec_stacked_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stacked_type)
-    |> Jsont.Object.mem "totalDataLabel" (Jsont.option Data_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_data_label)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Waterfall_chart_spec"
+           (fun
+             connector_line_style
+             domain
+             first_value_is_total
+             hide_connector_lines
+             series
+             stacked_type
+             total_data_label
+           ->
+             {
+               connector_line_style;
+               domain;
+               first_value_is_total;
+               hide_connector_lines;
+               series;
+               stacked_type;
+               total_data_label;
+             })
+        |> Jsont.Object.mem "connectorLineStyle" (Jsont.option Line_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connector_line_style)
+        |> Jsont.Object.mem "domain" (Jsont.option Waterfall_chart_domain.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "firstValueIsTotal" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_value_is_total)
+        |> Jsont.Object.mem "hideConnectorLines" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hide_connector_lines)
+        |> Jsont.Object.mem "series"
+             (Jsont.option (Jsont.list Waterfall_chart_series.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.series)
+        |> Jsont.Object.mem "stackedType"
+             (Jsont.option Waterfall_chart_spec_stacked_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stacked_type)
+        |> Jsont.Object.mem "totalDataLabel" (Jsont.option Data_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_data_label)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?connector_line_style ?domain ?first_value_is_total
       ?hide_connector_lines ?series ?stacked_type ?total_data_label () =
@@ -3372,141 +3581,147 @@ module Chart_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chart_spec"
-      (fun
-        alt_text
-        background_color
-        background_color_style
-        basic_chart
-        bubble_chart
-        candlestick_chart
-        data_source_chart_properties
-        filter_specs
-        font_name
-        hidden_dimension_strategy
-        histogram_chart
-        maximized
-        org_chart
-        pie_chart
-        scorecard_chart
-        sort_specs
-        subtitle
-        subtitle_text_format
-        subtitle_text_position
-        title
-        title_text_format
-        title_text_position
-        treemap_chart
-        waterfall_chart
-      ->
-        {
-          alt_text;
-          background_color;
-          background_color_style;
-          basic_chart;
-          bubble_chart;
-          candlestick_chart;
-          data_source_chart_properties;
-          filter_specs;
-          font_name;
-          hidden_dimension_strategy;
-          histogram_chart;
-          maximized;
-          org_chart;
-          pie_chart;
-          scorecard_chart;
-          sort_specs;
-          subtitle;
-          subtitle_text_format;
-          subtitle_text_position;
-          title;
-          title_text_format;
-          title_text_position;
-          treemap_chart;
-          waterfall_chart;
-        })
-    |> Jsont.Object.mem "altText" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alt_text)
-    |> Jsont.Object.mem "backgroundColor" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.background_color)
-    |> Jsont.Object.mem "backgroundColorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.background_color_style)
-    |> Jsont.Object.mem "basicChart" (Jsont.option Basic_chart_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.basic_chart)
-    |> Jsont.Object.mem "bubbleChart" (Jsont.option Bubble_chart_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bubble_chart)
-    |> Jsont.Object.mem "candlestickChart"
-         (Jsont.option Candlestick_chart_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.candlestick_chart)
-    |> Jsont.Object.mem "dataSourceChartProperties"
-         (Jsont.option Data_source_chart_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_chart_properties)
-    |> Jsont.Object.mem "filterSpecs"
-         (Jsont.option (Jsont.list Filter_spec.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_specs)
-    |> Jsont.Object.mem "fontName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.font_name)
-    |> Jsont.Object.mem "hiddenDimensionStrategy"
-         (Jsont.option Chart_spec_hidden_dimension_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hidden_dimension_strategy)
-    |> Jsont.Object.mem "histogramChart"
-         (Jsont.option Histogram_chart_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.histogram_chart)
-    |> Jsont.Object.mem "maximized" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maximized)
-    |> Jsont.Object.mem "orgChart" (Jsont.option Org_chart_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.org_chart)
-    |> Jsont.Object.mem "pieChart" (Jsont.option Pie_chart_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pie_chart)
-    |> Jsont.Object.mem "scorecardChart"
-         (Jsont.option Scorecard_chart_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scorecard_chart)
-    |> Jsont.Object.mem "sortSpecs"
-         (Jsont.option (Jsont.list Sort_spec.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sort_specs)
-    |> Jsont.Object.mem "subtitle" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subtitle)
-    |> Jsont.Object.mem "subtitleTextFormat" (Jsont.option Text_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subtitle_text_format)
-    |> Jsont.Object.mem "subtitleTextPosition"
-         (Jsont.option Text_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subtitle_text_position)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "titleTextFormat" (Jsont.option Text_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title_text_format)
-    |> Jsont.Object.mem "titleTextPosition" (Jsont.option Text_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title_text_position)
-    |> Jsont.Object.mem "treemapChart" (Jsont.option Treemap_chart_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.treemap_chart)
-    |> Jsont.Object.mem "waterfallChart"
-         (Jsont.option Waterfall_chart_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.waterfall_chart)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Chart_spec"
+           (fun
+             alt_text
+             background_color
+             background_color_style
+             basic_chart
+             bubble_chart
+             candlestick_chart
+             data_source_chart_properties
+             filter_specs
+             font_name
+             hidden_dimension_strategy
+             histogram_chart
+             maximized
+             org_chart
+             pie_chart
+             scorecard_chart
+             sort_specs
+             subtitle
+             subtitle_text_format
+             subtitle_text_position
+             title
+             title_text_format
+             title_text_position
+             treemap_chart
+             waterfall_chart
+           ->
+             {
+               alt_text;
+               background_color;
+               background_color_style;
+               basic_chart;
+               bubble_chart;
+               candlestick_chart;
+               data_source_chart_properties;
+               filter_specs;
+               font_name;
+               hidden_dimension_strategy;
+               histogram_chart;
+               maximized;
+               org_chart;
+               pie_chart;
+               scorecard_chart;
+               sort_specs;
+               subtitle;
+               subtitle_text_format;
+               subtitle_text_position;
+               title;
+               title_text_format;
+               title_text_position;
+               treemap_chart;
+               waterfall_chart;
+             })
+        |> Jsont.Object.mem "altText" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alt_text)
+        |> Jsont.Object.mem "backgroundColor" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background_color)
+        |> Jsont.Object.mem "backgroundColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background_color_style)
+        |> Jsont.Object.mem "basicChart" (Jsont.option Basic_chart_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.basic_chart)
+        |> Jsont.Object.mem "bubbleChart" (Jsont.option Bubble_chart_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bubble_chart)
+        |> Jsont.Object.mem "candlestickChart"
+             (Jsont.option Candlestick_chart_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.candlestick_chart)
+        |> Jsont.Object.mem "dataSourceChartProperties"
+             (Jsont.option Data_source_chart_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_chart_properties)
+        |> Jsont.Object.mem "filterSpecs"
+             (Jsont.option (Jsont.list Filter_spec.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_specs)
+        |> Jsont.Object.mem "fontName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.font_name)
+        |> Jsont.Object.mem "hiddenDimensionStrategy"
+             (Jsont.option Chart_spec_hidden_dimension_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hidden_dimension_strategy)
+        |> Jsont.Object.mem "histogramChart"
+             (Jsont.option Histogram_chart_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.histogram_chart)
+        |> Jsont.Object.mem "maximized" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maximized)
+        |> Jsont.Object.mem "orgChart" (Jsont.option Org_chart_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.org_chart)
+        |> Jsont.Object.mem "pieChart" (Jsont.option Pie_chart_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pie_chart)
+        |> Jsont.Object.mem "scorecardChart"
+             (Jsont.option Scorecard_chart_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scorecard_chart)
+        |> Jsont.Object.mem "sortSpecs"
+             (Jsont.option (Jsont.list Sort_spec.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort_specs)
+        |> Jsont.Object.mem "subtitle" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subtitle)
+        |> Jsont.Object.mem "subtitleTextFormat"
+             (Jsont.option Text_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subtitle_text_format)
+        |> Jsont.Object.mem "subtitleTextPosition"
+             (Jsont.option Text_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subtitle_text_position)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "titleTextFormat" (Jsont.option Text_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title_text_format)
+        |> Jsont.Object.mem "titleTextPosition"
+             (Jsont.option Text_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title_text_position)
+        |> Jsont.Object.mem "treemapChart"
+             (Jsont.option Treemap_chart_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.treemap_chart)
+        |> Jsont.Object.mem "waterfallChart"
+             (Jsont.option Waterfall_chart_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.waterfall_chart)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?alt_text ?background_color ?background_color_style ?basic_chart
       ?bubble_chart ?candlestick_chart ?data_source_chart_properties
@@ -3551,22 +3766,25 @@ module Embedded_chart = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Embedded_chart"
-      (fun border chart_id position spec ->
-        { border; chart_id; position; spec })
-    |> Jsont.Object.mem "border" (Jsont.option Embedded_object_border.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.border)
-    |> Jsont.Object.mem "chartId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chart_id)
-    |> Jsont.Object.mem "position" (Jsont.option Embedded_object_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "spec" (Jsont.option Chart_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spec)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Embedded_chart"
+           (fun border chart_id position spec ->
+             { border; chart_id; position; spec })
+        |> Jsont.Object.mem "border" (Jsont.option Embedded_object_border.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.border)
+        |> Jsont.Object.mem "chartId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chart_id)
+        |> Jsont.Object.mem "position"
+             (Jsont.option Embedded_object_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.position)
+        |> Jsont.Object.mem "spec" (Jsont.option Chart_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spec)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?border ?chart_id ?position ?spec () =
     { border; chart_id; position; spec }
@@ -3576,11 +3794,13 @@ module Add_chart_request = struct
   type t = { chart : Embedded_chart.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_chart_request" (fun chart -> { chart })
-    |> Jsont.Object.mem "chart" (Jsont.option Embedded_chart.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chart)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_chart_request" (fun chart -> { chart })
+        |> Jsont.Object.mem "chart" (Jsont.option Embedded_chart.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chart)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?chart () = { chart }
 end
@@ -3589,11 +3809,13 @@ module Add_chart_response = struct
   type t = { chart : Embedded_chart.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_chart_response" (fun chart -> { chart })
-    |> Jsont.Object.mem "chart" (Jsont.option Embedded_chart.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chart)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_chart_response" (fun chart -> { chart })
+        |> Jsont.Object.mem "chart" (Jsont.option Embedded_chart.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chart)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?chart () = { chart }
 end
@@ -3607,21 +3829,24 @@ module Post_author = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Post_author" (fun anonymous display_name me user ->
-        { anonymous; display_name; me; user })
-    |> Jsont.Object.mem "anonymous" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.anonymous)
-    |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "me" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.me)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Post_author"
+           (fun anonymous display_name me user ->
+             { anonymous; display_name; me; user })
+        |> Jsont.Object.mem "anonymous" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.anonymous)
+        |> Jsont.Object.mem "displayName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "me" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.me)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?anonymous ?display_name ?me ?user () =
     { anonymous; display_name; me; user }
@@ -3650,8 +3875,10 @@ module Post_comment_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Post_comment_action" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Post_comment_action" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Post = struct
@@ -3670,69 +3897,72 @@ module Post = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Post"
-      (fun
-        assignee_email
-        author
-        comment_action
-        content
-        content_html
-        create_time
-        deleted
-        from_copied_spreadsheet
-        from_imported_spreadsheet
-        post_id
-        update_time
-      ->
-        {
-          assignee_email;
-          author;
-          comment_action;
-          content;
-          content_html;
-          create_time;
-          deleted;
-          from_copied_spreadsheet;
-          from_imported_spreadsheet;
-          post_id;
-          update_time;
-        })
-    |> Jsont.Object.mem "assigneeEmail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignee_email)
-    |> Jsont.Object.mem "author" (Jsont.option Post_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.author)
-    |> Jsont.Object.mem "commentAction" (Jsont.option Post_comment_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment_action)
-    |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "contentHtml" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_html)
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "fromCopiedSpreadsheet" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.from_copied_spreadsheet)
-    |> Jsont.Object.mem "fromImportedSpreadsheet" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.from_imported_spreadsheet)
-    |> Jsont.Object.mem "postId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.post_id)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Post"
+           (fun
+             assignee_email
+             author
+             comment_action
+             content
+             content_html
+             create_time
+             deleted
+             from_copied_spreadsheet
+             from_imported_spreadsheet
+             post_id
+             update_time
+           ->
+             {
+               assignee_email;
+               author;
+               comment_action;
+               content;
+               content_html;
+               create_time;
+               deleted;
+               from_copied_spreadsheet;
+               from_imported_spreadsheet;
+               post_id;
+               update_time;
+             })
+        |> Jsont.Object.mem "assigneeEmail" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignee_email)
+        |> Jsont.Object.mem "author" (Jsont.option Post_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.author)
+        |> Jsont.Object.mem "commentAction"
+             (Jsont.option Post_comment_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment_action)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "contentHtml" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_html)
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "fromCopiedSpreadsheet" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.from_copied_spreadsheet)
+        |> Jsont.Object.mem "fromImportedSpreadsheet" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.from_imported_spreadsheet)
+        |> Jsont.Object.mem "postId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.post_id)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?assignee_email ?author ?comment_action ?content ?content_html
       ?create_time ?deleted ?from_copied_spreadsheet ?from_imported_spreadsheet
@@ -3756,15 +3986,17 @@ module Add_comment_reply_request = struct
   type t = { comment_id : string option; post : Post.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_comment_reply_request" (fun comment_id post ->
-        { comment_id; post })
-    |> Jsont.Object.mem "commentId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment_id)
-    |> Jsont.Object.mem "post" (Jsont.option Post.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.post)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_comment_reply_request"
+           (fun comment_id post -> { comment_id; post })
+        |> Jsont.Object.mem "commentId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment_id)
+        |> Jsont.Object.mem "post" (Jsont.option Post.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.post)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment_id ?post () = { comment_id; post }
 end
@@ -3773,11 +4005,14 @@ module Add_comment_reply_response = struct
   type t = { post : Post.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_comment_reply_response" (fun post -> { post })
-    |> Jsont.Object.mem "post" (Jsont.option Post.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.post)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_comment_reply_response" (fun post ->
+             { post })
+        |> Jsont.Object.mem "post" (Jsont.option Post.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.post)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?post () = { post }
 end
@@ -3817,7 +4052,10 @@ module Border_style = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Border_style" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Border_style" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Border = struct
@@ -3829,21 +4067,23 @@ module Border = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Border" (fun color color_style style width ->
-        { color; color_style; style; width })
-    |> Jsont.Object.mem "color" (Jsont.option Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "colorStyle" (Jsont.option Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color_style)
-    |> Jsont.Object.mem "style" (Jsont.option Border_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.style)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Border" (fun color color_style style width ->
+             { color; color_style; style; width })
+        |> Jsont.Object.mem "color" (Jsont.option Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.mem "colorStyle" (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color_style)
+        |> Jsont.Object.mem "style" (Jsont.option Border_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.style)
+        |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?color ?color_style ?style ?width () =
     { color; color_style; style; width }
@@ -3858,21 +4098,23 @@ module Borders = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Borders" (fun bottom left right top ->
-        { bottom; left; right; top })
-    |> Jsont.Object.mem "bottom" (Jsont.option Border.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bottom)
-    |> Jsont.Object.mem "left" (Jsont.option Border.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left)
-    |> Jsont.Object.mem "right" (Jsont.option Border.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.right)
-    |> Jsont.Object.mem "top" (Jsont.option Border.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.top)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Borders" (fun bottom left right top ->
+             { bottom; left; right; top })
+        |> Jsont.Object.mem "bottom" (Jsont.option Border.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bottom)
+        |> Jsont.Object.mem "left" (Jsont.option Border.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left)
+        |> Jsont.Object.mem "right" (Jsont.option Border.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.right)
+        |> Jsont.Object.mem "top" (Jsont.option Border.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.top)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bottom ?left ?right ?top () = { bottom; left; right; top }
 end
@@ -3900,8 +4142,10 @@ module Cell_format_horizontal_alignment = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cell_format_horizontal_alignment" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cell_format_horizontal_alignment" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Cell_format_hyperlink_display_type = struct
@@ -3924,6 +4168,8 @@ module Cell_format_hyperlink_display_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cell_format_hyperlink_display_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cell_format_hyperlink_display_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end

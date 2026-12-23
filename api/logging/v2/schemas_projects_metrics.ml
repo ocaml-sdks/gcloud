@@ -6,13 +6,15 @@ module Explicit = struct
   type t = { bounds : float list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Explicit" (fun bounds -> { bounds })
-    |> Jsont.Object.mem "bounds"
-         (Gcloud_runtime.lenient [] (Jsont.list Gcloud_runtime.double))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.bounds)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Explicit" (fun bounds -> { bounds })
+        |> Jsont.Object.mem "bounds"
+             (Gcloud_runtime.lenient [] (Jsont.list Gcloud_runtime.double))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.bounds)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(bounds = []) () = { bounds }
 end
@@ -21,25 +23,27 @@ module Exponential = struct
   type t = { growth_factor : float; num_finite_buckets : int; scale : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Exponential"
-      (fun growth_factor num_finite_buckets scale ->
-        { growth_factor; num_finite_buckets; scale })
-    |> Jsont.Object.mem "growthFactor"
-         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-         ~dec_absent:0.
-         ~enc_omit:(fun v -> v = 0.)
-         ~enc:(fun (r : t) -> r.growth_factor)
-    |> Jsont.Object.mem "numFiniteBuckets"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.num_finite_buckets)
-    |> Jsont.Object.mem "scale"
-         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-         ~dec_absent:0.
-         ~enc_omit:(fun v -> v = 0.)
-         ~enc:(fun (r : t) -> r.scale)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Exponential"
+           (fun growth_factor num_finite_buckets scale ->
+             { growth_factor; num_finite_buckets; scale })
+        |> Jsont.Object.mem "growthFactor"
+             (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
+             ~dec_absent:0.
+             ~enc_omit:(fun v -> v = 0.)
+             ~enc:(fun (r : t) -> r.growth_factor)
+        |> Jsont.Object.mem "numFiniteBuckets"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.num_finite_buckets)
+        |> Jsont.Object.mem "scale"
+             (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
+             ~dec_absent:0.
+             ~enc_omit:(fun v -> v = 0.)
+             ~enc:(fun (r : t) -> r.scale)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(growth_factor = 0.) ?(num_finite_buckets = 0) ?(scale = 0.) () =
     { growth_factor; num_finite_buckets; scale }
@@ -49,24 +53,26 @@ module Linear = struct
   type t = { num_finite_buckets : int; offset : float; width : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Linear" (fun num_finite_buckets offset width ->
-        { num_finite_buckets; offset; width })
-    |> Jsont.Object.mem "numFiniteBuckets"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.num_finite_buckets)
-    |> Jsont.Object.mem "offset"
-         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-         ~dec_absent:0.
-         ~enc_omit:(fun v -> v = 0.)
-         ~enc:(fun (r : t) -> r.offset)
-    |> Jsont.Object.mem "width"
-         (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
-         ~dec_absent:0.
-         ~enc_omit:(fun v -> v = 0.)
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Linear" (fun num_finite_buckets offset width ->
+             { num_finite_buckets; offset; width })
+        |> Jsont.Object.mem "numFiniteBuckets"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.num_finite_buckets)
+        |> Jsont.Object.mem "offset"
+             (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
+             ~dec_absent:0.
+             ~enc_omit:(fun v -> v = 0.)
+             ~enc:(fun (r : t) -> r.offset)
+        |> Jsont.Object.mem "width"
+             (Gcloud_runtime.lenient 0. Gcloud_runtime.double)
+             ~dec_absent:0.
+             ~enc_omit:(fun v -> v = 0.)
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(num_finite_buckets = 0) ?(offset = 0.) ?(width = 0.) () =
     { num_finite_buckets; offset; width }
@@ -81,38 +87,46 @@ module Bucket_options = struct
     | Linear_buckets of Linear.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_options"
-      (fun explicit_buckets exponential_buckets linear_buckets ->
-        {
-          options =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Explicit_buckets v) explicit_buckets;
-                Stdlib.Option.map
-                  (fun v -> Exponential_buckets v)
-                  exponential_buckets;
-                Stdlib.Option.map (fun v -> Linear_buckets v) linear_buckets;
-              ];
-        })
-    |> Jsont.Object.mem "explicitBuckets" (Jsont.option Explicit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.options with
-           | Stdlib.Option.Some (Explicit_buckets v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "exponentialBuckets" (Jsont.option Exponential.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.options with
-           | Stdlib.Option.Some (Exponential_buckets v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "linearBuckets" (Jsont.option Linear.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.options with
-           | Stdlib.Option.Some (Linear_buckets v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_options"
+           (fun explicit_buckets exponential_buckets linear_buckets ->
+             {
+               options =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map
+                       (fun v -> Explicit_buckets v)
+                       explicit_buckets;
+                     Stdlib.Option.map
+                       (fun v -> Exponential_buckets v)
+                       exponential_buckets;
+                     Stdlib.Option.map
+                       (fun v -> Linear_buckets v)
+                       linear_buckets;
+                   ];
+             })
+        |> Jsont.Object.mem "explicitBuckets" (Jsont.option Explicit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.options with
+               | Stdlib.Option.Some (Explicit_buckets v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "exponentialBuckets"
+             (Jsont.option Exponential.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.options with
+               | Stdlib.Option.Some (Exponential_buckets v) ->
+                   Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "linearBuckets" (Jsont.option Linear.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.options with
+               | Stdlib.Option.Some (Linear_buckets v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?options () = { options }
 end
@@ -152,8 +166,10 @@ module Metric_descriptor_launch_stage = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Metric_descriptor_launch_stage" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Metric_descriptor_launch_stage" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Metric_descriptor_metadata_launch_stage = struct
@@ -191,8 +207,10 @@ module Metric_descriptor_metadata_launch_stage = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Metric_descriptor_metadata_launch_stage" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Metric_descriptor_metadata_launch_stage"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Metric_descriptor_metadata_time_series_resource_hierarchy_level_item =
@@ -221,10 +239,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Metric_descriptor_metadata_time_series_resource_hierarchy_level_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Metric_descriptor_metadata_time_series_resource_hierarchy_level_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Metric_descriptor_metadata = struct
@@ -238,45 +258,49 @@ module Metric_descriptor_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Metric_descriptor_metadata"
-      (fun
-        ingest_delay
-        launch_stage
-        sample_period
-        time_series_resource_hierarchy_level
-      ->
-        {
-          ingest_delay;
-          launch_stage;
-          sample_period;
-          time_series_resource_hierarchy_level;
-        })
-    |> Jsont.Object.mem "ingestDelay"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ingest_delay)
-    |> Jsont.Object.mem "launchStage"
-         (Gcloud_runtime.lenient
-            Metric_descriptor_metadata_launch_stage.LAUNCH_STAGE_UNSPECIFIED
-            Metric_descriptor_metadata_launch_stage.jsont)
-         ~dec_absent:
-           Metric_descriptor_metadata_launch_stage.LAUNCH_STAGE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Metric_descriptor_metadata_launch_stage.LAUNCH_STAGE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.launch_stage)
-    |> Jsont.Object.mem "samplePeriod"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sample_period)
-    |> Jsont.Object.mem "timeSeriesResourceHierarchyLevel"
-         (Gcloud_runtime.lenient []
-            (Jsont.list
-               Metric_descriptor_metadata_time_series_resource_hierarchy_level_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.time_series_resource_hierarchy_level)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Metric_descriptor_metadata"
+           (fun
+             ingest_delay
+             launch_stage
+             sample_period
+             time_series_resource_hierarchy_level
+           ->
+             {
+               ingest_delay;
+               launch_stage;
+               sample_period;
+               time_series_resource_hierarchy_level;
+             })
+        |> Jsont.Object.mem "ingestDelay"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ingest_delay)
+        |> Jsont.Object.mem "launchStage"
+             (Gcloud_runtime.lenient
+                Metric_descriptor_metadata_launch_stage.LAUNCH_STAGE_UNSPECIFIED
+                Metric_descriptor_metadata_launch_stage.jsont)
+             ~dec_absent:
+               Metric_descriptor_metadata_launch_stage.LAUNCH_STAGE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v
+               = Metric_descriptor_metadata_launch_stage
+                 .LAUNCH_STAGE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.launch_stage)
+        |> Jsont.Object.mem "samplePeriod"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sample_period)
+        |> Jsont.Object.mem "timeSeriesResourceHierarchyLevel"
+             (Gcloud_runtime.lenient []
+                (Jsont.list
+                   Metric_descriptor_metadata_time_series_resource_hierarchy_level_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.time_series_resource_hierarchy_level)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ingest_delay
       ?(launch_stage =
@@ -313,8 +337,10 @@ module Metric_descriptor_metric_kind = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Metric_descriptor_metric_kind" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Metric_descriptor_metric_kind" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Metric_descriptor_value_type = struct
@@ -349,8 +375,10 @@ module Metric_descriptor_value_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Metric_descriptor_value_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Metric_descriptor_value_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Metric_descriptor = struct
@@ -369,98 +397,100 @@ module Metric_descriptor = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Metric_descriptor"
-      (fun
-        description
-        display_name
-        labels
-        launch_stage
-        metadata
-        metric_kind
-        monitored_resource_types
-        name
-        type_
-        unit
-        value_type
-      ->
-        {
-          description;
-          display_name;
-          labels;
-          launch_stage;
-          metadata;
-          metric_kind;
-          monitored_resource_types;
-          name;
-          type_;
-          unit;
-          value_type;
-        })
-    |> Jsont.Object.mem "description"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "displayName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "labels"
-         (Gcloud_runtime.lenient []
-            (Jsont.list Schemas_118973f3.Label_descriptor.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "launchStage"
-         (Gcloud_runtime.lenient
-            Metric_descriptor_launch_stage.LAUNCH_STAGE_UNSPECIFIED
-            Metric_descriptor_launch_stage.jsont)
-         ~dec_absent:Metric_descriptor_launch_stage.LAUNCH_STAGE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Metric_descriptor_launch_stage.LAUNCH_STAGE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.launch_stage)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option Metric_descriptor_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "metricKind"
-         (Gcloud_runtime.lenient
-            Metric_descriptor_metric_kind.METRIC_KIND_UNSPECIFIED
-            Metric_descriptor_metric_kind.jsont)
-         ~dec_absent:Metric_descriptor_metric_kind.METRIC_KIND_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Metric_descriptor_metric_kind.METRIC_KIND_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.metric_kind)
-    |> Jsont.Object.mem "monitoredResourceTypes"
-         (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.monitored_resource_types)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "unit"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.unit)
-    |> Jsont.Object.mem "valueType"
-         (Gcloud_runtime.lenient
-            Metric_descriptor_value_type.VALUE_TYPE_UNSPECIFIED
-            Metric_descriptor_value_type.jsont)
-         ~dec_absent:Metric_descriptor_value_type.VALUE_TYPE_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Metric_descriptor_value_type.VALUE_TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.value_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Metric_descriptor"
+           (fun
+             description
+             display_name
+             labels
+             launch_stage
+             metadata
+             metric_kind
+             monitored_resource_types
+             name
+             type_
+             unit
+             value_type
+           ->
+             {
+               description;
+               display_name;
+               labels;
+               launch_stage;
+               metadata;
+               metric_kind;
+               monitored_resource_types;
+               name;
+               type_;
+               unit;
+               value_type;
+             })
+        |> Jsont.Object.mem "description"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "displayName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "labels"
+             (Gcloud_runtime.lenient []
+                (Jsont.list Schemas_118973f3.Label_descriptor.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "launchStage"
+             (Gcloud_runtime.lenient
+                Metric_descriptor_launch_stage.LAUNCH_STAGE_UNSPECIFIED
+                Metric_descriptor_launch_stage.jsont)
+             ~dec_absent:Metric_descriptor_launch_stage.LAUNCH_STAGE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Metric_descriptor_launch_stage.LAUNCH_STAGE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.launch_stage)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option Metric_descriptor_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "metricKind"
+             (Gcloud_runtime.lenient
+                Metric_descriptor_metric_kind.METRIC_KIND_UNSPECIFIED
+                Metric_descriptor_metric_kind.jsont)
+             ~dec_absent:Metric_descriptor_metric_kind.METRIC_KIND_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Metric_descriptor_metric_kind.METRIC_KIND_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.metric_kind)
+        |> Jsont.Object.mem "monitoredResourceTypes"
+             (Gcloud_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.monitored_resource_types)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "unit"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.unit)
+        |> Jsont.Object.mem "valueType"
+             (Gcloud_runtime.lenient
+                Metric_descriptor_value_type.VALUE_TYPE_UNSPECIFIED
+                Metric_descriptor_value_type.jsont)
+             ~dec_absent:Metric_descriptor_value_type.VALUE_TYPE_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Metric_descriptor_value_type.VALUE_TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.value_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(description = "") ?(display_name = "") ?(labels = [])
       ?(launch_stage = Metric_descriptor_launch_stage.LAUNCH_STAGE_UNSPECIFIED)
@@ -490,8 +520,10 @@ module Log_metric_version = struct
   let to_string = function V2 -> "V2" | V1 -> "V1" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Log_metric_version" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Log_metric_version" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Log_metric = struct
@@ -512,97 +544,100 @@ module Log_metric = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Log_metric"
-      (fun
-        bucket_name
-        bucket_options
-        create_time
-        description
-        disabled
-        filter
-        label_extractors
-        metric_descriptor
-        name
-        resource_name
-        update_time
-        value_extractor
-        version
-      ->
-        {
-          bucket_name;
-          bucket_options;
-          create_time;
-          description;
-          disabled;
-          filter;
-          label_extractors;
-          metric_descriptor;
-          name;
-          resource_name;
-          update_time;
-          value_extractor;
-          version;
-        })
-    |> Jsont.Object.mem "bucketName"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.bucket_name)
-    |> Jsont.Object.mem "bucketOptions" (Jsont.option Bucket_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket_options)
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "description"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disabled"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "filter"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "labelExtractors"
-         (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Gcloud_runtime.String_map.empty
-         ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
-         ~enc:(fun (r : t) -> r.label_extractors)
-    |> Jsont.Object.mem "metricDescriptor"
-         (Jsont.option Metric_descriptor.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metric_descriptor)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "resourceName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_name)
-    |> Jsont.Object.mem "updateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.mem "valueExtractor"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.value_extractor)
-    |> Jsont.Object.mem "version"
-         (Gcloud_runtime.lenient Log_metric_version.V2 Log_metric_version.jsont)
-         ~dec_absent:Log_metric_version.V2
-         ~enc_omit:(fun v -> v = Log_metric_version.V2)
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Log_metric"
+           (fun
+             bucket_name
+             bucket_options
+             create_time
+             description
+             disabled
+             filter
+             label_extractors
+             metric_descriptor
+             name
+             resource_name
+             update_time
+             value_extractor
+             version
+           ->
+             {
+               bucket_name;
+               bucket_options;
+               create_time;
+               description;
+               disabled;
+               filter;
+               label_extractors;
+               metric_descriptor;
+               name;
+               resource_name;
+               update_time;
+               value_extractor;
+               version;
+             })
+        |> Jsont.Object.mem "bucketName"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.bucket_name)
+        |> Jsont.Object.mem "bucketOptions" (Jsont.option Bucket_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket_options)
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "description"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "disabled"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "filter"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "labelExtractors"
+             (Gcloud_runtime.lenient Gcloud_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Gcloud_runtime.String_map.empty
+             ~enc_omit:(fun v -> v = Gcloud_runtime.String_map.empty)
+             ~enc:(fun (r : t) -> r.label_extractors)
+        |> Jsont.Object.mem "metricDescriptor"
+             (Jsont.option Metric_descriptor.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metric_descriptor)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "resourceName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_name)
+        |> Jsont.Object.mem "updateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.mem "valueExtractor"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.value_extractor)
+        |> Jsont.Object.mem "version"
+             (Gcloud_runtime.lenient Log_metric_version.V2
+                Log_metric_version.jsont)
+             ~dec_absent:Log_metric_version.V2
+             ~enc_omit:(fun v -> v = Log_metric_version.V2)
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(bucket_name = "") ?bucket_options ?create_time ?(description = "")
       ?(disabled = false) ?(filter = "")
@@ -630,19 +665,21 @@ module List_log_metrics_response = struct
   type t = { metrics : Log_metric.t list; next_page_token : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_log_metrics_response"
-      (fun metrics next_page_token -> { metrics; next_page_token })
-    |> Jsont.Object.mem "metrics"
-         (Gcloud_runtime.lenient [] (Jsont.list Log_metric.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.metrics)
-    |> Jsont.Object.mem "nextPageToken"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_log_metrics_response"
+           (fun metrics next_page_token -> { metrics; next_page_token })
+        |> Jsont.Object.mem "metrics"
+             (Gcloud_runtime.lenient [] (Jsont.list Log_metric.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.metrics)
+        |> Jsont.Object.mem "nextPageToken"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(metrics = []) ?(next_page_token = "") () =
     { metrics; next_page_token }

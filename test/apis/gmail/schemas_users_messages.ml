@@ -6,15 +6,17 @@ module Classification_label_field_value = struct
   type t = { field_id : string option; selection : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Classification_label_field_value"
-      (fun field_id selection -> { field_id; selection })
-    |> Jsont.Object.mem "fieldId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.field_id)
-    |> Jsont.Object.mem "selection" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selection)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Classification_label_field_value"
+           (fun field_id selection -> { field_id; selection })
+        |> Jsont.Object.mem "fieldId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.field_id)
+        |> Jsont.Object.mem "selection" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selection)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?field_id ?selection () = { field_id; selection }
 end
@@ -26,16 +28,18 @@ module Classification_label_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Classification_label_value" (fun fields label_id ->
-        { fields; label_id })
-    |> Jsont.Object.mem "fields"
-         (Jsont.option (Jsont.list Classification_label_field_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "labelId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Classification_label_value"
+           (fun fields label_id -> { fields; label_id })
+        |> Jsont.Object.mem "fields"
+             (Jsont.option (Jsont.list Classification_label_field_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "labelId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fields ?label_id () = { fields; label_id }
 end
@@ -48,18 +52,20 @@ module Message_part_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_part_body" (fun attachment_id data size ->
-        { attachment_id; data; size })
-    |> Jsont.Object.mem "attachmentId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attachment_id)
-    |> Jsont.Object.mem "data" (Jsont.option Gcloud_runtime.base64url)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_part_body"
+           (fun attachment_id data size -> { attachment_id; data; size })
+        |> Jsont.Object.mem "attachmentId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attachment_id)
+        |> Jsont.Object.mem "data" (Jsont.option Gcloud_runtime.base64url)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attachment_id ?data ?size () = { attachment_id; data; size }
 end
@@ -68,15 +74,17 @@ module Message_part_header = struct
   type t = { name : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_part_header" (fun name value ->
-        { name; value })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_part_header" (fun name value ->
+             { name; value })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?value () = { name; value }
 end
@@ -118,7 +126,7 @@ module Message_part = struct
            ~enc:(fun (r : t) -> r.parts)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?body ?filename ?headers ?mime_type ?part_id ?parts () =
     { body; filename; headers; mime_type; part_id; parts }
@@ -139,65 +147,68 @@ module Message = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message"
-      (fun
-        classification_label_values
-        history_id
-        id
-        internal_date
-        label_ids
-        payload
-        raw
-        size_estimate
-        snippet
-        thread_id
-      ->
-        {
-          classification_label_values;
-          history_id;
-          id;
-          internal_date;
-          label_ids;
-          payload;
-          raw;
-          size_estimate;
-          snippet;
-          thread_id;
-        })
-    |> Jsont.Object.mem "classificationLabelValues"
-         (Jsont.option (Jsont.list Classification_label_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.classification_label_values)
-    |> Jsont.Object.mem "historyId" (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.history_id)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "internalDate"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_date)
-    |> Jsont.Object.mem "labelIds"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label_ids)
-    |> Jsont.Object.mem "payload" (Jsont.option Message_part.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payload)
-    |> Jsont.Object.mem "raw" (Jsont.option Gcloud_runtime.base64url)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.raw)
-    |> Jsont.Object.mem "sizeEstimate" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.size_estimate)
-    |> Jsont.Object.mem "snippet" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snippet)
-    |> Jsont.Object.mem "threadId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.thread_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message"
+           (fun
+             classification_label_values
+             history_id
+             id
+             internal_date
+             label_ids
+             payload
+             raw
+             size_estimate
+             snippet
+             thread_id
+           ->
+             {
+               classification_label_values;
+               history_id;
+               id;
+               internal_date;
+               label_ids;
+               payload;
+               raw;
+               size_estimate;
+               snippet;
+               thread_id;
+             })
+        |> Jsont.Object.mem "classificationLabelValues"
+             (Jsont.option (Jsont.list Classification_label_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.classification_label_values)
+        |> Jsont.Object.mem "historyId"
+             (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.history_id)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "internalDate"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_date)
+        |> Jsont.Object.mem "labelIds"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label_ids)
+        |> Jsont.Object.mem "payload" (Jsont.option Message_part.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payload)
+        |> Jsont.Object.mem "raw" (Jsont.option Gcloud_runtime.base64url)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.raw)
+        |> Jsont.Object.mem "sizeEstimate" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.size_estimate)
+        |> Jsont.Object.mem "snippet" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snippet)
+        |> Jsont.Object.mem "threadId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.thread_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?classification_label_values ?history_id ?id ?internal_date
       ?label_ids ?payload ?raw ?size_estimate ?snippet ?thread_id () =
@@ -223,21 +234,23 @@ module List_messages_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_messages_response"
-      (fun messages next_page_token result_size_estimate ->
-        { messages; next_page_token; result_size_estimate })
-    |> Jsont.Object.mem "messages"
-         (Jsont.option (Jsont.list Message.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.messages)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "resultSizeEstimate"
-         (Jsont.option Gcloud_runtime.Uint32.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.result_size_estimate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_messages_response"
+           (fun messages next_page_token result_size_estimate ->
+             { messages; next_page_token; result_size_estimate })
+        |> Jsont.Object.mem "messages"
+             (Jsont.option (Jsont.list Message.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.messages)
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "resultSizeEstimate"
+             (Jsont.option Gcloud_runtime.Uint32.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.result_size_estimate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?messages ?next_page_token ?result_size_estimate () =
     { messages; next_page_token; result_size_estimate }

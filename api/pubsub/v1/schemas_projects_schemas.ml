@@ -6,19 +6,21 @@ module Compiled_proto_schema = struct
   type t = { compiled_bytes : string; root_message : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Compiled_proto_schema"
-      (fun compiled_bytes root_message -> { compiled_bytes; root_message })
-    |> Jsont.Object.mem "compiledBytes"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.compiled_bytes)
-    |> Jsont.Object.mem "rootMessage"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.root_message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Compiled_proto_schema"
+           (fun compiled_bytes root_message -> { compiled_bytes; root_message })
+        |> Jsont.Object.mem "compiledBytes"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.compiled_bytes)
+        |> Jsont.Object.mem "rootMessage"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.root_message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(compiled_bytes = "") ?(root_message = "") () =
     { compiled_bytes; root_message }
@@ -40,7 +42,10 @@ module Schema_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Schema_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Schema_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Schema = struct
@@ -54,52 +59,55 @@ module Schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Schema"
-      (fun
-        compiled_proto_schema
-        definition
-        name
-        revision_create_time
-        revision_id
-        type_
-      ->
-        {
-          compiled_proto_schema;
-          definition;
-          name;
-          revision_create_time;
-          revision_id;
-          type_;
-        })
-    |> Jsont.Object.mem "compiledProtoSchema"
-         (Jsont.option Compiled_proto_schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compiled_proto_schema)
-    |> Jsont.Object.mem "definition"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.definition)
-    |> Jsont.Object.mem "name"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "revisionCreateTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revision_create_time)
-    |> Jsont.Object.mem "revisionId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.revision_id)
-    |> Jsont.Object.mem "type"
-         (Gcloud_runtime.lenient Schema_type.TYPE_UNSPECIFIED Schema_type.jsont)
-         ~dec_absent:Schema_type.TYPE_UNSPECIFIED
-         ~enc_omit:(fun v -> v = Schema_type.TYPE_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Schema"
+           (fun
+             compiled_proto_schema
+             definition
+             name
+             revision_create_time
+             revision_id
+             type_
+           ->
+             {
+               compiled_proto_schema;
+               definition;
+               name;
+               revision_create_time;
+               revision_id;
+               type_;
+             })
+        |> Jsont.Object.mem "compiledProtoSchema"
+             (Jsont.option Compiled_proto_schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.compiled_proto_schema)
+        |> Jsont.Object.mem "definition"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.definition)
+        |> Jsont.Object.mem "name"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "revisionCreateTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.revision_create_time)
+        |> Jsont.Object.mem "revisionId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.revision_id)
+        |> Jsont.Object.mem "type"
+             (Gcloud_runtime.lenient Schema_type.TYPE_UNSPECIFIED
+                Schema_type.jsont)
+             ~dec_absent:Schema_type.TYPE_UNSPECIFIED
+             ~enc_omit:(fun v -> v = Schema_type.TYPE_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?compiled_proto_schema ?(definition = "") ?(name = "")
       ?revision_create_time ?(revision_id = "")
@@ -118,11 +126,14 @@ module Commit_schema_request = struct
   type t = { schema : Schema.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commit_schema_request" (fun schema -> { schema })
-    |> Jsont.Object.mem "schema" (Jsont.option Schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commit_schema_request" (fun schema ->
+             { schema })
+        |> Jsont.Object.mem "schema" (Jsont.option Schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?schema () = { schema }
 end
@@ -131,19 +142,21 @@ module List_schema_revisions_response = struct
   type t = { next_page_token : string; schemas : Schema.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_schema_revisions_response"
-      (fun next_page_token schemas -> { next_page_token; schemas })
-    |> Jsont.Object.mem "nextPageToken"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "schemas"
-         (Gcloud_runtime.lenient [] (Jsont.list Schema.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_schema_revisions_response"
+           (fun next_page_token schemas -> { next_page_token; schemas })
+        |> Jsont.Object.mem "nextPageToken"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "schemas"
+             (Gcloud_runtime.lenient [] (Jsont.list Schema.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.schemas)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(next_page_token = "") ?(schemas = []) () =
     { next_page_token; schemas }
@@ -153,19 +166,21 @@ module List_schemas_response = struct
   type t = { next_page_token : string; schemas : Schema.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_schemas_response"
-      (fun next_page_token schemas -> { next_page_token; schemas })
-    |> Jsont.Object.mem "nextPageToken"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "schemas"
-         (Gcloud_runtime.lenient [] (Jsont.list Schema.jsont))
-         ~dec_absent:[]
-         ~enc_omit:(fun v -> v = [])
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_schemas_response"
+           (fun next_page_token schemas -> { next_page_token; schemas })
+        |> Jsont.Object.mem "nextPageToken"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "schemas"
+             (Gcloud_runtime.lenient [] (Jsont.list Schema.jsont))
+             ~dec_absent:[]
+             ~enc_omit:(fun v -> v = [])
+             ~enc:(fun (r : t) -> r.schemas)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(next_page_token = "") ?(schemas = []) () =
     { next_page_token; schemas }
@@ -175,14 +190,16 @@ module Rollback_schema_request = struct
   type t = { revision_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rollback_schema_request" (fun revision_id ->
-        { revision_id })
-    |> Jsont.Object.mem "revisionId"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.revision_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rollback_schema_request" (fun revision_id ->
+             { revision_id })
+        |> Jsont.Object.mem "revisionId"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.revision_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(revision_id = "") () = { revision_id }
 end
@@ -203,8 +220,10 @@ module Validate_message_request_encoding = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Validate_message_request_encoding" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Validate_message_request_encoding" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Validate_message_request = struct
@@ -217,44 +236,46 @@ module Validate_message_request = struct
   and schema_spec = Name of string | Schema of Schema.t
 
   let jsont =
-    Jsont.Object.map ~kind:"Validate_message_request"
-      (fun encoding message name schema ->
-        {
-          encoding;
-          message;
-          schema_spec =
-            Stdlib.List.find_map Stdlib.Fun.id
-              [
-                Stdlib.Option.map (fun v -> Name v) name;
-                Stdlib.Option.map (fun v -> Schema v) schema;
-              ];
-        })
-    |> Jsont.Object.mem "encoding"
-         (Gcloud_runtime.lenient
-            Validate_message_request_encoding.ENCODING_UNSPECIFIED
-            Validate_message_request_encoding.jsont)
-         ~dec_absent:Validate_message_request_encoding.ENCODING_UNSPECIFIED
-         ~enc_omit:(fun v ->
-           v = Validate_message_request_encoding.ENCODING_UNSPECIFIED)
-         ~enc:(fun (r : t) -> r.encoding)
-    |> Jsont.Object.mem "message"
-         (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.schema_spec with
-           | Stdlib.Option.Some (Name v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.mem "schema" (Jsont.option Schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) ->
-           match r.schema_spec with
-           | Stdlib.Option.Some (Schema v) -> Stdlib.Option.Some v
-           | _ -> Stdlib.Option.None)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Validate_message_request"
+           (fun encoding message name schema ->
+             {
+               encoding;
+               message;
+               schema_spec =
+                 Stdlib.List.find_map Stdlib.Fun.id
+                   [
+                     Stdlib.Option.map (fun v -> Name v) name;
+                     Stdlib.Option.map (fun v -> Schema v) schema;
+                   ];
+             })
+        |> Jsont.Object.mem "encoding"
+             (Gcloud_runtime.lenient
+                Validate_message_request_encoding.ENCODING_UNSPECIFIED
+                Validate_message_request_encoding.jsont)
+             ~dec_absent:Validate_message_request_encoding.ENCODING_UNSPECIFIED
+             ~enc_omit:(fun v ->
+               v = Validate_message_request_encoding.ENCODING_UNSPECIFIED)
+             ~enc:(fun (r : t) -> r.encoding)
+        |> Jsont.Object.mem "message"
+             (Gcloud_runtime.lenient "" Gcloud_runtime.base64)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.schema_spec with
+               | Stdlib.Option.Some (Name v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "schema" (Jsont.option Schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               match r.schema_spec with
+               | Stdlib.Option.Some (Schema v) -> Stdlib.Option.Some v
+               | _ -> Stdlib.Option.None)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(encoding = Validate_message_request_encoding.ENCODING_UNSPECIFIED)
       ?(message = "") ?schema_spec () =
@@ -271,11 +292,14 @@ module Validate_schema_request = struct
   type t = { schema : Schema.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Validate_schema_request" (fun schema -> { schema })
-    |> Jsont.Object.mem "schema" (Jsont.option Schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Validate_schema_request" (fun schema ->
+             { schema })
+        |> Jsont.Object.mem "schema" (Jsont.option Schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?schema () = { schema }
 end

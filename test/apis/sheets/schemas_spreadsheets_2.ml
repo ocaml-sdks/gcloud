@@ -40,23 +40,27 @@ module Number_format_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Number_format_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Number_format_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Number_format = struct
   type t = { pattern : string option; type_ : Number_format_type.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Number_format" (fun pattern type_ ->
-        { pattern; type_ })
-    |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pattern)
-    |> Jsont.Object.mem "type" (Jsont.option Number_format_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Number_format" (fun pattern type_ ->
+             { pattern; type_ })
+        |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pattern)
+        |> Jsont.Object.mem "type" (Jsont.option Number_format_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?pattern ?type_ () = { pattern; type_ }
 end
@@ -70,21 +74,23 @@ module Padding = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Padding" (fun bottom left right top ->
-        { bottom; left; right; top })
-    |> Jsont.Object.mem "bottom" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bottom)
-    |> Jsont.Object.mem "left" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left)
-    |> Jsont.Object.mem "right" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.right)
-    |> Jsont.Object.mem "top" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.top)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Padding" (fun bottom left right top ->
+             { bottom; left; right; top })
+        |> Jsont.Object.mem "bottom" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bottom)
+        |> Jsont.Object.mem "left" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left)
+        |> Jsont.Object.mem "right" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.right)
+        |> Jsont.Object.mem "top" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.top)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bottom ?left ?right ?top () = { bottom; left; right; top }
 end
@@ -109,23 +115,27 @@ module Cell_format_text_direction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cell_format_text_direction" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cell_format_text_direction" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Text_rotation = struct
   type t = { angle : int option; vertical : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Text_rotation" (fun angle vertical ->
-        { angle; vertical })
-    |> Jsont.Object.mem "angle" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.angle)
-    |> Jsont.Object.mem "vertical" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vertical)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Text_rotation" (fun angle vertical ->
+             { angle; vertical })
+        |> Jsont.Object.mem "angle" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.angle)
+        |> Jsont.Object.mem "vertical" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vertical)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?angle ?vertical () = { angle; vertical }
 end
@@ -153,8 +163,10 @@ module Cell_format_vertical_alignment = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cell_format_vertical_alignment" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cell_format_vertical_alignment" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Cell_format_wrap_strategy = struct
@@ -183,8 +195,10 @@ module Cell_format_wrap_strategy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cell_format_wrap_strategy" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cell_format_wrap_strategy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Cell_format = struct
@@ -206,83 +220,85 @@ module Cell_format = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cell_format"
-      (fun
-        background_color
-        background_color_style
-        borders
-        horizontal_alignment
-        hyperlink_display_type
-        number_format
-        padding
-        text_direction
-        text_format
-        text_rotation
-        vertical_alignment
-        wrap_strategy
-      ->
-        {
-          background_color;
-          background_color_style;
-          borders;
-          horizontal_alignment;
-          hyperlink_display_type;
-          number_format;
-          padding;
-          text_direction;
-          text_format;
-          text_rotation;
-          vertical_alignment;
-          wrap_strategy;
-        })
-    |> Jsont.Object.mem "backgroundColor"
-         (Jsont.option Schemas_spreadsheets.Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.background_color)
-    |> Jsont.Object.mem "backgroundColorStyle"
-         (Jsont.option Schemas_spreadsheets.Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.background_color_style)
-    |> Jsont.Object.mem "borders"
-         (Jsont.option Schemas_spreadsheets.Borders.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.borders)
-    |> Jsont.Object.mem "horizontalAlignment"
-         (Jsont.option
-            Schemas_spreadsheets.Cell_format_horizontal_alignment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.horizontal_alignment)
-    |> Jsont.Object.mem "hyperlinkDisplayType"
-         (Jsont.option
-            Schemas_spreadsheets.Cell_format_hyperlink_display_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hyperlink_display_type)
-    |> Jsont.Object.mem "numberFormat" (Jsont.option Number_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.number_format)
-    |> Jsont.Object.mem "padding" (Jsont.option Padding.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.padding)
-    |> Jsont.Object.mem "textDirection"
-         (Jsont.option Cell_format_text_direction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_direction)
-    |> Jsont.Object.mem "textFormat"
-         (Jsont.option Schemas_spreadsheets.Text_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_format)
-    |> Jsont.Object.mem "textRotation" (Jsont.option Text_rotation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_rotation)
-    |> Jsont.Object.mem "verticalAlignment"
-         (Jsont.option Cell_format_vertical_alignment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vertical_alignment)
-    |> Jsont.Object.mem "wrapStrategy"
-         (Jsont.option Cell_format_wrap_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wrap_strategy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cell_format"
+           (fun
+             background_color
+             background_color_style
+             borders
+             horizontal_alignment
+             hyperlink_display_type
+             number_format
+             padding
+             text_direction
+             text_format
+             text_rotation
+             vertical_alignment
+             wrap_strategy
+           ->
+             {
+               background_color;
+               background_color_style;
+               borders;
+               horizontal_alignment;
+               hyperlink_display_type;
+               number_format;
+               padding;
+               text_direction;
+               text_format;
+               text_rotation;
+               vertical_alignment;
+               wrap_strategy;
+             })
+        |> Jsont.Object.mem "backgroundColor"
+             (Jsont.option Schemas_spreadsheets.Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background_color)
+        |> Jsont.Object.mem "backgroundColorStyle"
+             (Jsont.option Schemas_spreadsheets.Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background_color_style)
+        |> Jsont.Object.mem "borders"
+             (Jsont.option Schemas_spreadsheets.Borders.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.borders)
+        |> Jsont.Object.mem "horizontalAlignment"
+             (Jsont.option
+                Schemas_spreadsheets.Cell_format_horizontal_alignment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.horizontal_alignment)
+        |> Jsont.Object.mem "hyperlinkDisplayType"
+             (Jsont.option
+                Schemas_spreadsheets.Cell_format_hyperlink_display_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hyperlink_display_type)
+        |> Jsont.Object.mem "numberFormat" (Jsont.option Number_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.number_format)
+        |> Jsont.Object.mem "padding" (Jsont.option Padding.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.padding)
+        |> Jsont.Object.mem "textDirection"
+             (Jsont.option Cell_format_text_direction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text_direction)
+        |> Jsont.Object.mem "textFormat"
+             (Jsont.option Schemas_spreadsheets.Text_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text_format)
+        |> Jsont.Object.mem "textRotation" (Jsont.option Text_rotation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text_rotation)
+        |> Jsont.Object.mem "verticalAlignment"
+             (Jsont.option Cell_format_vertical_alignment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vertical_alignment)
+        |> Jsont.Object.mem "wrapStrategy"
+             (Jsont.option Cell_format_wrap_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wrap_strategy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?background_color ?background_color_style ?borders
       ?horizontal_alignment ?hyperlink_display_type ?number_format ?padding
@@ -311,16 +327,18 @@ module Boolean_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Boolean_rule" (fun condition format ->
-        { condition; format })
-    |> Jsont.Object.mem "condition"
-         (Jsont.option Schemas_spreadsheets.Boolean_condition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "format" (Jsont.option Cell_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Boolean_rule" (fun condition format ->
+             { condition; format })
+        |> Jsont.Object.mem "condition"
+             (Jsont.option Schemas_spreadsheets.Boolean_condition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.mem "format" (Jsont.option Cell_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?condition ?format () = { condition; format }
 end
@@ -356,8 +374,10 @@ module Interpolation_point_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Interpolation_point_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Interpolation_point_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Interpolation_point = struct
@@ -369,23 +389,26 @@ module Interpolation_point = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Interpolation_point"
-      (fun color color_style type_ value ->
-        { color; color_style; type_; value })
-    |> Jsont.Object.mem "color" (Jsont.option Schemas_spreadsheets.Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "colorStyle"
-         (Jsont.option Schemas_spreadsheets.Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color_style)
-    |> Jsont.Object.mem "type" (Jsont.option Interpolation_point_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Interpolation_point"
+           (fun color color_style type_ value ->
+             { color; color_style; type_; value })
+        |> Jsont.Object.mem "color"
+             (Jsont.option Schemas_spreadsheets.Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.mem "colorStyle"
+             (Jsont.option Schemas_spreadsheets.Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color_style)
+        |> Jsont.Object.mem "type" (Jsont.option Interpolation_point_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?color ?color_style ?type_ ?value () =
     { color; color_style; type_; value }
@@ -399,18 +422,20 @@ module Gradient_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gradient_rule" (fun maxpoint midpoint minpoint ->
-        { maxpoint; midpoint; minpoint })
-    |> Jsont.Object.mem "maxpoint" (Jsont.option Interpolation_point.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maxpoint)
-    |> Jsont.Object.mem "midpoint" (Jsont.option Interpolation_point.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.midpoint)
-    |> Jsont.Object.mem "minpoint" (Jsont.option Interpolation_point.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minpoint)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gradient_rule"
+           (fun maxpoint midpoint minpoint -> { maxpoint; midpoint; minpoint })
+        |> Jsont.Object.mem "maxpoint" (Jsont.option Interpolation_point.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maxpoint)
+        |> Jsont.Object.mem "midpoint" (Jsont.option Interpolation_point.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.midpoint)
+        |> Jsont.Object.mem "minpoint" (Jsont.option Interpolation_point.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.minpoint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?maxpoint ?midpoint ?minpoint () = { maxpoint; midpoint; minpoint }
 end
@@ -423,20 +448,22 @@ module Conditional_format_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Conditional_format_rule"
-      (fun boolean_rule gradient_rule ranges ->
-        { boolean_rule; gradient_rule; ranges })
-    |> Jsont.Object.mem "booleanRule" (Jsont.option Boolean_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.boolean_rule)
-    |> Jsont.Object.mem "gradientRule" (Jsont.option Gradient_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gradient_rule)
-    |> Jsont.Object.mem "ranges"
-         (Jsont.option (Jsont.list Schemas_spreadsheets.Grid_range.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ranges)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Conditional_format_rule"
+           (fun boolean_rule gradient_rule ranges ->
+             { boolean_rule; gradient_rule; ranges })
+        |> Jsont.Object.mem "booleanRule" (Jsont.option Boolean_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.boolean_rule)
+        |> Jsont.Object.mem "gradientRule" (Jsont.option Gradient_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gradient_rule)
+        |> Jsont.Object.mem "ranges"
+             (Jsont.option (Jsont.list Schemas_spreadsheets.Grid_range.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ranges)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?boolean_rule ?gradient_rule ?ranges () =
     { boolean_rule; gradient_rule; ranges }
@@ -446,15 +473,17 @@ module Add_conditional_format_rule_request = struct
   type t = { index : int option; rule : Conditional_format_rule.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_conditional_format_rule_request"
-      (fun index rule -> { index; rule })
-    |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.mem "rule" (Jsont.option Conditional_format_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rule)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_conditional_format_rule_request"
+           (fun index rule -> { index; rule })
+        |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.index)
+        |> Jsont.Object.mem "rule" (Jsont.option Conditional_format_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rule)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?index ?rule () = { index; rule }
 end
@@ -466,16 +495,19 @@ module Data_source_column = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_source_column" (fun formula reference ->
-        { formula; reference })
-    |> Jsont.Object.mem "formula" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.formula)
-    |> Jsont.Object.mem "reference"
-         (Jsont.option Schemas_spreadsheets.Data_source_column_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_source_column" (fun formula reference ->
+             { formula; reference })
+        |> Jsont.Object.mem "formula" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.formula)
+        |> Jsont.Object.mem "reference"
+             (Jsont.option
+                Schemas_spreadsheets.Data_source_column_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?formula ?reference () = { formula; reference }
 end
@@ -484,12 +516,14 @@ module Big_query_query_spec = struct
   type t = { raw_query : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Big_query_query_spec" (fun raw_query ->
-        { raw_query })
-    |> Jsont.Object.mem "rawQuery" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.raw_query)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Big_query_query_spec" (fun raw_query ->
+             { raw_query })
+        |> Jsont.Object.mem "rawQuery" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.raw_query)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?raw_query () = { raw_query }
 end
@@ -502,19 +536,21 @@ module Big_query_table_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Big_query_table_spec"
-      (fun dataset_id table_id table_project_id ->
-        { dataset_id; table_id; table_project_id })
-    |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_id)
-    |> Jsont.Object.mem "tableProjectId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_project_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Big_query_table_spec"
+           (fun dataset_id table_id table_project_id ->
+             { dataset_id; table_id; table_project_id })
+        |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dataset_id)
+        |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_id)
+        |> Jsont.Object.mem "tableProjectId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_project_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dataset_id ?table_id ?table_project_id () =
     { dataset_id; table_id; table_project_id }
@@ -528,19 +564,23 @@ module Big_query_data_source_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Big_query_data_source_spec"
-      (fun project_id query_spec table_spec ->
-        { project_id; query_spec; table_spec })
-    |> Jsont.Object.mem "projectId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.mem "querySpec" (Jsont.option Big_query_query_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_spec)
-    |> Jsont.Object.mem "tableSpec" (Jsont.option Big_query_table_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_spec)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Big_query_data_source_spec"
+           (fun project_id query_spec table_spec ->
+             { project_id; query_spec; table_spec })
+        |> Jsont.Object.mem "projectId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.project_id)
+        |> Jsont.Object.mem "querySpec"
+             (Jsont.option Big_query_query_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_spec)
+        |> Jsont.Object.mem "tableSpec"
+             (Jsont.option Big_query_table_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_spec)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?project_id ?query_spec ?table_spec () =
     { project_id; query_spec; table_spec }
@@ -554,18 +594,20 @@ module Looker_data_source_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Looker_data_source_spec"
-      (fun explore instance_uri model -> { explore; instance_uri; model })
-    |> Jsont.Object.mem "explore" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.explore)
-    |> Jsont.Object.mem "instanceUri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instance_uri)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Looker_data_source_spec"
+           (fun explore instance_uri model -> { explore; instance_uri; model })
+        |> Jsont.Object.mem "explore" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.explore)
+        |> Jsont.Object.mem "instanceUri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instance_uri)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?explore ?instance_uri ?model () = { explore; instance_uri; model }
 end
@@ -578,19 +620,21 @@ module Data_source_parameter = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_source_parameter"
-      (fun name named_range_id range -> { name; named_range_id; range })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "namedRangeId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.named_range_id)
-    |> Jsont.Object.mem "range"
-         (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_source_parameter"
+           (fun name named_range_id range -> { name; named_range_id; range })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "namedRangeId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.named_range_id)
+        |> Jsont.Object.mem "range"
+             (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?named_range_id ?range () = { name; named_range_id; range }
 end
@@ -603,20 +647,24 @@ module Data_source_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_source_spec"
-      (fun big_query looker parameters -> { big_query; looker; parameters })
-    |> Jsont.Object.mem "bigQuery"
-         (Jsont.option Big_query_data_source_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.big_query)
-    |> Jsont.Object.mem "looker" (Jsont.option Looker_data_source_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.looker)
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option (Jsont.list Data_source_parameter.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_source_spec"
+           (fun big_query looker parameters ->
+             { big_query; looker; parameters })
+        |> Jsont.Object.mem "bigQuery"
+             (Jsont.option Big_query_data_source_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.big_query)
+        |> Jsont.Object.mem "looker"
+             (Jsont.option Looker_data_source_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.looker)
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option (Jsont.list Data_source_parameter.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?big_query ?looker ?parameters () = { big_query; looker; parameters }
 end
@@ -630,23 +678,25 @@ module Data_source = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_source"
-      (fun calculated_columns data_source_id sheet_id spec ->
-        { calculated_columns; data_source_id; sheet_id; spec })
-    |> Jsont.Object.mem "calculatedColumns"
-         (Jsont.option (Jsont.list Data_source_column.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.calculated_columns)
-    |> Jsont.Object.mem "dataSourceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_id)
-    |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sheet_id)
-    |> Jsont.Object.mem "spec" (Jsont.option Data_source_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spec)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_source"
+           (fun calculated_columns data_source_id sheet_id spec ->
+             { calculated_columns; data_source_id; sheet_id; spec })
+        |> Jsont.Object.mem "calculatedColumns"
+             (Jsont.option (Jsont.list Data_source_column.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.calculated_columns)
+        |> Jsont.Object.mem "dataSourceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_id)
+        |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sheet_id)
+        |> Jsont.Object.mem "spec" (Jsont.option Data_source_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spec)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?calculated_columns ?data_source_id ?sheet_id ?spec () =
     { calculated_columns; data_source_id; sheet_id; spec }
@@ -656,12 +706,14 @@ module Add_data_source_request = struct
   type t = { data_source : Data_source.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_data_source_request" (fun data_source ->
-        { data_source })
-    |> Jsont.Object.mem "dataSource" (Jsont.option Data_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_data_source_request" (fun data_source ->
+             { data_source })
+        |> Jsont.Object.mem "dataSource" (Jsont.option Data_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_source () = { data_source }
 end
@@ -673,17 +725,19 @@ module Add_data_source_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_data_source_response"
-      (fun data_execution_status data_source ->
-        { data_execution_status; data_source })
-    |> Jsont.Object.mem "dataExecutionStatus"
-         (Jsont.option Schemas_spreadsheets.Data_execution_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_execution_status)
-    |> Jsont.Object.mem "dataSource" (Jsont.option Data_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_data_source_response"
+           (fun data_execution_status data_source ->
+             { data_execution_status; data_source })
+        |> Jsont.Object.mem "dataExecutionStatus"
+             (Jsont.option Schemas_spreadsheets.Data_execution_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_execution_status)
+        |> Jsont.Object.mem "dataSource" (Jsont.option Data_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_execution_status ?data_source () =
     { data_execution_status; data_source }
@@ -705,8 +759,10 @@ module Dimension_range_dimension = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dimension_range_dimension" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dimension_range_dimension" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Dimension_range = struct
@@ -718,23 +774,25 @@ module Dimension_range = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dimension_range"
-      (fun dimension end_index sheet_id start_index ->
-        { dimension; end_index; sheet_id; start_index })
-    |> Jsont.Object.mem "dimension"
-         (Jsont.option Dimension_range_dimension.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dimension)
-    |> Jsont.Object.mem "endIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_index)
-    |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sheet_id)
-    |> Jsont.Object.mem "startIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_index)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dimension_range"
+           (fun dimension end_index sheet_id start_index ->
+             { dimension; end_index; sheet_id; start_index })
+        |> Jsont.Object.mem "dimension"
+             (Jsont.option Dimension_range_dimension.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dimension)
+        |> Jsont.Object.mem "endIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_index)
+        |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sheet_id)
+        |> Jsont.Object.mem "startIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_index)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dimension ?end_index ?sheet_id ?start_index () =
     { dimension; end_index; sheet_id; start_index }
@@ -744,12 +802,14 @@ module Add_dimension_group_request = struct
   type t = { range : Dimension_range.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_dimension_group_request" (fun range ->
-        { range })
-    |> Jsont.Object.mem "range" (Jsont.option Dimension_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_dimension_group_request" (fun range ->
+             { range })
+        |> Jsont.Object.mem "range" (Jsont.option Dimension_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?range () = { range }
 end
@@ -762,18 +822,20 @@ module Dimension_group = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dimension_group" (fun collapsed depth range ->
-        { collapsed; depth; range })
-    |> Jsont.Object.mem "collapsed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.collapsed)
-    |> Jsont.Object.mem "depth" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.depth)
-    |> Jsont.Object.mem "range" (Jsont.option Dimension_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dimension_group" (fun collapsed depth range ->
+             { collapsed; depth; range })
+        |> Jsont.Object.mem "collapsed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.collapsed)
+        |> Jsont.Object.mem "depth" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.depth)
+        |> Jsont.Object.mem "range" (Jsont.option Dimension_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?collapsed ?depth ?range () = { collapsed; depth; range }
 end
@@ -782,13 +844,15 @@ module Add_dimension_group_response = struct
   type t = { dimension_groups : Dimension_group.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_dimension_group_response"
-      (fun dimension_groups -> { dimension_groups })
-    |> Jsont.Object.mem "dimensionGroups"
-         (Jsont.option (Jsont.list Dimension_group.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dimension_groups)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_dimension_group_response"
+           (fun dimension_groups -> { dimension_groups })
+        |> Jsont.Object.mem "dimensionGroups"
+             (Jsont.option (Jsont.list Dimension_group.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dimension_groups)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dimension_groups () = { dimension_groups }
 end
@@ -807,58 +871,60 @@ module Filter_view = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Filter_view"
-      (fun
-        criteria
-        filter_specs
-        filter_view_id
-        named_range_id
-        range
-        sort_specs
-        table_id
-        title
-      ->
-        {
-          criteria;
-          filter_specs;
-          filter_view_id;
-          named_range_id;
-          range;
-          sort_specs;
-          table_id;
-          title;
-        })
-    |> Jsont.Object.mem "criteria"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Schemas_spreadsheets.Filter_criteria.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.criteria)
-    |> Jsont.Object.mem "filterSpecs"
-         (Jsont.option (Jsont.list Schemas_spreadsheets.Filter_spec.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_specs)
-    |> Jsont.Object.mem "filterViewId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_view_id)
-    |> Jsont.Object.mem "namedRangeId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.named_range_id)
-    |> Jsont.Object.mem "range"
-         (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range)
-    |> Jsont.Object.mem "sortSpecs"
-         (Jsont.option (Jsont.list Schemas_spreadsheets.Sort_spec.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sort_specs)
-    |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_id)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Filter_view"
+           (fun
+             criteria
+             filter_specs
+             filter_view_id
+             named_range_id
+             range
+             sort_specs
+             table_id
+             title
+           ->
+             {
+               criteria;
+               filter_specs;
+               filter_view_id;
+               named_range_id;
+               range;
+               sort_specs;
+               table_id;
+               title;
+             })
+        |> Jsont.Object.mem "criteria"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Schemas_spreadsheets.Filter_criteria.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.criteria)
+        |> Jsont.Object.mem "filterSpecs"
+             (Jsont.option (Jsont.list Schemas_spreadsheets.Filter_spec.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_specs)
+        |> Jsont.Object.mem "filterViewId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_view_id)
+        |> Jsont.Object.mem "namedRangeId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.named_range_id)
+        |> Jsont.Object.mem "range"
+             (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.mem "sortSpecs"
+             (Jsont.option (Jsont.list Schemas_spreadsheets.Sort_spec.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort_specs)
+        |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_id)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?criteria ?filter_specs ?filter_view_id ?named_range_id ?range
       ?sort_specs ?table_id ?title () =
@@ -878,11 +944,14 @@ module Add_filter_view_request = struct
   type t = { filter : Filter_view.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_filter_view_request" (fun filter -> { filter })
-    |> Jsont.Object.mem "filter" (Jsont.option Filter_view.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_filter_view_request" (fun filter ->
+             { filter })
+        |> Jsont.Object.mem "filter" (Jsont.option Filter_view.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?filter () = { filter }
 end
@@ -891,11 +960,14 @@ module Add_filter_view_response = struct
   type t = { filter : Filter_view.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_filter_view_response" (fun filter -> { filter })
-    |> Jsont.Object.mem "filter" (Jsont.option Filter_view.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_filter_view_response" (fun filter ->
+             { filter })
+        |> Jsont.Object.mem "filter" (Jsont.option Filter_view.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?filter () = { filter }
 end
@@ -908,19 +980,21 @@ module Named_range = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Named_range" (fun name named_range_id range ->
-        { name; named_range_id; range })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "namedRangeId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.named_range_id)
-    |> Jsont.Object.mem "range"
-         (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Named_range" (fun name named_range_id range ->
+             { name; named_range_id; range })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "namedRangeId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.named_range_id)
+        |> Jsont.Object.mem "range"
+             (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?named_range_id ?range () = { name; named_range_id; range }
 end
@@ -929,12 +1003,14 @@ module Add_named_range_request = struct
   type t = { named_range : Named_range.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_named_range_request" (fun named_range ->
-        { named_range })
-    |> Jsont.Object.mem "namedRange" (Jsont.option Named_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.named_range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_named_range_request" (fun named_range ->
+             { named_range })
+        |> Jsont.Object.mem "namedRange" (Jsont.option Named_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.named_range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?named_range () = { named_range }
 end
@@ -943,12 +1019,14 @@ module Add_named_range_response = struct
   type t = { named_range : Named_range.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_named_range_response" (fun named_range ->
-        { named_range })
-    |> Jsont.Object.mem "namedRange" (Jsont.option Named_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.named_range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_named_range_response" (fun named_range ->
+             { named_range })
+        |> Jsont.Object.mem "namedRange" (Jsont.option Named_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.named_range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?named_range () = { named_range }
 end
@@ -961,20 +1039,23 @@ module Editors = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Editors" (fun domain_users_can_edit groups users ->
-        { domain_users_can_edit; groups; users })
-    |> Jsont.Object.mem "domainUsersCanEdit" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain_users_can_edit)
-    |> Jsont.Object.mem "groups"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.groups)
-    |> Jsont.Object.mem "users"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.users)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Editors"
+           (fun domain_users_can_edit groups users ->
+             { domain_users_can_edit; groups; users })
+        |> Jsont.Object.mem "domainUsersCanEdit" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain_users_can_edit)
+        |> Jsont.Object.mem "groups"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.groups)
+        |> Jsont.Object.mem "users"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.users)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?domain_users_can_edit ?groups ?users () =
     { domain_users_can_edit; groups; users }
@@ -994,59 +1075,61 @@ module Protected_range = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Protected_range"
-      (fun
-        description
-        editors
-        named_range_id
-        protected_range_id
-        range
-        requesting_user_can_edit
-        table_id
-        unprotected_ranges
-        warning_only
-      ->
-        {
-          description;
-          editors;
-          named_range_id;
-          protected_range_id;
-          range;
-          requesting_user_can_edit;
-          table_id;
-          unprotected_ranges;
-          warning_only;
-        })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "editors" (Jsont.option Editors.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.editors)
-    |> Jsont.Object.mem "namedRangeId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.named_range_id)
-    |> Jsont.Object.mem "protectedRangeId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protected_range_id)
-    |> Jsont.Object.mem "range"
-         (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range)
-    |> Jsont.Object.mem "requestingUserCanEdit" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requesting_user_can_edit)
-    |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_id)
-    |> Jsont.Object.mem "unprotectedRanges"
-         (Jsont.option (Jsont.list Schemas_spreadsheets.Grid_range.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unprotected_ranges)
-    |> Jsont.Object.mem "warningOnly" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warning_only)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Protected_range"
+           (fun
+             description
+             editors
+             named_range_id
+             protected_range_id
+             range
+             requesting_user_can_edit
+             table_id
+             unprotected_ranges
+             warning_only
+           ->
+             {
+               description;
+               editors;
+               named_range_id;
+               protected_range_id;
+               range;
+               requesting_user_can_edit;
+               table_id;
+               unprotected_ranges;
+               warning_only;
+             })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "editors" (Jsont.option Editors.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.editors)
+        |> Jsont.Object.mem "namedRangeId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.named_range_id)
+        |> Jsont.Object.mem "protectedRangeId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protected_range_id)
+        |> Jsont.Object.mem "range"
+             (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.mem "requestingUserCanEdit" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requesting_user_can_edit)
+        |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_id)
+        |> Jsont.Object.mem "unprotectedRanges"
+             (Jsont.option (Jsont.list Schemas_spreadsheets.Grid_range.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unprotected_ranges)
+        |> Jsont.Object.mem "warningOnly" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warning_only)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?editors ?named_range_id ?protected_range_id ?range
       ?requesting_user_can_edit ?table_id ?unprotected_ranges ?warning_only () =
@@ -1067,12 +1150,15 @@ module Add_protected_range_request = struct
   type t = { protected_range : Protected_range.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_protected_range_request" (fun protected_range ->
-        { protected_range })
-    |> Jsont.Object.mem "protectedRange" (Jsont.option Protected_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protected_range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_protected_range_request"
+           (fun protected_range -> { protected_range })
+        |> Jsont.Object.mem "protectedRange"
+             (Jsont.option Protected_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protected_range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?protected_range () = { protected_range }
 end
@@ -1081,12 +1167,15 @@ module Add_protected_range_response = struct
   type t = { protected_range : Protected_range.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_protected_range_response"
-      (fun protected_range -> { protected_range })
-    |> Jsont.Object.mem "protectedRange" (Jsont.option Protected_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protected_range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_protected_range_response"
+           (fun protected_range -> { protected_range })
+        |> Jsont.Object.mem "protectedRange"
+             (Jsont.option Protected_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protected_range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?protected_range () = { protected_range }
 end
@@ -1099,21 +1188,23 @@ module Data_source_sheet_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_source_sheet_properties"
-      (fun columns data_execution_status data_source_id ->
-        { columns; data_execution_status; data_source_id })
-    |> Jsont.Object.mem "columns"
-         (Jsont.option (Jsont.list Data_source_column.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.columns)
-    |> Jsont.Object.mem "dataExecutionStatus"
-         (Jsont.option Schemas_spreadsheets.Data_execution_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_execution_status)
-    |> Jsont.Object.mem "dataSourceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_source_sheet_properties"
+           (fun columns data_execution_status data_source_id ->
+             { columns; data_execution_status; data_source_id })
+        |> Jsont.Object.mem "columns"
+             (Jsont.option (Jsont.list Data_source_column.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.columns)
+        |> Jsont.Object.mem "dataExecutionStatus"
+             (Jsont.option Schemas_spreadsheets.Data_execution_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_execution_status)
+        |> Jsont.Object.mem "dataSourceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?columns ?data_execution_status ?data_source_id () =
     { columns; data_execution_status; data_source_id }
@@ -1131,47 +1222,49 @@ module Grid_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grid_properties"
-      (fun
-        column_count
-        column_group_control_after
-        frozen_column_count
-        frozen_row_count
-        hide_gridlines
-        row_count
-        row_group_control_after
-      ->
-        {
-          column_count;
-          column_group_control_after;
-          frozen_column_count;
-          frozen_row_count;
-          hide_gridlines;
-          row_count;
-          row_group_control_after;
-        })
-    |> Jsont.Object.mem "columnCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_count)
-    |> Jsont.Object.mem "columnGroupControlAfter" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_group_control_after)
-    |> Jsont.Object.mem "frozenColumnCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frozen_column_count)
-    |> Jsont.Object.mem "frozenRowCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frozen_row_count)
-    |> Jsont.Object.mem "hideGridlines" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hide_gridlines)
-    |> Jsont.Object.mem "rowCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.row_count)
-    |> Jsont.Object.mem "rowGroupControlAfter" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.row_group_control_after)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grid_properties"
+           (fun
+             column_count
+             column_group_control_after
+             frozen_column_count
+             frozen_row_count
+             hide_gridlines
+             row_count
+             row_group_control_after
+           ->
+             {
+               column_count;
+               column_group_control_after;
+               frozen_column_count;
+               frozen_row_count;
+               hide_gridlines;
+               row_count;
+               row_group_control_after;
+             })
+        |> Jsont.Object.mem "columnCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_count)
+        |> Jsont.Object.mem "columnGroupControlAfter" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_group_control_after)
+        |> Jsont.Object.mem "frozenColumnCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frozen_column_count)
+        |> Jsont.Object.mem "frozenRowCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frozen_row_count)
+        |> Jsont.Object.mem "hideGridlines" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hide_gridlines)
+        |> Jsont.Object.mem "rowCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.row_count)
+        |> Jsont.Object.mem "rowGroupControlAfter" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.row_group_control_after)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?column_count ?column_group_control_after ?frozen_column_count
       ?frozen_row_count ?hide_gridlines ?row_count ?row_group_control_after () =
@@ -1209,8 +1302,10 @@ module Sheet_properties_sheet_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sheet_properties_sheet_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sheet_properties_sheet_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Sheet_properties = struct
@@ -1228,66 +1323,69 @@ module Sheet_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sheet_properties"
-      (fun
-        data_source_sheet_properties
-        grid_properties
-        hidden
-        index
-        right_to_left
-        sheet_id
-        sheet_type
-        tab_color
-        tab_color_style
-        title
-      ->
-        {
-          data_source_sheet_properties;
-          grid_properties;
-          hidden;
-          index;
-          right_to_left;
-          sheet_id;
-          sheet_type;
-          tab_color;
-          tab_color_style;
-          title;
-        })
-    |> Jsont.Object.mem "dataSourceSheetProperties"
-         (Jsont.option Data_source_sheet_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_sheet_properties)
-    |> Jsont.Object.mem "gridProperties" (Jsont.option Grid_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.grid_properties)
-    |> Jsont.Object.mem "hidden" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hidden)
-    |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.mem "rightToLeft" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.right_to_left)
-    |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sheet_id)
-    |> Jsont.Object.mem "sheetType"
-         (Jsont.option Sheet_properties_sheet_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sheet_type)
-    |> Jsont.Object.mem "tabColor"
-         (Jsont.option Schemas_spreadsheets.Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tab_color)
-    |> Jsont.Object.mem "tabColorStyle"
-         (Jsont.option Schemas_spreadsheets.Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tab_color_style)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sheet_properties"
+           (fun
+             data_source_sheet_properties
+             grid_properties
+             hidden
+             index
+             right_to_left
+             sheet_id
+             sheet_type
+             tab_color
+             tab_color_style
+             title
+           ->
+             {
+               data_source_sheet_properties;
+               grid_properties;
+               hidden;
+               index;
+               right_to_left;
+               sheet_id;
+               sheet_type;
+               tab_color;
+               tab_color_style;
+               title;
+             })
+        |> Jsont.Object.mem "dataSourceSheetProperties"
+             (Jsont.option Data_source_sheet_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_sheet_properties)
+        |> Jsont.Object.mem "gridProperties"
+             (Jsont.option Grid_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.grid_properties)
+        |> Jsont.Object.mem "hidden" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hidden)
+        |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.index)
+        |> Jsont.Object.mem "rightToLeft" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.right_to_left)
+        |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sheet_id)
+        |> Jsont.Object.mem "sheetType"
+             (Jsont.option Sheet_properties_sheet_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sheet_type)
+        |> Jsont.Object.mem "tabColor"
+             (Jsont.option Schemas_spreadsheets.Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tab_color)
+        |> Jsont.Object.mem "tabColorStyle"
+             (Jsont.option Schemas_spreadsheets.Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tab_color_style)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_source_sheet_properties ?grid_properties ?hidden ?index
       ?right_to_left ?sheet_id ?sheet_type ?tab_color ?tab_color_style ?title ()
@@ -1310,12 +1408,14 @@ module Add_sheet_request = struct
   type t = { properties : Sheet_properties.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_sheet_request" (fun properties ->
-        { properties })
-    |> Jsont.Object.mem "properties" (Jsont.option Sheet_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_sheet_request" (fun properties ->
+             { properties })
+        |> Jsont.Object.mem "properties" (Jsont.option Sheet_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?properties () = { properties }
 end
@@ -1324,12 +1424,14 @@ module Add_sheet_response = struct
   type t = { properties : Sheet_properties.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_sheet_response" (fun properties ->
-        { properties })
-    |> Jsont.Object.mem "properties" (Jsont.option Sheet_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_sheet_response" (fun properties ->
+             { properties })
+        |> Jsont.Object.mem "properties" (Jsont.option Sheet_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?properties () = { properties }
 end
@@ -1357,8 +1459,10 @@ module Slicer_spec_horizontal_alignment = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Slicer_spec_horizontal_alignment" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Slicer_spec_horizontal_alignment" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Slicer_spec = struct
@@ -1375,63 +1479,65 @@ module Slicer_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Slicer_spec"
-      (fun
-        apply_to_pivot_tables
-        background_color
-        background_color_style
-        column_index
-        data_range
-        filter_criteria
-        horizontal_alignment
-        text_format
-        title
-      ->
-        {
-          apply_to_pivot_tables;
-          background_color;
-          background_color_style;
-          column_index;
-          data_range;
-          filter_criteria;
-          horizontal_alignment;
-          text_format;
-          title;
-        })
-    |> Jsont.Object.mem "applyToPivotTables" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.apply_to_pivot_tables)
-    |> Jsont.Object.mem "backgroundColor"
-         (Jsont.option Schemas_spreadsheets.Color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.background_color)
-    |> Jsont.Object.mem "backgroundColorStyle"
-         (Jsont.option Schemas_spreadsheets.Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.background_color_style)
-    |> Jsont.Object.mem "columnIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_index)
-    |> Jsont.Object.mem "dataRange"
-         (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_range)
-    |> Jsont.Object.mem "filterCriteria"
-         (Jsont.option Schemas_spreadsheets.Filter_criteria.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_criteria)
-    |> Jsont.Object.mem "horizontalAlignment"
-         (Jsont.option Slicer_spec_horizontal_alignment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.horizontal_alignment)
-    |> Jsont.Object.mem "textFormat"
-         (Jsont.option Schemas_spreadsheets.Text_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_format)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Slicer_spec"
+           (fun
+             apply_to_pivot_tables
+             background_color
+             background_color_style
+             column_index
+             data_range
+             filter_criteria
+             horizontal_alignment
+             text_format
+             title
+           ->
+             {
+               apply_to_pivot_tables;
+               background_color;
+               background_color_style;
+               column_index;
+               data_range;
+               filter_criteria;
+               horizontal_alignment;
+               text_format;
+               title;
+             })
+        |> Jsont.Object.mem "applyToPivotTables" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.apply_to_pivot_tables)
+        |> Jsont.Object.mem "backgroundColor"
+             (Jsont.option Schemas_spreadsheets.Color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background_color)
+        |> Jsont.Object.mem "backgroundColorStyle"
+             (Jsont.option Schemas_spreadsheets.Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background_color_style)
+        |> Jsont.Object.mem "columnIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_index)
+        |> Jsont.Object.mem "dataRange"
+             (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_range)
+        |> Jsont.Object.mem "filterCriteria"
+             (Jsont.option Schemas_spreadsheets.Filter_criteria.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_criteria)
+        |> Jsont.Object.mem "horizontalAlignment"
+             (Jsont.option Slicer_spec_horizontal_alignment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.horizontal_alignment)
+        |> Jsont.Object.mem "textFormat"
+             (Jsont.option Schemas_spreadsheets.Text_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text_format)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?apply_to_pivot_tables ?background_color ?background_color_style
       ?column_index ?data_range ?filter_criteria ?horizontal_alignment
@@ -1457,19 +1563,21 @@ module Slicer = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Slicer" (fun position slicer_id spec ->
-        { position; slicer_id; spec })
-    |> Jsont.Object.mem "position"
-         (Jsont.option Schemas_spreadsheets.Embedded_object_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "slicerId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.slicer_id)
-    |> Jsont.Object.mem "spec" (Jsont.option Slicer_spec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spec)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Slicer" (fun position slicer_id spec ->
+             { position; slicer_id; spec })
+        |> Jsont.Object.mem "position"
+             (Jsont.option Schemas_spreadsheets.Embedded_object_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.position)
+        |> Jsont.Object.mem "slicerId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.slicer_id)
+        |> Jsont.Object.mem "spec" (Jsont.option Slicer_spec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spec)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?position ?slicer_id ?spec () = { position; slicer_id; spec }
 end
@@ -1478,11 +1586,13 @@ module Add_slicer_request = struct
   type t = { slicer : Slicer.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_slicer_request" (fun slicer -> { slicer })
-    |> Jsont.Object.mem "slicer" (Jsont.option Slicer.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.slicer)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_slicer_request" (fun slicer -> { slicer })
+        |> Jsont.Object.mem "slicer" (Jsont.option Slicer.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.slicer)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?slicer () = { slicer }
 end
@@ -1491,11 +1601,13 @@ module Add_slicer_response = struct
   type t = { slicer : Slicer.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_slicer_response" (fun slicer -> { slicer })
-    |> Jsont.Object.mem "slicer" (Jsont.option Slicer.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.slicer)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_slicer_response" (fun slicer -> { slicer })
+        |> Jsont.Object.mem "slicer" (Jsont.option Slicer.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.slicer)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?slicer () = { slicer }
 end
@@ -1556,21 +1668,25 @@ module Table_column_properties_column_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Table_column_properties_column_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Table_column_properties_column_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Table_column_data_validation_rule = struct
   type t = { condition : Schemas_spreadsheets.Boolean_condition.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_column_data_validation_rule" (fun condition ->
-        { condition })
-    |> Jsont.Object.mem "condition"
-         (Jsont.option Schemas_spreadsheets.Boolean_condition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_column_data_validation_rule"
+           (fun condition -> { condition })
+        |> Jsont.Object.mem "condition"
+             (Jsont.option Schemas_spreadsheets.Boolean_condition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?condition () = { condition }
 end
@@ -1584,24 +1700,26 @@ module Table_column_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_column_properties"
-      (fun column_index column_name column_type data_validation_rule ->
-        { column_index; column_name; column_type; data_validation_rule })
-    |> Jsont.Object.mem "columnIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_index)
-    |> Jsont.Object.mem "columnName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_name)
-    |> Jsont.Object.mem "columnType"
-         (Jsont.option Table_column_properties_column_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_type)
-    |> Jsont.Object.mem "dataValidationRule"
-         (Jsont.option Table_column_data_validation_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_validation_rule)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_column_properties"
+           (fun column_index column_name column_type data_validation_rule ->
+             { column_index; column_name; column_type; data_validation_rule })
+        |> Jsont.Object.mem "columnIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_index)
+        |> Jsont.Object.mem "columnName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_name)
+        |> Jsont.Object.mem "columnType"
+             (Jsont.option Table_column_properties_column_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_type)
+        |> Jsont.Object.mem "dataValidationRule"
+             (Jsont.option Table_column_data_validation_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_validation_rule)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?column_index ?column_name ?column_type ?data_validation_rule () =
     { column_index; column_name; column_type; data_validation_rule }
@@ -1616,36 +1734,38 @@ module Table_rows_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_rows_properties"
-      (fun
-        first_band_color_style
-        footer_color_style
-        header_color_style
-        second_band_color_style
-      ->
-        {
-          first_band_color_style;
-          footer_color_style;
-          header_color_style;
-          second_band_color_style;
-        })
-    |> Jsont.Object.mem "firstBandColorStyle"
-         (Jsont.option Schemas_spreadsheets.Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_band_color_style)
-    |> Jsont.Object.mem "footerColorStyle"
-         (Jsont.option Schemas_spreadsheets.Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.footer_color_style)
-    |> Jsont.Object.mem "headerColorStyle"
-         (Jsont.option Schemas_spreadsheets.Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header_color_style)
-    |> Jsont.Object.mem "secondBandColorStyle"
-         (Jsont.option Schemas_spreadsheets.Color_style.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.second_band_color_style)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_rows_properties"
+           (fun
+             first_band_color_style
+             footer_color_style
+             header_color_style
+             second_band_color_style
+           ->
+             {
+               first_band_color_style;
+               footer_color_style;
+               header_color_style;
+               second_band_color_style;
+             })
+        |> Jsont.Object.mem "firstBandColorStyle"
+             (Jsont.option Schemas_spreadsheets.Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_band_color_style)
+        |> Jsont.Object.mem "footerColorStyle"
+             (Jsont.option Schemas_spreadsheets.Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.footer_color_style)
+        |> Jsont.Object.mem "headerColorStyle"
+             (Jsont.option Schemas_spreadsheets.Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header_color_style)
+        |> Jsont.Object.mem "secondBandColorStyle"
+             (Jsont.option Schemas_spreadsheets.Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.second_band_color_style)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?first_band_color_style ?footer_color_style ?header_color_style
       ?second_band_color_style () =
@@ -1667,28 +1787,30 @@ module Table = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table"
-      (fun column_properties name range rows_properties table_id ->
-        { column_properties; name; range; rows_properties; table_id })
-    |> Jsont.Object.mem "columnProperties"
-         (Jsont.option (Jsont.list Table_column_properties.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_properties)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "range"
-         (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range)
-    |> Jsont.Object.mem "rowsProperties"
-         (Jsont.option Table_rows_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows_properties)
-    |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table"
+           (fun column_properties name range rows_properties table_id ->
+             { column_properties; name; range; rows_properties; table_id })
+        |> Jsont.Object.mem "columnProperties"
+             (Jsont.option (Jsont.list Table_column_properties.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_properties)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "range"
+             (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.mem "rowsProperties"
+             (Jsont.option Table_rows_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows_properties)
+        |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?column_properties ?name ?range ?rows_properties ?table_id () =
     { column_properties; name; range; rows_properties; table_id }
@@ -1698,11 +1820,13 @@ module Add_table_request = struct
   type t = { table : Table.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_table_request" (fun table -> { table })
-    |> Jsont.Object.mem "table" (Jsont.option Table.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_table_request" (fun table -> { table })
+        |> Jsont.Object.mem "table" (Jsont.option Table.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?table () = { table }
 end
@@ -1711,11 +1835,13 @@ module Add_table_response = struct
   type t = { table : Table.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_table_response" (fun table -> { table })
-    |> Jsont.Object.mem "table" (Jsont.option Table.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_table_response" (fun table -> { table })
+        |> Jsont.Object.mem "table" (Jsont.option Table.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?table () = { table }
 end
@@ -1743,8 +1869,10 @@ module Person_properties_display_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Person_properties_display_format" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Person_properties_display_format" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Person_properties = struct
@@ -1754,16 +1882,18 @@ module Person_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Person_properties" (fun display_format email ->
-        { display_format; email })
-    |> Jsont.Object.mem "displayFormat"
-         (Jsont.option Person_properties_display_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_format)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Person_properties" (fun display_format email ->
+             { display_format; email })
+        |> Jsont.Object.mem "displayFormat"
+             (Jsont.option Person_properties_display_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_format)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_format ?email () = { display_format; email }
 end
@@ -1772,15 +1902,17 @@ module Rich_link_properties = struct
   type t = { mime_type : string option; uri : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rich_link_properties" (fun mime_type uri ->
-        { mime_type; uri })
-    |> Jsont.Object.mem "mimeType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mime_type)
-    |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rich_link_properties" (fun mime_type uri ->
+             { mime_type; uri })
+        |> Jsont.Object.mem "mimeType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mime_type)
+        |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mime_type ?uri () = { mime_type; uri }
 end
@@ -1792,17 +1924,20 @@ module Chip = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chip" (fun person_properties rich_link_properties ->
-        { person_properties; rich_link_properties })
-    |> Jsont.Object.mem "personProperties"
-         (Jsont.option Person_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.person_properties)
-    |> Jsont.Object.mem "richLinkProperties"
-         (Jsont.option Rich_link_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rich_link_properties)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Chip"
+           (fun person_properties rich_link_properties ->
+             { person_properties; rich_link_properties })
+        |> Jsont.Object.mem "personProperties"
+             (Jsont.option Person_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.person_properties)
+        |> Jsont.Object.mem "richLinkProperties"
+             (Jsont.option Rich_link_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rich_link_properties)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?person_properties ?rich_link_properties () =
     { person_properties; rich_link_properties }
@@ -1812,15 +1947,17 @@ module Chip_run = struct
   type t = { chip : Chip.t option; start_index : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chip_run" (fun chip start_index ->
-        { chip; start_index })
-    |> Jsont.Object.mem "chip" (Jsont.option Chip.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chip)
-    |> Jsont.Object.mem "startIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_index)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Chip_run" (fun chip start_index ->
+             { chip; start_index })
+        |> Jsont.Object.mem "chip" (Jsont.option Chip.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chip)
+        |> Jsont.Object.mem "startIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_index)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?chip ?start_index () = { chip; start_index }
 end
@@ -1832,17 +1969,19 @@ module Data_source_formula = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_source_formula"
-      (fun data_execution_status data_source_id ->
-        { data_execution_status; data_source_id })
-    |> Jsont.Object.mem "dataExecutionStatus"
-         (Jsont.option Schemas_spreadsheets.Data_execution_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_execution_status)
-    |> Jsont.Object.mem "dataSourceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_source_formula"
+           (fun data_execution_status data_source_id ->
+             { data_execution_status; data_source_id })
+        |> Jsont.Object.mem "dataExecutionStatus"
+             (Jsont.option Schemas_spreadsheets.Data_execution_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_execution_status)
+        |> Jsont.Object.mem "dataSourceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_execution_status ?data_source_id () =
     { data_execution_status; data_source_id }
@@ -1870,8 +2009,10 @@ module Data_source_table_column_selection_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Data_source_table_column_selection_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Data_source_table_column_selection_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Data_source_table = struct
@@ -1886,53 +2027,56 @@ module Data_source_table = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_source_table"
-      (fun
-        column_selection_type
-        columns
-        data_execution_status
-        data_source_id
-        filter_specs
-        row_limit
-        sort_specs
-      ->
-        {
-          column_selection_type;
-          columns;
-          data_execution_status;
-          data_source_id;
-          filter_specs;
-          row_limit;
-          sort_specs;
-        })
-    |> Jsont.Object.mem "columnSelectionType"
-         (Jsont.option Data_source_table_column_selection_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_selection_type)
-    |> Jsont.Object.mem "columns"
-         (Jsont.option
-            (Jsont.list Schemas_spreadsheets.Data_source_column_reference.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.columns)
-    |> Jsont.Object.mem "dataExecutionStatus"
-         (Jsont.option Schemas_spreadsheets.Data_execution_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_execution_status)
-    |> Jsont.Object.mem "dataSourceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_id)
-    |> Jsont.Object.mem "filterSpecs"
-         (Jsont.option (Jsont.list Schemas_spreadsheets.Filter_spec.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_specs)
-    |> Jsont.Object.mem "rowLimit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.row_limit)
-    |> Jsont.Object.mem "sortSpecs"
-         (Jsont.option (Jsont.list Schemas_spreadsheets.Sort_spec.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sort_specs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_source_table"
+           (fun
+             column_selection_type
+             columns
+             data_execution_status
+             data_source_id
+             filter_specs
+             row_limit
+             sort_specs
+           ->
+             {
+               column_selection_type;
+               columns;
+               data_execution_status;
+               data_source_id;
+               filter_specs;
+               row_limit;
+               sort_specs;
+             })
+        |> Jsont.Object.mem "columnSelectionType"
+             (Jsont.option Data_source_table_column_selection_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_selection_type)
+        |> Jsont.Object.mem "columns"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_spreadsheets.Data_source_column_reference.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.columns)
+        |> Jsont.Object.mem "dataExecutionStatus"
+             (Jsont.option Schemas_spreadsheets.Data_execution_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_execution_status)
+        |> Jsont.Object.mem "dataSourceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_id)
+        |> Jsont.Object.mem "filterSpecs"
+             (Jsont.option (Jsont.list Schemas_spreadsheets.Filter_spec.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_specs)
+        |> Jsont.Object.mem "rowLimit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.row_limit)
+        |> Jsont.Object.mem "sortSpecs"
+             (Jsont.option (Jsont.list Schemas_spreadsheets.Sort_spec.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort_specs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?column_selection_type ?columns ?data_execution_status
       ?data_source_id ?filter_specs ?row_limit ?sort_specs () =
@@ -1956,23 +2100,25 @@ module Data_validation_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_validation_rule"
-      (fun condition input_message show_custom_ui strict ->
-        { condition; input_message; show_custom_ui; strict })
-    |> Jsont.Object.mem "condition"
-         (Jsont.option Schemas_spreadsheets.Boolean_condition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "inputMessage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_message)
-    |> Jsont.Object.mem "showCustomUi" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.show_custom_ui)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_validation_rule"
+           (fun condition input_message show_custom_ui strict ->
+             { condition; input_message; show_custom_ui; strict })
+        |> Jsont.Object.mem "condition"
+             (Jsont.option Schemas_spreadsheets.Boolean_condition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.mem "inputMessage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_message)
+        |> Jsont.Object.mem "showCustomUi" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.show_custom_ui)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?condition ?input_message ?show_custom_ui ?strict () =
     { condition; input_message; show_custom_ui; strict }
@@ -2019,23 +2165,27 @@ module Error_value_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Error_value_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Error_value_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Error_value = struct
   type t = { message : string option; type_ : Error_value_type.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Error_value" (fun message type_ ->
-        { message; type_ })
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "type" (Jsont.option Error_value_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Error_value" (fun message type_ ->
+             { message; type_ })
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "type" (Jsont.option Error_value_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?message ?type_ () = { message; type_ }
 end
@@ -2050,25 +2200,34 @@ module Extended_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Extended_value"
-      (fun bool_value error_value formula_value number_value string_value ->
-        { bool_value; error_value; formula_value; number_value; string_value })
-    |> Jsont.Object.mem "boolValue" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bool_value)
-    |> Jsont.Object.mem "errorValue" (Jsont.option Error_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_value)
-    |> Jsont.Object.mem "formulaValue" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.formula_value)
-    |> Jsont.Object.mem "numberValue" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.number_value)
-    |> Jsont.Object.mem "stringValue" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.string_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Extended_value"
+           (fun
+             bool_value error_value formula_value number_value string_value ->
+             {
+               bool_value;
+               error_value;
+               formula_value;
+               number_value;
+               string_value;
+             })
+        |> Jsont.Object.mem "boolValue" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bool_value)
+        |> Jsont.Object.mem "errorValue" (Jsont.option Error_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_value)
+        |> Jsont.Object.mem "formulaValue" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.formula_value)
+        |> Jsont.Object.mem "numberValue" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.number_value)
+        |> Jsont.Object.mem "stringValue" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.string_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bool_value ?error_value ?formula_value ?number_value ?string_value
       () =
@@ -2079,15 +2238,17 @@ module Pivot_group_limit = struct
   type t = { apply_order : int option; count_limit : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pivot_group_limit" (fun apply_order count_limit ->
-        { apply_order; count_limit })
-    |> Jsont.Object.mem "applyOrder" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.apply_order)
-    |> Jsont.Object.mem "countLimit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.count_limit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pivot_group_limit"
+           (fun apply_order count_limit -> { apply_order; count_limit })
+        |> Jsont.Object.mem "applyOrder" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.apply_order)
+        |> Jsont.Object.mem "countLimit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.count_limit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?apply_order ?count_limit () = { apply_order; count_limit }
 end
@@ -2151,19 +2312,23 @@ module Date_time_rule_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Date_time_rule_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Date_time_rule_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Date_time_rule = struct
   type t = { type_ : Date_time_rule_type.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Date_time_rule" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Jsont.option Date_time_rule_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Date_time_rule" (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Jsont.option Date_time_rule_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ () = { type_ }
 end
@@ -2176,18 +2341,20 @@ module Histogram_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Histogram_rule" (fun end_ interval start ->
-        { end_; interval; start })
-    |> Jsont.Object.mem "end" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_)
-    |> Jsont.Object.mem "interval" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "start" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Histogram_rule" (fun end_ interval start ->
+             { end_; interval; start })
+        |> Jsont.Object.mem "end" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_)
+        |> Jsont.Object.mem "interval" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "start" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_ ?interval ?start () = { end_; interval; start }
 end
@@ -2199,16 +2366,18 @@ module Manual_rule_group = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Manual_rule_group" (fun group_name items ->
-        { group_name; items })
-    |> Jsont.Object.mem "groupName" (Jsont.option Extended_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.group_name)
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Extended_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Manual_rule_group" (fun group_name items ->
+             { group_name; items })
+        |> Jsont.Object.mem "groupName" (Jsont.option Extended_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.group_name)
+        |> Jsont.Object.mem "items"
+             (Jsont.option (Jsont.list Extended_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?group_name ?items () = { group_name; items }
 end
@@ -2217,12 +2386,14 @@ module Manual_rule = struct
   type t = { groups : Manual_rule_group.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Manual_rule" (fun groups -> { groups })
-    |> Jsont.Object.mem "groups"
-         (Jsont.option (Jsont.list Manual_rule_group.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.groups)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Manual_rule" (fun groups -> { groups })
+        |> Jsont.Object.mem "groups"
+             (Jsont.option (Jsont.list Manual_rule_group.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.groups)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?groups () = { groups }
 end
@@ -2235,19 +2406,21 @@ module Pivot_group_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pivot_group_rule"
-      (fun date_time_rule histogram_rule manual_rule ->
-        { date_time_rule; histogram_rule; manual_rule })
-    |> Jsont.Object.mem "dateTimeRule" (Jsont.option Date_time_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date_time_rule)
-    |> Jsont.Object.mem "histogramRule" (Jsont.option Histogram_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.histogram_rule)
-    |> Jsont.Object.mem "manualRule" (Jsont.option Manual_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.manual_rule)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pivot_group_rule"
+           (fun date_time_rule histogram_rule manual_rule ->
+             { date_time_rule; histogram_rule; manual_rule })
+        |> Jsont.Object.mem "dateTimeRule" (Jsont.option Date_time_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date_time_rule)
+        |> Jsont.Object.mem "histogramRule" (Jsont.option Histogram_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.histogram_rule)
+        |> Jsont.Object.mem "manualRule" (Jsont.option Manual_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.manual_rule)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?date_time_rule ?histogram_rule ?manual_rule () =
     { date_time_rule; histogram_rule; manual_rule }
@@ -2269,24 +2442,28 @@ module Pivot_group_sort_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pivot_group_sort_order" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pivot_group_sort_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Pivot_group_sort_value_bucket = struct
   type t = { buckets : Extended_value.t list option; values_index : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pivot_group_sort_value_bucket"
-      (fun buckets values_index -> { buckets; values_index })
-    |> Jsont.Object.mem "buckets"
-         (Jsont.option (Jsont.list Extended_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.buckets)
-    |> Jsont.Object.mem "valuesIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.values_index)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pivot_group_sort_value_bucket"
+           (fun buckets values_index -> { buckets; values_index })
+        |> Jsont.Object.mem "buckets"
+             (Jsont.option (Jsont.list Extended_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.buckets)
+        |> Jsont.Object.mem "valuesIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.values_index)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?buckets ?values_index () = { buckets; values_index }
 end
@@ -2295,15 +2472,17 @@ module Pivot_group_value_metadata = struct
   type t = { collapsed : bool option; value : Extended_value.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pivot_group_value_metadata" (fun collapsed value ->
-        { collapsed; value })
-    |> Jsont.Object.mem "collapsed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.collapsed)
-    |> Jsont.Object.mem "value" (Jsont.option Extended_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pivot_group_value_metadata"
+           (fun collapsed value -> { collapsed; value })
+        |> Jsont.Object.mem "collapsed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.collapsed)
+        |> Jsont.Object.mem "value" (Jsont.option Extended_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?collapsed ?value () = { collapsed; value }
 end
@@ -2324,65 +2503,69 @@ module Pivot_group = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pivot_group"
-      (fun
-        data_source_column_reference
-        group_limit
-        group_rule
-        label
-        repeat_headings
-        show_totals
-        sort_order
-        source_column_offset
-        value_bucket
-        value_metadata
-      ->
-        {
-          data_source_column_reference;
-          group_limit;
-          group_rule;
-          label;
-          repeat_headings;
-          show_totals;
-          sort_order;
-          source_column_offset;
-          value_bucket;
-          value_metadata;
-        })
-    |> Jsont.Object.mem "dataSourceColumnReference"
-         (Jsont.option Schemas_spreadsheets.Data_source_column_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_column_reference)
-    |> Jsont.Object.mem "groupLimit" (Jsont.option Pivot_group_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.group_limit)
-    |> Jsont.Object.mem "groupRule" (Jsont.option Pivot_group_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.group_rule)
-    |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "repeatHeadings" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repeat_headings)
-    |> Jsont.Object.mem "showTotals" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.show_totals)
-    |> Jsont.Object.mem "sortOrder" (Jsont.option Pivot_group_sort_order.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sort_order)
-    |> Jsont.Object.mem "sourceColumnOffset" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_column_offset)
-    |> Jsont.Object.mem "valueBucket"
-         (Jsont.option Pivot_group_sort_value_bucket.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value_bucket)
-    |> Jsont.Object.mem "valueMetadata"
-         (Jsont.option (Jsont.list Pivot_group_value_metadata.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value_metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pivot_group"
+           (fun
+             data_source_column_reference
+             group_limit
+             group_rule
+             label
+             repeat_headings
+             show_totals
+             sort_order
+             source_column_offset
+             value_bucket
+             value_metadata
+           ->
+             {
+               data_source_column_reference;
+               group_limit;
+               group_rule;
+               label;
+               repeat_headings;
+               show_totals;
+               sort_order;
+               source_column_offset;
+               value_bucket;
+               value_metadata;
+             })
+        |> Jsont.Object.mem "dataSourceColumnReference"
+             (Jsont.option
+                Schemas_spreadsheets.Data_source_column_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_column_reference)
+        |> Jsont.Object.mem "groupLimit" (Jsont.option Pivot_group_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.group_limit)
+        |> Jsont.Object.mem "groupRule" (Jsont.option Pivot_group_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.group_rule)
+        |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "repeatHeadings" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repeat_headings)
+        |> Jsont.Object.mem "showTotals" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.show_totals)
+        |> Jsont.Object.mem "sortOrder"
+             (Jsont.option Pivot_group_sort_order.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort_order)
+        |> Jsont.Object.mem "sourceColumnOffset" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_column_offset)
+        |> Jsont.Object.mem "valueBucket"
+             (Jsont.option Pivot_group_sort_value_bucket.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value_bucket)
+        |> Jsont.Object.mem "valueMetadata"
+             (Jsont.option (Jsont.list Pivot_group_value_metadata.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value_metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_source_column_reference ?group_limit ?group_rule ?label
       ?repeat_headings ?show_totals ?sort_order ?source_column_offset
@@ -2409,21 +2592,23 @@ module Pivot_filter_criteria = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pivot_filter_criteria"
-      (fun condition visible_by_default visible_values ->
-        { condition; visible_by_default; visible_values })
-    |> Jsont.Object.mem "condition"
-         (Jsont.option Schemas_spreadsheets.Boolean_condition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "visibleByDefault" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visible_by_default)
-    |> Jsont.Object.mem "visibleValues"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visible_values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pivot_filter_criteria"
+           (fun condition visible_by_default visible_values ->
+             { condition; visible_by_default; visible_values })
+        |> Jsont.Object.mem "condition"
+             (Jsont.option Schemas_spreadsheets.Boolean_condition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.mem "visibleByDefault" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visible_by_default)
+        |> Jsont.Object.mem "visibleValues"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visible_values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?condition ?visible_by_default ?visible_values () =
     { condition; visible_by_default; visible_values }
@@ -2438,21 +2623,29 @@ module Pivot_filter_spec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pivot_filter_spec"
-      (fun column_offset_index data_source_column_reference filter_criteria ->
-        { column_offset_index; data_source_column_reference; filter_criteria })
-    |> Jsont.Object.mem "columnOffsetIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_offset_index)
-    |> Jsont.Object.mem "dataSourceColumnReference"
-         (Jsont.option Schemas_spreadsheets.Data_source_column_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_column_reference)
-    |> Jsont.Object.mem "filterCriteria"
-         (Jsont.option Pivot_filter_criteria.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_criteria)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pivot_filter_spec"
+           (fun
+             column_offset_index data_source_column_reference filter_criteria ->
+             {
+               column_offset_index;
+               data_source_column_reference;
+               filter_criteria;
+             })
+        |> Jsont.Object.mem "columnOffsetIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_offset_index)
+        |> Jsont.Object.mem "dataSourceColumnReference"
+             (Jsont.option
+                Schemas_spreadsheets.Data_source_column_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_column_reference)
+        |> Jsont.Object.mem "filterCriteria"
+             (Jsont.option Pivot_filter_criteria.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_criteria)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?column_offset_index ?data_source_column_reference ?filter_criteria
       () =
@@ -2473,8 +2666,10 @@ module Pivot_table_value_layout = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pivot_table_value_layout" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pivot_table_value_layout" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pivot_value_calculated_display_type = struct
@@ -2502,8 +2697,10 @@ module Pivot_value_calculated_display_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pivot_value_calculated_display_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pivot_value_calculated_display_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pivot_value_summarize_function = struct
@@ -2567,8 +2764,10 @@ module Pivot_value_summarize_function = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pivot_value_summarize_function" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pivot_value_summarize_function" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pivot_value = struct
@@ -2583,45 +2782,48 @@ module Pivot_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pivot_value"
-      (fun
-        calculated_display_type
-        data_source_column_reference
-        formula
-        name
-        source_column_offset
-        summarize_function
-      ->
-        {
-          calculated_display_type;
-          data_source_column_reference;
-          formula;
-          name;
-          source_column_offset;
-          summarize_function;
-        })
-    |> Jsont.Object.mem "calculatedDisplayType"
-         (Jsont.option Pivot_value_calculated_display_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.calculated_display_type)
-    |> Jsont.Object.mem "dataSourceColumnReference"
-         (Jsont.option Schemas_spreadsheets.Data_source_column_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_column_reference)
-    |> Jsont.Object.mem "formula" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.formula)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "sourceColumnOffset" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_column_offset)
-    |> Jsont.Object.mem "summarizeFunction"
-         (Jsont.option Pivot_value_summarize_function.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.summarize_function)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pivot_value"
+           (fun
+             calculated_display_type
+             data_source_column_reference
+             formula
+             name
+             source_column_offset
+             summarize_function
+           ->
+             {
+               calculated_display_type;
+               data_source_column_reference;
+               formula;
+               name;
+               source_column_offset;
+               summarize_function;
+             })
+        |> Jsont.Object.mem "calculatedDisplayType"
+             (Jsont.option Pivot_value_calculated_display_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.calculated_display_type)
+        |> Jsont.Object.mem "dataSourceColumnReference"
+             (Jsont.option
+                Schemas_spreadsheets.Data_source_column_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_column_reference)
+        |> Jsont.Object.mem "formula" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.formula)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "sourceColumnOffset" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_column_offset)
+        |> Jsont.Object.mem "summarizeFunction"
+             (Jsont.option Pivot_value_summarize_function.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.summarize_function)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?calculated_display_type ?data_source_column_reference ?formula ?name
       ?source_column_offset ?summarize_function () =
@@ -2649,65 +2851,68 @@ module Pivot_table = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pivot_table"
-      (fun
-        columns
-        criteria
-        data_execution_status
-        data_source_id
-        filter_specs
-        rows
-        source
-        value_layout
-        values
-      ->
-        {
-          columns;
-          criteria;
-          data_execution_status;
-          data_source_id;
-          filter_specs;
-          rows;
-          source;
-          value_layout;
-          values;
-        })
-    |> Jsont.Object.mem "columns"
-         (Jsont.option (Jsont.list Pivot_group.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.columns)
-    |> Jsont.Object.mem "criteria"
-         (Jsont.option (Jsont.Object.as_string_map Pivot_filter_criteria.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.criteria)
-    |> Jsont.Object.mem "dataExecutionStatus"
-         (Jsont.option Schemas_spreadsheets.Data_execution_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_execution_status)
-    |> Jsont.Object.mem "dataSourceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_id)
-    |> Jsont.Object.mem "filterSpecs"
-         (Jsont.option (Jsont.list Pivot_filter_spec.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_specs)
-    |> Jsont.Object.mem "rows"
-         (Jsont.option (Jsont.list Pivot_group.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows)
-    |> Jsont.Object.mem "source"
-         (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "valueLayout"
-         (Jsont.option Pivot_table_value_layout.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value_layout)
-    |> Jsont.Object.mem "values"
-         (Jsont.option (Jsont.list Pivot_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pivot_table"
+           (fun
+             columns
+             criteria
+             data_execution_status
+             data_source_id
+             filter_specs
+             rows
+             source
+             value_layout
+             values
+           ->
+             {
+               columns;
+               criteria;
+               data_execution_status;
+               data_source_id;
+               filter_specs;
+               rows;
+               source;
+               value_layout;
+               values;
+             })
+        |> Jsont.Object.mem "columns"
+             (Jsont.option (Jsont.list Pivot_group.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.columns)
+        |> Jsont.Object.mem "criteria"
+             (Jsont.option
+                (Jsont.Object.as_string_map Pivot_filter_criteria.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.criteria)
+        |> Jsont.Object.mem "dataExecutionStatus"
+             (Jsont.option Schemas_spreadsheets.Data_execution_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_execution_status)
+        |> Jsont.Object.mem "dataSourceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_id)
+        |> Jsont.Object.mem "filterSpecs"
+             (Jsont.option (Jsont.list Pivot_filter_spec.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_specs)
+        |> Jsont.Object.mem "rows"
+             (Jsont.option (Jsont.list Pivot_group.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows)
+        |> Jsont.Object.mem "source"
+             (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "valueLayout"
+             (Jsont.option Pivot_table_value_layout.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value_layout)
+        |> Jsont.Object.mem "values"
+             (Jsont.option (Jsont.list Pivot_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?columns ?criteria ?data_execution_status ?data_source_id
       ?filter_specs ?rows ?source ?value_layout ?values () =
@@ -2731,16 +2936,18 @@ module Text_format_run = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Text_format_run" (fun format start_index ->
-        { format; start_index })
-    |> Jsont.Object.mem "format"
-         (Jsont.option Schemas_spreadsheets.Text_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "startIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_index)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Text_format_run" (fun format start_index ->
+             { format; start_index })
+        |> Jsont.Object.mem "format"
+             (Jsont.option Schemas_spreadsheets.Text_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "startIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_index)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?format ?start_index () = { format; start_index }
 end
@@ -2763,81 +2970,85 @@ module Cell_data = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cell_data"
-      (fun
-        chip_runs
-        data_source_formula
-        data_source_table
-        data_validation
-        effective_format
-        effective_value
-        formatted_value
-        hyperlink
-        note
-        pivot_table
-        text_format_runs
-        user_entered_format
-        user_entered_value
-      ->
-        {
-          chip_runs;
-          data_source_formula;
-          data_source_table;
-          data_validation;
-          effective_format;
-          effective_value;
-          formatted_value;
-          hyperlink;
-          note;
-          pivot_table;
-          text_format_runs;
-          user_entered_format;
-          user_entered_value;
-        })
-    |> Jsont.Object.mem "chipRuns"
-         (Jsont.option (Jsont.list Chip_run.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chip_runs)
-    |> Jsont.Object.mem "dataSourceFormula"
-         (Jsont.option Data_source_formula.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_formula)
-    |> Jsont.Object.mem "dataSourceTable" (Jsont.option Data_source_table.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_table)
-    |> Jsont.Object.mem "dataValidation"
-         (Jsont.option Data_validation_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_validation)
-    |> Jsont.Object.mem "effectiveFormat" (Jsont.option Cell_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_format)
-    |> Jsont.Object.mem "effectiveValue" (Jsont.option Extended_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_value)
-    |> Jsont.Object.mem "formattedValue" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.formatted_value)
-    |> Jsont.Object.mem "hyperlink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hyperlink)
-    |> Jsont.Object.mem "note" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.note)
-    |> Jsont.Object.mem "pivotTable" (Jsont.option Pivot_table.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pivot_table)
-    |> Jsont.Object.mem "textFormatRuns"
-         (Jsont.option (Jsont.list Text_format_run.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_format_runs)
-    |> Jsont.Object.mem "userEnteredFormat" (Jsont.option Cell_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_entered_format)
-    |> Jsont.Object.mem "userEnteredValue" (Jsont.option Extended_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_entered_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cell_data"
+           (fun
+             chip_runs
+             data_source_formula
+             data_source_table
+             data_validation
+             effective_format
+             effective_value
+             formatted_value
+             hyperlink
+             note
+             pivot_table
+             text_format_runs
+             user_entered_format
+             user_entered_value
+           ->
+             {
+               chip_runs;
+               data_source_formula;
+               data_source_table;
+               data_validation;
+               effective_format;
+               effective_value;
+               formatted_value;
+               hyperlink;
+               note;
+               pivot_table;
+               text_format_runs;
+               user_entered_format;
+               user_entered_value;
+             })
+        |> Jsont.Object.mem "chipRuns"
+             (Jsont.option (Jsont.list Chip_run.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chip_runs)
+        |> Jsont.Object.mem "dataSourceFormula"
+             (Jsont.option Data_source_formula.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_formula)
+        |> Jsont.Object.mem "dataSourceTable"
+             (Jsont.option Data_source_table.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_table)
+        |> Jsont.Object.mem "dataValidation"
+             (Jsont.option Data_validation_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_validation)
+        |> Jsont.Object.mem "effectiveFormat" (Jsont.option Cell_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_format)
+        |> Jsont.Object.mem "effectiveValue" (Jsont.option Extended_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_value)
+        |> Jsont.Object.mem "formattedValue" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.formatted_value)
+        |> Jsont.Object.mem "hyperlink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hyperlink)
+        |> Jsont.Object.mem "note" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.note)
+        |> Jsont.Object.mem "pivotTable" (Jsont.option Pivot_table.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pivot_table)
+        |> Jsont.Object.mem "textFormatRuns"
+             (Jsont.option (Jsont.list Text_format_run.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text_format_runs)
+        |> Jsont.Object.mem "userEnteredFormat" (Jsont.option Cell_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_entered_format)
+        |> Jsont.Object.mem "userEnteredValue"
+             (Jsont.option Extended_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_entered_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?chip_runs ?data_source_formula ?data_source_table ?data_validation
       ?effective_format ?effective_value ?formatted_value ?hyperlink ?note
@@ -2864,12 +3075,14 @@ module Row_data = struct
   type t = { values : Cell_data.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Row_data" (fun values -> { values })
-    |> Jsont.Object.mem "values"
-         (Jsont.option (Jsont.list Cell_data.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Row_data" (fun values -> { values })
+        |> Jsont.Object.mem "values"
+             (Jsont.option (Jsont.list Cell_data.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?values () = { values }
 end
@@ -2883,24 +3096,26 @@ module Append_cells_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Append_cells_request"
-      (fun fields rows sheet_id table_id ->
-        { fields; rows; sheet_id; table_id })
-    |> Jsont.Object.mem "fields"
-         (Gcloud_runtime.optional Gcloud_runtime.field_mask)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "rows"
-         (Jsont.option (Jsont.list Row_data.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows)
-    |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sheet_id)
-    |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Append_cells_request"
+           (fun fields rows sheet_id table_id ->
+             { fields; rows; sheet_id; table_id })
+        |> Jsont.Object.mem "fields"
+             (Gcloud_runtime.optional Gcloud_runtime.field_mask)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "rows"
+             (Jsont.option (Jsont.list Row_data.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows)
+        |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sheet_id)
+        |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fields ?rows ?sheet_id ?table_id () =
     { fields; rows; sheet_id; table_id }
@@ -2922,8 +3137,10 @@ module Append_dimension_request_dimension = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Append_dimension_request_dimension" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Append_dimension_request_dimension" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Append_dimension_request = struct
@@ -2934,19 +3151,21 @@ module Append_dimension_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Append_dimension_request"
-      (fun dimension length sheet_id -> { dimension; length; sheet_id })
-    |> Jsont.Object.mem "dimension"
-         (Jsont.option Append_dimension_request_dimension.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dimension)
-    |> Jsont.Object.mem "length" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.length)
-    |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sheet_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Append_dimension_request"
+           (fun dimension length sheet_id -> { dimension; length; sheet_id })
+        |> Jsont.Object.mem "dimension"
+             (Jsont.option Append_dimension_request_dimension.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dimension)
+        |> Jsont.Object.mem "length" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.length)
+        |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sheet_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dimension ?length ?sheet_id () = { dimension; length; sheet_id }
 end
@@ -2967,8 +3186,10 @@ module Source_and_destination_dimension = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Source_and_destination_dimension" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Source_and_destination_dimension" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Source_and_destination = struct
@@ -2979,20 +3200,23 @@ module Source_and_destination = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Source_and_destination"
-      (fun dimension fill_length source -> { dimension; fill_length; source })
-    |> Jsont.Object.mem "dimension"
-         (Jsont.option Source_and_destination_dimension.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dimension)
-    |> Jsont.Object.mem "fillLength" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fill_length)
-    |> Jsont.Object.mem "source"
-         (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Source_and_destination"
+           (fun dimension fill_length source ->
+             { dimension; fill_length; source })
+        |> Jsont.Object.mem "dimension"
+             (Jsont.option Source_and_destination_dimension.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dimension)
+        |> Jsont.Object.mem "fillLength" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fill_length)
+        |> Jsont.Object.mem "source"
+             (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dimension ?fill_length ?source () =
     { dimension; fill_length; source }
@@ -3006,21 +3230,23 @@ module Auto_fill_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auto_fill_request"
-      (fun range source_and_destination use_alternate_series ->
-        { range; source_and_destination; use_alternate_series })
-    |> Jsont.Object.mem "range"
-         (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range)
-    |> Jsont.Object.mem "sourceAndDestination"
-         (Jsont.option Source_and_destination.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_and_destination)
-    |> Jsont.Object.mem "useAlternateSeries" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_alternate_series)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auto_fill_request"
+           (fun range source_and_destination use_alternate_series ->
+             { range; source_and_destination; use_alternate_series })
+        |> Jsont.Object.mem "range"
+             (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.mem "sourceAndDestination"
+             (Jsont.option Source_and_destination.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_and_destination)
+        |> Jsont.Object.mem "useAlternateSeries" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_alternate_series)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?range ?source_and_destination ?use_alternate_series () =
     { range; source_and_destination; use_alternate_series }
@@ -3034,17 +3260,20 @@ module Data_source_sheet_dimension_range = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_source_sheet_dimension_range"
-      (fun column_references sheet_id -> { column_references; sheet_id })
-    |> Jsont.Object.mem "columnReferences"
-         (Jsont.option
-            (Jsont.list Schemas_spreadsheets.Data_source_column_reference.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_references)
-    |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sheet_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_source_sheet_dimension_range"
+           (fun column_references sheet_id -> { column_references; sheet_id })
+        |> Jsont.Object.mem "columnReferences"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_spreadsheets.Data_source_column_reference.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_references)
+        |> Jsont.Object.mem "sheetId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sheet_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?column_references ?sheet_id () = { column_references; sheet_id }
 end
@@ -3056,17 +3285,19 @@ module Auto_resize_dimensions_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auto_resize_dimensions_request"
-      (fun data_source_sheet_dimensions dimensions ->
-        { data_source_sheet_dimensions; dimensions })
-    |> Jsont.Object.mem "dataSourceSheetDimensions"
-         (Jsont.option Data_source_sheet_dimension_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_source_sheet_dimensions)
-    |> Jsont.Object.mem "dimensions" (Jsont.option Dimension_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dimensions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auto_resize_dimensions_request"
+           (fun data_source_sheet_dimensions dimensions ->
+             { data_source_sheet_dimensions; dimensions })
+        |> Jsont.Object.mem "dataSourceSheetDimensions"
+             (Jsont.option Data_source_sheet_dimension_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_source_sheet_dimensions)
+        |> Jsont.Object.mem "dimensions" (Jsont.option Dimension_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dimensions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_source_sheet_dimensions ?dimensions () =
     { data_source_sheet_dimensions; dimensions }
@@ -3083,31 +3314,33 @@ module Basic_filter = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Basic_filter"
-      (fun criteria filter_specs range sort_specs table_id ->
-        { criteria; filter_specs; range; sort_specs; table_id })
-    |> Jsont.Object.mem "criteria"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Schemas_spreadsheets.Filter_criteria.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.criteria)
-    |> Jsont.Object.mem "filterSpecs"
-         (Jsont.option (Jsont.list Schemas_spreadsheets.Filter_spec.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_specs)
-    |> Jsont.Object.mem "range"
-         (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range)
-    |> Jsont.Object.mem "sortSpecs"
-         (Jsont.option (Jsont.list Schemas_spreadsheets.Sort_spec.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sort_specs)
-    |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Basic_filter"
+           (fun criteria filter_specs range sort_specs table_id ->
+             { criteria; filter_specs; range; sort_specs; table_id })
+        |> Jsont.Object.mem "criteria"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Schemas_spreadsheets.Filter_criteria.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.criteria)
+        |> Jsont.Object.mem "filterSpecs"
+             (Jsont.option (Jsont.list Schemas_spreadsheets.Filter_spec.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_specs)
+        |> Jsont.Object.mem "range"
+             (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.mem "sortSpecs"
+             (Jsont.option (Jsont.list Schemas_spreadsheets.Sort_spec.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort_specs)
+        |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?criteria ?filter_specs ?range ?sort_specs ?table_id () =
     { criteria; filter_specs; range; sort_specs; table_id }
@@ -3138,6 +3371,8 @@ module Batch_update_spreadsheet_request_comments_view_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Batch_update_spreadsheet_request_comments_view_mode"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Batch_update_spreadsheet_request_comments_view_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end

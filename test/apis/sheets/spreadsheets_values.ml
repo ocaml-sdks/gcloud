@@ -18,8 +18,10 @@ module Insert_data_option = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Insert_data_option" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Insert_data_option" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Response_date_time_render_option = struct
@@ -36,8 +38,10 @@ module Response_date_time_render_option = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Response_date_time_render_option" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Response_date_time_render_option" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Response_value_render_option = struct
@@ -56,8 +60,10 @@ module Response_value_render_option = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Response_value_render_option" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Response_value_render_option" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Value_input_option = struct
@@ -80,8 +86,10 @@ module Value_input_option = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Value_input_option" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Value_input_option" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Date_time_render_option = struct
@@ -98,8 +106,10 @@ module Date_time_render_option = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Date_time_render_option" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Date_time_render_option" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Major_dimension = struct
@@ -118,7 +128,10 @@ module Major_dimension = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Major_dimension" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Major_dimension" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Value_render_option = struct
@@ -137,8 +150,10 @@ module Value_render_option = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Value_render_option" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Value_render_option" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let append ~spreadsheet_id ~range ?include_values_in_response

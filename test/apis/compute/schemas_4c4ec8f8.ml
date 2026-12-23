@@ -12,32 +12,39 @@ module Customer_encryption_key = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Customer_encryption_key"
-      (fun
-        kms_key_name kms_key_service_account raw_key rsa_encrypted_key sha256 ->
-        {
-          kms_key_name;
-          kms_key_service_account;
-          raw_key;
-          rsa_encrypted_key;
-          sha256;
-        })
-    |> Jsont.Object.mem "kmsKeyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kms_key_name)
-    |> Jsont.Object.mem "kmsKeyServiceAccount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kms_key_service_account)
-    |> Jsont.Object.mem "rawKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.raw_key)
-    |> Jsont.Object.mem "rsaEncryptedKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rsa_encrypted_key)
-    |> Jsont.Object.mem "sha256" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha256)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Customer_encryption_key"
+           (fun
+             kms_key_name
+             kms_key_service_account
+             raw_key
+             rsa_encrypted_key
+             sha256
+           ->
+             {
+               kms_key_name;
+               kms_key_service_account;
+               raw_key;
+               rsa_encrypted_key;
+               sha256;
+             })
+        |> Jsont.Object.mem "kmsKeyName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kms_key_name)
+        |> Jsont.Object.mem "kmsKeyServiceAccount" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kms_key_service_account)
+        |> Jsont.Object.mem "rawKey" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.raw_key)
+        |> Jsont.Object.mem "rsaEncryptedKey" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rsa_encrypted_key)
+        |> Jsont.Object.mem "sha256" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha256)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?kms_key_name ?kms_key_service_account ?raw_key ?rsa_encrypted_key
       ?sha256 () =
@@ -115,19 +122,23 @@ module Guest_os_feature_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Guest_os_feature_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Guest_os_feature_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Guest_os_feature = struct
   type t = { type_ : Guest_os_feature_type.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Guest_os_feature" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Jsont.option Guest_os_feature_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Guest_os_feature" (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Jsont.option Guest_os_feature_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ () = { type_ }
 end

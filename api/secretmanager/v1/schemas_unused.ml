@@ -10,25 +10,32 @@ module Progress = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Progress"
-      (fun completed_version_count failed_version_count total_version_count ->
-        { completed_version_count; failed_version_count; total_version_count })
-    |> Jsont.Object.mem "completedVersionCount"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.completed_version_count)
-    |> Jsont.Object.mem "failedVersionCount"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.failed_version_count)
-    |> Jsont.Object.mem "totalVersionCount"
-         (Gcloud_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0
-         ~enc_omit:(fun v -> v = 0)
-         ~enc:(fun (r : t) -> r.total_version_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Progress"
+           (fun
+             completed_version_count failed_version_count total_version_count ->
+             {
+               completed_version_count;
+               failed_version_count;
+               total_version_count;
+             })
+        |> Jsont.Object.mem "completedVersionCount"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.completed_version_count)
+        |> Jsont.Object.mem "failedVersionCount"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.failed_version_count)
+        |> Jsont.Object.mem "totalVersionCount"
+             (Gcloud_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0
+             ~enc_omit:(fun v -> v = 0)
+             ~enc:(fun (r : t) -> r.total_version_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(completed_version_count = 0) ?(failed_version_count = 0)
       ?(total_version_count = 0) () =
@@ -48,64 +55,66 @@ module Operation_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Operation_metadata"
-      (fun
-        api_version
-        create_time
-        end_time
-        progress
-        requested_cancellation
-        status_message
-        target
-        verb
-      ->
-        {
-          api_version;
-          create_time;
-          end_time;
-          progress;
-          requested_cancellation;
-          status_message;
-          target;
-          verb;
-        })
-    |> Jsont.Object.mem "apiVersion"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.api_version)
-    |> Jsont.Object.mem "createTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "endTime"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "progress" (Jsont.option Progress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.progress)
-    |> Jsont.Object.mem "requestedCancellation"
-         (Gcloud_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.requested_cancellation)
-    |> Jsont.Object.mem "statusMessage"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.status_message)
-    |> Jsont.Object.mem "target"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.mem "verb"
-         (Gcloud_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.verb)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Operation_metadata"
+           (fun
+             api_version
+             create_time
+             end_time
+             progress
+             requested_cancellation
+             status_message
+             target
+             verb
+           ->
+             {
+               api_version;
+               create_time;
+               end_time;
+               progress;
+               requested_cancellation;
+               status_message;
+               target;
+               verb;
+             })
+        |> Jsont.Object.mem "apiVersion"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.api_version)
+        |> Jsont.Object.mem "createTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "endTime"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "progress" (Jsont.option Progress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.progress)
+        |> Jsont.Object.mem "requestedCancellation"
+             (Gcloud_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.requested_cancellation)
+        |> Jsont.Object.mem "statusMessage"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.status_message)
+        |> Jsont.Object.mem "target"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.mem "verb"
+             (Gcloud_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.verb)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(api_version = "") ?create_time ?end_time ?progress
       ?(requested_cancellation = false) ?(status_message = "") ?(target = "")

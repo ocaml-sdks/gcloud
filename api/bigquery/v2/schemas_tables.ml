@@ -9,17 +9,20 @@ module Aggregation_threshold_policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregation_threshold_policy"
-      (fun privacy_unit_columns threshold ->
-        { privacy_unit_columns; threshold })
-    |> Jsont.Object.mem "privacyUnitColumns"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.privacy_unit_columns)
-    |> Jsont.Object.mem "threshold" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.threshold)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregation_threshold_policy"
+           (fun privacy_unit_columns threshold ->
+             { privacy_unit_columns; threshold })
+        |> Jsont.Object.mem "privacyUnitColumns"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.privacy_unit_columns)
+        |> Jsont.Object.mem "threshold"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.threshold)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?privacy_unit_columns ?threshold () =
     { privacy_unit_columns; threshold }
@@ -54,8 +57,10 @@ module Big_lake_configuration_file_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Big_lake_configuration_file_format" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Big_lake_configuration_file_format" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Big_lake_configuration_metadata_export_mode = struct
@@ -74,8 +79,10 @@ module Big_lake_configuration_metadata_export_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Big_lake_configuration_metadata_export_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Big_lake_configuration_metadata_export_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Big_lake_configuration_table_format = struct
@@ -92,8 +99,10 @@ module Big_lake_configuration_table_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Big_lake_configuration_table_format" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Big_lake_configuration_table_format" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Big_lake_configuration = struct
@@ -106,40 +115,42 @@ module Big_lake_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Big_lake_configuration"
-      (fun
-        connection_id
-        file_format
-        metadata_export_mode
-        storage_uri
-        table_format
-      ->
-        {
-          connection_id;
-          file_format;
-          metadata_export_mode;
-          storage_uri;
-          table_format;
-        })
-    |> Jsont.Object.mem "connectionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connection_id)
-    |> Jsont.Object.mem "fileFormat"
-         (Jsont.option Big_lake_configuration_file_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_format)
-    |> Jsont.Object.mem "metadataExportMode"
-         (Jsont.option Big_lake_configuration_metadata_export_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata_export_mode)
-    |> Jsont.Object.mem "storageUri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage_uri)
-    |> Jsont.Object.mem "tableFormat"
-         (Jsont.option Big_lake_configuration_table_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_format)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Big_lake_configuration"
+           (fun
+             connection_id
+             file_format
+             metadata_export_mode
+             storage_uri
+             table_format
+           ->
+             {
+               connection_id;
+               file_format;
+               metadata_export_mode;
+               storage_uri;
+               table_format;
+             })
+        |> Jsont.Object.mem "connectionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connection_id)
+        |> Jsont.Object.mem "fileFormat"
+             (Jsont.option Big_lake_configuration_file_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_format)
+        |> Jsont.Object.mem "metadataExportMode"
+             (Jsont.option Big_lake_configuration_metadata_export_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata_export_mode)
+        |> Jsont.Object.mem "storageUri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.storage_uri)
+        |> Jsont.Object.mem "tableFormat"
+             (Jsont.option Big_lake_configuration_table_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_format)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?connection_id ?file_format ?metadata_export_mode ?storage_uri
       ?table_format () =
@@ -182,25 +193,28 @@ module Bqml_iteration_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bqml_iteration_result"
-      (fun duration_ms eval_loss index learn_rate training_loss ->
-        { duration_ms; eval_loss; index; learn_rate; training_loss })
-    |> Jsont.Object.mem "durationMs" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duration_ms)
-    |> Jsont.Object.mem "evalLoss" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eval_loss)
-    |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.mem "learnRate" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.learn_rate)
-    |> Jsont.Object.mem "trainingLoss" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.training_loss)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bqml_iteration_result"
+           (fun duration_ms eval_loss index learn_rate training_loss ->
+             { duration_ms; eval_loss; index; learn_rate; training_loss })
+        |> Jsont.Object.mem "durationMs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duration_ms)
+        |> Jsont.Object.mem "evalLoss" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eval_loss)
+        |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.index)
+        |> Jsont.Object.mem "learnRate" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.learn_rate)
+        |> Jsont.Object.mem "trainingLoss" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.training_loss)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?duration_ms ?eval_loss ?index ?learn_rate ?training_loss () =
     { duration_ms; eval_loss; index; learn_rate; training_loss }
@@ -220,59 +234,62 @@ module Bqml_training_run_training_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bqml_training_run_training_options"
-      (fun
-        early_stop
-        l1_reg
-        l2_reg
-        learn_rate
-        learn_rate_strategy
-        line_search_init_learn_rate
-        max_iteration
-        min_rel_progress
-        warm_start
-      ->
-        {
-          early_stop;
-          l1_reg;
-          l2_reg;
-          learn_rate;
-          learn_rate_strategy;
-          line_search_init_learn_rate;
-          max_iteration;
-          min_rel_progress;
-          warm_start;
-        })
-    |> Jsont.Object.mem "earlyStop" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.early_stop)
-    |> Jsont.Object.mem "l1Reg" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.l1_reg)
-    |> Jsont.Object.mem "l2Reg" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.l2_reg)
-    |> Jsont.Object.mem "learnRate" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.learn_rate)
-    |> Jsont.Object.mem "learnRateStrategy" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.learn_rate_strategy)
-    |> Jsont.Object.mem "lineSearchInitLearnRate"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line_search_init_learn_rate)
-    |> Jsont.Object.mem "maxIteration"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_iteration)
-    |> Jsont.Object.mem "minRelProgress" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_rel_progress)
-    |> Jsont.Object.mem "warmStart" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warm_start)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bqml_training_run_training_options"
+           (fun
+             early_stop
+             l1_reg
+             l2_reg
+             learn_rate
+             learn_rate_strategy
+             line_search_init_learn_rate
+             max_iteration
+             min_rel_progress
+             warm_start
+           ->
+             {
+               early_stop;
+               l1_reg;
+               l2_reg;
+               learn_rate;
+               learn_rate_strategy;
+               line_search_init_learn_rate;
+               max_iteration;
+               min_rel_progress;
+               warm_start;
+             })
+        |> Jsont.Object.mem "earlyStop" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.early_stop)
+        |> Jsont.Object.mem "l1Reg" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.l1_reg)
+        |> Jsont.Object.mem "l2Reg" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.l2_reg)
+        |> Jsont.Object.mem "learnRate" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.learn_rate)
+        |> Jsont.Object.mem "learnRateStrategy" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.learn_rate_strategy)
+        |> Jsont.Object.mem "lineSearchInitLearnRate"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line_search_init_learn_rate)
+        |> Jsont.Object.mem "maxIteration"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_iteration)
+        |> Jsont.Object.mem "minRelProgress"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_rel_progress)
+        |> Jsont.Object.mem "warmStart" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warm_start)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?early_stop ?l1_reg ?l2_reg ?learn_rate ?learn_rate_strategy
       ?line_search_init_learn_rate ?max_iteration ?min_rel_progress ?warm_start
@@ -299,25 +316,27 @@ module Bqml_training_run = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bqml_training_run"
-      (fun iteration_results start_time state training_options ->
-        { iteration_results; start_time; state; training_options })
-    |> Jsont.Object.mem "iterationResults"
-         (Jsont.option (Jsont.list Bqml_iteration_result.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.iteration_results)
-    |> Jsont.Object.mem "startTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "trainingOptions"
-         (Jsont.option Bqml_training_run_training_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.training_options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bqml_training_run"
+           (fun iteration_results start_time state training_options ->
+             { iteration_results; start_time; state; training_options })
+        |> Jsont.Object.mem "iterationResults"
+             (Jsont.option (Jsont.list Bqml_iteration_result.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.iteration_results)
+        |> Jsont.Object.mem "startTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "trainingOptions"
+             (Jsont.option Bqml_training_run_training_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.training_options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?iteration_results ?start_time ?state ?training_options () =
     { iteration_results; start_time; state; training_options }
@@ -330,18 +349,20 @@ module Clone_definition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Clone_definition"
-      (fun base_table_reference clone_time ->
-        { base_table_reference; clone_time })
-    |> Jsont.Object.mem "baseTableReference"
-         (Jsont.option Schemas_3602571c.Table_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_table_reference)
-    |> Jsont.Object.mem "cloneTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.clone_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Clone_definition"
+           (fun base_table_reference clone_time ->
+             { base_table_reference; clone_time })
+        |> Jsont.Object.mem "baseTableReference"
+             (Jsont.option Schemas_3602571c.Table_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base_table_reference)
+        |> Jsont.Object.mem "cloneTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.clone_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?base_table_reference ?clone_time () =
     { base_table_reference; clone_time }
@@ -360,56 +381,58 @@ module Differential_privacy_policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Differential_privacy_policy"
-      (fun
-        delta_budget
-        delta_budget_remaining
-        delta_per_query
-        epsilon_budget
-        epsilon_budget_remaining
-        max_epsilon_per_query
-        max_groups_contributed
-        privacy_unit_column
-      ->
-        {
-          delta_budget;
-          delta_budget_remaining;
-          delta_per_query;
-          epsilon_budget;
-          epsilon_budget_remaining;
-          max_epsilon_per_query;
-          max_groups_contributed;
-          privacy_unit_column;
-        })
-    |> Jsont.Object.mem "deltaBudget" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delta_budget)
-    |> Jsont.Object.mem "deltaBudgetRemaining"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delta_budget_remaining)
-    |> Jsont.Object.mem "deltaPerQuery" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delta_per_query)
-    |> Jsont.Object.mem "epsilonBudget" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.epsilon_budget)
-    |> Jsont.Object.mem "epsilonBudgetRemaining"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.epsilon_budget_remaining)
-    |> Jsont.Object.mem "maxEpsilonPerQuery"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_epsilon_per_query)
-    |> Jsont.Object.mem "maxGroupsContributed"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_groups_contributed)
-    |> Jsont.Object.mem "privacyUnitColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.privacy_unit_column)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Differential_privacy_policy"
+           (fun
+             delta_budget
+             delta_budget_remaining
+             delta_per_query
+             epsilon_budget
+             epsilon_budget_remaining
+             max_epsilon_per_query
+             max_groups_contributed
+             privacy_unit_column
+           ->
+             {
+               delta_budget;
+               delta_budget_remaining;
+               delta_per_query;
+               epsilon_budget;
+               epsilon_budget_remaining;
+               max_epsilon_per_query;
+               max_groups_contributed;
+               privacy_unit_column;
+             })
+        |> Jsont.Object.mem "deltaBudget" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delta_budget)
+        |> Jsont.Object.mem "deltaBudgetRemaining"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delta_budget_remaining)
+        |> Jsont.Object.mem "deltaPerQuery" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delta_per_query)
+        |> Jsont.Object.mem "epsilonBudget" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.epsilon_budget)
+        |> Jsont.Object.mem "epsilonBudgetRemaining"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.epsilon_budget_remaining)
+        |> Jsont.Object.mem "maxEpsilonPerQuery"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_epsilon_per_query)
+        |> Jsont.Object.mem "maxGroupsContributed"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_groups_contributed)
+        |> Jsont.Object.mem "privacyUnitColumn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.privacy_unit_column)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?delta_budget ?delta_budget_remaining ?delta_per_query
       ?epsilon_budget ?epsilon_budget_remaining ?max_epsilon_per_query
@@ -461,20 +484,22 @@ module Ser_de_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ser_de_info"
-      (fun name parameters serialization_library ->
-        { name; parameters; serialization_library })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.mem "serializationLibrary" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.serialization_library)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ser_de_info"
+           (fun name parameters serialization_library ->
+             { name; parameters; serialization_library })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "serializationLibrary" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.serialization_library)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?parameters ?serialization_library () =
     { name; parameters; serialization_library }
@@ -504,22 +529,24 @@ module Storage_descriptor = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Storage_descriptor"
-      (fun input_format location_uri output_format serde_info ->
-        { input_format; location_uri; output_format; serde_info })
-    |> Jsont.Object.mem "inputFormat" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_format)
-    |> Jsont.Object.mem "locationUri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location_uri)
-    |> Jsont.Object.mem "outputFormat" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.output_format)
-    |> Jsont.Object.mem "serdeInfo" (Jsont.option Ser_de_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.serde_info)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Storage_descriptor"
+           (fun input_format location_uri output_format serde_info ->
+             { input_format; location_uri; output_format; serde_info })
+        |> Jsont.Object.mem "inputFormat" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_format)
+        |> Jsont.Object.mem "locationUri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location_uri)
+        |> Jsont.Object.mem "outputFormat" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.output_format)
+        |> Jsont.Object.mem "serdeInfo" (Jsont.option Ser_de_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.serde_info)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?input_format ?location_uri ?output_format ?serde_info () =
     { input_format; location_uri; output_format; serde_info }
@@ -549,21 +576,23 @@ module External_catalog_table_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"External_catalog_table_options"
-      (fun connection_id parameters storage_descriptor ->
-        { connection_id; parameters; storage_descriptor })
-    |> Jsont.Object.mem "connectionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connection_id)
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.mem "storageDescriptor"
-         (Jsont.option Storage_descriptor.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage_descriptor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"External_catalog_table_options"
+           (fun connection_id parameters storage_descriptor ->
+             { connection_id; parameters; storage_descriptor })
+        |> Jsont.Object.mem "connectionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connection_id)
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "storageDescriptor"
+             (Jsont.option Storage_descriptor.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.storage_descriptor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?connection_id ?parameters ?storage_descriptor () =
     { connection_id; parameters; storage_descriptor }
@@ -588,15 +617,17 @@ module Foreign_view_definition = struct
   type t = { dialect : string option; query : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Foreign_view_definition" (fun dialect query ->
-        { dialect; query })
-    |> Jsont.Object.mem "dialect" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dialect)
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Foreign_view_definition" (fun dialect query ->
+             { dialect; query })
+        |> Jsont.Object.mem "dialect" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dialect)
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dialect ?query () = { dialect; query }
 end
@@ -627,8 +658,10 @@ module Join_restriction_policy_join_condition = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Join_restriction_policy_join_condition" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Join_restriction_policy_join_condition" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Join_restriction_policy = struct
@@ -638,18 +671,20 @@ module Join_restriction_policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Join_restriction_policy"
-      (fun join_allowed_columns join_condition ->
-        { join_allowed_columns; join_condition })
-    |> Jsont.Object.mem "joinAllowedColumns"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.join_allowed_columns)
-    |> Jsont.Object.mem "joinCondition"
-         (Jsont.option Join_restriction_policy_join_condition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.join_condition)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Join_restriction_policy"
+           (fun join_allowed_columns join_condition ->
+             { join_allowed_columns; join_condition })
+        |> Jsont.Object.mem "joinAllowedColumns"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.join_allowed_columns)
+        |> Jsont.Object.mem "joinCondition"
+             (Jsont.option Join_restriction_policy_join_condition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.join_condition)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?join_allowed_columns ?join_condition () =
     { join_allowed_columns; join_condition }
@@ -681,45 +716,47 @@ module Materialized_view_definition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Materialized_view_definition"
-      (fun
-        allow_non_incremental_definition
-        enable_refresh
-        last_refresh_time
-        max_staleness
-        query
-        refresh_interval_ms
-      ->
-        {
-          allow_non_incremental_definition;
-          enable_refresh;
-          last_refresh_time;
-          max_staleness;
-          query;
-          refresh_interval_ms;
-        })
-    |> Jsont.Object.mem "allowNonIncrementalDefinition"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_non_incremental_definition)
-    |> Jsont.Object.mem "enableRefresh" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_refresh)
-    |> Jsont.Object.mem "lastRefreshTime"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_refresh_time)
-    |> Jsont.Object.mem "maxStaleness" (Jsont.option Gcloud_runtime.base64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_staleness)
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "refreshIntervalMs"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.refresh_interval_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Materialized_view_definition"
+           (fun
+             allow_non_incremental_definition
+             enable_refresh
+             last_refresh_time
+             max_staleness
+             query
+             refresh_interval_ms
+           ->
+             {
+               allow_non_incremental_definition;
+               enable_refresh;
+               last_refresh_time;
+               max_staleness;
+               query;
+               refresh_interval_ms;
+             })
+        |> Jsont.Object.mem "allowNonIncrementalDefinition"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.allow_non_incremental_definition)
+        |> Jsont.Object.mem "enableRefresh" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_refresh)
+        |> Jsont.Object.mem "lastRefreshTime"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_refresh_time)
+        |> Jsont.Object.mem "maxStaleness" (Jsont.option Gcloud_runtime.base64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_staleness)
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "refreshIntervalMs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.refresh_interval_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_non_incremental_definition ?enable_refresh ?last_refresh_time
       ?max_staleness ?query ?refresh_interval_ms () =
@@ -762,18 +799,20 @@ module Materialized_view_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Materialized_view_status"
-      (fun last_refresh_status refresh_watermark ->
-        { last_refresh_status; refresh_watermark })
-    |> Jsont.Object.mem "lastRefreshStatus"
-         (Jsont.option Schemas_b4653649.Error_proto.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_refresh_status)
-    |> Jsont.Object.mem "refreshWatermark"
-         (Gcloud_runtime.optional Gcloud_runtime.timestamp)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.refresh_watermark)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Materialized_view_status"
+           (fun last_refresh_status refresh_watermark ->
+             { last_refresh_status; refresh_watermark })
+        |> Jsont.Object.mem "lastRefreshStatus"
+             (Jsont.option Schemas_b4653649.Error_proto.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_refresh_status)
+        |> Jsont.Object.mem "refreshWatermark"
+             (Gcloud_runtime.optional Gcloud_runtime.timestamp)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.refresh_watermark)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?last_refresh_status ?refresh_watermark () =
     { last_refresh_status; refresh_watermark }
@@ -787,19 +826,22 @@ module Model_definition_model_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Model_definition_model_options"
-      (fun labels loss_type model_type -> { labels; loss_type; model_type })
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "lossType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.loss_type)
-    |> Jsont.Object.mem "modelType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Model_definition_model_options"
+           (fun labels loss_type model_type ->
+             { labels; loss_type; model_type })
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "lossType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.loss_type)
+        |> Jsont.Object.mem "modelType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?labels ?loss_type ?model_type () = { labels; loss_type; model_type }
 
@@ -825,17 +867,19 @@ module Model_definition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Model_definition"
-      (fun model_options training_runs -> { model_options; training_runs })
-    |> Jsont.Object.mem "modelOptions"
-         (Jsont.option Model_definition_model_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_options)
-    |> Jsont.Object.mem "trainingRuns"
-         (Jsont.option (Jsont.list Bqml_training_run.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.training_runs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Model_definition"
+           (fun model_options training_runs -> { model_options; training_runs })
+        |> Jsont.Object.mem "modelOptions"
+             (Jsont.option Model_definition_model_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_options)
+        |> Jsont.Object.mem "trainingRuns"
+             (Jsont.option (Jsont.list Bqml_training_run.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.training_runs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?model_options ?training_runs () = { model_options; training_runs }
 
@@ -860,11 +904,13 @@ module Partitioned_column = struct
   type t = { field : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Partitioned_column" (fun field -> { field })
-    |> Jsont.Object.mem "field" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Partitioned_column" (fun field -> { field })
+        |> Jsont.Object.mem "field" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?field () = { field }
 end
@@ -873,13 +919,15 @@ module Partitioning_definition = struct
   type t = { partitioned_column : Partitioned_column.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Partitioning_definition" (fun partitioned_column ->
-        { partitioned_column })
-    |> Jsont.Object.mem "partitionedColumn"
-         (Jsont.option (Jsont.list Partitioned_column.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.partitioned_column)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Partitioning_definition"
+           (fun partitioned_column -> { partitioned_column })
+        |> Jsont.Object.mem "partitionedColumn"
+             (Jsont.option (Jsont.list Partitioned_column.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.partitioned_column)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?partitioned_column () = { partitioned_column }
 
@@ -906,30 +954,32 @@ module Privacy_policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Privacy_policy"
-      (fun
-        aggregation_threshold_policy
-        differential_privacy_policy
-        join_restriction_policy
-      ->
-        {
-          aggregation_threshold_policy;
-          differential_privacy_policy;
-          join_restriction_policy;
-        })
-    |> Jsont.Object.mem "aggregationThresholdPolicy"
-         (Jsont.option Aggregation_threshold_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aggregation_threshold_policy)
-    |> Jsont.Object.mem "differentialPrivacyPolicy"
-         (Jsont.option Differential_privacy_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.differential_privacy_policy)
-    |> Jsont.Object.mem "joinRestrictionPolicy"
-         (Jsont.option Join_restriction_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.join_restriction_policy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Privacy_policy"
+           (fun
+             aggregation_threshold_policy
+             differential_privacy_policy
+             join_restriction_policy
+           ->
+             {
+               aggregation_threshold_policy;
+               differential_privacy_policy;
+               join_restriction_policy;
+             })
+        |> Jsont.Object.mem "aggregationThresholdPolicy"
+             (Jsont.option Aggregation_threshold_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aggregation_threshold_policy)
+        |> Jsont.Object.mem "differentialPrivacyPolicy"
+             (Jsont.option Differential_privacy_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.differential_privacy_policy)
+        |> Jsont.Object.mem "joinRestrictionPolicy"
+             (Jsont.option Join_restriction_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.join_restriction_policy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aggregation_threshold_policy ?differential_privacy_policy
       ?join_restriction_policy () =
@@ -972,16 +1022,18 @@ module Resource_policy_member = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Resource_policy_member"
-      (fun iam_policy_name_principal iam_policy_uid_principal ->
-        { iam_policy_name_principal; iam_policy_uid_principal })
-    |> Jsont.Object.mem "iamPolicyNamePrincipal" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.iam_policy_name_principal)
-    |> Jsont.Object.mem "iamPolicyUidPrincipal" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.iam_policy_uid_principal)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Resource_policy_member"
+           (fun iam_policy_name_principal iam_policy_uid_principal ->
+             { iam_policy_name_principal; iam_policy_uid_principal })
+        |> Jsont.Object.mem "iamPolicyNamePrincipal" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.iam_policy_name_principal)
+        |> Jsont.Object.mem "iamPolicyUidPrincipal" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.iam_policy_uid_principal)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?iam_policy_name_principal ?iam_policy_uid_principal () =
     { iam_policy_name_principal; iam_policy_uid_principal }
@@ -994,18 +1046,20 @@ module Snapshot_definition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot_definition"
-      (fun base_table_reference snapshot_time ->
-        { base_table_reference; snapshot_time })
-    |> Jsont.Object.mem "baseTableReference"
-         (Jsont.option Schemas_3602571c.Table_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_table_reference)
-    |> Jsont.Object.mem "snapshotTime"
-         (Gcloud_runtime.optional Gcloud_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Snapshot_definition"
+           (fun base_table_reference snapshot_time ->
+             { base_table_reference; snapshot_time })
+        |> Jsont.Object.mem "baseTableReference"
+             (Jsont.option Schemas_3602571c.Table_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base_table_reference)
+        |> Jsont.Object.mem "snapshotTime"
+             (Gcloud_runtime.optional Gcloud_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?base_table_reference ?snapshot_time () =
     { base_table_reference; snapshot_time }
@@ -1019,22 +1073,24 @@ module Streamingbuffer = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Streamingbuffer"
-      (fun estimated_bytes estimated_rows oldest_entry_time ->
-        { estimated_bytes; estimated_rows; oldest_entry_time })
-    |> Jsont.Object.mem "estimatedBytes"
-         (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.estimated_bytes)
-    |> Jsont.Object.mem "estimatedRows"
-         (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.estimated_rows)
-    |> Jsont.Object.mem "oldestEntryTime"
-         (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.oldest_entry_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Streamingbuffer"
+           (fun estimated_bytes estimated_rows oldest_entry_time ->
+             { estimated_bytes; estimated_rows; oldest_entry_time })
+        |> Jsont.Object.mem "estimatedBytes"
+             (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.estimated_bytes)
+        |> Jsont.Object.mem "estimatedRows"
+             (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.estimated_rows)
+        |> Jsont.Object.mem "oldestEntryTime"
+             (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.oldest_entry_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?estimated_bytes ?estimated_rows ?oldest_entry_time () =
     { estimated_bytes; estimated_rows; oldest_entry_time }
@@ -1060,8 +1116,10 @@ module Table_default_rounding_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Table_default_rounding_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Table_default_rounding_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Table_managed_table_type = struct
@@ -1080,8 +1138,10 @@ module Table_managed_table_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Table_managed_table_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Table_managed_table_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Table_constraints_foreign_keys_item_column_references_item = struct
@@ -1091,17 +1151,19 @@ module Table_constraints_foreign_keys_item_column_references_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Table_constraints_foreign_keys_item_column_references_item"
-      (fun referenced_column referencing_column ->
-        { referenced_column; referencing_column })
-    |> Jsont.Object.mem "referencedColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.referenced_column)
-    |> Jsont.Object.mem "referencingColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.referencing_column)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Table_constraints_foreign_keys_item_column_references_item"
+           (fun referenced_column referencing_column ->
+             { referenced_column; referencing_column })
+        |> Jsont.Object.mem "referencedColumn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.referenced_column)
+        |> Jsont.Object.mem "referencingColumn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.referencing_column)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?referenced_column ?referencing_column () =
     { referenced_column; referencing_column }
@@ -1115,20 +1177,22 @@ module Table_constraints_foreign_keys_item_referenced_table = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Table_constraints_foreign_keys_item_referenced_table"
-      (fun dataset_id project_id table_id ->
-        { dataset_id; project_id; table_id })
-    |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "projectId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Table_constraints_foreign_keys_item_referenced_table"
+           (fun dataset_id project_id table_id ->
+             { dataset_id; project_id; table_id })
+        |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dataset_id)
+        |> Jsont.Object.mem "projectId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.project_id)
+        |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dataset_id ?project_id ?table_id () =
     { dataset_id; project_id; table_id }
@@ -1144,24 +1208,27 @@ module Table_constraints_foreign_keys_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_constraints_foreign_keys_item"
-      (fun column_references name referenced_table ->
-        { column_references; name; referenced_table })
-    |> Jsont.Object.mem "columnReferences"
-         (Jsont.option
-            (Jsont.list
-               Table_constraints_foreign_keys_item_column_references_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.column_references)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "referencedTable"
-         (Jsont.option
-            Table_constraints_foreign_keys_item_referenced_table.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.referenced_table)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_constraints_foreign_keys_item"
+           (fun column_references name referenced_table ->
+             { column_references; name; referenced_table })
+        |> Jsont.Object.mem "columnReferences"
+             (Jsont.option
+                (Jsont.list
+                   Table_constraints_foreign_keys_item_column_references_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.column_references)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "referencedTable"
+             (Jsont.option
+                Table_constraints_foreign_keys_item_referenced_table.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.referenced_table)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?column_references ?name ?referenced_table () =
     { column_references; name; referenced_table }
@@ -1171,13 +1238,15 @@ module Table_constraints_primary_key = struct
   type t = { columns : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_constraints_primary_key" (fun columns ->
-        { columns })
-    |> Jsont.Object.mem "columns"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.columns)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_constraints_primary_key" (fun columns ->
+             { columns })
+        |> Jsont.Object.mem "columns"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.columns)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?columns () = { columns }
 
@@ -1199,17 +1268,20 @@ module Table_constraints = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_constraints" (fun foreign_keys primary_key ->
-        { foreign_keys; primary_key })
-    |> Jsont.Object.mem "foreignKeys"
-         (Jsont.option (Jsont.list Table_constraints_foreign_keys_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.foreign_keys)
-    |> Jsont.Object.mem "primaryKey"
-         (Jsont.option Table_constraints_primary_key.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.primary_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_constraints"
+           (fun foreign_keys primary_key -> { foreign_keys; primary_key })
+        |> Jsont.Object.mem "foreignKeys"
+             (Jsont.option
+                (Jsont.list Table_constraints_foreign_keys_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.foreign_keys)
+        |> Jsont.Object.mem "primaryKey"
+             (Jsont.option Table_constraints_primary_key.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.primary_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?foreign_keys ?primary_key () = { foreign_keys; primary_key }
 
@@ -1256,8 +1328,10 @@ module Table_replication_info_replication_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Table_replication_info_replication_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Table_replication_info_replication_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Table_replication_info = struct
@@ -1270,42 +1344,44 @@ module Table_replication_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_replication_info"
-      (fun
-        replicated_source_last_refresh_time
-        replication_error
-        replication_interval_ms
-        replication_status
-        source_table
-      ->
-        {
-          replicated_source_last_refresh_time;
-          replication_error;
-          replication_interval_ms;
-          replication_status;
-          source_table;
-        })
-    |> Jsont.Object.mem "replicatedSourceLastRefreshTime"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replicated_source_last_refresh_time)
-    |> Jsont.Object.mem "replicationError"
-         (Jsont.option Schemas_b4653649.Error_proto.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replication_error)
-    |> Jsont.Object.mem "replicationIntervalMs"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replication_interval_ms)
-    |> Jsont.Object.mem "replicationStatus"
-         (Jsont.option Table_replication_info_replication_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replication_status)
-    |> Jsont.Object.mem "sourceTable"
-         (Jsont.option Schemas_3602571c.Table_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_table)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_replication_info"
+           (fun
+             replicated_source_last_refresh_time
+             replication_error
+             replication_interval_ms
+             replication_status
+             source_table
+           ->
+             {
+               replicated_source_last_refresh_time;
+               replication_error;
+               replication_interval_ms;
+               replication_status;
+               source_table;
+             })
+        |> Jsont.Object.mem "replicatedSourceLastRefreshTime"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replicated_source_last_refresh_time)
+        |> Jsont.Object.mem "replicationError"
+             (Jsont.option Schemas_b4653649.Error_proto.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replication_error)
+        |> Jsont.Object.mem "replicationIntervalMs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replication_interval_ms)
+        |> Jsont.Object.mem "replicationStatus"
+             (Jsont.option Table_replication_info_replication_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replication_status)
+        |> Jsont.Object.mem "sourceTable"
+             (Jsont.option Schemas_3602571c.Table_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_table)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?replicated_source_last_refresh_time ?replication_error
       ?replication_interval_ms ?replication_status ?source_table () =
@@ -1353,45 +1429,48 @@ module View_definition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"View_definition"
-      (fun
-        foreign_definitions
-        privacy_policy
-        query
-        use_explicit_column_names
-        use_legacy_sql
-        user_defined_function_resources
-      ->
-        {
-          foreign_definitions;
-          privacy_policy;
-          query;
-          use_explicit_column_names;
-          use_legacy_sql;
-          user_defined_function_resources;
-        })
-    |> Jsont.Object.mem "foreignDefinitions"
-         (Jsont.option (Jsont.list Foreign_view_definition.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.foreign_definitions)
-    |> Jsont.Object.mem "privacyPolicy" (Jsont.option Privacy_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.privacy_policy)
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "useExplicitColumnNames" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_explicit_column_names)
-    |> Jsont.Object.mem "useLegacySql" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_legacy_sql)
-    |> Jsont.Object.mem "userDefinedFunctionResources"
-         (Jsont.option
-            (Jsont.list Schemas_849f0641.User_defined_function_resource.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_defined_function_resources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"View_definition"
+           (fun
+             foreign_definitions
+             privacy_policy
+             query
+             use_explicit_column_names
+             use_legacy_sql
+             user_defined_function_resources
+           ->
+             {
+               foreign_definitions;
+               privacy_policy;
+               query;
+               use_explicit_column_names;
+               use_legacy_sql;
+               user_defined_function_resources;
+             })
+        |> Jsont.Object.mem "foreignDefinitions"
+             (Jsont.option (Jsont.list Foreign_view_definition.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.foreign_definitions)
+        |> Jsont.Object.mem "privacyPolicy" (Jsont.option Privacy_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.privacy_policy)
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "useExplicitColumnNames" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_explicit_column_names)
+        |> Jsont.Object.mem "useLegacySql" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_legacy_sql)
+        |> Jsont.Object.mem "userDefinedFunctionResources"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_849f0641.User_defined_function_resource.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_defined_function_resources)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?foreign_definitions ?privacy_policy ?query
       ?use_explicit_column_names ?use_legacy_sql
@@ -1504,313 +1583,319 @@ module Table = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table"
-      (fun
-        biglake_configuration
-        clone_definition
-        clustering
-        creation_time
-        default_collation
-        default_rounding_mode
-        description
-        encryption_configuration
-        etag
-        expiration_time
-        external_catalog_table_options
-        external_data_configuration
-        friendly_name
-        id
-        kind
-        labels
-        last_modified_time
-        location
-        managed_table_type
-        materialized_view
-        materialized_view_status
-        max_staleness
-        model
-        num_active_logical_bytes
-        num_active_physical_bytes
-        num_bytes
-        num_current_physical_bytes
-        num_long_term_bytes
-        num_long_term_logical_bytes
-        num_long_term_physical_bytes
-        num_partitions
-        num_physical_bytes
-        num_rows
-        num_time_travel_physical_bytes
-        num_total_logical_bytes
-        num_total_physical_bytes
-        partition_definition
-        policy_member
-        range_partitioning
-        replicas
-        require_partition_filter
-        resource_tags
-        restrictions
-        schema
-        self_link
-        snapshot_definition
-        streaming_buffer
-        table_constraints
-        table_reference
-        table_replication_info
-        time_partitioning
-        type_
-        view
-      ->
-        {
-          biglake_configuration;
-          clone_definition;
-          clustering;
-          creation_time;
-          default_collation;
-          default_rounding_mode;
-          description;
-          encryption_configuration;
-          etag;
-          expiration_time;
-          external_catalog_table_options;
-          external_data_configuration;
-          friendly_name;
-          id;
-          kind;
-          labels;
-          last_modified_time;
-          location;
-          managed_table_type;
-          materialized_view;
-          materialized_view_status;
-          max_staleness;
-          model;
-          num_active_logical_bytes;
-          num_active_physical_bytes;
-          num_bytes;
-          num_current_physical_bytes;
-          num_long_term_bytes;
-          num_long_term_logical_bytes;
-          num_long_term_physical_bytes;
-          num_partitions;
-          num_physical_bytes;
-          num_rows;
-          num_time_travel_physical_bytes;
-          num_total_logical_bytes;
-          num_total_physical_bytes;
-          partition_definition;
-          policy_member;
-          range_partitioning;
-          replicas;
-          require_partition_filter;
-          resource_tags;
-          restrictions;
-          schema;
-          self_link;
-          snapshot_definition;
-          streaming_buffer;
-          table_constraints;
-          table_reference;
-          table_replication_info;
-          time_partitioning;
-          type_;
-          view;
-        })
-    |> Jsont.Object.mem "biglakeConfiguration"
-         (Jsont.option Big_lake_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.biglake_configuration)
-    |> Jsont.Object.mem "cloneDefinition" (Jsont.option Clone_definition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.clone_definition)
-    |> Jsont.Object.mem "clustering"
-         (Jsont.option Schemas_849f0641.Clustering.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.clustering)
-    |> Jsont.Object.mem "creationTime"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_time)
-    |> Jsont.Object.mem "defaultCollation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_collation)
-    |> Jsont.Object.mem "defaultRoundingMode"
-         (Jsont.option Table_default_rounding_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_rounding_mode)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "encryptionConfiguration"
-         (Jsont.option Schemas_3602571c.Encryption_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encryption_configuration)
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "expirationTime"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiration_time)
-    |> Jsont.Object.mem "externalCatalogTableOptions"
-         (Jsont.option External_catalog_table_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_catalog_table_options)
-    |> Jsont.Object.mem "externalDataConfiguration"
-         (Jsont.option Schemas_849f0641.External_data_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_data_configuration)
-    |> Jsont.Object.mem "friendlyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.friendly_name)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "lastModifiedTime"
-         (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_modified_time)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "managedTableType"
-         (Jsont.option Table_managed_table_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.managed_table_type)
-    |> Jsont.Object.mem "materializedView"
-         (Jsont.option Materialized_view_definition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.materialized_view)
-    |> Jsont.Object.mem "materializedViewStatus"
-         (Jsont.option Materialized_view_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.materialized_view_status)
-    |> Jsont.Object.mem "maxStaleness" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_staleness)
-    |> Jsont.Object.mem "model" (Jsont.option Model_definition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "numActiveLogicalBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_active_logical_bytes)
-    |> Jsont.Object.mem "numActivePhysicalBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_active_physical_bytes)
-    |> Jsont.Object.mem "numBytes" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_bytes)
-    |> Jsont.Object.mem "numCurrentPhysicalBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_current_physical_bytes)
-    |> Jsont.Object.mem "numLongTermBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_long_term_bytes)
-    |> Jsont.Object.mem "numLongTermLogicalBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_long_term_logical_bytes)
-    |> Jsont.Object.mem "numLongTermPhysicalBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_long_term_physical_bytes)
-    |> Jsont.Object.mem "numPartitions"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_partitions)
-    |> Jsont.Object.mem "numPhysicalBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_physical_bytes)
-    |> Jsont.Object.mem "numRows" (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_rows)
-    |> Jsont.Object.mem "numTimeTravelPhysicalBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_time_travel_physical_bytes)
-    |> Jsont.Object.mem "numTotalLogicalBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_total_logical_bytes)
-    |> Jsont.Object.mem "numTotalPhysicalBytes"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_total_physical_bytes)
-    |> Jsont.Object.mem "partitionDefinition"
-         (Jsont.option Partitioning_definition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.partition_definition)
-    |> Jsont.Object.mem "policyMember"
-         (Jsont.option Resource_policy_member.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_member)
-    |> Jsont.Object.mem "rangePartitioning"
-         (Jsont.option Schemas_849f0641.Range_partitioning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range_partitioning)
-    |> Jsont.Object.mem "replicas"
-         (Jsont.option (Jsont.list Schemas_3602571c.Table_reference.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replicas)
-    |> Jsont.Object.mem "requirePartitionFilter" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_partition_filter)
-    |> Jsont.Object.mem "resourceTags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_tags)
-    |> Jsont.Object.mem "restrictions"
-         (Jsont.option Schemas_fc39c3ae.Restriction_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restrictions)
-    |> Jsont.Object.mem "schema"
-         (Jsont.option Schemas_849f0641.Table_schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self_link)
-    |> Jsont.Object.mem "snapshotDefinition"
-         (Jsont.option Snapshot_definition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_definition)
-    |> Jsont.Object.mem "streamingBuffer" (Jsont.option Streamingbuffer.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.streaming_buffer)
-    |> Jsont.Object.mem "tableConstraints"
-         (Jsont.option Table_constraints.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_constraints)
-    |> Jsont.Object.mem "tableReference"
-         (Jsont.option Schemas_3602571c.Table_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_reference)
-    |> Jsont.Object.mem "tableReplicationInfo"
-         (Jsont.option Table_replication_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_replication_info)
-    |> Jsont.Object.mem "timePartitioning"
-         (Jsont.option Schemas_849f0641.Time_partitioning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_partitioning)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "view" (Jsont.option View_definition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.view)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table"
+           (fun
+             biglake_configuration
+             clone_definition
+             clustering
+             creation_time
+             default_collation
+             default_rounding_mode
+             description
+             encryption_configuration
+             etag
+             expiration_time
+             external_catalog_table_options
+             external_data_configuration
+             friendly_name
+             id
+             kind
+             labels
+             last_modified_time
+             location
+             managed_table_type
+             materialized_view
+             materialized_view_status
+             max_staleness
+             model
+             num_active_logical_bytes
+             num_active_physical_bytes
+             num_bytes
+             num_current_physical_bytes
+             num_long_term_bytes
+             num_long_term_logical_bytes
+             num_long_term_physical_bytes
+             num_partitions
+             num_physical_bytes
+             num_rows
+             num_time_travel_physical_bytes
+             num_total_logical_bytes
+             num_total_physical_bytes
+             partition_definition
+             policy_member
+             range_partitioning
+             replicas
+             require_partition_filter
+             resource_tags
+             restrictions
+             schema
+             self_link
+             snapshot_definition
+             streaming_buffer
+             table_constraints
+             table_reference
+             table_replication_info
+             time_partitioning
+             type_
+             view
+           ->
+             {
+               biglake_configuration;
+               clone_definition;
+               clustering;
+               creation_time;
+               default_collation;
+               default_rounding_mode;
+               description;
+               encryption_configuration;
+               etag;
+               expiration_time;
+               external_catalog_table_options;
+               external_data_configuration;
+               friendly_name;
+               id;
+               kind;
+               labels;
+               last_modified_time;
+               location;
+               managed_table_type;
+               materialized_view;
+               materialized_view_status;
+               max_staleness;
+               model;
+               num_active_logical_bytes;
+               num_active_physical_bytes;
+               num_bytes;
+               num_current_physical_bytes;
+               num_long_term_bytes;
+               num_long_term_logical_bytes;
+               num_long_term_physical_bytes;
+               num_partitions;
+               num_physical_bytes;
+               num_rows;
+               num_time_travel_physical_bytes;
+               num_total_logical_bytes;
+               num_total_physical_bytes;
+               partition_definition;
+               policy_member;
+               range_partitioning;
+               replicas;
+               require_partition_filter;
+               resource_tags;
+               restrictions;
+               schema;
+               self_link;
+               snapshot_definition;
+               streaming_buffer;
+               table_constraints;
+               table_reference;
+               table_replication_info;
+               time_partitioning;
+               type_;
+               view;
+             })
+        |> Jsont.Object.mem "biglakeConfiguration"
+             (Jsont.option Big_lake_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.biglake_configuration)
+        |> Jsont.Object.mem "cloneDefinition"
+             (Jsont.option Clone_definition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.clone_definition)
+        |> Jsont.Object.mem "clustering"
+             (Jsont.option Schemas_849f0641.Clustering.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.clustering)
+        |> Jsont.Object.mem "creationTime"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_time)
+        |> Jsont.Object.mem "defaultCollation" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_collation)
+        |> Jsont.Object.mem "defaultRoundingMode"
+             (Jsont.option Table_default_rounding_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_rounding_mode)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "encryptionConfiguration"
+             (Jsont.option Schemas_3602571c.Encryption_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encryption_configuration)
+        |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "expirationTime"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiration_time)
+        |> Jsont.Object.mem "externalCatalogTableOptions"
+             (Jsont.option External_catalog_table_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_catalog_table_options)
+        |> Jsont.Object.mem "externalDataConfiguration"
+             (Jsont.option Schemas_849f0641.External_data_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_data_configuration)
+        |> Jsont.Object.mem "friendlyName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.friendly_name)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "lastModifiedTime"
+             (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_modified_time)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "managedTableType"
+             (Jsont.option Table_managed_table_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.managed_table_type)
+        |> Jsont.Object.mem "materializedView"
+             (Jsont.option Materialized_view_definition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.materialized_view)
+        |> Jsont.Object.mem "materializedViewStatus"
+             (Jsont.option Materialized_view_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.materialized_view_status)
+        |> Jsont.Object.mem "maxStaleness" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_staleness)
+        |> Jsont.Object.mem "model" (Jsont.option Model_definition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "numActiveLogicalBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_active_logical_bytes)
+        |> Jsont.Object.mem "numActivePhysicalBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_active_physical_bytes)
+        |> Jsont.Object.mem "numBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_bytes)
+        |> Jsont.Object.mem "numCurrentPhysicalBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_current_physical_bytes)
+        |> Jsont.Object.mem "numLongTermBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_long_term_bytes)
+        |> Jsont.Object.mem "numLongTermLogicalBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_long_term_logical_bytes)
+        |> Jsont.Object.mem "numLongTermPhysicalBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_long_term_physical_bytes)
+        |> Jsont.Object.mem "numPartitions"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_partitions)
+        |> Jsont.Object.mem "numPhysicalBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_physical_bytes)
+        |> Jsont.Object.mem "numRows"
+             (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_rows)
+        |> Jsont.Object.mem "numTimeTravelPhysicalBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_time_travel_physical_bytes)
+        |> Jsont.Object.mem "numTotalLogicalBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_total_logical_bytes)
+        |> Jsont.Object.mem "numTotalPhysicalBytes"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_total_physical_bytes)
+        |> Jsont.Object.mem "partitionDefinition"
+             (Jsont.option Partitioning_definition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.partition_definition)
+        |> Jsont.Object.mem "policyMember"
+             (Jsont.option Resource_policy_member.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_member)
+        |> Jsont.Object.mem "rangePartitioning"
+             (Jsont.option Schemas_849f0641.Range_partitioning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range_partitioning)
+        |> Jsont.Object.mem "replicas"
+             (Jsont.option (Jsont.list Schemas_3602571c.Table_reference.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replicas)
+        |> Jsont.Object.mem "requirePartitionFilter" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_partition_filter)
+        |> Jsont.Object.mem "resourceTags"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_tags)
+        |> Jsont.Object.mem "restrictions"
+             (Jsont.option Schemas_fc39c3ae.Restriction_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restrictions)
+        |> Jsont.Object.mem "schema"
+             (Jsont.option Schemas_849f0641.Table_schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.mem "selfLink" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self_link)
+        |> Jsont.Object.mem "snapshotDefinition"
+             (Jsont.option Snapshot_definition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_definition)
+        |> Jsont.Object.mem "streamingBuffer"
+             (Jsont.option Streamingbuffer.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.streaming_buffer)
+        |> Jsont.Object.mem "tableConstraints"
+             (Jsont.option Table_constraints.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_constraints)
+        |> Jsont.Object.mem "tableReference"
+             (Jsont.option Schemas_3602571c.Table_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_reference)
+        |> Jsont.Object.mem "tableReplicationInfo"
+             (Jsont.option Table_replication_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_replication_info)
+        |> Jsont.Object.mem "timePartitioning"
+             (Jsont.option Schemas_849f0641.Time_partitioning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_partitioning)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "view" (Jsont.option View_definition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.view)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?biglake_configuration ?clone_definition ?clustering ?creation_time
       ?default_collation ?default_rounding_mode ?description
@@ -2005,15 +2090,18 @@ module Table_list_tables_item_view = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_list_tables_item_view"
-      (fun privacy_policy use_legacy_sql -> { privacy_policy; use_legacy_sql })
-    |> Jsont.Object.mem "privacyPolicy" (Jsont.option Privacy_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.privacy_policy)
-    |> Jsont.Object.mem "useLegacySql" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_legacy_sql)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_list_tables_item_view"
+           (fun privacy_policy use_legacy_sql ->
+             { privacy_policy; use_legacy_sql })
+        |> Jsont.Object.mem "privacyPolicy" (Jsont.option Privacy_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.privacy_policy)
+        |> Jsont.Object.mem "useLegacySql" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_legacy_sql)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?privacy_policy ?use_legacy_sql () =
     { privacy_policy; use_legacy_sql }
@@ -2037,84 +2125,87 @@ module Table_list_tables_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_list_tables_item"
-      (fun
-        clustering
-        creation_time
-        expiration_time
-        friendly_name
-        id
-        kind
-        labels
-        range_partitioning
-        require_partition_filter
-        table_reference
-        time_partitioning
-        type_
-        view
-      ->
-        {
-          clustering;
-          creation_time;
-          expiration_time;
-          friendly_name;
-          id;
-          kind;
-          labels;
-          range_partitioning;
-          require_partition_filter;
-          table_reference;
-          time_partitioning;
-          type_;
-          view;
-        })
-    |> Jsont.Object.mem "clustering"
-         (Jsont.option Schemas_849f0641.Clustering.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.clustering)
-    |> Jsont.Object.mem "creationTime"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_time)
-    |> Jsont.Object.mem "expirationTime"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiration_time)
-    |> Jsont.Object.mem "friendlyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.friendly_name)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "rangePartitioning"
-         (Jsont.option Schemas_849f0641.Range_partitioning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range_partitioning)
-    |> Jsont.Object.mem "requirePartitionFilter" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_partition_filter)
-    |> Jsont.Object.mem "tableReference"
-         (Jsont.option Schemas_3602571c.Table_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_reference)
-    |> Jsont.Object.mem "timePartitioning"
-         (Jsont.option Schemas_849f0641.Time_partitioning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_partitioning)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "view" (Jsont.option Table_list_tables_item_view.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.view)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_list_tables_item"
+           (fun
+             clustering
+             creation_time
+             expiration_time
+             friendly_name
+             id
+             kind
+             labels
+             range_partitioning
+             require_partition_filter
+             table_reference
+             time_partitioning
+             type_
+             view
+           ->
+             {
+               clustering;
+               creation_time;
+               expiration_time;
+               friendly_name;
+               id;
+               kind;
+               labels;
+               range_partitioning;
+               require_partition_filter;
+               table_reference;
+               time_partitioning;
+               type_;
+               view;
+             })
+        |> Jsont.Object.mem "clustering"
+             (Jsont.option Schemas_849f0641.Clustering.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.clustering)
+        |> Jsont.Object.mem "creationTime"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_time)
+        |> Jsont.Object.mem "expirationTime"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiration_time)
+        |> Jsont.Object.mem "friendlyName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.friendly_name)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "rangePartitioning"
+             (Jsont.option Schemas_849f0641.Range_partitioning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range_partitioning)
+        |> Jsont.Object.mem "requirePartitionFilter" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_partition_filter)
+        |> Jsont.Object.mem "tableReference"
+             (Jsont.option Schemas_3602571c.Table_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_reference)
+        |> Jsont.Object.mem "timePartitioning"
+             (Jsont.option Schemas_849f0641.Time_partitioning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_partitioning)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "view"
+             (Jsont.option Table_list_tables_item_view.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.view)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?clustering ?creation_time ?expiration_time ?friendly_name ?id ?kind
       ?labels ?range_partitioning ?require_partition_filter ?table_reference
@@ -2146,26 +2237,28 @@ module Table_list = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_list"
-      (fun etag kind next_page_token tables total_items ->
-        { etag; kind; next_page_token; tables; total_items })
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "tables"
-         (Jsont.option (Jsont.list Table_list_tables_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tables)
-    |> Jsont.Object.mem "totalItems" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_list"
+           (fun etag kind next_page_token tables total_items ->
+             { etag; kind; next_page_token; tables; total_items })
+        |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "nextPageToken" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "tables"
+             (Jsont.option (Jsont.list Table_list_tables_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tables)
+        |> Jsont.Object.mem "totalItems" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?etag ?kind ?next_page_token ?tables ?total_items () =
     { etag; kind; next_page_token; tables; total_items }

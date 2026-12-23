@@ -11,22 +11,25 @@ module Profile = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Profile"
-      (fun email_address history_id messages_total threads_total ->
-        { email_address; history_id; messages_total; threads_total })
-    |> Jsont.Object.mem "emailAddress" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_address)
-    |> Jsont.Object.mem "historyId" (Jsont.option Gcloud_runtime.uint64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.history_id)
-    |> Jsont.Object.mem "messagesTotal" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.messages_total)
-    |> Jsont.Object.mem "threadsTotal" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.threads_total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Profile"
+           (fun email_address history_id messages_total threads_total ->
+             { email_address; history_id; messages_total; threads_total })
+        |> Jsont.Object.mem "emailAddress" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_address)
+        |> Jsont.Object.mem "historyId"
+             (Jsont.option Gcloud_runtime.uint64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.history_id)
+        |> Jsont.Object.mem "messagesTotal" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.messages_total)
+        |> Jsont.Object.mem "threadsTotal" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.threads_total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?email_address ?history_id ?messages_total ?threads_total () =
     { email_address; history_id; messages_total; threads_total }

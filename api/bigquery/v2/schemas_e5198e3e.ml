@@ -14,31 +14,41 @@ module Aggregate_classification_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_classification_metrics"
-      (fun accuracy f1_score log_loss precision recall roc_auc threshold ->
-        { accuracy; f1_score; log_loss; precision; recall; roc_auc; threshold })
-    |> Jsont.Object.mem "accuracy" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accuracy)
-    |> Jsont.Object.mem "f1Score" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.f1_score)
-    |> Jsont.Object.mem "logLoss" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_loss)
-    |> Jsont.Object.mem "precision" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.precision)
-    |> Jsont.Object.mem "recall" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recall)
-    |> Jsont.Object.mem "rocAuc" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.roc_auc)
-    |> Jsont.Object.mem "threshold" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.threshold)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_classification_metrics"
+           (fun accuracy f1_score log_loss precision recall roc_auc threshold ->
+             {
+               accuracy;
+               f1_score;
+               log_loss;
+               precision;
+               recall;
+               roc_auc;
+               threshold;
+             })
+        |> Jsont.Object.mem "accuracy" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accuracy)
+        |> Jsont.Object.mem "f1Score" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.f1_score)
+        |> Jsont.Object.mem "logLoss" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_loss)
+        |> Jsont.Object.mem "precision" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.precision)
+        |> Jsont.Object.mem "recall" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recall)
+        |> Jsont.Object.mem "rocAuc" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.roc_auc)
+        |> Jsont.Object.mem "threshold" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.threshold)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?accuracy ?f1_score ?log_loss ?precision ?recall ?roc_auc ?threshold
       () =
@@ -53,30 +63,32 @@ module Arima_coefficients = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Arima_coefficients"
-      (fun
-        auto_regressive_coefficients
-        intercept_coefficient
-        moving_average_coefficients
-      ->
-        {
-          auto_regressive_coefficients;
-          intercept_coefficient;
-          moving_average_coefficients;
-        })
-    |> Jsont.Object.mem "autoRegressiveCoefficients"
-         (Jsont.option (Jsont.list Gcloud_runtime.double))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_regressive_coefficients)
-    |> Jsont.Object.mem "interceptCoefficient"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intercept_coefficient)
-    |> Jsont.Object.mem "movingAverageCoefficients"
-         (Jsont.option (Jsont.list Gcloud_runtime.double))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.moving_average_coefficients)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Arima_coefficients"
+           (fun
+             auto_regressive_coefficients
+             intercept_coefficient
+             moving_average_coefficients
+           ->
+             {
+               auto_regressive_coefficients;
+               intercept_coefficient;
+               moving_average_coefficients;
+             })
+        |> Jsont.Object.mem "autoRegressiveCoefficients"
+             (Jsont.option (Jsont.list Gcloud_runtime.double))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_regressive_coefficients)
+        |> Jsont.Object.mem "interceptCoefficient"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intercept_coefficient)
+        |> Jsont.Object.mem "movingAverageCoefficients"
+             (Jsont.option (Jsont.list Gcloud_runtime.double))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.moving_average_coefficients)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auto_regressive_coefficients ?intercept_coefficient
       ?moving_average_coefficients () =
@@ -95,18 +107,21 @@ module Arima_fitting_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Arima_fitting_metrics"
-      (fun aic log_likelihood variance -> { aic; log_likelihood; variance })
-    |> Jsont.Object.mem "aic" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aic)
-    |> Jsont.Object.mem "logLikelihood" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_likelihood)
-    |> Jsont.Object.mem "variance" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.variance)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Arima_fitting_metrics"
+           (fun aic log_likelihood variance ->
+             { aic; log_likelihood; variance })
+        |> Jsont.Object.mem "aic" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aic)
+        |> Jsont.Object.mem "logLikelihood" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_likelihood)
+        |> Jsont.Object.mem "variance" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.variance)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aic ?log_likelihood ?variance () = { aic; log_likelihood; variance }
 end
@@ -115,17 +130,19 @@ module Arima_order = struct
   type t = { d : int64 option; p : int64 option; q : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Arima_order" (fun d p q -> { d; p; q })
-    |> Jsont.Object.mem "d" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.d)
-    |> Jsont.Object.mem "p" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.p)
-    |> Jsont.Object.mem "q" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.q)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Arima_order" (fun d p q -> { d; p; q })
+        |> Jsont.Object.mem "d" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.d)
+        |> Jsont.Object.mem "p" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.p)
+        |> Jsont.Object.mem "q" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.q)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?d ?p ?q () = { d; p; q }
 end
@@ -165,9 +182,11 @@ module Arima_single_model_forecasting_metrics_seasonal_periods_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Arima_single_model_forecasting_metrics_seasonal_periods_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Arima_single_model_forecasting_metrics_seasonal_periods_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Arima_single_model_forecasting_metrics = struct
@@ -185,63 +204,65 @@ module Arima_single_model_forecasting_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Arima_single_model_forecasting_metrics"
-      (fun
-        arima_fitting_metrics
-        has_drift
-        has_holiday_effect
-        has_spikes_and_dips
-        has_step_changes
-        non_seasonal_order
-        seasonal_periods
-        time_series_id
-        time_series_ids
-      ->
-        {
-          arima_fitting_metrics;
-          has_drift;
-          has_holiday_effect;
-          has_spikes_and_dips;
-          has_step_changes;
-          non_seasonal_order;
-          seasonal_periods;
-          time_series_id;
-          time_series_ids;
-        })
-    |> Jsont.Object.mem "arimaFittingMetrics"
-         (Jsont.option Arima_fitting_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.arima_fitting_metrics)
-    |> Jsont.Object.mem "hasDrift" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_drift)
-    |> Jsont.Object.mem "hasHolidayEffect" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_holiday_effect)
-    |> Jsont.Object.mem "hasSpikesAndDips" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_spikes_and_dips)
-    |> Jsont.Object.mem "hasStepChanges" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_step_changes)
-    |> Jsont.Object.mem "nonSeasonalOrder" (Jsont.option Arima_order.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.non_seasonal_order)
-    |> Jsont.Object.mem "seasonalPeriods"
-         (Jsont.option
-            (Jsont.list
-               Arima_single_model_forecasting_metrics_seasonal_periods_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.seasonal_periods)
-    |> Jsont.Object.mem "timeSeriesId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_series_id)
-    |> Jsont.Object.mem "timeSeriesIds"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_series_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Arima_single_model_forecasting_metrics"
+           (fun
+             arima_fitting_metrics
+             has_drift
+             has_holiday_effect
+             has_spikes_and_dips
+             has_step_changes
+             non_seasonal_order
+             seasonal_periods
+             time_series_id
+             time_series_ids
+           ->
+             {
+               arima_fitting_metrics;
+               has_drift;
+               has_holiday_effect;
+               has_spikes_and_dips;
+               has_step_changes;
+               non_seasonal_order;
+               seasonal_periods;
+               time_series_id;
+               time_series_ids;
+             })
+        |> Jsont.Object.mem "arimaFittingMetrics"
+             (Jsont.option Arima_fitting_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.arima_fitting_metrics)
+        |> Jsont.Object.mem "hasDrift" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_drift)
+        |> Jsont.Object.mem "hasHolidayEffect" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_holiday_effect)
+        |> Jsont.Object.mem "hasSpikesAndDips" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_spikes_and_dips)
+        |> Jsont.Object.mem "hasStepChanges" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_step_changes)
+        |> Jsont.Object.mem "nonSeasonalOrder" (Jsont.option Arima_order.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.non_seasonal_order)
+        |> Jsont.Object.mem "seasonalPeriods"
+             (Jsont.option
+                (Jsont.list
+                   Arima_single_model_forecasting_metrics_seasonal_periods_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.seasonal_periods)
+        |> Jsont.Object.mem "timeSeriesId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_series_id)
+        |> Jsont.Object.mem "timeSeriesIds"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_series_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?arima_fitting_metrics ?has_drift ?has_holiday_effect
       ?has_spikes_and_dips ?has_step_changes ?non_seasonal_order
@@ -294,8 +315,10 @@ module Arima_forecasting_metrics_seasonal_periods_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Arima_forecasting_metrics_seasonal_periods_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Arima_forecasting_metrics_seasonal_periods_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Arima_forecasting_metrics = struct
@@ -311,50 +334,53 @@ module Arima_forecasting_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Arima_forecasting_metrics"
-      (fun
-        arima_fitting_metrics
-        arima_single_model_forecasting_metrics
-        has_drift
-        non_seasonal_order
-        seasonal_periods
-        time_series_id
-      ->
-        {
-          arima_fitting_metrics;
-          arima_single_model_forecasting_metrics;
-          has_drift;
-          non_seasonal_order;
-          seasonal_periods;
-          time_series_id;
-        })
-    |> Jsont.Object.mem "arimaFittingMetrics"
-         (Jsont.option (Jsont.list Arima_fitting_metrics.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.arima_fitting_metrics)
-    |> Jsont.Object.mem "arimaSingleModelForecastingMetrics"
-         (Jsont.option
-            (Jsont.list Arima_single_model_forecasting_metrics.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.arima_single_model_forecasting_metrics)
-    |> Jsont.Object.mem "hasDrift"
-         (Jsont.option (Jsont.list Jsont.bool))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_drift)
-    |> Jsont.Object.mem "nonSeasonalOrder"
-         (Jsont.option (Jsont.list Arima_order.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.non_seasonal_order)
-    |> Jsont.Object.mem "seasonalPeriods"
-         (Jsont.option
-            (Jsont.list Arima_forecasting_metrics_seasonal_periods_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.seasonal_periods)
-    |> Jsont.Object.mem "timeSeriesId"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_series_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Arima_forecasting_metrics"
+           (fun
+             arima_fitting_metrics
+             arima_single_model_forecasting_metrics
+             has_drift
+             non_seasonal_order
+             seasonal_periods
+             time_series_id
+           ->
+             {
+               arima_fitting_metrics;
+               arima_single_model_forecasting_metrics;
+               has_drift;
+               non_seasonal_order;
+               seasonal_periods;
+               time_series_id;
+             })
+        |> Jsont.Object.mem "arimaFittingMetrics"
+             (Jsont.option (Jsont.list Arima_fitting_metrics.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.arima_fitting_metrics)
+        |> Jsont.Object.mem "arimaSingleModelForecastingMetrics"
+             (Jsont.option
+                (Jsont.list Arima_single_model_forecasting_metrics.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.arima_single_model_forecasting_metrics)
+        |> Jsont.Object.mem "hasDrift"
+             (Jsont.option (Jsont.list Jsont.bool))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_drift)
+        |> Jsont.Object.mem "nonSeasonalOrder"
+             (Jsont.option (Jsont.list Arima_order.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.non_seasonal_order)
+        |> Jsont.Object.mem "seasonalPeriods"
+             (Jsont.option
+                (Jsont.list
+                   Arima_forecasting_metrics_seasonal_periods_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.seasonal_periods)
+        |> Jsont.Object.mem "timeSeriesId"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_series_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?arima_fitting_metrics ?arima_single_model_forecasting_metrics
       ?has_drift ?non_seasonal_order ?seasonal_periods ?time_series_id () =
@@ -403,8 +429,10 @@ module Arima_model_info_seasonal_periods_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Arima_model_info_seasonal_periods_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Arima_model_info_seasonal_periods_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Arima_model_info = struct
@@ -422,67 +450,69 @@ module Arima_model_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Arima_model_info"
-      (fun
-        arima_coefficients
-        arima_fitting_metrics
-        has_drift
-        has_holiday_effect
-        has_spikes_and_dips
-        has_step_changes
-        non_seasonal_order
-        seasonal_periods
-        time_series_id
-        time_series_ids
-      ->
-        {
-          arima_coefficients;
-          arima_fitting_metrics;
-          has_drift;
-          has_holiday_effect;
-          has_spikes_and_dips;
-          has_step_changes;
-          non_seasonal_order;
-          seasonal_periods;
-          time_series_id;
-          time_series_ids;
-        })
-    |> Jsont.Object.mem "arimaCoefficients"
-         (Jsont.option Arima_coefficients.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.arima_coefficients)
-    |> Jsont.Object.mem "arimaFittingMetrics"
-         (Jsont.option Arima_fitting_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.arima_fitting_metrics)
-    |> Jsont.Object.mem "hasDrift" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_drift)
-    |> Jsont.Object.mem "hasHolidayEffect" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_holiday_effect)
-    |> Jsont.Object.mem "hasSpikesAndDips" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_spikes_and_dips)
-    |> Jsont.Object.mem "hasStepChanges" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_step_changes)
-    |> Jsont.Object.mem "nonSeasonalOrder" (Jsont.option Arima_order.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.non_seasonal_order)
-    |> Jsont.Object.mem "seasonalPeriods"
-         (Jsont.option
-            (Jsont.list Arima_model_info_seasonal_periods_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.seasonal_periods)
-    |> Jsont.Object.mem "timeSeriesId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_series_id)
-    |> Jsont.Object.mem "timeSeriesIds"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_series_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Arima_model_info"
+           (fun
+             arima_coefficients
+             arima_fitting_metrics
+             has_drift
+             has_holiday_effect
+             has_spikes_and_dips
+             has_step_changes
+             non_seasonal_order
+             seasonal_periods
+             time_series_id
+             time_series_ids
+           ->
+             {
+               arima_coefficients;
+               arima_fitting_metrics;
+               has_drift;
+               has_holiday_effect;
+               has_spikes_and_dips;
+               has_step_changes;
+               non_seasonal_order;
+               seasonal_periods;
+               time_series_id;
+               time_series_ids;
+             })
+        |> Jsont.Object.mem "arimaCoefficients"
+             (Jsont.option Arima_coefficients.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.arima_coefficients)
+        |> Jsont.Object.mem "arimaFittingMetrics"
+             (Jsont.option Arima_fitting_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.arima_fitting_metrics)
+        |> Jsont.Object.mem "hasDrift" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_drift)
+        |> Jsont.Object.mem "hasHolidayEffect" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_holiday_effect)
+        |> Jsont.Object.mem "hasSpikesAndDips" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_spikes_and_dips)
+        |> Jsont.Object.mem "hasStepChanges" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_step_changes)
+        |> Jsont.Object.mem "nonSeasonalOrder" (Jsont.option Arima_order.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.non_seasonal_order)
+        |> Jsont.Object.mem "seasonalPeriods"
+             (Jsont.option
+                (Jsont.list Arima_model_info_seasonal_periods_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.seasonal_periods)
+        |> Jsont.Object.mem "timeSeriesId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_series_id)
+        |> Jsont.Object.mem "timeSeriesIds"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_series_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?arima_coefficients ?arima_fitting_metrics ?has_drift
       ?has_holiday_effect ?has_spikes_and_dips ?has_step_changes
@@ -537,8 +567,10 @@ module Arima_result_seasonal_periods_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Arima_result_seasonal_periods_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Arima_result_seasonal_periods_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Arima_result = struct
@@ -548,18 +580,21 @@ module Arima_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Arima_result"
-      (fun arima_model_info seasonal_periods ->
-        { arima_model_info; seasonal_periods })
-    |> Jsont.Object.mem "arimaModelInfo"
-         (Jsont.option (Jsont.list Arima_model_info.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.arima_model_info)
-    |> Jsont.Object.mem "seasonalPeriods"
-         (Jsont.option (Jsont.list Arima_result_seasonal_periods_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.seasonal_periods)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Arima_result"
+           (fun arima_model_info seasonal_periods ->
+             { arima_model_info; seasonal_periods })
+        |> Jsont.Object.mem "arimaModelInfo"
+             (Jsont.option (Jsont.list Arima_model_info.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.arima_model_info)
+        |> Jsont.Object.mem "seasonalPeriods"
+             (Jsont.option
+                (Jsont.list Arima_result_seasonal_periods_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.seasonal_periods)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?arima_model_info ?seasonal_periods () =
     { arima_model_info; seasonal_periods }
@@ -579,62 +614,64 @@ module Binary_confusion_matrix = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Binary_confusion_matrix"
-      (fun
-        accuracy
-        f1_score
-        false_negatives
-        false_positives
-        positive_class_threshold
-        precision
-        recall
-        true_negatives
-        true_positives
-      ->
-        {
-          accuracy;
-          f1_score;
-          false_negatives;
-          false_positives;
-          positive_class_threshold;
-          precision;
-          recall;
-          true_negatives;
-          true_positives;
-        })
-    |> Jsont.Object.mem "accuracy" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accuracy)
-    |> Jsont.Object.mem "f1Score" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.f1_score)
-    |> Jsont.Object.mem "falseNegatives"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.false_negatives)
-    |> Jsont.Object.mem "falsePositives"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.false_positives)
-    |> Jsont.Object.mem "positiveClassThreshold"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.positive_class_threshold)
-    |> Jsont.Object.mem "precision" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.precision)
-    |> Jsont.Object.mem "recall" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recall)
-    |> Jsont.Object.mem "trueNegatives"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.true_negatives)
-    |> Jsont.Object.mem "truePositives"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.true_positives)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Binary_confusion_matrix"
+           (fun
+             accuracy
+             f1_score
+             false_negatives
+             false_positives
+             positive_class_threshold
+             precision
+             recall
+             true_negatives
+             true_positives
+           ->
+             {
+               accuracy;
+               f1_score;
+               false_negatives;
+               false_positives;
+               positive_class_threshold;
+               precision;
+               recall;
+               true_negatives;
+               true_positives;
+             })
+        |> Jsont.Object.mem "accuracy" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accuracy)
+        |> Jsont.Object.mem "f1Score" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.f1_score)
+        |> Jsont.Object.mem "falseNegatives"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.false_negatives)
+        |> Jsont.Object.mem "falsePositives"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.false_positives)
+        |> Jsont.Object.mem "positiveClassThreshold"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.positive_class_threshold)
+        |> Jsont.Object.mem "precision" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.precision)
+        |> Jsont.Object.mem "recall" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recall)
+        |> Jsont.Object.mem "trueNegatives"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.true_negatives)
+        |> Jsont.Object.mem "truePositives"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.true_positives)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?accuracy ?f1_score ?false_negatives ?false_positives
       ?positive_class_threshold ?precision ?recall ?true_negatives
@@ -662,34 +699,36 @@ module Binary_classification_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Binary_classification_metrics"
-      (fun
-        aggregate_classification_metrics
-        binary_confusion_matrix_list
-        negative_label
-        positive_label
-      ->
-        {
-          aggregate_classification_metrics;
-          binary_confusion_matrix_list;
-          negative_label;
-          positive_label;
-        })
-    |> Jsont.Object.mem "aggregateClassificationMetrics"
-         (Jsont.option Aggregate_classification_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aggregate_classification_metrics)
-    |> Jsont.Object.mem "binaryConfusionMatrixList"
-         (Jsont.option (Jsont.list Binary_confusion_matrix.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.binary_confusion_matrix_list)
-    |> Jsont.Object.mem "negativeLabel" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.negative_label)
-    |> Jsont.Object.mem "positiveLabel" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.positive_label)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Binary_classification_metrics"
+           (fun
+             aggregate_classification_metrics
+             binary_confusion_matrix_list
+             negative_label
+             positive_label
+           ->
+             {
+               aggregate_classification_metrics;
+               binary_confusion_matrix_list;
+               negative_label;
+               positive_label;
+             })
+        |> Jsont.Object.mem "aggregateClassificationMetrics"
+             (Jsont.option Aggregate_classification_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aggregate_classification_metrics)
+        |> Jsont.Object.mem "binaryConfusionMatrixList"
+             (Jsont.option (Jsont.list Binary_confusion_matrix.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.binary_confusion_matrix_list)
+        |> Jsont.Object.mem "negativeLabel" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.negative_label)
+        |> Jsont.Object.mem "positiveLabel" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.positive_label)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aggregate_classification_metrics ?binary_confusion_matrix_list
       ?negative_label ?positive_label () =
@@ -705,15 +744,17 @@ module Category_count = struct
   type t = { category : string option; count : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Category_count" (fun category count ->
-        { category; count })
-    |> Jsont.Object.mem "category" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "count" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Category_count" (fun category count ->
+             { category; count })
+        |> Jsont.Object.mem "category" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.category)
+        |> Jsont.Object.mem "count" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?category ?count () = { category; count }
 end
@@ -722,13 +763,15 @@ module Categorical_value = struct
   type t = { category_counts : Category_count.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Categorical_value" (fun category_counts ->
-        { category_counts })
-    |> Jsont.Object.mem "categoryCounts"
-         (Jsont.option (Jsont.list Category_count.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.category_counts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Categorical_value" (fun category_counts ->
+             { category_counts })
+        |> Jsont.Object.mem "categoryCounts"
+             (Jsont.option (Jsont.list Category_count.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.category_counts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?category_counts () = { category_counts }
 end
@@ -741,20 +784,23 @@ module Feature_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feature_value"
-      (fun categorical_value feature_column numerical_value ->
-        { categorical_value; feature_column; numerical_value })
-    |> Jsont.Object.mem "categoricalValue"
-         (Jsont.option Categorical_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.categorical_value)
-    |> Jsont.Object.mem "featureColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.feature_column)
-    |> Jsont.Object.mem "numericalValue" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.numerical_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feature_value"
+           (fun categorical_value feature_column numerical_value ->
+             { categorical_value; feature_column; numerical_value })
+        |> Jsont.Object.mem "categoricalValue"
+             (Jsont.option Categorical_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categorical_value)
+        |> Jsont.Object.mem "featureColumn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.feature_column)
+        |> Jsont.Object.mem "numericalValue"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.numerical_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?categorical_value ?feature_column ?numerical_value () =
     { categorical_value; feature_column; numerical_value }
@@ -768,19 +814,23 @@ module Cluster = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cluster" (fun centroid_id count feature_values ->
-        { centroid_id; count; feature_values })
-    |> Jsont.Object.mem "centroidId" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.centroid_id)
-    |> Jsont.Object.mem "count" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "featureValues"
-         (Jsont.option (Jsont.list Feature_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.feature_values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cluster"
+           (fun centroid_id count feature_values ->
+             { centroid_id; count; feature_values })
+        |> Jsont.Object.mem "centroidId"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.centroid_id)
+        |> Jsont.Object.mem "count" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "featureValues"
+             (Jsont.option (Jsont.list Feature_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.feature_values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?centroid_id ?count ?feature_values () =
     { centroid_id; count; feature_values }
@@ -794,19 +844,23 @@ module Cluster_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cluster_info"
-      (fun centroid_id cluster_radius cluster_size ->
-        { centroid_id; cluster_radius; cluster_size })
-    |> Jsont.Object.mem "centroidId" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.centroid_id)
-    |> Jsont.Object.mem "clusterRadius" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cluster_radius)
-    |> Jsont.Object.mem "clusterSize" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cluster_size)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cluster_info"
+           (fun centroid_id cluster_radius cluster_size ->
+             { centroid_id; cluster_radius; cluster_size })
+        |> Jsont.Object.mem "centroidId"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.centroid_id)
+        |> Jsont.Object.mem "clusterRadius" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cluster_radius)
+        |> Jsont.Object.mem "clusterSize"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cluster_size)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?centroid_id ?cluster_radius ?cluster_size () =
     { centroid_id; cluster_radius; cluster_size }
@@ -820,22 +874,24 @@ module Clustering_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Clustering_metrics"
-      (fun clusters davies_bouldin_index mean_squared_distance ->
-        { clusters; davies_bouldin_index; mean_squared_distance })
-    |> Jsont.Object.mem "clusters"
-         (Jsont.option (Jsont.list Cluster.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.clusters)
-    |> Jsont.Object.mem "daviesBouldinIndex"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.davies_bouldin_index)
-    |> Jsont.Object.mem "meanSquaredDistance"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mean_squared_distance)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Clustering_metrics"
+           (fun clusters davies_bouldin_index mean_squared_distance ->
+             { clusters; davies_bouldin_index; mean_squared_distance })
+        |> Jsont.Object.mem "clusters"
+             (Jsont.option (Jsont.list Cluster.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.clusters)
+        |> Jsont.Object.mem "daviesBouldinIndex"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.davies_bouldin_index)
+        |> Jsont.Object.mem "meanSquaredDistance"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mean_squared_distance)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?clusters ?davies_bouldin_index ?mean_squared_distance () =
     { clusters; davies_bouldin_index; mean_squared_distance }
@@ -845,15 +901,18 @@ module Entry = struct
   type t = { item_count : int64 option; predicted_label : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Entry" (fun item_count predicted_label ->
-        { item_count; predicted_label })
-    |> Jsont.Object.mem "itemCount" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.item_count)
-    |> Jsont.Object.mem "predictedLabel" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.predicted_label)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Entry" (fun item_count predicted_label ->
+             { item_count; predicted_label })
+        |> Jsont.Object.mem "itemCount"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.item_count)
+        |> Jsont.Object.mem "predictedLabel" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.predicted_label)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?item_count ?predicted_label () = { item_count; predicted_label }
 end
@@ -862,16 +921,18 @@ module Row = struct
   type t = { actual_label : string option; entries : Entry.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Row" (fun actual_label entries ->
-        { actual_label; entries })
-    |> Jsont.Object.mem "actualLabel" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actual_label)
-    |> Jsont.Object.mem "entries"
-         (Jsont.option (Jsont.list Entry.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entries)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Row" (fun actual_label entries ->
+             { actual_label; entries })
+        |> Jsont.Object.mem "actualLabel" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actual_label)
+        |> Jsont.Object.mem "entries"
+             (Jsont.option (Jsont.list Entry.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entries)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?actual_label ?entries () = { actual_label; entries }
 end
@@ -880,17 +941,19 @@ module Confusion_matrix = struct
   type t = { confidence_threshold : float option; rows : Row.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Confusion_matrix" (fun confidence_threshold rows ->
-        { confidence_threshold; rows })
-    |> Jsont.Object.mem "confidenceThreshold"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidence_threshold)
-    |> Jsont.Object.mem "rows"
-         (Jsont.option (Jsont.list Row.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Confusion_matrix"
+           (fun confidence_threshold rows -> { confidence_threshold; rows })
+        |> Jsont.Object.mem "confidenceThreshold"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidence_threshold)
+        |> Jsont.Object.mem "rows"
+             (Jsont.option (Jsont.list Row.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?confidence_threshold ?rows () = { confidence_threshold; rows }
 end
@@ -899,13 +962,16 @@ module Dimensionality_reduction_metrics = struct
   type t = { total_explained_variance_ratio : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dimensionality_reduction_metrics"
-      (fun total_explained_variance_ratio -> { total_explained_variance_ratio })
-    |> Jsont.Object.mem "totalExplainedVarianceRatio"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_explained_variance_ratio)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dimensionality_reduction_metrics"
+           (fun total_explained_variance_ratio ->
+             { total_explained_variance_ratio })
+        |> Jsont.Object.mem "totalExplainedVarianceRatio"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_explained_variance_ratio)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?total_explained_variance_ratio () =
     { total_explained_variance_ratio }
@@ -919,18 +985,20 @@ module Multi_class_classification_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Multi_class_classification_metrics"
-      (fun aggregate_classification_metrics confusion_matrix_list ->
-        { aggregate_classification_metrics; confusion_matrix_list })
-    |> Jsont.Object.mem "aggregateClassificationMetrics"
-         (Jsont.option Aggregate_classification_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aggregate_classification_metrics)
-    |> Jsont.Object.mem "confusionMatrixList"
-         (Jsont.option (Jsont.list Confusion_matrix.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confusion_matrix_list)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Multi_class_classification_metrics"
+           (fun aggregate_classification_metrics confusion_matrix_list ->
+             { aggregate_classification_metrics; confusion_matrix_list })
+        |> Jsont.Object.mem "aggregateClassificationMetrics"
+             (Jsont.option Aggregate_classification_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aggregate_classification_metrics)
+        |> Jsont.Object.mem "confusionMatrixList"
+             (Jsont.option (Jsont.list Confusion_matrix.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confusion_matrix_list)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aggregate_classification_metrics ?confusion_matrix_list () =
     { aggregate_classification_metrics; confusion_matrix_list }
@@ -945,34 +1013,37 @@ module Ranking_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ranking_metrics"
-      (fun
-        average_rank
-        mean_average_precision
-        mean_squared_error
-        normalized_discounted_cumulative_gain
-      ->
-        {
-          average_rank;
-          mean_average_precision;
-          mean_squared_error;
-          normalized_discounted_cumulative_gain;
-        })
-    |> Jsont.Object.mem "averageRank" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.average_rank)
-    |> Jsont.Object.mem "meanAveragePrecision"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mean_average_precision)
-    |> Jsont.Object.mem "meanSquaredError" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mean_squared_error)
-    |> Jsont.Object.mem "normalizedDiscountedCumulativeGain"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.normalized_discounted_cumulative_gain)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ranking_metrics"
+           (fun
+             average_rank
+             mean_average_precision
+             mean_squared_error
+             normalized_discounted_cumulative_gain
+           ->
+             {
+               average_rank;
+               mean_average_precision;
+               mean_squared_error;
+               normalized_discounted_cumulative_gain;
+             })
+        |> Jsont.Object.mem "averageRank" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.average_rank)
+        |> Jsont.Object.mem "meanAveragePrecision"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mean_average_precision)
+        |> Jsont.Object.mem "meanSquaredError"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mean_squared_error)
+        |> Jsont.Object.mem "normalizedDiscountedCumulativeGain"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.normalized_discounted_cumulative_gain)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?average_rank ?mean_average_precision ?mean_squared_error
       ?normalized_discounted_cumulative_gain () =
@@ -994,39 +1065,43 @@ module Regression_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Regression_metrics"
-      (fun
-        mean_absolute_error
-        mean_squared_error
-        mean_squared_log_error
-        median_absolute_error
-        r_squared
-      ->
-        {
-          mean_absolute_error;
-          mean_squared_error;
-          mean_squared_log_error;
-          median_absolute_error;
-          r_squared;
-        })
-    |> Jsont.Object.mem "meanAbsoluteError" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mean_absolute_error)
-    |> Jsont.Object.mem "meanSquaredError" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mean_squared_error)
-    |> Jsont.Object.mem "meanSquaredLogError"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mean_squared_log_error)
-    |> Jsont.Object.mem "medianAbsoluteError"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.median_absolute_error)
-    |> Jsont.Object.mem "rSquared" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.r_squared)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Regression_metrics"
+           (fun
+             mean_absolute_error
+             mean_squared_error
+             mean_squared_log_error
+             median_absolute_error
+             r_squared
+           ->
+             {
+               mean_absolute_error;
+               mean_squared_error;
+               mean_squared_log_error;
+               median_absolute_error;
+               r_squared;
+             })
+        |> Jsont.Object.mem "meanAbsoluteError"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mean_absolute_error)
+        |> Jsont.Object.mem "meanSquaredError"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mean_squared_error)
+        |> Jsont.Object.mem "meanSquaredLogError"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mean_squared_log_error)
+        |> Jsont.Object.mem "medianAbsoluteError"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.median_absolute_error)
+        |> Jsont.Object.mem "rSquared" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.r_squared)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mean_absolute_error ?mean_squared_error ?mean_squared_log_error
       ?median_absolute_error ?r_squared () =
@@ -1053,53 +1128,56 @@ module Evaluation_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Evaluation_metrics"
-      (fun
-        arima_forecasting_metrics
-        binary_classification_metrics
-        clustering_metrics
-        dimensionality_reduction_metrics
-        multi_class_classification_metrics
-        ranking_metrics
-        regression_metrics
-      ->
-        {
-          arima_forecasting_metrics;
-          binary_classification_metrics;
-          clustering_metrics;
-          dimensionality_reduction_metrics;
-          multi_class_classification_metrics;
-          ranking_metrics;
-          regression_metrics;
-        })
-    |> Jsont.Object.mem "arimaForecastingMetrics"
-         (Jsont.option Arima_forecasting_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.arima_forecasting_metrics)
-    |> Jsont.Object.mem "binaryClassificationMetrics"
-         (Jsont.option Binary_classification_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.binary_classification_metrics)
-    |> Jsont.Object.mem "clusteringMetrics"
-         (Jsont.option Clustering_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.clustering_metrics)
-    |> Jsont.Object.mem "dimensionalityReductionMetrics"
-         (Jsont.option Dimensionality_reduction_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dimensionality_reduction_metrics)
-    |> Jsont.Object.mem "multiClassClassificationMetrics"
-         (Jsont.option Multi_class_classification_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multi_class_classification_metrics)
-    |> Jsont.Object.mem "rankingMetrics" (Jsont.option Ranking_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ranking_metrics)
-    |> Jsont.Object.mem "regressionMetrics"
-         (Jsont.option Regression_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.regression_metrics)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Evaluation_metrics"
+           (fun
+             arima_forecasting_metrics
+             binary_classification_metrics
+             clustering_metrics
+             dimensionality_reduction_metrics
+             multi_class_classification_metrics
+             ranking_metrics
+             regression_metrics
+           ->
+             {
+               arima_forecasting_metrics;
+               binary_classification_metrics;
+               clustering_metrics;
+               dimensionality_reduction_metrics;
+               multi_class_classification_metrics;
+               ranking_metrics;
+               regression_metrics;
+             })
+        |> Jsont.Object.mem "arimaForecastingMetrics"
+             (Jsont.option Arima_forecasting_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.arima_forecasting_metrics)
+        |> Jsont.Object.mem "binaryClassificationMetrics"
+             (Jsont.option Binary_classification_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.binary_classification_metrics)
+        |> Jsont.Object.mem "clusteringMetrics"
+             (Jsont.option Clustering_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.clustering_metrics)
+        |> Jsont.Object.mem "dimensionalityReductionMetrics"
+             (Jsont.option Dimensionality_reduction_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dimensionality_reduction_metrics)
+        |> Jsont.Object.mem "multiClassClassificationMetrics"
+             (Jsont.option Multi_class_classification_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multi_class_classification_metrics)
+        |> Jsont.Object.mem "rankingMetrics"
+             (Jsont.option Ranking_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ranking_metrics)
+        |> Jsont.Object.mem "regressionMetrics"
+             (Jsont.option Regression_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.regression_metrics)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?arima_forecasting_metrics ?binary_classification_metrics
       ?clustering_metrics ?dimensionality_reduction_metrics
@@ -1132,8 +1210,10 @@ module Training_options_booster_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_booster_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_booster_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_category_encoding_method = struct
@@ -1159,8 +1239,10 @@ module Training_options_category_encoding_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_category_encoding_method" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_category_encoding_method"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Training_options_color_space = struct
@@ -1192,8 +1274,10 @@ module Training_options_color_space = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_color_space" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_color_space" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_dart_normalize_type = struct
@@ -1212,8 +1296,10 @@ module Training_options_dart_normalize_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_dart_normalize_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_dart_normalize_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_data_frequency = struct
@@ -1254,8 +1340,10 @@ module Training_options_data_frequency = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_data_frequency" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_data_frequency" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_data_split_method = struct
@@ -1287,8 +1375,10 @@ module Training_options_data_split_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_data_split_method" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_data_split_method" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_distance_type = struct
@@ -1307,8 +1397,10 @@ module Training_options_distance_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_distance_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_distance_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_feedback_type = struct
@@ -1327,8 +1419,10 @@ module Training_options_feedback_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_feedback_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_feedback_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_holiday_region = struct
@@ -1549,8 +1643,10 @@ module Training_options_holiday_region = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_holiday_region" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_holiday_region" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_holiday_regions_item = struct
@@ -1771,8 +1867,10 @@ module Training_options_holiday_regions_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_holiday_regions_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_holiday_regions_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_hparam_tuning_objectives_item = struct
@@ -1841,8 +1939,10 @@ module Training_options_hparam_tuning_objectives_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_hparam_tuning_objectives_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_hparam_tuning_objectives_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Training_options_kmeans_initialization_method = struct
@@ -1870,8 +1970,10 @@ module Training_options_kmeans_initialization_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_kmeans_initialization_method"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_kmeans_initialization_method"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Training_options_learn_rate_strategy = struct
@@ -1894,8 +1996,10 @@ module Training_options_learn_rate_strategy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_learn_rate_strategy" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_learn_rate_strategy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_loss_type = struct
@@ -1918,8 +2022,10 @@ module Training_options_loss_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_loss_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_loss_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_model_registry = struct
@@ -1936,8 +2042,10 @@ module Training_options_model_registry = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_model_registry" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_model_registry" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_optimization_strategy = struct
@@ -1960,8 +2068,10 @@ module Training_options_optimization_strategy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_optimization_strategy" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_optimization_strategy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_pca_solver = struct
@@ -1982,8 +2092,10 @@ module Training_options_pca_solver = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_pca_solver" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_pca_solver" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options_reservation_affinity_type = struct
@@ -2011,8 +2123,10 @@ module Training_options_reservation_affinity_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_reservation_affinity_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_reservation_affinity_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Training_options_tree_method = struct
@@ -2041,8 +2155,10 @@ module Training_options_tree_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Training_options_tree_method" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Training_options_tree_method" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Training_options = struct
@@ -2155,566 +2271,584 @@ module Training_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Training_options"
-      (fun
-        activation_fn
-        adjust_step_changes
-        approx_global_feature_contrib
-        auto_arima
-        auto_arima_max_order
-        auto_arima_min_order
-        auto_class_weights
-        batch_size
-        booster_type
-        budget_hours
-        calculate_p_values
-        category_encoding_method
-        clean_spikes_and_dips
-        color_space
-        colsample_bylevel
-        colsample_bynode
-        colsample_bytree
-        contribution_metric
-        dart_normalize_type
-        data_frequency
-        data_split_column
-        data_split_eval_fraction
-        data_split_method
-        decompose_time_series
-        dimension_id_columns
-        distance_type
-        dropout
-        early_stop
-        enable_global_explain
-        endpoint_idle_ttl
-        feedback_type
-        fit_intercept
-        forecast_limit_lower_bound
-        forecast_limit_upper_bound
-        hidden_units
-        holiday_region
-        holiday_regions
-        horizon
-        hparam_tuning_objectives
-        hugging_face_model_id
-        include_drift
-        initial_learn_rate
-        input_label_columns
-        instance_weight_column
-        integrated_gradients_num_steps
-        is_test_column
-        item_column
-        kmeans_initialization_column
-        kmeans_initialization_method
-        l1_reg_activation
-        l1_regularization
-        l2_regularization
-        label_class_weights
-        learn_rate
-        learn_rate_strategy
-        loss_type
-        machine_type
-        max_iterations
-        max_parallel_trials
-        max_replica_count
-        max_time_series_length
-        max_tree_depth
-        min_apriori_support
-        min_relative_progress
-        min_replica_count
-        min_split_loss
-        min_time_series_length
-        min_tree_child_weight
-        model_garden_model_name
-        model_registry
-        model_uri
-        non_seasonal_order
-        num_clusters
-        num_factors
-        num_parallel_tree
-        num_principal_components
-        num_trials
-        optimization_strategy
-        optimizer
-        pca_explained_variance_ratio
-        pca_solver
-        reservation_affinity_key
-        reservation_affinity_type
-        reservation_affinity_values
-        sampled_shapley_num_paths
-        scale_features
-        standardize_features
-        subsample
-        tf_version
-        time_series_data_column
-        time_series_id_column
-        time_series_id_columns
-        time_series_length_fraction
-        time_series_timestamp_column
-        tree_method
-        trend_smoothing_window_size
-        user_column
-        vertex_ai_model_version_aliases
-        wals_alpha
-        warm_start
-        xgboost_version
-      ->
-        {
-          activation_fn;
-          adjust_step_changes;
-          approx_global_feature_contrib;
-          auto_arima;
-          auto_arima_max_order;
-          auto_arima_min_order;
-          auto_class_weights;
-          batch_size;
-          booster_type;
-          budget_hours;
-          calculate_p_values;
-          category_encoding_method;
-          clean_spikes_and_dips;
-          color_space;
-          colsample_bylevel;
-          colsample_bynode;
-          colsample_bytree;
-          contribution_metric;
-          dart_normalize_type;
-          data_frequency;
-          data_split_column;
-          data_split_eval_fraction;
-          data_split_method;
-          decompose_time_series;
-          dimension_id_columns;
-          distance_type;
-          dropout;
-          early_stop;
-          enable_global_explain;
-          endpoint_idle_ttl;
-          feedback_type;
-          fit_intercept;
-          forecast_limit_lower_bound;
-          forecast_limit_upper_bound;
-          hidden_units;
-          holiday_region;
-          holiday_regions;
-          horizon;
-          hparam_tuning_objectives;
-          hugging_face_model_id;
-          include_drift;
-          initial_learn_rate;
-          input_label_columns;
-          instance_weight_column;
-          integrated_gradients_num_steps;
-          is_test_column;
-          item_column;
-          kmeans_initialization_column;
-          kmeans_initialization_method;
-          l1_reg_activation;
-          l1_regularization;
-          l2_regularization;
-          label_class_weights;
-          learn_rate;
-          learn_rate_strategy;
-          loss_type;
-          machine_type;
-          max_iterations;
-          max_parallel_trials;
-          max_replica_count;
-          max_time_series_length;
-          max_tree_depth;
-          min_apriori_support;
-          min_relative_progress;
-          min_replica_count;
-          min_split_loss;
-          min_time_series_length;
-          min_tree_child_weight;
-          model_garden_model_name;
-          model_registry;
-          model_uri;
-          non_seasonal_order;
-          num_clusters;
-          num_factors;
-          num_parallel_tree;
-          num_principal_components;
-          num_trials;
-          optimization_strategy;
-          optimizer;
-          pca_explained_variance_ratio;
-          pca_solver;
-          reservation_affinity_key;
-          reservation_affinity_type;
-          reservation_affinity_values;
-          sampled_shapley_num_paths;
-          scale_features;
-          standardize_features;
-          subsample;
-          tf_version;
-          time_series_data_column;
-          time_series_id_column;
-          time_series_id_columns;
-          time_series_length_fraction;
-          time_series_timestamp_column;
-          tree_method;
-          trend_smoothing_window_size;
-          user_column;
-          vertex_ai_model_version_aliases;
-          wals_alpha;
-          warm_start;
-          xgboost_version;
-        })
-    |> Jsont.Object.mem "activationFn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.activation_fn)
-    |> Jsont.Object.mem "adjustStepChanges" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.adjust_step_changes)
-    |> Jsont.Object.mem "approxGlobalFeatureContrib" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.approx_global_feature_contrib)
-    |> Jsont.Object.mem "autoArima" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_arima)
-    |> Jsont.Object.mem "autoArimaMaxOrder"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_arima_max_order)
-    |> Jsont.Object.mem "autoArimaMinOrder"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_arima_min_order)
-    |> Jsont.Object.mem "autoClassWeights" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_class_weights)
-    |> Jsont.Object.mem "batchSize" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.batch_size)
-    |> Jsont.Object.mem "boosterType"
-         (Jsont.option Training_options_booster_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.booster_type)
-    |> Jsont.Object.mem "budgetHours" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_hours)
-    |> Jsont.Object.mem "calculatePValues" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.calculate_p_values)
-    |> Jsont.Object.mem "categoryEncodingMethod"
-         (Jsont.option Training_options_category_encoding_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.category_encoding_method)
-    |> Jsont.Object.mem "cleanSpikesAndDips" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.clean_spikes_and_dips)
-    |> Jsont.Object.mem "colorSpace"
-         (Jsont.option Training_options_color_space.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color_space)
-    |> Jsont.Object.mem "colsampleBylevel" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.colsample_bylevel)
-    |> Jsont.Object.mem "colsampleBynode" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.colsample_bynode)
-    |> Jsont.Object.mem "colsampleBytree" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.colsample_bytree)
-    |> Jsont.Object.mem "contributionMetric" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.contribution_metric)
-    |> Jsont.Object.mem "dartNormalizeType"
-         (Jsont.option Training_options_dart_normalize_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dart_normalize_type)
-    |> Jsont.Object.mem "dataFrequency"
-         (Jsont.option Training_options_data_frequency.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_frequency)
-    |> Jsont.Object.mem "dataSplitColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_split_column)
-    |> Jsont.Object.mem "dataSplitEvalFraction"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_split_eval_fraction)
-    |> Jsont.Object.mem "dataSplitMethod"
-         (Jsont.option Training_options_data_split_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_split_method)
-    |> Jsont.Object.mem "decomposeTimeSeries" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.decompose_time_series)
-    |> Jsont.Object.mem "dimensionIdColumns"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dimension_id_columns)
-    |> Jsont.Object.mem "distanceType"
-         (Jsont.option Training_options_distance_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.distance_type)
-    |> Jsont.Object.mem "dropout" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dropout)
-    |> Jsont.Object.mem "earlyStop" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.early_stop)
-    |> Jsont.Object.mem "enableGlobalExplain" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_global_explain)
-    |> Jsont.Object.mem "endpointIdleTtl"
-         (Gcloud_runtime.optional Gcloud_runtime.duration)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.endpoint_idle_ttl)
-    |> Jsont.Object.mem "feedbackType"
-         (Jsont.option Training_options_feedback_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.feedback_type)
-    |> Jsont.Object.mem "fitIntercept" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fit_intercept)
-    |> Jsont.Object.mem "forecastLimitLowerBound"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.forecast_limit_lower_bound)
-    |> Jsont.Object.mem "forecastLimitUpperBound"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.forecast_limit_upper_bound)
-    |> Jsont.Object.mem "hiddenUnits"
-         (Jsont.option (Jsont.list Gcloud_runtime.int64_string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hidden_units)
-    |> Jsont.Object.mem "holidayRegion"
-         (Jsont.option Training_options_holiday_region.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.holiday_region)
-    |> Jsont.Object.mem "holidayRegions"
-         (Jsont.option (Jsont.list Training_options_holiday_regions_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.holiday_regions)
-    |> Jsont.Object.mem "horizon" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.horizon)
-    |> Jsont.Object.mem "hparamTuningObjectives"
-         (Jsont.option
-            (Jsont.list Training_options_hparam_tuning_objectives_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hparam_tuning_objectives)
-    |> Jsont.Object.mem "huggingFaceModelId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hugging_face_model_id)
-    |> Jsont.Object.mem "includeDrift" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_drift)
-    |> Jsont.Object.mem "initialLearnRate" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.initial_learn_rate)
-    |> Jsont.Object.mem "inputLabelColumns"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_label_columns)
-    |> Jsont.Object.mem "instanceWeightColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instance_weight_column)
-    |> Jsont.Object.mem "integratedGradientsNumSteps"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.integrated_gradients_num_steps)
-    |> Jsont.Object.mem "isTestColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_test_column)
-    |> Jsont.Object.mem "itemColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.item_column)
-    |> Jsont.Object.mem "kmeansInitializationColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kmeans_initialization_column)
-    |> Jsont.Object.mem "kmeansInitializationMethod"
-         (Jsont.option Training_options_kmeans_initialization_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kmeans_initialization_method)
-    |> Jsont.Object.mem "l1RegActivation" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.l1_reg_activation)
-    |> Jsont.Object.mem "l1Regularization" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.l1_regularization)
-    |> Jsont.Object.mem "l2Regularization" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.l2_regularization)
-    |> Jsont.Object.mem "labelClassWeights"
-         (Jsont.option (Jsont.Object.as_string_map Gcloud_runtime.double))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label_class_weights)
-    |> Jsont.Object.mem "learnRate" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.learn_rate)
-    |> Jsont.Object.mem "learnRateStrategy"
-         (Jsont.option Training_options_learn_rate_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.learn_rate_strategy)
-    |> Jsont.Object.mem "lossType"
-         (Jsont.option Training_options_loss_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.loss_type)
-    |> Jsont.Object.mem "machineType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.machine_type)
-    |> Jsont.Object.mem "maxIterations"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_iterations)
-    |> Jsont.Object.mem "maxParallelTrials"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_parallel_trials)
-    |> Jsont.Object.mem "maxReplicaCount"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_replica_count)
-    |> Jsont.Object.mem "maxTimeSeriesLength"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_time_series_length)
-    |> Jsont.Object.mem "maxTreeDepth"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_tree_depth)
-    |> Jsont.Object.mem "minAprioriSupport" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_apriori_support)
-    |> Jsont.Object.mem "minRelativeProgress"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_relative_progress)
-    |> Jsont.Object.mem "minReplicaCount"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_replica_count)
-    |> Jsont.Object.mem "minSplitLoss" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_split_loss)
-    |> Jsont.Object.mem "minTimeSeriesLength"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_time_series_length)
-    |> Jsont.Object.mem "minTreeChildWeight"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_tree_child_weight)
-    |> Jsont.Object.mem "modelGardenModelName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_garden_model_name)
-    |> Jsont.Object.mem "modelRegistry"
-         (Jsont.option Training_options_model_registry.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_registry)
-    |> Jsont.Object.mem "modelUri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_uri)
-    |> Jsont.Object.mem "nonSeasonalOrder" (Jsont.option Arima_order.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.non_seasonal_order)
-    |> Jsont.Object.mem "numClusters" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_clusters)
-    |> Jsont.Object.mem "numFactors" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_factors)
-    |> Jsont.Object.mem "numParallelTree"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_parallel_tree)
-    |> Jsont.Object.mem "numPrincipalComponents"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_principal_components)
-    |> Jsont.Object.mem "numTrials" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.num_trials)
-    |> Jsont.Object.mem "optimizationStrategy"
-         (Jsont.option Training_options_optimization_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.optimization_strategy)
-    |> Jsont.Object.mem "optimizer" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.optimizer)
-    |> Jsont.Object.mem "pcaExplainedVarianceRatio"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pca_explained_variance_ratio)
-    |> Jsont.Object.mem "pcaSolver"
-         (Jsont.option Training_options_pca_solver.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pca_solver)
-    |> Jsont.Object.mem "reservationAffinityKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reservation_affinity_key)
-    |> Jsont.Object.mem "reservationAffinityType"
-         (Jsont.option Training_options_reservation_affinity_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reservation_affinity_type)
-    |> Jsont.Object.mem "reservationAffinityValues"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reservation_affinity_values)
-    |> Jsont.Object.mem "sampledShapleyNumPaths"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sampled_shapley_num_paths)
-    |> Jsont.Object.mem "scaleFeatures" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scale_features)
-    |> Jsont.Object.mem "standardizeFeatures" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.standardize_features)
-    |> Jsont.Object.mem "subsample" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subsample)
-    |> Jsont.Object.mem "tfVersion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tf_version)
-    |> Jsont.Object.mem "timeSeriesDataColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_series_data_column)
-    |> Jsont.Object.mem "timeSeriesIdColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_series_id_column)
-    |> Jsont.Object.mem "timeSeriesIdColumns"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_series_id_columns)
-    |> Jsont.Object.mem "timeSeriesLengthFraction"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_series_length_fraction)
-    |> Jsont.Object.mem "timeSeriesTimestampColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_series_timestamp_column)
-    |> Jsont.Object.mem "treeMethod"
-         (Jsont.option Training_options_tree_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tree_method)
-    |> Jsont.Object.mem "trendSmoothingWindowSize"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trend_smoothing_window_size)
-    |> Jsont.Object.mem "userColumn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_column)
-    |> Jsont.Object.mem "vertexAiModelVersionAliases"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vertex_ai_model_version_aliases)
-    |> Jsont.Object.mem "walsAlpha" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wals_alpha)
-    |> Jsont.Object.mem "warmStart" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warm_start)
-    |> Jsont.Object.mem "xgboostVersion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.xgboost_version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Training_options"
+           (fun
+             activation_fn
+             adjust_step_changes
+             approx_global_feature_contrib
+             auto_arima
+             auto_arima_max_order
+             auto_arima_min_order
+             auto_class_weights
+             batch_size
+             booster_type
+             budget_hours
+             calculate_p_values
+             category_encoding_method
+             clean_spikes_and_dips
+             color_space
+             colsample_bylevel
+             colsample_bynode
+             colsample_bytree
+             contribution_metric
+             dart_normalize_type
+             data_frequency
+             data_split_column
+             data_split_eval_fraction
+             data_split_method
+             decompose_time_series
+             dimension_id_columns
+             distance_type
+             dropout
+             early_stop
+             enable_global_explain
+             endpoint_idle_ttl
+             feedback_type
+             fit_intercept
+             forecast_limit_lower_bound
+             forecast_limit_upper_bound
+             hidden_units
+             holiday_region
+             holiday_regions
+             horizon
+             hparam_tuning_objectives
+             hugging_face_model_id
+             include_drift
+             initial_learn_rate
+             input_label_columns
+             instance_weight_column
+             integrated_gradients_num_steps
+             is_test_column
+             item_column
+             kmeans_initialization_column
+             kmeans_initialization_method
+             l1_reg_activation
+             l1_regularization
+             l2_regularization
+             label_class_weights
+             learn_rate
+             learn_rate_strategy
+             loss_type
+             machine_type
+             max_iterations
+             max_parallel_trials
+             max_replica_count
+             max_time_series_length
+             max_tree_depth
+             min_apriori_support
+             min_relative_progress
+             min_replica_count
+             min_split_loss
+             min_time_series_length
+             min_tree_child_weight
+             model_garden_model_name
+             model_registry
+             model_uri
+             non_seasonal_order
+             num_clusters
+             num_factors
+             num_parallel_tree
+             num_principal_components
+             num_trials
+             optimization_strategy
+             optimizer
+             pca_explained_variance_ratio
+             pca_solver
+             reservation_affinity_key
+             reservation_affinity_type
+             reservation_affinity_values
+             sampled_shapley_num_paths
+             scale_features
+             standardize_features
+             subsample
+             tf_version
+             time_series_data_column
+             time_series_id_column
+             time_series_id_columns
+             time_series_length_fraction
+             time_series_timestamp_column
+             tree_method
+             trend_smoothing_window_size
+             user_column
+             vertex_ai_model_version_aliases
+             wals_alpha
+             warm_start
+             xgboost_version
+           ->
+             {
+               activation_fn;
+               adjust_step_changes;
+               approx_global_feature_contrib;
+               auto_arima;
+               auto_arima_max_order;
+               auto_arima_min_order;
+               auto_class_weights;
+               batch_size;
+               booster_type;
+               budget_hours;
+               calculate_p_values;
+               category_encoding_method;
+               clean_spikes_and_dips;
+               color_space;
+               colsample_bylevel;
+               colsample_bynode;
+               colsample_bytree;
+               contribution_metric;
+               dart_normalize_type;
+               data_frequency;
+               data_split_column;
+               data_split_eval_fraction;
+               data_split_method;
+               decompose_time_series;
+               dimension_id_columns;
+               distance_type;
+               dropout;
+               early_stop;
+               enable_global_explain;
+               endpoint_idle_ttl;
+               feedback_type;
+               fit_intercept;
+               forecast_limit_lower_bound;
+               forecast_limit_upper_bound;
+               hidden_units;
+               holiday_region;
+               holiday_regions;
+               horizon;
+               hparam_tuning_objectives;
+               hugging_face_model_id;
+               include_drift;
+               initial_learn_rate;
+               input_label_columns;
+               instance_weight_column;
+               integrated_gradients_num_steps;
+               is_test_column;
+               item_column;
+               kmeans_initialization_column;
+               kmeans_initialization_method;
+               l1_reg_activation;
+               l1_regularization;
+               l2_regularization;
+               label_class_weights;
+               learn_rate;
+               learn_rate_strategy;
+               loss_type;
+               machine_type;
+               max_iterations;
+               max_parallel_trials;
+               max_replica_count;
+               max_time_series_length;
+               max_tree_depth;
+               min_apriori_support;
+               min_relative_progress;
+               min_replica_count;
+               min_split_loss;
+               min_time_series_length;
+               min_tree_child_weight;
+               model_garden_model_name;
+               model_registry;
+               model_uri;
+               non_seasonal_order;
+               num_clusters;
+               num_factors;
+               num_parallel_tree;
+               num_principal_components;
+               num_trials;
+               optimization_strategy;
+               optimizer;
+               pca_explained_variance_ratio;
+               pca_solver;
+               reservation_affinity_key;
+               reservation_affinity_type;
+               reservation_affinity_values;
+               sampled_shapley_num_paths;
+               scale_features;
+               standardize_features;
+               subsample;
+               tf_version;
+               time_series_data_column;
+               time_series_id_column;
+               time_series_id_columns;
+               time_series_length_fraction;
+               time_series_timestamp_column;
+               tree_method;
+               trend_smoothing_window_size;
+               user_column;
+               vertex_ai_model_version_aliases;
+               wals_alpha;
+               warm_start;
+               xgboost_version;
+             })
+        |> Jsont.Object.mem "activationFn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.activation_fn)
+        |> Jsont.Object.mem "adjustStepChanges" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.adjust_step_changes)
+        |> Jsont.Object.mem "approxGlobalFeatureContrib"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.approx_global_feature_contrib)
+        |> Jsont.Object.mem "autoArima" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_arima)
+        |> Jsont.Object.mem "autoArimaMaxOrder"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_arima_max_order)
+        |> Jsont.Object.mem "autoArimaMinOrder"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_arima_min_order)
+        |> Jsont.Object.mem "autoClassWeights" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_class_weights)
+        |> Jsont.Object.mem "batchSize"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.batch_size)
+        |> Jsont.Object.mem "boosterType"
+             (Jsont.option Training_options_booster_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.booster_type)
+        |> Jsont.Object.mem "budgetHours" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_hours)
+        |> Jsont.Object.mem "calculatePValues" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.calculate_p_values)
+        |> Jsont.Object.mem "categoryEncodingMethod"
+             (Jsont.option Training_options_category_encoding_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.category_encoding_method)
+        |> Jsont.Object.mem "cleanSpikesAndDips" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.clean_spikes_and_dips)
+        |> Jsont.Object.mem "colorSpace"
+             (Jsont.option Training_options_color_space.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color_space)
+        |> Jsont.Object.mem "colsampleBylevel"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.colsample_bylevel)
+        |> Jsont.Object.mem "colsampleBynode"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.colsample_bynode)
+        |> Jsont.Object.mem "colsampleBytree"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.colsample_bytree)
+        |> Jsont.Object.mem "contributionMetric" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.contribution_metric)
+        |> Jsont.Object.mem "dartNormalizeType"
+             (Jsont.option Training_options_dart_normalize_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dart_normalize_type)
+        |> Jsont.Object.mem "dataFrequency"
+             (Jsont.option Training_options_data_frequency.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_frequency)
+        |> Jsont.Object.mem "dataSplitColumn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_split_column)
+        |> Jsont.Object.mem "dataSplitEvalFraction"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_split_eval_fraction)
+        |> Jsont.Object.mem "dataSplitMethod"
+             (Jsont.option Training_options_data_split_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_split_method)
+        |> Jsont.Object.mem "decomposeTimeSeries" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.decompose_time_series)
+        |> Jsont.Object.mem "dimensionIdColumns"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dimension_id_columns)
+        |> Jsont.Object.mem "distanceType"
+             (Jsont.option Training_options_distance_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.distance_type)
+        |> Jsont.Object.mem "dropout" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dropout)
+        |> Jsont.Object.mem "earlyStop" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.early_stop)
+        |> Jsont.Object.mem "enableGlobalExplain" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_global_explain)
+        |> Jsont.Object.mem "endpointIdleTtl"
+             (Gcloud_runtime.optional Gcloud_runtime.duration)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.endpoint_idle_ttl)
+        |> Jsont.Object.mem "feedbackType"
+             (Jsont.option Training_options_feedback_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.feedback_type)
+        |> Jsont.Object.mem "fitIntercept" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fit_intercept)
+        |> Jsont.Object.mem "forecastLimitLowerBound"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.forecast_limit_lower_bound)
+        |> Jsont.Object.mem "forecastLimitUpperBound"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.forecast_limit_upper_bound)
+        |> Jsont.Object.mem "hiddenUnits"
+             (Jsont.option (Jsont.list Gcloud_runtime.int64_string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hidden_units)
+        |> Jsont.Object.mem "holidayRegion"
+             (Jsont.option Training_options_holiday_region.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.holiday_region)
+        |> Jsont.Object.mem "holidayRegions"
+             (Jsont.option
+                (Jsont.list Training_options_holiday_regions_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.holiday_regions)
+        |> Jsont.Object.mem "horizon" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.horizon)
+        |> Jsont.Object.mem "hparamTuningObjectives"
+             (Jsont.option
+                (Jsont.list Training_options_hparam_tuning_objectives_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hparam_tuning_objectives)
+        |> Jsont.Object.mem "huggingFaceModelId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hugging_face_model_id)
+        |> Jsont.Object.mem "includeDrift" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_drift)
+        |> Jsont.Object.mem "initialLearnRate"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.initial_learn_rate)
+        |> Jsont.Object.mem "inputLabelColumns"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_label_columns)
+        |> Jsont.Object.mem "instanceWeightColumn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instance_weight_column)
+        |> Jsont.Object.mem "integratedGradientsNumSteps"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.integrated_gradients_num_steps)
+        |> Jsont.Object.mem "isTestColumn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_test_column)
+        |> Jsont.Object.mem "itemColumn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.item_column)
+        |> Jsont.Object.mem "kmeansInitializationColumn"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kmeans_initialization_column)
+        |> Jsont.Object.mem "kmeansInitializationMethod"
+             (Jsont.option Training_options_kmeans_initialization_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kmeans_initialization_method)
+        |> Jsont.Object.mem "l1RegActivation"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.l1_reg_activation)
+        |> Jsont.Object.mem "l1Regularization"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.l1_regularization)
+        |> Jsont.Object.mem "l2Regularization"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.l2_regularization)
+        |> Jsont.Object.mem "labelClassWeights"
+             (Jsont.option (Jsont.Object.as_string_map Gcloud_runtime.double))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label_class_weights)
+        |> Jsont.Object.mem "learnRate" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.learn_rate)
+        |> Jsont.Object.mem "learnRateStrategy"
+             (Jsont.option Training_options_learn_rate_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.learn_rate_strategy)
+        |> Jsont.Object.mem "lossType"
+             (Jsont.option Training_options_loss_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.loss_type)
+        |> Jsont.Object.mem "machineType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.machine_type)
+        |> Jsont.Object.mem "maxIterations"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_iterations)
+        |> Jsont.Object.mem "maxParallelTrials"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_parallel_trials)
+        |> Jsont.Object.mem "maxReplicaCount"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_replica_count)
+        |> Jsont.Object.mem "maxTimeSeriesLength"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_time_series_length)
+        |> Jsont.Object.mem "maxTreeDepth"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_tree_depth)
+        |> Jsont.Object.mem "minAprioriSupport"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_apriori_support)
+        |> Jsont.Object.mem "minRelativeProgress"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_relative_progress)
+        |> Jsont.Object.mem "minReplicaCount"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_replica_count)
+        |> Jsont.Object.mem "minSplitLoss" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_split_loss)
+        |> Jsont.Object.mem "minTimeSeriesLength"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_time_series_length)
+        |> Jsont.Object.mem "minTreeChildWeight"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_tree_child_weight)
+        |> Jsont.Object.mem "modelGardenModelName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_garden_model_name)
+        |> Jsont.Object.mem "modelRegistry"
+             (Jsont.option Training_options_model_registry.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_registry)
+        |> Jsont.Object.mem "modelUri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_uri)
+        |> Jsont.Object.mem "nonSeasonalOrder" (Jsont.option Arima_order.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.non_seasonal_order)
+        |> Jsont.Object.mem "numClusters"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_clusters)
+        |> Jsont.Object.mem "numFactors"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_factors)
+        |> Jsont.Object.mem "numParallelTree"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_parallel_tree)
+        |> Jsont.Object.mem "numPrincipalComponents"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_principal_components)
+        |> Jsont.Object.mem "numTrials"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.num_trials)
+        |> Jsont.Object.mem "optimizationStrategy"
+             (Jsont.option Training_options_optimization_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.optimization_strategy)
+        |> Jsont.Object.mem "optimizer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.optimizer)
+        |> Jsont.Object.mem "pcaExplainedVarianceRatio"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pca_explained_variance_ratio)
+        |> Jsont.Object.mem "pcaSolver"
+             (Jsont.option Training_options_pca_solver.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pca_solver)
+        |> Jsont.Object.mem "reservationAffinityKey" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reservation_affinity_key)
+        |> Jsont.Object.mem "reservationAffinityType"
+             (Jsont.option Training_options_reservation_affinity_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reservation_affinity_type)
+        |> Jsont.Object.mem "reservationAffinityValues"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reservation_affinity_values)
+        |> Jsont.Object.mem "sampledShapleyNumPaths"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sampled_shapley_num_paths)
+        |> Jsont.Object.mem "scaleFeatures" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scale_features)
+        |> Jsont.Object.mem "standardizeFeatures" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.standardize_features)
+        |> Jsont.Object.mem "subsample" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subsample)
+        |> Jsont.Object.mem "tfVersion" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tf_version)
+        |> Jsont.Object.mem "timeSeriesDataColumn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_series_data_column)
+        |> Jsont.Object.mem "timeSeriesIdColumn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_series_id_column)
+        |> Jsont.Object.mem "timeSeriesIdColumns"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_series_id_columns)
+        |> Jsont.Object.mem "timeSeriesLengthFraction"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_series_length_fraction)
+        |> Jsont.Object.mem "timeSeriesTimestampColumn"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_series_timestamp_column)
+        |> Jsont.Object.mem "treeMethod"
+             (Jsont.option Training_options_tree_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tree_method)
+        |> Jsont.Object.mem "trendSmoothingWindowSize"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trend_smoothing_window_size)
+        |> Jsont.Object.mem "userColumn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_column)
+        |> Jsont.Object.mem "vertexAiModelVersionAliases"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vertex_ai_model_version_aliases)
+        |> Jsont.Object.mem "walsAlpha" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wals_alpha)
+        |> Jsont.Object.mem "warmStart" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warm_start)
+        |> Jsont.Object.mem "xgboostVersion" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.xgboost_version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?activation_fn ?adjust_step_changes ?approx_global_feature_contrib
       ?auto_arima ?auto_arima_max_order ?auto_arima_min_order
@@ -2884,8 +3018,10 @@ module Hparam_tuning_trial_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Hparam_tuning_trial_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Hparam_tuning_trial_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Hparam_tuning_trial = struct
@@ -2903,64 +3039,69 @@ module Hparam_tuning_trial = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hparam_tuning_trial"
-      (fun
-        end_time_ms
-        error_message
-        eval_loss
-        evaluation_metrics
-        hparam_tuning_evaluation_metrics
-        hparams
-        start_time_ms
-        status
-        training_loss
-        trial_id
-      ->
-        {
-          end_time_ms;
-          error_message;
-          eval_loss;
-          evaluation_metrics;
-          hparam_tuning_evaluation_metrics;
-          hparams;
-          start_time_ms;
-          status;
-          training_loss;
-          trial_id;
-        })
-    |> Jsont.Object.mem "endTimeMs" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time_ms)
-    |> Jsont.Object.mem "errorMessage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_message)
-    |> Jsont.Object.mem "evalLoss" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eval_loss)
-    |> Jsont.Object.mem "evaluationMetrics"
-         (Jsont.option Evaluation_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.evaluation_metrics)
-    |> Jsont.Object.mem "hparamTuningEvaluationMetrics"
-         (Jsont.option Evaluation_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hparam_tuning_evaluation_metrics)
-    |> Jsont.Object.mem "hparams" (Jsont.option Training_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hparams)
-    |> Jsont.Object.mem "startTimeMs" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time_ms)
-    |> Jsont.Object.mem "status" (Jsont.option Hparam_tuning_trial_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "trainingLoss" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.training_loss)
-    |> Jsont.Object.mem "trialId" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trial_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hparam_tuning_trial"
+           (fun
+             end_time_ms
+             error_message
+             eval_loss
+             evaluation_metrics
+             hparam_tuning_evaluation_metrics
+             hparams
+             start_time_ms
+             status
+             training_loss
+             trial_id
+           ->
+             {
+               end_time_ms;
+               error_message;
+               eval_loss;
+               evaluation_metrics;
+               hparam_tuning_evaluation_metrics;
+               hparams;
+               start_time_ms;
+               status;
+               training_loss;
+               trial_id;
+             })
+        |> Jsont.Object.mem "endTimeMs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time_ms)
+        |> Jsont.Object.mem "errorMessage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_message)
+        |> Jsont.Object.mem "evalLoss" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eval_loss)
+        |> Jsont.Object.mem "evaluationMetrics"
+             (Jsont.option Evaluation_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.evaluation_metrics)
+        |> Jsont.Object.mem "hparamTuningEvaluationMetrics"
+             (Jsont.option Evaluation_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hparam_tuning_evaluation_metrics)
+        |> Jsont.Object.mem "hparams" (Jsont.option Training_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hparams)
+        |> Jsont.Object.mem "startTimeMs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time_ms)
+        |> Jsont.Object.mem "status"
+             (Jsont.option Hparam_tuning_trial_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "trainingLoss" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.training_loss)
+        |> Jsont.Object.mem "trialId" (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trial_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_time_ms ?error_message ?eval_loss ?evaluation_metrics
       ?hparam_tuning_evaluation_metrics ?hparams ?start_time_ms ?status
@@ -2988,35 +3129,38 @@ module Principal_component_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Principal_component_info"
-      (fun
-        cumulative_explained_variance_ratio
-        explained_variance
-        explained_variance_ratio
-        principal_component_id
-      ->
-        {
-          cumulative_explained_variance_ratio;
-          explained_variance;
-          explained_variance_ratio;
-          principal_component_id;
-        })
-    |> Jsont.Object.mem "cumulativeExplainedVarianceRatio"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cumulative_explained_variance_ratio)
-    |> Jsont.Object.mem "explainedVariance" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.explained_variance)
-    |> Jsont.Object.mem "explainedVarianceRatio"
-         (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.explained_variance_ratio)
-    |> Jsont.Object.mem "principalComponentId"
-         (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.principal_component_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Principal_component_info"
+           (fun
+             cumulative_explained_variance_ratio
+             explained_variance
+             explained_variance_ratio
+             principal_component_id
+           ->
+             {
+               cumulative_explained_variance_ratio;
+               explained_variance;
+               explained_variance_ratio;
+               principal_component_id;
+             })
+        |> Jsont.Object.mem "cumulativeExplainedVarianceRatio"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cumulative_explained_variance_ratio)
+        |> Jsont.Object.mem "explainedVariance"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.explained_variance)
+        |> Jsont.Object.mem "explainedVarianceRatio"
+             (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.explained_variance_ratio)
+        |> Jsont.Object.mem "principalComponentId"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.principal_component_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cumulative_explained_variance_ratio ?explained_variance
       ?explained_variance_ratio ?principal_component_id () =
@@ -3041,54 +3185,57 @@ module Iteration_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Iteration_result"
-      (fun
-        arima_result
-        cluster_infos
-        duration_ms
-        eval_loss
-        index
-        learn_rate
-        principal_component_infos
-        training_loss
-      ->
-        {
-          arima_result;
-          cluster_infos;
-          duration_ms;
-          eval_loss;
-          index;
-          learn_rate;
-          principal_component_infos;
-          training_loss;
-        })
-    |> Jsont.Object.mem "arimaResult" (Jsont.option Arima_result.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.arima_result)
-    |> Jsont.Object.mem "clusterInfos"
-         (Jsont.option (Jsont.list Cluster_info.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cluster_infos)
-    |> Jsont.Object.mem "durationMs" (Jsont.option Gcloud_runtime.int64_string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duration_ms)
-    |> Jsont.Object.mem "evalLoss" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eval_loss)
-    |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.mem "learnRate" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.learn_rate)
-    |> Jsont.Object.mem "principalComponentInfos"
-         (Jsont.option (Jsont.list Principal_component_info.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.principal_component_infos)
-    |> Jsont.Object.mem "trainingLoss" (Jsont.option Gcloud_runtime.double)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.training_loss)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Iteration_result"
+           (fun
+             arima_result
+             cluster_infos
+             duration_ms
+             eval_loss
+             index
+             learn_rate
+             principal_component_infos
+             training_loss
+           ->
+             {
+               arima_result;
+               cluster_infos;
+               duration_ms;
+               eval_loss;
+               index;
+               learn_rate;
+               principal_component_infos;
+               training_loss;
+             })
+        |> Jsont.Object.mem "arimaResult" (Jsont.option Arima_result.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.arima_result)
+        |> Jsont.Object.mem "clusterInfos"
+             (Jsont.option (Jsont.list Cluster_info.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cluster_infos)
+        |> Jsont.Object.mem "durationMs"
+             (Jsont.option Gcloud_runtime.int64_string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duration_ms)
+        |> Jsont.Object.mem "evalLoss" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eval_loss)
+        |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.index)
+        |> Jsont.Object.mem "learnRate" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.learn_rate)
+        |> Jsont.Object.mem "principalComponentInfos"
+             (Jsont.option (Jsont.list Principal_component_info.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.principal_component_infos)
+        |> Jsont.Object.mem "trainingLoss" (Jsont.option Gcloud_runtime.double)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.training_loss)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?arima_result ?cluster_infos ?duration_ms ?eval_loss ?index
       ?learn_rate ?principal_component_infos ?training_loss () =
@@ -3112,19 +3259,21 @@ module Model_reference = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Model_reference"
-      (fun dataset_id model_id project_id ->
-        { dataset_id; model_id; project_id })
-    |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "modelId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_id)
-    |> Jsont.Object.mem "projectId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Model_reference"
+           (fun dataset_id model_id project_id ->
+             { dataset_id; model_id; project_id })
+        |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dataset_id)
+        |> Jsont.Object.mem "modelId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_id)
+        |> Jsont.Object.mem "projectId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.project_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dataset_id ?model_id ?project_id () =
     { dataset_id; model_id; project_id }

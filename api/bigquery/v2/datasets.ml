@@ -33,7 +33,10 @@ module Dataset_view = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dataset_view" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dataset_view" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Update_mode = struct
@@ -59,7 +62,10 @@ module Update_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_mode" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let delete ~project_id ~dataset_id ?delete_contents () =

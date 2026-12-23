@@ -18,8 +18,10 @@ module Value_range_major_dimension = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Value_range_major_dimension" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Value_range_major_dimension" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Value_range = struct
@@ -30,20 +32,23 @@ module Value_range = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Value_range" (fun major_dimension range values ->
-        { major_dimension; range; values })
-    |> Jsont.Object.mem "majorDimension"
-         (Jsont.option Value_range_major_dimension.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.major_dimension)
-    |> Jsont.Object.mem "range" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range)
-    |> Jsont.Object.mem "values"
-         (Jsont.option (Jsont.list (Jsont.list Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Value_range"
+           (fun major_dimension range values ->
+             { major_dimension; range; values })
+        |> Jsont.Object.mem "majorDimension"
+             (Jsont.option Value_range_major_dimension.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.major_dimension)
+        |> Jsont.Object.mem "range" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.mem "values"
+             (Jsont.option (Jsont.list (Jsont.list Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?major_dimension ?range ?values () =
     { major_dimension; range; values }
@@ -60,42 +65,44 @@ module Update_values_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_values_response"
-      (fun
-        spreadsheet_id
-        updated_cells
-        updated_columns
-        updated_data
-        updated_range
-        updated_rows
-      ->
-        {
-          spreadsheet_id;
-          updated_cells;
-          updated_columns;
-          updated_data;
-          updated_range;
-          updated_rows;
-        })
-    |> Jsont.Object.mem "spreadsheetId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spreadsheet_id)
-    |> Jsont.Object.mem "updatedCells" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_cells)
-    |> Jsont.Object.mem "updatedColumns" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_columns)
-    |> Jsont.Object.mem "updatedData" (Jsont.option Value_range.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_data)
-    |> Jsont.Object.mem "updatedRange" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_range)
-    |> Jsont.Object.mem "updatedRows" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_rows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_values_response"
+           (fun
+             spreadsheet_id
+             updated_cells
+             updated_columns
+             updated_data
+             updated_range
+             updated_rows
+           ->
+             {
+               spreadsheet_id;
+               updated_cells;
+               updated_columns;
+               updated_data;
+               updated_range;
+               updated_rows;
+             })
+        |> Jsont.Object.mem "spreadsheetId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spreadsheet_id)
+        |> Jsont.Object.mem "updatedCells" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_cells)
+        |> Jsont.Object.mem "updatedColumns" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_columns)
+        |> Jsont.Object.mem "updatedData" (Jsont.option Value_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_data)
+        |> Jsont.Object.mem "updatedRange" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_range)
+        |> Jsont.Object.mem "updatedRows" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_rows)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?spreadsheet_id ?updated_cells ?updated_columns ?updated_data
       ?updated_range ?updated_rows () =
@@ -117,19 +124,22 @@ module Append_values_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Append_values_response"
-      (fun spreadsheet_id table_range updates ->
-        { spreadsheet_id; table_range; updates })
-    |> Jsont.Object.mem "spreadsheetId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spreadsheet_id)
-    |> Jsont.Object.mem "tableRange" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_range)
-    |> Jsont.Object.mem "updates" (Jsont.option Update_values_response.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updates)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Append_values_response"
+           (fun spreadsheet_id table_range updates ->
+             { spreadsheet_id; table_range; updates })
+        |> Jsont.Object.mem "spreadsheetId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spreadsheet_id)
+        |> Jsont.Object.mem "tableRange" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_range)
+        |> Jsont.Object.mem "updates"
+             (Jsont.option Update_values_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updates)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?spreadsheet_id ?table_range ?updates () =
     { spreadsheet_id; table_range; updates }

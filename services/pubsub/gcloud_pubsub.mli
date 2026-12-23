@@ -521,16 +521,15 @@ module type S = sig
     ?project:string ->
     ?max_messages:int ->
     ?return_immediately:bool ->
-    ?timeout:float ->
     client ->
     string ->
     message list io
   (** Up to [max_messages] (default 100) messages, leased for the
       subscription's ack deadline. Without [return_immediately] (deprecated
       by the API, default [false]), the server waits for messages for a
-      while (about 20 s) before answering none: [timeout] (default the
-      client's, 60 s) must exceed it. Retried (a lost answer leases
-      messages that come back after the deadline). *)
+      while (about 20 s) before answering none: the client's timeout
+      (60 s by default; [Client.with_ ~timeout]) must exceed it. Retried
+      (a lost answer leases messages that come back after the deadline). *)
 
   val ack :
     ?project:string ->

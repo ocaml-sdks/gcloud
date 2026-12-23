@@ -218,13 +218,7 @@ module type RUNNER = sig
   val fail : exn -> 'a io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
 
-  val run :
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    client ->
-    'a Gcloud_runtime.op ->
-    'a io
+  val run : client -> 'a Gcloud_runtime.op -> 'a io
   (** Fails with {!Gcloud_runtime.Error}. *)
 
   val sleep : client -> float -> unit io

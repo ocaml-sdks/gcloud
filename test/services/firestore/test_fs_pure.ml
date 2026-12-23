@@ -514,19 +514,35 @@ let () =
    not idempotent). *)
 module Virtual = struct
   type 'a io = 'a
-  type client = { mutable now : float; mutable log : string list }
+  type state = { mutable now : float; mutable log : string list }
+
+  (* The virtual clock and log, shared by the clients that Client.with_
+     derives, with their timeout and policy. *)
+  type client = {
+    s : state;
+    timeout : float option;
+    retry : Gcloud_runtime.Retry.t option;
+  }
+
+  module Client = struct
+    let with_ ?timeout ?retry ?headers:_ ?follow_redirects:_ ?credentials:_
+        ?on_response:_ ?on_retry:_ ?verdict:_ c =
+      {
+        c with
+        timeout = (match timeout with Some _ -> timeout | None -> c.timeout);
+        retry = (match retry with Some _ -> retry | None -> c.retry);
+      }
+  end
 
   let return x = x
   let bind x f = f x
   let fail = raise
   let catch f h = match f () with v -> v | exception e -> h e
-  let sleep c d = c.now <- c.now +. d
-  let now c = c.now
+  let sleep c d = c.s.now <- c.s.now +. d
+  let now c = c.s.now
   let default_project _ = Some "p"
   let protect ~finally f = Fun.protect ~finally f
-
-  let with_response_body ?timeout:_ ?on_response:_ _ _ _ =
-    failwith "with_response_body"
+  let with_response_body _ _ _ = failwith "with_response_body"
 
   let on_failure f cleanup =
     match f () with
@@ -535,8 +551,8 @@ module Virtual = struct
         (try cleanup e with _ -> ());
         raise e
 
-  let run ?timeout ?(retry = Gcloud_runtime.Retry.default) ?idempotent:_ c
-      (op : _ Gcloud_runtime.op) =
+  let run ({ s = c; timeout; retry } : client) (op : _ Gcloud_runtime.op) =
+    let retry = Option.value retry ~default:Gcloud_runtime.Retry.default in
     let verb =
       match String.rindex_opt op.path ':' with
       | Some i -> String.sub op.path (i + 1) (String.length op.path - i - 1)
@@ -574,7 +590,10 @@ let () =
   pr "== the protected rollback, on a virtual clock";
   let module L = Fs.Make (Virtual) in
   let c = { Virtual.now = 0.; log = [] } in
-  (match L.run_transaction c db (fun _ -> failwith "the body fails") with
+  (match
+     L.run_transaction { s = c; timeout = None; retry = None } db (fun _ ->
+         failwith "the body fails")
+   with
   | _ -> ()
   | exception e -> pr "run_transaction: %s" (Printexc.to_string e));
   List.iter (pr "  %s") (List.rev c.log);

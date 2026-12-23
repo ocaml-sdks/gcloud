@@ -267,7 +267,7 @@ module Make (R : RUNNER) = struct
         | None -> "projects/" ^ project
         | Some l -> Printf.sprintf "projects/%s/locations/%s" project l)
 
-  let run ?idempotent client op = R.run ?idempotent client op
+  let run client op = R.run client op
   let string_map l = G.String_map.of_seq (List.to_seq l)
 
   (* A full secret name as its parent and id. *)
@@ -435,7 +435,7 @@ module Make (R : RUNNER) = struct
   let state_change op ?project ?location ?(etag = "") client id version =
     let* secret = resolve ?project ?location client id in
     let* name = guard (fun () -> version_name secret version) in
-    run ~idempotent:true client (op ~name ~etag)
+    run client (G.with_idempotent true (op ~name ~etag))
 
   let enable_version =
     state_change (fun ~name ~etag ->

@@ -1224,8 +1224,9 @@ module Make (R : RUNNER) = struct
   let run_stream ?(idempotent = true) client (op : 'a list G.op)
       (codec : 'a Jsont.t) =
     let* l =
-      R.run ~idempotent client
-        { op with G.response = G.Json (Jsont.list Jsont.json) }
+      R.run client
+        (G.with_idempotent idempotent
+           { op with G.response = G.Json (Jsont.list Jsont.json) })
     in
     (* An element with an [error] member ends the stream with that error,
        even one not read strictly (not skipped as an empty message). *)
@@ -1243,7 +1244,9 @@ module Make (R : RUNNER) = struct
                 (unexpected
                    ("an error in the stream, not read: " ^ G.json_error e)))
       | j :: rest -> (
-          match Jsont.Json.decode' codec j with
+          (* Tagged.protect: a generated codec is built at first use, and
+             another domain may be building it. *)
+          match G.Tagged.protect (fun () -> Jsont.Json.decode' codec j) with
           | Ok v -> go (v :: acc) rest
           | Error e -> R.fail (unexpected (G.json_error e)))
     in
@@ -1453,7 +1456,9 @@ module Make (R : RUNNER) = struct
                   Ok
                     (Error
                        (G.of_status
-                          (Jsont.Json.encode V1.Status.jsont s |> Result.get_ok)))
+                          (G.Tagged.protect (fun () ->
+                               Jsont.Json.encode V1.Status.jsont s)
+                          |> Result.get_ok)))
                 else Result.map Result.ok (write_result w))
               r.status r.write_results))
 
@@ -1616,10 +1621,11 @@ module Make (R : RUNNER) = struct
 
   let begin_ client db options =
     let* (r : V1.Begin_transaction_response.t) =
-      R.run ~idempotent:true client
-        (D.begin_transaction ~database:(database_name db)
-           ~body:(V1.Begin_transaction_request.make ~options ())
-           ())
+      R.run client
+        (G.with_idempotent true
+           (D.begin_transaction ~database:(database_name db)
+              ~body:(V1.Begin_transaction_request.make ~options ())
+              ()))
     in
     R.return r.transaction
 
@@ -1628,10 +1634,12 @@ module Make (R : RUNNER) = struct
      (no retry, not even after a 429), at most 10 s. *)
   let rollback client db id =
     let* _ =
-      R.run ~timeout:10. ~retry:G.Retry.none ~idempotent:true client
-        (D.rollback ~database:(database_name db)
-           ~body:(V1.Rollback_request.make ~transaction:id ())
-           ())
+      R.run
+        (R.Client.with_ ~timeout:10. ~retry:G.Retry.none client)
+        (G.with_idempotent true
+           (D.rollback ~database:(database_name db)
+              ~body:(V1.Rollback_request.make ~transaction:id ())
+              ()))
     in
     R.return ()
 

@@ -102,7 +102,14 @@ module Runner (B : BASE) = struct
 
   let ( let* ) = B.bind
 
-  let run ?timeout:_ ?retry:_ ?idempotent:_ () (op : 'a G.op) : 'a io =
+  (* One client, whatever the settings: the fake answers at once. *)
+  module Client = struct
+    let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?credentials:_
+        ?on_response:_ ?on_retry:_ ?verdict:_ () =
+      ()
+  end
+
+  let run () (op : 'a G.op) : 'a io =
     let key = publish_key op in
     let track d =
       match key with
@@ -145,7 +152,5 @@ module Runner (B : BASE) = struct
   let now () = B.now ()
   let default_project () = B.return (Some "p")
   let protect = B.protect
-
-  let with_response_body ?timeout:_ ?on_response:_ () _ _ =
-    B.fail (Failure "with_response_body")
+  let with_response_body () _ _ = B.fail (Failure "with_response_body")
 end

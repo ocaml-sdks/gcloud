@@ -162,8 +162,11 @@ let jobject l =
   Jsont.Json.object'
     (List.map (fun (n, v) -> Jsont.Json.mem (Jsont.Json.name n) v) l)
 
+(* Encodes and decodes with generated codecs through Tagged.protect, as the
+   runtime's: a codec is built at first use, and another domain may be
+   building it. *)
 let encode codec v =
-  match Jsont.Json.encode' codec v with
+  match G.Tagged.protect (fun () -> Jsont.Json.encode' codec v) with
   | Ok j -> j
   | Error e -> invalid "cannot encode: %s" (G.json_error e)
 
@@ -183,7 +186,9 @@ module Turn = struct
     match member "role" t with Some (Jsont.String (s, _)) -> s | _ -> "user"
 
   let content t =
-    match Jsont.Json.decode' Api.Content.jsont t with
+    match
+      G.Tagged.protect (fun () -> Jsont.Json.decode' Api.Content.jsont t)
+    with
     | Ok c -> c
     | Error e -> invalid "a turn that does not decode: %s" (G.json_error e)
 
@@ -378,7 +383,6 @@ module type S = sig
   val count_tokens :
     ?system:string ->
     ?tools:Api.Tool.t list ->
-    ?timeout:float ->
     client ->
     model ->
     Api.Content.t list ->
@@ -411,7 +415,6 @@ module type S = sig
     ?title:string ->
     ?dimensions:int ->
     ?auto_truncate:bool ->
-    ?timeout:float ->
     client ->
     model ->
     string ->
@@ -422,7 +425,6 @@ module type S = sig
     ?title:string ->
     ?dimensions:int ->
     ?auto_truncate:bool ->
-    ?timeout:float ->
     client ->
     model ->
     string list ->
@@ -454,7 +456,10 @@ let decode_response j =
   match stream_error j with
   | Some e -> Error e
   | None -> (
-      match Jsont.Json.decode' Api.Generate_content_response.jsont j with
+      match
+        G.Tagged.protect (fun () ->
+            Jsont.Json.decode' Api.Generate_content_response.jsont j)
+      with
       | Ok r -> Ok (j, r)
       | Error e -> Error (unexpected (G.json_error e)))
 
@@ -591,8 +596,11 @@ module Make (R : RUNNER) = struct
       (fun ~attempt:_ ~time_left ->
         failed := [];
         R.with_response_body
-          ~timeout:(Openapi_runner.Retry.cut timeout time_left)
-          ~on_response client op (fun _ _ read -> f delivered read))
+          (R.Client.with_
+             ~timeout:(Openapi_runner.Retry.cut timeout time_left)
+             ~on_response client)
+          op
+          (fun _ _ read -> f delivered read))
 
   (* Generation, the turns as JSON: the response as received and decoded. *)
   let generate_raw ?timeout client s m turns =
@@ -669,7 +677,7 @@ module Make (R : RUNNER) = struct
         in
         go acc)
 
-  let count_tokens ?system ?(tools = []) ?timeout client m contents =
+  let count_tokens ?system ?(tools = []) client m contents =
     let* name = resolve client m in
     let body =
       Api.Count_tokens_request.make ~contents
@@ -677,8 +685,8 @@ module Make (R : RUNNER) = struct
           (Option.map (fun t -> Api.Content.make ~parts:[ text t ] ()) system)
         ~tools ()
     in
-    R.run ?timeout ~idempotent:true client
-      (M.count_tokens ~endpoint:name ~body ())
+    R.run client
+      (G.with_idempotent true (M.count_tokens ~endpoint:name ~body ()))
 
   (* Conversations *)
 
@@ -845,7 +853,7 @@ module Make (R : RUNNER) = struct
 
   (* Embeddings *)
 
-  let embed ?task ?title ?dimensions ?auto_truncate ?timeout client m s =
+  let embed ?task ?title ?dimensions ?auto_truncate client m s =
     let* name = resolve client m in
     let body =
       Api.Embed_content_request.make
@@ -862,8 +870,8 @@ module Make (R : RUNNER) = struct
         ()
     in
     let* (r : Api.Embed_content_response.t) =
-      R.run ?timeout ~idempotent:true client
-        (M.embed_content ~model:name ~body ())
+      R.run client
+        (G.with_idempotent true (M.embed_content ~model:name ~body ()))
     in
     R.return
       {
@@ -878,8 +886,7 @@ module Make (R : RUNNER) = struct
             r.usage_metadata;
       }
 
-  let embed_texts ?task ?title ?dimensions ?auto_truncate ?timeout client m
-      texts =
+  let embed_texts ?task ?title ?dimensions ?auto_truncate client m texts =
     let* name = resolve client m in
     let opt n f = function None -> [] | Some v -> [ (n, f v) ] in
     let instance s =
@@ -901,7 +908,7 @@ module Make (R : RUNNER) = struct
         ()
     in
     let* (r : Api.Predict_response.t) =
-      R.run ?timeout ~idempotent:true client (M.predict ~endpoint:name ~body ())
+      R.run client (G.with_idempotent true (M.predict ~endpoint:name ~body ()))
     in
     let rec decode acc = function
       | [] -> R.return (List.rev acc)

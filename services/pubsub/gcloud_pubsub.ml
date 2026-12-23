@@ -462,7 +462,6 @@ module type S = sig
     ?project:string ->
     ?max_messages:int ->
     ?return_immediately:bool ->
-    ?timeout:float ->
     client ->
     string ->
     message list io
@@ -743,7 +742,8 @@ module Make (R : RUNNER) = struct
     let* subscription = resolve ?project client subscription_name id in
     (* Seeking twice to the same point is harmless. *)
     let* _ =
-      R.run ~idempotent:true client (Subscriptions.seek ~subscription ~body ())
+      R.run client
+        (G.with_idempotent true (Subscriptions.seek ~subscription ~body ()))
     in
     R.return ()
 
@@ -779,11 +779,12 @@ module Make (R : RUNNER) = struct
 
   let publish_raw client topic messages =
     let* r =
-      R.run ~idempotent:true client
-        (Topics.publish ~topic
-           ~body:
-             (V1.Publish_request.make ~messages:(List.map to_raw messages) ())
-           ())
+      R.run client
+        (G.with_idempotent true
+           (Topics.publish ~topic
+              ~body:
+                (V1.Publish_request.make ~messages:(List.map to_raw messages) ())
+              ()))
     in
     R.return r.message_ids
 
@@ -982,14 +983,15 @@ module Make (R : RUNNER) = struct
 
   (* Receiving *)
 
-  let pull ?project ?(max_messages = 100) ?(return_immediately = false) ?timeout
-      client id =
+  let pull ?project ?(max_messages = 100) ?(return_immediately = false) client
+      id =
     let* subscription = resolve ?project client subscription_name id in
     let* r =
-      R.run ?timeout ~idempotent:true client
-        (Subscriptions.pull ~subscription
-           ~body:(V1.Pull_request.make ~max_messages ~return_immediately ())
-           ())
+      R.run client
+        (G.with_idempotent true
+           (Subscriptions.pull ~subscription
+              ~body:(V1.Pull_request.make ~max_messages ~return_immediately ())
+              ()))
     in
     R.return (List.map message_of_raw r.received_messages)
 
@@ -1026,21 +1028,23 @@ module Make (R : RUNNER) = struct
   let ack_with client subscription ids =
     ack_request
       (fun ack_ids ->
-        R.run ~idempotent:true client
-          (Subscriptions.acknowledge ~subscription
-             ~body:(V1.Acknowledge_request.make ~ack_ids ())
-             ()))
+        R.run client
+          (G.with_idempotent true
+             (Subscriptions.acknowledge ~subscription
+                ~body:(V1.Acknowledge_request.make ~ack_ids ())
+                ())))
       ids
 
   let modify_with client subscription seconds ids =
     ack_request
       (fun ack_ids ->
-        R.run ~idempotent:true client
-          (Subscriptions.modify_ack_deadline ~subscription
-             ~body:
-               (V1.Modify_ack_deadline_request.make
-                  ~ack_deadline_seconds:seconds ~ack_ids ())
-             ()))
+        R.run client
+          (G.with_idempotent true
+             (Subscriptions.modify_ack_deadline ~subscription
+                ~body:
+                  (V1.Modify_ack_deadline_request.make
+                     ~ack_deadline_seconds:seconds ~ack_ids ())
+                ())))
       ids
 
   let ack ?project client id ids =
@@ -1350,8 +1354,9 @@ module Make (R : RUNNER) = struct
               R.catch
                 (fun () ->
                   let* msgs =
-                    pull t.client t.name ~timeout:t.s.pull_timeout
-                      ~max_messages:(min room t.s.pull_max)
+                    pull
+                      (R.Client.with_ ~timeout:t.s.pull_timeout t.client)
+                      t.name ~max_messages:(min room t.s.pull_max)
                   in
                   R.return (Ok msgs))
                 (fun e -> R.return (Error e))

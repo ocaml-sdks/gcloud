@@ -1099,8 +1099,13 @@ module Make (R : RUNNER) = struct
      database's are refused without it ("Missing routing header", checked
      live: the REST API too). *)
   let run ?timeout ?retry ?idempotent client p op =
-    R.run ?timeout ?retry ?idempotent client
-      (G.with_headers (routing_header p) op)
+    let client =
+      if timeout = None && retry = None then client
+      else R.Client.with_ ?timeout ?retry client
+    in
+    let op = G.with_headers (routing_header p) op in
+    R.run client
+      (match idempotent with Some b -> G.with_idempotent b op | None -> op)
 
   let guard f = match f () with v -> R.return v | exception e -> R.fail e
 

@@ -381,15 +381,7 @@ module type RUNNER = sig
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val fail : exn -> 'a io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
-
-  val run :
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    client ->
-    'a G.op ->
-    'a io
-
+  val run : client -> 'a G.op -> 'a io
   val sleep : client -> float -> unit io
   val now : client -> float
 
@@ -752,6 +744,10 @@ module Make (R : RUNNER) = struct
   (* Exceptions raised before any I/O (argument checks) as failures. *)
   let guard f = match f () with v -> v | exception e -> R.fail e
 
+  (* [op] sent, retried as idempotent or not when [idempotent] says
+     (Gcloud_runtime.with_idempotent): Google's rules for Storage. *)
+  let run ~idempotent client op = R.run client (G.with_idempotent idempotent op)
+
   let none_if_not_found f =
     R.catch
       (fun () -> map Option.some (f ()))
@@ -789,7 +785,7 @@ module Make (R : RUNNER) = struct
           match !state with
           | Finished -> return None
           | Next (op, sent) ->
-              let* p = R.run ~idempotent:true client op in
+              let* p = run ~idempotent:true client op in
               guard @@ fun () ->
               (state :=
                  match G.Page.follow sent op p with
@@ -850,14 +846,12 @@ module Make (R : RUNNER) = struct
       in
       (* Google's rules count buckets.insert idempotent. *)
       map bucket_of_raw
-        (R.run ~idempotent:true client
-           (B.insert ~project ?user_project ~body ()))
+        (run ~idempotent:true client (B.insert ~project ?user_project ~body ()))
 
     let get ?user_project client name =
       none_if_not_found (fun () ->
           map bucket_of_raw
-            (R.run ~idempotent:true client
-               (B.get ~bucket:name ?user_project ())))
+            (run ~idempotent:true client (B.get ~bucket:name ?user_project ())))
 
     let exists ?user_project client name =
       map Option.is_some (get ?user_project client name)
@@ -905,7 +899,7 @@ module Make (R : RUNNER) = struct
           ()
       in
       map bucket_of_raw
-        (R.run
+        (run
            ~idempotent:(if_metageneration_match <> None)
            client
            (B.patch ~bucket:name ?if_metageneration_match ?user_project ~body ()))
@@ -922,7 +916,7 @@ module Make (R : RUNNER) = struct
           | Some object_, Some generation ->
               R.catch
                 (fun () ->
-                  R.run ~idempotent:true client
+                  run ~idempotent:true client
                     (V1.Objects.delete ~bucket:name ~object_ ~generation
                        ?user_project ()))
                 (fun e -> if is_not_found e then return () else R.fail e)
@@ -934,7 +928,7 @@ module Make (R : RUNNER) = struct
       let* () =
         if contents then delete_objects ?user_project client name else return ()
       in
-      R.run ~idempotent:true client
+      run ~idempotent:true client
         (B.delete ~bucket:name ?if_metageneration_match ?user_project ())
   end
 
@@ -1070,7 +1064,7 @@ module Make (R : RUNNER) = struct
       valid_object ~what:"Objects.stat" name;
       none_if_not_found (fun () ->
           map obj_of_raw
-            (R.run ~idempotent:true client
+            (run ~idempotent:true client
                (O.get ~bucket ~object_:name ?generation ?if_generation_match
                   ?if_metageneration_match ?user_project ())))
 
@@ -1096,7 +1090,7 @@ module Make (R : RUNNER) = struct
           ()
       in
       map obj_of_raw
-        (R.run
+        (run
            ~idempotent:(if_metageneration_match <> None)
            client
            (O.patch ~bucket ~object_:name ?generation ?if_generation_match
@@ -1106,7 +1100,7 @@ module Make (R : RUNNER) = struct
         ?user_project client ~bucket ~name =
       guard @@ fun () ->
       valid_object ~what:"Objects.delete" name;
-      R.run
+      run
         ~idempotent:(generation <> None || if_generation_match <> None)
         client
         (O.delete ~bucket ~object_:name ?generation ?if_generation_match
@@ -1119,7 +1113,7 @@ module Make (R : RUNNER) = struct
       valid_object ~what:"Objects.copy" src_name;
       valid_object ~what:"Objects.copy" name;
       map obj_of_raw
-        (R.run
+        (run
            ~idempotent:(if_generation_match <> None)
            client
            (O.copy ~source_bucket:src_bucket ~source_object:src_name
@@ -1153,7 +1147,7 @@ module Make (R : RUNNER) = struct
           (* A body replaces all of the source's metadata (checked live):
              send the source's, changed. *)
           let* (s : V1.Object.t) =
-            R.run ~idempotent:true client
+            run ~idempotent:true client
               (O.get ~bucket:src_bucket ~object_:src_name
                  ?generation:src_generation
                  ?if_generation_match:if_source_generation_match
@@ -1177,7 +1171,7 @@ module Make (R : RUNNER) = struct
       in
       let rec loop token =
         let* (r : V1.Rewrite_response.t) =
-          R.run
+          run
             ~idempotent:(if_generation_match <> None)
             client
             (O.rewrite ~source_bucket:src_bucket ~source_object:src_name
@@ -1231,7 +1225,7 @@ module Make (R : RUNNER) = struct
           ()
       in
       map obj_of_raw
-        (R.run
+        (run
            ~idempotent:(if_generation_match <> None)
            client
            (O.compose ~destination_bucket:bucket ~destination_object:name
@@ -1437,7 +1431,7 @@ module Make (R : RUNNER) = struct
       sign =
         (fun payload ->
           let* (r : I.Sign_blob_response.t) =
-            R.run ~idempotent:true client
+            run ~idempotent:true client
               (I.Projects.Service_accounts.sign_blob
                  ~name:("projects/-/serviceAccounts/" ^ email)
                  ~body:(I.Sign_blob_request.make ~delegates ~payload ())

@@ -30,7 +30,7 @@
     (below), [timeout] is cut to what is left of it when the attempt
     starts, for a stream's later reads too. There is no bound on a whole
     stream that keeps moving. {!S.count_tokens} and the embeddings take
-    the client's timeout, or [?timeout]. A timeout fails with
+    the client's timeout ([Client.with_ ~timeout]). A timeout fails with
     [Other (Transport "timed out after ...")].
 
     {b Retries.} A generation is sent again, with the client's policy
@@ -337,13 +337,12 @@ module type S = sig
   val count_tokens :
     ?system:string ->
     ?tools:Api.Tool.t list ->
-    ?timeout:float ->
     client ->
     model ->
     Api.Content.t list ->
     Api.Count_tokens_response.t io
   (** The tokens of a request ([total_tokens]; free, not billed). Retried
-      as an idempotent request; [timeout]: the client's by default. *)
+      as an idempotent request, with the client's timeout. *)
 
   (** {1 Conversations} *)
 
@@ -428,7 +427,6 @@ module type S = sig
     ?title:string ->
     ?dimensions:int ->
     ?auto_truncate:bool ->
-    ?timeout:float ->
     client ->
     model ->
     string ->
@@ -437,15 +435,14 @@ module type S = sig
       [gemini-embedding-001]; several texts: {!embed_texts}). [title]: a document's
       ([Retrieval_document]); [dimensions]: fewer values than the model's
       (truncated); [auto_truncate] (the model's default: [true]): [false]
-      makes a text too long an error. Retried as an idempotent request;
-      [timeout]: the client's by default. *)
+      makes a text too long an error. Retried as an idempotent request,
+      with the client's timeout. *)
 
   val embed_texts :
     ?task:task ->
     ?title:string ->
     ?dimensions:int ->
     ?auto_truncate:bool ->
-    ?timeout:float ->
     client ->
     model ->
     string list ->

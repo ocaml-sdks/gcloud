@@ -1568,9 +1568,10 @@ module Make (R : RUNNER) = struct
 
   let cancel_job t (j : job_ref) =
     R.bind
-      (R.run ~idempotent:true t.client
-         (V2.Jobs.cancel ~project_id:j.project ~job_id:j.job_id
-            ?location:j.location ()))
+      (R.run t.client
+         (G.with_idempotent true
+            (V2.Jobs.cancel ~project_id:j.project ~job_id:j.job_id
+               ?location:j.location ())))
       (fun _ -> return ())
 
   (* An API error while polling a job's results: the job's own failure, if
@@ -1606,8 +1607,9 @@ module Make (R : RUNNER) = struct
     let start = R.now t.client in
     (* jobs.query is idempotent with its requestId. *)
     let* r =
-      R.run ~idempotent:true ~timeout:(timeout +. 30.) t.client
-        (V2.Jobs.query ~project_id:project ~body ())
+      R.run
+        (R.Client.with_ ~timeout:(timeout +. 30.) t.client)
+        (G.with_idempotent true (V2.Jobs.query ~project_id:project ~body ()))
     in
     let job = Option.bind r.job_reference job_ref_of_raw in
     let source j = Job_results j in
@@ -1653,12 +1655,14 @@ module Make (R : RUNNER) = struct
               let* p =
                 R.catch
                   (fun () ->
-                    R.run ~idempotent:true ~timeout:(wait +. 30.) t.client
-                      (V2.Jobs.get_query_results ~project_id:job.project
-                         ~job_id:job.job_id ?location:job.location
-                         ~timeout_ms:(ms_param wait)
-                         ?max_results:(Option.map (max 0) page_size)
-                         ~format_options_use_int64_timestamp:true ()))
+                    R.run
+                      (R.Client.with_ ~timeout:(wait +. 30.) t.client)
+                      (G.with_idempotent true
+                         (V2.Jobs.get_query_results ~project_id:job.project
+                            ~job_id:job.job_id ?location:job.location
+                            ~timeout_ms:(ms_param wait)
+                            ?max_results:(Option.map (max 0) page_size)
+                            ~format_options_use_int64_timestamp:true ())))
                   (function
                     | G.Error (Api _) as e -> job_or_error t job e
                     | e -> R.fail e)
@@ -1727,8 +1731,8 @@ module Make (R : RUNNER) = struct
            ?location ~dry_run:true sql)
     in
     let* r =
-      R.run ~idempotent:true t.client
-        (V2.Jobs.query ~project_id:project ~body ())
+      R.run t.client
+        (G.with_idempotent true (V2.Jobs.query ~project_id:project ~body ()))
     in
     return
       {
@@ -1747,11 +1751,13 @@ module Make (R : RUNNER) = struct
         match c.source with
         | Job_results job ->
             let* p =
-              R.run ~idempotent:true t.client
-                (V2.Jobs.get_query_results ~project_id:job.project
-                   ~job_id:job.job_id ?location:job.location ~page_token:c.token
-                   ?max_results:(Option.map (max 0) c.page_size)
-                   ~format_options_use_int64_timestamp:true ())
+              R.run t.client
+                (G.with_idempotent true
+                   (V2.Jobs.get_query_results ~project_id:job.project
+                      ~job_id:job.job_id ?location:job.location
+                      ~page_token:c.token
+                      ?max_results:(Option.map (max 0) c.page_size)
+                      ~format_options_use_int64_timestamp:true ()))
             in
             let resp : V2.Get_query_results_response.t = p.response in
             let* rows = rows_of page.schema resp.rows in
@@ -1967,9 +1973,10 @@ module Make (R : RUNNER) = struct
         (* With insert ids, BigQuery drops the duplicates of a retry. *)
         let idempotent = List.for_all (fun r -> r.insert_id <> None) rows in
         let* r =
-          R.run ~idempotent t.client
-            (V2.Tabledata.insert_all ~project_id:project ~dataset_id:dataset
-               ~table_id:table ~body ())
+          R.run t.client
+            (G.with_idempotent idempotent
+               (V2.Tabledata.insert_all ~project_id:project ~dataset_id:dataset
+                  ~table_id:table ~body ()))
         in
         return
           (List.map
@@ -2047,8 +2054,9 @@ module Make (R : RUNNER) = struct
         (fun () ->
           match source with
           | Uris _ ->
-              R.run ~idempotent:true t.client
-                (V2.Jobs.insert ~project_id:project ~body ())
+              R.run t.client
+                (G.with_idempotent true
+                   (V2.Jobs.insert ~project_id:project ~body ()))
           | String s ->
               R.Media.upload ~idempotent:true t.client
                 (V2.Jobs.insert_media ~project_id:project ~body ())

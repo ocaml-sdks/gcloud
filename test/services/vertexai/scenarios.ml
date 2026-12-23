@@ -1300,7 +1300,8 @@ module Make (R : RUNNER) = struct
 
   (* Timeouts: the layer's default for generations, [?timeout] per call; a
      generation that timed out (or failed in transport, or a 500) is not sent
-     again; count_tokens is, as an idempotent request. Gates, opened by the
+     again; count_tokens is, as an idempotent request, with the client's
+     timeout. Gates, opened by the
      client closing the connection, or after 1 s. *)
   let timeouts server =
     pr "== timeouts and retries";
@@ -1426,10 +1427,10 @@ module Make (R : RUNNER) = struct
       (String.concat "|" (List.rev !got))
       (describe r);
     script server ~streams:(held {|{"totalTokens": 7}|}) [];
-    let* r =
-      attempt (fun () -> R.count_tokens ~timeout:0.3 c' eu (Vx.prompt "x"))
-    in
-    pr "count_tokens ~timeout:0.3, the answer held: %s (requests %d: retried)"
+    let* r = attempt (fun () -> R.count_tokens short eu (Vx.prompt "x")) in
+    pr
+      "count_tokens, the client's timeout 0.3, the answer held: %s (requests \
+       %d: retried)"
       (describe r) (count server);
     (* Answers that say the work was not done, and others. *)
     script server [ (500, V.error "boom"); (200, ok_body) ];

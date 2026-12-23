@@ -31,24 +31,49 @@ let policy =
 (* The headers of the response an [Error] stands for, if any. *)
 let headers_of : (exn * (string * string) list) list ref = ref []
 
+(* The client: the settings of Client.with_ that the layer gives. *)
+type client = {
+  timeout : float option;
+  on_response : (status:int -> headers:(string * string) list -> unit) option;
+}
+
+let client = { timeout = None; on_response = None }
+
 module Scripted = struct
   type 'a io = 'a
-  type client = unit
+  type nonrec client = client
+
+  module Client = struct
+    let with_ ?timeout ?retry:_ ?headers:_ ?follow_redirects:_ ?credentials:_
+        ?on_response ?on_retry:_ ?verdict:_ c =
+      {
+        timeout = (match timeout with Some _ -> timeout | None -> c.timeout);
+        on_response =
+          (match (c.on_response, on_response) with
+          | Some f, Some g ->
+              Some
+                (fun ~status ~headers ->
+                  f ~status ~headers;
+                  g ~status ~headers)
+          | f, None -> f
+          | None, g -> g);
+      }
+  end
 
   let return x = x
   let bind x f = f x
   let fail = raise
   let catch f h = try f () with e -> h e
-  let run ?timeout:_ ?retry:_ ?idempotent:_ () _ = failwith "run: not scripted"
+  let run _ _ = failwith "run: not scripted"
 
-  let sleep () d =
+  let sleep _ d =
     slept := d :: !slept;
     clock := !clock +. d
 
-  let now () = !clock
+  let now _ = !clock
   let protect ~finally f = Fun.protect ~finally f
 
-  let with_response_body ?timeout ?on_response () _op f =
+  let with_response_body { timeout; on_response } _op f =
     incr attempts;
     timeouts := timeout :: !timeouts;
     match !script with
@@ -76,8 +101,8 @@ module Scripted = struct
               ~finally:(fun () -> incr released)
               (fun () -> f 200 [ ("content-type", "text/event-stream") ] read))
 
-  let default_project () = Some "p"
-  let retry_policy () = !policy
+  let default_project _ = Some "p"
+  let retry_policy _ = !policy
 end
 
 module S = Vx.Make (Scripted)
@@ -94,7 +119,7 @@ let reset answers =
   timeouts := []
 
 let chunks () =
-  S.fold_stream () model prompt (fun acc r -> Vx.Response.text r :: acc) []
+  S.fold_stream client model prompt (fun acc r -> Vx.Response.text r :: acc) []
   |> List.rev
 
 let event_of s = "data: " ^ s
@@ -160,7 +185,7 @@ let () =
 let () =
   print_endline "== the last chunk";
   reset [ Ok [ Bytes body ] ];
-  let l = S.fold_stream () model prompt (fun acc r -> r :: acc) [] in
+  let l = S.fold_stream client model prompt (fun acc r -> r :: acc) [] in
   match l with
   | r :: _ ->
       Printf.printf "finish %s, usage %s\n"
@@ -231,7 +256,7 @@ let () =
     ];
   let got = ref [] in
   show "broken after a chunk" (fun () ->
-      S.fold_stream () model prompt
+      S.fold_stream client model prompt
         (fun () r -> got := Vx.Response.text r :: !got)
         ();
       []);
@@ -239,12 +264,12 @@ let () =
   (* An exception of the consumer: not retried, released. *)
   reset [ Ok [ Bytes body ]; Ok [ Bytes body ] ];
   show "the consumer raising" (fun () ->
-      S.with_stream () model prompt (fun next ->
+      S.with_stream client model prompt (fun next ->
           ignore (next ());
           raise Exit));
   reset [ Ok [ Bytes body ] ];
   show "the consumer stopping" (fun () ->
-      S.with_stream () model prompt (fun next ->
+      S.with_stream client model prompt (fun next ->
           match next () with Some r -> [ Vx.Response.text r ] | None -> []))
 
 let () =
@@ -275,7 +300,7 @@ let () =
         ];
     ];
   let r =
-    S.with_stream () model prompt (fun next ->
+    S.with_stream client model prompt (fun next ->
         List.init 4 (fun _ ->
             match next () with
             | Some r -> Vx.Response.text r
@@ -436,8 +461,8 @@ let () =
   Printf.printf "  timeouts %s\n" (timeouts ());
   reset [ Error e; Error e; Error e; Ok [ Bytes (chunk "x") ] ];
   show "three 503s, generate" (fun () ->
-      [ Vx.Response.text (S.generate () model prompt) ]);
+      [ Vx.Response.text (S.generate client model prompt) ]);
   reset [ Error e; Error e; Ok [ Bytes (chunk "x") ] ];
   show "two 503s, then generate's answer" (fun () ->
-      [ Vx.Response.text (S.generate () model prompt) ]);
+      [ Vx.Response.text (S.generate client model prompt) ]);
   Printf.printf "  timeouts %s\n" (timeouts ())

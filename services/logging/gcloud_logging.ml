@@ -558,8 +558,13 @@ let random_id () =
   String.init 20 (fun _ ->
       "0123456789abcdefghijklmnopqrstuvwxyz".[Random.State.int st 36])
 
+(* Through Tagged.protect, as the runtime's encodes: a generated codec is
+   built at first use, and another domain may be building it. *)
 let entry_size e =
-  match Jsont_bytesrw.encode_string V2.Log_entry.jsont (Entry.to_raw e) with
+  match
+    G.Tagged.protect (fun () ->
+        Jsont_bytesrw.encode_string V2.Log_entry.jsont (Entry.to_raw e))
+  with
   | Ok s -> String.length s
   | Error _ -> 1024
 
@@ -647,8 +652,8 @@ module Make (R : RUNNER) = struct
       | exception e -> R.fail e
     in
     let* _ =
-      R.run ~idempotent:(retry_safe entries) t.client
-        (V2.Entries.write ~body ())
+      R.run t.client
+        (G.with_idempotent (retry_safe entries) (V2.Entries.write ~body ()))
     in
     return ()
 
@@ -953,7 +958,7 @@ module Make (R : RUNNER) = struct
       | exception e -> R.fail e
     in
     let rec loop acc n op sent =
-      let* (p : _ G.Page.t) = R.run ~idempotent:true t.client op in
+      let* (p : _ G.Page.t) = R.run t.client (G.with_idempotent true op) in
       let acc = List.rev_append p.items acc and n = n + List.length p.items in
       match max with
       | Some m when n >= m ->

@@ -13,15 +13,18 @@
 ; by users with gcloud-gen. The openapi-* packages and protojson-jsont are
 ; not released: their commits are vendor/OPENAPI_GEN_VERSION and
 ; vendor/PROTOJSON_JSONT_VERSION, pinned by the opam files' templates
-; (dev/openapi-gen-pin.sh, dev/protojson-jsont-pin.sh). Tests are in the most
-; downstream package they link.
+; (dev/openapi-gen-pin.sh, dev/protojson-jsont-pin.sh). Nor is navette-kit,
+; which openapi-runtime depends on: gcloud names it, so that its opam file
+; pins it as version 0.1 at vendor/NAVETTE_VERSION (dev/navette-pin.sh).
+; Tests are in the most downstream package they link.
 
 (package
  (name gcloud)
  (synopsis "Google Cloud APIs from OCaml: runtime, credentials, media")
  (description "Gcloud_runtime (what generated code calls: Google's errors and their details, pages, long-running operations, endpoints), Gcloud_auth (application default credentials, over any runner), Gcloud_oauth (Google's endpoints and checks for openapi-oauth2's consent flow) and Gcloud_media (uploads and downloads). The APIs are generated in a project by gcloud-gen, the methods it calls (the eight the service layers use are also the gcloud-api-* packages); run their operations with gcloud-lwt, gcloud-eio or gcloud-async.")
  (depends (ocaml (>= 4.14)) dune (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0))
-  (ptime (>= 1.1.0)) openapi-runtime openapi-oauth2 protojson-jsont))
+  (ptime (>= 1.1.0)) openapi-runtime (navette-kit (>= 0.1)) openapi-oauth2
+  protojson-jsont))
 
 (package
  (name gcloud-lwt)
@@ -52,10 +55,11 @@
 (package
  (name gcloud-async)
  (synopsis "Run Google API operations with Async")
- (description "openapi-async's runner (libcurl in Async's thread pool) with Google's credentials, endpoints, pages, operations and media.")
+ (description "openapi-async's runner with Google's credentials, endpoints, pages, operations and media. openapi-async is a dune virtual library: a program links its backend too, openapi-async-curl (libcurl in Async's thread pool).")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
   openapi-async openapi-oauth2 (async_kernel (>= v0.16)) (core (>= v0.16))
   (async_unix (and (>= v0.16) :with-test)) (logs :with-test)
+  (openapi-async-curl :with-test)
   (gcloud-auth-consent (and (= :version) :with-test))
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
@@ -121,7 +125,7 @@
 (package
  (name gcloud-services-async)
  (synopsis "Google service layers with Async")
- (description "The service layers over gcloud-async, with Async pipes (gcloud-services-async.storage, gcloud-services-async.pubsub, ...).")
+ (description "The service layers over gcloud-async, with Async pipes (gcloud-services-async.storage, gcloud-services-async.pubsub, ...). A program links openapi-async's backend too: openapi-async-curl.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-async (= :version)) (logs :with-test)
   (gcloud-services (= :version)) (gcloud-api-datastore (= :version))
   (gcloud-api-firestore (= :version))
@@ -132,7 +136,8 @@
   (gcloud-api-bigquery (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
   (gcloud-api-storage (and (= :version) :with-test))
-  (gcloud-auth-service-account (and (= :version) :with-test))))
+  (gcloud-auth-service-account (and (= :version) :with-test))
+  (openapi-async-curl :with-test)))
 
 (package
  (name gcloud-gen)
@@ -178,10 +183,11 @@
 (package
  (name gcloud-grpc-async)
  (synopsis "Google APIs over gRPC with Async")
- (description "Gcloud_grpc_async: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-async), unary and streaming calls as Deferreds, cancellation.")
+ (description "Gcloud_grpc_async: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-async), unary and streaming calls as Deferreds, cancellation. A program links openapi-async's backend too: openapi-async-curl.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-async (= :version))
   (gcloud-grpc (= :version)) (async_kernel (>= v0.16)) (async_unix (>= v0.16))
-  (core (>= v0.16)) (core_unix (>= v0.16)) (bigstringaf (>= 0.9.0))))
+  (core (>= v0.16)) (core_unix (>= v0.16)) (bigstringaf (>= 0.9.0))
+  (openapi-async-curl :with-test)))
 
 (package
  (name gcloud-proto-pubsub)
@@ -233,12 +239,13 @@
 (package
  (name gcloud-services-grpc-async)
  (synopsis "Google's gRPC service layers with Async")
- (description "The gRPC service layers over gcloud-grpc-async (gcloud-services-grpc-async.pubsub: Gcloud_pubsub_grpc_async, Pub/Sub's streaming subscriber).")
+ (description "The gRPC service layers over gcloud-grpc-async (gcloud-services-grpc-async.pubsub: Gcloud_pubsub_grpc_async, Pub/Sub's streaming subscriber). A program links openapi-async's backend too: openapi-async-curl.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version))
   (gcloud-services (= :version)) (gcloud-services-grpc (= :version))
   (gcloud-grpc (= :version)) (gcloud-grpc-async (= :version))
   (gcloud-proto-pubsub (= :version)) (async_kernel (>= v0.16))
-  (async_unix (>= v0.16)) (core (>= v0.16))))
+  (async_unix (>= v0.16)) (core (>= v0.16))
+  (openapi-async-curl :with-test)))
 
 ; BigQuery Storage's Read API: its reader, written once as a functor over
 ; the gRPC client, with an instance per runner; a package of its own, as a
@@ -273,11 +280,12 @@
 (package
  (name gcloud-bigquery-storage-async)
  (synopsis "BigQuery Storage Read API's reader with Async")
- (description "Gcloud_bigquery_storage_async: the BigQuery Storage Read API's reader over gcloud-grpc-async, and its rows in a pipe.")
+ (description "Gcloud_bigquery_storage_async: the BigQuery Storage Read API's reader over gcloud-grpc-async, and its rows in a pipe. A program links openapi-async's backend too: openapi-async-curl.")
  (depends (ocaml (>= 5.1)) dune (gcloud-services (= :version))
   (gcloud-bigquery-storage (= :version)) (gcloud-grpc (= :version))
   (gcloud-grpc-async (= :version)) (async_kernel (>= v0.16))
-  (async_unix (>= v0.16)) (core (>= v0.16))))
+  (async_unix (>= v0.16)) (core (>= v0.16))
+  (openapi-async-curl :with-test)))
 
 ; BEGIN generated by gen/gen-api.sh (gen/apis): one package per API.
 (package

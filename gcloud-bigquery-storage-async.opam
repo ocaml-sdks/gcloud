@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "BigQuery Storage Read API's reader with Async"
 description:
-  "Gcloud_bigquery_storage_async: the BigQuery Storage Read API's reader over gcloud-grpc-async, and its rows in a pipe."
+  "Gcloud_bigquery_storage_async: the BigQuery Storage Read API's reader over gcloud-grpc-async, and its rows in a pipe. A program links openapi-async's backend too: openapi-async-curl."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
@@ -18,6 +18,7 @@ depends: [
   "async_kernel" {>= "v0.16"}
   "async_unix" {>= "v0.16"}
   "core" {>= "v0.16"}
+  "openapi-async-curl" {with-test}
   "odoc" {with-doc}
 ]
 build: [
@@ -36,3 +37,6 @@ build: [
 ]
 dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
+pin-depends: [
+  ["openapi-async-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#42a4905914193a2f7dffa0451b9595eba086c01f"]
+]

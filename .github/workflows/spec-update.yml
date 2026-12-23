@@ -27,9 +27,11 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      # What the generator needs (openapi-gen, not released yet), and the
-      # formatter CI checks with.
+      # What the generator needs (openapi-gen, and navette-kit, which its
+      # runtime depends on, neither released yet), and the formatter CI
+      # checks with.
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
+      - run: opam pin add -n --yes navette-kit.0.1 "git+https://github.com/ocaml-sdks/navette.git#$(cat vendor/NAVETTE_VERSION)"
       - run: opam install --deps-only ./gcloud-gen.opam
       - run: opam install ocamlformat.0.30.0
       - id: update

@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Google APIs over gRPC with Async"
 description:
-  "Gcloud_grpc_async: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-async), unary and streaming calls as Deferreds, cancellation."
+  "Gcloud_grpc_async: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-async), unary and streaming calls as Deferreds, cancellation. A program links openapi-async's backend too: openapi-async-curl."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
@@ -19,6 +19,7 @@ depends: [
   "core" {>= "v0.16"}
   "core_unix" {>= "v0.16"}
   "bigstringaf" {>= "0.9.0"}
+  "openapi-async-curl" {with-test}
   "odoc" {with-doc}
 ]
 build: [
@@ -37,3 +38,6 @@ build: [
 ]
 dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
+pin-depends: [
+  ["openapi-async-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#42a4905914193a2f7dffa0451b9595eba086c01f"]
+]

@@ -36,6 +36,7 @@ Either pin them in the switch:
 
 ```sh
 opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)
+opam pin add -n navette-kit.0.1 git+https://github.com/ocaml-sdks/navette.git#$(cat vendor/NAVETTE_VERSION)
 opam pin add -n git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)
 opam install --deps-only --with-test ./*.opam
 ```
@@ -53,6 +54,19 @@ git clone https://github.com/ocaml-sdks/protojson-jsont.git ../protojson-jsont
 git -C ../protojson-jsont checkout --detach $(cat vendor/PROTOJSON_JSONT_VERSION)
 ln -s ../../protojson-jsont vendor/protojson-jsont
 ```
+
+### navette-kit, for openapi-runtime
+
+`openapi-runtime` depends on `navette-kit` (`navette-kit (>= 0.1)`), from
+[ocaml-sdks/navette](https://github.com/ocaml-sdks/navette), which is not
+on opam either: `gcloud`'s opam file pins it as version 0.1 at the commit
+of `vendor/NAVETTE_VERSION` (written by `dev/openapi-gen-pin.sh` with the
+others; a pin without a version would not satisfy the bound), and CI pins
+it likewise. `dev/navette-pin.sh [REV]` moves it. Pin it in the switch
+(above), or put a checkout at that commit at `vendor/navette`
+(git-ignored). That repository holds httpc, its drivers and other
+packages too: dune builds only what is used of a vendored directory,
+here `navette-kit`, so their dependencies need not be installed.
 
 ### h2, for gRPC
 
@@ -171,7 +185,8 @@ vendor/AVRO_SIMPLE_VERSION)`), or put a checkout at that commit at
   generated whole and compiled: CI's `whole-apis` job),
   `subset-check.sh` (subsets of the packaged APIs and of those of
   `whole-apis` against their whole bindings), `openapi-gen-pin.sh`,
-  `protojson-jsont-pin.sh`, `ocaml-h2-pin.sh`, `avro-simple-pin.sh`.
+  `navette-pin.sh`, `protojson-jsont-pin.sh`, `ocaml-h2-pin.sh`,
+  `avro-simple-pin.sh`.
 - `grpc/`: `gcloud-grpc` (the core, without I/O), `fake/`
   (`gcloud-grpc.fake`), `lwt/`, `eio/`, `async/` (the runners);
   `proto/pubsub/`: `gcloud-proto-pubsub`, `proto/bigquery_storage/`:
@@ -198,8 +213,9 @@ vendor/AVRO_SIMPLE_VERSION)`), or put a checkout at that commit at
 ## Building and testing
 
 `dune build` builds the checks too: they need `openapi-lwt-curl`,
-`openapi-lwt-cohttp`, `openapi-lwt-js` (js_of_ocaml), `async` and `logs`
-(CI's `native` job installs them).
+`openapi-lwt-cohttp`, `openapi-lwt-js` (js_of_ocaml), `async`,
+`openapi-async-curl` (the Async programs' backend) and `logs` (CI's
+`native` job installs them).
 
 ```sh
 dune build

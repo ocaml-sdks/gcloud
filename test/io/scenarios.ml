@@ -45,35 +45,23 @@ module type RUNNER = sig
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
-  val run : ?idempotent:bool -> client -> 'a Gcloud_runtime.op -> 'a io
+  val run : client -> 'a Gcloud_runtime.op -> 'a io
 
-  val run_with :
+  val with_ :
     ?timeout:float ->
     ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    ?follow_redirects:bool ->
     ?headers:(string * string) list ->
+    ?follow_redirects:bool ->
+    ?credentials:bool ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
     ?verdict:
       (Openapi_runner.error ->
       Openapi_runner.Retry.verdict ->
       Openapi_runner.Retry.verdict) ->
-    ?credentials:bool ->
     client ->
-    'a Gcloud_runtime.op ->
-    'a io
-  (** The runner's [run], with its options. *)
-
-  val bound_run :
-    ?headers:(string * string) list -> client -> 'a Gcloud_runtime.op -> 'a io
-  (** Through the runner's [bound]. *)
-
-  val bound_all :
-    ?headers:(string * string) list ->
-    client ->
-    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
-    'i list io
+    client
+  (** The runner's [Client.with_]. *)
 
   val cached_client : base_url:string -> Gcloud_runtime.auth -> client
   (** As [client_with], with an in-memory cache ([Client.make ~cache]). *)
@@ -83,59 +71,30 @@ module type RUNNER = sig
   (** [Client.project] of an anonymous client made with these. *)
 
   val fold_pages :
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    ?follow_redirects:bool ->
-    ?headers:(string * string) list ->
-    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
-    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
-    ?verdict:
-      (Openapi_runner.error ->
-      Openapi_runner.Retry.verdict ->
-      Openapi_runner.Retry.verdict) ->
-    ?credentials:bool ->
     client ->
     ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc io) ->
     'acc ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'acc io
 
-  val all :
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    ?follow_redirects:bool ->
-    ?headers:(string * string) list ->
-    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
-    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
-    ?verdict:
-      (Openapi_runner.error ->
-      Openapi_runner.Retry.verdict ->
-      Openapi_runner.Retry.verdict) ->
-    ?credentials:bool ->
+  val fold_pages_until :
     client ->
+    ('acc ->
+    ('r, 'i) Gcloud_runtime.Page.t ->
+    [ `Continue of 'acc | `Stop of 'acc ] io) ->
+    'acc ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
-    'i list io
+    'acc io
+
+  val all :
+    client -> ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op -> 'i list io
 
   val first_items :
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    ?follow_redirects:bool ->
-    ?headers:(string * string) list ->
-    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
-    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
-    ?verdict:
-      (Openapi_runner.error ->
-      Openapi_runner.Retry.verdict ->
-      Openapi_runner.Retry.verdict) ->
-    ?credentials:bool ->
     client ->
     int ->
     ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
     'i list io
-  (** Through the runner's iterator ([items]), with its options. *)
+  (** Through the runner's iterator ([items]). *)
 
   val wait :
     ?deadline:float ->
@@ -148,7 +107,6 @@ module type RUNNER = sig
   val cancel : client -> _ Gcloud_runtime.Operation.t -> unit io
 
   val poll :
-    ?credentials:bool ->
     ?deadline:float ->
     ?min_timeout:float ->
     ?backoff:Openapi_runner.Poll.backoff ->
@@ -159,12 +117,7 @@ module type RUNNER = sig
     'b io
   (** The runner's [poll]. *)
 
-  val bound_poll : client -> ('a -> 'b option) -> 'a Gcloud_runtime.op -> 'b io
-  (** Through the runner's [bound]. *)
-
   val stream_with :
-    ?timeout:float ->
-    ?credentials:bool ->
     ?deadline:float ->
     ?count_pauses:bool ->
     ?on_item:('i -> unit io) ->
@@ -174,14 +127,6 @@ module type RUNNER = sig
     'a Gcloud_runtime.op ->
     'r io
   (** The runner's [stream_with]. *)
-
-  val bound_stream_with :
-    ?on_item:('i -> unit io) ->
-    client ->
-    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
-    'a Gcloud_runtime.op ->
-    'r io
-  (** Through the runner's [bound]. *)
 
   val stop_stream :
     waiting:bool ->
@@ -208,12 +153,6 @@ module type RUNNER = sig
   val result : ('i, 'r) reader -> 'r
 
   val with_stream :
-    ?timeout:float ->
-    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
-    ?verdict:
-      (Openapi_runner.error ->
-      Openapi_runner.Retry.verdict ->
-      Openapi_runner.Retry.verdict) ->
     ?deadline:float ->
     ?count_pauses:bool ->
     ?whole:('a -> 'r) ->
@@ -223,14 +162,6 @@ module type RUNNER = sig
     (('i, 'r) reader -> 'b io) ->
     'b io
   (** The runner's [with_stream]. *)
-
-  val bound_with_stream :
-    client ->
-    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
-    'a Gcloud_runtime.op ->
-    (('i, 'r) reader -> 'b io) ->
-    'b io
-  (** Through the runner's [bound]. *)
 
   val leave_waiting :
     client ->
@@ -546,9 +477,9 @@ module Make (R : RUNNER) = struct
     pr "  attempts %s" (attempts ());
     fail_first 503 unavailable;
     let* () =
-      show "POST ~idempotent:true, 503 once"
+      show "POST with_idempotent true, 503 once"
         (fun _ -> "ok, attempts " ^ attempts ())
-        (fun () -> R.run ~idempotent:true client publish)
+        (fun () -> R.run client (G.with_idempotent true publish))
     in
     let retry_info d =
       Printf.sprintf
@@ -619,9 +550,11 @@ module Make (R : RUNNER) = struct
         403 denied ~at_least:0.
     in
     let* () =
-      timed "403 PERMISSION_DENIED, POST ~idempotent:true"
+      timed "403 PERMISSION_DENIED, POST with_idempotent true"
         ~run:(fun () ->
-          R.bind (R.run ~idempotent:true client publish) (fun _ -> R.return ()))
+          R.bind
+            (R.run client (G.with_idempotent true publish))
+            (fun _ -> R.return ()))
         403 denied ~at_least:0.
     in
     timed "403 rateLimitExceeded, POST"
@@ -1004,7 +937,7 @@ module Make (R : RUNNER) = struct
     shown ();
     let* () =
       show "~credentials:false" Fun.id (fun () ->
-          R.poll ~credentials:false ~backoff:fast client ready job)
+          R.poll ~backoff:fast (R.with_ ~credentials:false client) ready job)
     in
     shown ();
     let* () =
@@ -1026,9 +959,7 @@ module Make (R : RUNNER) = struct
       (List.length (F.requests server))
       (Unix.gettimeofday () -. t0 >= 0.15);
     F.clear server;
-    answers [ "DONE" ];
-    let* () = show "bound" Fun.id (fun () -> R.bound_poll client ready job) in
-    shown ();
+
     answers [ "RUNNING" ];
     let* () =
       show "~deadline:0.3" Fun.id (fun () ->
@@ -1168,7 +1099,9 @@ module Make (R : RUNNER) = struct
     let seen = ref [] in
     let on_response ~status ~headers:_ = seen := status :: !seen in
     let client = R.client_with ~base_url:(F.base_url server) G.Anonymous in
-    let* t = R.run_with ~headers:[ ("X-Check", "1") ] ~on_response client get in
+    let* t =
+      R.run (R.with_ ~headers:[ ("X-Check", "1") ] ~on_response client) get
+    in
     let header name (r : F.request) =
       Option.value ~default:"-" (List.assoc_opt name r.headers)
     in
@@ -1188,8 +1121,9 @@ module Make (R : RUNNER) = struct
       R.cached_client ~base_url:(F.base_url server) (G.Bearer "t1")
     in
     seen := [];
-    let* a = R.run_with ~on_response cached get in
-    let* b = R.run_with ~on_response cached get in
+    let cached = R.with_ ~on_response cached in
+    let* a = R.run cached get in
+    let* b = R.run cached get in
     let other = R.cached_client ~base_url:(F.base_url server) (G.Bearer "t2") in
     let* _ = R.run other get in
     pr "cache: statuses %s, the stored response decoded: %b"
@@ -1222,7 +1156,7 @@ module Make (R : RUNNER) = struct
       let* () =
         show what
           (fun (t : P.Topic.t) -> t.name)
-          (fun () -> R.run_with ?credentials client get)
+          (fun () -> R.run (R.with_ ?credentials client) get)
       in
       sent ();
       R.return ()
@@ -1256,9 +1190,10 @@ module Make (R : RUNNER) = struct
         R.catch
           (fun () ->
             R.bind
-              (R.run_with ?credentials
-                 (R.client_with ~base_url:"http://emulator.invalid:8085"
-                    (G.Bearer "secret-token"))
+              (R.run
+                 (R.with_ ?credentials
+                    (R.client_with ~base_url:"http://emulator.invalid:8085"
+                       (G.Bearer "secret-token")))
                  get)
               (fun _ -> R.return "sent"))
           (function
@@ -1291,7 +1226,7 @@ module Make (R : RUNNER) = struct
       let* () =
         show what
           (fun (t : P.Topic.t) -> t.name)
-          (fun () -> R.run_with ?follow_redirects ~on_response client get)
+          (fun () -> R.run (R.with_ ?follow_redirects ~on_response client) get)
       in
       pr "  statuses: %s"
         (String.concat " " (List.rev_map string_of_int !statuses));
@@ -1316,7 +1251,7 @@ module Make (R : RUNNER) = struct
       let* () =
         show what
           (fun (t : P.Topic.t) -> t.name)
-          (fun () -> R.run_with ~on_retry client get)
+          (fun () -> R.run (R.with_ ~on_retry client) get)
       in
       List.iter
         (fun (attempt, delay, e) ->
@@ -1345,7 +1280,7 @@ module Make (R : RUNNER) = struct
         (R.provided ~base_url (fun () ->
              if next tokens = 0 then "old" else "new"))
     in
-    pr "== pages: the call's options on each page";
+    pr "== pages: the client's settings on each page";
     F.set_handler server (fun r ->
         F.json (topics_page (List.assoc_opt "pageToken" (query_of r.target))));
     let list = P.Projects.Topics.list ~project:"projects/p" ~page_size:2 () in
@@ -1364,38 +1299,35 @@ module Make (R : RUNNER) = struct
     in
     let count l = string_of_int (List.length l) in
     let* () =
-      show "all ~headers" count (fun () -> R.all ~headers client list)
+      show "all ~headers" count (fun () -> R.all (R.with_ ~headers client) list)
     in
     pages_sent ();
     let* () =
       show "fold_pages ~headers" string_of_int (fun () ->
-          R.fold_pages ~headers client
+          R.fold_pages (R.with_ ~headers client)
             (fun n (_ : _ G.Page.t) -> R.return (n + 1))
             0 list)
     in
     pages_sent ();
     let* () =
+      show "fold_pages_until ~headers, stopped after the first page"
+        string_of_int (fun () ->
+          R.fold_pages_until (R.with_ ~headers client)
+            (fun n (_ : _ G.Page.t) -> R.return (`Stop (n + 1)))
+            0 list)
+    in
+    pages_sent ();
+    let* () =
       show "items ~headers" count (fun () ->
-          R.first_items ~headers client 10 list)
+          R.first_items (R.with_ ~headers client) 10 list)
     in
     pages_sent ();
     let* () =
       show "all ~credentials:false" count (fun () ->
-          R.all ~credentials:false client list)
+          R.all (R.with_ ~credentials:false client) list)
     in
     pages_sent ();
-    let* () =
-      show "bound: all ~headers" count (fun () ->
-          R.bound_all ~headers client list)
-    in
-    pages_sent ();
-    let* () =
-      show "bound: run ~headers"
-        (fun (p : _ G.Page.t) -> count p.items)
-        (fun () -> R.bound_run ~headers client list)
-    in
-    pages_sent ();
-    (* The second page answers after its call's timeout (released then,
+    (* The second page answers after the client's timeout (released then,
        1 s at most): the timeout applies to each page. *)
     let current = Atomic.make (Atomic.make true) in
     F.set_handler server (fun r ->
@@ -1409,7 +1341,7 @@ module Make (R : RUNNER) = struct
            in
            wait 200);
         F.json (topics_page token));
-    let timeout = 0.3 and retry = Openapi_runner.Retry.none in
+    let short = R.with_ ~timeout:0.3 ~retry:Openapi_runner.Retry.none client in
     let timed what f =
       Atomic.set current (Atomic.make false);
       let* r =
@@ -1425,21 +1357,17 @@ module Make (R : RUNNER) = struct
       pages_sent ();
       R.return ()
     in
-    let* () =
-      timed "all ~timeout" (fun () -> R.all ~timeout ~retry client list)
-    in
+    let* () = timed "all ~timeout" (fun () -> R.all short list) in
     let* () =
       timed "fold_pages ~timeout" (fun () ->
-          R.fold_pages ~timeout ~retry client
-            (fun n (_ : _ G.Page.t) -> R.return (n + 1))
-            0 list)
+          R.fold_pages short (fun n (_ : _ G.Page.t) -> R.return (n + 1)) 0 list)
     in
-    timed "items ~timeout" (fun () ->
-        R.first_items ~timeout ~retry client 10 list)
+    timed "items ~timeout" (fun () -> R.first_items short 10 list)
 
   (* A method's apiVersion (Compute's 2026-11-01): x-goog-api-version on
      its request, its next pages and its operation's polls, once; a call's
-     header of that name (with_headers, the runner's ?headers), in any case,
+     header of that name (with_headers, the client's Client.with_ ~headers),
+     in any case,
      replaces it, without reaching the polls. *)
   let api_versions server client =
     pr "== api versions (Compute: x-goog-api-version)";
@@ -1467,13 +1395,15 @@ module Make (R : RUNNER) = struct
     let* _ =
       R.run client (G.with_headers [ ("X-Goog-Api-Version", "2026-09-01") ] get)
     in
-    let* _ = R.run_with ~headers:[ ("X-GOOG-API-VERSION", "v1") ] client get in
     let* _ =
-      R.run_with
-        ~headers:[ ("x-goog-api-version", "v1") ]
-        client
+      R.run (R.with_ ~headers:[ ("X-GOOG-API-VERSION", "v1") ] client) get
+    in
+    let* _ =
+      R.run
+        (R.with_ ~headers:[ ("x-goog-api-version", "v1") ] client)
         (G.with_headers [ ("X-Goog-Api-Version", "2026-09-01") ] get)
     in
+
     pr "zones.get: as generated, with_headers, ?headers, both";
     shown ();
     let* l = R.all client (C.Zones.list ~project:"p" ()) in
@@ -1593,11 +1523,14 @@ module Make (R : RUNNER) = struct
     pr "zones.get with_headers 2026-09-01: the client's replace it";
     shown ();
     let* _ =
-      R.run_with
-        ~headers:[ ("X-GOOG-API-VERSION", "2026-09-01"); ("x-client", "call") ]
-        client get
+      R.run
+        (R.with_
+           ~headers:
+             [ ("X-GOOG-API-VERSION", "2026-09-01"); ("x-client", "call") ]
+           client)
+        get
     in
-    pr "zones.get, a call's ?headers: they replace the client's";
+    pr "zones.get, Client.with_ ~headers: they replace the client's";
     shown ();
     let n = counter () in
     let self =
@@ -1887,11 +1820,7 @@ module Make (R : RUNNER) = struct
             ~whole:(fun n -> (n, false))
             client (summed sse_json) op)
     in
-    serve [ F.Data (event 1 ^ event 2) ];
-    let* () =
-      case "bound" sum (fun on_item ->
-          R.bound_stream_with ~on_item client (summed sse_json) op)
-    in
+
     (* Raising from on_item: the body closed, the exception given. *)
     let closed = F.gate () in
     serve [ F.Data (event 1); F.Until_closed closed; F.Data (event 2) ];
@@ -1985,7 +1914,9 @@ module Make (R : RUNNER) = struct
     serve [ F.Data (event 1) ];
     let* () =
       case "~credentials:false" ~after sum (fun on_item ->
-          R.stream_with ~credentials:false ~on_item bearer (summed sse_json) op)
+          R.stream_with ~on_item
+            (R.with_ ~credentials:false bearer)
+            (summed sse_json) op)
     in
     serve [ F.Data (event 1) ];
     let* () =
@@ -2014,7 +1945,7 @@ module Make (R : RUNNER) = struct
       ];
     let* () =
       case "~timeout:1., 0.6 s between events" sum (fun on_item ->
-          R.stream_with ~timeout:1. client (summed sse_json) op
+          R.stream_with (R.with_ ~timeout:1. client) (summed sse_json) op
             ~on_item:(fun n ->
               let* () = on_item n in
               let* () = R.sleep 0.6 in
@@ -2028,7 +1959,9 @@ module Make (R : RUNNER) = struct
     serve [ F.Data (event 1); F.Wait stalled; F.Data (event 2) ];
     let* () =
       case "~timeout:0.3, stalled" sum (fun on_item ->
-          R.stream_with ~timeout:0.3 ~on_item client (summed sse_json) op)
+          R.stream_with ~on_item
+            (R.with_ ~timeout:0.3 client)
+            (summed sse_json) op)
     in
     F.open_gate stalled;
     (* With ~count_pauses:true, on_item's time counts: on_item waits 1 s
@@ -2043,7 +1976,7 @@ module Make (R : RUNNER) = struct
       R.catch
         (fun () ->
           R.bind
-            (R.stream_with ~timeout:0.3 ~count_pauses:true client
+            (R.stream_with ~count_pauses:true (R.with_ ~timeout:0.3 client)
                (summed sse_json) op ~on_item:(fun _ ->
                  F.open_gate g;
                  R.sleep 1.))
@@ -2064,7 +1997,8 @@ module Make (R : RUNNER) = struct
       ];
     let* () =
       case "~timeout:1. ~count_pauses:true, no pause" sum (fun on_item ->
-          R.stream_with ~timeout:1. ~count_pauses:true ~on_item client
+          R.stream_with ~count_pauses:true ~on_item
+            (R.with_ ~timeout:1. client)
             (summed sse_json) op)
     in
     (* Stopped the runner's way once the first item has come. *)
@@ -2415,17 +2349,19 @@ module Make (R : RUNNER) = struct
     held ();
     let* r1 =
       attempt (fun () ->
-          R.stream_with ~timeout:0.3
+          R.stream_with
             ~whole:(fun n -> (n, false))
-            client decoder op)
+            (R.with_ ~timeout:0.3 client)
+            decoder op)
     in
     done_ ();
     held ();
     let* r2 =
       attempt (fun () ->
-          R.with_stream ~timeout:0.3
+          R.with_stream
             ~whole:(fun n -> (n, false))
-            client decoder op
+            (R.with_ ~timeout:0.3 client)
+            decoder op
             (fun r ->
               let* _ = R.next r in
               R.return (R.result r)))
@@ -2433,17 +2369,6 @@ module Make (R : RUNNER) = struct
     let shown = function Ok v -> sum v | Error e -> "error: " ^ kind e in
     pr "~whole, the answer held, ~timeout:0.3: stream_with: %s; with_stream: %s"
       (shown r1) (shown r2);
-    done_ ();
-    serve [ F.Data (event 1 ^ event 2) ];
-    let* r =
-      attempt (fun () ->
-          R.bound_with_stream client decoder op (fun r ->
-              let* l, e = read r in
-              R.return
-                (Printf.sprintf "items %s, %s; the result: %s" (items l) e
-                   (sum (R.result r)))))
-    in
-    pr "bound: %s" (outcome r);
     done_ ();
     (* The deadline during a body that keeps moving (an event every 0.1 s,
        then held until the connection is closed). *)
@@ -2485,7 +2410,7 @@ module Make (R : RUNNER) = struct
       ];
     let* r =
       attempt (fun () ->
-          R.with_stream ~timeout:0.3 client decoder op (fun r ->
+          R.with_stream (R.with_ ~timeout:0.3 client) decoder op (fun r ->
               let* l, e =
                 read ~pause:1.
                   ~after:(function
@@ -2513,8 +2438,8 @@ module Make (R : RUNNER) = struct
       ];
     let* r =
       attempt (fun () ->
-          R.with_stream ~timeout:0.3 ~count_pauses:true client decoder op
-            (fun r ->
+          R.with_stream ~count_pauses:true (R.with_ ~timeout:0.3 client)
+            decoder op (fun r ->
               let* _, e =
                 read ~pause:1.
                   ~after:(function
@@ -2538,8 +2463,8 @@ module Make (R : RUNNER) = struct
       ];
     let* r =
       attempt (fun () ->
-          R.with_stream ~timeout:1. ~count_pauses:true client decoder op
-            (fun r ->
+          R.with_stream ~count_pauses:true (R.with_ ~timeout:1. client)
+            decoder op (fun r ->
               let* l, e = read r in
               R.return
                 (Printf.sprintf "items %s, %s; the result: %s" (items l) e
@@ -2553,7 +2478,7 @@ module Make (R : RUNNER) = struct
     let seen = ref [] in
     let* r =
       attempt (fun () ->
-          R.with_stream ~timeout:0.3 client decoder op (fun r ->
+          R.with_stream (R.with_ ~timeout:0.3 client) decoder op (fun r ->
               let* _, e = read ~after:(fun n -> seen := n :: !seen) r in
               R.return e))
     in
@@ -2586,7 +2511,7 @@ module Make (R : RUNNER) = struct
       twice first;
       let* r =
         attempt (fun () ->
-            R.with_stream ?verdict retrying decoder op (fun r ->
+            R.with_stream (R.with_ ?verdict retrying) decoder op (fun r ->
                 let* l, e = read r in
                 R.return (Printf.sprintf "items %s, %s" (items l) e)))
       in
@@ -2647,7 +2572,10 @@ module Make (R : RUNNER) = struct
     let case what ?verdict op =
       seen := [];
       delays := [];
-      let* r = result (fun () -> R.run_with ~on_retry ?verdict retrying op) in
+      let* r =
+        result (fun () -> R.run (R.with_ ~on_retry ?verdict retrying) op)
+      in
+
       pr "%s: %s; requests %d; the verdict saw: %s; delays: %s" what
         (match r with Ok n -> Printf.sprintf "ok %d" n | Error e -> e)
         (List.length (F.requests server))
@@ -2690,8 +2618,7 @@ module Make (R : RUNNER) = struct
     let* r =
       result (fun () ->
           R.all
-            ~verdict:(fun _ _ -> Openapi_runner.Retry.Fail)
-            retrying
+            (R.with_ ~verdict:(fun _ _ -> Openapi_runner.Retry.Fail) retrying)
             (P.Projects.Topics.list ~project:"projects/p" ()))
     in
     pr "pages, a 503, the verdict: Fail: %s; requests %d"

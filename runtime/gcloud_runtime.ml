@@ -57,6 +57,8 @@ let with_headers headers (op : _ op) =
       @ headers;
   }
 
+let with_idempotent = Openapi_runtime.with_idempotent
+
 let with_fields mask (op : _ op) =
   { op with query = List.remove_assoc "fields" op.query @ [ ("fields", mask) ] }
 
@@ -1186,6 +1188,9 @@ module Page = struct
             Some (next, Tokens tokens))
 
   let next op p = Option.map fst (follow none_sent op p)
+
+  let idempotent (op : _ op) =
+    match op.idempotent with None -> with_idempotent true op | Some _ -> op
 end
 
 (* Long-running operations *)
@@ -1464,26 +1469,33 @@ module type RUNNER = sig
   type 'a io
   type client
 
+  module Client : sig
+    val with_ :
+      ?timeout:float ->
+      ?retry:Openapi_runner.Retry.t ->
+      ?headers:(string * string) list ->
+      ?follow_redirects:bool ->
+      ?credentials:bool ->
+      ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+      ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+      ?verdict:
+        (Openapi_runner.error ->
+        Openapi_runner.Retry.verdict ->
+        Openapi_runner.Retry.verdict) ->
+      client ->
+      client
+  end
+
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val fail : exn -> 'a io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
-
-  val run :
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    client ->
-    'a op ->
-    'a io
-
+  val run : client -> 'a op -> 'a io
   val sleep : client -> float -> unit io
   val now : client -> float
   val protect : finally:(unit -> unit) -> (unit -> 'a io) -> 'a io
 
   val with_response_body :
-    ?timeout:float ->
-    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     client ->
     'a op ->
     (int -> (string * string) list -> (unit -> string option io) -> 'b io) ->
@@ -1493,10 +1505,11 @@ end
 module Helpers (R : RUNNER) = struct
   let ( let* ) = R.bind
 
-  (* Pages are reads: retried as idempotent requests. *)
+  (* Pages are reads: retried as idempotent requests, unless the
+     operation says otherwise. *)
   let fold_pages client f acc op =
     let rec loop sent acc op =
-      let* page = R.run ~idempotent:true client op in
+      let* page = R.run client (Page.idempotent op) in
       let* acc = f acc page in
       match Page.follow sent op page with
       | Some (op, sent) -> loop sent acc op
@@ -1519,6 +1532,11 @@ module Helpers (R : RUNNER) = struct
   (* A cancel after a wait's deadline: one attempt, briefly. *)
   let cancel_timeout = 10.
 
+  (* The client with these settings, if any. *)
+  let derive ?timeout ?retry client =
+    if timeout = None && retry = None then client
+    else R.Client.with_ ?timeout ?retry client
+
   let poll_with ?timeout ?retry client op =
     let timeout =
       match timeout with
@@ -1526,14 +1544,14 @@ module Helpers (R : RUNNER) = struct
       | None -> if Operation.blocking op then Some poll_timeout else None
     in
     match Operation.get op with
-    | get -> R.run ?timeout ?retry ~idempotent:true client get
+    | get -> R.run (derive ?timeout ?retry client) (with_idempotent true get)
     | exception e -> R.fail e
 
   let poll client op = poll_with client op
 
   let cancel_with ?timeout ?retry client op =
     match Operation.cancel op with
-    | Some c -> R.run ?timeout ?retry ~idempotent:true client c
+    | Some c -> R.run (derive ?timeout ?retry client) (with_idempotent true c)
     | None ->
         R.fail
           (Invalid_argument

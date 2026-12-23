@@ -18,6 +18,9 @@ module type RUNNER = sig
   (** A client of credentials (a provider: [Auth.credentials_provider]) with the token
       [provided-token] and the quota project [quota-p]. *)
 
+  val with_retry : Openapi_runner.Retry.t -> client -> client
+  (** The client with this policy ([Client.with_ ~retry]). *)
+
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
@@ -476,7 +479,7 @@ module Make (R : RUNNER) = struct
     Fake_gcs.inject server (Fake_gcs.Truncate 50_000);
     let* () =
       expect_error "without retries" (fun () ->
-          M.download_to ~retry:Openapi_runner.Retry.none c (get "obj2")
+          M.download_to (R.with_retry Openapi_runner.Retry.none c) (get "obj2")
             (fun _ -> return ()))
     in
     show server;
@@ -667,6 +670,24 @@ module Make (R : RUNNER) = struct
     client_header_tests server
 end
 
+(* The memory runners' client: the [on_response] callbacks that
+   Client.with_ stacks (the media layer reads a failed response's headers
+   through one). *)
+module Memory_client = struct
+  type t = (status:int -> headers:(string * string) list -> unit) option
+
+  let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?credentials:_
+      ?on_response ?on_retry:_ ?verdict:_ (c : t) : t =
+    match (c, on_response) with
+    | Some f, Some g ->
+        Some
+          (fun ~status ~headers ->
+            f ~status ~headers;
+            g ~status ~headers)
+    | f, None -> f
+    | None, g -> g
+end
+
 (* Gcloud_media over a runner in memory: a download's response as a
    backend gives it, and a resumable session committing all it gets. *)
 module Memory = struct
@@ -675,18 +696,20 @@ module Memory = struct
 
   include Gcloud_media.Make (struct
     type 'a io = 'a
-    type client = unit
+    type client = Memory_client.t
+
+    module Client = Memory_client
 
     let return x = x
     let bind x f = f x
     let fail = raise
     let catch f h = try f () with e -> h e
-    let run ?timeout:_ ?retry:_ ?idempotent:_ () _ = failwith "run"
-    let sleep () _ = ()
-    let now () = 0.
-    let retry_policy () = Openapi_runner.Retry.none
+    let run _ _ = failwith "run"
+    let sleep _ _ = ()
+    let now _ = 0.
+    let retry_policy _ = Openapi_runner.Retry.none
 
-    let exchange ?timeout:_ ~credentials:_ () (op : _ Gcloud_runtime.op) =
+    let exchange _ (op : _ Gcloud_runtime.op) =
       let range =
         Option.value ~default:"" (List.assoc_opt "Content-Range" op.headers)
       in
@@ -714,7 +737,7 @@ module Memory = struct
 
     let protect ~finally f = Fun.protect ~finally f
 
-    let with_response_body ?timeout:_ ?on_response:_ () _ f =
+    let with_response_body _ _ f =
       let status, headers, chunks = !response in
       let q = ref chunks in
       f status headers (fun () ->
@@ -745,24 +768,26 @@ module Memory_retry = struct
 
   include Gcloud_media.Make (struct
     type 'a io = 'a
-    type client = unit
+    type client = Memory_client.t
+
+    module Client = Memory_client
 
     let return x = x
     let bind x f = f x
     let fail = raise
     let catch f h = try f () with e -> h e
-    let run ?timeout:_ ?retry:_ ?idempotent:_ () _ = failwith "run"
-    let sleep () d = slept := d :: !slept
-    let now () = 0.
+    let run _ _ = failwith "run"
+    let sleep _ d = slept := d :: !slept
+    let now _ = 0.
 
-    let retry_policy () =
+    let retry_policy _ =
       Openapi_runner.Retry.make ~max_retries:2 ~initial_delay:0.5 ~max_delay:0.5
         ()
 
-    let exchange ?timeout:_ ~credentials:_ () _ = failwith "exchange"
+    let exchange _ _ = failwith "exchange"
     let protect ~finally f = Fun.protect ~finally f
 
-    let with_response_body ?timeout:_ ?on_response () _ f =
+    let with_response_body on_response _ f =
       if !first then (
         first := false;
         Option.iter
@@ -801,25 +826,27 @@ module Memory_elapsed = struct
 
   include Gcloud_media.Make (struct
     type 'a io = 'a
-    type client = unit
+    type client = Memory_client.t
+
+    module Client = Memory_client
 
     let return x = x
     let bind x f = f x
     let fail = raise
     let catch f h = try f () with e -> h e
-    let run ?timeout:_ ?retry:_ ?idempotent:_ () _ = failwith "run"
+    let run _ _ = failwith "run"
 
-    let sleep () d =
+    let sleep _ d =
       slept := d :: !slept;
       clock := !clock +. d
 
-    let now () = !clock
+    let now _ = !clock
 
-    let retry_policy () =
+    let retry_policy _ =
       Openapi_runner.Retry.make ~max_retries:5 ~initial_delay:0.5 ~max_delay:0.5
         ~max_elapsed:1. ()
 
-    let exchange ?timeout:_ ~credentials:_ () (op : _ Gcloud_runtime.op) =
+    let exchange _ (op : _ Gcloud_runtime.op) =
       incr requests;
       let range =
         Option.value ~default:"" (List.assoc_opt "Content-Range" op.headers)
@@ -871,9 +898,7 @@ module Memory_elapsed = struct
                 })
 
     let protect ~finally f = Fun.protect ~finally f
-
-    let with_response_body ?timeout:_ ?on_response:_ () _ _ =
-      failwith "with_response_body"
+    let with_response_body _ _ _ = failwith "with_response_body"
   end)
 end
 
@@ -894,29 +919,30 @@ module Memory_download_elapsed = struct
 
   include Gcloud_media.Make (struct
     type 'a io = 'a
-    type client = unit
+    type client = Memory_client.t
+
+    module Client = Memory_client
 
     let return x = x
     let bind x f = f x
     let fail = raise
     let catch f h = try f () with e -> h e
-    let run ?timeout:_ ?retry:_ ?idempotent:_ () _ = failwith "run"
+    let run _ _ = failwith "run"
 
-    let sleep () d =
+    let sleep _ d =
       slept := d :: !slept;
       clock := !clock +. d
 
-    let now () = !clock
+    let now _ = !clock
 
-    let retry_policy () =
+    let retry_policy _ =
       Openapi_runner.Retry.make ~max_retries:5 ~initial_delay:0.5 ~max_delay:0.5
         ~max_elapsed:1. ()
 
-    let exchange ?timeout:_ ~credentials:_ () _ = failwith "exchange"
+    let exchange _ _ = failwith "exchange"
     let protect ~finally f = Fun.protect ~finally f
 
-    let with_response_body ?timeout:_ ?on_response () (op : _ Gcloud_runtime.op)
-        f =
+    let with_response_body on_response (op : _ Gcloud_runtime.op) f =
       incr requests;
       let from =
         match List.assoc_opt "Range" op.headers with
@@ -990,7 +1016,7 @@ let elapsed () =
     E.clock := 0.;
     E.slept := [];
     let r =
-      match E.send ~chunk_size:(256 * 1024) () session (String data) with
+      match E.send ~chunk_size:(256 * 1024) None session (String data) with
       | _ -> "done"
       | exception e -> describe e
     in
@@ -1018,7 +1044,7 @@ let elapsed () =
     let b = Buffer.create 10 in
     let r =
       match
-        D.download_to ()
+        D.download_to None
           (Gcloud_storage_v1.Objects.get_media ~bucket ~object_:"o" ())
           (Buffer.add_string b)
       with
@@ -1040,7 +1066,7 @@ let memory () =
   pr "== a download answered 503 with Retry-After: 0.25, then 200";
   (let b = Buffer.create 4 in
    match
-     Memory_retry.download_to ()
+     Memory_retry.download_to None
        (Gcloud_storage_v1.Objects.get_media ~bucket ~object_:"o" ())
        (Buffer.add_string b)
    with
@@ -1067,7 +1093,7 @@ let memory () =
       ],
       List.init 10 (fun i -> String.sub d (i * 10_000) 10_000) );
   let b = Buffer.create 100_000 in
-  (match Memory.download_to () get (Buffer.add_string b) with
+  (match Memory.download_to None get (Buffer.add_string b) with
   | m ->
       pr "  size %s, %d bytes, %s"
         (Option.fold ~none:"-" ~some:Int64.to_string m.size)
@@ -1084,7 +1110,7 @@ let memory () =
       "https://storage.googleapis.com/upload/storage/v1/b/b/o?upload_id=x"
   in
   let before = Gc.allocated_bytes () in
-  let _ = Memory.send ~chunk_size:(256 * 1024) () session (String big) in
+  let _ = Memory.send ~chunk_size:(256 * 1024) None session (String big) in
   let allocated = Gc.allocated_bytes () -. before in
   pr
     "  16 MiB in 256 KiB chunks: %d bytes sent, allocated under 8 times the \

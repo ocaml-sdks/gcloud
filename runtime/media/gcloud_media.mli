@@ -186,17 +186,13 @@ module type RUNNER = sig
   (** The client's retry policy (backoff, attempts); which statuses are
       retried is {!Gcloud_runtime.classify}'s. *)
 
-  val exchange :
-    ?timeout:float ->
-    credentials:bool ->
-    client ->
-    'a Gcloud_runtime.op ->
-    Gcloud_runtime.raw io
+  val exchange : client -> 'a Gcloud_runtime.op -> Gcloud_runtime.raw io
   (** One attempt, its response whatever its status, sent to the
-      operation's own base URL (a session URI: no base URL override). With
-      [credentials], the client's [Authorization] and quota project (not an
-      API key), and a 401 renews the token once (the runner's client:
-      its credentials provider); without, neither. The client's headers
+      operation's own base URL (a session URI: no base URL override), with
+      the client's timeout. The client's [Authorization] and quota project
+      (not an API key), and a 401 renews the token once (the runner's
+      client: its credentials provider); with a client made with
+      [Client.with_ ~credentials:false], neither. The client's headers
       ([Client.make ~headers]) in any case. Fails with
       {!Gcloud_runtime.Error} without a response. *)
 end
@@ -290,8 +286,6 @@ module type S = sig
 
   val download_to :
     ?range:int64 * int64 option ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?timeout:float ->
     ?on_head:(media -> unit io) ->
     client ->
     download ->
@@ -302,8 +296,9 @@ module type S = sig
       {!Gcloud_media.media}. [range]: [(first, last)] (inclusive), [last] defaulting to
       the end. A transfer that breaks off (or a retryable status) is
       resumed from the next byte with a [Range] request, pinned as the
-      download says (Storage: the generation), after [retry]'s delays
-      (default: the client's policy, with {!Openapi_runner.Retry_loop});
+      download says (Storage: the generation), after the delays of the
+      client's retry policy ({!Openapi_runner.Retry_loop}), each request
+      with the client's timeout ([Client.with_] changes them);
       the count of attempts restarts when bytes arrive, and so does the
       policy's [max_elapsed], which bounds the retries (a retry is made
       only if its delay ends within [max_elapsed] of the first request,

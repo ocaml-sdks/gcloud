@@ -44,15 +44,12 @@ module S = Scenarios.Make (struct
   let return = Lwt.return
   let bind = Lwt.bind
   let catch = Lwt.catch
-  let run ?idempotent c op = Gcloud_lwt.run ?idempotent c op
-  let run_with = Gcloud_lwt.run
+  let run = Gcloud_lwt.run
+  let with_ = Gcloud_lwt.Client.with_
 
   let project_of ?project ?quota_project () =
     Gcloud_lwt.Client.project
       (Gcloud_lwt.Client.make ?project ?quota_project Gcloud_runtime.Anonymous)
-
-  let bound_run ?headers c op = (Gcloud_lwt.bound c).run ?headers op
-  let bound_all ?headers c op = (Gcloud_lwt.bound c).all ?headers op
 
   let cached_client ~base_url auth =
     Gcloud_lwt.Client.make ~base_url ~timeout:10.
@@ -61,10 +58,10 @@ module S = Scenarios.Make (struct
       auth
 
   let fold_pages = Gcloud_lwt.fold_pages
+  let fold_pages_until = Gcloud_lwt.fold_pages_until
   let all = Gcloud_lwt.all
 
-  let first_items ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?verdict ?credentials client n op =
+  let first_items client n op =
     let rec take n s acc =
       if n = 0 then Lwt.return (List.rev acc)
       else
@@ -72,27 +69,12 @@ module S = Scenarios.Make (struct
           | Lwt_seq.Nil -> Lwt.return (List.rev acc)
           | Lwt_seq.Cons (x, s) -> take (n - 1) s (x :: acc))
     in
-    take n
-      (Gcloud_lwt.items ?timeout ?retry ?idempotent ?follow_redirects ?headers
-         ?on_response ?on_retry ?verdict ?credentials client op)
-      []
+    take n (Gcloud_lwt.items client op) []
 
   let wait = Gcloud_lwt.Operation.wait
   let cancel = Gcloud_lwt.Operation.cancel
-
-  let poll ?credentials ?deadline ?min_timeout ?backoff ?first c ready op =
-    Gcloud_lwt.poll ?credentials ?deadline ?min_timeout ?backoff ?first c ready
-      op
-
-  let bound_poll c ready op = (Gcloud_lwt.bound c).poll ready op
-
-  let stream_with ?timeout ?credentials ?deadline ?count_pauses ?on_item ?whole
-      c make op =
-    Gcloud_lwt.stream_with ?timeout ?credentials ?deadline ?count_pauses
-      ?on_item ?whole c make op
-
-  let bound_stream_with ?on_item c make op =
-    (Gcloud_lwt.bound c).stream_with ?on_item make op
+  let poll = Gcloud_lwt.poll
+  let stream_with = Gcloud_lwt.stream_with
 
   (* Lwt.cancel on the stream's promise; on_item waiting on a promise that
      only a cancellation ends. *)
@@ -123,13 +105,7 @@ module S = Scenarios.Make (struct
 
   let next (r : _ reader) = r.next ()
   let result (r : _ reader) = r.result ()
-
-  let with_stream ?timeout ?on_retry ?verdict ?deadline ?count_pauses ?whole c
-      make op f =
-    Gcloud_lwt.with_stream ?timeout ?on_retry ?verdict ?deadline ?count_pauses
-      ?whole c make op f
-
-  let bound_with_stream c make op f = (Gcloud_lwt.bound c).with_stream make op f
+  let with_stream = Gcloud_lwt.with_stream
 
   (* The second read's promise, left pending when f returns. *)
   let leave_waiting c make op =

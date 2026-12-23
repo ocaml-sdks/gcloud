@@ -41,7 +41,7 @@ a GET, 503 twice: t
   on_retry: attempt 2, delay > 0, HTTP 503 UNAVAILABLE: later
 a 401, the token renewed: t
   on_retry: attempt 1, delay 0, HTTP 401 UNAUTHENTICATED: expired
-== pages: the call's options on each page
+== pages: the client's settings on each page
 all ~headers: 5
   > GET page first, x-check: 1, authorization: yes
   > GET page A, x-check: 1, authorization: yes
@@ -50,6 +50,8 @@ fold_pages ~headers: 3
   > GET page first, x-check: 1, authorization: yes
   > GET page A, x-check: 1, authorization: yes
   > GET page B, x-check: 1, authorization: yes
+fold_pages_until ~headers, stopped after the first page: 1
+  > GET page first, x-check: 1, authorization: yes
 items ~headers: 5
   > GET page first, x-check: 1, authorization: yes
   > GET page A, x-check: 1, authorization: yes
@@ -58,12 +60,6 @@ all ~credentials:false: 5
   > GET page first, x-check: -, authorization: no
   > GET page A, x-check: -, authorization: no
   > GET page B, x-check: -, authorization: no
-bound: all ~headers: 5
-  > GET page first, x-check: 1, authorization: yes
-  > GET page A, x-check: 1, authorization: yes
-  > GET page B, x-check: 1, authorization: yes
-bound: run ~headers: 2
-  > GET page first, x-check: 1, authorization: yes
 all ~timeout: a transport error (the timeout)
   > GET page first, x-check: -, authorization: yes
   > GET page A, x-check: -, authorization: yes
@@ -99,7 +95,7 @@ zones.list, two pages: 2 zones
   > GET /compute/v1/projects/p/zones: x-client [c], x-goog-api-version [v1]
 zones.get with_headers 2026-09-01: the client's replace it
   > GET /compute/v1/projects/p/zones/z: x-client [c], x-goog-api-version [v1]
-zones.get, a call's ?headers: they replace the client's
+zones.get, Client.with_ ~headers: they replace the client's
   > GET /compute/v1/projects/p/zones/z: x-client [call], x-goog-api-version [2026-09-01]
 instances.insert, wait: DONE
   > POST /compute/v1/projects/p/zones/z/instances: x-client [c], x-goog-api-version [v1]
@@ -124,7 +120,6 @@ server-sent events: sum 3, stopped true; items 1 2; fed true, finish true
 JSON Lines, the last without a newline: sum 6; items 1 2 3; fed true, finish true
 ~whole, a JSON answer: sum 42, stopped false; items none; fed false, finish false
 ~whole, events: sum 3, stopped false; items 1 2; fed true, finish true
-bound: sum 3, stopped false; items 1 2; fed true, finish true
 on_item raising: error: Failure on_item; items none; fed true, finish false
   the connection closed: true
 a 403: error: HTTP 403 PERMISSION_DENIED: denied; items none; fed false, finish false
@@ -158,7 +153,6 @@ left while a read waits: that read gave no item, the connection closed: true
 a failure: items 1, then HTTP 200, unexpected response: an event: String "one" does not parse to OCaml int value (at .n); read again: the same
 ~whole, a JSON answer: items none, the end; the result: sum 42, stopped false
 ~whole, the answer held, ~timeout:0.3: stream_with: error: timed out after 0.3s; with_stream: error: timed out after 0.3s
-bound: items 1 2, the end; the result: sum 3, stopped false
 ~deadline:0.35: Deadline, items before it: true, the connection closed: true
 ~timeout:0.3, the reader waiting 1 s after each item: items 1 2 3, the end
 ~timeout:0.3 ~count_pauses:true, the reader waiting 1 s: timed out after 0.3s
@@ -231,13 +225,13 @@ all: 1
 GET, 503 once: ok, attempts 2
 POST, 503 once: error: HTTP 503 UNAVAILABLE: try again
   attempts 1
-POST ~idempotent:true, 503 once: ok, attempts 2
+POST with_idempotent true, 503 once: ok, attempts 2
 429 with RetryInfo 0.3s: ok, attempts 2, waited at least 0.3s: true
 503 with Retry-After 0.5 and RetryInfo 0.1s: ok, attempts 2, waited at least 0.5s: true
 429 with RetryInfo 120s (beyond max_retry_after): error: HTTP 429 RESOURCE_EXHAUSTED: slow down (attempts 1)
 503 with Retry-After as an HTTP date (2 s ahead): ok, attempts 2, waited at least 1s: true
 403 PERMISSION_DENIED with Retry-After: error: HTTP 403 PERMISSION_DENIED: Permission denied (attempts 1)
-403 PERMISSION_DENIED, POST ~idempotent:true: error: HTTP 403 PERMISSION_DENIED: Permission denied (attempts 1)
+403 PERMISSION_DENIED, POST with_idempotent true: error: HTTP 403 PERMISSION_DENIED: Permission denied (attempts 1)
 403 rateLimitExceeded, POST: ok, attempts 2, waited at least 0s: true
 == operations (run services.delete: a Service)
   started: projects/p/locations/l/operations/op1, done false
@@ -296,8 +290,6 @@ until done: done
   requests: 0
 ~first running: done
   requests: 1, the first after the first delay: true
-bound: done
-  > GET /v1/projects/p/jobs/j1, authorization: yes
 ~deadline:0.3: error: operation /v1/projects/p/jobs/j1 not done by the deadline
   polled: true
 a 404: error: HTTP 404 NOT_FOUND: no such job

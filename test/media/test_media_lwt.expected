@@ -5,7 +5,7 @@
 == a resumable upload of a string
   16 MiB in 256 KiB chunks: 16777216 bytes sent, allocated under 8 times the data: true
 == header values
-  a content type with CR LF: Gcloud_media.multipart_body: header value contains CR, LF or NUL
+  a content type with CR LF: Gcloud_media.multipart_body: header value contains a control character
   a relative session URI: Gcloud_media: a session URI that is not an absolute URL (the URI in it: false)
 == a resumable upload, max_elapsed 1 s, 5 retries, 0.4 s delays
   no progress: HTTP 503 (); 3 requests, slept 2 times

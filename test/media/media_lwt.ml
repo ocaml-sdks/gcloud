@@ -19,6 +19,7 @@ module S = Scenarios.Make (struct
            Lwt.return
              (Ok { Gcloud_auth.token = "provided-token"; expiry = None })))
 
+  let with_retry retry c = Gcloud_lwt.Client.with_ ~retry c
   let return = Lwt.return
   let bind = Lwt.bind
   let catch = Lwt.catch

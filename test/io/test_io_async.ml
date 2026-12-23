@@ -47,15 +47,12 @@ module S = Scenarios.Make (struct
   let return = Deferred.return
   let bind x f = Deferred.bind x ~f
   let catch = Gcloud_async.Io.catch
-  let run ?idempotent c op = Gcloud_async.run ?idempotent c op
-  let run_with = Gcloud_async.run
+  let run = Gcloud_async.run
+  let with_ = Gcloud_async.Client.with_
 
   let project_of ?project ?quota_project () =
     Gcloud_async.Client.project
       (Gcloud_async.Client.make ?project ?quota_project Gcloud_runtime.Anonymous)
-
-  let bound_run ?headers c op = (Gcloud_async.bound c).run ?headers op
-  let bound_all ?headers c op = (Gcloud_async.bound c).all ?headers op
 
   let cached_client ~base_url auth =
     Gcloud_async.Client.make ~base_url ~timeout:10.
@@ -64,14 +61,11 @@ module S = Scenarios.Make (struct
       auth
 
   let fold_pages = Gcloud_async.fold_pages
+  let fold_pages_until = Gcloud_async.fold_pages_until
   let all = Gcloud_async.all
 
-  let first_items ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?verdict ?credentials client n op =
-    let p =
-      Gcloud_async.items ?timeout ?retry ?idempotent ?follow_redirects ?headers
-        ?on_response ?on_retry ?verdict ?credentials client op
-    in
+  let first_items client n op =
+    let p = Gcloud_async.items client op in
     let rec take n acc =
       if n = 0 then (
         Pipe.close_read p;
@@ -86,20 +80,8 @@ module S = Scenarios.Make (struct
 
   let wait = Gcloud_async.Operation.wait
   let cancel = Gcloud_async.Operation.cancel
-
-  let poll ?credentials ?deadline ?min_timeout ?backoff ?first c ready op =
-    Gcloud_async.poll ?credentials ?deadline ?min_timeout ?backoff ?first c
-      ready op
-
-  let bound_poll c ready op = (Gcloud_async.bound c).poll ready op
-
-  let stream_with ?timeout ?credentials ?deadline ?count_pauses ?on_item ?whole
-      c make op =
-    Gcloud_async.stream_with ?timeout ?credentials ?deadline ?count_pauses
-      ?on_item ?whole c make op
-
-  let bound_stream_with ?on_item c make op =
-    (Gcloud_async.bound c).stream_with ?on_item make op
+  let poll = Gcloud_async.poll
+  let stream_with = Gcloud_async.stream_with
 
   (* No cancellation: on_item raises, at once or after 0.1 s. *)
   let stop_stream ~waiting c make op =
@@ -123,14 +105,7 @@ module S = Scenarios.Make (struct
 
   let next (r : _ reader) = r.next ()
   let result (r : _ reader) = r.result ()
-
-  let with_stream ?timeout ?on_retry ?verdict ?deadline ?count_pauses ?whole c
-      make op f =
-    Gcloud_async.with_stream ?timeout ?on_retry ?verdict ?deadline ?count_pauses
-      ?whole c make op f
-
-  let bound_with_stream c make op f =
-    (Gcloud_async.bound c).with_stream make op f
+  let with_stream = Gcloud_async.with_stream
 
   (* The second read's deferred, left undetermined when f's is. *)
   let leave_waiting c make op =

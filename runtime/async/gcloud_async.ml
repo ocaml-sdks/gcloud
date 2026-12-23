@@ -27,7 +27,7 @@ let http ?timeout ?log ?user_agent ?(now = R.now) () =
   let client = R.Client.make ?log ?user_agent (Openapi_runner.Headers []) in
   Auth.make_http ~now ~run:(fun ~timeout:t ~retry op ->
       let timeout = match t with Some _ -> t | None -> timeout in
-      result (fun () -> R.run ?timeout ~retry client op))
+      result (fun () -> R.run (R.Client.with_ ?timeout ~retry client) op))
 
 module Token_runner = Gcloud_oauth.Token_runner (Io) (Auth)
 
@@ -54,6 +54,9 @@ module Client = struct
     location : string option;
     universe_domain : string;
     allow_http : bool;
+    send_credentials : bool;
+        (* [false] after [with_ ~credentials:false]: no API key either,
+           and no check of plain http. *)
   }
 
   let what = "Gcloud_async.Client"
@@ -81,6 +84,7 @@ module Client = struct
               match Sys.getenv_opt "GOOGLE_CLOUD_UNIVERSE_DOMAIN" with
               | Some u when u <> "" -> u
               | _ -> Gcloud_runtime.Endpoint.default_universe));
+      send_credentials = true;
     }
 
   let of_credentials ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
@@ -101,6 +105,7 @@ module Client = struct
       project;
       location;
       universe_domain = Auth.universe_domain c;
+      send_credentials = true;
     }
 
   (* The headers checked before the credentials are looked for; not sent
@@ -139,6 +144,16 @@ module Client = struct
         | None -> Deferred.return c.quota_project)
 
   let retry_policy c = (R.Client.config c.runner).retry
+
+  let with_ ?timeout ?retry ?headers ?follow_redirects ?credentials ?on_response
+      ?on_retry ?verdict c =
+    {
+      c with
+      runner =
+        R.Client.with_ ?timeout ?retry ?headers ?follow_redirects ?credentials
+          ?on_response ?on_retry ?verdict c.runner;
+      send_credentials = Option.value credentials ~default:c.send_credentials;
+    }
 end
 
 (* The operation's endpoint (Gcloud_runtime.Endpoint.resolve: by its
@@ -151,10 +166,10 @@ let locate (client : Client.t) op =
       (Gcloud_runtime.Endpoint.resolve ?location:client.location op)
 
 (* No credentials over plain http to another machine, unless allowed;
-   nothing to check for a call sending none. *)
-let check_http ~credentials (client : Client.t) op =
+   nothing to check for a client sending none. *)
+let check_http (client : Client.t) op =
   match client.credentials with
-  | _ when not credentials -> ()
+  | _ when not client.send_credentials -> ()
   | Static Gcloud_runtime.Anonymous -> ()
   | Static _ | Provider _ ->
       Gcloud_runtime.check_plain_http ~what:"Gcloud_async"
@@ -165,13 +180,14 @@ let check_http ~credentials (client : Client.t) op =
    is fetched), with the API key if any. The token and the quota project
    are the runner client's: its static credentials, or its provider's
    (Auth.credentials_provider), asked before each attempt and again after a 401.
-   With [~credentials:false], none of them: no API key here, and the
-   runner sends neither the client's auth nor its provider's headers. *)
-let prepare ?(credentials = true) (client : Client.t) op =
+   With a client of [with_ ~credentials:false], none of them: no API key
+   here, and the runner sends neither the client's auth nor its
+   provider's headers. *)
+let prepare (client : Client.t) op =
   let op = locate client op in
-  check_http ~credentials client op;
+  check_http client op;
   match client.credentials with
-  | Static auth when credentials -> Gcloud_runtime.authorize auth op
+  | Static auth when client.send_credentials -> Gcloud_runtime.authorize auth op
   | Static _ | Provider _ -> op
 
 (* The runner's errors as Gcloud_runtime's; the provider's
@@ -181,40 +197,30 @@ let runner_errors f =
     | Ok v -> v
     | Error e -> raise (Gcloud_runtime.Error (Gcloud_runtime.of_runner_error e)))
 
-let run ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-    ?on_retry ?verdict ?credentials (client : Client.t) op =
-  match prepare ?credentials client op with
+let run (client : Client.t) op =
+  match prepare client op with
   | exception e -> Io.fail e
-  | op ->
-      runner_errors (fun () ->
-          R.run ?timeout ?retry ?idempotent ?follow_redirects ?headers
-            ?on_response ?on_retry ?verdict ?credentials client.runner op)
+  | op -> runner_errors (fun () -> R.run client.runner op)
 
 (* openapi-gen's poll, on the request that [run] sends; its errors as
    [run]'s (Poll_timeout: Operation_timeout). *)
-let poll ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-    ?on_retry ?verdict ?credentials ?deadline ?min_timeout ?backoff ?first
-    (client : Client.t) ready op =
-  match prepare ?credentials client op with
+let poll ?deadline ?min_timeout ?backoff ?first (client : Client.t) ready op =
+  match prepare client op with
   | exception e -> Io.fail e
   | op ->
       runner_errors (fun () ->
-          R.poll ?timeout ?retry ?idempotent ?follow_redirects ?headers
-            ?on_response ?on_retry ?verdict ?credentials ?deadline ?min_timeout
-            ?backoff ?first client.runner ready op)
+          R.poll ?deadline ?min_timeout ?backoff ?first client.runner ready op)
 
 (* openapi-gen's stream_with, on the request that [run] sends; its errors
    and the decoder's as [run]'s. *)
-let stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-    ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
-    ?on_item ?whole (client : Client.t) make op =
-  match prepare ?credentials client op with
+let stream_with ?deadline ?count_pauses ?on_item ?whole (client : Client.t) make
+    op =
+  match prepare client op with
   | exception e -> Io.fail e
   | op ->
       runner_errors (fun () ->
-          R.stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-            ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
-            ?on_item ?whole client.runner make op)
+          R.stream_with ?deadline ?count_pauses ?on_item ?whole client.runner
+            make op)
 
 type ('i, 'r) reader = ('i, 'r) Openapi_async.reader = {
   next : unit -> 'i option Deferred.t;
@@ -223,30 +229,26 @@ type ('i, 'r) reader = ('i, 'r) Openapi_async.reader = {
 
 (* openapi-gen's with_stream, on the request that [run] sends; its errors
    and the decoder's as [run]'s, [next]'s included. *)
-let with_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers
-    ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses ?whole
-    (client : Client.t) make op f =
-  match prepare ?credentials client op with
+let with_stream ?deadline ?count_pauses ?whole (client : Client.t) make op f =
+  match prepare client op with
   | exception e -> Io.fail e
   | op ->
       runner_errors (fun () ->
-          R.with_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers
-            ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
-            ?whole client.runner make op (fun r ->
-              f { r with next = (fun () -> runner_errors r.next) }))
+          R.with_stream ?deadline ?count_pauses ?whole client.runner make op
+            (fun r -> f { r with next = (fun () -> runner_errors r.next) }))
 
 (* The runner's download: one attempt (a 401 renews a provider's token),
    then the callback with a 2xx response; the pipe closed (the transfer
    aborted if not over) once the callback's deferred is determined. *)
-let with_response_body ?timeout ?on_response ?deadline (client : Client.t) op f
-    =
+let with_response_body ?deadline (client : Client.t) op f =
   match prepare client op with
   | exception e -> Io.fail e
   | op ->
       Deferred.bind
         (runner_errors (fun () ->
-             R.download ?timeout ~retry:R.no_retry ?on_response ?deadline
-               client.runner op))
+             R.download ?deadline
+               (R.Client.with_ ~retry:R.no_retry client.runner)
+               op))
         ~f:(fun (d : R.download) ->
           let read () =
             Deferred.bind (Pipe.read d.body) ~f:(function
@@ -274,14 +276,13 @@ module Runner = struct
   type 'a io = 'a Deferred.t
   type client = Client.t
 
+  module Client = Client
+
   let return = Deferred.return
   let bind x f = Deferred.bind x ~f
   let fail = Io.fail
   let catch = Io.catch
-
-  let run ?timeout ?retry ?idempotent c op =
-    run ?timeout ?retry ?idempotent c op
-
+  let run = run
   let sleep _ d = R.sleep d
   let now _ = R.now ()
 
@@ -293,35 +294,36 @@ module Runner = struct
       f
 
   (* Without a deadline: the layers' requests take none. *)
-  let with_response_body ?timeout ?on_response c op f =
-    with_response_body ?timeout ?on_response c op f
+  let with_response_body c op f = with_response_body c op f
 end
 
 module H = Gcloud_runtime.Helpers (Runner)
 
-(* Pages are reads: requested as idempotent unless the call says. Each
-   page's request with the call's options. *)
-let fold_pages ?timeout ?retry ?(idempotent = true) ?follow_redirects ?headers
-    ?on_response ?on_retry ?verdict ?credentials client f acc op =
-  let run op =
-    run ?timeout ?retry ~idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?verdict ?credentials client op
-  in
+(* Pages are reads: requested as idempotent unless the operation says
+   (Gcloud_runtime.Page.idempotent). *)
+let fold_pages_until client f acc op =
   let rec loop sent acc op =
-    Deferred.bind (run op) ~f:(fun page ->
-        Deferred.bind (f acc page) ~f:(fun acc ->
-            match Gcloud_runtime.Page.follow sent op page with
-            | Some (op, sent) -> loop sent acc op
-            | None -> return acc
-            | exception e -> Io.fail e))
+    Deferred.bind
+      (run client (Gcloud_runtime.Page.idempotent op))
+      ~f:(fun page ->
+        Deferred.bind (f acc page) ~f:(function
+          | `Stop acc -> return acc
+          | `Continue acc -> (
+              match Gcloud_runtime.Page.follow sent op page with
+              | Some (op, sent) -> loop sent acc op
+              | None -> return acc
+              | exception e -> Io.fail e)))
   in
   loop Gcloud_runtime.Page.none_sent acc op
 
-let all ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-    ?on_retry ?verdict ?credentials client op =
+let fold_pages client f acc op =
+  fold_pages_until client
+    (fun acc page -> Deferred.map (f acc page) ~f:(fun acc -> `Continue acc))
+    acc op
+
+let all client op =
   Deferred.map ~f:List.rev
-    (fold_pages ?timeout ?retry ?idempotent ?follow_redirects ?headers
-       ?on_response ?on_retry ?verdict ?credentials client
+    (fold_pages client
        (fun acc (p : _ Gcloud_runtime.Page.t) ->
          return (List.rev_append p.items acc))
        [] op)
@@ -329,12 +331,8 @@ let all ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
 (* Results, so that the reader sees a failure; the next page is fetched
    once the reader has taken this one's items, and not once it closes the
    pipe. *)
-let items ?timeout ?retry ?(idempotent = true) ?follow_redirects ?headers
-    ?on_response ?on_retry ?verdict ?credentials client op =
-  let run op =
-    run ?timeout ?retry ~idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?verdict ?credentials client op
-  in
+let items client op =
+  let run op = run client (Gcloud_runtime.Page.idempotent op) in
   Pipe.create_reader ~close_on_exception:false (fun w ->
       let fail e = Pipe.write_if_open w (Error e) in
       let rec loop sent op =
@@ -358,190 +356,13 @@ let items ?timeout ?retry ?(idempotent = true) ?follow_redirects ?headers
       in
       loop Gcloud_runtime.Page.none_sent op)
 
-type bound = {
-  client : Client.t;
-  run :
-    'a.
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    ?follow_redirects:bool ->
-    ?headers:(string * string) list ->
-    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
-    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
-    ?verdict:
-      (Openapi_runner.error ->
-      Openapi_runner.Retry.verdict ->
-      Openapi_runner.Retry.verdict) ->
-    ?credentials:bool ->
-    'a Gcloud_runtime.op ->
-    'a Deferred.t;
-  fold_pages :
-    'r 'i 'acc.
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    ?follow_redirects:bool ->
-    ?headers:(string * string) list ->
-    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
-    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
-    ?verdict:
-      (Openapi_runner.error ->
-      Openapi_runner.Retry.verdict ->
-      Openapi_runner.Retry.verdict) ->
-    ?credentials:bool ->
-    ('acc -> ('r, 'i) Gcloud_runtime.Page.t -> 'acc Deferred.t) ->
-    'acc ->
-    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
-    'acc Deferred.t;
-  all :
-    'r 'i.
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    ?follow_redirects:bool ->
-    ?headers:(string * string) list ->
-    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
-    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
-    ?verdict:
-      (Openapi_runner.error ->
-      Openapi_runner.Retry.verdict ->
-      Openapi_runner.Retry.verdict) ->
-    ?credentials:bool ->
-    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
-    'i list Deferred.t;
-  items :
-    'r 'i.
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    ?follow_redirects:bool ->
-    ?headers:(string * string) list ->
-    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
-    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
-    ?verdict:
-      (Openapi_runner.error ->
-      Openapi_runner.Retry.verdict ->
-      Openapi_runner.Retry.verdict) ->
-    ?credentials:bool ->
-    ('r, 'i) Gcloud_runtime.Page.t Gcloud_runtime.op ->
-    ('i, exn) result Pipe.Reader.t;
-  poll :
-    'a 'b.
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    ?follow_redirects:bool ->
-    ?headers:(string * string) list ->
-    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
-    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
-    ?verdict:
-      (Openapi_runner.error ->
-      Openapi_runner.Retry.verdict ->
-      Openapi_runner.Retry.verdict) ->
-    ?credentials:bool ->
-    ?deadline:float ->
-    ?min_timeout:float ->
-    ?backoff:Openapi_runner.Poll.backoff ->
-    ?first:'a ->
-    ('a -> 'b option) ->
-    'a Gcloud_runtime.op ->
-    'b Deferred.t;
-  stream_with :
-    'a 'i 'r.
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    ?follow_redirects:bool ->
-    ?headers:(string * string) list ->
-    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
-    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
-    ?verdict:
-      (Openapi_runner.error ->
-      Openapi_runner.Retry.verdict ->
-      Openapi_runner.Retry.verdict) ->
-    ?credentials:bool ->
-    ?deadline:float ->
-    ?count_pauses:bool ->
-    ?on_item:('i -> unit Deferred.t) ->
-    ?whole:('a -> 'r) ->
-    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
-    'a Gcloud_runtime.op ->
-    'r Deferred.t;
-  with_stream :
-    'a 'i 'r 'b.
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    ?follow_redirects:bool ->
-    ?headers:(string * string) list ->
-    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
-    ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
-    ?verdict:
-      (Openapi_runner.error ->
-      Openapi_runner.Retry.verdict ->
-      Openapi_runner.Retry.verdict) ->
-    ?credentials:bool ->
-    ?deadline:float ->
-    ?count_pauses:bool ->
-    ?whole:('a -> 'r) ->
-    (unit -> ('i, 'r) Openapi_runner.Stream.t) ->
-    'a Gcloud_runtime.op ->
-    (('i, 'r) reader -> 'b Deferred.t) ->
-    'b Deferred.t;
-}
-
-let bound client =
-  let run ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?verdict ?credentials op =
-    run ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?verdict ?credentials client op
-  in
-  let fold_pages ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?verdict ?credentials f acc op =
-    fold_pages ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?verdict ?credentials client f acc op
-  in
-  let all ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?verdict ?credentials op =
-    all ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?verdict ?credentials client op
-  in
-  let items ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?verdict ?credentials op =
-    items ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?verdict ?credentials client op
-  in
-  let poll ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?verdict ?credentials ?deadline ?min_timeout ?backoff ?first
-      ready op =
-    poll ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response
-      ?on_retry ?verdict ?credentials ?deadline ?min_timeout ?backoff ?first
-      client ready op
-  in
-  let stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
-      ?on_item ?whole make op =
-    stream_with ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
-      ?on_item ?whole client make op
-  in
-  let with_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
-      ?whole make op f =
-    with_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers
-      ?on_response ?on_retry ?verdict ?credentials ?deadline ?count_pauses
-      ?whole client make op f
-  in
-  { client; run; fold_pages; all; items; poll; stream_with; with_stream }
-
 module Operation = struct
   let poll = H.poll
   let cancel = H.cancel
   let wait = H.wait
 
-  let run_and_wait ?timeout ?deadline ?backoff ?cancel_on_timeout client op =
-    Deferred.bind (run ?timeout client op) ~f:(fun o ->
+  let run_and_wait ?deadline ?backoff ?cancel_on_timeout client op =
+    Deferred.bind (run client op) ~f:(fun o ->
         wait ?deadline ?backoff ?cancel_on_timeout client o)
 end
 
@@ -555,14 +376,15 @@ module Media = struct
 
     (* To the session URI as given (the client without base URL: its
        credentials, provider, headers, pacing and cache), without API key;
-       without credentials at all unless asked (neither token nor quota
-       project). One attempt: the protocol retries (after asking the server
-       what it has); with a provider, a 401 renews the token and the
-       request is sent once more (the runner's). *)
-    let exchange ?timeout ~credentials (client : Client.t) op =
+       without credentials at all from a client of [with_
+       ~credentials:false] (neither token nor quota project). One attempt:
+       the protocol retries (after asking the server what it has); with a
+       provider, a 401 renews the token and the request is sent once more
+       (the runner's). *)
+    let exchange (client : Client.t) op =
       match
         let op = locate client op in
-        if credentials then
+        if client.send_credentials then
           Gcloud_runtime.check_plain_http ~what:"Gcloud_async"
             ~allow:client.allow_http op;
         op
@@ -570,8 +392,9 @@ module Media = struct
       | exception e -> Io.fail e
       | op ->
           runner_errors (fun () ->
-              R.exchange ?timeout ~retry:R.no_retry ~credentials
-                (R.Client.with_base_url client.runner None)
+              R.exchange
+                (R.Client.with_ ~retry:R.no_retry
+                   (R.Client.with_base_url client.runner None))
                 op)
   end)
 
@@ -588,23 +411,23 @@ module Media = struct
         length;
       }
 
-  let download_string ?range ?retry ?timeout client d =
+  let download_string ?range client d =
     let b = Buffer.create 65536 in
     Deferred.map
-      (download_to ?range ?retry ?timeout client d (fun s ->
+      (download_to ?range client d (fun s ->
            Buffer.add_string b s;
            return ()))
       ~f:(fun m -> (m, Buffer.contents b))
 
   (* Results, so that the reader sees a failure after the first
      response. *)
-  let download ?range ?retry ?timeout client d =
+  let download ?range client d =
     let head = Ivar.create () in
     let body =
       Pipe.create_reader ~close_on_exception:false (fun w ->
           Deferred.bind
             (Monitor.try_with ~extract_exn:true (fun () ->
-                 download_to ?range ?retry ?timeout
+                 download_to ?range
                    ~on_head:(fun m ->
                      Ivar.fill_if_empty head (Ok m);
                      return ())

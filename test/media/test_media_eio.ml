@@ -30,6 +30,7 @@ let () =
                      Ok { Gcloud_auth.token = "provided-token"; expiry = None }))
                 conn
 
+            let with_retry retry c = Gcloud_eio.Client.with_ ~retry c
             let return x = x
             let bind x f = f x
             let catch = Gcloud_eio.Io.catch

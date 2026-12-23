@@ -21,6 +21,7 @@ module S = Scenarios.Make (struct
            Deferred.return
              (Ok { Gcloud_auth.token = "provided-token"; expiry = None })))
 
+  let with_retry retry c = Gcloud_async.Client.with_ ~retry c
   let return = Deferred.return
   let bind x f = Deferred.bind x ~f
   let catch = Gcloud_async.Io.catch

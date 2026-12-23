@@ -33,15 +33,16 @@ val authorize : auth -> 'a op -> 'a op
 val runner_auth : ?quota_project:string -> auth -> Openapi_runner.auth
 (** The credentials as the runners take them: a bearer token, or no header
     (an API key is a query parameter, {!authorize}); with [quota_project],
-    also [x-goog-user-project] (credentials too: not sent with
-    [~credentials:false], nor after a redirect to another origin). *)
+    also [x-goog-user-project] (credentials too: not sent by a client
+    made with [Client.with_ ~credentials:false], nor after a redirect to
+    another origin). *)
 
 val client_headers : what:string -> (string * string) list -> unit
 (** Raises [Invalid_argument] (naming [what]) if these headers, given as a
     client's [~headers], name [Authorization], [x-goog-api-key] or
     [x-goog-user-project] (in any case): how the runners refuse them.
     Client headers are sent with every request of the client, to session
-    URIs and with [~credentials:false] too, and not checked for plain
+    URIs and without credentials too, and not checked for plain
     [http]; credentials and the quota project are the client's [auth],
     credentials and [quota_project]. *)
 
@@ -50,8 +51,14 @@ val with_headers : (string * string) list -> 'a op -> 'a op
     (case-insensitively): per-request credentials, or another API version
     than the one a generated operation sends ([x-goog-api-version]:
     {{!page-generated_api}Calling the generated API}, "API versions"). A client's [~headers] replace
-    them in turn, as they replace the operation's own; a runner's
-    [run ~headers] replace both. *)
+    them in turn, as they replace the operation's own; those given to a
+    runner's [Client.with_ ~headers] replace both. *)
+
+val with_idempotent : bool -> 'a op -> 'a op
+(** [with_idempotent b op] is [op], said to be idempotent or not
+    ({!Openapi_runtime.with_idempotent}): whether the runners retry it
+    after a failure that may have reached the server ({!retry_rules}),
+    whatever its method, such as a [POST] that reads. *)
 
 val with_fields : string -> 'a op -> 'a op
 (** [with_fields mask op]: [op] asking for a partial response, the
@@ -558,9 +565,9 @@ val rate_limited_403 : api_error -> bool
 
 val retry_rules : Openapi_runner.Retry.rules
 (** {!classify}; idempotent requests are those whose method is ([GET],
-    [PUT], [DELETE]: RFC 9110), unless the call says otherwise
-    ([~idempotent]): Google's [POST] methods include reads ([:batchGet],
-    [:testIamPermissions]), and Storage's [PATCH] with
+    [PUT], [DELETE]: RFC 9110), unless the operation says otherwise
+    ({!with_idempotent}): Google's [POST] methods include reads
+    ([:batchGet], [:testIamPermissions]), and Storage's [PATCH] with
     [ifMetagenerationMatch] is idempotent. *)
 
 val failure_verdict :
@@ -574,16 +581,17 @@ val failure_verdict :
     HTTP error ({!exception-Error} with [Api], or [Other] with an error
     status) from its status, its body's details ([RetryInfo], a rate
     limit's reason) and [headers], the failed response's (default none;
-    [RUNNER.with_response_body]'s [on_response] gives them: its
-    [Retry-After]); a [Rate_limited] error as a rate limit, with its
-    delay; a transport error (no response, a transfer broken off, a
+    the client's [on_response] gives them to [RUNNER.with_response_body]'s
+    callers: its [Retry-After]); a [Rate_limited] error as a rate limit,
+    with its delay; a transport error (no response, a transfer broken off, a
     timeout) as [Retry { safe = false }], as the runners take one;
     anything else (an undecodable 2xx response, a passed deadline,
     [Invalid_argument]) [Fail]. A verdict's delay goes to
     {!Openapi_runner.Retry.delay} as [retry_after]. The runners' calls that
     retry ([Gcloud_lwt.run], [Gcloud_lwt.with_stream] and the like) apply
-    {!retry_rules} themselves, and take a [~verdict] to change their
-    verdict on a failure. *)
+    {!retry_rules} themselves, and a client's [verdict]
+    ([Gcloud_lwt.Client.with_ ~verdict]) changes their verdict on a
+    failure. *)
 
 val log_redact : string list
 (** The query parameters whose values are secrets, replaced in logged URLs
@@ -601,8 +609,10 @@ module Api : Openapi_runner.API
     default base URL (each operation has its API's root URL), the
     {!val-user_agent}, {!retry_rules}, no pacing, a timeout of 60 s per
     attempt for the clients that set none, logs on stderr with
-    [GCLOUD_LOG=debug] (every request) or [info] (retries and failures),
-    their URLs redacted ({!log_redact}: API keys, session URIs). *)
+    [GCLOUD_LOG=debug] (every request), [trace] (every request, with the
+    bodies sent and received, tokens included: for debugging only) or
+    [info] (retries and failures), their URLs redacted ({!log_redact}: API
+    keys, session URIs). *)
 
 (** {1 The runners' settings}
 
@@ -725,6 +735,11 @@ module Page : sig
   (** As {!next}, for a loop over pages: also raises [Page_cycle] if the
       next token is one sent before ([A], [B], [A]). [sent] is what the
       previous call returned ({!none_sent} at first). *)
+
+  val idempotent : ('r, 'i) t op -> ('r, 'i) t op
+  (** The request of a page as the runners send it: idempotent (retried
+      after a failure that may have been performed, as a read is), unless
+      the operation says otherwise ({!Gcloud_runtime.with_idempotent}). *)
 end
 
 (** {1 Long-running operations}
@@ -840,19 +855,35 @@ module type RUNNER = sig
   type 'a io
   type client
 
+  module Client : sig
+    val with_ :
+      ?timeout:float ->
+      ?retry:Openapi_runner.Retry.t ->
+      ?headers:(string * string) list ->
+      ?follow_redirects:bool ->
+      ?credentials:bool ->
+      ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+      ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+      ?verdict:
+        (Openapi_runner.error ->
+        Openapi_runner.Retry.verdict ->
+        Openapi_runner.Retry.verdict) ->
+      client ->
+      client
+    (** The runner's [Client.with_] ([Gcloud_lwt.Client.with_]): the
+        client with other settings for its calls, such as another timeout
+        or retry policy. *)
+  end
+
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val fail : exn -> 'a io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
 
-  val run :
-    ?timeout:float ->
-    ?retry:Openapi_runner.Retry.t ->
-    ?idempotent:bool ->
-    client ->
-    'a op ->
-    'a io
-  (** Fails with {!Gcloud_runtime.exception-Error}. [retry]: instead of the client's policy. *)
+  val run : client -> 'a op -> 'a io
+  (** Fails with {!Gcloud_runtime.exception-Error}. The client's settings
+      apply ({!Client.with_}); whether the request may be sent again after
+      a failure is the operation's ({!Gcloud_runtime.with_idempotent}). *)
 
   val sleep : client -> float -> unit io
   val now : client -> float
@@ -867,8 +898,6 @@ module type RUNNER = sig
       I/O, and must not raise. *)
 
   val with_response_body :
-    ?timeout:float ->
-    ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     client ->
     'a op ->
     (int -> (string * string) list -> (unit -> string option io) -> 'b io) ->
@@ -894,18 +923,19 @@ module type RUNNER = sig
         provider), a 401 before [f] is called renews the token and sends
         the request once more (not with static credentials, nor once [f]
         has been called).
-      - [timeout] (default: the client's) bounds the wait for the status
-        and headers, then each wait for body bytes: the transfer fails
-        when nothing has arrived for that long, also while [f] does not
-        read.
+      - The client's timeout bounds the wait for the status and headers,
+        then each wait for body bytes: the transfer fails when nothing has
+        arrived for that long, also while [f] does not read.
       - [read] fails with {!Gcloud_runtime.exception-Error} if the transfer
         breaks off or times out; a body that ends is whole.
       - The transfer is released when [f]'s result is determined (also if
         [f] fails), read to the end or not.
-      - [on_response] is called with the status and headers of every
-        response (a redirect, a 401 renewed, the answer), before [f] or
-        the error: a caller that retries takes a failed response's
-        [Retry-After] from them ({!Gcloud_runtime.failure_verdict}). *)
+      - The client's [on_response] ({!Client.with_}) is called with the
+        status and headers of every response (a redirect, a 401 renewed,
+        the answer), before [f] or the error: a caller that retries takes
+        a failed response's [Retry-After] from them
+        ({!Gcloud_runtime.failure_verdict}). The client's retry policy,
+        [on_retry] and [verdict] do not apply: there is one attempt. *)
 end
 
 module Helpers (R : RUNNER) : sig
@@ -915,7 +945,8 @@ module Helpers (R : RUNNER) : sig
     'acc ->
     ('r, 'i) Page.t op ->
     'acc R.io
-  (** Pages are requested as idempotent (they are reads). *)
+  (** Pages are requested as idempotent (they are reads:
+      {!Page.idempotent}). *)
 
   val all : R.client -> ('r, 'i) Page.t op -> 'i list R.io
   val poll : R.client -> 'a Operation.t -> 'a Operation.t R.io

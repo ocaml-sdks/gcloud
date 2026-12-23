@@ -224,11 +224,13 @@ let checksum_mismatch = function
 let unexpected ?(status = 0) ?(body = "") reason =
   G.Error (G.Other (C.Unexpected { status; reason; body }))
 
+(* Without a clock: a rate limit's delay given as a date is left out of
+   the error (Openapi_runner.Retry.failure). *)
 let http_error (r : G.raw) =
   G.Error
     (G.of_runner_error
        (fst
-          (C.Retry.failure ~rules:G.retry_rules ~now:0. ~headers:r.headers
+          (C.Retry.failure ~rules:G.retry_rules ~headers:r.headers
              ~status:r.status r.body)))
 
 (* Sessions *)
@@ -291,9 +293,7 @@ module type RUNNER = sig
   include G.RUNNER
 
   val retry_policy : client -> C.Retry.t
-
-  val exchange :
-    ?timeout:float -> credentials:bool -> client -> 'a G.op -> G.raw io
+  val exchange : client -> 'a G.op -> G.raw io
 end
 
 module type S = sig
@@ -345,8 +345,6 @@ module type S = sig
 
   val download_to :
     ?range:int64 * int64 option ->
-    ?retry:C.Retry.t ->
-    ?timeout:float ->
     ?on_head:(media -> unit io) ->
     client ->
     download ->
@@ -527,6 +525,10 @@ module Make (R : RUNNER) = struct
 
   (* Simple and multipart *)
 
+  (* The operation said to be idempotent or not, if the caller says. *)
+  let idempotent_op ?idempotent op =
+    match idempotent with Some b -> G.with_idempotent b op | None -> op
+
   let one_shot ?idempotent client (u : 'a upload) ~upload_type ~content_type
       data =
     let op =
@@ -534,7 +536,7 @@ module Make (R : RUNNER) = struct
         (Some (G.Raw_body { content_type; data }))
         G.Raw
     in
-    let* r = R.run ?idempotent client op in
+    let* r = R.run client (idempotent_op ?idempotent op) in
     finish u ~computed:(Some (Crc32c.string data)) r
 
   let random_boundary data =
@@ -569,7 +571,7 @@ module Make (R : RUNNER) = struct
               }))
         G.Raw
     in
-    let* r = R.run ?idempotent client op in
+    let* r = R.run client (idempotent_op ?idempotent op) in
     finish u ~computed:(Some (Crc32c.string data)) r
 
   (* Resumable *)
@@ -602,7 +604,7 @@ module Make (R : RUNNER) = struct
       media_op u ~path ~upload_type:"resumable" ~headers (Some body) G.Raw
     in
     (* Starting a session creates nothing: safe to repeat. *)
-    let* r = R.run ~idempotent:true client op in
+    let* r = R.run client (G.with_idempotent true op) in
     match header r.headers "location" with
     | Some uri ->
         return (make_session ~content_type ~length u (String.trim uri))
@@ -640,8 +642,13 @@ module Make (R : RUNNER) = struct
                  ^ Option.value ~default:"" (header r.headers "range"))))
     | _ -> Error (http_error r)
 
+  (* The client for the session URI: without credentials when the URI is
+     on another host than the API's. *)
+  let session_client client s =
+    if s.credentials then client else R.Client.with_ ~credentials:false client
+
   let raw_status client s =
-    let* r = R.exchange ~credentials:s.credentials client (status_op s) in
+    let* r = R.exchange (session_client client s) (status_op s) in
     match progress_of r with Ok p -> return p | Error e -> R.fail e
 
   let status client s =
@@ -652,7 +659,7 @@ module Make (R : RUNNER) = struct
 
   let cancel client s =
     let* r =
-      R.exchange ~credentials:s.credentials client
+      R.exchange (session_client client s)
         (session_op s ~meth:`DELETE ~headers:[] None)
     in
     if r.status = 499 || (r.status >= 200 && r.status < 300) then return ()
@@ -776,9 +783,7 @@ module Make (R : RUNNER) = struct
                 }))
       in
       let before = !base in
-      let* r =
-        try_ (fun () -> R.exchange ~credentials:s.credentials client op)
-      in
+      let* r = try_ (fun () -> R.exchange (session_client client s) op) in
       match r with
       | Ok r -> (
           match upload_status r with
@@ -888,11 +893,9 @@ module Make (R : RUNNER) = struct
 
   (* Downloads *)
 
-  let download_to ?range ?retry ?timeout ?(on_head = fun _ -> R.return ())
-      client (d : download) write =
-    let policy =
-      match retry with Some r -> r | None -> R.retry_policy client
-    in
+  let download_to ?range ?(on_head = fun _ -> R.return ()) client (d : download)
+      write =
+    let policy = R.retry_policy client in
     let first, last =
       match range with Some (a, b) -> (a, b) | None -> (0L, None)
     in
@@ -1040,9 +1043,11 @@ module Make (R : RUNNER) = struct
             let headers = ref [] in
             let* r =
               try_ (fun () ->
-                  R.with_response_body ?timeout
-                    ~on_response:(fun ~status:_ ~headers:h -> headers := h)
-                    client (request ()) body)
+                  R.with_response_body
+                    (R.Client.with_
+                       ~on_response:(fun ~status:_ ~headers:h -> headers := h)
+                       client)
+                    (request ()) body)
             in
             match r with
             | Ok () when done_ () || not (known_end ()) -> return false

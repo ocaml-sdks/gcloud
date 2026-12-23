@@ -400,6 +400,13 @@ module Sync = struct
   type 'a io = 'a
   type client = unit
 
+  (* One client, whatever the settings: the requests are printed. *)
+  module Client = struct
+    let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?credentials:_
+        ?on_response:_ ?on_retry:_ ?verdict:_ () =
+      ()
+  end
+
   let return x = x
   let bind x f = f x
   let fail = raise
@@ -447,7 +454,7 @@ module Sync = struct
         "" )
     else (200, [], !answer)
 
-  let run ?timeout:_ ?retry:_ ?idempotent:_ () op =
+  let run () op =
     let status, headers, body = send op in
     match Openapi_runner.of_http ~headers op ~status body with
     | Ok v -> v
@@ -457,13 +464,13 @@ module Sync = struct
   let now () = 0.
   let retry_policy () = Openapi_runner.Retry.default
 
-  let exchange ?timeout:_ ~credentials:_ () op =
+  let exchange () op =
     let status, headers, body = send op in
     { Gcloud_runtime.status; headers; body }
 
   let protect ~finally f = Fun.protect ~finally f
 
-  let with_response_body ?timeout:_ ?on_response:_ () op f =
+  let with_response_body () op f =
     let status, headers, body = send op in
     let left = ref (Some body) in
     f status headers (fun () ->

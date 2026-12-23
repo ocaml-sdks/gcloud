@@ -54,16 +54,13 @@ let () =
         let return x = x
         let bind x f = f x
         let catch = Gcloud_eio.Io.catch
-        let run ?idempotent c op = Gcloud_eio.run ?idempotent c op
-        let run_with = Gcloud_eio.run
+        let run = Gcloud_eio.run
+        let with_ = Gcloud_eio.Client.with_
 
         let project_of ?project ?quota_project () =
           Gcloud_eio.Client.project
             (Gcloud_eio.Client.make ?project ?quota_project
                Gcloud_runtime.Anonymous conn)
-
-        let bound_run ?headers c op = (Gcloud_eio.bound c).run ?headers op
-        let bound_all ?headers c op = (Gcloud_eio.bound c).all ?headers op
 
         let cached_client ~base_url auth =
           Gcloud_eio.Client.make ~base_url ~timeout:10.
@@ -72,33 +69,16 @@ let () =
             auth conn
 
         let fold_pages = Gcloud_eio.fold_pages
+        let fold_pages_until = Gcloud_eio.fold_pages_until
         let all = Gcloud_eio.all
 
-        let first_items ?timeout ?retry ?idempotent ?follow_redirects ?headers
-            ?on_response ?on_retry ?verdict ?credentials client n op =
-          List.of_seq
-            (Seq.take n
-               (Gcloud_eio.items ?timeout ?retry ?idempotent ?follow_redirects
-                  ?headers ?on_response ?on_retry ?verdict ?credentials client
-                  op))
+        let first_items client n op =
+          List.of_seq (Seq.take n (Gcloud_eio.items client op))
 
         let wait = Gcloud_eio.Operation.wait
         let cancel = Gcloud_eio.Operation.cancel
-
-        let poll ?credentials ?deadline ?min_timeout ?backoff ?first c ready op
-            =
-          Gcloud_eio.poll ?credentials ?deadline ?min_timeout ?backoff ?first c
-            ready op
-
-        let bound_poll c ready op = (Gcloud_eio.bound c).poll ready op
-
-        let stream_with ?timeout ?credentials ?deadline ?count_pauses ?on_item
-            ?whole c make op =
-          Gcloud_eio.stream_with ?timeout ?credentials ?deadline ?count_pauses
-            ?on_item ?whole c make op
-
-        let bound_stream_with ?on_item c make op =
-          (Gcloud_eio.bound c).stream_with ?on_item make op
+        let poll = Gcloud_eio.poll
+        let stream_with = Gcloud_eio.stream_with
 
         (* The stream's fiber cancelled (Fiber.first) once its first item
            has come; on_item sleeping 10 s. *)
@@ -128,14 +108,7 @@ let () =
 
         let next (r : _ reader) = r.next ()
         let result (r : _ reader) = r.result ()
-
-        let with_stream ?timeout ?on_retry ?verdict ?deadline ?count_pauses
-            ?whole c make op f =
-          Gcloud_eio.with_stream ?timeout ?on_retry ?verdict ?deadline
-            ?count_pauses ?whole c make op f
-
-        let bound_with_stream c make op f =
-          (Gcloud_eio.bound c).with_stream make op f
+        let with_stream = Gcloud_eio.with_stream
 
         (* The second read in a fiber that Fiber.first cancels once the
            other has waited 0.1 s, as f returns: the read ends with

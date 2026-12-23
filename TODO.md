@@ -14,8 +14,10 @@ first. By what it brings:
    own; it is easy to get subtly wrong, so one tested version shared by
    the SDKs is worth having.
 2. A richer runner signature: `protect` (a finaliser that runs on
-   cancellation too, as `Gcloud_runtime.RUNNER.protect`). The service
-   layers rely on it to clean up; while it is only here, gcloud's
+   cancellation too, as `Gcloud_runtime.RUNNER.protect`) and
+   `Client.with_` (code written over the signature derives clients with
+   other settings: the media layer, the Vertex AI generations). The
+   service layers rely on them; while they are only here, gcloud's
    runner signature is a superset of upstream's, against a uniform way
    to use the SDKs.
 
@@ -30,11 +32,37 @@ Also discussed there: a word list or an `x-ocaml-name` extension for
 names.
 
 Of more weight than all of these, and a project rather than a
-proposal: an HTTP client of openapi-gen's own (HTTP/1.1 and HTTP/2,
-connection pooling), shared by the SDKs, which would take over the
-transport of `gcloud-grpc`. The transport code here is shaped to move
-there: no I/O in the core, a small runner signature, nothing specific
-to Google in the connection.
+proposal: moving onto openapi-navette. openapi-gen has a runner over
+httpc (`ocaml-sdks/navette`), `Openapi_navette.Make_driver`, written
+once for httpc's Eio, Lwt and Async drivers: connections kept and
+shared over HTTP/1.1 or HTTP/2, a request httpc did not send sent again
+whatever its method, compressed responses decoded. gcloud's runners
+are over openapi-lwt, openapi-eio and openapi-async (curl, cohttp or
+fetch). The move would take:
+
+- `Gcloud_lwt`, `Gcloud_eio` and `Gcloud_async` over
+  `Make_driver (Httpc_lwt)` and the others (or one runner written once
+  over httpc's client signature, as openapi-navette is), keeping the
+  client's Google parts (credentials, endpoints, universe, the plain
+  `http` check, the API key) and the pieces of `Gcloud_runtime.RUNNER`
+  (`with_response_body` over its `download`, the media's `exchange`);
+  the token client of `Gcloud_auth` on the same driver;
+- `httpc` and its drivers' packages (`navette-lwt`, `navette-eio`,
+  `navette-async`, their `-ssl` variants) pinned as navette-kit is, until
+  they are on opam, and a choice of TLS (ocaml-tls or OpenSSL);
+- whether the curl, cohttp and `fetch` backends stay (`fetch` for
+  js_of_ocaml has no httpc driver);
+- the tests and checks on each driver (`test/io`, `test/media`, the
+  live checks), and the logs check (what httpc's sources print at
+  `Debug`);
+- for the one-attempt callers (media, Vertex AI), a way to tell a
+  request httpc did not send: openapi-gen's runners retry it
+  (`Retry.not_sent`), but the error that reaches
+  `Gcloud_runtime.failure_verdict` is a `Transport` error either way;
+- later, `gcloud-grpc`'s transport on httpc's HTTP/2 instead of the
+  fork of `h2`: the transport code here is shaped to move there (no I/O
+  in the core, a small runner signature, nothing specific to Google in
+  the connection).
 
 
 The device flow for Google: a client of type "TVs and Limited Input
@@ -66,6 +94,8 @@ Then, here:
 
 No release is planned yet.
 
+- When navette-kit is on opam: its pin dropped (`vendor/NAVETTE_VERSION`,
+  `dev/navette-pin.sh`, the workflows' `opam pin`, the README).
 - When openapi-gen tags its 0.1.0: `dev/openapi-gen-pin.sh` with the tag,
   `gen/gen-api.sh`, the builds and tests of `dev/RELEASE.md` (OCaml 5.4,
   5.1 and 4.14, each package alone, the examples outside the repository,
@@ -125,6 +155,8 @@ No release is planned yet.
   of a stream, as Google sends them (tested with scripted answers).
 - Resource Manager: the subset's methods decoded on real answers (only
   its errors were seen).
+- `Gcloud_eio.make ~transport` (openapi-eio's other transports, such as
+  httpc's): not tried.
 - `.github/workflows/live.yml` has never run (it needs a service account
   and workload identity federation set up for the repository); the role
   names in its comments are from Google's documentation.

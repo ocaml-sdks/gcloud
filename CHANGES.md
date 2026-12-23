@@ -4,8 +4,8 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `48d60e9` and protojson-jsont
-`d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
+`gcloud-services-async`. On openapi-gen `42a4905`, navette-kit
+`8d679b1` (as its version 0.1) and protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
 or later, `gcloud-grpc-eio` and `gcloud-grpc-async` on 5.1 or later, on
 the fork of h2 `ocaml-sdks/ocaml-h2` at `a0c858b` (pinned);
@@ -169,8 +169,9 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   natively and under js_of_ocaml and wasm_of_ocaml), `gcloud-eio`,
   `gcloud-async`: one client for every API, retries as Google's libraries
   do (rate limits whatever the method, transport errors and 5xx for
-  idempotent requests, `Retry-After` and `RetryInfo`), per-call headers,
-  timeouts and response hooks, conditional requests, logs with secrets
+  idempotent requests, `Retry-After` and `RetryInfo`), clients with other
+  headers, timeouts and response hooks (`Client.with_`), conditional
+  requests, logs with secrets
   redacted (a URL's user and password too). With libcurl (Lwt's curl
   backend, Async), `run` asks for compressed responses and decodes them;
   downloads get the bytes as sent, so that ranges and checksums hold, as
@@ -251,8 +252,8 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   every request of the client: calls, pages, the polls of operations,
   media requests, those to a session URI included; they replace the
   operation's headers of the same names (its `x-goog-api-version`, those
-  of `Gcloud_runtime.with_headers`), and a call's `run ~headers` replace
-  them. Not credentials: `Authorization`, `x-goog-api-key` and
+  of `Gcloud_runtime.with_headers`), and those of `Client.with_ ~headers`
+  replace them. Not credentials: `Authorization`, `x-goog-api-key` and
   `x-goog-user-project` among them fail with `Invalid_argument`
   (`Gcloud_runtime.client_headers`), since client headers also go to
   session URIs on other hosts, with `~credentials:false`, and unchecked
@@ -268,36 +269,35 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   and `exchange` (its `with_body` is gone).
 - `Client.retry_policy` in the three runners: the client's `~retry`, for
   code that retries what `with_response_body` sends once.
-- `stream_with client decoder op` in the three runners and in `bound`:
-  openapi-gen's (in `CALLS`) on `run`'s requests, with `run`'s options. A
+- `stream_with client decoder op` in the three runners: openapi-gen's (in
+  `CALLS`) on `run`'s requests, with the client's settings. A
   response read as it comes, cut into items by a decoder
   (`Openapi_runner.Stream`: server-sent events, JSON Lines, or the
   caller's), each given to `~on_item`, then the decoder's result;
   `~whole` for an answer that is not an event stream. Retries until the
   first item: within each attempt, the body is read until the decoder
   gives one, and a failure before it (a body broken off, an error event
-  the decoder raises) is retried as `?verdict` says, not by default.
+  the decoder raises) is retried as the client's verdict says, not by
+  default.
   After it, a body broken off is a transport error, and the decoder's
   `finish` is not called; raising from `on_item`, or cancelling the Lwt
-  promise or the Eio fiber, closes the connection; `?timeout` bounds
-  each wait for the body, a whole answer under `~whole` included (not
+  promise or the Eio fiber, closes the connection; the client's timeout
+  bounds each wait for the body, a whole answer under `~whole` included (not
   the time `on_item` takes, unless `~count_pauses:true`), `?deadline`
   the whole call; failures are `Gcloud_runtime.Error`, as `run`'s.
-- `with_stream client decoder op f` in the three runners and in `bound`:
-  openapi-gen's (in `CALLS`) on `run`'s requests, with `stream_with`'s
-  options. The same items, read as `f` wants them: `f` gets a `reader`
+- `with_stream client decoder op f` in the three runners: openapi-gen's
+  (in `CALLS`) on `run`'s requests, with `stream_with`'s options. The same items, read as `f` wants them: `f` gets a `reader`
   (openapi-gen's type, re-exported) whose `next ()` gives the next item,
   `None` at the end, and whose `result ()` is the decoder's once the end
   has come. `f` is called once the first item or the end has come, after
   the retries; the connection is closed once `f` is done, read to the end
   or not (a `next` still waiting then gives `None`); a failure of `next`
-  is `Gcloud_runtime.Error`, and the same at each later call. `?timeout`
-  bounds each wait for the body within `next`, a whole answer under
+  is `Gcloud_runtime.Error`, and the same at each later call. The
+  client's timeout bounds each wait for the body within `next`, a whole answer under
   `~whole` included, not `f`'s time between two reads; with
   `~count_pauses:true`, that time counts too.
-- `?verdict` on `run`, `fold_pages`, `all`, `items`, `poll`, `stream_with`
-  and `with_stream`, and in `bound`: openapi-gen's, which decides how the
-  call retries a failure. It gets openapi-gen's error and the verdict of
+- A client's `verdict` (`Client.with_ ~verdict`): openapi-gen's, which
+  decides how the client's calls retry a failure. It gets openapi-gen's error and the verdict of
   `Gcloud_runtime.retry_rules` (the server's delay included), and its
   answer is the verdict applied: such as a `503` of a `POST` retried with
   `Retry { delay; safe = true }`, or `Fail` for no retry. The client's
@@ -313,22 +313,74 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
 - The calling form of every SDK built on openapi-gen, its `CALLS` and
   `PAGES` signatures, which `test/io` checks the three runners against
   with gcloud's client and pages: `run client op`, `fold_pages client f
-  acc op`, `all client op` and `items client op` take the same options,
-  in this order: `?timeout`, `?retry`, `?idempotent`, `?follow_redirects`,
-  `?headers`, `?on_response`, `?on_retry` (before each retry: the attempt
-  that failed, the delay, openapi-gen's error), `?verdict` and
-  `?credentials`
-  (`~credentials:false`: neither token, API key nor quota project, no
-  token fetched, plain `http` not refused). `run` gained
-  `?follow_redirects`, `?on_retry` and `?credentials`, and the page
-  functions all of them, applied to each page's request (idempotent by
-  default). `poll client ready op` is openapi-gen's `poll` (in `CALLS`
-  too) on `run`'s requests: the same options, then `?deadline`,
-  `?min_timeout`, `?backoff` and `?first` (an answer in hand), errors as
-  `run`'s and `Operation_timeout` at the deadline. `bound client`: these
-  functions bound to a client, in a record with the field names of
-  openapi-gen's. The Eio connection context is
-  made by `Gcloud_eio.make` (was `Gcloud_eio.conn`), as openapi-eio's.
+  acc op`, `fold_pages_until client f acc op` (whose `f` returns
+  `` `Continue acc `` or `` `Stop acc ``), `all client op` and `items
+  client op`, with the client's settings, the page functions on each
+  page's request (idempotent unless the operation says). `Client.with_
+  c` is `c` with other settings: `?timeout`, `?retry`, `?headers`,
+  `?follow_redirects`, `?credentials` (`~credentials:false`: neither
+  token, API key nor quota project, no token fetched, plain `http` not
+  refused), `?on_response`, `?on_retry` (before each retry: the attempt
+  that failed, the delay, openapi-gen's error) and `?verdict`; it shares
+  the credentials, cache and connections of `c`. Whether a request may be
+  sent again is the operation's: `Gcloud_runtime.with_idempotent`.
+  `poll client ready op` is openapi-gen's `poll` (in `CALLS` too) on
+  `run`'s requests, with `?deadline`, `?min_timeout`, `?backoff` and
+  `?first` (an answer in hand), errors as `run`'s and
+  `Operation_timeout` at the deadline. The Eio connection context is made
+  by `Gcloud_eio.make` (was `Gcloud_eio.conn`), as openapi-eio's, which
+  takes openapi-eio's `?transport`.
+- `gcloud-async` is over openapi-async, a dune virtual library: a
+  program links its backend too, `openapi-async-curl` (libcurl in Async's
+  thread pool), as it links `openapi-lwt-curl` or another backend with
+  Lwt.
+- `GCLOUD_LOG=trace` logs each request with its body and the response's
+  (openapi-gen's `trace` level): for debugging only, since a token
+  endpoint's are secrets.
+
+### Since openapi-gen `48d60e9`
+
+openapi-gen's runners at `42a4905` hold a call's settings in the client
+(openapi-gen `1f24e43`), and gcloud's runners and service layers follow:
+
+- A call's options are gone from `run`, `fold_pages`, `all`, `items`,
+  `poll`, `stream_with`, `with_stream`, `with_response_body`
+  (`?deadline` stays) and the `Runner` modules (`Gcloud_runtime.RUNNER`,
+  whose `run` takes the client and the operation, and which has
+  `Client.with_`): a client with other settings replaces them, and
+  `Gcloud_runtime.with_idempotent` replaces `~idempotent`. Before and
+  after:
+
+  ```ocaml
+  (* Before *)
+  Gcloud_lwt.run ~timeout:5. ~idempotent:true ~headers client op
+  (* After *)
+  Gcloud_lwt.run
+    (Gcloud_lwt.Client.with_ ~timeout:5. ~headers client)
+    (Gcloud_runtime.with_idempotent true op)
+  ```
+
+- `bound` and its record type are gone, as openapi-gen's.
+- `Operation.run_and_wait` has no `?timeout`; `Media.download`,
+  `download_into`, `download_string` and `Gcloud_media.download_to` have
+  no `?retry` nor `?timeout` (the client's); `Gcloud_media.RUNNER`'s
+  `exchange` takes the client and the operation. `Media.upload`'s
+  `?idempotent` stays: the media request is built from the upload.
+- Service layers: `Gcloud_pubsub.pull`, `Gcloud_vertexai`'s
+  `count_tokens`, `embed` and `embed_texts` have no `?timeout` (the
+  client's); `Gcloud_storage.RUNNER`'s `run` takes no options. The
+  generations' `?timeout` (`generate`, the streams, `send` and the like),
+  BigQuery's `query ~timeout` (the server's wait), Storage's
+  `signed_url ~headers` (signed headers) and the gRPC deadlines stay.
+- An Async program links `openapi-async-curl`.
+- openapi-runtime depends on navette-kit, which is not on opam: pin it
+  as version 0.1 at `vendor/NAVETTE_VERSION`'s commit (README,
+  "Install").
+- From openapi-gen: `fold_pages_until`; a redirect from `https` to
+  `http`, or of a request with a body to another origin, fails with a
+  `Redirected` error; header names must be tokens and values free of
+  control characters but tab; the `trace` log level; generated codecs
+  built at first use.
 
 ### Service layers
 

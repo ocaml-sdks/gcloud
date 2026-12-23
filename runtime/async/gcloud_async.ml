@@ -147,6 +147,7 @@ module Client = struct
 
   let with_ ?timeout ?retry ?headers ?follow_redirects ?credentials ?on_response
       ?on_retry ?verdict c =
+    Option.iter (Gcloud_runtime.client_headers ~what) headers;
     {
       c with
       runner =

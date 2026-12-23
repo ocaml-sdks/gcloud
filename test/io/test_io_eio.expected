@@ -106,6 +106,7 @@ Client.make ~headers x-goog-api-key: Invalid_argument: x-goog-api-key is not a c
 Client.make ~headers X-Goog-User-Project: Invalid_argument: x-goog-user-project is not a client header (credentials and quota project are the client's own)
 Client.of_credentials ~headers authorization: Invalid_argument: authorization is not a client header (credentials and quota project are the client's own)
 Client.default ~headers authorization (before credentials): Invalid_argument: authorization is not a client header (credentials and quota project are the client's own)
+Client.with_ ~headers x-goog-user-project: Invalid_argument: x-goog-user-project is not a client header (credentials and quota project are the client's own)
 == with_response_body
 status 200, text/event-stream; first: "data: {\"n\":1}\n\n", the server past its gate: false
 then: "data: {\"n\":2}\n\ndata: {\"n\":3}\n\n"

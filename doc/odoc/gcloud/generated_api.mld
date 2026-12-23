@@ -311,7 +311,7 @@ mTLS endpoints are not supported.
 {- [?timeout]: per attempt, in seconds;}
 {- [?retry]: the retry policy;}
 {- [?follow_redirects] (default: yes);}
-{- [?headers]: added, replacing the operation's and the client's of the same name;}
+{- [?headers]: added, replacing the operation's and the client's of the same name; client headers, so not [Authorization], [x-goog-api-key] nor [x-goog-user-project] (below);}
 {- [?on_response]: the status and headers of every response;}
 {- [?on_retry]: called before each retry with the attempt that failed (from 1), the delay before the next one and the runner's error ([Openapi_runner.error]; [Gcloud_runtime.of_runner_error] gives the [Gcloud_runtime.error] the call would fail with);}
 {- [?verdict]: how a failure is retried, given the runner's error and the verdict of [Gcloud_runtime.retry_rules];}

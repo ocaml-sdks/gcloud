@@ -142,7 +142,9 @@ module Client : sig
   (** [with_ c] is the client [c] with other settings for its calls, as
       openapi-gen's [Client.with_] ({!Openapi_eio.S.Client.with_}) and
       [Gcloud_lwt.Client.with_]: [timeout] (per attempt), [retry],
-      [headers] (replacing the operation's and the client's), whether to
+      [headers] (replacing the operation's and the client's; not
+      [Authorization], [x-goog-api-key] nor [x-goog-user-project]:
+      [Invalid_argument]), whether to
       [follow_redirects], [~credentials:false] (none of the client's
       credentials: no [Authorization], API key or [x-goog-user-project], no
       token fetched, plain [http] not refused), [on_response] (every

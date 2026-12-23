@@ -1590,6 +1590,13 @@ module Make (R : RUNNER) = struct
       refused "Client.default ~headers authorization (before credentials)"
         (R.default_with ~headers:[ ("authorization", "Bearer x") ])
     in
+    let* () =
+      refused "Client.with_ ~headers x-goog-user-project" (fun () ->
+          R.return
+            (R.with_
+               ~headers:[ ("x-goog-user-project", "p") ]
+               (R.client_with ~base_url G.Anonymous)))
+    in
     shown ();
     R.return ()
 

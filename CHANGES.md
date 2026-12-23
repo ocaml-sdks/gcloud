@@ -361,6 +361,14 @@ openapi-gen's runners at `42a4905` hold a call's settings in the client
   ```
 
 - `bound` and its record type are gone, as openapi-gen's.
+- `Client.with_ ~headers` are client headers: `Authorization`,
+  `x-goog-api-key` and `x-goog-user-project` fail with
+  `Invalid_argument`, where a call's `~headers` took them. A request
+  with credentials of its own goes on a client of
+  `Client.with_ ~credentials:false`, with them in the operation's
+  headers (`Gcloud_runtime.with_headers`).
+- The requests of pages are idempotent unless the operation says
+  otherwise (`Gcloud_runtime.with_idempotent false`).
 - `Operation.run_and_wait` has no `?timeout`; `Media.download`,
   `download_into`, `download_string` and `Gcloud_media.download_to` have
   no `?retry` nor `?timeout` (the client's); `Gcloud_media.RUNNER`'s

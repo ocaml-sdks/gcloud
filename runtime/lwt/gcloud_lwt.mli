@@ -213,7 +213,10 @@ module Client : sig
       - [headers] are added to each request, replacing the operation's and
         the client's of the same names, and those of the same names that
         [c] got from [with_] ({!Gcloud_runtime.with_headers} does the same
-        for one operation, but a client's headers replace its).
+        for one operation, but a client's headers replace its). They are
+        client headers, sent to session URIs too: [Authorization],
+        [x-goog-api-key] and [x-goog-user-project] are refused, as by
+        {!make} ([Invalid_argument]).
       - [follow_redirects]: whether redirects are followed (by default,
         yes, unless the operation's response is raw). The credentials are
         not sent after a redirect to another origin.

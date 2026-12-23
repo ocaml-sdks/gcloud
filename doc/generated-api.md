@@ -484,7 +484,8 @@ credentials, the cache and the connections of `c`:
 - `?retry`: the retry policy;
 - `?follow_redirects` (default: yes);
 - `?headers`: added, replacing the operation's and the client's of the
-  same name;
+  same name; client headers, so not `Authorization`, `x-goog-api-key` nor
+  `x-goog-user-project` (below);
 - `?on_response`: the status and headers of every response;
 - `?on_retry`: called before each retry with the attempt that failed
   (from 1), the delay before the next one and the runner's error

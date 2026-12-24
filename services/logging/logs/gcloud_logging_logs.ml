@@ -39,9 +39,10 @@ let entry ?(src_label = "logs_src") ?timestamp src level ?header
     ?span_id:(Logs.Tag.find span_id tags)
     (Text text)
 
-(* Logs sources of the HTTP stacks under the runners (cohttp-eio and
-   cohttp-lwt-unix log every line written and read at Debug: tokens,
-   bodies), their TLS, certificates and randomness. *)
+(* Logs sources of the HTTP stacks under the runners, their TLS
+   (tls.tracing hex-dumps every decrypted record at Debug: tokens,
+   bodies), certificates and randomness; cohttp's Io modules log every
+   line written and read at Debug. httpc has no source of its own. *)
 let transport_prefixes =
   [
     "cohttp";

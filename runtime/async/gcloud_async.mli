@@ -1,7 +1,8 @@
 (** Run Google API operations with Async.
 
-    A thin layer over [Openapi_async.Make (Gcloud_runtime.Api)] (link its
-    backend, [openapi-async-curl]: libcurl in Async's thread pool), with
+    A thin layer over [Openapi_async.Make (Gcloud_runtime.Api)], whose
+    backend is httpc's (ocaml-sdks/navette) unless the program links
+    [openapi-async-curl] (libcurl in Async's thread pool), with
     {!Gcloud_auth} over Async, as [Gcloud_lwt]. Failures raise
     {!Gcloud_runtime.Error} to the current monitor; pipes carry them as
     their last element. *)

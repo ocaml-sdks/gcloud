@@ -47,9 +47,11 @@ val is_transport : Logs.src -> bool
     [happy-eyeballs] or [dns], or starting with one of them and [.], [-]
     or [_] ([cohttp.eio.io], [cohttp.lwt.io], [tls.tracing]...). Their
     [Debug] messages can carry what a request sends and receives:
-    [tls.tracing] (Eio over TLS) hex-dumps every record, decrypted, access
-    tokens and bodies included (and cohttp's [Io] modules, which the
-    runners do not use, log every line written and read). *)
+    [tls.tracing] (over TLS with httpc, Eio's runner and the default
+    backend of Lwt's and Async's) hex-dumps every record, decrypted,
+    access tokens and bodies included (and cohttp's [Io] modules, which
+    the runners do not use, log every line written and read). httpc
+    itself logs nothing. *)
 
 val default_filter : Logs.src -> Logs.level -> bool
 (** Every message but the [Info] and [Debug] ones of {!is_transport}

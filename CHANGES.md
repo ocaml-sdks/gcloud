@@ -4,8 +4,9 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `1e42113`, navette-kit
-`cfa5d27` (as its version 0.1) and protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
+`gcloud-services-async`. On openapi-gen `c075ac3`, navette `cfa5d27`
+(navette-kit, httpc and its drivers, as their version 0.1) and
+protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
 or later, `gcloud-grpc-eio` and `gcloud-grpc-async` on 5.1 or later, on
 the fork of h2 `ocaml-sdks/ocaml-h2` at `a0c858b` (pinned);
@@ -177,22 +178,23 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
 
 ### Running them
 
-- `gcloud-lwt` (with openapi-lwt's curl, cohttp or `fetch` backends:
-  natively and under js_of_ocaml and wasm_of_ocaml), `gcloud-eio`,
-  `gcloud-async`: one client for every API, retries as Google's libraries
+- `gcloud-lwt` (with openapi-lwt's default backend, httpc, or its curl,
+  cohttp or `fetch` backends: natively and under js_of_ocaml and
+  wasm_of_ocaml), `gcloud-eio` (httpc), `gcloud-async` (httpc, or
+  libcurl): one client for every API, retries as Google's libraries
   do (rate limits whatever the method, transport errors and 5xx for
   idempotent requests, `Retry-After` and `RetryInfo`), clients with other
   headers, timeouts and response hooks (`Client.with_`), conditional
   requests, logs with secrets
-  redacted (a URL's user and password too). With libcurl (Lwt's curl
-  backend, Async), `run` asks for compressed responses and decodes them;
+  redacted (a URL's user and password too). With httpc and libcurl,
+  `run` asks for compressed responses and decodes them;
   downloads get the bytes as sent, so that ranges and checksums hold, as
   with the other backends. `Gcloud_runtime.Retry`, `Log`, `Cache`, `Config` and the
   other runner settings are openapi-gen's `Openapi_runner`'s, aliased.
   With `Logs` at `Debug`, the runners' own messages carry no tokens or
   bodies (since openapi-gen a3214d6 for Lwt's cohttp backend, measured
-  over plain HTTP); Eio over TLS: the `tls` library's `tls.tracing`
-  source does.
+  over plain HTTP), nor does httpc; over TLS with httpc, the `tls`
+  library's `tls.tracing` source does.
 - Application default credentials (`Gcloud_auth`, written once over the
   runners): user credentials, the metadata server, service-account keys
   (`gcloud-auth-service-account`: the key, RSA of 2048 bits at least,
@@ -341,10 +343,10 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   `?first` (an answer in hand), errors as `run`'s and
   `Operation_timeout` at the deadline. The Eio connection context is made
   by `Gcloud_eio.make` (was `Gcloud_eio.conn`), as openapi-eio's.
-- `gcloud-async` is over openapi-async, a dune virtual library: a
-  program links its backend too, `openapi-async-curl` (libcurl in Async's
-  thread pool), as it links `openapi-lwt-curl` or another backend with
-  Lwt.
+- `gcloud-async` is over openapi-async, a dune virtual library whose
+  default backend is httpc; a program may link `openapi-async-curl`
+  (libcurl in Async's thread pool) instead, as it may link
+  `openapi-lwt-curl` or another backend with Lwt.
 - `GCLOUD_LOG=trace` logs each API request with its body and the
   response's (openapi-gen's `trace` level): for debugging only, since
   they hold the application's data. Secret operations (openapi-gen's
@@ -410,6 +412,50 @@ openapi-gen's runners at `1e42113` hold a call's settings in the client
   `Redirected` error; header names must be tokens and values free of
   control characters but tab; the `trace` log level; generated codecs
   built at first use.
+
+### Since openapi-gen `1e42113`
+
+openapi-gen `c075ac3` makes httpc
+([ocaml-sdks/navette](https://github.com/ocaml-sdks/navette)) the HTTP
+client of its native runners: one pool of connections, kept and reused,
+over HTTP/1.1 or HTTP/2, through the proxies of the environment, with
+TLS from ocaml-tls.
+
+- `gcloud-lwt` and `gcloud-async`: a program that links no backend gets
+  httpc's (`Openapi_lwt_navette.set_client` and
+  `Openapi_async_navette.set_client`, in `openapi-lwt.navette` and
+  `openapi-async.navette`, give it a client of the program's). The curl,
+  cohttp and `fetch` backends are still there, linked instead; gcloud's
+  own tests, checks and examples link them as before.
+- `gcloud-eio` sends its requests with httpc's Eio driver, in place of
+  cohttp-eio and a connection per request. `Gcloud_eio.make` takes a
+  switch, which owns the connections, and an httpc configuration:
+  `make ?authenticator ?config ~sw ~net ~clock ()`. It raises `Failure`,
+  not `Invalid_argument`, when the system's CA certificates cannot be
+  read. `Openapi_eio.of_httpc` and `Openapi_eio.http` convert between a
+  connection context and an httpc client. Before and after:
+
+  ```ocaml
+  (* Before *)
+  let conn = Gcloud_eio.make ~net:env#net ~clock:env#clock () in
+  (* After *)
+  Eio.Switch.run @@ fun sw ->
+  let conn = Gcloud_eio.make ~sw ~net:env#net ~clock:env#clock () in
+  ```
+
+- With Eio, when the body of `with_response_body` or `with_stream` stops
+  moving for the client's timeout (the server stalls or the reader
+  pauses), or its deadline passes, the body is aborted and the next read
+  raises the timeout or `Other (Deadline _)`, rather than the callback
+  being cancelled; a media download resumes then, from the bytes it has. Eio's `run`,
+  `fold_pages`, `all` and `items` ask for compressed responses.
+- With `Logs` at `Debug` over TLS, `tls.tracing` hex-dumps the decrypted
+  records, tokens and bodies included, with Lwt and Async too when they
+  use httpc ([Tokens in logs](doc/authentication.md#tokens-in-logs)).
+- `gcloud-lwt`, `gcloud-eio` and `gcloud-async` depend on navette's
+  packages, which are not on opam: pin the seven of them as version 0.1
+  at `vendor/NAVETTE_VERSION`'s commit (README, "Install"); `gcloud-eio`
+  depends on `openapi-navette` too.
 
 ### Service layers
 

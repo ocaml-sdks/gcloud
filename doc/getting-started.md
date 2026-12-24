@@ -14,9 +14,11 @@ opam install gcloud-lwt openapi-lwt-curl gcloud-api-storage   # for example
 
 Pick what you need:
 
-- a runner: `gcloud-lwt` (with a backend: `openapi-lwt-curl` or
-  `openapi-lwt-cohttp` natively, `openapi-lwt-js` under js_of_ocaml and
-  wasm_of_ocaml: see [JavaScript](javascript.md) for its pin), `gcloud-eio` or `gcloud-async`;
+- a runner: `gcloud-lwt` (its backend is httpc unless the program links
+  another: `openapi-lwt-curl` or `openapi-lwt-cohttp` natively,
+  `openapi-lwt-js` under js_of_ocaml and wasm_of_ocaml: see
+  [JavaScript](javascript.md) for its pin), `gcloud-eio` (httpc) or
+  `gcloud-async` (httpc unless the program links `openapi-async-curl`);
 - the APIs: any API, generated in your project by `gcloud-gen`, the
   methods you call (a methods file, the Discovery document pruned to them,
   a dune rule: [Another API](#another-api) below, and [Generating the APIs
@@ -105,9 +107,9 @@ let () =
     (Gcloud_eio.items client (Gcloud_storage_v1.Buckets.list ~project ()))
 ```
 
-and with Async (`gcloud-async`, whose program links openapi-async's
-backend, `openapi-async-curl`, as the Lwt one links `openapi-lwt-curl`),
-here Pub/Sub topics:
+and with Async (`gcloud-async`, here with libcurl's backend,
+`openapi-async-curl`, as the Lwt one links `openapi-lwt-curl`; without
+it, httpc sends the requests), here Pub/Sub topics:
 
 <!-- example: getting_started.ml async -->
 ```ocaml

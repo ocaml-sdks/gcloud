@@ -39,8 +39,8 @@ the monitored resource this program runs as, and a `Logs` reporter
   the source to a label (`logs_src`), the tags `trace`, `span_id` and
   `labels` to the entry's, other tags to labels; `emit` is a writer's
   `add`, or `stdout_reporter` for structured lines. It leaves out the
-  `Info` and `Debug` messages of the HTTP stacks' sources (cohttp, TLS,
-  certificates: `is_transport`), which can carry access tokens and bodies
+  `Info` and `Debug` messages of the HTTP stacks' sources (TLS,
+  certificates, cohttp: `is_transport`), which can carry access tokens and bodies
   ([Tokens in logs](../authentication.md#tokens-in-logs)); `~filter`
   chooses otherwise. A writer drops, unreported, the entries written from
   its own work while it sends a batch (its requests' transport and client

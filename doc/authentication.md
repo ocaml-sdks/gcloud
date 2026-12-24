@@ -485,18 +485,20 @@ It is for debugging, never for logs that are kept.
 What reaches `Logs` depends on the runner's HTTP stack (measured with a
 reporter recording every message at `Debug`):
 
-- Lwt with curl (`openapi-lwt-curl`) and Async: nothing.
+- httpc (Eio's runner, and the default backend of Lwt's and Async's):
+  nothing from httpc nor from the runners (measured over plain HTTP); but
+  over TLS, the `tls` library, whose engine httpc drives, hex-dumps every
+  record at `Debug` through its source `tls.tracing`, the decrypted
+  application data included (`application-data-out`,
+  `application-data-in`): the `Authorization: Bearer` header, request and
+  response bodies, and the session's traffic secrets.
+- Lwt with curl (`openapi-lwt-curl`) and Async with curl
+  (`openapi-async-curl`): nothing.
 - Lwt with cohttp (`openapi-lwt-cohttp`): nothing. Measured over plain
   HTTP; its TLS (conduit-lwt-unix's choice of library) was not.
-- Eio: nothing from openapi-eio; but over TLS, the `tls` library's `tls.tracing`
-  source hex-dumps every record at `Debug`, the decrypted application
-  data included (`application-data-out`, `application-data-in`): the
-  `Authorization: Bearer` header, request and response bodies, and the
-  session's traffic secrets. Measured live: the access token
-  and a response's body found in its hexdumps of one request.
 
 With `Logs` at `Debug` (`Logs.set_level (Some Debug)` sets every source),
-keep `tls.tracing` (Eio) at `Info` or above (`Logs.Src.set_level`) wherever the messages go; the Cloud
+keep `tls.tracing` at `Info` or above (`Logs.Src.set_level`) wherever the messages go; the Cloud
 Logging reporter leaves the HTTP stacks' details out by default
 ([Cloud Logging](services/logging.md)).
 

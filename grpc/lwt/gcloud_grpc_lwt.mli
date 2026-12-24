@@ -5,8 +5,8 @@
     {!Call.recv}, {!Call.send}, {!Call.status}, a typed call's...) cancels
     its call ([CANCELLED], RST_STREAM CANCEL); {!Call.cancel} does it
     explicitly. Credentials are [Gcloud_lwt]'s: token requests go through
-    {!Gcloud_lwt.http}, so link one of its backends (e.g.
-    [openapi-lwt-curl]) to use application default credentials.
+    {!Gcloud_lwt.http}, with openapi-lwt's backend: httpc's unless the
+    program links another one (e.g. [openapi-lwt-curl]).
 
     {[
       let main () =

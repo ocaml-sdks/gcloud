@@ -49,10 +49,11 @@ methods you call in your project ([Generating the APIs you
 use](doc/generating.md)): a methods file, the pruned Discovery document
 `gcloud-gen --fetch API VERSION --methods FILE` writes, and a dune rule.
 The opam files pin the `openapi-*` packages and `protojson-jsont` to the
-commits this repository is tested with, `navette-kit` (which
-`openapi-runtime` depends on, from
-[navette](https://github.com/ocaml-sdks/navette)) as version 0.1 at a
-commit, for the gRPC packages `h2` and
+commits this repository is tested with, the packages of
+[navette](https://github.com/ocaml-sdks/navette) (`navette-kit`, which
+`openapi-runtime` depends on, and httpc with its drivers, with which the
+runners send their requests) as version 0.1 at a commit, for the gRPC
+packages `h2` and
 `hpack` to a fork, and for `gcloud-bigquery-storage` `avro-simple` to a
 fork. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, `gcloud-gen`,
@@ -76,7 +77,9 @@ gcloud auth application-default set-quota-project PROJECT
 ## A first call
 
 The buckets of the credentials' project, with Lwt (`dune`: `(libraries
-gcloud-lwt openapi-lwt-curl gcloud-api-storage.v1 lwt.unix)`):
+gcloud-lwt openapi-lwt-curl gcloud-api-storage.v1 lwt.unix)`;
+`openapi-lwt-curl` makes libcurl send the requests, and without a
+backend of its own a program gets openapi-lwt's default, httpc):
 
 <!-- example: readme.ml lwt -->
 ```ocaml
@@ -177,9 +180,9 @@ builds it locally).
 | Package | Contents |
 |---|---|
 | `gcloud` | `Gcloud_runtime` (what generated code calls), `Gcloud_auth` (credentials), `Gcloud_oauth` (Google's endpoints and checks for `openapi-oauth2`'s consent flow, in `gcloud.oauth`), `Gcloud_media` (uploads and downloads) |
-| `gcloud-lwt` | `Gcloud_lwt`: the runner with Lwt; link a backend: `openapi-lwt-curl`, `openapi-lwt-cohttp` (native), `openapi-lwt-js` (fetch) |
-| `gcloud-eio` | `Gcloud_eio`: with Eio (cohttp-eio, tls-eio) |
-| `gcloud-async` | `Gcloud_async`: the runner with Async; link its backend: `openapi-async-curl` (libcurl) |
+| `gcloud-lwt` | `Gcloud_lwt`: the runner with Lwt; its backend is httpc unless the program links another: `openapi-lwt-curl`, `openapi-lwt-cohttp` (native), `openapi-lwt-js` (fetch) |
+| `gcloud-eio` | `Gcloud_eio`: with Eio (httpc) |
+| `gcloud-async` | `Gcloud_async`: the runner with Async; its backend is httpc unless the program links `openapi-async-curl` (libcurl) |
 | `gcloud-auth-service-account` | RS256 signing for service-account keys, by `openapi-jwt` (mirage-crypto, x509) |
 | `gcloud-auth-consent` | The credentials of a user's consent for a program with its own OAuth client (Gmail, Drive, Sheets): the 0600 `authorized_user` file, the browser for Google's authorization page (native; the listener is `openapi-oauth2-loopback`'s) |
 | `gcloud-api-<api>` | `gcloud-api-<api>.<version>` (`Gcloud_<api>_<version>`), the APIs the service layers use, one package each: `bigquery` (v2), `datastore` (v1), `firestore` (v1), `iamcredentials` (v1), `logging` (v2), `pubsub` (v1), `secretmanager` (v1), `storage` (v1) |

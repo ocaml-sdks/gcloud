@@ -51,7 +51,7 @@ an instance per runner: `Gcloud_pubsub_lwt` (`gcloud-services-lwt.pubsub`),
 
 ## Examples
 
-Lwt (link a backend, e.g. `openapi-lwt-curl`):
+Lwt (httpc, or a backend that the program links, e.g. `openapi-lwt-curl`):
 
 <!-- example: pubsub.ml lwt -->
 ```ocaml

@@ -1,8 +1,9 @@
 {0 gcloud-async}
 
 Sends the operations of Google's generated APIs with Async:
-{!Gcloud_async}, openapi-async's runner (libcurl in Async's thread pool)
-with Google's credentials, errors and retries. This prints the Pub/Sub
+{!Gcloud_async}, openapi-async's runner (httpc, from ocaml-sdks/navette,
+or libcurl in Async's thread pool when the program links
+[openapi-async-curl]) with Google's credentials, errors and retries. This prints the Pub/Sub
 topics of the credentials' project, with the packaged Pub/Sub API
 ([gcloud-api-pubsub.v1]):
 

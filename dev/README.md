@@ -36,7 +36,9 @@ Either pin them in the switch:
 
 ```sh
 opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)
-opam pin add -n navette-kit.0.1 git+https://github.com/ocaml-sdks/navette.git#$(cat vendor/NAVETTE_VERSION)
+for p in navette-kit navette-wire httpc httpd navette-lwt navette-eio navette-async; do
+  opam pin add -n $p.0.1 git+https://github.com/ocaml-sdks/navette.git#$(cat vendor/NAVETTE_VERSION)
+done
 opam pin add -n git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)
 opam install --deps-only --with-test ./*.opam
 ```
@@ -55,18 +57,27 @@ git -C ../protojson-jsont checkout --detach $(cat vendor/PROTOJSON_JSONT_VERSION
 ln -s ../../protojson-jsont vendor/protojson-jsont
 ```
 
-### navette-kit, for openapi-runtime
+### navette, for openapi-runtime and the runners
 
-`openapi-runtime` depends on `navette-kit` (`navette-kit (>= 0.1)`), from
+`openapi-runtime` depends on `navette-kit`, and the runners on httpc and
+its drivers, which send their requests: `openapi-lwt` and `openapi-async`
+on `httpc`, `navette-kit` and `navette-lwt` or `navette-async` (httpc is
+their default backend), `openapi-eio` on `openapi-navette`, `httpc` and
+`navette-eio`. They come from
 [ocaml-sdks/navette](https://github.com/ocaml-sdks/navette), which is not
-on opam either: `gcloud`'s opam file pins it as version 0.1 at the commit
-of `vendor/NAVETTE_VERSION` (written by `dev/openapi-gen-pin.sh` with the
-others; a pin without a version would not satisfy the bound), and CI pins
-it likewise. `dev/navette-pin.sh [REV]` moves it. Pin it in the switch
-(above), or put a checkout at that commit at `vendor/navette`
-(git-ignored). That repository holds httpc, its drivers and other
-packages too: dune builds only what is used of a vendored directory,
-here `navette-kit`, so their dependencies need not be installed.
+on opam either. Its packages are pinned as version 0.1 (the version
+openapi-gen's packages ask for; a pin without a version would not
+satisfy the bounds) at the commit of `vendor/NAVETTE_VERSION`: by the
+opam files (written by `dev/openapi-gen-pin.sh` with the others), where
+`gcloud` names `navette-kit` and each runner's package the others its
+runner needs (`navette-wire`, `httpc`, `httpd` and the driver), so that
+the packages of this repository pinned together pin all seven; and by
+CI likewise. `dev/navette-pin.sh [REV]` moves the commit. Pin them in
+the switch (above), or put a checkout at that commit at `vendor/navette`
+(git-ignored). dune builds only what is used of a vendored directory:
+`navette-kit`, `navette-wire`, `httpc`, and the drivers of the runners
+built, whose dependencies (`tls`, `ca-certs`, `camlzip`,
+`mirage-crypto-rng`...) are then needed.
 
 ### h2, for gRPC
 
@@ -217,8 +228,11 @@ vendor/AVRO_SIMPLE_VERSION)`), or put a checkout at that commit at
 
 `dune build` builds the checks too: they need `openapi-lwt-curl`,
 `openapi-lwt-cohttp`, `openapi-lwt-js` (js_of_ocaml), `async`,
-`openapi-async-curl` (the Async programs' backend) and `logs` (CI's
-`native` job installs them).
+`openapi-async-curl` (the backend the Async programs link) and `logs`
+(CI's `native` job installs them). Their Lwt programs link libcurl's
+backend, but `live_lwt_httpc.exe` in `checks/services/storage` and
+`checks/services/secretmanager`, which links none and so gets
+openapi-lwt's default, httpc's; Eio's send their requests with httpc.
 
 ```sh
 dune build
@@ -233,6 +247,7 @@ GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_lwt.exe     # a bucket
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_eio.exe
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_lwt.exe  # and the other layers
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_async.exe # each layer, Async too
+GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_lwt_httpc.exe # Lwt with httpc (also secretmanager/)
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/vertexai/live_lwt.exe # model calls, ~12 requests
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/live_lwt.exe   # gRPC: a topic and a subscription; live_eio.exe, live_async.exe
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/subscriber/live_lwt.exe  # the streaming subscriber: 9 topics and subscriptions, ~2 min

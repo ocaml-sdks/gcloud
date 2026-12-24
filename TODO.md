@@ -31,34 +31,23 @@ Of less weight, saving duplication or maintenance only:
 Also discussed there: a word list or an `x-ocaml-name` extension for
 names.
 
-Of more weight than all of these, and a project rather than a
-proposal: moving onto openapi-navette. openapi-gen has a runner over
-httpc (`ocaml-sdks/navette`), `Openapi_navette.Make_driver`, written
-once for httpc's Eio, Lwt and Async drivers: connections kept and
-shared over HTTP/1.1 or HTTP/2, a request httpc did not send sent again
-whatever its method, compressed responses decoded. gcloud's runners
-are over openapi-lwt, openapi-eio and openapi-async (curl, cohttp or
-fetch). The move would take:
+Of more weight than all of these: what remains of the move onto httpc
+(`ocaml-sdks/navette`). gcloud's runners are over openapi-lwt,
+openapi-eio and openapi-async; openapi-eio is openapi-navette's runner
+over httpc's Eio driver, and httpc is the default backend of openapi-lwt
+and openapi-async (curl, cohttp and `fetch` linked instead). Left:
 
-- `Gcloud_lwt`, `Gcloud_eio` and `Gcloud_async` over
-  `Make_driver (Httpc_lwt)` and the others (or one runner written once
-  over httpc's client signature, as openapi-navette is), keeping the
-  client's Google parts (credentials, endpoints, universe, the plain
-  `http` check, the API key) and the pieces of `Gcloud_runtime.RUNNER`
-  (`with_response_body` over its `download`, the media's `exchange`);
-  the token client of `Gcloud_auth` on the same driver;
-- `httpc` and its drivers' packages (`navette-lwt`, `navette-eio`,
-  `navette-async`, their `-ssl` variants) pinned as navette-kit is, until
-  they are on opam, and a choice of TLS (ocaml-tls or OpenSSL);
-- whether the curl, cohttp and `fetch` backends stay (`fetch` for
-  js_of_ocaml has no httpc driver);
-- the tests and checks on each driver (`test/io`, `test/media`, the
-  live checks), and the logs check (what httpc's sources print at
-  `Debug`);
+- whether the curl and cohttp backends stay as what gcloud's tests,
+  checks and examples link (`fetch` for js_of_ocaml has no httpc
+  driver), and the tests and live checks on httpc with each runner
+  (Lwt's and Async's default is run by the `*_httpc` trace tests only);
 - for the one-attempt callers (media, Vertex AI), a way to tell a
   request httpc did not send: openapi-gen's runners retry it
   (`Retry.not_sent`), but the error that reaches
   `Gcloud_runtime.failure_verdict` is a `Transport` error either way;
+- with Eio, `on_response` for a redirect's response, which
+  openapi-navette's runner does not report (openapi-lwt's and
+  openapi-async's do);
 - later, `gcloud-grpc`'s transport on httpc's HTTP/2 instead of the
   fork of `h2`: the transport code here is shaped to move there (no I/O
   in the core, a small runner signature, nothing specific to Google in

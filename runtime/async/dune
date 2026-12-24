@@ -1,4 +1,5 @@
-; Async: Openapi_async's runner (libcurl), and Gcloud_auth over Async.
+; Async: Openapi_async's runner (httpc unless the program links
+; openapi-async-curl), and Gcloud_auth over Async.
 
 (library
  (name gcloud_async)

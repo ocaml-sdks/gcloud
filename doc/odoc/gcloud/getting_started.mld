@@ -12,7 +12,7 @@ opam install gcloud-lwt openapi-lwt-curl gcloud-api-storage   # for example
 Pick what you need:
 
 {ul
-{- a runner: [gcloud-lwt] (with a backend: [openapi-lwt-curl] or [openapi-lwt-cohttp] natively, [openapi-lwt-js] under js_of_ocaml and wasm_of_ocaml: see {{!page-javascript} JavaScript} for its pin), [gcloud-eio] or [gcloud-async];}
+{- a runner: [gcloud-lwt] (its backend is httpc unless the program links another: [openapi-lwt-curl] or [openapi-lwt-cohttp] natively, [openapi-lwt-js] under js_of_ocaml and wasm_of_ocaml: see {{!page-javascript} JavaScript} for its pin), [gcloud-eio] (httpc) or [gcloud-async] (httpc unless the program links [openapi-async-curl]);}
 {- the APIs: any API, generated in your project by [gcloud-gen], the methods you call (a methods file, the Discovery document pruned to them, a dune rule: {{:#another-api} Another API} below, and {{!page-generating} Generating the APIs you use}); the eight the service layers use are also packages, one each: [gcloud-api-storage] (library [gcloud-api-storage.v1], module [Gcloud_storage_v1]), [gcloud-api-pubsub], [gcloud-api-bigquery], [gcloud-api-secretmanager], [gcloud-api-iamcredentials], [gcloud-api-logging], [gcloud-api-firestore], [gcloud-api-datastore];}
 {- the service layers, if they cover what you do: [gcloud-services-lwt] ([-eio], [-async]), for Cloud Storage, Pub/Sub, Secret Manager, BigQuery, Cloud Logging, Firestore and Datastore ({{!page-services} Service layers});}
 {- [gcloud-auth-service-account] if you use service-account key files;}
@@ -68,8 +68,10 @@ Operations ([Gcloud_storage_v1.Buckets.list ~project ()]) are values: they descr
 {@ocaml[
 let () =
   Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun sw ->
   let conn =
-    Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+    Gcloud_eio.make ~sw ~net:(Eio.Stdenv.net env)
+      ~clock:(Eio.Stdenv.clock env) ()
   in
   let client = Gcloud_eio.Client.default conn in
   let project = Option.get (Gcloud_eio.Client.project client) in
@@ -79,7 +81,7 @@ let () =
     (Gcloud_eio.items client (Gcloud_storage_v1.Buckets.list ~project ()))
 ]}
 
-and with Async ([gcloud-async], whose program links openapi-async's backend, [openapi-async-curl], as the Lwt one links [openapi-lwt-curl]), here Pub/Sub topics:
+and with Async ([gcloud-async], here with libcurl's backend, [openapi-async-curl], as the Lwt one links [openapi-lwt-curl]; without it, httpc sends the requests), here Pub/Sub topics:
 
 <!-- example: getting_started.ml async -->
 

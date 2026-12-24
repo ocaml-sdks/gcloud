@@ -52,7 +52,8 @@ for the most used services add.
    [openapi-oauth2]), {!Gcloud_media}.}
 {- The runners:
    {{:https://ocaml-sdks.github.io/gcloud/gcloud-lwt/index.html}gcloud-lwt}
-   (natively with a backend, and under js_of_ocaml and wasm_of_ocaml),
+   (natively, with httpc or another backend, and under js_of_ocaml and
+   wasm_of_ocaml),
    {{:https://ocaml-sdks.github.io/gcloud/gcloud-eio/index.html}gcloud-eio},
    {{:https://ocaml-sdks.github.io/gcloud/gcloud-async/index.html}gcloud-async}.}
 {- Credentials that need more dependencies:

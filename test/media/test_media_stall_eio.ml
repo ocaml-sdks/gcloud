@@ -2,15 +2,21 @@
    client's timeout, because the server stalls or because the reader
    pauses: httpc aborts the body, its next read raises the timeout, and
    Gcloud_media resumes the download from the bytes it has (a ranged
-   request). The data must come whole, never cut short. *)
+   request). The data must come whole, never cut short.
+
+   On a loaded machine, a request may time out before its answer and be
+   sent again: so every download from the start stalls (a resumed one
+   does not), and the reader pauses until the fake sees a connection
+   dropped after the pause began. The stall and the pause last until
+   httpc drops the connection, however long that takes, not for a fixed
+   time. *)
 
 (* Larger than what the sockets hold, so that a reader's pause stops the
    transfer. *)
 let data = String.init (16 * 1024 * 1024) (fun i -> Char.chr (97 + (i mod 26)))
 
-(* Retries enough to outlast the pause: the fake serves one connection at
-   a time, and the requests resuming the download time out until the
-   stalled one is over (the server) or the reader reads again. *)
+(* Retries, should a request resuming the download time out on a loaded
+   machine: the fake serves one connection at a time. *)
 let retry =
   {
     Openapi_runner.Retry.default with
@@ -33,7 +39,6 @@ let () =
     Fake_gcs.clear server;
     match f () with
     | s ->
-        (* How many requests timed out before the pause ended varies. *)
         Printf.printf "%s: %s, resumed: %b\n" what
           (if s = data then "the data whole" else "other data")
           (ranged () > 0)
@@ -48,13 +53,28 @@ let () =
       let clock = Eio.Stdenv.clock env in
       let conn = Gcloud_eio.make ~sw ~net:(Eio.Stdenv.net env) ~clock () in
       let client =
-        Gcloud_eio.Client.make ~base_url:(Fake_gcs.base_url server) ~timeout:0.3
+        Gcloud_eio.Client.make ~base_url:(Fake_gcs.base_url server) ~timeout:1.
           ~retry Gcloud_runtime.Anonymous conn
       in
-      show "the body stalled for 1 s after 1 MiB, a timeout of 0.3 s" (fun () ->
-          Fake_gcs.inject server (Fake_gcs.Stall (1024 * 1024, 1.));
-          snd (Gcloud_eio.Media.download_string client d));
-      show "the reader pausing 1 s after 1 MiB, a timeout of 0.3 s" (fun () ->
+      (* Until the fake sees a connection dropped after now (at most
+         30 s). *)
+      let wait_dropped () =
+        let before = Fake_gcs.dropped server in
+        let rec go n =
+          if Fake_gcs.dropped server = before then
+            if n = 0 then failwith "the connection was not dropped"
+            else (
+              Eio.Time.sleep clock 0.01;
+              go (n - 1))
+        in
+        go 3000
+      in
+      show "the body stalled after 1 MiB, a timeout of 1 s" (fun () ->
+          Fake_gcs.stall server (Some (1024 * 1024));
+          Fun.protect
+            ~finally:(fun () -> Fake_gcs.stall server None)
+            (fun () -> snd (Gcloud_eio.Media.download_string client d)));
+      show "the reader pausing after 1 MiB, a timeout of 1 s" (fun () ->
           Gcloud_eio.Media.download client d (fun _ src ->
               let b = Buffer.create (String.length data) in
               let buf = Cstruct.create 65536 in
@@ -65,7 +85,7 @@ let () =
                     Buffer.add_string b (Cstruct.to_string ~len:n buf);
                     if (not !paused) && Buffer.length b >= 1024 * 1024 then (
                       paused := true;
-                      Eio.Time.sleep clock 1.);
+                      wait_dropped ());
                     loop ()
                 | exception End_of_file -> Buffer.contents b
               in

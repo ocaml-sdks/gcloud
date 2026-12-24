@@ -18,7 +18,6 @@ type fault =
   | Gzip_as_stored of { good_hash : bool }
   | Short_206 of int
   | Api_fail of int
-  | Stall of int * float
 
 type obj = {
   data : string;
@@ -65,9 +64,9 @@ type action =
   | Partial of int * (string * string) list * string * int
       (** The head (with the whole body's length, or chunked) and [n]
           bytes; chunked, without the terminating chunk. *)
-  | Stalled of int * (string * string) list * string * int * float
-      (** As [Respond] (not chunked), with a pause of so many seconds
-          after [n] bytes of the body. *)
+  | Stalled of int * (string * string) list * string * int
+      (** As [Respond] (not chunked), pausing after [n] bytes of the body
+          until the client drops the connection. *)
 
 type t = {
   socket : Unix.file_descr;
@@ -79,7 +78,9 @@ type t = {
   sessions : (string, session) Hashtbl.t;
   mutable faults : fault list;
   mutable no_308 : bool;
+  mutable stall : int option;
   mutable log : request list;
+  mutable dropped : int;
   mutable next_id : int;
   mutable next_generation : int;
   stopping : bool Atomic.t;
@@ -190,6 +191,8 @@ let head status headers length =
   Buffer.add_string b "Connection: close\r\n\r\n";
   Buffer.contents b
 
+exception Dropped
+
 let send fd = function
   | Close -> ()
   | Respond (status, headers, body) ->
@@ -212,15 +215,16 @@ let send fd = function
           head status headers (Some (String.length body)) ^ String.sub body 0 n
       in
       write_all fd s 0 (String.length s)
-  | Stalled (status, headers, body, n, pause) -> (
+  | Stalled (status, headers, body, n) ->
       let s =
         head status headers (Some (String.length body)) ^ String.sub body 0 n
       in
       write_all fd s 0 (String.length s);
-      Unix.sleepf pause;
-      (* The client may have given up meanwhile. *)
-      try write_all fd body n (String.length body - n)
-      with Unix.Unix_error _ -> ())
+      (* The client sends nothing more on the connection: it becomes
+         readable when the client closes it (end of file, or a reset). *)
+      if Unix.select [ fd ] [] [] 30. = ([], [], []) then
+        write_all fd body n (String.length body - n)
+      else raise Dropped
 
 (* Targets *)
 
@@ -611,8 +615,7 @@ let download t req ~bucket ~name ~query =
           in
           let fault =
             take_fault t (function
-              | Truncate _ | Truncate_and_replace _ | Corrupt | Short_206 _
-              | Stall _ ->
+              | Truncate _ | Truncate_and_replace _ | Corrupt | Short_206 _ ->
                   true
               | _ -> false)
           in
@@ -634,10 +637,11 @@ let download t req ~bucket ~name ~query =
                      ~metadata:o.metadata
                      (String.map (fun _ -> 'z') o.data));
                 Partial (status, headers, body, min n (String.length body))
-            | Some (Stall (n, pause)) ->
-                Stalled
-                  (status, headers, body, min n (String.length body), pause)
-            | _ -> Respond (status, headers, body)
+            | _ -> (
+                match t.stall with
+                | Some n when not (List.mem_assoc "range" req.headers) ->
+                    Stalled (status, headers, body, min n (String.length body))
+                | _ -> Respond (status, headers, body))
           in
           match encoding with
           | Some Gzip_stored ->
@@ -1291,14 +1295,16 @@ let base_url t = Printf.sprintf "http://127.0.0.1:%d" t.port
 let serve t fd =
   match read_request fd with
   | None -> ()
-  | Some r ->
+  | Some r -> (
       let action =
         locked t (fun () ->
             t.log <- r :: t.log;
             try handle t (base_url t) r
             with e -> error 500 (Printexc.to_string e))
       in
-      send fd action
+      try send fd action
+      with Unix.Unix_error _ | Dropped ->
+        locked t (fun () -> t.dropped <- t.dropped + 1))
 
 let start () =
   (* A client may close its connection before the answer is written (a
@@ -1323,7 +1329,9 @@ let start () =
       sessions = Hashtbl.create 16;
       faults = [];
       no_308 = true;
+      stall = None;
       log = [];
+      dropped = 0;
       next_id = 0;
       next_generation = 1000;
       stopping = Atomic.make false;
@@ -1355,6 +1363,7 @@ let stop t =
 
 let inject t f = locked t (fun () -> t.faults <- t.faults @ [ f ])
 let faults t = locked t (fun () -> t.faults)
+let stall t n = locked t (fun () -> t.stall <- n)
 let honour_no_308 t b = locked t (fun () -> t.no_308 <- b)
 
 let expire t status =
@@ -1364,7 +1373,12 @@ let expire t status =
         t.sessions)
 
 let requests t = locked t (fun () -> List.rev t.log)
-let clear t = locked t (fun () -> t.log <- [])
+let dropped t = locked t (fun () -> t.dropped)
+
+let clear t =
+  locked t (fun () ->
+      t.log <- [];
+      t.dropped <- 0)
 
 let put_object t ~bucket ~name ?(content_type = "application/octet-stream") data
     =

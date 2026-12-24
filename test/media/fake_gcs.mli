@@ -50,14 +50,17 @@ type fault =
   | Api_fail of int
       (** A request of the JSON API (metadata, not media): answer this
           status, do nothing. *)
-  | Stall of int * float
-      (** A download: send [n] bytes of the body, wait so many seconds,
-          then send the rest (if the client is still there). *)
 
 val inject : t -> fault -> unit
 
 val faults : t -> fault list
 (** Those not used yet. *)
+
+val stall : t -> int option -> unit
+(** [stall t (Some n)]: every download without a [Range] header (from the
+    start) sends [n] bytes of the body, then nothing until the client
+    drops the connection (the rest after 30 s, if it is still there).
+    [None] (the default): no stall. *)
 
 val honour_no_308 : t -> bool -> unit
 (** Whether [X-GUploader-No-308: yes] turns 308s into 200 with
@@ -75,6 +78,10 @@ type request = {
 
 val requests : t -> request list
 (** Received since the last {!clear}, in order. *)
+
+val dropped : t -> int
+(** How many connections the client dropped while an answer was being
+    sent, since the last {!clear}. *)
 
 val clear : t -> unit
 

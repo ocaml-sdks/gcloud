@@ -1,0 +1,7 @@
+; Gcloud_grpc.Client.S over httpc's HTTP/2 client (navette, vendor/navette),
+; next to the client over the fork of h2. Private, in no package: for its
+; tests (test/grpc/navette) and the checks over it (checks/grpc/navette).
+
+(library
+ (name gcloud_grpc_navette)
+ (libraries gcloud-grpc gcloud.runtime httpc bigstringaf))

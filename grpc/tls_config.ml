@@ -1,6 +1,7 @@
 type t = { authenticator : X509.Authenticator.t }
 
 let of_authenticator authenticator = { authenticator }
+let authenticator t = t.authenticator
 
 let system_anchors =
   lazy

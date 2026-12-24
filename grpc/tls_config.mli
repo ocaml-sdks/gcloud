@@ -12,6 +12,9 @@ val of_authenticator : X509.Authenticator.t -> t
 (** Other trust anchors (a test CA: [X509.Authenticator.chain_of_trust]),
     or another check of the server's certificate. *)
 
+val authenticator : t -> X509.Authenticator.t
+(** What checks the server's certificate. *)
+
 val client : t -> host:string -> (Tls.Config.client, string) result
 (** The configuration of a connection to [host] (a domain name, not an IP
     address): its name for SNI and for the check of the certificate, ALPN

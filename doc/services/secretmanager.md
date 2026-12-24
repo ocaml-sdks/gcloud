@@ -30,6 +30,11 @@ runner: `Gcloud_secretmanager_lwt`, `Gcloud_secretmanager_eio`,
   layer's too.
 - **Errors**: `is_not_found`, `is_already_exists`, `is_failed_precondition`
   (a disabled or destroyed version, a stale etag).
+- **Logs**: `access`, `get` and `get_opt` read a version with the
+  generated `access` (global or regional), a secret operation: its
+  bodies, the payload's, are in no log event, whatever the logger
+  (`GCLOUD_LOG=trace` prints the others'). `add_version`'s request,
+  which carries the payload, is not one: `GCLOUD_LOG=trace` prints it.
 
 ## Examples
 

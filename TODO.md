@@ -130,14 +130,6 @@ No release is planned yet.
   first deadline is confirmed with exactly-once delivery (as Google's
   clients do); `protocol_version`; flow-control limits changed while
   running.
-- API calls whose answers are credentials or secrets as secret
-  operations (`Openapi_runtime.op.secret`), so that `GCLOUD_LOG=trace`
-  prints no body of theirs: Secret Manager's `access` (the payload), IAM
-  Credentials' `generateAccessToken`, `generateIdToken`, `signBlob` and
-  `signJwt` (Storage's signed URLs sign through it). The service layers
-  can mark the operations they build; for the generated ones, an
-  annotation in `gen/annotations` that the generator turns into
-  `~secret:true`, which openapi-gen's generator would need to support.
 
 ## Not verified
 

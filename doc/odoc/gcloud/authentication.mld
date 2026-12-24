@@ -320,7 +320,13 @@ User credentials, federation and the metadata server with [~subject] are refused
 
 {1 Tokens in logs}
 
-gcloud's own request log ([GCLOUD_LOG], a client's [~log]) has methods, URLs (secret query parameters redacted: [Gcloud_runtime.log_redact]), statuses and errors, never headers. Its events carry the bodies too, which [GCLOUD_LOG=debug] and [info] do not print. [GCLOUD_LOG=trace] prints the bodies of API requests and responses, which may hold secrets (Secret Manager's payloads, the tokens and signatures that IAM Credentials generates): it is for debugging, never for logs that are kept. The requests of the token clients (the runners' [http]: the metadata server, OAuth 2.0 and STS token endpoints, IAM Credentials as a credentials source) are secret operations ([Openapi_runtime.op.secret]): their events carry no body, whatever the logger, [GCLOUD_LOG=trace] or a [~log] of one's own that reads bodies ([Openapi_runner.Log.body]), since their bodies are the secrets themselves: client secrets, signed assertions, refresh and access tokens. What reaches [Logs] depends on the runner's HTTP stack (measured with a reporter recording every message at [Debug]):
+gcloud's own request log ([GCLOUD_LOG], a client's [~log]) has methods, URLs (secret query parameters redacted: [Gcloud_runtime.log_redact]), statuses and errors, never headers. Its events carry the bodies too, which [GCLOUD_LOG=debug] and [info] do not print. Secret operations ([Openapi_runtime.op.secret]) are the exception: their events carry no body, neither the request's nor the response's, whatever the logger, [GCLOUD_LOG=trace] or a [~log] of one's own that reads bodies ([Openapi_runner.Log.body]). They are:
+
+{ul
+{- every request of the token clients (the runners' [http]: the metadata server, OAuth 2.0 and STS token endpoints, IAM Credentials as a credentials source, impersonation included), whose bodies are client secrets, signed assertions, refresh and access tokens;}
+{- the generated operations whose bodies hold secrets: Secret Manager's [access] of a secret version ([Projects.Secrets.Versions.access] and [Projects.Locations.Secrets.Versions.access], and so the layer's [access], [get] and [get_opt]), and IAM Credentials' [generateAccessToken], [generateIdToken], [signBlob] (and so Storage's [iam_signer]) and [signJwt].}}
+
+[GCLOUD_LOG=trace] prints the bodies of the other API requests and responses, some of which hold secrets: Secret Manager's [addVersion] request carries the payload, and Storage's [hmacKeys.create] answers the key's secret. It is for debugging, never for logs that are kept. What reaches [Logs] depends on the runner's HTTP stack (measured with a reporter recording every message at [Debug]):
 
 {ul
 {- Lwt with curl ([openapi-lwt-curl]) and Async: nothing.}

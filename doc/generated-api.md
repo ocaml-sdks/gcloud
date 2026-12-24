@@ -546,9 +546,15 @@ let get client ~bucket =
 every request; API keys, upload session URIs and other secrets in URLs are
 redacted (`Gcloud_runtime.log_redact`). `GCLOUD_LOG=trace` adds the
 bodies of API requests and responses, which may hold secrets (Secret
-Manager's payloads, IAM Credentials' generated tokens and signatures):
-for debugging only. The token endpoints' requests carry no body in any
-log event ([Authentication](authentication.md#tokens-in-logs)).
+Manager's `addVersion` request, Storage's `hmacKeys.create` answer):
+for debugging only. The bodies of secret operations are in no log
+event, whatever the logger: the token endpoints' requests, Secret
+Manager's `access` of a secret version (global and regional), IAM
+Credentials' `generateAccessToken`, `generateIdToken`, `signBlob` and
+`signJwt` ([Authentication](authentication.md#tokens-in-logs)). Their
+operations are made with `~secret:true`, and their documentation says
+so ("Secrets"); `gcloud-gen` marks them by their Discovery method ids,
+in every version of their API.
 
 ## API versions
 

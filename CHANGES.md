@@ -162,6 +162,14 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   method with an `apiVersion` is generated whatever its other headers and
   response; the poller of the operation it starts is given the version by
   `gcloud-gen`.
+- Methods whose bodies hold secrets are generated as secret operations
+  (`~secret:true`, their docs' "Secrets"), whose bodies, the request's
+  and the response's, are in no log event of the runners, whatever the
+  logger: Secret Manager's `access` of a secret version (global and
+  regional) and IAM Credentials' `generateAccessToken`,
+  `generateIdToken`, `signBlob` and `signJwt`, in every version of
+  their API. `gcloud-gen` marks them by their Discovery method ids
+  (openapi-gen's `x-openapi-gen-secret`).
 
 ### Running them
 
@@ -335,13 +343,15 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   Lwt.
 - `GCLOUD_LOG=trace` logs each API request with its body and the
   response's (openapi-gen's `trace` level): for debugging only, since
-  they may hold secrets (Secret Manager's payloads, IAM Credentials'
-  generated tokens and signatures). The token clients' requests (the
-  runners' `http`: token endpoints, the metadata server, IAM Credentials
-  as a credentials source) are secret operations (openapi-gen's
-  `Openapi_runtime.op.secret`): their log events carry no body, whatever
-  the logger, so that no client secret, assertion or token reaches a log,
-  through `GCLOUD_LOG=trace` or a `~log` of one's own.
+  some hold secrets (Secret Manager's `addVersion` request, Storage's
+  `hmacKeys.create` answer). Secret operations (openapi-gen's
+  `Openapi_runtime.op.secret`) are logged without their bodies, whatever
+  the logger, `GCLOUD_LOG=trace` or a `~log` of one's own: every request
+  of the token clients (the runners' `http`: token endpoints, the
+  metadata server, IAM Credentials as a credentials source), so that no
+  client secret, assertion or token reaches a log, and the generated
+  operations that read a secret or make a credential (Secret Manager's
+  `access`, IAM Credentials' tokens and signatures; above).
 
 ### Since openapi-gen `48d60e9`
 
@@ -366,6 +376,10 @@ openapi-gen's runners at `1e42113` hold a call's settings in the client
   ```
 
 - `bound` and its record type are gone, as openapi-gen's.
+- `Gcloud_runtime.http_request` (`Openapi_runner.http_request`), the
+  request of a token client's `send`, has a field `secret` (openapi-gen
+  `28e4458`): a request built as a record sets it. The runners' `http`
+  sends every request as a secret operation, whatever the field.
 - `Client.with_ ~headers` are client headers: `Authorization`,
   `x-goog-api-key` and `x-goog-user-project` fail with
   `Invalid_argument`, where a call's `~headers` took them. A request

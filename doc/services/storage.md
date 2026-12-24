@@ -51,7 +51,8 @@ with that runner's streams added.
   service-account key file, with `Gcloud_auth_service_account.signer`) or
   `iam_signer` (IAM Credentials' `signBlob`, for credentials without a
   key: user, impersonated, metadata server; needs
-  `iam.serviceAccounts.signBlob` on the account).
+  `iam.serviceAccounts.signBlob` on the account). `signBlob` is a secret
+  operation: its bodies, the signature's, are in no log event.
 - **Helpers**: `parse_uri "gs://b/o"`, `uri`, `check_bucket_name`,
   `check_object_name`, `public_url`, `encode_path`; `status`,
   `is_not_found`, `is_precondition_failed`, `is_conflict`;

@@ -183,7 +183,14 @@ module Make (R : RUNNER) = struct
     R.run (fun () ->
         let* c = R.Call.start ~timeout:20. ch "/test.Echo/Flood" in
         let* () = R.Call.close_send c in
-        let* () = R.sleep 0.5 in
+        (* Until the queue is full (15 s at most), when the reading stops,
+           however long the flood takes to arrive. *)
+        let rec filled n =
+          if n = 0 || Connection.queued_bytes (R.Call.current c) >= max_queued
+          then R.return ()
+          else R.bind (R.sleep 0.01) (fun () -> filled (n - 1))
+        in
+        let* () = filled 1500 in
         let x = R.Call.current c in
         check "queue bounded"
           (Connection.queued_bytes x <= max_queued + 16384 + 5);

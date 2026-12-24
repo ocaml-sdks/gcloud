@@ -252,6 +252,10 @@ module type S = sig
     (** Ends the call ([CANCELLED], RST_STREAM CANCEL), unless it has
         ended. *)
 
+    val final : t -> Status.t option
+    (** The call's status as soon as it is known, before the messages
+        received are all taken; [None] while the call goes on. *)
+
     val current : t -> Connection.call
     (** The attempt in progress (for its counters). *)
 

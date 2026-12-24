@@ -629,13 +629,7 @@ struct
         ~modify_deadline_seconds:(List.map snd mods)
         ?stream_ack_deadline_seconds:r.stream_deadline ()
 
-    let call_ended call =
-      match
-        Gcloud_grpc.Connection.final (C.Call.current (C.Stream.call call))
-      with
-      | Some _ -> true
-      | None -> false
-      | exception Invalid_argument _ -> true
+    let call_ended call = Option.is_some (C.Call.final (C.Stream.call call))
 
     (* What a stream was given and may not have processed: sent again by
        unary calls, apart from nacks written (sent again, a nack could

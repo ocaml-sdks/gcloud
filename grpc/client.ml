@@ -116,6 +116,7 @@ module type S = sig
     val response_metadata : t -> Metadata.t io
     val trailing_metadata : t -> Metadata.t option
     val cancel : t -> unit
+    val final : t -> Status.t option
     val current : t -> Connection.call
     val retries : t -> int
   end
@@ -680,6 +681,9 @@ module Make (R : RUNNER) = struct
       | None -> invalid_arg "Gcloud_grpc: call not started"
 
     let retries c = c.retries
+
+    let final c =
+      match c.cur with Some x -> Connection.final x | None -> c.cancelled
 
     let end_call c =
       if not c.ended then (

@@ -1,0 +1,21 @@
+; Gcloud_grpc_navette offline (nav_extra): the client over httpc against
+; the fake server (gcloud-grpc.fake), on a deterministic runner. Vrun here
+; is test/grpc/vrun.ml with cancellable promises and httpc's runner
+; signature. In no package, as the client is not.
+
+(library
+ (name vrun_nav)
+ (wrapped false)
+ (modules vrun)
+ (libraries
+  gcloud-grpc.fake
+  httpc
+  navette-wire
+  navette-wire.httpun
+  bigstringaf
+  ipaddr))
+
+(test
+ (name nav_extra)
+ (modules nav_extra)
+ (libraries vrun_nav gcloud_grpc_navette gcloud-grpc gcloud-grpc.fake))

@@ -3,9 +3,11 @@
 # not released) to REV (a commit, branch or tag; default: the commit in
 # vendor/OPENAPI_GEN_VERSION). Records the commit in vendor/OPENAPI_GEN_VERSION,
 # the one place it is written; writes the pin-depends of the opam files that
-# depend on openapi-* packages, on navette-kit, on protojson-jsont, on h2
-# and hpack or on avro-simple (<package>.opam.template; navette-kit, which
-# openapi-runtime depends on, from ocaml-sdks/navette as version 0.1 at
+# depend on openapi-* packages, on navette's, on protojson-jsont, on h2
+# and hpack or on avro-simple (<package>.opam.template; navette's packages
+# (navette-kit, which openapi-runtime depends on, and navette-wire, httpc,
+# httpd, navette-lwt, navette-eio and navette-async, with which the
+# runners send their requests) from ocaml-sdks/navette as version 0.1 at
 # the commit of vendor/NAVETTE_VERSION, which dev/navette-pin.sh moves;
 # protojson-jsont at the commit of vendor/PROTOJSON_JSONT_VERSION, which
 # dev/protojson-jsont-pin.sh moves; h2 and hpack, the gRPC packages', from
@@ -39,10 +41,11 @@ pkgs=$(sed -n 's/^ (name \(.*\))$/\1/p' dune-project)
 rm -f ./*.opam.template
 dune build $(for p in $pkgs; do printf './%s.opam ' "$p"; done)
 for p in $pkgs; do
-  # The openapi-* packages, navette-kit, protojson-jsont, h2, hpack and
+  # The openapi-* packages, navette's, protojson-jsont, h2, hpack and
   # avro-simple it depends on directly (opam lint wants no others; the
   # packages of this repository pinned together pin them all).
-  deps=$(sed -n -e 's/^  "\(openapi-[a-z0-9-]*\)".*/\1/p' -e 's/^  "\(navette-kit\)".*/\1/p' \
+  deps=$(sed -n -e 's/^  "\(openapi-[a-z0-9-]*\)".*/\1/p' \
+    -e 's/^  "\(navette-[a-z]*\)".*/\1/p' -e 's/^  "\(http[cd]\)".*/\1/p' \
     -e 's/^  "\(protojson-jsont\)".*/\1/p' \
     -e 's/^  "\(h2\)".*/\1/p' -e 's/^  "\(hpack\)".*/\1/p' \
     -e 's/^  "\(avro-simple\)".*/\1/p' "$p.opam")
@@ -51,7 +54,7 @@ for p in $pkgs; do
     echo "pin-depends: ["
     for o in $deps; do
       case $o in
-        navette-kit) echo "  [\"$o.0.1\" \"git+https://github.com/$NAV_REPO.git#$NAV_SHA\"]" ;;
+        navette-*|httpc|httpd) echo "  [\"$o.0.1\" \"git+https://github.com/$NAV_REPO.git#$NAV_SHA\"]" ;;
         protojson-jsont) echo "  [\"$o.dev\" \"git+https://github.com/$PJ_REPO.git#$PJ_SHA\"]" ;;
         h2|hpack) echo "  [\"$o.dev\" \"git+https://github.com/$H2_REPO.git#$H2_SHA\"]" ;;
         avro-simple) echo "  [\"$o.dev\" \"git+https://github.com/$AVRO_REPO.git#$AVRO_SHA\"]" ;;

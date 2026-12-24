@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Run Google API operations with Async"
 description:
-  "openapi-async's runner with Google's credentials, endpoints, pages, operations and media. openapi-async is a dune virtual library: a program links its backend too, openapi-async-curl (libcurl in Async's thread pool)."
+  "openapi-async's runner with Google's credentials, endpoints, pages, operations and media. openapi-async is a dune virtual library, whose default backend sends the requests with httpc (ocaml-sdks/navette); a program may link libcurl's instead, openapi-async-curl (libcurl in Async's thread pool)."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
@@ -17,6 +17,10 @@ depends: [
   "openapi-oauth2"
   "async_kernel" {>= "v0.16"}
   "core" {>= "v0.16"}
+  "navette-wire" {>= "0.1"}
+  "httpc" {>= "0.1"}
+  "httpd" {>= "0.1"}
+  "navette-async" {>= "0.1"}
   "async_unix" {>= "v0.16" & with-test}
   "logs" {with-test}
   "openapi-async-curl" {with-test}
@@ -44,8 +48,12 @@ build: [
 dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
 pin-depends: [
-  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#1e42113c384e8602a3497f315fc58efaac6bf777"]
-  ["openapi-async.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#1e42113c384e8602a3497f315fc58efaac6bf777"]
-  ["openapi-oauth2.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#1e42113c384e8602a3497f315fc58efaac6bf777"]
-  ["openapi-async-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#1e42113c384e8602a3497f315fc58efaac6bf777"]
+  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#c075ac32f40c36c9cdbb995756baacc7b730c804"]
+  ["openapi-async.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#c075ac32f40c36c9cdbb995756baacc7b730c804"]
+  ["openapi-oauth2.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#c075ac32f40c36c9cdbb995756baacc7b730c804"]
+  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a"]
+  ["httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a"]
+  ["httpd.0.1" "git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a"]
+  ["navette-async.0.1" "git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a"]
+  ["openapi-async-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#c075ac32f40c36c9cdbb995756baacc7b730c804"]
 ]

@@ -33,6 +33,18 @@ module Async_example = struct
   (* END async *)
 end
 
+module Http_client = struct
+  (* BEGIN http-client *)
+  (* Plain http to any host, such as an emulator in another container. *)
+  let use_any_host () =
+    Openapi_lwt_navette.set_client
+      (Httpc_lwt.create
+         ~config:
+           { Httpc.Client.default_config with cleartext = Cleartext_anywhere }
+         ())
+  (* END http-client *)
+end
+
 module Errors = struct
   (* BEGIN errors *)
   let exists client ~bucket =

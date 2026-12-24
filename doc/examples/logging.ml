@@ -17,6 +17,7 @@ module Lwt_example = struct
     in
     Logs.set_reporter (Gcloud_logging_logs.reporter (Lg.add w));
     Logs.set_level (Some Logs.Info);
+    Gcloud_runtime.quiet_tls_tracing ();
     Logs.info (fun m -> m "started");
     let* () =
       Lg.write w

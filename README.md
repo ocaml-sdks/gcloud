@@ -41,7 +41,7 @@ not released yet either.
 
 ```sh
 opam pin add -n git+https://github.com/ocaml-sdks/gcloud.git
-opam install gcloud-lwt openapi-lwt-curl gcloud-api-storage
+opam install gcloud-lwt gcloud-api-storage
 ```
 
 For an API that is not packaged, install `gcloud-gen` and generate the
@@ -77,9 +77,8 @@ gcloud auth application-default set-quota-project PROJECT
 ## A first call
 
 The buckets of the credentials' project, with Lwt (`dune`: `(libraries
-gcloud-lwt openapi-lwt-curl gcloud-api-storage.v1 lwt.unix)`;
-`openapi-lwt-curl` makes libcurl send the requests, and without a
-backend of its own a program gets openapi-lwt's default, httpc):
+gcloud-lwt gcloud-api-storage.v1 lwt.unix)`; httpc, openapi-lwt's
+default backend, sends the requests):
 
 <!-- example: readme.ml lwt -->
 ```ocaml
@@ -180,9 +179,9 @@ builds it locally).
 | Package | Contents |
 |---|---|
 | `gcloud` | `Gcloud_runtime` (what generated code calls), `Gcloud_auth` (credentials), `Gcloud_oauth` (Google's endpoints and checks for `openapi-oauth2`'s consent flow, in `gcloud.oauth`), `Gcloud_media` (uploads and downloads) |
-| `gcloud-lwt` | `Gcloud_lwt`: the runner with Lwt; its backend is httpc unless the program links another: `openapi-lwt-curl`, `openapi-lwt-cohttp` (native), `openapi-lwt-js` (fetch) |
+| `gcloud-lwt` | `Gcloud_lwt`: the runner with Lwt; its backend is httpc unless the program links another: `openapi-lwt-cohttp` (native), `openapi-lwt-js` (fetch) |
 | `gcloud-eio` | `Gcloud_eio`: with Eio (httpc) |
-| `gcloud-async` | `Gcloud_async`: the runner with Async; its backend is httpc unless the program links `openapi-async-curl` (libcurl) |
+| `gcloud-async` | `Gcloud_async`: the runner with Async (httpc) |
 | `gcloud-auth-service-account` | RS256 signing for service-account keys, by `openapi-jwt` (mirage-crypto, x509) |
 | `gcloud-auth-consent` | The credentials of a user's consent for a program with its own OAuth client (Gmail, Drive, Sheets): the 0600 `authorized_user` file, the browser for Google's authorization page (native; the listener is `openapi-oauth2-loopback`'s) |
 | `gcloud-api-<api>` | `gcloud-api-<api>.<version>` (`Gcloud_<api>_<version>`), the APIs the service layers use, one package each: `bigquery` (v2), `datastore` (v1), `firestore` (v1), `iamcredentials` (v1), `logging` (v2), `pubsub` (v1), `secretmanager` (v1), `storage` (v1) |

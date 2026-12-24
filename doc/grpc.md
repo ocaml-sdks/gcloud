@@ -31,8 +31,8 @@ BigQuery Storage's Avro rows, to a fork that builds it on OCaml 4.14,
 ## A call
 
 A unary call with Lwt (`dune`: `(libraries gcloud-grpc-lwt
-openapi-lwt-curl gcloud-proto-pubsub lwt.unix)`; the curl backend
-fetches the tokens):
+gcloud-proto-pubsub lwt.unix)`; openapi-lwt's backend, httpc, fetches
+the tokens):
 
 <!-- example: grpc.ml lwt-unary -->
 ```ocaml

@@ -9,16 +9,16 @@ not released either) to the commit this repository is tested with.
 
 ```sh
 opam pin add -n git+https://github.com/ocaml-sdks/gcloud.git
-opam install gcloud-lwt openapi-lwt-curl gcloud-api-storage   # for example
+opam install gcloud-lwt gcloud-api-storage   # for example
 ```
 
 Pick what you need:
 
 - a runner: `gcloud-lwt` (its backend is httpc unless the program links
-  another: `openapi-lwt-curl` or `openapi-lwt-cohttp` natively,
-  `openapi-lwt-js` under js_of_ocaml and wasm_of_ocaml: see
-  [JavaScript](javascript.md) for its pin), `gcloud-eio` (httpc) or
-  `gcloud-async` (httpc unless the program links `openapi-async-curl`);
+  another: `openapi-lwt-cohttp` natively, `openapi-lwt-js` under
+  js_of_ocaml and wasm_of_ocaml: see [JavaScript](javascript.md) for its
+  pin), `gcloud-eio` (httpc) or `gcloud-async` (httpc): [The HTTP
+  client](#the-http-client) below;
 - the APIs: any API, generated in your project by `gcloud-gen`, the
   methods you call (a methods file, the Discovery document pruned to them,
   a dune rule: [Another API](#another-api) below, and [Generating the APIs
@@ -56,7 +56,7 @@ metadata server's service account is used, with nothing to configure.
 ```dune
 (executable
  (name main)
- (libraries gcloud-lwt openapi-lwt-curl gcloud-api-storage.v1 lwt lwt.unix))
+ (libraries gcloud-lwt gcloud-api-storage.v1 lwt lwt.unix))
 ```
 
 `main.ml`, the buckets of the credentials' project:
@@ -107,9 +107,7 @@ let () =
     (Gcloud_eio.items client (Gcloud_storage_v1.Buckets.list ~project ()))
 ```
 
-and with Async (`gcloud-async`, here with libcurl's backend,
-`openapi-async-curl`, as the Lwt one links `openapi-lwt-curl`; without
-it, httpc sends the requests), here Pub/Sub topics:
+and with Async (`gcloud-async`), here Pub/Sub topics:
 
 <!-- example: getting_started.ml async -->
 ```ocaml
@@ -183,6 +181,58 @@ use](generating.md) says more (what the pruned document keeps, costs, a
 whole API); [examples/generate_subset](../examples/generate_subset/) is
 this, complete, and [examples/workspace](../examples/workspace/) does the
 same for Gmail, Sheets and Drive.
+
+## The HTTP client
+
+[httpc](https://github.com/ocaml-sdks/navette) sends the requests: with
+Eio's runner, and as the default backend of Lwt's and Async's. With Lwt
+and Async, one httpc client serves the whole program, made at its first
+request (`Openapi_lwt_navette.client`, `Openapi_async_navette.client`);
+with Eio, `Gcloud_eio.make` makes one (`~authenticator`, `~config`).
+Their settings are httpc's defaults:
+
+- TLS by ocaml-tls, with the system's CA certificates, which `ca-certs`
+  reads when the client is made, with Lwt and Async at the first request
+  (even an `http://` one): on Linux and the BSDs a bundle file
+  (`SSL_CERT_FILE` names another; `SSL_CERT_DIR` is not read), on macOS
+  the keychains, on Windows the `ROOT` store; `OCAML_EXTRA_CA_CERTS`
+  names a file of certificates to trust as well. When they cannot be
+  read, every request fails with a transport error (`Gcloud_eio.make`
+  raises `Failure`). RSA keys under 2048 bits are refused, and so,
+  before TLS 1.3, are key exchanges whose parameters the server chooses.
+- Proxies from the environment, as curl reads it: `http_proxy` for
+  `http` URLs, `https_proxy` or `HTTPS_PROXY` for `https` ones, else
+  `all_proxy` or `ALL_PROXY`; the hosts of `no_proxy` or `NO_PROXY`
+  directly. Uppercase `HTTP_PROXY` is ignored. `http://`, `https://`,
+  `socks5://` and `socks5h://` proxies; the environment is read when the
+  client is made.
+- Plain `http` only to this machine and to link-local addresses (the
+  metadata server, an emulator on `localhost`): an `http://` URL of
+  another host fails, `~allow_http:true` or not.
+- Connections kept and shared, at most 8 per host, HTTP/2 when the
+  server chooses it (Google's do).
+- `run` and the pages ask for compressed responses, which may then hold
+  64 MiB once decompressed; downloads are not compressed.
+- A request that httpc did not send (its connection failed before any
+  byte of it went out, or an HTTP/2 server refused its stream unread) is
+  sent again, whatever its method, as the client's retry policy allows
+  ([Errors and retries](generated-api.md#errors-and-retries)).
+- Each attempt has the client's timeout (`~timeout`), and opening a
+  connection at most 20 s.
+
+A program that wants other settings gives its own client before the
+first request (with Lwt, linking `openapi-lwt.navette`):
+
+<!-- example: getting_started.ml http-client -->
+```ocaml
+(* Plain http to any host, such as an emulator in another container. *)
+let use_any_host () =
+  Openapi_lwt_navette.set_client
+    (Httpc_lwt.create
+       ~config:
+         { Httpc.Client.default_config with cleartext = Cleartext_anywhere }
+       ())
+```
 
 ## Errors
 

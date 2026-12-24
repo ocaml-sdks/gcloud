@@ -136,9 +136,11 @@ answers server-sent events with `alt=sse`, reads it with the runners'
   refused (`Unsupported`).
 - **Emulators**: the Pub/Sub and Datastore emulators were not tried.
 - **`Logs` at `Debug`** over TLS with httpc (Eio's, and Lwt's and
-  Async's default backend: `tls.tracing`): the transport's messages carry
-  access tokens and bodies (Lwt's cohttp backend over TLS: not measured)
-  ([Tokens in logs](authentication.md#tokens-in-logs)).
+  Async's default backend) and the gRPC runners: the `tls` library's
+  source `tls.tracing` carries access tokens, bodies and TLS secrets
+  unless `Gcloud_runtime.quiet_tls_tracing ()` follows `Logs.set_level`
+  (Lwt's cohttp backend over TLS: not measured) ([Tokens in
+  logs](authentication.md#tokens-in-logs)).
 - The APIs beyond those the checks call: generated, compiled and their
   codecs tested on synthetic documents; the APIs with hand-written protos
   are assumed to follow proto3 JSON as the ones checked do. (Compute

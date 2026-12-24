@@ -24,8 +24,6 @@ let main () =
 
 openapi-lwt sends the requests with httpc (ocaml-sdks/navette), its
 default backend, unless the program links another one:
-{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-curl/index.html}openapi-lwt-curl}
-or
 {{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-cohttp/index.html}openapi-lwt-cohttp}
 natively,
 {{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-js/index.html}openapi-lwt-js}

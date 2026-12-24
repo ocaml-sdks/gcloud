@@ -11,7 +11,7 @@ from a pruned Discovery document committed with your code, as one module.
 A whole API can be generated too (see below).
 
 ```sh
-opam install gcloud-gen gcloud-lwt openapi-lwt-curl
+opam install gcloud-gen gcloud-lwt
 ```
 
 `gcloud-gen` is installed with its data (`share/gcloud-gen`): the
@@ -113,7 +113,7 @@ The library is used like a packaged one:
 (executable
  (name main)
  (modules main)
- (libraries compute gcloud-lwt openapi-lwt-curl lwt lwt.unix))
+ (libraries compute gcloud-lwt lwt lwt.unix))
 ```
 
 [examples/generate_subset](../examples/generate_subset/) is this,
@@ -190,7 +190,7 @@ used like a packaged one:
 ```dune
 (executable
  (name main)
- (libraries gcloud_serviceusage_v1 gcloud-lwt openapi-lwt-curl lwt.unix))
+ (libraries gcloud_serviceusage_v1 gcloud-lwt lwt.unix))
 ```
 
 [examples/generate_api](../examples/generate_api/) is this, complete: the

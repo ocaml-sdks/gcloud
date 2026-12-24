@@ -35,12 +35,14 @@ Of more weight than all of these: what remains of the move onto httpc
 (`ocaml-sdks/navette`). gcloud's runners are over openapi-lwt,
 openapi-eio and openapi-async; openapi-eio is openapi-navette's runner
 over httpc's Eio driver, and httpc is the default backend of openapi-lwt
-and openapi-async (curl, cohttp and `fetch` linked instead). Left:
+and openapi-async, which gcloud's tests, checks and examples use (Lwt's
+cohttp backend in three tests, `fetch` under js_of_ocaml, which has no
+httpc driver). Left:
 
-- whether the curl and cohttp backends stay as what gcloud's tests,
-  checks and examples link (`fetch` for js_of_ocaml has no httpc
-  driver), and the tests and live checks on httpc with each runner
-  (Lwt's and Async's default is run by the `*_httpc` trace tests only);
+- plain `http` to a host other than this machine (an emulator in
+  another container): httpc refuses it unless the program gives a
+  client with `Cleartext_anywhere`, whatever `~allow_http` says; a
+  gcloud setting for it, or `~allow_http` passing it on;
 - for the one-attempt callers (media, Vertex AI), a way to tell a
   request httpc did not send: openapi-gen's runners retry it
   (`Retry.not_sent`), but the error that reaches

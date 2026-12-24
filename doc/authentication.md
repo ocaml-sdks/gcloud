@@ -487,29 +487,40 @@ reporter recording every message at `Debug`):
 
 - httpc (Eio's runner, and the default backend of Lwt's and Async's):
   nothing from httpc nor from the runners (measured over plain HTTP); but
-  over TLS, the `tls` library, whose engine httpc drives, hex-dumps every
-  record at `Debug` through its source `tls.tracing`, the decrypted
-  application data included (`application-data-out`,
-  `application-data-in`): request and response bodies (a token
-  endpoint's response holds the access token), and over HTTP/1.1 the
-  `Authorization: Bearer` header as written (over HTTP/2 the header is
-  HPACK-encoded, which hides it from a search, not from a reader), and
-  the session's traffic secrets.
-- Lwt with curl (`openapi-lwt-curl`) and Async with curl
-  (`openapi-async-curl`): nothing.
+  over TLS, the `tls` library, whose engine httpc drives (as do the gRPC
+  runners), hex-dumps every record at `Debug` through its source
+  `tls.tracing`, the decrypted application data included
+  (`application-data-out`, `application-data-in`): request and response
+  bodies (a token endpoint's response holds the access token), and over
+  HTTP/1.1 the `Authorization: Bearer` header as written (over HTTP/2
+  the header is HPACK-encoded, which hides it from a search, not from a
+  reader), and the session's secrets (`master-secret` and the like).
 - Lwt with cohttp (`openapi-lwt-cohttp`): nothing. Measured over plain
   HTTP; its TLS (conduit-lwt-unix's choice of library) was not.
 
-With `Logs` at `Debug` (`Logs.set_level (Some Debug)` sets every source),
-keep `tls.tracing` at `Info` or above (`Logs.Src.set_level`) wherever
-the messages go; the Cloud Logging reporter leaves the HTTP stacks'
-details out by default ([Cloud Logging](services/logging.md)).
+With `Logs` at `Debug`, keep `tls.tracing` quiet wherever the messages
+go: `Gcloud_runtime.quiet_tls_tracing ()` sets it to `Info`. Call it
+after `Logs.set_level`, which sets every source, `tls.tracing` too:
+
+<!-- example: authentication.ml logs-debug -->
+```ocaml
+(* Logs at Debug, but for the TLS records' dump. *)
+let debug_logs () =
+  Logs.set_reporter (Logs.format_reporter ());
+  Logs.set_level (Some Logs.Debug);
+  Gcloud_runtime.quiet_tls_tracing ()
+```
+
+The Cloud Logging reporter leaves the HTTP stacks' details out by
+default ([Cloud Logging](services/logging.md)).
 
 ## Emulators
 
 An emulator takes an anonymous client whose `~base_url` replaces every
 API's host (requests to `localhost` may carry credentials over `http`;
-other hosts need `~allow_http:true`):
+other hosts need `~allow_http:true`, and httpc, which sends plain `http`
+to this machine only, a client of the program's: [The HTTP
+client](getting-started.md#the-http-client)):
 
 <!-- example: authentication.ml emulator -->
 ```ocaml

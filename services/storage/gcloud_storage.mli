@@ -55,8 +55,9 @@ val check_object_name : string -> (unit, string) result
     operations on objects ({!S.Objects}, resumable uploads), {!public_url}
     and signed URLs check names with it and fail with [Invalid_argument]
     before any request: an object named [.] or [..] (invalid for Storage)
-    would otherwise be sent as a dot segment, which curl and fetch resolve,
-    [%2E%2E] too, against the bucket's path ([DELETE /storage/v1/b/B/]). *)
+    would otherwise be sent as a dot segment, which fetch resolves, [%2E%2E]
+    too, against the bucket's path ([DELETE /storage/v1/b/B/]), and so may
+    a server or a proxy. *)
 
 val public_url : ?host:string -> bucket:string -> string -> string
 (** Raises [Invalid_argument] if [bucket] fails {!check_bucket_name} or

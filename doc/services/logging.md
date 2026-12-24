@@ -42,7 +42,9 @@ the monitored resource this program runs as, and a `Logs` reporter
   `Info` and `Debug` messages of the HTTP stacks' sources (TLS,
   certificates, cohttp: `is_transport`), which can carry access tokens and bodies
   ([Tokens in logs](../authentication.md#tokens-in-logs)); `~filter`
-  chooses otherwise. A writer drops, unreported, the entries written from
+  chooses otherwise. Whatever the reporter, `Gcloud_runtime.quiet_tls_tracing ()`
+  after `Logs.set_level` keeps `tls.tracing`, which dumps TLS records at
+  `Debug`, at `Info` (`Logs.set_level` sets every source). A writer drops, unreported, the entries written from
   its own work while it sends a batch (its requests' transport and client
   log messages, an `on_error` that logs) and from `on_error`: a reporter
   over its `add` does not feed on its own requests, whatever the runner
@@ -79,6 +81,7 @@ let main () =
   in
   Logs.set_reporter (Gcloud_logging_logs.reporter (Lg.add w));
   Logs.set_level (Some Logs.Info);
+  Gcloud_runtime.quiet_tls_tracing ();
   Logs.info (fun m -> m "started");
   let* () =
     Lg.write w

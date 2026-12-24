@@ -53,8 +53,8 @@ let check_object_name s =
   else Ok ()
 
 (* Before a name goes into a request: "." and ".." would be resolved as
-   dot segments by curl and fetch, %2E%2E included, and name the bucket or
-   another resource. *)
+   dot segments by fetch, %2E%2E included, or by a server or a proxy, and
+   name the bucket or another resource. *)
 let valid_object ~what name =
   match check_object_name name with
   | Ok () -> ()

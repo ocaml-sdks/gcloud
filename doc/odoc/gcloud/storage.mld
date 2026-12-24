@@ -32,7 +32,7 @@ As Google's client libraries do ([googleapis/conformance-tests], [storage/v1/ret
 
 {1 Examples}
 
-Lwt (httpc, or a backend that the program links, e.g. [openapi-lwt-curl]; [openapi-lwt-js] under js_of_ocaml):
+Lwt (httpc, or a backend that the program links: [openapi-lwt-cohttp], [openapi-lwt-js] under js_of_ocaml):
 
 <!-- example: storage.ml lwt -->
 

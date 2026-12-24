@@ -66,7 +66,7 @@ a functor (`Gcloud_bigquery.Make`), with an instance per runner:
 
 ## Examples
 
-Lwt (httpc, or a backend that the program links, e.g. `openapi-lwt-curl`):
+Lwt (httpc, or a backend that the program links, e.g. `openapi-lwt-cohttp`):
 
 <!-- example: bigquery.ml lwt -->
 ```ocaml

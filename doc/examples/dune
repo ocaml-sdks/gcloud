@@ -13,6 +13,9 @@
   gcloud.auth
   gcloud.media
   gcloud-lwt
+  openapi-lwt.navette
+  navette-lwt.httpc
+  httpc
   gcloud-eio
   gcloud-async
   gcloud-auth-service-account

@@ -7,7 +7,7 @@ let is_full name = String.starts_with ~prefix:"projects/" name
 
 (* Ids come from callers: one with a '/', or a full name with a "." or
    ".." segment, would name another resource once the path is resolved
-   (curl and fetch remove dot segments). *)
+   (fetch removes dot segments, and so may a server or a proxy). *)
 let check_full name =
   if List.exists (fun s -> s = "." || s = "..") (String.split_on_char '/' name)
   then

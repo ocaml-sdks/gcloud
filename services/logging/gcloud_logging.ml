@@ -294,7 +294,7 @@ let encode_id id =
   Buffer.contents b
 
 (* No name climbing out of its place once a path is resolved (delete_log's
-   path): curl and fetch remove dot segments. *)
+   path): fetch removes dot segments, and so may a server or a proxy. *)
 let dot_segment s = s = "." || s = ".."
 
 let log_name ~project id =

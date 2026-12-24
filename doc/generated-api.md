@@ -332,7 +332,11 @@ rate limits (429, and a 403 whose older-form reason is
 whatever the method; transport errors, 408 and 5xx only if the request is
 idempotent by its HTTP method (`GET`, `PUT`, `DELETE`), unless the
 operation is made idempotent (`Gcloud_runtime.with_idempotent true op`); never
-another 403 or a 409. The delay is
+another 403 or a 409. A request that httpc did not send at all (its
+connection failed first, or an HTTP/2 server refused its stream unread)
+is retried whatever its method (but by `with_response_body`, which
+makes one attempt: its callers, media downloads and Vertex AI's
+generations, see a transport error). The delay is
 `Retry-After`, else `RetryInfo`, else exponential backoff with jitter.
 A client's policy, log function and response cache (for `GET`s with an
 `ETag`) are `Gcloud_runtime.Retry`, `Log` and `Cache` (openapi-gen's

@@ -161,6 +161,8 @@ vendor/AVRO_SIMPLE_VERSION)`), or put a checkout at that commit at
   (pages, operations, retries against a fake API), `media/`
   (uploads and downloads against a fake of Cloud Storage, with faults),
   `services/` (the layers against fakes); with Lwt, Eio and Async;
+  `offline_http/` (the httpc client of the Lwt and Async tests: no TLS,
+  no proxy);
   `secret_ops/` (which generated operations are secret, no network).
   `apis/`: the private libraries (no package, not installed; committed,
   `gen/subsets`) of the APIs not packaged that the tests, checks and
@@ -226,13 +228,17 @@ vendor/AVRO_SIMPLE_VERSION)`), or put a checkout at that commit at
 
 ## Building and testing
 
-`dune build` builds the checks too: they need `openapi-lwt-curl`,
-`openapi-lwt-cohttp`, `openapi-lwt-js` (js_of_ocaml), `async`,
-`openapi-async-curl` (the backend the Async programs link) and `logs`
-(CI's `native` job installs them). Their Lwt programs link libcurl's
-backend, but `live_lwt_httpc.exe` in `checks/services/storage` and
-`checks/services/secretmanager`, which links none and so gets
-openapi-lwt's default, httpc's; Eio's send their requests with httpc.
+`dune build` builds the checks too: they need `openapi-lwt-js`
+(js_of_ocaml), `async` and `logs` (CI's `native` job installs them).
+Every native program sends its requests with httpc: Eio's runner, and
+openapi-lwt's and openapi-async's default backend; three Lwt tests link
+`openapi-lwt-cohttp` instead (`test_logs_cohttp`, `test_media_cohttp`,
+`test_loop_cohttp`). The other Lwt and Async offline tests give the
+default backend a client without TLS nor proxy (`test/offline_http`):
+they read neither the machine's CA certificates nor its proxy
+variables. The trace tests (`test/io`, `test/services/secretmanager`)
+keep the client the backend makes, which reads the CA certificates, as
+Eio's tests do when they make their connection context.
 
 ```sh
 dune build
@@ -247,7 +253,6 @@ GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_lwt.exe     # a bucket
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/media/live_eio.exe
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_lwt.exe  # and the other layers
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_async.exe # each layer, Async too
-GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/storage/live_lwt_httpc.exe # Lwt with httpc (also secretmanager/)
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/services/vertexai/live_lwt.exe # model calls, ~12 requests
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/live_lwt.exe   # gRPC: a topic and a subscription; live_eio.exe, live_async.exe
 GCLOUD_CHECK_PROJECT=p ./_build/default/checks/grpc/subscriber/live_lwt.exe  # the streaming subscriber: 9 topics and subscriptions, ~2 min

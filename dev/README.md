@@ -234,11 +234,12 @@ Every native program sends its requests with httpc: Eio's runner, and
 openapi-lwt's and openapi-async's default backend; three Lwt tests link
 `openapi-lwt-cohttp` instead (`test_logs_cohttp`, `test_media_cohttp`,
 `test_loop_cohttp`). The other Lwt and Async offline tests give the
-default backend a client without TLS nor proxy (`test/offline_http`):
-they read neither the machine's CA certificates nor its proxy
-variables. The trace tests (`test/io`, `test/services/secretmanager`)
-keep the client the backend makes, which reads the CA certificates, as
-Eio's tests do when they make their connection context.
+default backend a client without TLS nor proxy, and plain `http` to any
+host as the backend's own (`test/offline_http`): they do not read the
+machine's proxy variables. The trace tests (`test/io`,
+`test/services/secretmanager`) keep the client the backend makes, which
+reads the proxy variables and, at its first `https` connection, the CA
+certificates, as Eio's tests do with their connection context.
 
 ```sh
 dune build

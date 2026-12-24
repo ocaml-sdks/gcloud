@@ -500,8 +500,10 @@ credentials, the cache and the connections of `c`:
 - `?credentials`: with `~credentials:false`, the requests carry none of
   the client's credentials (no token, which is not fetched, no API key,
   no quota project), for a URL that carries its own authorization, such
-  as a signed URL; plain `http` is then not refused. The requests go
-  where any other goes (the client's `base_url` if it has one).
+  as a signed URL; plain `http` is then refused only to another host
+  than this machine and its local link, unless the client allows it
+  ([Plain http](getting-started.md#plain-http)). The requests go where
+  any other goes (the client's `base_url` if it has one).
 
 The settings not given are those of `c`, and the callbacks are called
 after those of `c`. Whether a request may be sent again after a failure

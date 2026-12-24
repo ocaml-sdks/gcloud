@@ -315,7 +315,7 @@ mTLS endpoints are not supported.
 {- [?on_response]: the status and headers of every response;}
 {- [?on_retry]: called before each retry with the attempt that failed (from 1), the delay before the next one and the runner's error ([Openapi_runner.error]; [Gcloud_runtime.of_runner_error] gives the [Gcloud_runtime.error] the call would fail with);}
 {- [?verdict]: how a failure is retried, given the runner's error and the verdict of [Gcloud_runtime.retry_rules];}
-{- [?credentials]: with [~credentials:false], the requests carry none of the client's credentials (no token, which is not fetched, no API key, no quota project), for a URL that carries its own authorization, such as a signed URL; plain [http] is then not refused. The requests go where any other goes (the client's [base_url] if it has one).}}
+{- [?credentials]: with [~credentials:false], the requests carry none of the client's credentials (no token, which is not fetched, no API key, no quota project), for a URL that carries its own authorization, such as a signed URL; plain [http] is then refused only to another host than this machine and its local link, unless the client allows it ({{!page-getting_started} Plain http}). The requests go where any other goes (the client's [base_url] if it has one).}}
 
 The settings not given are those of [c], and the callbacks are called after those of [c]. Whether a request may be sent again after a failure belongs to the operation: [Gcloud_runtime.with_idempotent true op] for a [POST] that changes nothing, such as Pub/Sub's [pull] (by default, its HTTP method says; pages are requested as idempotent unless the operation says otherwise).
 

@@ -13,8 +13,10 @@ over the runners' I/O; each runner has it as `Auth` (`Gcloud_lwt.Auth`,
    (`%APPDATA%\gcloud\...` on Windows), which
    `gcloud auth application-default login` writes;
 3. the metadata server, on Google Cloud (Compute Engine, GKE, Cloud Run,
-   Cloud Functions, App Engine). Off Google Cloud, finding none takes about
-   1 s (a probe of `169.254.169.254`); `NO_GCE_CHECK=true` skips it.
+   Cloud Functions, App Engine), over plain `http` (`metadata.google.internal`,
+   or `GCE_METADATA_HOST`), which needs no `~allow_http`. Off Google
+   Cloud, finding none takes about 1 s (a probe of `169.254.169.254`, or
+   `GCE_METADATA_IP`); `NO_GCE_CHECK=true` skips it.
 
 <!-- example: authentication.ml default -->
 ```ocaml
@@ -68,7 +70,8 @@ they are sent. Before any request:
   `~trust_urls:true` skips this check: only for files from a source you
   trust as you would trust code;
 - credentials are not sent over plain `http` to another machine than this
-  one (`~allow_http:true` to allow).
+  one (`~allow_http:true` to allow: [Plain
+  http](getting-started.md#plain-http)).
 
 A file given by the program goes through the same checks:
 
@@ -517,10 +520,9 @@ default ([Cloud Logging](services/logging.md)).
 ## Emulators
 
 An emulator takes an anonymous client whose `~base_url` replaces every
-API's host (requests to `localhost` may carry credentials over `http`;
-other hosts need `~allow_http:true`, and httpc, which sends plain `http`
-to this machine only, a client of the program's: [The HTTP
-client](getting-started.md#the-http-client)):
+API's host (plain `http` to `localhost`; another host, such as a
+container's, needs `~allow_http:true`: [Plain
+http](getting-started.md#plain-http)):
 
 <!-- example: authentication.ml emulator -->
 ```ocaml
@@ -531,5 +533,6 @@ let pubsub_emulator () =
 ```
 
 `Gcloud_pubsub_lwt.emulator_client ()` (and the Eio and Async ones) reads
-`PUBSUB_EMULATOR_HOST` as the official clients do. Whether the Pub/Sub and
+`PUBSUB_EMULATOR_HOST` as the official clients do, and allows plain
+`http` to its host, whichever it is. Whether the Pub/Sub and
 Datastore emulators answer the REST API was not checked here.

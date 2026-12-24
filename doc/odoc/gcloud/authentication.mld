@@ -9,7 +9,7 @@
 {ol
 {- the file named by [GOOGLE_APPLICATION_CREDENTIALS];}
 {- gcloud's well-known file, [~/.config/gcloud/application_default_credentials.json] ([%APPDATA%\gcloud\...] on Windows), which [gcloud auth application-default login] writes;}
-{- the metadata server, on Google Cloud (Compute Engine, GKE, Cloud Run, Cloud Functions, App Engine). Off Google Cloud, finding none takes about 1 s (a probe of [169.254.169.254]); [NO_GCE_CHECK=true] skips it.}}
+{- the metadata server, on Google Cloud (Compute Engine, GKE, Cloud Run, Cloud Functions, App Engine), over plain [http] ([metadata.google.internal], or [GCE_METADATA_HOST]), which needs no [~allow_http]. Off Google Cloud, finding none takes about 1 s (a probe of [169.254.169.254], or [GCE_METADATA_IP]); [NO_GCE_CHECK=true] skips it.}}
 
 <!-- example: authentication.ml default -->
 
@@ -45,7 +45,7 @@ A credential file is code-like: it says where tokens are fetched and where they 
 {ul
 {- a file of another universe than the caller's ([~universe_domain], else [GOOGLE_CLOUD_UNIVERSE_DOMAIN], else [googleapis.com]) is refused ([Gcloud_auth.check_universe]);}
 {- federation files ([external_account], [external_account_authorized_user]) are refused unless their STS and IAM Credentials URLs are Google's, and a subject token URL is [https] or a metadata server's ([169.254.0.0/16], [fd00:ec2::254], loopback) ([Gcloud_auth.check_urls]). [~trust_urls:true] skips this check: only for files from a source you trust as you would trust code;}
-{- credentials are not sent over plain [http] to another machine than this one ([~allow_http:true] to allow).}}
+{- credentials are not sent over plain [http] to another machine than this one ([~allow_http:true] to allow: {{!page-getting_started} Plain http}).}}
 
 A file given by the program goes through the same checks:
 
@@ -354,7 +354,7 @@ The Cloud Logging reporter leaves the HTTP stacks' details out by default ({{!pa
 
 {1 Emulators}
 
-An emulator takes an anonymous client whose [~base_url] replaces every API's host (requests to [localhost] may carry credentials over [http]; other hosts need [~allow_http:true], and httpc, which sends plain [http] to this machine only, a client of the program's: {{!page-getting_started} The HTTP client}):
+An emulator takes an anonymous client whose [~base_url] replaces every API's host (plain [http] to [localhost]; another host, such as a container's, needs [~allow_http:true]: {{!page-getting_started} Plain http}):
 
 <!-- example: authentication.ml emulator -->
 
@@ -365,4 +365,4 @@ let pubsub_emulator () =
     Gcloud_runtime.Anonymous
 ]}
 
-[Gcloud_pubsub_lwt.emulator_client ()] (and the Eio and Async ones) reads [PUBSUB_EMULATOR_HOST] as the official clients do. Whether the Pub/Sub and Datastore emulators answer the REST API was not checked here.
+[Gcloud_pubsub_lwt.emulator_client ()] (and the Eio and Async ones) reads [PUBSUB_EMULATOR_HOST] as the official clients do, and allows plain [http] to its host, whichever it is. Whether the Pub/Sub and Datastore emulators answer the REST API was not checked here.

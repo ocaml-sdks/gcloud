@@ -39,10 +39,6 @@ and openapi-async, which gcloud's tests, checks and examples use (Lwt's
 cohttp backend in three tests, `fetch` under js_of_ocaml, which has no
 httpc driver). Left:
 
-- plain `http` to a host other than this machine (an emulator in
-  another container): httpc refuses it unless the program gives a
-  client with `Cleartext_anywhere`, whatever `~allow_http` says; a
-  gcloud setting for it, or `~allow_http` passing it on;
 - for the one-attempt callers (media, Vertex AI), a way to tell a
   request httpc did not send: openapi-gen's runners retry it
   (`Retry.not_sent`), but the error that reaches

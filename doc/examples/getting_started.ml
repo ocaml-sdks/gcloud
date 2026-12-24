@@ -35,12 +35,17 @@ end
 
 module Http_client = struct
   (* BEGIN http-client *)
-  (* Plain http to any host, such as an emulator in another container. *)
-  let use_any_host () =
+  (* More connections per host; plain http to any host, as the client made
+     by default, so that ~allow_http alone decides. *)
+  let more_connections () =
     Openapi_lwt_navette.set_client
       (Httpc_lwt.create
          ~config:
-           { Httpc.Client.default_config with cleartext = Cleartext_anywhere }
+           {
+             Httpc.Client.default_config with
+             max_connections = 16;
+             cleartext = Cleartext_anywhere;
+           }
          ())
   (* END http-client *)
 end

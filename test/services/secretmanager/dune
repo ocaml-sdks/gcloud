@@ -84,5 +84,39 @@
   gcloud-api-secretmanager.v1
   openapi-runtime
   openapi-lwt-curl
+  openapi-lwt.navette
+  navette-lwt.httpc
+  httpc
+  lwt
+  lwt.unix))
+
+; The same with openapi-lwt's default backend, httpc's: no other linked.
+
+(rule
+ (copy test_sm_trace_lwt.ml test_sm_trace_lwt_httpc.ml))
+
+(test
+ (name test_sm_trace_lwt_httpc)
+ (modules test_sm_trace_lwt_httpc)
+ (package gcloud-services-lwt)
+ (enabled_if %{lib-available:logs})
+ (action
+  (setenv
+   GCLOUD_LOG
+   trace
+   (run %{test})))
+ (libraries
+  sm_scenarios
+  trace_check
+  logs_check
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services-lwt.secretmanager
+  gcloud-api-secretmanager.v1
+  openapi-runtime
+  openapi-lwt.navette
+  navette-lwt.httpc
+  httpc
   lwt
   lwt.unix))

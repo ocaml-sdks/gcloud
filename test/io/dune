@@ -140,7 +140,10 @@
 
 ; GCLOUD_LOG=trace, from the environment: the token endpoints' requests on
 ; stderr without their bodies (no secret, no token), the API calls' with
-; theirs (Trace_check).
+; theirs; and Logs at Debug, every source, httpc's and TLS's included: no
+; secret, token, Authorization header nor body (Trace_check). Each runner
+; with httpc (Eio's; Lwt's and Async's default backend, in the *_httpc
+; tests) and Lwt and Async with libcurl's backend.
 
 (library
  (name trace_check)
@@ -166,6 +169,37 @@
   gcloud.auth
   gcloud-lwt
   openapi-lwt-curl
+  openapi-lwt.navette
+  navette-lwt.httpc
+  httpc
+  lwt
+  lwt.unix))
+
+; The same with openapi-lwt's default backend, httpc's: no other linked.
+
+(rule
+ (copy test_trace_lwt.ml test_trace_lwt_httpc.ml))
+
+(test
+ (name test_trace_lwt_httpc)
+ (modules test_trace_lwt_httpc)
+ (package gcloud-lwt)
+ (enabled_if %{lib-available:logs})
+ (action
+  (setenv
+   GCLOUD_LOG
+   trace
+   (run %{test})))
+ (libraries
+  trace_check
+  logs_check
+  fake_api
+  gcloud.runtime
+  gcloud.auth
+  gcloud-lwt
+  openapi-lwt.navette
+  navette-lwt.httpc
+  httpc
   lwt
   lwt.unix))
 
@@ -186,6 +220,9 @@
   gcloud.runtime
   gcloud.auth
   gcloud-eio
+  openapi-eio
+  navette-eio.httpc
+  httpc
   eio
   eio_main))
 
@@ -208,4 +245,35 @@
   gcloud-async
   async_kernel
   async_unix
-  openapi-async-curl))
+  openapi-async-curl
+  openapi-async.navette
+  navette-async.httpc
+  httpc))
+
+; The same with openapi-async's default backend, httpc's: no other linked.
+
+(rule
+ (copy test_trace_async.ml test_trace_async_httpc.ml))
+
+(test
+ (name test_trace_async_httpc)
+ (modules test_trace_async_httpc)
+ (package gcloud-async)
+ (enabled_if %{lib-available:logs})
+ (action
+  (setenv
+   GCLOUD_LOG
+   trace
+   (run %{test})))
+ (libraries
+  trace_check
+  logs_check
+  fake_api
+  gcloud.runtime
+  gcloud.auth
+  gcloud-async
+  async_kernel
+  async_unix
+  openapi-async.navette
+  navette-async.httpc
+  httpc))

@@ -1,12 +1,17 @@
 (* The token endpoints' bodies on no line of stderr, the API calls' on
    some, with Gcloud_eio (Trace_check): GCLOUD_LOG=trace, then a ~log
-   printing every body. *)
+   printing every body; the secrets, the Authorization header and the
+   bodies in no Logs message at Debug. httpc sends the requests: the
+   test says so from its client's counts. *)
 
 let scenario name ?log () =
   let server = Fake_api.start () in
   Fake_api.set_handler server Logs_check.consent_handler;
   let base = Fake_api.base_url server in
-  let err =
+  let requests = ref (fun () -> 0) in
+  let (err, httpc), logs =
+    Trace_check.with_logs @@ fun () ->
+    Trace_check.httpc_sent (fun () -> !requests ()) @@ fun () ->
     Trace_check.capture (fun () ->
         Eio_main.run (fun env ->
             Eio.Switch.run @@ fun sw ->
@@ -14,6 +19,9 @@ let scenario name ?log () =
               Gcloud_eio.make ~sw ~net:(Eio.Stdenv.net env)
                 ~clock:(Eio.Stdenv.clock env) ()
             in
+            (requests :=
+               fun () ->
+                 (Httpc_eio.stats (Openapi_eio.http conn)).Httpc.Client.requests);
             let h = Gcloud_eio.http ~timeout:10. ?log conn in
             let h =
               {
@@ -44,6 +52,8 @@ let scenario name ?log () =
                         (Gcloud_eio.Auth.authorized_user h g.user)))))
   in
   Trace_check.report name ~base err;
+  httpc ();
+  logs ();
   Fake_api.stop server
 
 let () =

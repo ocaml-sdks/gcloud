@@ -1,6 +1,13 @@
 (* The token endpoints' bodies on no line of stderr, the API calls' on
    some, with Gcloud_lwt (Trace_check): GCLOUD_LOG=trace, then a ~log
-   printing every body. *)
+   printing every body; the secrets, the Authorization header and the
+   bodies in no Logs message at Debug. Built twice: with libcurl's backend
+   (test_trace_lwt) and with the default one, httpc's
+   (test_trace_lwt_httpc, a copy); each says whether httpc sent the
+   requests. *)
+
+let requests () =
+  (Httpc_lwt.stats (Openapi_lwt_navette.client ())).Httpc.Client.requests
 
 let scenario name ?log () =
   let server = Fake_api.start () in
@@ -17,7 +24,9 @@ let scenario name ?log () =
     }
   in
   let s = Logs_check.consent_session () in
-  let err =
+  let (err, httpc), logs =
+    Trace_check.with_logs @@ fun () ->
+    Trace_check.httpc_sent requests @@ fun () ->
     Trace_check.capture (fun () ->
         Lwt_main.run
           (Lwt.bind
@@ -41,6 +50,8 @@ let scenario name ?log () =
                            Lwt.map ignore (Gcloud_lwt.Auth.token refreshed))))))
   in
   Trace_check.report name ~base err;
+  httpc ();
+  logs ();
   Fake_api.stop server
 
 let () =

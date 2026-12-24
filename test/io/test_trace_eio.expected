@@ -19,6 +19,17 @@ eio, GCLOUD_LOG=trace: 11 lines on stderr
   | [gcloud]   body: {"name":"projects/p/topics/t","labels":{"k":"RESPONSE-BODY-MARKER"}}
   | [gcloud] POST <fake>/token
   | [gcloud] POST <fake>/token: 200 in <t>
+  httpc: sent the requests
+  Logs at Debug, every source:
+    authorization code: in no message
+    PKCE verifier: in no message
+    client secret: in no message
+    refresh token: in no message
+    first access token: in no message
+    refreshed access token: in no message
+    Authorization header: in no message
+    API request body: in no message
+    API response body: in no message
 eio, a ~log printing every body: 11 lines on stderr
   authorization code: in no line
   PKCE verifier: in no line
@@ -40,3 +51,14 @@ eio, a ~log printing every body: 11 lines on stderr
   | [own]   body: {"name":"projects/p/topics/t","labels":{"k":"RESPONSE-BODY-MARKER"}}
   | [own] POST <fake>/token
   | [own] POST <fake>/token: 200 in <t>
+  httpc: sent the requests
+  Logs at Debug, every source:
+    authorization code: in no message
+    PKCE verifier: in no message
+    client secret: in no message
+    refresh token: in no message
+    first access token: in no message
+    refreshed access token: in no message
+    Authorization header: in no message
+    API request body: in no message
+    API response body: in no message

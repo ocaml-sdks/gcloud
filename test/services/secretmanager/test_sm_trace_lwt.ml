@@ -4,7 +4,11 @@
    and regional, then get_version: addVersion and access are secret
    operations, so their bodies, the payload's, must be in no line;
    get_version's response body must be there. The secrets are made first,
-   out of the lines read. *)
+   out of the lines read. With Logs at Debug, every source, the payload
+   is in no message either. Built twice: with libcurl's backend
+   (test_sm_trace_lwt) and with the default one, httpc's
+   (test_sm_trace_lwt_httpc, a copy); each says whether httpc sent the
+   requests. *)
 
 module Sm = Gcloud_secretmanager_lwt
 module V1 = Gcloud_secretmanager_v1
@@ -17,6 +21,9 @@ let forms = [ payload; Openapi_runtime.base64_encode payload ]
 
 let project = "p"
 and location = "europe-west1"
+
+let requests () =
+  (Httpc_lwt.stats (Openapi_lwt_navette.client ())).Httpc.Client.requests
 
 let report ~base err =
   let lines =
@@ -95,6 +102,14 @@ let () =
        Printf.printf "get_version: %s\n" v.name;
        Lwt.return ())
   in
-  let err = Trace_check.capture calls in
+  let (err, httpc), logs =
+    Trace_check.with_logs
+      ~groups:
+        [ ("payload", forms); ("Authorization header", [ "uthorization" ]) ]
+    @@ fun () ->
+    Trace_check.httpc_sent requests @@ fun () -> Trace_check.capture calls
+  in
   report ~base err;
+  httpc ();
+  logs ();
   Fake_api.stop server

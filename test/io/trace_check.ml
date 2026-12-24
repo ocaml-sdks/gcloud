@@ -116,3 +116,52 @@ let report name ~base err =
   Printf.printf "  API response body: in %d lines\n"
     (count Logs_check.response_marker);
   List.iter (fun l -> Printf.printf "  | %s\n" (normalize ~base l)) lines
+
+(* Logs at Debug, every source, while [f] runs (Logs_check's recording
+   reporter): the token endpoints' secrets, the Authorization header and
+   the API bodies must be in no message, whatever the source (the runner,
+   httpc, TLS, certificates). Counts only, and no source names: which
+   sources speak depends on the machine (its CA certificates). The result
+   of [f], and what to print once the scenario's lines are. *)
+let default_groups =
+  secrets
+  @ [
+      ("Authorization header", [ "uthorization"; "Bearer " ]);
+      ("API request body", [ Logs_check.request_marker ]);
+      ("API response body", [ Logs_check.response_marker ]);
+    ]
+
+let with_logs ?(groups = default_groups) f =
+  let flat =
+    List.concat_map (fun (l, ms) -> List.map (fun m -> (l, m)) ms) groups
+  in
+  Logs_check.record ~markers:(Array.of_list (List.map snd flat)) ();
+  let finally () =
+    Logs.set_reporter Logs.nop_reporter;
+    Logs.set_level None
+  in
+  let r = Fun.protect ~finally f in
+  let hits = Array.copy !Logs_check.hits in
+  let print () =
+    print_endline "  Logs at Debug, every source:";
+    List.iter
+      (fun (label, _) ->
+        let n = ref 0 in
+        List.iteri (fun i (l, _) -> if l = label then n := !n + hits.(i)) flat;
+        match !n with
+        | 0 -> Printf.printf "    %s: in no message\n" label
+        | n -> Printf.printf "    %s: in %d messages\n" label n)
+      groups
+  in
+  (r, print)
+
+(* Whether httpc sent a scenario's requests: [requests ()] is the count of
+   requests its client handed to a connection. *)
+let httpc_sent requests f =
+  let before = requests () in
+  let r = f () in
+  let sent = requests () > before in
+  ( r,
+    fun () ->
+      Printf.printf "  httpc: %s\n"
+        (if sent then "sent the requests" else "sent none") )

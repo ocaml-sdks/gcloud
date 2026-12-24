@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `c075ac3`, navette `cfa5d27`
+`gcloud-services-async`. On openapi-gen `6500e74`, navette `cfa5d27`
 (navette-kit, httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -178,23 +178,24 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
 
 ### Running them
 
-- `gcloud-lwt` (with openapi-lwt's default backend, httpc, or its curl,
+- `gcloud-lwt` (with openapi-lwt's default backend, httpc, or its
   cohttp or `fetch` backends: natively and under js_of_ocaml and
-  wasm_of_ocaml), `gcloud-eio` (httpc), `gcloud-async` (httpc, or
-  libcurl): one client for every API, retries as Google's libraries
+  wasm_of_ocaml), `gcloud-eio` (httpc), `gcloud-async` (httpc): one
+  client for every API, retries as Google's libraries
   do (rate limits whatever the method, transport errors and 5xx for
   idempotent requests, `Retry-After` and `RetryInfo`), clients with other
   headers, timeouts and response hooks (`Client.with_`), conditional
   requests, logs with secrets
-  redacted (a URL's user and password too). With httpc and libcurl,
-  `run` asks for compressed responses and decodes them;
+  redacted (a URL's user and password too). With httpc, `run` asks for
+  compressed responses and decodes them;
   downloads get the bytes as sent, so that ranges and checksums hold, as
   with the other backends. `Gcloud_runtime.Retry`, `Log`, `Cache`, `Config` and the
   other runner settings are openapi-gen's `Openapi_runner`'s, aliased.
   With `Logs` at `Debug`, the runners' own messages carry no tokens or
   bodies (since openapi-gen a3214d6 for Lwt's cohttp backend, measured
   over plain HTTP), nor does httpc; over TLS with httpc, the `tls`
-  library's `tls.tracing` source does.
+  library's `tls.tracing` source does, unless
+  `Gcloud_runtime.quiet_tls_tracing ()` follows `Logs.set_level`.
 - Application default credentials (`Gcloud_auth`, written once over the
   runners): user credentials, the metadata server, service-account keys
   (`gcloud-auth-service-account`: the key, RSA of 2048 bits at least,
@@ -344,9 +345,7 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   `Operation_timeout` at the deadline. The Eio connection context is made
   by `Gcloud_eio.make` (was `Gcloud_eio.conn`), as openapi-eio's.
 - `gcloud-async` is over openapi-async, a dune virtual library whose
-  default backend is httpc; a program may link `openapi-async-curl`
-  (libcurl in Async's thread pool) instead, as it may link
-  `openapi-lwt-curl` or another backend with Lwt.
+  default backend is httpc.
 - `GCLOUD_LOG=trace` logs each API request with its body and the
   response's (openapi-gen's `trace` level): for debugging only, since
   they hold the application's data. Secret operations (openapi-gen's
@@ -456,6 +455,26 @@ TLS from ocaml-tls.
   packages, which are not on opam: pin the seven of them as version 0.1
   at `vendor/NAVETTE_VERSION`'s commit (README, "Install"); `gcloud-eio`
   depends on `openapi-navette` too.
+
+### Since openapi-gen `c075ac3`
+
+- httpc sends every request of gcloud's own programs: the tests, checks
+  and examples no longer link `openapi-lwt-curl` or `openapi-async-curl`,
+  the opam files no longer list them as test dependencies, and CI no
+  longer installs libcurl. The Lwt and Async offline tests give httpc a
+  client without TLS nor proxy (`test/offline_http`). The guides
+  describe httpc's settings ([Getting
+  started](doc/getting-started.md#the-http-client)): the CA certificates
+  of `ca-certs`, read at the first request with Lwt and Async; the
+  proxies of the environment; plain `http` to this machine and
+  link-local addresses only, whatever `~allow_http` says; unsent
+  requests retried whatever their method.
+- `Gcloud_runtime.quiet_tls_tracing ()`, to call after `Logs.set_level`,
+  sets the `tls.tracing` source to `Info`; `gcloud` depends on `logs`.
+- openapi-gen `6500e74`: with Eio, `on_response` and the log get a
+  redirect's response too; a JavaScript program that links openapi-lwt's
+  native backend instead of `openapi-lwt-js` stops at startup with a
+  message saying so.
 
 ### Service layers
 

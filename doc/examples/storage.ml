@@ -76,8 +76,10 @@ module Eio_example = struct
   module St = Gcloud_storage_eio
 
   let main env ~project ~bucket =
+    Eio.Switch.run @@ fun sw ->
     let conn =
-      Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+      Gcloud_eio.make ~sw ~net:(Eio.Stdenv.net env)
+        ~clock:(Eio.Stdenv.clock env) ()
     in
     let c = Gcloud_eio.Client.default conn in
     ignore (St.Buckets.create ~project c bucket);

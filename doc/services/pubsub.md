@@ -85,9 +85,9 @@ Eio (publishers and subscribers run in a switch):
 module Ps = Gcloud_pubsub_eio
 
 let main env =
-  let conn = Gcloud_eio.make ~net:env#net ~clock:env#clock () in
-  let client = Gcloud_eio.Client.default conn in
   Eio.Switch.run @@ fun sw ->
+  let conn = Gcloud_eio.make ~sw ~net:env#net ~clock:env#clock () in
+  let client = Gcloud_eio.Client.default conn in
   let p = Ps.Publisher.create client "orders" ~sw in
   let id =
     Ps.Publisher.publish p

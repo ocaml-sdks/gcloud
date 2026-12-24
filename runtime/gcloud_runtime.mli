@@ -935,8 +935,8 @@ module type RUNNER = sig
       - The transfer is released when [f]'s result is determined (also if
         [f] fails), read to the end or not.
       - The client's [on_response] ({!Client.with_}) is called with the
-        status and headers of every response (a redirect, a 401 renewed,
-        the answer), before [f] or the error: a caller that retries takes
+        status and headers of every response (a redirect, but not with
+        Eio, a 401 renewed, the answer), before [f] or the error: a caller that retries takes
         a failed response's [Retry-After] from them
         ({!Gcloud_runtime.failure_verdict}). The client's retry policy,
         [on_retry] and [verdict] do not apply: there is one attempt. *)

@@ -1,16 +1,20 @@
 {0 gcloud-eio}
 
 Sends the operations of Google's generated APIs with Eio, natively, in
-direct style: {!Gcloud_eio}, openapi-eio's runner (cohttp-eio, TLS from
-tls-eio) with Google's credentials, errors and retries. This prints the
+direct style: {!Gcloud_eio}, openapi-eio's runner (httpc, from
+ocaml-sdks/navette, with its Eio driver: a pool of connections, HTTP/1.1
+or HTTP/2, TLS from ocaml-tls) with Google's credentials, errors and
+retries. This prints the
 buckets of the credentials' project, with the packaged Cloud Storage API
 ([gcloud-api-storage.v1]):
 
 {[
 let () =
   Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun sw ->
   let conn =
-    Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+    Gcloud_eio.make ~sw ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+      ()
   in
   let client = Gcloud_eio.Client.default conn in
   let project = Option.get (Gcloud_eio.Client.project client) in
@@ -23,7 +27,7 @@ let () =
 {1 Where to start}
 
 {!Gcloud_eio.make} makes the connection context ({!Gcloud_eio.type-conn}:
-the network, clock and TLS configuration),
+an httpc client, whose connections belong to the switch given),
 {!Gcloud_eio.Client} the credentials ({!Gcloud_eio.Client.default}:
 application default credentials), {!Gcloud_eio.val-run} sends an operation,
 {!Gcloud_eio.val-all} and {!Gcloud_eio.val-items} go through pages. Failures

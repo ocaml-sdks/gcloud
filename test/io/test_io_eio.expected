@@ -29,7 +29,7 @@ a token, remote http: refused
 a token, remote http, ~credentials:false: sent (no such host)
 == redirects
 a 302: projects/p/topics/moved
-  statuses: 302 200
+  statuses: 200
   > GET /v1/projects/p/topics/t
   > GET /v1/projects/p/topics/moved
 a 302, ~follow_redirects:false: error: HTTP 302, redirect to /v1/projects/p/topics/moved not followed

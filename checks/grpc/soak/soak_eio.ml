@@ -3,6 +3,8 @@
 
 let () =
   Eio_main.run @@ fun env ->
+  (* The token client's switch, for the whole run. *)
+  Eio.Switch.run @@ fun main_sw ->
   let net = Eio.Stdenv.net env and clock = Eio.Stdenv.clock env in
   let current = ref None in
   let sw () =
@@ -22,7 +24,7 @@ let () =
     let auth () =
       match
         Gcloud_eio.Auth.default
-          (Gcloud_eio.http (Gcloud_eio.make ~net ~clock ()))
+          (Gcloud_eio.http (Gcloud_eio.make ~sw:main_sw ~net ~clock ()))
           ()
       with
       | Ok c -> c

@@ -142,7 +142,7 @@ let channel ?config ?port ?transport ?credentials ?quota_project ?on_event ~sw
 
 let default_channel ?config ?port ?scopes ?quota_project ?on_event ~sw ~net
     ~clock host =
-  let conn = Gcloud_eio.make ~net ~clock () in
+  let conn = Gcloud_eio.make ~sw ~net ~clock () in
   match
     Gcloud_eio.Auth.default (Gcloud_eio.http conn) ?scopes ?quota_project ()
   with

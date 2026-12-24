@@ -24,8 +24,10 @@ module Eio_example = struct
   (* BEGIN eio *)
   let () =
     Eio_main.run @@ fun env ->
+    Eio.Switch.run @@ fun sw ->
     let conn =
-      Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+      Gcloud_eio.make ~sw ~net:(Eio.Stdenv.net env)
+        ~clock:(Eio.Stdenv.clock env) ()
     in
     let client = Gcloud_eio.Client.default conn in
     let project = Option.get (Gcloud_eio.Client.project client) in

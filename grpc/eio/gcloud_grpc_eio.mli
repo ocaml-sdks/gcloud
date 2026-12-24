@@ -74,5 +74,5 @@ val default_channel :
   Channel.t
 (** A channel with application default credentials
     ([Gcloud_eio.Auth.default], tokens fetched through
-    [Gcloud_eio.make ~net ~clock ()]). Raises
+    [Gcloud_eio.make ~sw ~net ~clock ()]). Raises
     [Gcloud_runtime.Error (Auth _)] without them. *)

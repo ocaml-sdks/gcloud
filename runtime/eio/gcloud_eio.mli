@@ -1,22 +1,32 @@
 (** Run Google API operations with Eio (natively).
 
-    A thin layer over [Openapi_eio.Make (Gcloud_runtime.Api)] (cohttp-eio,
-    TLS from tls-eio): the client holds Google credentials and a connection
-    context, and failures raise {!Gcloud_runtime.Error}. Retries as
-    [Gcloud_lwt]'s. *)
+    A thin layer over [Openapi_eio.Make (Gcloud_runtime.Api)], which sends
+    the requests with httpc (ocaml-sdks/navette) and its Eio driver: the
+    client holds Google credentials and a connection context, and failures
+    raise {!Gcloud_runtime.Error}. Retries as [Gcloud_lwt]'s. *)
 
 type conn = Openapi_eio.t
-(** The network, clock and TLS configuration. *)
+(** A connection context: an httpc client, whose pool of connections the
+    clients ({!Client.t}) that hold it share. [Openapi_eio.of_httpc] makes
+    one of an httpc client that the program made itself, and
+    [Openapi_eio.http] gives a context's httpc client. *)
 
 val make :
   ?authenticator:X509.Authenticator.t ->
+  ?config:Httpc.Client.config ->
+  sw:Eio.Switch.t ->
   net:_ Eio.Net.t ->
   clock:_ Eio.Time.clock ->
   unit ->
   conn
-(** [make ~net ~clock ()] is a connection context ([Openapi_eio.make]), such
-    as [make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()]:
-    [authenticator] defaults to the system's CA certificates. *)
+(** [make ~sw ~net ~clock ()] is a connection context ([Openapi_eio.make]),
+    such as [make ~sw ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock
+    env) ()]: a new httpc client, whose connections stay open until [sw]
+    ends, or until they have been idle for a while. [authenticator]
+    defaults to the system's CA certificates; [config] is httpc's
+    ([Httpc.Client.default_config] by default: the proxies of the
+    environment, the limits of the pool). Raises [Failure] when the
+    system's CA certificates cannot be read. *)
 
 (** {1 Credentials} *)
 
@@ -148,7 +158,8 @@ module Client : sig
       [follow_redirects], [~credentials:false] (none of the client's
       credentials: no [Authorization], API key or [x-goog-user-project], no
       token fetched, plain [http] not refused), [on_response] (every
-      response), [on_retry] (before each retry: the attempt that failed,
+      response but a redirect's, which openapi-eio's runner does not
+      report), [on_retry] (before each retry: the attempt that failed,
       from 1, the delay and the runner's error) and [verdict] (how a
       failure is retried: the runner's error and the verdict of
       {!Gcloud_runtime.retry_rules} in, the verdict applied out), such as
@@ -177,12 +188,13 @@ val with_response_body :
     come ([None] at the end). One attempt (a 401 renews a provider's token
     first); another status raises {!Gcloud_runtime.Error} before [f];
     the client's timeout bounds the wait for the headers, then each wait
-    for body bytes: when nothing has moved for that long, [f] is cancelled
-    and the call raises the timeout. The connection is closed when [f]
-    returns; the client's [on_response] is called as for {!val-run}. [deadline]
-    (none by default) limits the whole call, in seconds: once it has
-    passed, [f] is cancelled and the call raises [Other (Deadline _)], as
-    it does if no response had come. In full:
+    for body bytes: when nothing has moved for that long, because the body
+    stalls or [f] does not read, the body is aborted, and [read] then
+    raises the timeout. The transfer is released when [f] returns; the
+    client's [on_response] is called as for {!val-run}. [deadline] (none
+    by default) limits the whole call, in seconds: once it has passed, the
+    body is aborted, and [read] raises [Other (Deadline _)], as the call
+    does if no response had come. In full:
     {!Gcloud_runtime.RUNNER.with_response_body} (whose callers send no
     deadline). *)
 
@@ -280,7 +292,7 @@ val stream_with :
     limits the whole call, in seconds: its retries, the wait for the
     response and the body. Once
     it has passed, no retry starts, no more items are given, the
-    connection is closed and the call raises [Other (Deadline _)]
+    body is closed and the call raises [Other (Deadline _)]
     ({!Openapi_runner.constructor-Deadline}), at once, [on_item]
     cancelled if it waits; a response that came in time, such as a 403,
     fails as usual. Raises {!Gcloud_runtime.Error}, as {!val-run}, for the
@@ -297,7 +309,7 @@ type ('i, 'r) reader = ('i, 'r) Openapi_eio.reader = {
           exception at each call. Call it from one fiber at a time. Once
           [with_stream]'s function is done, a call still waiting (also
           in a fiber that outlives the function), or a later one, gives
-          [None], and the connection is closed. *)
+          [None], and the body is closed. *)
   result : unit -> 'r;
       (** [result ()] is the decoder's result, once [next] has given
           [None]. Before that, it raises [Invalid_argument]. *)
@@ -318,16 +330,15 @@ val with_stream :
     ({!type-reader}); openapi-gen's [with_stream]
     ({!Openapi_eio.CALLS.with_stream}) on {!val-run}'s requests. [f] is
     called once the first item has come, or the body has ended, after
-    retries as for [stream_with]. The connection is closed once [f]
+    retries as for [stream_with]. The body is closed once [f]
     returns, whether the body has been read to its end or not: to stop
     early, return; cancelling the fiber closes it too. The client's
     timeout bounds each wait for the body within [next], the read of a
     whole answer under [whole] included, not the time [f] takes between
     two reads; with [~count_pauses:true], that time counts too: [f] must
     ask for the next item within the timeout of the last piece of the
-    body. [f]
-    is cancelled when the timeout passes, or once [deadline] has passed,
-    and the call raises the timeout's error or
+    body. The body is aborted when a read waits for the timeout, or once
+    [deadline] has passed, and [next] raises the timeout's error or
     [Other (Deadline _)]. With [whole], a response that is not
     [text/event-stream] gives no item, and [result] is [whole] of the
     decoded response. Raises {!Gcloud_runtime.Error}, [next] included, as

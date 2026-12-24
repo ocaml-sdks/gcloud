@@ -13,9 +13,11 @@ let gs s = Result.to_option (Gcloud_storage.parse_uri s)
 
 let () =
   Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun sw ->
   let fs = Eio.Stdenv.fs env in
   let conn =
-    Gcloud_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+    Gcloud_eio.make ~sw ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+      ()
   in
   let c = Gcloud_eio.Client.default conn in
   try

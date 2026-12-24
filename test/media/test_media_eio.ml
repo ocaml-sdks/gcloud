@@ -10,8 +10,9 @@ let () =
     ~finally:(fun () -> Fake_gcs.stop server)
     (fun () ->
       Eio_main.run (fun env ->
+          Eio.Switch.run @@ fun sw ->
           let conn =
-            Gcloud_eio.make ~net:(Eio.Stdenv.net env)
+            Gcloud_eio.make ~sw ~net:(Eio.Stdenv.net env)
               ~clock:(Eio.Stdenv.clock env) ()
           in
           let module S = Scenarios.Make (struct

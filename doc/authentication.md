@@ -490,17 +490,20 @@ reporter recording every message at `Debug`):
   over TLS, the `tls` library, whose engine httpc drives, hex-dumps every
   record at `Debug` through its source `tls.tracing`, the decrypted
   application data included (`application-data-out`,
-  `application-data-in`): the `Authorization: Bearer` header, request and
-  response bodies, and the session's traffic secrets.
+  `application-data-in`): request and response bodies (a token
+  endpoint's response holds the access token), and over HTTP/1.1 the
+  `Authorization: Bearer` header as written (over HTTP/2 the header is
+  HPACK-encoded, which hides it from a search, not from a reader), and
+  the session's traffic secrets.
 - Lwt with curl (`openapi-lwt-curl`) and Async with curl
   (`openapi-async-curl`): nothing.
 - Lwt with cohttp (`openapi-lwt-cohttp`): nothing. Measured over plain
   HTTP; its TLS (conduit-lwt-unix's choice of library) was not.
 
 With `Logs` at `Debug` (`Logs.set_level (Some Debug)` sets every source),
-keep `tls.tracing` at `Info` or above (`Logs.Src.set_level`) wherever the messages go; the Cloud
-Logging reporter leaves the HTTP stacks' details out by default
-([Cloud Logging](services/logging.md)).
+keep `tls.tracing` at `Info` or above (`Logs.Src.set_level`) wherever
+the messages go; the Cloud Logging reporter leaves the HTTP stacks'
+details out by default ([Cloud Logging](services/logging.md)).
 
 ## Emulators
 

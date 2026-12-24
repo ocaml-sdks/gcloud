@@ -1,0 +1,2 @@
+the body stalled for 1 s after 1 MiB, a timeout of 0.3 s: the data whole, resumed: true
+the reader pausing 1 s after 1 MiB, a timeout of 0.3 s: the data whole, resumed: true

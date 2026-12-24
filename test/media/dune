@@ -54,3 +54,20 @@
   async_kernel
   async_unix
   openapi-async-curl))
+
+; Eio's downloads when the body stops moving for longer than the timeout
+; (the server stalls, the reader pauses): resumed, the data whole.
+
+(test
+ (name test_media_stall_eio)
+ (modules test_media_stall_eio)
+ (package gcloud-eio)
+ (libraries
+  fake_gcs
+  gcloud.runtime
+  gcloud-eio
+  gcloud-api-storage.v1
+  openapi-runtime.runner
+  cstruct
+  eio
+  eio_main))

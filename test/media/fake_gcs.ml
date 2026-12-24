@@ -18,6 +18,7 @@ type fault =
   | Gzip_as_stored of { good_hash : bool }
   | Short_206 of int
   | Api_fail of int
+  | Stall of int * float
 
 type obj = {
   data : string;
@@ -64,6 +65,9 @@ type action =
   | Partial of int * (string * string) list * string * int
       (** The head (with the whole body's length, or chunked) and [n]
           bytes; chunked, without the terminating chunk. *)
+  | Stalled of int * (string * string) list * string * int * float
+      (** As [Respond] (not chunked), with a pause of so many seconds
+          after [n] bytes of the body. *)
 
 type t = {
   socket : Unix.file_descr;
@@ -208,6 +212,15 @@ let send fd = function
           head status headers (Some (String.length body)) ^ String.sub body 0 n
       in
       write_all fd s 0 (String.length s)
+  | Stalled (status, headers, body, n, pause) -> (
+      let s =
+        head status headers (Some (String.length body)) ^ String.sub body 0 n
+      in
+      write_all fd s 0 (String.length s);
+      Unix.sleepf pause;
+      (* The client may have given up meanwhile. *)
+      try write_all fd body n (String.length body - n)
+      with Unix.Unix_error _ -> ())
 
 (* Targets *)
 
@@ -598,7 +611,8 @@ let download t req ~bucket ~name ~query =
           in
           let fault =
             take_fault t (function
-              | Truncate _ | Truncate_and_replace _ | Corrupt | Short_206 _ ->
+              | Truncate _ | Truncate_and_replace _ | Corrupt | Short_206 _
+              | Stall _ ->
                   true
               | _ -> false)
           in
@@ -620,6 +634,9 @@ let download t req ~bucket ~name ~query =
                      ~metadata:o.metadata
                      (String.map (fun _ -> 'z') o.data));
                 Partial (status, headers, body, min n (String.length body))
+            | Some (Stall (n, pause)) ->
+                Stalled
+                  (status, headers, body, min n (String.length body), pause)
             | _ -> Respond (status, headers, body)
           in
           match encoding with

@@ -50,6 +50,9 @@ type fault =
   | Api_fail of int
       (** A request of the JSON API (metadata, not media): answer this
           status, do nothing. *)
+  | Stall of int * float
+      (** A download: send [n] bytes of the body, wait so many seconds,
+          then send the rest (if the client is still there). *)
 
 val inject : t -> fault -> unit
 

@@ -11,7 +11,7 @@
     the trailers ({!Httpc.Client.S.Body.trailers}) or from the response's
     headers. Over TLS, connections go through the proxy of the environment
     ([https_proxy], as httpc reads it), in clear through none
-    ({!http_config}). Without a transport, {!S.Channel.create} reads the
+    ({!http_config}). Without a transport, {!Gcloud_grpc.Client.S.Channel.create} reads the
     system's trust anchors ({!Gcloud_grpc.Tls_config.system}), and raises
     [Invalid_argument] if it cannot.
 
@@ -21,14 +21,14 @@
     connection with [Closed] all the same), and a connection closed before
     it was ready is a [Connect_failed].
 
-    What this module does not give: {!S.Channel.connection},
-    {!S.Channel.connections} ([None] and [[]]) and {!S.Call.current}
+    What this module does not give: {!Gcloud_grpc.Client.S.Channel.connection},
+    {!Gcloud_grpc.Client.S.Channel.connections} ([None] and [[]]) and {!Gcloud_grpc.Client.S.Call.current}
     (raises [Invalid_argument]), which expose {!Gcloud_grpc.Connection}
     (httpc's view of the connections is [http_connections]); the
     connection's HTTP/2 window, [connection_window] of
-    {!Gcloud_grpc.Connection.config}, which is ignored: httpc's is
+    {!Gcloud_grpc.Connection.type-config}, which is ignored: httpc's is
     2{^ 31} - 1 bytes. Each call's window is [window], httpc's
-    [http2_stream_window]: out of 65535 .. 2{^ 31} - 1, {!S.Channel.create}
+    [http2_stream_window]: out of 65535 .. 2{^ 31} - 1, {!Gcloud_grpc.Client.S.Channel.create}
     raises [Invalid_argument]. *)
 
 (** What a runner adds for httpc: its client, and a way to cancel what a

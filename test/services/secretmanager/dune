@@ -58,3 +58,31 @@
   async_unix
   core
   openapi-async-curl))
+
+; GCLOUD_LOG=trace, from the environment: access, through the layer and
+; through the generated operations, without its bodies (the payload),
+; get_version with its response's (Trace_check, test/io).
+
+(test
+ (name test_sm_trace_lwt)
+ (modules test_sm_trace_lwt)
+ (package gcloud-services-lwt)
+ (enabled_if %{lib-available:logs})
+ (action
+  (setenv
+   GCLOUD_LOG
+   trace
+   (run %{test})))
+ (libraries
+  sm_scenarios
+  trace_check
+  logs_check
+  fake_api
+  gcloud.runtime
+  gcloud-lwt
+  gcloud-services-lwt.secretmanager
+  gcloud-api-secretmanager.v1
+  openapi-runtime
+  openapi-lwt-curl
+  lwt
+  lwt.unix))

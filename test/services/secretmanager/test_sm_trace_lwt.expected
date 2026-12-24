@@ -1,0 +1,19 @@
+Gcloud_secretmanager_lwt.access: the payload
+Gcloud_secretmanager_lwt.access ~location: the payload
+Projects.Secrets.Versions.access: the payload
+Projects.Locations.Secrets.Versions.access: the payload
+get_version: projects/p/secrets/s/versions/1
+11 lines on stderr
+  payload: in no line
+  bodies: 1 lines
+  | [gcloud] GET <fake>/v1/projects/p/secrets/s/versions/latest:access
+  | [gcloud] GET <fake>/v1/projects/p/secrets/s/versions/latest:access: 200 in <t>
+  | [gcloud] GET <fake>/v1/projects/p/locations/europe-west1/secrets/r/versions/latest:access
+  | [gcloud] GET <fake>/v1/projects/p/locations/europe-west1/secrets/r/versions/latest:access: 200 in <t>
+  | [gcloud] GET <fake>/v1/projects/p/secrets/s/versions/1:access
+  | [gcloud] GET <fake>/v1/projects/p/secrets/s/versions/1:access: 200 in <t>
+  | [gcloud] GET <fake>/v1/projects/p/locations/europe-west1/secrets/r/versions/1:access
+  | [gcloud] GET <fake>/v1/projects/p/locations/europe-west1/secrets/r/versions/1:access: 200 in <t>
+  | [gcloud] GET <fake>/v1/projects/p/secrets/s/versions/latest
+  | [gcloud] GET <fake>/v1/projects/p/secrets/s/versions/latest: 200 in <t>
+  | [gcloud]   body: {"clientSpecifiedPayloadChecksum":true,"name":"projects/p/secrets/s/versions/1","state":"ENABLED"}

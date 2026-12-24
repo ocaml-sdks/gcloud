@@ -375,7 +375,8 @@ module type S = sig
             local link ({!Openapi_runner.Config.t}'s [allow_http]). The
             metadata server's requests ({!Metadata}) and those for a
             subject token at an external account's [credential_source.url]
-            (which {!check_urls} checks) have it; token endpoints do not. *)
+            (which {!Gcloud_auth.check_urls} checks) have it; token
+            endpoints do not. *)
     now : unit -> float;  (** Seconds since the epoch. *)
   }
   (** How providers reach token endpoints: the runners build one

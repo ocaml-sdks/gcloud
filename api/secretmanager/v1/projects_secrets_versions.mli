@@ -20,6 +20,8 @@ val access :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Secrets:} the bodies of its request and of its response stay out of the runners' log events.
+
 @param name Required. The resource name of the SecretVersion in the format [projects/*/secrets/*/versions/*] or [projects/*/locations/*/secrets/*/versions/*]. [projects/*/secrets/*/versions/latest] or [projects/*/locations/*/secrets/*/versions/latest] is an alias to the most recently created SecretVersion. Pattern: [^projects/[^/]+/secrets/[^/]+/versions/[^/]+$]. *)
 
 val destroy :

@@ -18,6 +18,7 @@ let generate_access_token ~name ~body () =
       (Gcloud_runtime.Json_body
          ( Schemas_projects_service_accounts.Generate_access_token_request.jsont,
            body ))
+    ~secret:true
     ~response:
       (Gcloud_runtime.Json
          Schemas_projects_service_accounts.Generate_access_token_response.jsont)
@@ -37,6 +38,7 @@ let generate_id_token ~name ~body () =
       (Gcloud_runtime.Json_body
          ( Schemas_projects_service_accounts.Generate_id_token_request.jsont,
            body ))
+    ~secret:true
     ~response:
       (Gcloud_runtime.Json
          Schemas_projects_service_accounts.Generate_id_token_response.jsont)
@@ -71,6 +73,7 @@ let sign_blob ~name ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_projects_service_accounts.Sign_blob_request.jsont, body))
+    ~secret:true
     ~response:
       (Gcloud_runtime.Json
          Schemas_projects_service_accounts.Sign_blob_response.jsont)
@@ -87,6 +90,7 @@ let sign_jwt ~name ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_projects_service_accounts.Sign_jwt_request.jsont, body))
+    ~secret:true
     ~response:
       (Gcloud_runtime.Json
          Schemas_projects_service_accounts.Sign_jwt_response.jsont)

@@ -22,6 +22,8 @@ val generate_access_token :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Secrets:} the bodies of its request and of its response stay out of the runners' log events.
+
 @param name Required. The resource name of the service account for which the credentials are requested, in the following format: [projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}]. The [-] wildcard character is required; replacing it with a project ID is invalid. Pattern: [^projects/[^/]+/serviceAccounts/[^/]+$]. *)
 
 val generate_id_token :
@@ -37,6 +39,8 @@ val generate_id_token :
 {b Method:} [iamcredentials.projects.serviceAccounts.generateIdToken].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Secrets:} the bodies of its request and of its response stay out of the runners' log events.
 
 @param name Required. The resource name of the service account for which the credentials are requested, in the following format: [projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}]. The [-] wildcard character is required; replacing it with a project ID is invalid. Pattern: [^projects/[^/]+/serviceAccounts/[^/]+$]. *)
 
@@ -66,6 +70,8 @@ val sign_blob :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Secrets:} the bodies of its request and of its response stay out of the runners' log events.
+
 @param name Required. The resource name of the service account for which the credentials are requested, in the following format: [projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}]. The [-] wildcard character is required; replacing it with a project ID is invalid. Pattern: [^projects/[^/]+/serviceAccounts/[^/]+$]. *)
 
 val sign_jwt :
@@ -80,5 +86,7 @@ val sign_jwt :
 {b Method:} [iamcredentials.projects.serviceAccounts.signJwt].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Secrets:} the bodies of its request and of its response stay out of the runners' log events.
 
 @param name Required. The resource name of the service account for which the credentials are requested, in the following format: [projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}]. The [-] wildcard character is required; replacing it with a project ID is invalid. Pattern: [^projects/[^/]+/serviceAccounts/[^/]+$]. *)

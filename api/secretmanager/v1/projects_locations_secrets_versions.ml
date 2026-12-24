@@ -12,6 +12,7 @@ let access ~name () =
          [
            "/v1/"; Gcloud_runtime.path_reserved (Stdlib.Fun.id name); ":access";
          ])
+    ~secret:true
     ~response:
       (Gcloud_runtime.Json Schemas_eff0fbad.Access_secret_version_response.jsont)
     ()

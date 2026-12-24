@@ -176,27 +176,50 @@ let media_pins =
       ("Gcloud_media.storage_generation", "the generation first served") );
   ]
 
-(* The methods whose bodies hold secrets, by method id, and what they
-   hold: they are generated as secret operations (Discovery.convert
-   ~secret: x-openapi-gen-secret, ~secret:true), whose bodies, the
-   request's and the response's, are in none of the runners' log events,
-   whatever the logger (GCLOUD_LOG=trace prints the bodies of the
-   others). gcloud-gen reports a listed method of a whole document that
-   is not in it. *)
+(* The methods whose bodies hold secrets, by method id (the same in
+   every version of an API), and what they hold: they are generated as
+   secret operations (Discovery.convert ~secret: x-openapi-gen-secret,
+   ~secret:true), whose bodies, the request's and the response's, are in
+   none of the runners' log events, whatever the logger (GCLOUD_LOG=trace
+   prints the bodies of the others). [versions]: the versions of the API
+   that have the method; generating a whole document of one of them
+   without it fails (Main.generate), so that a renamed method
+   does not lose its mark unseen. Secret Manager's v1beta1 has no
+   regional secrets. *)
+type secret_method = { id : string; versions : string list; holds : string }
+
 let secret_methods =
   [
-    ( "secretmanager.projects.secrets.versions.access",
-      "the secret's payload, in the response" );
-    ( "secretmanager.projects.locations.secrets.versions.access",
-      "the secret's payload, in the response" );
-    ( "iamcredentials.projects.serviceAccounts.generateAccessToken",
-      "an access token, in the response" );
-    ( "iamcredentials.projects.serviceAccounts.generateIdToken",
-      "an ID token, in the response" );
-    ( "iamcredentials.projects.serviceAccounts.signBlob",
-      "a signature with the service account's key, in the response" );
-    ( "iamcredentials.projects.serviceAccounts.signJwt",
-      "a JWT signed with the service account's key, in the response" );
+    {
+      id = "secretmanager.projects.secrets.versions.access";
+      versions = [ "v1"; "v1beta1"; "v1beta2" ];
+      holds = "the secret's payload, in the response";
+    };
+    {
+      id = "secretmanager.projects.locations.secrets.versions.access";
+      versions = [ "v1"; "v1beta2" ];
+      holds = "the secret's payload, in the response";
+    };
+    {
+      id = "iamcredentials.projects.serviceAccounts.generateAccessToken";
+      versions = [ "v1" ];
+      holds = "an access token, in the response";
+    };
+    {
+      id = "iamcredentials.projects.serviceAccounts.generateIdToken";
+      versions = [ "v1" ];
+      holds = "an ID token, in the response";
+    };
+    {
+      id = "iamcredentials.projects.serviceAccounts.signBlob";
+      versions = [ "v1" ];
+      holds = "a signature with the service account's key, in the response";
+    };
+    {
+      id = "iamcredentials.projects.serviceAccounts.signJwt";
+      versions = [ "v1" ];
+      holds = "a JWT signed with the service account's key, in the response";
+    };
   ]
 
 (* The header carrying a method's apiVersion, as Google's Go generator

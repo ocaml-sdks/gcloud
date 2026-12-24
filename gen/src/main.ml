@@ -743,9 +743,36 @@ let generate ?(single = false) ~merge_patch ~dune ~pages ~annotations_dir
       ~operation_names:Profile_google.operation_names
       ~merge_patch:
         (merge_patch || List.mem_assoc name Profile_google.merge_patch)
-      ~secret:(List.map fst Profile_google.secret_methods)
+      ~secret:
+        (List.map
+           (fun (m : Profile_google.secret_method) -> m.id)
+           Profile_google.secret_methods)
       json
   in
+  (* A method that holds secrets missing from a whole document of a
+     version that has it (a pruned document keeps only some): a renamed
+     method would lose its mark. *)
+  (if Discovery.member Discovery.record_member json = None then
+     match
+       List.filter_map
+         (fun (m : Profile_google.secret_method) ->
+           if
+             String.starts_with ~prefix:(name ^ ".") m.id
+             && List.mem version m.versions
+             && not (List.mem m.id d.secrets)
+           then Some m.id
+           else None)
+         Profile_google.secret_methods
+     with
+     | [] -> ()
+     | missing ->
+         raise
+           (Subset.Error
+              (Printf.sprintf
+                 "%s:%s: not in the document, methods that \
+                  Profile_google.secret_methods marks as holding secrets: %s"
+                 name version
+                 (String.concat ", " missing))));
   (match Discovery.member Discovery.record_member json with
   | Some r ->
       Printf.fprintf !report "  pruned document%s: %d methods, %d schemas\n"
@@ -1079,16 +1106,6 @@ let generate ?(single = false) ~merge_patch ~dune ~pages ~annotations_dir
     (fun id ->
       Printf.fprintf !report "  secret %s: its bodies in no log event\n" id)
     d.secrets;
-  (* A listed method that a whole document lacks: a typo, or a method
-     gone (a pruned document keeps only some). *)
-  if Discovery.member Discovery.record_member json = None then
-    List.iter
-      (fun (id, _) ->
-        if
-          String.starts_with ~prefix:(name ^ ".") id
-          && not (List.mem id d.secrets)
-        then Printf.fprintf !report "  secret %s: not in the document\n" id)
-      Profile_google.secret_methods;
   List.iter
     (fun (id, t) ->
       Printf.fprintf !report "  operation result %s: %s not in the document\n"

@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `6500e74`, navette `cfa5d27`
+`gcloud-services-async`. On openapi-gen `f022f7c`, navette `c6aaab2`
 (navette-kit, httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -334,8 +334,8 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   page's request (idempotent unless the operation says). `Client.with_
   c` is `c` with other settings: `?timeout`, `?retry`, `?headers`,
   `?follow_redirects`, `?credentials` (`~credentials:false`: neither
-  token, API key nor quota project, no token fetched, plain `http` not
-  refused), `?on_response`, `?on_retry` (before each retry: the attempt
+  token, API key nor quota project, no token fetched, plain `http` as
+  without credentials), `?on_response`, `?on_retry` (before each retry: the attempt
   that failed, the delay, openapi-gen's error) and `?verdict`; it shares
   the credentials, cache and connections of `c`. Whether a request may be
   sent again is the operation's: `Gcloud_runtime.with_idempotent`.
@@ -475,6 +475,37 @@ TLS from ocaml-tls.
   redirect's response too; a JavaScript program that links openapi-lwt's
   native backend instead of `openapi-lwt-js` stops at startup with a
   message saying so.
+
+### Since openapi-gen `6500e74`
+
+openapi-gen `f022f7c` and navette `c6aaab2`:
+
+- Plain `http` is decided by each client, with the runners' rule
+  ([Plain http](doc/getting-started.md#plain-http)): without
+  `~allow_http:true`, an `http` URL, the first or a redirect's, may only
+  name this machine or its local link (`localhost`, loopback and
+  link-local addresses, names not resolved), else the request fails with
+  a `Transport` error before it is sent. Credentials still go over plain
+  `http` only to this machine (`Invalid_argument` otherwise). gcloud's
+  `~allow_http` (`Client.make`, `of_credentials`, `default`) now passes
+  to the runner too, so that `~allow_http:true` reaches an emulator on
+  another host, with or without credentials; without it, an anonymous
+  client is refused there too. The httpc clients that the runners make
+  send plain `http` to any host; a client given with `set_client` or
+  `Gcloud_eio.make ~config` keeps its own `cleartext`.
+- The credentials' requests to the metadata server
+  (`metadata.google.internal`, `GCE_METADATA_HOST`, `GCE_METADATA_IP`)
+  and to an external account's `credential_source.url` may use plain
+  `http` to any host; token endpoints, a service-account key's
+  `token_uri` among them, only to this machine and its local link.
+  `Gcloud_auth.http`'s `send` takes `?allow_http`, and `make_http`'s
+  `run` gets it.
+- `Gcloud_pubsub_*.emulator_client` allows plain `http`, so that
+  `PUBSUB_EMULATOR_HOST` may name another host.
+- httpc reads the system's CA certificates at the first `https`
+  connection, the directories of `SSL_CERT_DIR` too; `Gcloud_eio.make`
+  no longer raises `Failure` when they cannot be read: `https` requests
+  fail with a `Transport` error instead.
 
 ### Service layers
 

@@ -22,6 +22,8 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/datastore].
 
+{b Secrets:} the bodies of its request and of its response stay out of the runners' log events.
+
 @param parent Required. A parent name of the form [projects/{project_id}/databases/{database_id}] Pattern: [^projects/[^/]+/databases/[^/]+$].
 
 @param user_creds_id Required. The ID to use for the user creds, which will become the final component of the user creds's resource name. This value should be 4-63 characters. Valid characters are /a-z-/ with first character a letter and the last a letter or a number. Must not be UUID-like /\[0-9a-f\]\{8\}(-\[0-9a-f\]\{4\})\{3\}-\[0-9a-f\]\{12\}/. *)
@@ -108,5 +110,7 @@ val reset_password :
 {b Method:} [firestore.projects.databases.userCreds.resetPassword].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/datastore].
+
+{b Secrets:} the bodies of its request and of its response stay out of the runners' log events.
 
 @param name Required. A name of the form [projects/{project_id}/databases/{database_id}/userCreds/{user_creds_id}] Pattern: [^projects/[^/]+/databases/[^/]+/userCreds/[^/]+$]. *)

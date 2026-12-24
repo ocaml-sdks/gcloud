@@ -19,6 +19,7 @@ let create ~project_id ~service_account_email ?user_project () =
            [ ("serviceAccountEmail", Stdlib.Fun.id service_account_email) ];
            Gcloud_runtime.Query.opt "userProject" Stdlib.Fun.id user_project;
          ])
+    ~secret:true
     ~response:(Gcloud_runtime.Json Schemas_projects_hmac_keys.Hmac_key.jsont) ()
 
 let delete ~project_id ~access_id ?user_project () =

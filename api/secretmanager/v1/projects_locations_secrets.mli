@@ -21,6 +21,8 @@ val add_version :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
+{b Secrets:} the bodies of its request and of its response stay out of the runners' log events.
+
 @param parent Required. The resource name of the Secret to associate with the SecretVersion in the format [projects/*/secrets/*] or [projects/*/locations/*/secrets/*]. Pattern: [^projects/[^/]+/locations/[^/]+/secrets/[^/]+$]. *)
 
 val create :
@@ -66,6 +68,8 @@ val enable_managed_rotation :
 {b Method:} [secretmanager.projects.locations.secrets.enableManagedRotation].
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
+
+{b Secrets:} the bodies of its request and of its response stay out of the runners' log events.
 
 @param parent Required. The resource name of the Secret to associate with the SecretVersion in the format [projects/*/secrets/*] or [projects/*/locations/*/secrets/*]. Pattern: [^projects/[^/]+/locations/[^/]+/secrets/[^/]+$]. *)
 

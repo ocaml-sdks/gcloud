@@ -22,6 +22,8 @@ val create :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/devstorage.full_control].
 
+{b Secrets:} the bodies of its request and of its response stay out of the runners' log events.
+
 @param project_id Project ID owning the service account.
 
 @param service_account_email Email address of the service account.

@@ -17,6 +17,7 @@ let add_version ~parent ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_65dc254b.Add_secret_version_request.jsont, body))
+    ~secret:true
     ~response:(Gcloud_runtime.Json Schemas_f04a4414.Secret_version.jsont) ()
 
 let create ~parent ?secret_id ~body () =
@@ -59,6 +60,7 @@ let enable_managed_rotation ~parent ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_65dc254b.Enable_managed_rotation_request.jsont, body))
+    ~secret:true
     ~response:(Gcloud_runtime.Json Schemas_f04a4414.Secret_version.jsont) ()
 
 let get ~name () =

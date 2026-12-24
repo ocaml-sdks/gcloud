@@ -19,6 +19,7 @@ let create ~parent ?user_creds_id ~body () =
     ~body:
       (Gcloud_runtime.Json_body
          (Schemas_projects_databases_user_creds.User_creds.jsont, body))
+    ~secret:true
     ~response:
       (Gcloud_runtime.Json
          Schemas_projects_databases_user_creds.User_creds.jsont) ()
@@ -94,6 +95,7 @@ let reset_password ~name ~body () =
          ( Schemas_projects_databases_user_creds.Reset_user_password_request
            .jsont,
            body ))
+    ~secret:true
     ~response:
       (Gcloud_runtime.Json
          Schemas_projects_databases_user_creds.User_creds.jsont) ()

@@ -26,6 +26,16 @@
   lwt
   lwt.unix))
 
+; The same with openapi-lwt's default backend, httpc's: no other linked.
+
+(rule
+ (copy live_lwt.ml live_lwt_httpc.ml))
+
+(executable
+ (name live_lwt_httpc)
+ (modules live_lwt_httpc)
+ (libraries storage_live gcloud-services-lwt.storage gcloud-lwt lwt lwt.unix))
+
 (executable
  (name live_eio)
  (modules live_eio)

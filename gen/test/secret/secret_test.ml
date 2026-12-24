@@ -80,7 +80,7 @@ let generate doc name =
     Printf.printf "Secrets notes: %d\n" notes)
 
 let () =
-  (* A whole document of a version with the method: marked (v1beta1 has
+  (* A whole document of a version with the methods: marked (v1beta1 has
      no regional secrets, which is not an error). *)
   generate "secretmanager.v1beta1.json" "sm";
   (* A whole document without three of its version's methods: an

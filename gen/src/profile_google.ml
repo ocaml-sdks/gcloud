@@ -185,7 +185,8 @@ let media_pins =
    that have the method; generating a whole document of one of them
    without it fails (Main.generate), so that a renamed method
    does not lose its mark unseen. Secret Manager's v1beta1 has no
-   regional secrets. *)
+   regional secrets, and only its v1 has managed rotation. Firestore's
+   other methods of user credentials answer without the password. *)
 type secret_method = { id : string; versions : string list; holds : string }
 
 let secret_methods =
@@ -199,6 +200,41 @@ let secret_methods =
       id = "secretmanager.projects.locations.secrets.versions.access";
       versions = [ "v1"; "v1beta2" ];
       holds = "the secret's payload, in the response";
+    };
+    {
+      id = "secretmanager.projects.secrets.addVersion";
+      versions = [ "v1"; "v1beta1"; "v1beta2" ];
+      holds = "the secret's payload, in the request";
+    };
+    {
+      id = "secretmanager.projects.locations.secrets.addVersion";
+      versions = [ "v1"; "v1beta2" ];
+      holds = "the secret's payload, in the request";
+    };
+    {
+      id = "secretmanager.projects.secrets.enableManagedRotation";
+      versions = [ "v1" ];
+      holds = "a Cloud SQL user's password, in the request";
+    };
+    {
+      id = "secretmanager.projects.locations.secrets.enableManagedRotation";
+      versions = [ "v1" ];
+      holds = "a Cloud SQL user's password, in the request";
+    };
+    {
+      id = "storage.projects.hmacKeys.create";
+      versions = [ "v1" ];
+      holds = "the HMAC key's secret, in the response";
+    };
+    {
+      id = "firestore.projects.databases.userCreds.create";
+      versions = [ "v1" ];
+      holds = "the generated password, in the response";
+    };
+    {
+      id = "firestore.projects.databases.userCreds.resetPassword";
+      versions = [ "v1" ];
+      holds = "the new password, in the response";
     };
     {
       id = "iamcredentials.projects.serviceAccounts.generateAccessToken";

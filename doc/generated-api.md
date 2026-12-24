@@ -545,13 +545,16 @@ let get client ~bucket =
 `GCLOUD_LOG=info` logs retries and failures on stderr, `GCLOUD_LOG=debug`
 every request; API keys, upload session URIs and other secrets in URLs are
 redacted (`Gcloud_runtime.log_redact`). `GCLOUD_LOG=trace` adds the
-bodies of API requests and responses, which may hold secrets (Secret
-Manager's `addVersion` request, Storage's `hmacKeys.create` answer):
-for debugging only. The bodies of secret operations are in no log
-event, whatever the logger: the token endpoints' requests, Secret
-Manager's `access` of a secret version (global and regional), IAM
+bodies of API requests and responses, the application's data, which
+may be confidential: for debugging only. The bodies of secret
+operations are in no log event, whatever the logger: the token
+endpoints' requests, and the generated operations whose bodies hold
+secrets or credentials: Secret Manager's `access` of a secret version,
+`addVersion` and `enableManagedRotation` (global and regional), IAM
 Credentials' `generateAccessToken`, `generateIdToken`, `signBlob` and
-`signJwt` ([Authentication](authentication.md#tokens-in-logs)). Their
+`signJwt`, Storage's `projects.hmacKeys.create`, Firestore's
+`projects.databases.userCreds.create` and `resetPassword`
+([Authentication](authentication.md#tokens-in-logs)). Their
 operations are made with `~secret:true`, and their documentation says
 so ("Secrets"); `gcloud-gen` marks them by their Discovery method ids,
 in every version of their API, and fails, naming the method, on a whole

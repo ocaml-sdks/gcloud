@@ -165,10 +165,12 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
 - Methods whose bodies hold secrets are generated as secret operations
   (`~secret:true`, their docs' "Secrets"), whose bodies, the request's
   and the response's, are in no log event of the runners, whatever the
-  logger: Secret Manager's `access` of a secret version (global and
-  regional) and IAM Credentials' `generateAccessToken`,
-  `generateIdToken`, `signBlob` and `signJwt`, in every version of
-  their API. `gcloud-gen` marks them by their Discovery method ids
+  logger: Secret Manager's `access` of a secret version, `addVersion`
+  and `enableManagedRotation` (global and regional), IAM Credentials'
+  `generateAccessToken`, `generateIdToken`, `signBlob` and `signJwt`,
+  Storage's `projects.hmacKeys.create` and Firestore's
+  `projects.databases.userCreds.create` and `resetPassword`, in every
+  version of their API. `gcloud-gen` marks them by their Discovery method ids
   (openapi-gen's `x-openapi-gen-secret`), and fails on a whole document
   of a version that has one of them but lacks it, naming the method, so
   that a renamed method does not lose its mark unseen.
@@ -345,15 +347,13 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   Lwt.
 - `GCLOUD_LOG=trace` logs each API request with its body and the
   response's (openapi-gen's `trace` level): for debugging only, since
-  some hold secrets (Secret Manager's `addVersion` request, Storage's
-  `hmacKeys.create` answer). Secret operations (openapi-gen's
+  they hold the application's data. Secret operations (openapi-gen's
   `Openapi_runtime.op.secret`) are logged without their bodies, whatever
   the logger, `GCLOUD_LOG=trace` or a `~log` of one's own: every request
   of the token clients (the runners' `http`: token endpoints, the
   metadata server, IAM Credentials as a credentials source), so that no
   client secret, assertion or token reaches a log, and the generated
-  operations that read a secret or make a credential (Secret Manager's
-  `access`, IAM Credentials' tokens and signatures; above).
+  operations whose bodies hold secrets or credentials (above).
 
 ### Since openapi-gen `48d60e9`
 

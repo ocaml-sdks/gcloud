@@ -463,17 +463,25 @@ body, neither the request's nor the response's, whatever the logger,
   server, OAuth 2.0 and STS token endpoints, IAM Credentials as a
   credentials source, impersonation included), whose bodies are client
   secrets, signed assertions, refresh and access tokens;
-- the generated operations whose bodies hold secrets: Secret Manager's
-  `access` of a secret version (`Projects.Secrets.Versions.access` and
-  `Projects.Locations.Secrets.Versions.access`, and so the layer's
-  `access`, `get` and `get_opt`), and IAM Credentials'
-  `generateAccessToken`, `generateIdToken`, `signBlob` (and so Storage's
-  `iam_signer`) and `signJwt`.
+- the generated operations whose bodies hold secrets or credentials:
+  - Secret Manager's `access` of a secret version
+    (`Projects.Secrets.Versions.access` and
+    `Projects.Locations.Secrets.Versions.access`, and so the layer's
+    `access`, `get` and `get_opt`), `addVersion` (`Projects.Secrets` and
+    `Projects.Locations.Secrets`, and so the layer's `add_version`), whose
+    request carries the payload, and `enableManagedRotation` (the same
+    two), whose request may carry a Cloud SQL user's password;
+  - IAM Credentials' `generateAccessToken`, `generateIdToken`,
+    `signBlob` (and so Storage's `iam_signer`) and `signJwt`;
+  - Storage's `projects.hmacKeys.create`, whose answer has the key's
+    secret;
+  - Firestore's `projects.databases.userCreds.create` and
+    `resetPassword`, whose answers have the generated password.
 
 `GCLOUD_LOG=trace` prints the bodies of the other API requests and
-responses, some of which hold secrets: Secret Manager's `addVersion`
-request carries the payload, and Storage's `hmacKeys.create` answers
-the key's secret. It is for debugging, never for logs that are kept.
+responses: the application's data (Pub/Sub messages, Firestore
+documents, BigQuery rows, log entries...), which may be confidential.
+It is for debugging, never for logs that are kept.
 What reaches `Logs` depends on the runner's HTTP stack (measured with a
 reporter recording every message at `Debug`):
 

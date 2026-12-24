@@ -722,14 +722,13 @@ struct
                     t1 ();
                     t2 ())
             in
-            ignore error;
             begin match r with
             | `Changed -> admitted c
             | `Deadline ->
                 return
                   (Error
                      (local Code.Deadline_exceeded
-                        "deadline exceeded waiting for a connection"))
+                        ("deadline exceeded waiting for a connection: " ^ error)))
             end
         | Some (until, error) ->
             return
@@ -852,7 +851,17 @@ struct
             R.timer ch.scope
               (Float.max 0. (d -. R.now ()))
               (fun () ->
-                cancel_with c (local Code.Deadline_exceeded "deadline exceeded"))
+                (* A call that never had a stream says why: the channel's
+                   last connection error, if any. *)
+                let message =
+                  match (c.cur, ch.last_error) with
+                  | Some a, _ when a.pulled || a.headers <> None ->
+                      "deadline exceeded"
+                  | _, Some e ->
+                      "deadline exceeded waiting for a connection: " ^ e
+                  | _, None -> "deadline exceeded"
+                in
+                cancel_with c (local Code.Deadline_exceeded message))
       | None -> ());
       let* () =
         R.catch

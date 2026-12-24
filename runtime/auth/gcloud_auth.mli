@@ -365,7 +365,10 @@ module type S = sig
             408, 429 and 5xx, as an idempotent request whatever its
             method), returning any response, or [Error] when there
             is none. Header names are in lowercase in 2xx responses; error
-            responses have none. *)
+            responses have none. Through {!make_http}, the runners' [http],
+            every request is sent as a secret operation
+            ({!Openapi_runtime.op.secret}), whatever its [secret] field:
+            its bodies and its response's are in no log event. *)
     now : unit -> float;  (** Seconds since the epoch. *)
   }
   (** How providers reach token endpoints: the runners build one
@@ -379,7 +382,8 @@ module type S = sig
       Gcloud_runtime.raw Gcloud_runtime.op ->
       (Gcloud_runtime.raw, Openapi_runner.error) result io) ->
     http
-  (** An {!type-http} from a runner's [run] of a raw operation. *)
+  (** An {!type-http} from a runner's [run] of a raw operation, marked
+      secret ({!Openapi_runtime.op.secret}) for every request. *)
 
   (** {2 Credentials} *)
 

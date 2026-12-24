@@ -133,6 +133,7 @@ module Make (R : RUNNER) = struct
           url = "https://oauth2.googleapis.com/tokeninfo";
           headers = [ ("Content-Type", "application/x-www-form-urlencoded") ];
           body = Some ("access_token=" ^ t.token);
+          secret = true;
         }
     in
     let short s =

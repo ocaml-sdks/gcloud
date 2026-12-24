@@ -1009,7 +1009,9 @@ module Make (Io : IO) = struct
              method. Their bodies hold secrets (client secrets, assertions,
              refresh and access tokens), and so do some of the metadata
              server's answers: every request of this client is secret,
-             its bodies in no log event. *)
+             its bodies in no log event, whatever the request's [secret]
+             (the requests built here, and openapi-oauth2's through
+             Gcloud_oauth.Token_runner, say it too). *)
           let op =
             Openapi_runtime.make ~meth
               ~base_url:(Gcloud_runtime.url_origin u)
@@ -1248,6 +1250,7 @@ module Make (Io : IO) = struct
         headers =
           ("Content-Type", "application/x-www-form-urlencoded") :: headers;
         body = Some (form_encode fields);
+        secret = true;
       }
 
   let post_json http ~headers url j =
@@ -1257,6 +1260,7 @@ module Make (Io : IO) = struct
         url;
         headers = ("Content-Type", "application/json") :: headers;
         body = Some (json_to_string j);
+        secret = true;
       }
 
   (* A 2xx JSON body, decoded with [f]; errors otherwise. *)
@@ -1439,7 +1443,13 @@ module Make (Io : IO) = struct
       let url = url ?getenv ?query path in
       let* r =
         http.send ~attempts:5
-          { meth = "GET"; url; headers = [ flavor ]; body = None }
+          {
+            meth = "GET";
+            url;
+            headers = [ flavor ];
+            body = None;
+            secret = true;
+          }
       in
       return
         (match r with
@@ -1506,6 +1516,7 @@ module Make (Io : IO) = struct
               url = "http://" ^ ip;
               headers = [ flavor ];
               body = None;
+              secret = true;
             }
         in
         return
@@ -1769,7 +1780,9 @@ module Make (Io : IO) = struct
         | Error m ->
             return (Error (Invalid_credentials ("subject token: " ^ m))))
     | Url_source { url; headers; format } -> (
-        let* r = http.send { meth = "GET"; url; headers; body = None } in
+        let* r =
+          http.send { meth = "GET"; url; headers; body = None; secret = true }
+        in
         match r with
         | Error message -> return (Error (Unreachable { url; message }))
         | Ok r when r.status < 200 || r.status >= 300 ->

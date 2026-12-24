@@ -10,15 +10,13 @@ type conn = Openapi_eio.t
 
 val make :
   ?authenticator:X509.Authenticator.t ->
-  ?transport:Openapi_eio.Transport.t ->
   net:_ Eio.Net.t ->
   clock:_ Eio.Time.clock ->
   unit ->
   conn
 (** [make ~net ~clock ()] is a connection context ([Openapi_eio.make]), such
     as [make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()]:
-    [authenticator] defaults to the system's CA certificates; [transport]
-    ({!Openapi_eio.Transport}) sends the requests instead of cohttp. *)
+    [authenticator] defaults to the system's CA certificates. *)
 
 (** {1 Credentials} *)
 

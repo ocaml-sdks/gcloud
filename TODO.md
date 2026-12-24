@@ -163,8 +163,6 @@ No release is planned yet.
   of a stream, as Google sends them (tested with scripted answers).
 - Resource Manager: the subset's methods decoded on real answers (only
   its errors were seen).
-- `Gcloud_eio.make ~transport` (openapi-eio's other transports, such as
-  httpc's): not tried.
 - `.github/workflows/live.yml` has never run (it needs a service account
   and workload identity federation set up for the repository); the role
   names in its comments are from Google's documentation.

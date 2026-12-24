@@ -37,8 +37,12 @@ let () =
         {
           h with
           Gcloud_eio.Auth.send =
-            (fun ?timeout ?attempts (r : Openapi_runner.http_request) ->
-              h.send ?timeout ?attempts
+            (fun ?timeout
+              ?attempts
+              ?allow_http
+              (r : Openapi_runner.http_request)
+            ->
+              h.send ?timeout ?attempts ?allow_http
                 { r with url = Logs_check.rewrite ~base r.url });
         }
       in

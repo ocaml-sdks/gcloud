@@ -69,10 +69,13 @@ module Client : sig
     t
   (** [base_url] replaces the root URL of every operation (e.g. an emulator's,
       [http://localhost:8085/]; emulators normally take an [Anonymous]
-      client). Credentials (but [Anonymous]) are not sent over plain [http]
-      to another machine than this one: such a request fails with
-      [Invalid_argument] before any token is fetched, unless [allow_http]
-      (default [false]). [timeout]: per attempt, in seconds (default
+      client). Unless [allow_http] (default [false]), plain [http] is
+      refused to other hosts: credentials (but [Anonymous]) go only to this
+      machine (else [Invalid_argument], before any token is fetched), other
+      requests and redirects only to this machine and its local link (else
+      a [Transport] error, before anything is sent); host names are not
+      resolved for this (the Getting started guide, "Plain http").
+      [timeout]: per attempt, in seconds (default
       60). [user_agent] is prepended to {!Gcloud_runtime.user_agent}.
       [quota_project] is sent as [x-goog-user-project]. [retry]: the policy
       (default {!Openapi_runner.Retry.default}: 2 retries); what is retried
@@ -229,8 +232,9 @@ module Client : sig
       - With [~credentials:false], the requests carry none of the client's
         credentials: no [Authorization], no API key, no
         [x-goog-user-project], and no token is fetched. Such a request may
-        go over plain [http] ({!make}'s [allow_http] is about
-        credentials). It is for a URL that carries its own authorization,
+        go over plain [http] to this machine and its local link, and to
+        any host if the client allows it ({!make}'s [allow_http]). It is
+        for a URL that carries its own authorization,
         such as a signed URL. The client's headers and the operation's are
         sent as they are, and the request goes where any other goes: to
         the client's [base_url] if it has one, else to the operation's

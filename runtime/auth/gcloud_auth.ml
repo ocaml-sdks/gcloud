@@ -752,6 +752,7 @@ module type S = sig
     send :
       ?timeout:float ->
       ?attempts:int ->
+      ?allow_http:bool ->
       Openapi_runner.http_request ->
       (Gcloud_runtime.raw, string) result io;
     now : unit -> float;
@@ -762,6 +763,7 @@ module type S = sig
     run:
       (timeout:float option ->
       retry:Openapi_runner.Retry.t ->
+      allow_http:bool ->
       Gcloud_runtime.raw Gcloud_runtime.op ->
       (Gcloud_runtime.raw, Openapi_runner.error) result io) ->
     http
@@ -973,13 +975,15 @@ module Make (Io : IO) = struct
     send :
       ?timeout:float ->
       ?attempts:int ->
+      ?allow_http:bool ->
       Openapi_runner.http_request ->
       (Gcloud_runtime.raw, string) result Io.t;
     now : unit -> float;
   }
 
   let make_http ~now ~run =
-    let send ?timeout ?(attempts = 3) (r : Openapi_runner.http_request) =
+    let send ?timeout ?(attempts = 3) ?(allow_http = false)
+        (r : Openapi_runner.http_request) =
       let meth =
         match r.meth with
         | "POST" -> `POST
@@ -1023,7 +1027,7 @@ module Make (Io : IO) = struct
           let retry =
             Openapi_runner.Retry.make ~max_retries:(max 0 (attempts - 1)) ()
           in
-          let* r = run ~timeout ~retry op in
+          let* r = run ~timeout ~retry ~allow_http op in
           let rec response : Openapi_runner.error -> _ = function
             | Status { status; body; _ } | Unexpected { status; body; _ } ->
                 Ok { Gcloud_runtime.status; headers = []; body }
@@ -1442,7 +1446,7 @@ module Make (Io : IO) = struct
     let fetch http ?getenv ?query path =
       let url = url ?getenv ?query path in
       let* r =
-        http.send ~attempts:5
+        http.send ~attempts:5 ~allow_http:true
           {
             meth = "GET";
             url;
@@ -1510,7 +1514,7 @@ module Make (Io : IO) = struct
           | None -> if hint then 3 else 1
         in
         let* r =
-          http.send ~timeout ~attempts
+          http.send ~timeout ~attempts ~allow_http:true
             {
               meth = "GET";
               url = "http://" ^ ip;
@@ -1781,7 +1785,9 @@ module Make (Io : IO) = struct
             return (Error (Invalid_credentials ("subject token: " ^ m))))
     | Url_source { url; headers; format } -> (
         let* r =
-          http.send { meth = "GET"; url; headers; body = None; secret = true }
+          (* Checked by [check_urls], unless the file is trusted. *)
+          http.send ~allow_http:true
+            { meth = "GET"; url; headers; body = None; secret = true }
         in
         match r with
         | Error message -> return (Error (Unreachable { url; message }))

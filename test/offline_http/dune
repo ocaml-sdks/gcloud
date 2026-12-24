@@ -1,8 +1,10 @@
 ; The httpc client of openapi-lwt's and openapi-async's default backends
-; in the offline tests, given before their first request: no TLS (https
-; URLs fail) and no proxy, so that a test reads neither the machine's CA
-; certificates nor its proxy variables, and what it logs is the same on
-; every machine. Linked whole (-linkall): a test only lists the library.
+; in the offline tests, given before their first request: no proxy, so
+; that a test does not read the machine's proxy variables, which could
+; send its requests to 127.0.0.1 elsewhere; no TLS, so that an https URL
+; fails at once rather than reaching the network; plain http to any host,
+; as the backends' own client, so that the runners' allow_http alone
+; decides. Linked whole (-linkall): a test only lists the library.
 
 (library
  (name offline_http_lwt)

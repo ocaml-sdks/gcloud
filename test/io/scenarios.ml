@@ -990,10 +990,15 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
-  (* Credentials over plain http go to this machine only, unless allowed. *)
+  (* Plain http: credentials go to this machine only, other requests to
+     this machine and its local link (the runner's rule), unless the
+     client allows plain http. 127.1, which the resolver takes for
+     127.0.0.1, is not a loopback address for either rule (they read
+     dotted quads only): another host, which the fake answers offline. *)
   let plain_http server =
-    pr "== credentials over plain http";
-    F.set_handler server (fun _ -> F.json {|{"name":"t"}|});
+    pr "== plain http";
+    let local = F.base_url server in
+    let other = "http://127.1:" ^ List.nth (String.split_on_char ':' local) 2 in
     let get = P.Projects.Topics.get ~topic:"projects/p/topics/t" () in
     let try_ what ?allow_http base_url auth =
       let* r =
@@ -1001,16 +1006,21 @@ module Make (R : RUNNER) = struct
           (fun () ->
             R.bind
               (R.run (R.client_with ?allow_http ~base_url auth) get)
-              (fun _ -> R.return "sent"))
+              (fun _ -> R.return "answered"))
           (function
             | Invalid_argument m -> R.return ("refused: " ^ m)
+            | G.Error (G.Other (Openapi_runner.Transport m))
+              when String.starts_with ~prefix:"plain http to " m ->
+                R.return ("refused by the runner: " ^ m)
             | G.Error (G.Other (Openapi_runner.Transport _)) ->
                 R.return "sent (no such host)"
             | e -> R.return (Printexc.to_string e))
       in
       pr "%s: %s" what r;
+      show_requests server;
       R.return ()
     in
+    F.set_handler server (fun _ -> F.json {|{"name":"t"}|});
     let remote = "http://emulator.invalid:8085" in
     let* () = try_ "a token, remote" remote (G.Bearer "secret-token") in
     let* () = try_ "an API key, remote" remote (G.Api_key "secret-key") in
@@ -1020,10 +1030,36 @@ module Make (R : RUNNER) = struct
     in
     let* () = try_ "anonymous, remote" remote G.Anonymous in
     let* () = try_ "a token, https" "https://emulator.invalid" (G.Bearer "t") in
+    let* () = try_ "a token, loopback" local (G.Bearer "secret-token") in
+    let* () = try_ "anonymous, another host" other G.Anonymous in
+    let* () = try_ "a token, another host" other (G.Bearer "secret-token") in
     let* () =
-      try_ "a token, loopback" (F.base_url server) (G.Bearer "secret-token")
+      try_ "anonymous, another host, ~allow_http:true" ~allow_http:true other
+        G.Anonymous
     in
-    show_requests server;
+    let* () =
+      try_ "a token, another host, ~allow_http:true" ~allow_http:true other
+        (G.Bearer "secret-token")
+    in
+    (* Redirects to plain http: checked again, whatever the first URL. *)
+    F.set_handler server (fun r ->
+        if
+          List.assoc_opt "host" r.headers
+          = Some (String.sub other 7 (String.length other - 7))
+        then F.json {|{"name":"t"}|}
+        else
+          F.json ~status:302
+            ~headers:[ ("Location", other ^ "/v1/projects/p/topics/t") ]
+            "");
+    let* () = try_ "anonymous, redirected to another host" local G.Anonymous in
+    let* () =
+      try_ "a token, redirected to another host" local (G.Bearer "secret-token")
+    in
+    let* () =
+      try_ "anonymous, redirected to another host, ~allow_http:true"
+        ~allow_http:true local G.Anonymous
+    in
+    F.set_handler server (fun _ -> F.json {|{"name":"t"}|});
     R.return ()
 
   (* What logs and errors show of credentials. *)
@@ -1184,20 +1220,25 @@ module Make (R : RUNNER) = struct
     pr "tokens fetched: %d" (Atomic.get fetched);
     let* () = case "credentials" provided in
     pr "tokens fetched: %d" (Atomic.get fetched);
-    (* Nothing to refuse over plain http to another machine. *)
-    let remote ?credentials what =
+    (* No credentials to refuse over plain http to another machine: the
+       runner's rule alone, which ~allow_http lifts. *)
+    let remote ?credentials ?allow_http what =
       let* r =
         R.catch
           (fun () ->
             R.bind
               (R.run
                  (R.with_ ?credentials
-                    (R.client_with ~base_url:"http://emulator.invalid:8085"
+                    (R.client_with ?allow_http
+                       ~base_url:"http://emulator.invalid:8085"
                        (G.Bearer "secret-token")))
                  get)
               (fun _ -> R.return "sent"))
           (function
             | Invalid_argument _ -> R.return "refused"
+            | G.Error (G.Other (Openapi_runner.Transport m))
+              when String.starts_with ~prefix:"plain http to " m ->
+                R.return "refused by the runner"
             | G.Error (G.Other (Openapi_runner.Transport _)) ->
                 R.return "sent (no such host)"
             | e -> R.return (Printexc.to_string e))
@@ -1208,6 +1249,10 @@ module Make (R : RUNNER) = struct
     let* () = remote "a token, remote http" in
     let* () =
       remote ~credentials:false "a token, remote http, ~credentials:false"
+    in
+    let* () =
+      remote ~credentials:false ~allow_http:true
+        "a token, remote http, ~credentials:false ~allow_http:true"
     in
     pr "== redirects";
     F.set_handler server (fun r ->

@@ -226,8 +226,8 @@ let check_plain_http ~what ~allow ?base_url op =
     | Some h ->
         invalid_arg
           (Printf.sprintf
-             "%s: credentials would go to %s over plain http (use an anonymous \
-              client, or ~allow_http:true)"
+             "%s: credentials would go to %s over plain http (a client allows \
+              it with ~allow_http:true)"
              what h)
     | None -> ()
 

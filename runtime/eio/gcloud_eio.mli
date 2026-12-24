@@ -23,10 +23,13 @@ val make :
     such as [make ~sw ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock
     env) ()]: a new httpc client, whose connections stay open until [sw]
     ends, or until they have been idle for a while. [authenticator]
-    defaults to the system's CA certificates; [config] is httpc's
-    ([Httpc.Client.default_config] by default: the proxies of the
-    environment, the limits of the pool). Raises [Failure] when the
-    system's CA certificates cannot be read. *)
+    defaults to the system's CA certificates, read at the first https
+    connection (if they cannot be read, https requests fail with a
+    [Transport] error). [config] is httpc's: by default
+    [Httpc.Client.default_config] (the proxies of the environment, the
+    limits of the pool), but with plain http to any host, which each
+    client's [allow_http] then decides ({!Client.make}). A [config] of the
+    program's keeps its own [cleartext], which applies on top. *)
 
 (** {1 Credentials} *)
 
@@ -157,7 +160,8 @@ module Client : sig
       [Invalid_argument]), whether to
       [follow_redirects], [~credentials:false] (none of the client's
       credentials: no [Authorization], API key or [x-goog-user-project], no
-      token fetched, plain [http] not refused), [on_response] (every
+      token fetched, plain [http] as without credentials: {!make}'s
+      [allow_http]), [on_response] (every
       response, a redirect's included), [on_retry] (before each retry: the attempt that failed,
       from 1, the delay and the runner's error) and [verdict] (how a
       failure is retried: the runner's error and the verdict of

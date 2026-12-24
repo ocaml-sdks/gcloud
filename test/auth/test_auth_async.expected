@@ -171,7 +171,7 @@ after the renewal: fresh for Bearer user-2
   > token request
   > GET /api [Bearer user-2] [no quota project]
 -- plain http to another machine: refused before any token
-call: Invalid_argument: credentials would go to 192.0.2.1 over plain http (use an anonymous client, or ~allow_http:true)
+call: Invalid_argument: credentials would go to 192.0.2.1 over plain http (a client allows it with ~allow_http:true)
   token requests: 0; API requests: 0
 == the provider failing
 -- transient: a token endpoint down once
@@ -289,6 +289,11 @@ token: sa-1, expires at t0+3600
 self-signed: {"alg":"RS256","typ":"JWT","kid":"kid-1"} {"iss":"sa@p.iam.gserviceaccount.com","sub":"sa@p.iam.gserviceaccount.com","aud":"https://storage.googleapis.com/","iat":1800000000,"exp":1800003600} (signature: 342 chars), JWT, expires at t0+3600
 with scopes: {"iss":"sa@p.iam.gserviceaccount.com","sub":"sa@p.iam.gserviceaccount.com","scope":"a b","iat":1800000000,"exp":1800003600}
   requests: 0
+== plain http to another host
+metadata server detected: true (requests: 1)
+metadata server token: gce-1, expires at t0+3599 (requests: 1)
+service account, token_uri in plain http: error: http://OTHER/token: plain http to 127.1, which is not this machine: the request would travel unencrypted, which a client allows with ~allow_http:true (requests: 0)
+service account, token_uri in plain http to this machine: sa, expires at t0+3600 (requests: 1)
 == impersonation
 access token: impersonated-1, expires at t0+3600
   > POST /iam/v1/projects/-/serviceAccounts/target@p.iam.gserviceaccount.com:generateAccessToken

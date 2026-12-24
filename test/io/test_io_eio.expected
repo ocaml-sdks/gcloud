@@ -26,7 +26,8 @@ credentials: t
   > GET authorization: yes, x-goog-user-project: no, key: no
 tokens fetched: 1
 a token, remote http: refused
-a token, remote http, ~credentials:false: sent (no such host)
+a token, remote http, ~credentials:false: refused by the runner
+a token, remote http, ~credentials:false ~allow_http:true: sent (no such host)
 == redirects
 a 302: projects/p/topics/moved
   statuses: 302 200
@@ -132,7 +133,7 @@ a line over max_size (64): error: HTTP 200, unexpected response: a line longer t
 a bearer token: sum 1, stopped false; items 1; fed true, finish true; sent: authorization true, query []
 ~credentials:false: sum 1, stopped false; items 1; fed true, finish true; sent: authorization false, query []
 an API key: sum 1, stopped false; items 1; fed true, finish true; sent: authorization false, query [key=k]
-a token over plain http: error: Invalid_argument: Gcloud_eio: credentials would go to stream.invalid over plain http (use an anonymous client, or ~allow_http:true); items none; fed false, finish false; sent: nothing
+a token over plain http: error: Invalid_argument: Gcloud_eio: credentials would go to stream.invalid over plain http (a client allows it with ~allow_http:true); items none; fed false, finish false; sent: nothing
 ~timeout:1., 0.6 s between events: sum 6, stopped false; items 1 2 3; fed true, finish true
 ~timeout:0.3, stalled: error: transport error; items 1; fed true, finish false
 ~timeout:0.3 ~count_pauses:true, on_item waiting 1 s: error: transport error
@@ -178,13 +179,26 @@ a token, 503 then 200: 5 events, the secret in: logs false, the error false
 a token, no server: 6 events, the secret in: logs false, the error false
 an API key, 401: 3 events, the secret in: logs false, the error false
 an API key, no server: 6 events, the secret in: logs false, the error false
-== credentials over plain http
-a token, remote: refused: Gcloud_eio: credentials would go to emulator.invalid over plain http (use an anonymous client, or ~allow_http:true)
-an API key, remote: refused: Gcloud_eio: credentials would go to emulator.invalid over plain http (use an anonymous client, or ~allow_http:true)
+== plain http
+a token, remote: refused: Gcloud_eio: credentials would go to emulator.invalid over plain http (a client allows it with ~allow_http:true)
+an API key, remote: refused: Gcloud_eio: credentials would go to emulator.invalid over plain http (a client allows it with ~allow_http:true)
 a token, remote, ~allow_http:true: sent (no such host)
-anonymous, remote: sent (no such host)
+anonymous, remote: refused by the runner: plain http to emulator.invalid, which is not this machine: the request would travel unencrypted, which a client allows with ~allow_http:true
 a token, https: sent (no such host)
-a token, loopback: sent
+a token, loopback: answered
+  > GET /v1/projects/p/topics/t
+anonymous, another host: refused by the runner: plain http to 127.1, which is not this machine: the request would travel unencrypted, which a client allows with ~allow_http:true
+a token, another host: refused: Gcloud_eio: credentials would go to 127.1 over plain http (a client allows it with ~allow_http:true)
+anonymous, another host, ~allow_http:true: answered
+  > GET /v1/projects/p/topics/t
+a token, another host, ~allow_http:true: answered
+  > GET /v1/projects/p/topics/t
+anonymous, redirected to another host: refused by the runner: plain http to 127.1, which is not this machine: the request would travel unencrypted, which a client allows with ~allow_http:true
+  > GET /v1/projects/p/topics/t
+a token, redirected to another host: refused by the runner: plain http to 127.1, which is not this machine: the request would travel unencrypted, which a client allows with ~allow_http:true
+  > GET /v1/projects/p/topics/t
+anonymous, redirected to another host, ~allow_http:true: answered
+  > GET /v1/projects/p/topics/t
   > GET /v1/projects/p/topics/t
 == pages, token in the query (pubsub topics.list)
 all: t1 t2 t3 t4 t5

@@ -22,11 +22,17 @@ let result f =
     | Error (Openapi_runner.Error e) -> Error e
     | Error e -> raise e)
 
-(* Token endpoints: a client of its own, without credentials. *)
+(* Token endpoints and the metadata server: clients of their own, without
+   credentials; plain http to any host for the requests that allow it (the
+   metadata server's, Gcloud_auth's). *)
 let http ?timeout ?log ?user_agent ?(now = R.now) () =
-  let client = R.Client.make ?log ?user_agent (Openapi_runner.Headers []) in
-  Auth.make_http ~now ~run:(fun ~timeout:t ~retry op ->
+  let client allow_http =
+    R.Client.make ?log ?user_agent ~allow_http (Openapi_runner.Headers [])
+  in
+  let strict = client false and plain = client true in
+  Auth.make_http ~now ~run:(fun ~timeout:t ~retry ~allow_http op ->
       let timeout = match t with Some _ -> t | None -> timeout in
+      let client = if allow_http then plain else strict in
       result (fun () -> R.run (R.Client.with_ ?timeout ~retry client) op))
 
 module Token_runner = Gcloud_oauth.Token_runner (Io) (Auth)
@@ -67,6 +73,7 @@ module Client = struct
     Option.iter (Gcloud_runtime.client_headers ~what) headers;
     let runner =
       R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
+        ~allow_http
         (Gcloud_runtime.runner_auth ?quota_project auth)
     in
     {
@@ -94,6 +101,7 @@ module Client = struct
       (* Auth.static credentials too: their provider gives the rejected
          headers back after a 401, which the runner takes as final. *)
       R.Client.make ?base_url ?timeout ?retry ?log ?user_agent ?cache ?headers
+        ~allow_http
         ~credentials:(Auth.credentials_provider c)
         (Openapi_runner.Headers [])
     in

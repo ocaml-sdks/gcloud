@@ -359,6 +359,7 @@ module type S = sig
     send :
       ?timeout:float ->
       ?attempts:int ->
+      ?allow_http:bool ->
       Openapi_runner.http_request ->
       (Gcloud_runtime.raw, string) result io;
         (** Perform a request (default: the runner's timeout, 3 attempts on
@@ -368,7 +369,13 @@ module type S = sig
             responses have none. Through {!make_http}, the runners' [http],
             every request is sent as a secret operation
             ({!Openapi_runtime.op.secret}), whatever its [secret] field:
-            its bodies and its response's are in no log event. *)
+            its bodies and its response's are in no log event. With
+            [allow_http] (default [false]), the request may go in plain
+            http to any host; without it, only to this machine and its
+            local link ({!Openapi_runner.Config.t}'s [allow_http]). The
+            metadata server's requests ({!Metadata}) and those for a
+            subject token at an external account's [credential_source.url]
+            (which {!check_urls} checks) have it; token endpoints do not. *)
     now : unit -> float;  (** Seconds since the epoch. *)
   }
   (** How providers reach token endpoints: the runners build one
@@ -379,11 +386,13 @@ module type S = sig
     run:
       (timeout:float option ->
       retry:Openapi_runner.Retry.t ->
+      allow_http:bool ->
       Gcloud_runtime.raw Gcloud_runtime.op ->
       (Gcloud_runtime.raw, Openapi_runner.error) result io) ->
     http
   (** An {!type-http} from a runner's [run] of a raw operation, marked
-      secret ({!Openapi_runtime.op.secret}) for every request. *)
+      secret ({!Openapi_runtime.op.secret}) for every request; [run] gets
+      the request's [allow_http]. *)
 
   (** {2 Credentials} *)
 

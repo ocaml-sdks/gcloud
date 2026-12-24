@@ -27,7 +27,8 @@ include Gcloud_pubsub.Make (Runner)
 let emulator_client ?getenv conn =
   Option.map
     (fun base_url ->
-      Gcloud_eio.Client.make ~base_url Gcloud_runtime.Anonymous conn)
+      Gcloud_eio.Client.make ~allow_http:true ~base_url Gcloud_runtime.Anonymous
+        conn)
     (Gcloud_pubsub.emulator_base_url ?getenv ())
 
 let seq op client () = Gcloud_eio.items client (op ()) ()

@@ -210,8 +210,8 @@ module Make (R : RUNNER) = struct
     {
       h with
       Auth.send =
-        (fun ?timeout ?attempts r ->
-          h.send ?timeout ?attempts { r with url = rewrite r.url });
+        (fun ?timeout ?attempts ?allow_http r ->
+          h.send ?timeout ?attempts ?allow_http { r with url = rewrite r.url });
     }
 
   let print_request (r : F.request) =
@@ -369,7 +369,8 @@ module Make (R : RUNNER) = struct
         {
           h with
           Auth.send =
-            (fun ?timeout ?attempts:_ r -> h.send ?timeout ~attempts:1 r);
+            (fun ?timeout ?attempts:_ ?allow_http r ->
+              h.send ?timeout ~attempts:1 ?allow_http r);
         }
       in
       get "503" (creds (Auth.authorized_user h user))
@@ -846,6 +847,51 @@ module Make (R : RUNNER) = struct
     | Error _ -> ());
     Printf.printf "  requests: %d\n" (count ());
     return ()
+
+  (* Plain http to a host that is not local: 127.1, which the resolver
+     takes for 127.0.0.1, but which the runners' rule (dotted quads only)
+     does not read as loopback. The metadata server's requests may go
+     there (GCE_METADATA_HOST, as metadata.google.internal on Google
+     Cloud, a name that is not resolved for the rule); a token endpoint's
+     may not. *)
+  let plain_http () =
+    print_endline "== plain http to another host";
+    clock := t0;
+    let other = "127.1:" ^ List.nth (String.split_on_char ':' (fake ())) 1 in
+    let show what c =
+      let* r = Auth.token c in
+      Printf.printf "%s: %s (requests: %d)\n" what
+        (match r with
+        | Ok t -> show_token t
+        | Error e ->
+            "error: " ^ replace_all ~sub:other ~by:"OTHER" (pp_auth_error e))
+        (count ());
+      F.clear (srv ());
+      return ()
+    in
+    handle (metadata_handler (counter ()));
+    let h = http () in
+    let getenv k =
+      List.assoc_opt k
+        [ ("GCE_METADATA_HOST", other); ("GCE_METADATA_IP", other) ]
+    in
+    let* d = Auth.Metadata.detect h ~getenv ~read_file:no_dmi () in
+    Printf.printf "metadata server detected: %b (requests: %d)\n" d (count ());
+    F.clear (srv ());
+    let* () =
+      show "metadata server token" (creds (Auth.Metadata.token h ~getenv ()))
+    in
+    handle (fun _ -> token_json "sa");
+    let* () =
+      show "service account, token_uri in plain http"
+        (creds
+           (Auth.service_account h ~signer:(signer ())
+              { key with token_uri = "http://" ^ other ^ "/token" }))
+    in
+    show "service account, token_uri in plain http to this machine"
+      (creds
+         (Auth.service_account h ~signer:(signer ())
+            { key with token_uri = "http://" ^ fake () ^ "/token" }))
 
   let iam_handler (r : F.request) =
     if String.ends_with ~suffix:":generateAccessToken" r.target then
@@ -2507,7 +2553,8 @@ module Make (R : RUNNER) = struct
       {
         h with
         Auth.send =
-          (fun ?timeout ?attempts:_ r -> h.send ?timeout ~attempts:1 r);
+          (fun ?timeout ?attempts:_ ?allow_http r ->
+            h.send ?timeout ~attempts:1 ?allow_http r);
       }
     in
     let next = counter () and down = ref true in
@@ -2697,6 +2744,7 @@ module Make (R : RUNNER) = struct
         metadata;
         user_id_token_and_workforce;
         service_account;
+        plain_http;
         impersonation;
         consent;
         loopback;

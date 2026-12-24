@@ -32,7 +32,8 @@ module Runner :
 val emulator_client :
   ?getenv:(string -> string option) -> unit -> Gcloud_lwt.Client.t option
 (** An anonymous client to the emulator of [PUBSUB_EMULATOR_HOST], if set
-    ({!Gcloud_pubsub.emulator_base_url}). It knows no project: give
+    ({!Gcloud_pubsub.emulator_base_url}), which may be on another host: it
+    allows plain http ([~allow_http:true]). It knows no project: give
     [~project]. *)
 
 val topics :

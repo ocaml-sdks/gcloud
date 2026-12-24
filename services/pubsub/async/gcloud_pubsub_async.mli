@@ -24,7 +24,8 @@ module Runner :
 
 val emulator_client :
   ?getenv:(string -> string option) -> unit -> Gcloud_async.Client.t option
-(** An anonymous client to the emulator of [PUBSUB_EMULATOR_HOST], if set. *)
+(** An anonymous client to the emulator of [PUBSUB_EMULATOR_HOST], if set,
+    which may be on another host: it allows plain http ([~allow_http:true]). *)
 
 val topics :
   ?project:string ->

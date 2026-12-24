@@ -176,6 +176,29 @@ let media_pins =
       ("Gcloud_media.storage_generation", "the generation first served") );
   ]
 
+(* The methods whose bodies hold secrets, by method id, and what they
+   hold: they are generated as secret operations (Discovery.convert
+   ~secret: x-openapi-gen-secret, ~secret:true), whose bodies, the
+   request's and the response's, are in none of the runners' log events,
+   whatever the logger (GCLOUD_LOG=trace prints the bodies of the
+   others). gcloud-gen reports a listed method of a whole document that
+   is not in it. *)
+let secret_methods =
+  [
+    ( "secretmanager.projects.secrets.versions.access",
+      "the secret's payload, in the response" );
+    ( "secretmanager.projects.locations.secrets.versions.access",
+      "the secret's payload, in the response" );
+    ( "iamcredentials.projects.serviceAccounts.generateAccessToken",
+      "an access token, in the response" );
+    ( "iamcredentials.projects.serviceAccounts.generateIdToken",
+      "an ID token, in the response" );
+    ( "iamcredentials.projects.serviceAccounts.signBlob",
+      "a signature with the service account's key, in the response" );
+    ( "iamcredentials.projects.serviceAccounts.signJwt",
+      "a JWT signed with the service account's key, in the response" );
+  ]
+
 (* The header carrying a method's apiVersion, as Google's Go generator
    sends it (google-api-go-generator/gen.go), and the extension giving it
    (Discovery.convert). *)

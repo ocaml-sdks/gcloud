@@ -32,7 +32,11 @@
    - A method's [apiVersion] (Compute's dated interfaces) is the
      operation's [x-google-apiVersion], which the profile sends as the
      header [x-goog-api-version], and travels in its [extra] too: the
-     driver gives it to the poller of an operation the method starts. *)
+     driver gives it to the poller of an operation the method starts.
+   - The methods given as holding secrets ([convert ~secret], by method
+     id) are marked [x-openapi-gen-secret], which the generator turns
+     into [~secret:true]: the runners keep their bodies out of their log
+     events. *)
 
 type json = Yojson.Safe.t
 
@@ -209,6 +213,8 @@ type t = {
       (** oneof groups marked as unions ([x-oneof]), and their members *)
   streams : string list;
       (** server-streaming methods (annotated) whose response is a list *)
+  secrets : string list;
+      (** methods marked as holding secrets ([convert ~secret]), by id *)
   naming : naming;  (** the names given, all of them *)
 }
 
@@ -1123,7 +1129,7 @@ let standard_poller ~operation_names ~schema_of (doc : json) =
 
 let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     ?(streaming = []) ?(status_operations = []) ?(operation_names = [])
-    ?(merge_patch = false) (doc : json) : t =
+    ?(merge_patch = false) ?(secret = []) (doc : json) : t =
   let doc = fix_docs doc in
   let get k = Option.value ~default:"" (str k doc) in
   let name = get "name" and version = get "version" in
@@ -1192,7 +1198,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     | None -> false
   in
   let skipped = ref [] and all_pages = ref [] and unresolved = ref [] in
-  let streams = ref [] in
+  let streams = ref [] and secrets = ref [] in
   let status_operation =
     List.find_opt
       (fun (so : status_operation) -> so.api = name)
@@ -1454,6 +1460,8 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
              responses are the items of one JSON array. *)
           let stream = response <> None && List.mem id streaming in
           if stream then streams := id :: !streams;
+          let holds_secrets = List.mem id secret in
+          if holds_secrets then secrets := id :: !secrets;
           let response =
             if stream then
               Option.map
@@ -1544,6 +1552,8 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
               @ ext "apiVersion"
               @ (if merge_patch <> None then
                    [ ("x-google-merge-patch", `Bool true) ]
+                 else [])
+              @ (if holds_secrets then [ ("x-openapi-gen-secret", `Bool true) ]
                  else [])
               @ (match operation with
                 | Some (Standard r) ->
@@ -1641,6 +1651,7 @@ let convert ?(pages_overrides = []) ?(annotations = []) ?(presence = [])
     presence_ignored = List.rev !ignored;
     unions = !unions;
     streams = List.rev !streams;
+    secrets = List.rev !secrets;
     naming =
       {
         schema_names = renamed;

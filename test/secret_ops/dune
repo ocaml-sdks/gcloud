@@ -1,6 +1,6 @@
-; The secret mark (Openapi_runtime.op.secret) of the generated operations
-; of IAM Credentials and Secret Manager, without the network: in
-; gcloud-services, the package that has both APIs.
+; The secret mark (Openapi_runtime.op.secret) of generated operations of
+; IAM Credentials, Secret Manager, Cloud Storage and Firestore, without the
+; network: in gcloud-services, the package that has these APIs.
 
 (test
  (name test_secret_ops)
@@ -9,4 +9,7 @@
  (libraries
   gcloud-api-iamcredentials.v1
   gcloud-api-secretmanager.v1
+  gcloud-api-storage.v1
+  gcloud-api-firestore.v1
+  jsont
   openapi-runtime))

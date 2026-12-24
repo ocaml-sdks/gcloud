@@ -1,10 +1,10 @@
 (* What reaches stderr with GCLOUD_LOG=trace (the test's action sets it)
-   while Secret Manager's access is called, through
+   while a version is added to a secret and read, through
    Gcloud_secretmanager_lwt and through the generated operations, global
-   and regional, then get_version: access is a secret operation, so its
-   bodies, the payload's, must be in no line; get_version's response
-   body must be there. The secrets and their versions are made first, out
-   of the lines read. *)
+   and regional, then get_version: addVersion and access are secret
+   operations, so their bodies, the payload's, must be in no line;
+   get_version's response body must be there. The secrets are made first,
+   out of the lines read. *)
 
 module Sm = Gcloud_secretmanager_lwt
 module V1 = Gcloud_secretmanager_v1
@@ -47,11 +47,8 @@ let () =
   let setup () =
     Lwt_main.run
       (let* _ = Sm.create ~project c "s" in
-       let* _ = Sm.add_version ~project c "s" payload in
-       let* _ = Sm.create ~project ~location c "r" in
-       Lwt.map ignore (Sm.add_version ~project ~location c "r" payload))
+       Lwt.map ignore (Sm.create ~project ~location c "r"))
   in
-  (* Out of the lines read: add_version's request carries the payload. *)
   ignore (Trace_check.capture setup);
   let check what data =
     Printf.printf "%s: %s\n" what
@@ -62,7 +59,23 @@ let () =
   in
   let calls () =
     Lwt_main.run
-      (let* p = Sm.access ~project c "s" in
+      (let* v = Sm.add_version ~project c "s" payload in
+       Printf.printf "Gcloud_secretmanager_lwt.add_version: %s\n" v.name;
+       let* v =
+         Gcloud_lwt.run c
+           (V1.Projects.Locations.Secrets.add_version
+              ~parent:"projects/p/locations/europe-west1/secrets/r"
+              ~body:
+                (V1.Add_secret_version_request.make
+                   ~payload:
+                     (V1.Secret_payload.make ~data:payload
+                        ~data_crc32c:(Gcloud_secretmanager.crc32c payload)
+                        ())
+                   ())
+              ())
+       in
+       Printf.printf "Projects.Locations.Secrets.add_version: %s\n" v.name;
+       let* p = Sm.access ~project c "s" in
        check "Gcloud_secretmanager_lwt.access" (Some p.data);
        let* p = Sm.access ~project ~location c "r" in
        check "Gcloud_secretmanager_lwt.access ~location" (Some p.data);

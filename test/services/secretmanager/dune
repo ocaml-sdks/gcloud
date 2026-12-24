@@ -59,9 +59,9 @@
   core
   openapi-async-curl))
 
-; GCLOUD_LOG=trace, from the environment: access, through the layer and
-; through the generated operations, without its bodies (the payload),
-; get_version with its response's (Trace_check, test/io).
+; GCLOUD_LOG=trace, from the environment: add_version and access, through
+; the layer and through the generated operations, without their bodies
+; (the payload), get_version with its response's (Trace_check, test/io).
 
 (test
  (name test_sm_trace_lwt)

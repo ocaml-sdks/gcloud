@@ -4,8 +4,8 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `7d4a975`, navette-kit
-`8d679b1` (as its version 0.1) and protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
+`gcloud-services-async`. On openapi-gen `1e42113`, navette-kit
+`cfa5d27` (as its version 0.1) and protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
 or later, `gcloud-grpc-eio` and `gcloud-grpc-async` on 5.1 or later, on
 the fork of h2 `ocaml-sdks/ocaml-h2` at `a0c858b` (pinned);
@@ -345,7 +345,7 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
 
 ### Since openapi-gen `48d60e9`
 
-openapi-gen's runners at `7d4a975` hold a call's settings in the client
+openapi-gen's runners at `1e42113` hold a call's settings in the client
 (openapi-gen `1f24e43`), and gcloud's runners and service layers follow:
 
 - A call's options are gone from `run`, `fold_pages`, `all`, `items`,

@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `f022f7c`, navette `c6aaab2`
+`gcloud-services-async`. On openapi-gen `f022f7c`, navette `45a2d97`
 (navette-kit, httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -478,7 +478,7 @@ TLS from ocaml-tls.
 
 ### Since openapi-gen `6500e74`
 
-openapi-gen `f022f7c` and navette `c6aaab2`:
+openapi-gen `f022f7c` and navette `45a2d97`:
 
 - Plain `http` is decided by each client, with the runners' rule
   ([Plain http](doc/getting-started.md#plain-http)): without

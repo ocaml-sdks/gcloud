@@ -169,7 +169,9 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   regional) and IAM Credentials' `generateAccessToken`,
   `generateIdToken`, `signBlob` and `signJwt`, in every version of
   their API. `gcloud-gen` marks them by their Discovery method ids
-  (openapi-gen's `x-openapi-gen-secret`).
+  (openapi-gen's `x-openapi-gen-secret`), and fails on a whole document
+  of a version that has one of them but lacks it, naming the method, so
+  that a renamed method does not lose its mark unseen.
 
 ### Running them
 

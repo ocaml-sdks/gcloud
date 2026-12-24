@@ -554,7 +554,8 @@ Credentials' `generateAccessToken`, `generateIdToken`, `signBlob` and
 `signJwt` ([Authentication](authentication.md#tokens-in-logs)). Their
 operations are made with `~secret:true`, and their documentation says
 so ("Secrets"); `gcloud-gen` marks them by their Discovery method ids,
-in every version of their API.
+in every version of their API, and fails, naming the method, on a whole
+document of a version that has one of them but lacks it.
 
 ## API versions
 

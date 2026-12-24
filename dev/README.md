@@ -122,7 +122,9 @@ vendor/AVRO_SIMPLE_VERSION)`), or put a checkout at that commit at
     annotate, and `iam` v1), installed with `gcloud-gen`
     (`share/gcloud-gen`, `gen/dune`), with `fetch.sh` (`gcloud-gen-fetch`).
   - `test/`: the generator on a synthetic Discovery document; `test/subset/`
-    its subsets.
+    its subsets; `test/secret/` the methods marked as holding secrets
+    (`Profile_google.secret_methods`), and a whole document without one,
+    which fails.
 - `api/<api>/`: the eight generated packages (committed), `gcloud-api-<api>`,
   with a library per version (`api/<api>/<version>/`,
   `gcloud-api-<api>.<version>`) and an odoc index. Their stanzas in
@@ -147,7 +149,8 @@ vendor/AVRO_SIMPLE_VERSION)`), or put a checkout at that commit at
   itself is tested by `openapi-oauth2-loopback`), `io/`
   (pages, operations, retries against a fake API), `media/`
   (uploads and downloads against a fake of Cloud Storage, with faults),
-  `services/` (the layers against fakes); with Lwt, Eio and Async.
+  `services/` (the layers against fakes); with Lwt, Eio and Async;
+  `secret_ops/` (which generated operations are secret, no network).
   `apis/`: the private libraries (no package, not installed; committed,
   `gen/subsets`) of the APIs not packaged that the tests, checks and
   guides' examples call, one per API with the methods they use, under the

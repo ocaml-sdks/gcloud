@@ -1,4 +1,4 @@
-(* Scenarios with Gcloud_lwt (curl backend), and cancelling a wait. *)
+(* Scenarios with Gcloud_lwt, and cancelling a wait. *)
 
 (* The calling conventions of the SDKs built on openapi-gen, with
    Gcloud_lwt's client and pages: checked by the compiler. *)

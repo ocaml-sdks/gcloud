@@ -45,7 +45,7 @@
   gcloud-lwt
   gcloud.runtime
   openapi-runtime
-  openapi-lwt-curl
+  offline_http_lwt
   lwt
   lwt.unix))
 
@@ -78,4 +78,4 @@
   openapi-runtime
   async_kernel
   async_unix
-  openapi-async-curl))
+  offline_http_async))

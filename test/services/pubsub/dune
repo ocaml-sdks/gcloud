@@ -47,7 +47,7 @@
   gcloud-lwt
   gcloud-services-lwt.pubsub
   gcloud-api-pubsub.v1
-  openapi-lwt-curl
+  offline_http_lwt
   lwt
   lwt.unix))
 
@@ -79,7 +79,7 @@
   async_kernel
   async_unix
   core
-  openapi-async-curl))
+  offline_http_async))
 
 (test
  (name test_batching)

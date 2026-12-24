@@ -14,7 +14,7 @@
   gcloud_sheets_v4
   gcloud_drive_v3
   openapi-runtime.runner
-  openapi-lwt-curl
+  offline_http_lwt
   jsont
   jsont.bytesrw
   lwt))

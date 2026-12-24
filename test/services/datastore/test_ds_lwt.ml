@@ -1,4 +1,4 @@
-(* Scenarios with Gcloud_datastore_lwt (curl backend). *)
+(* Scenarios with Gcloud_datastore_lwt. *)
 
 module Ds = Gcloud_datastore_lwt
 

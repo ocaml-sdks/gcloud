@@ -28,7 +28,7 @@
   gcloud-grpc.fake
   gcloud-grpc-lwt
   gcloud-bigquery-storage-lwt
-  openapi-lwt-curl
+  offline_http_lwt
   lwt
   lwt.unix
   unix))
@@ -62,4 +62,4 @@
   async_unix
   core
   unix
-  openapi-async-curl))
+  offline_http_async))

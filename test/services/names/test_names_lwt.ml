@@ -1,4 +1,4 @@
-(* Names with dot segments, with Lwt (curl). *)
+(* Names with dot segments, with Lwt. *)
 
 let () =
   let server = Fake_api.start () in

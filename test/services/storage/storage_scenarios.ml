@@ -54,7 +54,7 @@ let describe = function
   | e -> Printexc.to_string e
 
 (* A request target with its query decoded: the backends do not encode
-   the same characters (curl [%3A], cohttp [:]). *)
+   the same characters (httpc sends the runner's [%3A], cohttp [:]). *)
 let decode_query target =
   match String.index_opt target '?' with
   | None -> target

@@ -1,4 +1,4 @@
-(* Auth_scenarios with Gcloud_lwt (curl backend). *)
+(* Auth_scenarios with Gcloud_lwt. *)
 
 module S = Auth_scenarios.Make (struct
   module Io = Gcloud_lwt.Io

@@ -19,7 +19,7 @@ lwt, GCLOUD_LOG=trace: 11 lines on stderr
   | [gcloud]   body: {"name":"projects/p/topics/t","labels":{"k":"RESPONSE-BODY-MARKER"}}
   | [gcloud] POST <fake>/token
   | [gcloud] POST <fake>/token: 200 in <t>
-  httpc: sent none
+  httpc: sent the requests
   Logs at Debug, every source:
     authorization code: in no message
     PKCE verifier: in no message
@@ -51,7 +51,7 @@ lwt, a ~log printing every body: 11 lines on stderr
   | [own]   body: {"name":"projects/p/topics/t","labels":{"k":"RESPONSE-BODY-MARKER"}}
   | [own] POST <fake>/token
   | [own] POST <fake>/token: 200 in <t>
-  httpc: sent none
+  httpc: sent the requests
   Logs at Debug, every source:
     authorization code: in no message
     PKCE verifier: in no message

@@ -1,5 +1,6 @@
-(* Logs at Debug with Gcloud_lwt (the backend linked: curl, or cohttp for
-   test_logs_cohttp): no message carries a token or a body. *)
+(* Logs at Debug with Gcloud_lwt (the backend linked: httpc's, the
+   default, or cohttp's for test_logs_cohttp): no message carries a token
+   or a body. *)
 
 let name = Sys.argv.(1)
 

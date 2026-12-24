@@ -5,9 +5,8 @@
    operations, so their bodies, the payload's, must be in no line;
    get_version's response body must be there. The secrets are made first,
    out of the lines read. With Logs at Debug, every source, the payload
-   is in no message either. Built twice: with libcurl's backend
-   (test_sm_trace_lwt) and with the default one, httpc's
-   (test_sm_trace_lwt_httpc, a copy); each says whether httpc sent the
+   is in no message either. With openapi-lwt's default backend, whose
+   client is made at the first request, and whether httpc sent the
    requests. *)
 
 module Sm = Gcloud_secretmanager_lwt

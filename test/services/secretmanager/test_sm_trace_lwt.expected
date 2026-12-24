@@ -23,7 +23,7 @@ get_version: projects/p/secrets/s/versions/1
   | [gcloud] GET <fake>/v1/projects/p/secrets/s/versions/latest
   | [gcloud] GET <fake>/v1/projects/p/secrets/s/versions/latest: 200 in <t>
   | [gcloud]   body: {"clientSpecifiedPayloadChecksum":true,"name":"projects/p/secrets/s/versions/1","state":"ENABLED"}
-  httpc: sent none
+  httpc: sent the requests
   Logs at Debug, every source:
     payload: in no message
     Authorization header: in no message

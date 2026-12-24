@@ -1,4 +1,4 @@
-(* The scenarios with Gcloud_bigquery_lwt (curl backend). *)
+(* The scenarios with Gcloud_bigquery_lwt. *)
 
 let retry =
   { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }

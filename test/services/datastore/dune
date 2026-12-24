@@ -39,7 +39,7 @@
   gcloud-lwt
   gcloud-services.datastore
   gcloud-services-lwt.datastore
-  openapi-lwt-curl
+  offline_http_lwt
   lwt
   lwt.unix))
 
@@ -71,4 +71,4 @@
   async_kernel
   async_unix
   core
-  openapi-async-curl))
+  offline_http_async))

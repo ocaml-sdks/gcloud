@@ -48,7 +48,7 @@
   fake_server
   gcloud.runtime
   gcloud-lwt
-  openapi-lwt-curl
+  offline_http_lwt
   openapi-oauth2-loopback
   lwt
   lwt.unix))
@@ -82,4 +82,4 @@
   async_kernel
   async_unix
   core
-  openapi-async-curl))
+  offline_http_async))

@@ -40,7 +40,7 @@
   gcloud-services.logging
   gcloud-services-lwt.logging
   openapi-runtime
-  openapi-lwt-curl
+  offline_http_lwt
   lwt
   lwt.unix))
 
@@ -74,7 +74,7 @@
   async_kernel
   async_unix
   core
-  openapi-async-curl))
+  offline_http_async))
 
 (test
  (name test_logging_logs)
@@ -109,7 +109,7 @@
   gcloud.runtime
   gcloud-lwt
   gcloud-services-lwt.logging
-  openapi-lwt-curl
+  offline_http_lwt
   lwt
   lwt.unix))
 
@@ -141,7 +141,7 @@
   async_kernel
   async_unix
   core
-  openapi-async-curl))
+  offline_http_async))
 
 (test
  (name test_loop_cohttp)

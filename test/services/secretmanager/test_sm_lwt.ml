@@ -1,4 +1,4 @@
-(* Scenarios with Gcloud_secretmanager_lwt (curl backend). *)
+(* Scenarios with Gcloud_secretmanager_lwt. *)
 
 module Sm = Gcloud_secretmanager_lwt
 

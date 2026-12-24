@@ -1,5 +1,5 @@
 ; Media uploads and downloads against a local fake of Cloud Storage's
-; media endpoints (faults injected), with Lwt (curl and cohttp backends),
+; media endpoints (faults injected), with Lwt (httpc and cohttp backends),
 ; Eio and Async (the same scenarios).
 
 (library
@@ -28,7 +28,7 @@
  (name test_media_lwt)
  (modules test_media_lwt)
  (package gcloud-lwt)
- (libraries media_lwt openapi-lwt-curl))
+ (libraries media_lwt offline_http_lwt))
 
 (test
  (name test_media_cohttp)
@@ -53,7 +53,7 @@
   gcloud-async
   async_kernel
   async_unix
-  openapi-async-curl))
+  offline_http_async))
 
 ; Eio's downloads when the body stops moving for longer than the timeout
 ; (the server stalls, the reader pauses): resumed, the data whole.

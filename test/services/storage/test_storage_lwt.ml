@@ -1,4 +1,4 @@
-(* The storage scenarios with Gcloud_storage_lwt (curl backend). *)
+(* The storage scenarios with Gcloud_storage_lwt. *)
 
 let retry =
   { Openapi_runner.Retry.default with initial_delay = 0.01; max_delay = 0.01 }

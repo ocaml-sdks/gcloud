@@ -1,5 +1,5 @@
 (* Gmail, Sheets and Drive's generated bindings against a local fake of
-   their APIs, with Gcloud_lwt (curl): the requests as sent (paths and
+   their APIs, with Gcloud_lwt: the requests as sent (paths and
    queries percent-encoded, bodies, multipart parts) and the responses as
    decoded. Offline; what Google answers is from its reference pages. *)
 

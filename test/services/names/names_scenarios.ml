@@ -1,6 +1,7 @@
 (* Names with dot segments: ids that are, or contain, "." or ".." would leave
-   the resource they belong under once a path is resolved (curl removes dot
-   segments, %2E%2E included; Eio sends them raw). Each call must fail with
+   the resource they belong under once a path is resolved (fetch removes dot
+   segments, %2E%2E included, and so may a server or a proxy; httpc sends
+   them raw). Each call must fail with
    Invalid_argument before any request: the fake (which answers everything) must
    see none. One request at most per call, whatever happens. *)
 

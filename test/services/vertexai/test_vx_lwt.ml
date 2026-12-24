@@ -1,4 +1,4 @@
-(* Scenarios with Gcloud_vertexai_lwt (curl backend). *)
+(* Scenarios with Gcloud_vertexai_lwt. *)
 
 module Vx = Gcloud_vertexai_lwt
 

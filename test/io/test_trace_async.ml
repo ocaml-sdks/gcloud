@@ -1,10 +1,9 @@
 (* The token endpoints' bodies on no line of stderr, the API calls' on
    some, with Gcloud_async (Trace_check): GCLOUD_LOG=trace, then a ~log
    printing every body; the secrets, the Authorization header and the
-   bodies in no Logs message at Debug. Built twice: with libcurl's backend
-   (test_trace_async) and with the default one, httpc's
-   (test_trace_async_httpc, a copy); each says whether httpc sent the
-   requests. *)
+   bodies in no Logs message at Debug; with openapi-async's default
+   backend, whose client is made at the first request, and whether httpc
+   sent the requests. *)
 
 open Async_kernel
 

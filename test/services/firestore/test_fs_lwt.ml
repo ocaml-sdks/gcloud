@@ -1,4 +1,4 @@
-(* Scenarios with Gcloud_firestore_lwt (curl backend). *)
+(* Scenarios with Gcloud_firestore_lwt. *)
 
 module Fs = Gcloud_firestore_lwt
 

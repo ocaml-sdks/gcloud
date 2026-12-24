@@ -1,4 +1,4 @@
-(* Http_scenarios with Gcloud_pubsub_lwt (curl backend). *)
+(* Http_scenarios with Gcloud_pubsub_lwt. *)
 
 module Ps = Gcloud_pubsub_lwt
 

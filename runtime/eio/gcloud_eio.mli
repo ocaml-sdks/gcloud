@@ -158,8 +158,7 @@ module Client : sig
       [follow_redirects], [~credentials:false] (none of the client's
       credentials: no [Authorization], API key or [x-goog-user-project], no
       token fetched, plain [http] not refused), [on_response] (every
-      response but a redirect's, which openapi-eio's runner does not
-      report), [on_retry] (before each retry: the attempt that failed,
+      response, a redirect's included), [on_retry] (before each retry: the attempt that failed,
       from 1, the delay and the runner's error) and [verdict] (how a
       failure is retried: the runner's error and the verdict of
       {!Gcloud_runtime.retry_rules} in, the verdict applied out), such as

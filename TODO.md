@@ -47,9 +47,6 @@ httpc driver). Left:
   request httpc did not send: openapi-gen's runners retry it
   (`Retry.not_sent`), but the error that reaches
   `Gcloud_runtime.failure_verdict` is a `Transport` error either way;
-- with Eio, `on_response` for a redirect's response, which
-  openapi-navette's runner does not report (openapi-lwt's and
-  openapi-async's do);
 - later, `gcloud-grpc`'s transport on httpc's HTTP/2 instead of the
   fork of `h2`: the transport code here is shaped to move there (no I/O
   in the core, a small runner signature, nothing specific to Google in

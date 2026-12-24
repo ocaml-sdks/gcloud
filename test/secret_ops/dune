@@ -1,0 +1,12 @@
+; The secret mark (Openapi_runtime.op.secret) of the generated operations
+; of IAM Credentials and Secret Manager, without the network: in
+; gcloud-services, the package that has both APIs.
+
+(test
+ (name test_secret_ops)
+ (modules test_secret_ops)
+ (package gcloud-services)
+ (libraries
+  gcloud-api-iamcredentials.v1
+  gcloud-api-secretmanager.v1
+  openapi-runtime))

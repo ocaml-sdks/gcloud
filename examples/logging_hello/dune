@@ -4,6 +4,7 @@
 (executable
  (name main)
  (libraries
+  gcloud.runtime
   gcloud-lwt
   gcloud-services.logging
   gcloud-services.logging-logs

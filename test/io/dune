@@ -138,6 +138,33 @@
   async_unix
   offline_http_async))
 
+; Gcloud_runtime.quiet_tls_tracing: Logs at Debug while Gcloud_lwt sends
+; requests over TLS to a local server (a CA made by the test), without it
+; (tls.tracing dumps the token, the bodies and the TLS secrets) and with it
+; (none of them in any message).
+
+(test
+ (name test_tls_tracing_lwt)
+ (modules test_tls_tracing_lwt)
+ (package gcloud-lwt)
+ (enabled_if %{lib-available:logs})
+ (libraries
+  logs_check
+  gcloud.runtime
+  gcloud-lwt
+  openapi-lwt.navette
+  navette-lwt.httpc
+  navette-lwt.httpd
+  httpc
+  httpd
+  tls
+  x509
+  ptime
+  logs
+  lwt
+  lwt.unix
+  unix))
+
 ; GCLOUD_LOG=trace, from the environment: the token endpoints' requests on
 ; stderr without their bodies (no secret, no token), the API calls' with
 ; theirs; and Logs at Debug, every source, httpc's and TLS's included: no

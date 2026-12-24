@@ -27,6 +27,7 @@ let main = function
   | [ "stdout" ] ->
       Logs.set_reporter (Gcloud_logging_logs.stdout_reporter ());
       Logs.set_level (Some Logs.Info);
+      Gcloud_runtime.quiet_tls_tracing ();
       log_some ();
       Lwt.return ()
   | [ "write"; log_name ] ->
@@ -39,6 +40,7 @@ let main = function
       in
       Logs.set_reporter (Gcloud_logging_logs.reporter (Lg.add w));
       Logs.set_level (Some Logs.Info);
+      Gcloud_runtime.quiet_tls_tracing ();
       log_some ();
       let* () = Lg.close w in
       Lwt_io.printl "written"

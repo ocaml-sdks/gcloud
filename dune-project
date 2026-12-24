@@ -28,8 +28,8 @@
  (synopsis "Google Cloud APIs from OCaml: runtime, credentials, media")
  (description "Gcloud_runtime (what generated code calls: Google's errors and their details, pages, long-running operations, endpoints), Gcloud_auth (application default credentials, over any runner), Gcloud_oauth (Google's endpoints and checks for openapi-oauth2's consent flow) and Gcloud_media (uploads and downloads). The APIs are generated in a project by gcloud-gen, the methods it calls (the eight the service layers use are also the gcloud-api-* packages); run their operations with gcloud-lwt, gcloud-eio or gcloud-async.")
  (depends (ocaml (>= 4.14)) dune (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0))
-  (ptime (>= 1.1.0)) openapi-runtime (navette-kit (>= 0.1)) openapi-oauth2
-  protojson-jsont))
+  (ptime (>= 1.1.0)) (logs (>= 0.7.0)) openapi-runtime (navette-kit (>= 0.1))
+  openapi-oauth2 protojson-jsont))
 
 (package
  (name gcloud-lwt)
@@ -39,6 +39,7 @@
   openapi-lwt openapi-oauth2 (lwt (>= 5.7.0))
   (navette-wire (>= 0.1)) (httpc (>= 0.1)) (httpd (>= 0.1)) (navette-lwt (>= 0.1))
   (openapi-lwt-cohttp :with-test) (logs :with-test)
+  (tls (and (>= 2.0) :with-test)) (x509 (and (>= 1.2.0) :with-test))
   (gcloud-auth-consent (and (= :version) :with-test))
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))

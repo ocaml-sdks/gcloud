@@ -14,6 +14,7 @@ depends: [
   "jsont" {>= "0.4.0"}
   "bytesrw" {>= "0.1.0"}
   "ptime" {>= "1.1.0"}
+  "logs" {>= "0.7.0"}
   "openapi-runtime"
   "navette-kit" {>= "0.1"}
   "openapi-oauth2"

@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Google service layers with Async"
 description:
-  "The service layers over gcloud-async, with Async pipes (gcloud-services-async.storage, gcloud-services-async.pubsub, ...). openapi-async sends the requests with httpc, or with libcurl when a program links openapi-async-curl."
+  "The service layers over gcloud-async, with Async pipes (gcloud-services-async.storage, gcloud-services-async.pubsub, ...). openapi-async sends the requests with httpc."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
@@ -27,7 +27,6 @@ depends: [
   "gcloud-api-logging" {= version & with-test}
   "gcloud-api-storage" {= version & with-test}
   "gcloud-auth-service-account" {= version & with-test}
-  "openapi-async-curl" {with-test}
   "odoc" {with-doc}
 ]
 build: [
@@ -48,5 +47,4 @@ dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
 pin-depends: [
   ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#c075ac32f40c36c9cdbb995756baacc7b730c804"]
-  ["openapi-async-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#c075ac32f40c36c9cdbb995756baacc7b730c804"]
 ]

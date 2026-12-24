@@ -1,3 +1,0 @@
-pin-depends: [
-  ["openapi-lwt-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#c075ac32f40c36c9cdbb995756baacc7b730c804"]
-]

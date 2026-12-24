@@ -1,5 +1,6 @@
 ; Lwt: Openapi_lwt's runner (a virtual library: httpc unless the program
-; links another backend, e.g. openapi-lwt-curl), and Gcloud_auth over Lwt.
+; links another backend, e.g. openapi-lwt-cohttp or openapi-lwt-js), and
+; Gcloud_auth over Lwt.
 
 (library
  (name gcloud_lwt)

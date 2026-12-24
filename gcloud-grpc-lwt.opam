@@ -16,7 +16,6 @@ depends: [
   "gcloud-grpc" {= version}
   "lwt" {>= "5.7.0"}
   "bigstringaf" {>= "0.9.0"}
-  "openapi-lwt-curl" {with-test}
   "odoc" {with-doc}
 ]
 build: [
@@ -35,6 +34,3 @@ build: [
 ]
 dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
-pin-depends: [
-  ["openapi-lwt-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#c075ac32f40c36c9cdbb995756baacc7b730c804"]
-]

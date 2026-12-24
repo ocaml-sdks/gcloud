@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Run Google API operations with Lwt, natively and in JavaScript"
 description:
-  "openapi-lwt's runner with Google's credentials, endpoints, pages, operations and media. openapi-lwt is a dune virtual library, whose default backend sends the requests with httpc (ocaml-sdks/navette), natively; a program may link another one instead: openapi-lwt-curl, openapi-lwt-cohttp (native) or openapi-lwt-js (js_of_ocaml / wasm_of_ocaml)."
+  "openapi-lwt's runner with Google's credentials, endpoints, pages, operations and media. openapi-lwt is a dune virtual library, whose default backend sends the requests with httpc (ocaml-sdks/navette), natively; a program may link another one instead: openapi-lwt-cohttp (native) or openapi-lwt-js (js_of_ocaml / wasm_of_ocaml)."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
@@ -20,7 +20,6 @@ depends: [
   "httpc" {>= "0.1"}
   "httpd" {>= "0.1"}
   "navette-lwt" {>= "0.1"}
-  "openapi-lwt-curl" {with-test}
   "openapi-lwt-cohttp" {with-test}
   "logs" {with-test}
   "gcloud-auth-consent" {= version & with-test}
@@ -54,6 +53,5 @@ pin-depends: [
   ["httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a"]
   ["httpd.0.1" "git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a"]
   ["navette-lwt.0.1" "git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a"]
-  ["openapi-lwt-curl.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#c075ac32f40c36c9cdbb995756baacc7b730c804"]
   ["openapi-lwt-cohttp.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#c075ac32f40c36c9cdbb995756baacc7b730c804"]
 ]

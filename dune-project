@@ -34,11 +34,11 @@
 (package
  (name gcloud-lwt)
  (synopsis "Run Google API operations with Lwt, natively and in JavaScript")
- (description "openapi-lwt's runner with Google's credentials, endpoints, pages, operations and media. openapi-lwt is a dune virtual library, whose default backend sends the requests with httpc (ocaml-sdks/navette), natively; a program may link another one instead: openapi-lwt-curl, openapi-lwt-cohttp (native) or openapi-lwt-js (js_of_ocaml / wasm_of_ocaml).")
+ (description "openapi-lwt's runner with Google's credentials, endpoints, pages, operations and media. openapi-lwt is a dune virtual library, whose default backend sends the requests with httpc (ocaml-sdks/navette), natively; a program may link another one instead: openapi-lwt-cohttp (native) or openapi-lwt-js (js_of_ocaml / wasm_of_ocaml).")
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) openapi-runtime
   openapi-lwt openapi-oauth2 (lwt (>= 5.7.0))
   (navette-wire (>= 0.1)) (httpc (>= 0.1)) (httpd (>= 0.1)) (navette-lwt (>= 0.1))
-  (openapi-lwt-curl :with-test) (openapi-lwt-cohttp :with-test) (logs :with-test)
+  (openapi-lwt-cohttp :with-test) (logs :with-test)
   (gcloud-auth-consent (and (= :version) :with-test))
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
@@ -62,12 +62,11 @@
 (package
  (name gcloud-async)
  (synopsis "Run Google API operations with Async")
- (description "openapi-async's runner with Google's credentials, endpoints, pages, operations and media. openapi-async is a dune virtual library, whose default backend sends the requests with httpc (ocaml-sdks/navette); a program may link libcurl's instead, openapi-async-curl (libcurl in Async's thread pool).")
+ (description "openapi-async's runner with Google's credentials, endpoints, pages, operations and media. openapi-async is a dune virtual library, whose default backend sends the requests with httpc (ocaml-sdks/navette).")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
   openapi-async openapi-oauth2 (async_kernel (>= v0.16)) (core (>= v0.16))
   (navette-wire (>= 0.1)) (httpc (>= 0.1)) (httpd (>= 0.1)) (navette-async (>= 0.1))
   (async_unix (and (>= v0.16) :with-test)) (logs :with-test)
-  (openapi-async-curl :with-test)
   (gcloud-auth-consent (and (= :version) :with-test))
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
@@ -109,7 +108,7 @@
   (gcloud-api-firestore (= :version))
   (gcloud-api-pubsub (= :version))
   (gcloud-api-secretmanager (= :version)) (lwt (>= 5.7.0))
-  (openapi-runtime :with-test) (openapi-lwt-curl :with-test) (openapi-lwt-cohttp :with-test)
+  (openapi-runtime :with-test) (openapi-lwt-cohttp :with-test)
   (gcloud-api-bigquery (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
   (gcloud-api-storage (and (= :version) :with-test))
@@ -133,7 +132,7 @@
 (package
  (name gcloud-services-async)
  (synopsis "Google service layers with Async")
- (description "The service layers over gcloud-async, with Async pipes (gcloud-services-async.storage, gcloud-services-async.pubsub, ...). openapi-async sends the requests with httpc, or with libcurl when a program links openapi-async-curl.")
+ (description "The service layers over gcloud-async, with Async pipes (gcloud-services-async.storage, gcloud-services-async.pubsub, ...). openapi-async sends the requests with httpc.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-async (= :version)) (logs :with-test)
   (gcloud-services (= :version)) (gcloud-api-datastore (= :version))
   (gcloud-api-firestore (= :version))
@@ -144,8 +143,7 @@
   (gcloud-api-bigquery (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
   (gcloud-api-storage (and (= :version) :with-test))
-  (gcloud-auth-service-account (and (= :version) :with-test))
-  (openapi-async-curl :with-test)))
+  (gcloud-auth-service-account (and (= :version) :with-test))))
 
 (package
  (name gcloud-gen)
@@ -177,8 +175,7 @@
  (synopsis "Google APIs over gRPC with Lwt")
  (description "Gcloud_grpc_lwt: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-lwt), unary and streaming calls as Lwt promises, cancellation.")
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) (gcloud-lwt (= :version))
-  (gcloud-grpc (= :version)) (lwt (>= 5.7.0)) (bigstringaf (>= 0.9.0))
-  (openapi-lwt-curl :with-test)))
+  (gcloud-grpc (= :version)) (lwt (>= 5.7.0)) (bigstringaf (>= 0.9.0))))
 
 (package
  (name gcloud-grpc-eio)
@@ -191,11 +188,10 @@
 (package
  (name gcloud-grpc-async)
  (synopsis "Google APIs over gRPC with Async")
- (description "Gcloud_grpc_async: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-async), unary and streaming calls as Deferreds, cancellation. openapi-async sends the requests with httpc, or with libcurl when a program links openapi-async-curl.")
+ (description "Gcloud_grpc_async: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-async), unary and streaming calls as Deferreds, cancellation. openapi-async sends the requests with httpc.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-async (= :version))
   (gcloud-grpc (= :version)) (async_kernel (>= v0.16)) (async_unix (>= v0.16))
-  (core (>= v0.16)) (core_unix (>= v0.16)) (bigstringaf (>= 0.9.0))
-  (openapi-async-curl :with-test)))
+  (core (>= v0.16)) (core_unix (>= v0.16)) (bigstringaf (>= 0.9.0))))
 
 (package
  (name gcloud-proto-pubsub)
@@ -232,8 +228,7 @@
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version))
   (gcloud-services (= :version)) (gcloud-services-grpc (= :version))
   (gcloud-grpc (= :version)) (gcloud-grpc-lwt (= :version))
-  (gcloud-proto-pubsub (= :version)) (lwt (>= 5.7.0))
-  (openapi-lwt-curl :with-test)))
+  (gcloud-proto-pubsub (= :version)) (lwt (>= 5.7.0))))
 
 (package
  (name gcloud-services-grpc-eio)
@@ -247,13 +242,12 @@
 (package
  (name gcloud-services-grpc-async)
  (synopsis "Google's gRPC service layers with Async")
- (description "The gRPC service layers over gcloud-grpc-async (gcloud-services-grpc-async.pubsub: Gcloud_pubsub_grpc_async, Pub/Sub's streaming subscriber). openapi-async sends the requests with httpc, or with libcurl when a program links openapi-async-curl.")
+ (description "The gRPC service layers over gcloud-grpc-async (gcloud-services-grpc-async.pubsub: Gcloud_pubsub_grpc_async, Pub/Sub's streaming subscriber). openapi-async sends the requests with httpc.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version))
   (gcloud-services (= :version)) (gcloud-services-grpc (= :version))
   (gcloud-grpc (= :version)) (gcloud-grpc-async (= :version))
   (gcloud-proto-pubsub (= :version)) (async_kernel (>= v0.16))
-  (async_unix (>= v0.16)) (core (>= v0.16))
-  (openapi-async-curl :with-test)))
+  (async_unix (>= v0.16)) (core (>= v0.16))))
 
 ; BigQuery Storage's Read API: its reader, written once as a functor over
 ; the gRPC client, with an instance per runner; a package of its own, as a
@@ -274,8 +268,7 @@
  (description "Gcloud_bigquery_storage_lwt: the BigQuery Storage Read API's reader over gcloud-grpc-lwt.")
  (depends (ocaml (>= 4.14)) dune (gcloud-services (= :version))
   (gcloud-bigquery-storage (= :version)) (gcloud-grpc (= :version))
-  (gcloud-grpc-lwt (= :version)) (lwt (>= 5.7.0))
-  (openapi-lwt-curl :with-test)))
+  (gcloud-grpc-lwt (= :version)) (lwt (>= 5.7.0))))
 
 (package
  (name gcloud-bigquery-storage-eio)
@@ -288,12 +281,11 @@
 (package
  (name gcloud-bigquery-storage-async)
  (synopsis "BigQuery Storage Read API's reader with Async")
- (description "Gcloud_bigquery_storage_async: the BigQuery Storage Read API's reader over gcloud-grpc-async, and its rows in a pipe. openapi-async sends the requests with httpc, or with libcurl when a program links openapi-async-curl.")
+ (description "Gcloud_bigquery_storage_async: the BigQuery Storage Read API's reader over gcloud-grpc-async, and its rows in a pipe. openapi-async sends the requests with httpc.")
  (depends (ocaml (>= 5.1)) dune (gcloud-services (= :version))
   (gcloud-bigquery-storage (= :version)) (gcloud-grpc (= :version))
   (gcloud-grpc-async (= :version)) (async_kernel (>= v0.16))
-  (async_unix (>= v0.16)) (core (>= v0.16))
-  (openapi-async-curl :with-test)))
+  (async_unix (>= v0.16)) (core (>= v0.16))))
 
 ; BEGIN generated by gen/gen-api.sh (gen/apis): one package per API.
 (package

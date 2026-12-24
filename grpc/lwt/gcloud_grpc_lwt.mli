@@ -6,7 +6,7 @@
     its call ([CANCELLED], RST_STREAM CANCEL); {!Call.cancel} does it
     explicitly. Credentials are [Gcloud_lwt]'s: token requests go through
     {!Gcloud_lwt.http}, with openapi-lwt's backend: httpc's unless the
-    program links another one (e.g. [openapi-lwt-curl]).
+    program links another one.
 
     {[
       let main () =

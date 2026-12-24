@@ -9,8 +9,8 @@ each with the methods its program calls (see
 ([gmail.methods](gmail.methods)), Sheets ([sheets.methods](sheets.methods))
 and Drive ([drive.methods](drive.methods)), from the pruned Discovery
 documents committed beside them, as the one-module libraries `gmail`,
-`sheets` and `drive`. With `gcloud-gen`, `gcloud-lwt`,
-`gcloud-auth-consent` and `openapi-lwt-curl` installed:
+`sheets` and `drive`. With `gcloud-gen`, `gcloud-lwt`
+and `gcloud-auth-consent` installed:
 
 ```sh
 dune exec ./gmail_messages.exe -- CREDENTIALS_FILE list "is:unread"

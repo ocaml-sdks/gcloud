@@ -4,8 +4,8 @@ This project generates the part of Compute Engine (`compute:v1`) it
 calls, the four methods of [compute.methods](compute.methods), from the
 pruned Discovery document [compute.v1.json](compute.v1.json) (160 kB
 instead of 6.4 MB), as the library `compute`, one module (see
-[doc/generating.md](../../doc/generating.md)). With `gcloud-gen`,
-`gcloud-lwt` and `openapi-lwt-curl` installed:
+[doc/generating.md](../../doc/generating.md)). With `gcloud-gen`
+and `gcloud-lwt` installed:
 
 ```sh
 dune exec ./main.exe europe-west1-b   # the instances of a zone

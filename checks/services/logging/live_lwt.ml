@@ -1,4 +1,4 @@
-(* The Logging live checks (scenarios.ml) with Lwt (curl backend). *)
+(* The Logging live checks (scenarios.ml) with Lwt. *)
 
 let () =
   let client = Lwt_main.run (Gcloud_lwt.Client.default ()) in

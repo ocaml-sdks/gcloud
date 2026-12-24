@@ -1,4 +1,4 @@
-(* The live checks (scenarios.ml) with Gcloud_lwt (curl backend). *)
+(* The live checks (scenarios.ml) with Gcloud_lwt. *)
 
 let () =
   let client = Lwt_main.run (Gcloud_lwt.Client.default ()) in

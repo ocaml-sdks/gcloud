@@ -16,7 +16,6 @@
   gcloud-lwt
   gcloud-services-lwt.pubsub
   gcloud-api-pubsub.v1
-  openapi-lwt-curl
   lwt
   lwt.unix))
 
@@ -45,5 +44,4 @@
   async_kernel
   async_unix
   core
-  unix
-  openapi-async-curl))
+  unix))

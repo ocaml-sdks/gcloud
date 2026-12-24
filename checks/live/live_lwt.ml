@@ -1,5 +1,5 @@
 (* live_lwt: the Discovery API and a public bucket, anonymously, with the
-   Lwt runner (curl backend). Errors on purpose: a missing bucket (Storage's
+   Lwt runner. Errors on purpose: a missing bucket (Storage's
    older error form), Pub/Sub without credentials, and an invalid API key
    (with an ErrorInfo detail on Discovery, the older form on Storage). *)
 

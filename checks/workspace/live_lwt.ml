@@ -1,5 +1,5 @@
-(* Live checks of the consent flow, Gmail, Sheets and Drive, with Lwt
-   (curl), for a user's credentials:
+(* Live checks of the consent flow, Gmail, Sheets and Drive, with Lwt,
+   for a user's credentials:
 
    GCLOUD_CHECK_WORKSPACE_CREDENTIALS=FILE (required): an authorized_user
      file. If it does not exist and GCLOUD_CHECK_WORKSPACE_CLIENT names a

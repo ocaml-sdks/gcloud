@@ -23,7 +23,6 @@
   gcloud-services.firestore
   gcloud-services-lwt.firestore
   gcloud-api-firestore.v1
-  openapi-lwt-curl
   lwt
   lwt.unix))
 
@@ -53,5 +52,4 @@
   gcloud-api-firestore.v1
   async_kernel
   async_unix
-  unix
-  openapi-async-curl))
+  unix))

@@ -29,7 +29,6 @@
   gcloud-bigquery-storage-lwt
   gcloud-grpc-lwt
   gcloud-lwt
-  openapi-lwt-curl
   lwt
   lwt.unix))
 
@@ -56,5 +55,4 @@
   gcloud-async
   async_kernel
   async_unix
-  core
-  openapi-async-curl))
+  core))

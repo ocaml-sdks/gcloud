@@ -24,4 +24,4 @@
 (executable
  (name main)
  (modules main)
- (libraries compute gcloud-lwt openapi-lwt-curl lwt lwt.unix))
+ (libraries compute gcloud-lwt lwt lwt.unix))

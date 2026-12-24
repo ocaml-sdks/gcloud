@@ -10,7 +10,6 @@
   gcloud.auth
   gcloud-auth-service-account
   gcloud-lwt
-  openapi-lwt-curl
   lwt
   lwt.unix
   unix))
@@ -29,7 +28,6 @@
   gcloud.auth
   gcloud-auth-service-account
   gcloud-lwt
-  openapi-lwt-curl
   lwt
   lwt.unix))
 

@@ -21,7 +21,6 @@
   compute_live_scenario
   gcloud.runtime
   gcloud-lwt
-  openapi-lwt-curl
   lwt
   lwt.unix
   unix))

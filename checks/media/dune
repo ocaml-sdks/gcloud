@@ -13,13 +13,7 @@
 (executable
  (name live_lwt)
  (modules live_lwt)
- (libraries
-  media_scenarios_live
-  gcloud.runtime
-  gcloud-lwt
-  openapi-lwt-curl
-  lwt
-  lwt.unix))
+ (libraries media_scenarios_live gcloud.runtime gcloud-lwt lwt lwt.unix))
 
 (executable
  (name live_eio)

@@ -1,5 +1,4 @@
-(* The live storage checks (storage_live.ml) with Gcloud_storage_lwt
-   (curl backend). *)
+(* The live storage checks (storage_live.ml) with Gcloud_storage_lwt. *)
 
 let events = ref []
 

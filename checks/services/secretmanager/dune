@@ -20,24 +20,6 @@
   gcloud-lwt
   gcloud-services-lwt.secretmanager
   gcloud-api-secretmanager.v1
-  openapi-lwt-curl
-  lwt
-  lwt.unix))
-
-; The same with openapi-lwt's default backend, httpc's: no other linked.
-
-(rule
- (copy live_lwt.ml live_lwt_httpc.ml))
-
-(executable
- (name live_lwt_httpc)
- (modules live_lwt_httpc)
- (libraries
-  sm_live_scenario
-  gcloud.runtime
-  gcloud-lwt
-  gcloud-services-lwt.secretmanager
-  gcloud-api-secretmanager.v1
   lwt
   lwt.unix))
 
@@ -65,5 +47,4 @@
   gcloud-api-secretmanager.v1
   async_kernel
   async_unix
-  unix
-  openapi-async-curl))
+  unix))

@@ -1,4 +1,4 @@
-(* The Compute live check (scenario.ml) with Gcloud_lwt (curl backend). *)
+(* The Compute live check (scenario.ml) with Gcloud_lwt. *)
 
 let events = ref []
 

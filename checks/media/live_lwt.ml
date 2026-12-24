@@ -1,4 +1,4 @@
-(* The live media checks (scenarios.ml) with Gcloud_lwt (curl backend). *)
+(* The live media checks (scenarios.ml) with Gcloud_lwt. *)
 
 let events = ref []
 

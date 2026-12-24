@@ -24,7 +24,6 @@
   gcloud-lwt
   gcloud-services.datastore
   gcloud-services-lwt.datastore
-  openapi-lwt-curl
   lwt
   lwt.unix))
 
@@ -52,5 +51,4 @@
   gcloud-services-async.datastore
   async_kernel
   async_unix
-  unix
-  openapi-async-curl))
+  unix))

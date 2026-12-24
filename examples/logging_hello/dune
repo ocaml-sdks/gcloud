@@ -5,7 +5,6 @@
  (name main)
  (libraries
   gcloud-lwt
-  openapi-lwt-curl
   gcloud-services.logging
   gcloud-services.logging-logs
   gcloud-services-lwt.logging

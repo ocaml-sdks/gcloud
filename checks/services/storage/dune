@@ -18,22 +18,6 @@
 (executable
  (name live_lwt)
  (modules live_lwt)
- (libraries
-  storage_live
-  gcloud-services-lwt.storage
-  gcloud-lwt
-  openapi-lwt-curl
-  lwt
-  lwt.unix))
-
-; The same with openapi-lwt's default backend, httpc's: no other linked.
-
-(rule
- (copy live_lwt.ml live_lwt_httpc.ml))
-
-(executable
- (name live_lwt_httpc)
- (modules live_lwt_httpc)
  (libraries storage_live gcloud-services-lwt.storage gcloud-lwt lwt lwt.unix))
 
 (executable
@@ -50,8 +34,7 @@
   gcloud-services-async.storage
   gcloud-async
   async_kernel
-  async_unix
-  openapi-async-curl))
+  async_unix))
 
 ; Signed URLs written to files, for curl to use (signed_lwt.ml).
 
@@ -63,6 +46,5 @@
   gcloud-services.storage
   gcloud-auth-service-account
   gcloud-lwt
-  openapi-lwt-curl
   lwt
   lwt.unix))

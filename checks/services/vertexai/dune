@@ -23,7 +23,6 @@
   gcloud-lwt
   gcloud-services-lwt.vertexai
   gcloud-services.vertexai
-  openapi-lwt-curl
   lwt
   lwt.unix
   unix))
@@ -53,5 +52,4 @@
   async_kernel
   async_unix
   core
-  unix
-  openapi-async-curl))
+  unix))

@@ -1,5 +1,5 @@
 ; A user's consent for Gmail, Sheets or Drive with a Desktop app OAuth
-; client, with Lwt (curl backend): the credentials saved for the other
+; client, with Lwt: the credentials saved for the other
 ; examples.
 
 (executable
@@ -8,7 +8,6 @@
   gcloud.auth
   gcloud.oauth
   gcloud-lwt
-  openapi-lwt-curl
   gcloud-auth-consent
   openapi-oauth2-loopback
   lwt

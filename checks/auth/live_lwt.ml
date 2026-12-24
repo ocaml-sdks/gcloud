@@ -1,4 +1,4 @@
-(* Live_scenarios with Gcloud_lwt (curl backend). *)
+(* Live_scenarios with Gcloud_lwt. *)
 
 module S = Live_scenarios.Make (struct
   module Io = Gcloud_lwt.Io

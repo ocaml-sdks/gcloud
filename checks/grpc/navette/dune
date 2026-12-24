@@ -1,0 +1,75 @@
+; The gRPC live checks and the soak check of checks/grpc with Lwt, over
+; Gcloud_grpc_navette_lwt (httpc) instead of Gcloud_grpc_lwt (opt-in, not
+; run by dune test): the same scenarios, the same resources and names
+; but for the runner's name, navlwt. cancel_lwt measures calls cancelled
+; before their response head, over httpc and over h2 (see its header).
+
+(library
+ (name nav_lwt)
+ (modules nav_lwt)
+ (libraries
+  gcloud-proto-pubsub
+  ocaml-protoc-plugin
+  unix
+  gcloud_grpc_navette_lwt
+  gcloud-grpc-lwt
+  gcloud-services-grpc.pubsub
+  gcloud-bigquery-storage
+  lwt))
+
+(executable
+ (name live_lwt)
+ (modules live_lwt)
+ (libraries grpc_live_scenarios gcloud_grpc_navette_lwt lwt lwt.unix))
+
+(executable
+ (name cancel_lwt)
+ (modules cancel_lwt)
+ (libraries
+  grpc_live_scenarios
+  gcloud-lwt
+  gcloud.runtime
+  gcloud_grpc_navette_lwt
+  gcloud-grpc-lwt
+  gcloud-proto-pubsub
+  gcloud-grpc
+  httpc
+  lwt
+  lwt.unix
+  unix))
+
+(executable
+ (name sub_lwt)
+ (modules sub_lwt)
+ (libraries
+  subscriber_live_scenarios
+  nav_lwt
+  gcloud_grpc_navette_lwt
+  lwt
+  lwt.unix))
+
+(executable
+ (name bqs_lwt)
+ (modules bqs_lwt)
+ (libraries
+  bqs_live_scenarios
+  nav_lwt
+  gcloud_grpc_navette_lwt
+  gcloud-services-lwt.bigquery
+  gcloud-lwt
+  lwt
+  lwt.unix))
+
+(executable
+ (name soak_lwt)
+ (modules soak_lwt)
+ (libraries
+  soak_scenario
+  nav_lwt
+  gcloud_grpc_navette_lwt
+  httpc
+  unix
+  gcloud.auth
+  gcloud-lwt
+  lwt
+  lwt.unix))

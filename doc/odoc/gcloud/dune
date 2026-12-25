@@ -1,7 +1,11 @@
 ; The odoc pages of gcloud: index.mld, and the guides from doc/*.md (all of
 ; them here: references across packages do not resolve in dune's doc
-; builds). The guides' .mld files are generated in dev builds and promoted
-; (committed), so that release builds need neither md2mld nor openapi-gen.
+; builds), converted by openapi-gen's openapi-gen-guide with the arguments
+; of guide.args (the guides whose links become references to their pages,
+; the repository where other relative links lead, the code spans that
+; become references) and the guide's directory. The guides' .mld files
+; are generated in dev builds and promoted (committed), so that release
+; builds need no openapi-gen-guide.
 
 (documentation
  (package gcloud)
@@ -35,7 +39,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc ../../getting-started.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc
+    ../../getting-started.md))))
 
 (rule
  (target coverage.mld)
@@ -46,7 +55,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc ../../coverage.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc
+    ../../coverage.md))))
 
 (rule
  (target authentication.mld)
@@ -57,7 +71,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc ../../authentication.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc
+    ../../authentication.md))))
 
 (rule
  (target generated_api.mld)
@@ -68,7 +87,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc ../../generated-api.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc
+    ../../generated-api.md))))
 
 (rule
  (target media.mld)
@@ -79,7 +103,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc ../../media.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc
+    ../../media.md))))
 
 (rule
  (target services.mld)
@@ -90,7 +119,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc ../../services.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc
+    ../../services.md))))
 
 (rule
  (target storage.mld)
@@ -101,7 +135,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc/services ../../services/storage.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc/services
+    ../../services/storage.md))))
 
 (rule
  (target pubsub.mld)
@@ -112,7 +151,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc/services ../../services/pubsub.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc/services
+    ../../services/pubsub.md))))
 
 (rule
  (target secretmanager.mld)
@@ -123,7 +167,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc/services ../../services/secretmanager.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc/services
+    ../../services/secretmanager.md))))
 
 (rule
  (target bigquery.mld)
@@ -134,7 +183,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc/services ../../services/bigquery.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc/services
+    ../../services/bigquery.md))))
 
 (rule
  (target logging.mld)
@@ -145,7 +199,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc/services ../../services/logging.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc/services
+    ../../services/logging.md))))
 
 (rule
  (target generating.mld)
@@ -156,7 +215,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc ../../generating.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc
+    ../../generating.md))))
 
 (rule
  (target javascript.mld)
@@ -167,7 +231,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc ../../javascript.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc
+    ../../javascript.md))))
 
 (rule
  (target limits.mld)
@@ -178,7 +247,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc ../../limits.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc
+    ../../limits.md))))
 
 (rule
  (target firestore.mld)
@@ -189,7 +263,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc/services ../../services/firestore.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc/services
+    ../../services/firestore.md))))
 
 (rule
  (target datastore.mld)
@@ -200,7 +279,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc/services ../../services/datastore.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc/services
+    ../../services/datastore.md))))
 
 (rule
  (target vertexai.mld)
@@ -211,7 +295,12 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc/services ../../services/vertexai.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc/services
+    ../../services/vertexai.md))))
 
 (rule
  (target grpc.mld)
@@ -222,4 +311,9 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../../md2mld.exe} doc ../../grpc.md))))
+   (run
+    %{bin:openapi-gen-guide}
+    %{read-lines:guide.args}
+    --dir
+    doc
+    ../../grpc.md))))

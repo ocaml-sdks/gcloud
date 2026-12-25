@@ -173,7 +173,7 @@ vendor/AVRO_SIMPLE_VERSION)`), or put a checkout at that commit at
   `gcloud-ocaml-check-*` files: `dev/notes/workspace.md`),
   `js/` (js_of_ocaml under node).
 - `doc/`: the guides (Markdown; `doc/odoc/` their odoc pages, promoted by
-  `doc/md2mld.exe`, and the packages' index pages); `doc/examples/`: the
+  openapi-gen's `openapi-gen-guide`, and the packages' index pages); `doc/examples/`: the
   guides' and the README's OCaml code, compiled; `doc/snippets.exe` copies
   its regions into the Markdown, and `dune test` fails when they differ
   (`dune promote` updates the Markdown).

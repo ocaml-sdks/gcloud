@@ -54,11 +54,6 @@ transactions.
 
 To package on their own:
 
-- The guides' conversion (`doc/md2mld.ml`): a wrapper over openapi-gen's
-  converter, as the Cloudflare SDK's; an executable in openapi-gen
-  (`openapi-gen-guide`, not `md2mld`: opam has a package of that name)
-  taking the pages, the repository's URL and the references would
-  replace both.
 - The spec update's workflow: openapi-gen has the names diff
   (`openapi-gen-diff`); a reusable workflow for the commit and the pull
   request could be shared.

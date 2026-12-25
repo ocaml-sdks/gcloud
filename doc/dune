@@ -1,16 +1,7 @@
-; md2mld FILE.md: the odoc page of a guide (doc/odoc/gcloud: the guides,
-; Markdown readable on GitHub, are the source of gcloud's odoc pages).
 ; snippets FILE.md DIR: the guide with its OCaml blocks copied from the
 ; compiled examples of DIR (doc/examples); runtest checks each guide
 ; against it (dune promote updates the guide). Development tools: not in
 ; any package.
-
-(executable
- (name md2mld)
- (modules md2mld)
- (enabled_if
-  (= %{profile} dev))
- (libraries openapi-gen str))
 
 (executable
  (name snippets)

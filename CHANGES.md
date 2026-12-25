@@ -564,7 +564,8 @@ openapi-gen `8e77fde` (navette `3dbb69b`):
 
 openapi-gen `47cd1e6`: its runtime and runners are `8e77fde`'s; it adds
 an executable, `openapi-gen-guide`, which converts a Markdown guide to
-an odoc page.
+an odoc page. gcloud's odoc pages of the guides are made by it, the same
+as before.
 
 ### Service layers
 

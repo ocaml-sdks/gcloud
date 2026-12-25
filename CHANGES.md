@@ -586,8 +586,9 @@ openapi-gen `93ebd63`:
   adds "(the request was not sent)" to its message, and the metadata
   server's probe (`detect`) still answers false. An attempt that runs
   out after its request went out is a `Transport` error, as are those of
-  the libcurl, cohttp and `fetch` backends. The runners' own timer ends an
-  attempt half a second after its timeout if httpc has not.
+  the libcurl, cohttp and `fetch` backends. openapi-lwt's and
+  openapi-async's own timer ends an attempt half a second after its
+  timeout if httpc has not.
 - openapi-oauth2's credentials providers (`Oauth.credentials`,
   `grant_credentials`, `jwt_credentials` of `Gcloud_lwt`, `Gcloud_eio` and
   `Gcloud_async`) keep sending a token that is still valid when its

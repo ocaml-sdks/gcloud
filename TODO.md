@@ -31,9 +31,10 @@ Its state there is to be asked first. By what it brings:
      `Openapi_oauth2.client`, in `Ptime.t`; gcloud's are
      `now : unit -> float` and a float `expiry`. A `?now`, as
      `jwt_credentials` has, would do.
-   - A token that arrives already expired is sent for the cooldown;
-     gcloud refuses it (`Invalid_credentials`), even while the current
-     token is valid.
+   - A token that arrives already expired becomes the current token and
+     goes with the request that renewed it, even when the one it
+     replaces was still valid; the next request renews again. gcloud
+     refuses it (`Invalid_credentials`) and keeps the current token.
    - The provider gives headers. `token`, `invalidate` and `authorize`
      (public) need the token, read back from `Authorization`; and the
      headers that a rejection is compared with must be the bearer
@@ -53,8 +54,10 @@ Its state there is to be asked first. By what it brings:
    project id, universe domain and `refreshable`, `static`, and the
    providers themselves (metadata server, service account, user,
    external account, impersonation). The move replaces about 130 lines
-   of `Gcloud_auth` with an adapter of about the same size, and changes
-   no type of gcloud's API if upstream takes the error and clock points.
+   of `Gcloud_auth` with an adapter of about the same size. If upstream
+   takes the error and clock points, the API changes in `Gcloud_auth.IO`
+   only (a real lock, for the runners' and the tests' own instances), or
+   in where `credentials` is, if the cache moves to each runner.
 2. The settings of `Client.with_` that gcloud's layers use beyond
    `Openapi_runner.RUNNER`'s `with_`: `~credentials:false` (media
    session URIs on another host, signed URLs) and `on_response` (the

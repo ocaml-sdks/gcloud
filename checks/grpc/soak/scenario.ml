@@ -1317,10 +1317,14 @@ module Make (R : RUNNER) = struct
       and last = List.filteri (fun i _ -> i >= n - third) l in
       let m l = median (List.map (fun (_, r, _, _, _) -> float r) l) in
       let a = m first and b = m last in
-      (* 10 MiB over a run of 30 minutes or more: Lwt and Eio moved by
-         -1.8 to +0.6 MiB in 75 minutes, Async writes holding 24 words
-         each until the connection's end grew by 23.8 MiB; 32 MiB for
-         shorter runs, whose thirds are a few minutes apart. *)
+      (* 10 MiB over a run of 30 minutes or more. Anonymous memory moves
+         by +1.0 to +1.6 MiB in 75 minutes with a full major collection
+         at each sample (GCLOUD_SOAK_HEAP=1, Lwt and Eio), and by +4.9 MiB
+         in the first 75 minutes of a 150-minute Lwt run without; over
+         its 150 minutes that run grows by 24.8 MiB (thirds' medians),
+         14 MiB of it at once in malloc's heap after 90 minutes, the OCaml
+         heap's live words flat but for the check's own records. 32 MiB
+         for shorter runs, whose thirds are a few minutes apart. *)
       let margin = (if duration >= 1800. then 10. else 32.) *. 1048576. in
       pr
         "memory: after warm-up, median anonymous rss %.1f MiB (first third) \

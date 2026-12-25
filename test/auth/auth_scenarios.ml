@@ -548,6 +548,40 @@ module Make (R : RUNNER) = struct
     let* () = get "first" c in
     clock := t0 +. 3600. -. 200.;
     let* () = get "within the margin, refresh failing" c in
+    (* A provider whose renewal gives a token already expired, or raises,
+       while the current token is still valid; then with no token. *)
+    let probe what second =
+      clock := t0;
+      Printf.printf "-- %s\n" what;
+      let n = ref 0 in
+      let c =
+        creds (fun () ->
+            incr n;
+            if !n = 1 then
+              return
+                (Ok { Gcloud_auth.token = "t1"; expiry = Some (t0 +. 3600.) })
+            else second ())
+      in
+      let* () = get "first" c in
+      clock := t0 +. 3600. -. 200.;
+      let* () = get "within the margin" c in
+      let* () = get "again" c in
+      clock := t0 +. 3600. -. 200. +. 20.;
+      let* () = get "20 s later" c in
+      clock := t0 +. 3600. +. 10.;
+      let* () = get "expired" c in
+      Printf.printf "  provider calls: %d\n" !n;
+      return ()
+    in
+    let* () =
+      probe "expired on arrival, the current token valid" (fun () ->
+          return
+            (Ok { Gcloud_auth.token = "dead"; expiry = Some (now () -. 1.) }))
+    in
+    let* () =
+      probe "the provider raising, the current token valid" (fun () ->
+          failwith "boom")
+    in
     clock := t0;
     print_endline "-- odd expires_in";
     let odd v =

@@ -209,6 +209,20 @@ late, rejected user-1: Bearer user-2
 -- invalidated during a failing refresh
 first: t1, expires at t0+3600
 within the margin, refresh failing: error: u: down
+-- expired on arrival, the current token valid
+first: t1, expires at t0+3600
+within the margin: error: invalid credentials: test: the token received has already expired
+again: error: invalid credentials: test: the token received has already expired
+20 s later: error: invalid credentials: test: the token received has already expired
+expired: error: invalid credentials: test: the token received has already expired
+  provider calls: 5
+-- the provider raising, the current token valid
+first: t1, expires at t0+3600
+within the margin: t1, expires at t0+3600
+again: t1, expires at t0+3600
+20 s later: t1, expires at t0+3600
+expired: error: invalid credentials: test: Failure("boom")
+  provider calls: 4
 -- odd expires_in
 expires_in "nan": error: https://oauth2.googleapis.com/token: a malformed expires_in in the response
 expires_in "inf": error: https://oauth2.googleapis.com/token: a malformed expires_in in the response

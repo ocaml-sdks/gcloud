@@ -14,10 +14,11 @@
 ; not released: their commits are vendor/OPENAPI_GEN_VERSION and
 ; vendor/PROTOJSON_JSONT_VERSION, pinned by the opam files' templates
 ; (dev/openapi-gen-pin.sh, dev/protojson-jsont-pin.sh). Nor are navette's
-; packages: navette-kit, which openapi-runtime depends on, and httpc with
-; its drivers, with which the runners send their requests. gcloud names
-; navette-kit, and each runner's package the others its runner needs
-; (navette-wire, httpc, httpd and the driver), so that their opam files pin
+; packages: navette-kit, which openapi-runtime depends on, and
+; navette-httpc with its drivers, with which the runners send their
+; requests. gcloud names navette-kit, and each runner's package the others
+; its runner needs (navette-wire, navette-httpc, navette-httpd and the
+; driver), so that their opam files pin
 ; them as version 0.1 at vendor/NAVETTE_VERSION (dev/navette-pin.sh);
 ; gcloud-eio names openapi-navette, on which openapi-eio is built, so that
 ; its opam file pins it with the other openapi-* packages.
@@ -37,7 +38,7 @@
  (description "openapi-lwt's runner with Google's credentials, endpoints, pages, operations and media. openapi-lwt is a dune virtual library, whose default backend sends the requests with httpc (ocaml-sdks/navette), natively; a program may link another one instead: openapi-lwt-cohttp (native) or openapi-lwt-js (js_of_ocaml / wasm_of_ocaml).")
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) openapi-runtime
   openapi-lwt openapi-oauth2 (lwt (>= 5.7.0))
-  (navette-wire (>= 0.1)) (httpc (>= 0.1)) (httpd (>= 0.1)) (navette-lwt (>= 0.1))
+  (navette-wire (>= 0.1)) (navette-httpc (>= 0.1)) (navette-httpd (>= 0.1)) (navette-lwt (>= 0.1))
   (openapi-lwt-cohttp :with-test) (tls-lwt (and (>= 2.1.5) :with-test))
   (conduit-lwt-unix :with-test) (logs :with-test)
   (tls (and (>= 2.1.5) :with-test)) (x509 (and (>= 1.2.0) :with-test))
@@ -53,7 +54,7 @@
  (description "openapi-eio's runner (httpc, ocaml-sdks/navette, with its Eio driver) with Google's credentials, endpoints, pages, operations and media.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
   openapi-eio openapi-navette openapi-oauth2 (eio (>= 1.1)) (x509 (>= 1.2.0))
-  (navette-wire (>= 0.1)) (httpc (>= 0.1)) (httpd (>= 0.1)) (navette-eio (>= 0.1))
+  (navette-wire (>= 0.1)) (navette-httpc (>= 0.1)) (navette-httpd (>= 0.1)) (navette-eio (>= 0.1))
   (eio_main :with-test) (logs :with-test)
   (gcloud-auth-consent (and (= :version) :with-test))
   (gcloud-auth-service-account (and (= :version) :with-test))
@@ -67,7 +68,7 @@
  (description "openapi-async's runner with Google's credentials, endpoints, pages, operations and media. openapi-async is a dune virtual library, whose default backend sends the requests with httpc (ocaml-sdks/navette).")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
   openapi-async openapi-oauth2 (async_kernel (>= v0.16)) (core (>= v0.16))
-  (navette-wire (>= 0.1)) (httpc (>= 0.1)) (httpd (>= 0.1)) (navette-async (>= 0.1))
+  (navette-wire (>= 0.1)) (navette-httpc (>= 0.1)) (navette-httpd (>= 0.1)) (navette-async (>= 0.1))
   (async_unix (and (>= v0.16) :with-test)) (logs :with-test)
   (gcloud-auth-consent (and (= :version) :with-test))
   (gcloud-auth-service-account (and (= :version) :with-test))
@@ -169,7 +170,7 @@
   (jsont (>= 0.4.0)) (bigstringaf (>= 0.9.0)) (base64 (>= 3.1.0))
   (x509 (>= 1.2.0)) (ca-certs (>= 1.0.0))
   (mirage-crypto-rng (>= 2.0.0))
-  (httpc (>= 0.1))
+  (navette-httpc (>= 0.1))
   (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test)) (ipaddr :with-test)))
 
@@ -178,7 +179,7 @@
  (synopsis "Google APIs over gRPC with Lwt")
  (description "Gcloud_grpc_lwt: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-lwt), unary and streaming calls as Lwt promises, cancellation.")
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) (gcloud-lwt (= :version))
-  (gcloud-grpc (= :version)) (lwt (>= 5.7.0)) (httpc (>= 0.1))
+  (gcloud-grpc (= :version)) (lwt (>= 5.7.0)) (navette-httpc (>= 0.1))
   (navette-lwt (>= 0.1))
   (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
@@ -188,7 +189,7 @@
  (synopsis "Google APIs over gRPC with Eio")
  (description "Gcloud_grpc_eio: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-eio) whose fibres belong to a switch, unary and streaming calls in direct style, a cancelled fibre cancelling its call.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-eio (= :version))
-  (gcloud-grpc (= :version)) (eio (>= 1.1)) (httpc (>= 0.1))
+  (gcloud-grpc (= :version)) (eio (>= 1.1)) (navette-httpc (>= 0.1))
   (navette-eio (>= 0.1)) (eio_main :with-test)
   (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
@@ -199,7 +200,7 @@
  (description "Gcloud_grpc_async: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-async), unary and streaming calls as Deferreds, cancellation. openapi-async sends the requests with httpc.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-async (= :version))
   (gcloud-grpc (= :version)) (async_kernel (>= v0.16)) (async_unix (>= v0.16))
-  (core (>= v0.16)) (httpc (>= 0.1))
+  (core (>= v0.16)) (navette-httpc (>= 0.1))
   (navette-async (>= 0.1))
   (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))

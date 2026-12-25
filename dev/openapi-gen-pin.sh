@@ -5,9 +5,9 @@
 # the one place it is written; writes the pin-depends of the opam files that
 # depend on openapi-* packages, on navette's, on protojson-jsont or on
 # avro-simple (<package>.opam.template; navette's packages
-# (navette-kit, which openapi-runtime depends on, and navette-wire, httpc,
-# httpd, navette-lwt, navette-eio and navette-async, with which the
-# runners send their requests) from ocaml-sdks/navette as version 0.1 at
+# (navette-kit, which openapi-runtime depends on, and navette-wire,
+# navette-httpc, navette-httpd, navette-lwt, navette-eio and navette-async,
+# with which the runners send their requests) from ocaml-sdks/navette as version 0.1 at
 # the commit of vendor/NAVETTE_VERSION, which dev/navette-pin.sh moves;
 # protojson-jsont at the commit of vendor/PROTOJSON_JSONT_VERSION, which
 # dev/protojson-jsont-pin.sh moves; avro-simple from the fork
@@ -40,7 +40,7 @@ for p in $pkgs; do
   # The openapi-* packages, navette's, protojson-jsont and avro-simple it depends on directly (opam lint wants no others; the
   # packages of this repository pinned together pin them all).
   deps=$(sed -n -e 's/^  "\(openapi-[a-z0-9-]*\)".*/\1/p' \
-    -e 's/^  "\(navette-[a-z]*\)".*/\1/p' -e 's/^  "\(http[cd]\)".*/\1/p' \
+    -e 's/^  "\(navette-[a-z-]*\)".*/\1/p' \
     -e 's/^  "\(protojson-jsont\)".*/\1/p' \
     -e 's/^  "\(avro-simple\)".*/\1/p' "$p.opam")
   [ -n "$deps" ] || continue
@@ -48,7 +48,7 @@ for p in $pkgs; do
     echo "pin-depends: ["
     for o in $deps; do
       case $o in
-        navette-*|httpc|httpd) echo "  [\"$o.0.1\" \"git+https://github.com/$NAV_REPO.git#$NAV_SHA\"]" ;;
+        navette-*) echo "  [\"$o.0.1\" \"git+https://github.com/$NAV_REPO.git#$NAV_SHA\"]" ;;
         protojson-jsont) echo "  [\"$o.dev\" \"git+https://github.com/$PJ_REPO.git#$PJ_SHA\"]" ;;
         avro-simple) echo "  [\"$o.dev\" \"git+https://github.com/$AVRO_REPO.git#$AVRO_SHA\"]" ;;
         *) echo "  [\"$o.dev\" \"git+https://github.com/$REPO.git#$SHA\"]" ;;

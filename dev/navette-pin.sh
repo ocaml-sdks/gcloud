@@ -2,8 +2,9 @@
 # dev/navette-pin.sh [REV]: pin navette's packages to REV of
 # github.com/ocaml-sdks/navette (a commit, branch or tag; default: the
 # commit in vendor/NAVETTE_VERSION): navette-kit, which openapi-runtime
-# depends on, and httpc with its drivers, the runners' HTTP client
-# (navette-wire, httpc, httpd, navette-lwt, navette-eio, navette-async).
+# depends on, and navette-httpc with its drivers, the runners' HTTP client
+# (navette-wire, navette-httpc, navette-httpd, navette-lwt, navette-eio,
+# navette-async).
 # They are not on opam: they are pinned as version 0.1, the version
 # openapi-gen's packages ask for (a pin of the repository without a
 # version would not satisfy them).

@@ -36,7 +36,7 @@ Either pin them in the switch:
 
 ```sh
 opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)
-for p in navette-kit navette-wire httpc httpd navette-lwt navette-eio navette-async; do
+for p in navette-kit navette-wire navette-httpc navette-httpd navette-lwt navette-eio navette-async; do
   opam pin add -n $p.0.1 git+https://github.com/ocaml-sdks/navette.git#$(cat vendor/NAVETTE_VERSION)
 done
 opam pin add -n git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)
@@ -61,21 +61,22 @@ ln -s ../../protojson-jsont vendor/protojson-jsont
 
 `openapi-runtime` depends on `navette-kit`, and the runners on httpc and
 its drivers, which send their requests: `openapi-lwt` and `openapi-async`
-on `httpc`, `navette-kit` and `navette-lwt` or `navette-async` (httpc is
-their default backend), `openapi-eio` on `openapi-navette`, `httpc` and
-`navette-eio`. They come from
+on `navette-httpc`, `navette-kit` and `navette-lwt` or `navette-async`
+(httpc is their default backend), `openapi-eio` on `openapi-navette`,
+`navette-httpc` and `navette-eio`. They come from
 [ocaml-sdks/navette](https://github.com/ocaml-sdks/navette), which is not
 on opam either. Its packages are pinned as version 0.1 (the version
 openapi-gen's packages ask for; a pin without a version would not
 satisfy the bounds) at the commit of `vendor/NAVETTE_VERSION`: by the
 opam files (written by `dev/openapi-gen-pin.sh` with the others), where
 `gcloud` names `navette-kit` and each runner's package the others its
-runner needs (`navette-wire`, `httpc`, `httpd` and the driver), so that
+runner needs (`navette-wire`, `navette-httpc`, `navette-httpd` and the
+driver), so that
 the packages of this repository pinned together pin all seven; and by
 CI likewise. `dev/navette-pin.sh [REV]` moves the commit. Pin them in
 the switch (above), or put a checkout at that commit at `vendor/navette`
 (git-ignored). dune builds only what is used of a vendored directory:
-`navette-kit`, `navette-wire`, `httpc`, and the drivers of the runners
+`navette-kit`, `navette-wire`, `navette-httpc`, and the drivers of the runners
 built, whose dependencies (`tls`, `ca-certs`, `camlzip`,
 `mirage-crypto-rng`...) are then needed.
 

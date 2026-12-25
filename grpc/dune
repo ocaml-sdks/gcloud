@@ -12,7 +12,7 @@
   gcloud.runtime
   openapi-runtime.runner
   jsont
-  httpc
+  navette-httpc
   bigstringaf
   base64
   x509

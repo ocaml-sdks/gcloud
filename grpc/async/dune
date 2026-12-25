@@ -11,6 +11,6 @@
   async_kernel
   async_unix
   core
-  httpc
+  navette-httpc
   navette-async.httpc
   unix))

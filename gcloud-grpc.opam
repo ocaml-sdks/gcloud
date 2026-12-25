@@ -20,7 +20,7 @@ depends: [
   "x509" {>= "1.2.0"}
   "ca-certs" {>= "1.0.0"}
   "mirage-crypto-rng" {>= "2.0.0"}
-  "httpc" {>= "0.1"}
+  "navette-httpc" {>= "0.1"}
   "navette-wire" {>= "0.1" & with-test}
   "tls" {>= "2.1.5" & with-test}
   "ptime" {>= "1.1.0" & with-test}
@@ -44,7 +44,7 @@ build: [
 dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
 pin-depends: [
-  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#ec106804587cf6f9e460d90d45b1941672cec532"]
-  ["httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#4af34cdb241a360467918ecaafd2f19edd47c2ac"]
-  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#4af34cdb241a360467918ecaafd2f19edd47c2ac"]
+  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#4b72210ed83f8d7f2e6fe89ca3b4536e4dccecef"]
+  ["navette-httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#9abaee93ccb51c32dcb5ce2265c29eedcfd76fa7"]
+  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#9abaee93ccb51c32dcb5ce2265c29eedcfd76fa7"]
 ]

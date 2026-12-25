@@ -15,7 +15,7 @@ depends: [
   "gcloud-lwt" {= version}
   "gcloud-grpc" {= version}
   "lwt" {>= "5.7.0"}
-  "httpc" {>= "0.1"}
+  "navette-httpc" {>= "0.1"}
   "navette-lwt" {>= "0.1"}
   "navette-wire" {>= "0.1" & with-test}
   "tls" {>= "2.1.5" & with-test}
@@ -39,7 +39,7 @@ build: [
 dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
 pin-depends: [
-  ["httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#4af34cdb241a360467918ecaafd2f19edd47c2ac"]
-  ["navette-lwt.0.1" "git+https://github.com/ocaml-sdks/navette.git#4af34cdb241a360467918ecaafd2f19edd47c2ac"]
-  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#4af34cdb241a360467918ecaafd2f19edd47c2ac"]
+  ["navette-httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#9abaee93ccb51c32dcb5ce2265c29eedcfd76fa7"]
+  ["navette-lwt.0.1" "git+https://github.com/ocaml-sdks/navette.git#9abaee93ccb51c32dcb5ce2265c29eedcfd76fa7"]
+  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#9abaee93ccb51c32dcb5ce2265c29eedcfd76fa7"]
 ]

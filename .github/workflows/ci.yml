@@ -37,7 +37,7 @@ jobs:
       # the commits of vendor/OPENAPI_GEN_VERSION and
       # vendor/PROTOJSON_JSONT_VERSION (also the opam files' pin-depends,
       # dev/openapi-gen-pin.sh). navette's packages, navette-kit, which
-      # openapi-runtime depends on, and httpc with its drivers, with which
+      # openapi-runtime depends on, and navette-httpc with its drivers, with which
       # the runners send their requests: not released either, from
       # ocaml-sdks/navette at vendor/NAVETTE_VERSION, as the version 0.1
       # that openapi-gen's packages ask for (dev/navette-pin.sh); the Eio
@@ -48,7 +48,7 @@ jobs:
       # (dev/avro-simple-pin.sh).
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: |
-          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+          for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "git+https://github.com/ocaml-sdks/navette.git#$(cat vendor/NAVETTE_VERSION)"
           done
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
@@ -142,7 +142,7 @@ jobs:
           ocaml-compiler: "5.4"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: |
-          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+          for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "git+https://github.com/ocaml-sdks/navette.git#$(cat vendor/NAVETTE_VERSION)"
           done
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
@@ -199,7 +199,7 @@ jobs:
           ocaml-compiler: "5.4"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: |
-          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+          for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "git+https://github.com/ocaml-sdks/navette.git#$(cat vendor/NAVETTE_VERSION)"
           done
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
@@ -250,7 +250,7 @@ jobs:
           ocaml-compiler: "5.4"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: |
-          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+          for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "git+https://github.com/ocaml-sdks/navette.git#$(cat vendor/NAVETTE_VERSION)"
           done
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
@@ -270,7 +270,7 @@ jobs:
           ocaml-compiler: "4.14"
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: |
-          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+          for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "git+https://github.com/ocaml-sdks/navette.git#$(cat vendor/NAVETTE_VERSION)"
           done
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
@@ -298,7 +298,7 @@ jobs:
           ocaml-compiler: ${{ matrix.ocaml-compiler }}
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: |
-          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+          for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "git+https://github.com/ocaml-sdks/navette.git#$(cat vendor/NAVETTE_VERSION)"
           done
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"
@@ -331,7 +331,7 @@ jobs:
           ocaml-compiler: ${{ matrix.ocaml-compiler }}
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/openapi-gen.git#$(cat vendor/OPENAPI_GEN_VERSION)"
       - run: |
-          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+          for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "git+https://github.com/ocaml-sdks/navette.git#$(cat vendor/NAVETTE_VERSION)"
           done
       - run: opam pin add -n "git+https://github.com/ocaml-sdks/protojson-jsont.git#$(cat vendor/PROTOJSON_JSONT_VERSION)"

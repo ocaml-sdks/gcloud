@@ -15,7 +15,7 @@
   gcloud-lwt
   openapi-lwt.navette
   navette-lwt.httpc
-  httpc
+  navette-httpc
   gcloud-eio
   gcloud-async
   gcloud-auth-service-account

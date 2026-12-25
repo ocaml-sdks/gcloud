@@ -8,7 +8,7 @@
   gcloud.runtime
   gcloud.auth
   gcloud-lwt
-  httpc
+  navette-httpc
   navette-lwt.httpc
   lwt
   lwt.unix

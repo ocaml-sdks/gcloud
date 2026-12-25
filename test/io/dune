@@ -50,7 +50,7 @@
   unix
   gcloud-eio
   gcloud_run_v2
-  httpc
+  navette-httpc
   eio
   eio_main))
 
@@ -177,7 +177,7 @@
   gcloud-lwt
   openapi-lwt.navette
   navette-lwt.httpc
-  httpc
+  navette-httpc
   lwt
   lwt.unix
   unix))
@@ -216,7 +216,7 @@
   logs_check
   gcloud.runtime
   gcloud-eio
-  httpc
+  navette-httpc
   eio
   eio_main
   unix))
@@ -234,7 +234,7 @@
   gcloud-async
   openapi-async.navette
   navette-async.httpc
-  httpc
+  navette-httpc
   async_kernel
   async_unix
   unix))
@@ -272,7 +272,7 @@
   gcloud-lwt
   openapi-lwt.navette
   navette-lwt.httpc
-  httpc
+  navette-httpc
   lwt
   lwt.unix))
 
@@ -295,7 +295,7 @@
   gcloud-eio
   openapi-eio
   navette-eio.httpc
-  httpc
+  navette-httpc
   eio
   eio_main))
 
@@ -320,4 +320,4 @@
   async_unix
   openapi-async.navette
   navette-async.httpc
-  httpc))
+  navette-httpc))

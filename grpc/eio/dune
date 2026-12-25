@@ -9,7 +9,7 @@
   gcloud.runtime
   gcloud.auth
   gcloud-eio
-  httpc
+  navette-httpc
   navette-eio.httpc
   eio
   unix))

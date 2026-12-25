@@ -85,6 +85,6 @@
   openapi-runtime
   openapi-lwt.navette
   navette-lwt.httpc
-  httpc
+  navette-httpc
   lwt
   lwt.unix))

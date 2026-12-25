@@ -11,6 +11,6 @@
   gcloud.media
   openapi-oauth2
   openapi-eio
-  httpc
+  navette-httpc
   eio
   x509))

@@ -1,3 +1,3 @@
 pin-depends: [
-  ["openapi-oauth2-loopback.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#ec106804587cf6f9e460d90d45b1941672cec532"]
+  ["openapi-oauth2-loopback.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#4b72210ed83f8d7f2e6fe89ca3b4536e4dccecef"]
 ]

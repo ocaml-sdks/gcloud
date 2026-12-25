@@ -4,8 +4,8 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `ec10680`, navette `4af34cd`
-(navette-kit, httpc and its drivers, as their version 0.1) and
+`gcloud-services-async`. On openapi-gen `4b72210`, navette `9abaee9`
+(navette-kit, navette-httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
 or later, `gcloud-grpc-eio` and `gcloud-grpc-async` on 5.1 or later, on
@@ -640,7 +640,14 @@ openapi-gen `3c92d47`:
 
 ### Since openapi-gen `3c92d47`
 
-openapi-gen `ec10680` and navette `4af34cd`:
+openapi-gen `4b72210` and navette `9abaee9`:
+
+- navette's packages and libraries `httpc`, `httpd`, `httpc-session` and
+  `httpd-router` are now `navette-httpc`, `navette-httpd`,
+  `navette-httpc-session` and `navette-httpd-router` (the modules keep
+  their names: `Httpc`, `Httpd`...). gcloud's opam files, dune files, pin
+  scripts and CI pins use the new names: a program that names `httpc` in
+  its dune file names `navette-httpc` now.
 
 - httpc keeps ocaml-tls's Logs source `tls.tracing`, which logs the
   decrypted TLS records (tokens and bodies included) at debug level,

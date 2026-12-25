@@ -51,7 +51,7 @@ use](doc/generating.md)): a methods file, the pruned Discovery document
 The opam files pin the `openapi-*` packages and `protojson-jsont` to the
 commits this repository is tested with, the packages of
 [navette](https://github.com/ocaml-sdks/navette) (`navette-kit`, which
-`openapi-runtime` depends on, and httpc with its drivers, with which the
+`openapi-runtime` depends on, and httpc (`navette-httpc`) with its drivers, with which the
 runners send their requests, the gRPC packages too) as version 0.1 at a
 commit, and for `gcloud-bigquery-storage` `avro-simple` to a fork. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, `gcloud-gen`,

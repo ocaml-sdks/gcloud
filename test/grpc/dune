@@ -14,7 +14,7 @@
  (modules vrun)
  (libraries
   gcloud_grpc_fake
-  httpc
+  navette-httpc
   navette-wire
   navette-wire.httpun
   bigstringaf
@@ -29,6 +29,6 @@
   gcloud-grpc
   gcloud_grpc_fake
   gcloud.runtime
-  httpc
+  navette-httpc
   openapi-runtime.runner
   unix))

@@ -56,7 +56,7 @@ builds it on 4.14 (a `[@warning "-69"]` moved from a record field to its
 type; nothing else needs OCaml 5). `dev/avro-simple-pin.sh [REV]`
 records the commit and runs `dev/openapi-gen-pin.sh`, which writes the
 `pin-depends` of the packages that depend on avro-simple directly
-(`gcloud-bigquery-storage`), as `dev/ocaml-h2-pin.sh` does for h2; CI pins
+(`gcloud-bigquery-storage`); CI pins
 it. Locally: a checkout at `vendor/avro-simple` (git-ignored), or the
 package pinned in the switch.
 

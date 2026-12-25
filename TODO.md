@@ -5,21 +5,22 @@ What is open. The release steps themselves are in
 
 ## Next
 
-To propose to openapi-gen. None of it blocks gcloud: each one moves
-upstream a piece that every SDK needs. Its state there is to be asked
-first. By what it brings:
+To propose to openapi-gen, or to evaluate against what it has. None of
+it blocks gcloud: each one moves upstream a piece that every SDK needs.
+Its state there is to be asked first. By what it brings:
 
-1. A single-flight token cache: calls starting together once a token
-   has expired fetch one token, not one each. `Gcloud_auth` has its
-   own; it is easy to get subtly wrong, so one tested version shared by
-   the SDKs is worth having.
-2. A richer runner signature: `protect` (a finaliser that runs on
-   cancellation too, as `Gcloud_runtime.RUNNER.protect`) and
-   `Client.with_` (code written over the signature derives clients with
-   other settings: the media layer, the Vertex AI generations). The
-   service layers rely on them; while they are only here, gcloud's
-   runner signature is a superset of upstream's, against a uniform way
-   to use the SDKs.
+1. Evaluate moving `Gcloud_auth`'s token cache onto openapi-oauth2's
+   single-flight providers (`Openapi_oauth2.Make`'s `credentials`,
+   `grant_credentials`, `jwt_credentials`): one tested version shared
+   by the SDKs is worth having.
+2. The settings of `Client.with_` that gcloud's layers use beyond
+   `Openapi_runner.RUNNER`'s `with_`: `~credentials:false` (media
+   session URIs on another host, signed URLs) and `on_response` (the
+   `Retry-After` of a failed response, for the media downloads and
+   Vertex AI's generations, which retry by themselves). Until then,
+   `Gcloud_runtime.RUNNER` keeps a `Client.with_` of its own, a superset
+   of upstream's (it also has `on_retry` and `verdict`), and its `run`
+   raises rather than returning a result.
 
 Of less weight, saving duplication or maintenance only:
 
@@ -31,19 +32,16 @@ Of less weight, saving duplication or maintenance only:
 Also discussed there: a word list or an `x-ocaml-name` extension for
 names.
 
-Of more weight than all of these: what remains of the move onto httpc
-(`ocaml-sdks/navette`). gcloud's runners are over openapi-lwt,
-openapi-eio and openapi-async; openapi-eio is openapi-navette's runner
-over httpc's Eio driver, and httpc is the default backend of openapi-lwt
-and openapi-async, which gcloud's tests, checks and examples use (Lwt's
-cohttp backend in three tests, `fetch` under js_of_ocaml, which has no
-httpc driver). Left:
+gcloud's runners are over openapi-lwt, openapi-eio and openapi-async;
+openapi-eio is openapi-navette's runner over httpc's Eio driver, and
+httpc is the default backend of openapi-lwt and openapi-async, which
+gcloud's tests, checks and examples use (Lwt's cohttp backend in three
+tests, `fetch` under js_of_ocaml, which has no httpc driver). Left:
 
-- for the one-attempt callers (media, Vertex AI), a way to tell a
-  request httpc did not send: openapi-gen's runners retry it
-  (`Retry.not_sent`), but the error that reaches
-  `Gcloud_runtime.failure_verdict` is a `Transport` error either way.
-
+- `Gcloud_auth.S.http`'s `send` answers a message, not the runner's
+  error: the code exchange of openapi-oauth2's flows, one attempt
+  through `Gcloud_oauth.Token_runner`, is not sent again when httpc did
+  not send it (`Not_sent`). Giving the error changes `http`'s type.
 
 The device flow for Google: a client of type "TVs and Limited Input
 devices" (another file than the Desktop app's), Google's device

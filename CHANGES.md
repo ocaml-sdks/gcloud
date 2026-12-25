@@ -523,6 +523,42 @@ openapi-gen `4c3388b` and navette `3dbb69b`:
   settings"). A call whose deadline passes while its connection opens
   still ends with `DEADLINE_EXCEEDED`.
 
+### Since openapi-gen `4c3388b`
+
+openapi-gen `8e77fde` (navette `3dbb69b`):
+
+- A request that never left this machine (its connection refused or not
+  opened in time, an HTTP/2 stream refused unread) fails with
+  `Other (Not_sent _)`, openapi-gen's new error, printed "transport
+  error, not sent: ...", rather than a `Transport` error. httpc, the
+  runners' default HTTP client, tells these failures apart; with the
+  libcurl, cohttp and `fetch` backends they stay `Transport` errors. The
+  runners retry such a request whatever its method, as before.
+  `Gcloud_runtime.failure_verdict` gives it `Retry { safe = true }`:
+  Vertex AI's generations, which are not sent again after a transport
+  error, send it again as the client's policy allows, and media uploads
+  and downloads retry it as before. Code that matches every case of
+  `Openapi_runner.error` needs one for it.
+- `Gcloud_runtime.RUNNER.protect` takes its arguments as openapi-gen's
+  `Openapi_runner.IO.protect` does, `protect f ~finally`, and the
+  runners' is openapi-gen's. A `finally` that raises makes its own
+  exception the result: Eio's wrapped it in `Fun.Finally_raised`, and
+  Async's combined it with `f`'s failure. With Async, `finally` runs as
+  soon as `f`'s result is determined, rather than in a job of its own. A
+  module of that type made elsewhere, such as a test's runner, needs the
+  new order.
+- `Gcloud_auth.IO`'s waiter shielded from cancellation (`Lwt.protected`,
+  the identity elsewhere) is named `protected`: `protect` is
+  `Openapi_runner.IO`'s, which the runners' `Io` modules
+  (`Gcloud_lwt.Io`...) now give.
+- The runners' `Client.with_`, and `Gcloud_runtime.RUNNER`'s, take
+  `?base_url`, as openapi-gen's: the requests go there in place of their
+  operations' endpoints, with the client's credentials and its check of
+  plain `http`.
+- `Gcloud_oauth.Token_runner` has `with_`, as `Openapi_runner.RUNNER`
+  now asks: another timeout, other headers, or the attempts of a retry
+  policy; `Invalid_argument` with a base URL or a redirect setting.
+
 ### Service layers
 
 - `gcloud-services` (functors over a runner) and their instances

@@ -29,15 +29,20 @@ let cancellation () =
   R.run (fun () ->
       let* c = R.Call.start ch "/test.Echo/Slow" in
       let p = R.Call.recv c in
-      let* () = Lwt_unix.sleep 0.1 in
+      let on_server f =
+        Fake_tcp.with_servers srv (function s :: _ -> f s | [] -> false)
+      in
+      let* started =
+        S.poll (fun () -> on_server (fun s -> Fake.streams s <> []))
+      in
+      Runner_scenarios.check "started" started;
       Lwt.cancel p;
       let* st = R.Call.status c in
       Runner_scenarios.check "cancelled" (st.code = Code.Cancelled);
-      let* () = Lwt_unix.sleep 0.2 in
-      let resets =
-        Fake_tcp.with_servers srv (fun l -> Fake.resets (List.hd l))
+      let* reset =
+        S.poll (fun () -> on_server (fun s -> Fake.resets s = [ (1, 8) ]))
       in
-      Runner_scenarios.check "RST CANCEL" (resets = [ (1, 8) ]);
+      Runner_scenarios.check "RST CANCEL" reset;
       R.Channel.shutdown ~grace:1. ch);
   Fake_tcp.stop srv
 

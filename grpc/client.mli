@@ -146,9 +146,6 @@ val default_config : config
     {!Backoff.default_config}, 20 s to connect, 2 transparent retries,
     1 MiB kept for them. *)
 
-val http_config : config -> transport -> Httpc.Client.config
-(** The configuration of a channel's httpc client. *)
-
 (** {1 Observing} *)
 
 (** What a channel reports as it goes ([~on_event] of {!S.Channel.create};
@@ -198,6 +195,7 @@ type stats = {
   failures : int;  (** Connections that failed later. *)
   goaways : int;  (** Connections that left after a GOAWAY without an error. *)
   requests : int;  (** Call attempts handed to a connection. *)
+  reused : int;  (** Of those, the ones on a connection used before. *)
   busy_pings : int;  (** Keepalive PINGs while calls were open. *)
   idle_pings : int;  (** Keepalive PINGs without calls ([without_calls]). *)
   unanswered_pings : int;  (** Connections given up for a PING not answered. *)

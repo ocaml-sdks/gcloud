@@ -94,6 +94,7 @@ type stats = {
   failures : int;
   goaways : int;
   requests : int;
+  reused : int;
   busy_pings : int;
   idle_pings : int;
   unanswered_pings : int;
@@ -836,6 +837,7 @@ struct
         failures = s.failures;
         goaways = s.goaways;
         requests = s.requests;
+        reused = s.reused;
         busy_pings = s.busy_pings;
         idle_pings = s.idle_pings;
         unanswered_pings = s.unanswered_pings;

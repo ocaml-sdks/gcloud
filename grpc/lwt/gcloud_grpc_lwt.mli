@@ -24,7 +24,9 @@ module Runner :
   Gcloud_grpc.Client.RUNNER with type 'a io = 'a Lwt.t and type scope = unit
 
 (** httpc's Lwt driver ([Httpc_lwt]): a request is cancelled with its
-    promise. *)
+    promise. Creating a channel makes the program ignore SIGPIPE (as
+    [Httpc_lwt.create] does), so that writing to a connection the server
+    has closed fails instead of ending the program. *)
 module Http :
   Gcloud_grpc.Client.HTTP with type 'a io = 'a Lwt.t and type scope = unit
 

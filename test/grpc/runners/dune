@@ -10,7 +10,7 @@
 (library
  (name runner_scenarios)
  (modules runner_scenarios)
- (libraries fake_tcp gcloud-grpc gcloud-grpc.fake gcloud.runtime))
+ (libraries fake_tcp gcloud-grpc gcloud-grpc.fake gcloud.runtime unix))
 
 (test
  (name test_grpc_lwt)

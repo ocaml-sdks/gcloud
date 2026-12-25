@@ -482,6 +482,7 @@ module Make (R : RUNNER) = struct
         failures = 0;
         goaways = 0;
         requests = 0;
+        reused = 0;
         busy_pings = 0;
         idle_pings = 0;
         unanswered_pings = 0;

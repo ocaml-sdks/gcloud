@@ -83,6 +83,16 @@ module Make (R : RUNNER) = struct
     R.channel ~config ~transport:(transport ()) ~port:(Fake_tcp.port srv)
       "localhost"
 
+  (* Polls [pred] every 10 ms, for at most [within] seconds. *)
+  let poll ?(within = 10.) pred =
+    let until = Unix.gettimeofday () +. within in
+    let rec go () =
+      if pred () then R.return true
+      else if Unix.gettimeofday () > until then R.return false
+      else R.bind (R.sleep 0.01) go
+    in
+    go ()
+
   let catch_code f =
     R.catch
       (fun () -> R.bind (f ()) (fun _ -> R.return None))
@@ -144,7 +154,8 @@ module Make (R : RUNNER) = struct
         R.return ());
     Fake_tcp.with_servers server (List.iter Fake.close);
     R.run (fun () ->
-        let* () = R.sleep 0.2 in
+        let* closed = poll (fun () -> R.Channel.connections ch = []) in
+        check "closed seen" closed;
         let* r = R.unary ~timeout:10. ch unary_m "b" in
         check "after close" (r = "b");
         check "three connections" (R.Channel.connections_opened ch = 3);
@@ -204,8 +215,22 @@ module Make (R : RUNNER) = struct
         R.Channel.shutdown ~grace:1. ch);
     Fake_tcp.stop srv
 
+  (* HTTP/2 in clear (an emulator's), to the fake server without TLS. *)
+  let plain () =
+    let srv = Fake_tcp.start ~lifetime:60. handler in
+    let ch =
+      R.channel ~config ~transport:Client.Plain ~port:(Fake_tcp.port srv)
+        "127.0.0.1"
+    in
+    R.run (fun () ->
+        let* r = R.unary ~timeout:10. ch unary_m "clear" in
+        check "plain" (r = "clear");
+        R.Channel.shutdown ~grace:1. ch);
+    Fake_tcp.stop srv
+
   let all () =
     calls ();
+    plain ();
     reconnect ();
     back_pressure ()
 end

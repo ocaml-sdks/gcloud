@@ -629,6 +629,10 @@ struct
           a.cancelled_early <- true;
           a.cancel_request ())
 
+  (* The next read is scheduled once this one's [R.catch] has returned, not
+     from inside it: with Async, a task spawned inside [Monitor.try_with]
+     runs under its monitor, and each read would add one to a chain of
+     monitors as long as the call. *)
   let rec schedule_read a =
     match a.body with
     | Some body
@@ -636,47 +640,54 @@ struct
       ->
         a.reading <- true;
         R.spawn a.a_ch.scope (fun () ->
-            R.catch
-              (fun () ->
-                let* r = H.Body.next_slice body in
-                a.reading <- false;
-                (if not a.body_done then
-                   match r with
-                   | Ok (Some { buf; off; len }) -> (
-                       match Frame.feed a.decoder buf ~off ~len with
-                       | Ok msgs ->
-                           List.iter
-                             (fun m ->
-                               a.received <- a.received + 1;
-                               Queue.push m a.queue;
-                               a.queued_bytes <-
-                                 a.queued_bytes + String.length m)
-                             msgs;
-                           if msgs <> [] then Waiters.wake a.readers;
-                           schedule_read a
-                       | Error e ->
-                           let code : Code.t =
-                             match e with
-                             | Too_large _ -> Resource_exhausted
-                             | Compressed -> Internal
-                           in
-                           cancel_attempt a
-                             (local code (Frame.error_to_string e)))
-                   | Ok None ->
-                       a.body_done <- true;
-                       let tr = H.Body.trailers body in
-                       if tr <> [] then a.trailers <- Some tr;
-                       finish a (end_status a)
-                   | Error e ->
-                       a.body_done <- true;
-                       a.unsent <- Httpc.Client.is_retryable_unsent e;
-                       finish a (status_of_error e));
-                return ())
-              (fun exn ->
-                a.reading <- false;
-                cancel_attempt a
-                  (local Code.Internal ("reading: " ^ Printexc.to_string exn));
-                return ()))
+            let* again =
+              R.catch
+                (fun () ->
+                  let* r = H.Body.next_slice body in
+                  a.reading <- false;
+                  if a.body_done then return false
+                  else
+                    match r with
+                    | Ok (Some { buf; off; len }) -> (
+                        match Frame.feed a.decoder buf ~off ~len with
+                        | Ok msgs ->
+                            List.iter
+                              (fun m ->
+                                a.received <- a.received + 1;
+                                Queue.push m a.queue;
+                                a.queued_bytes <-
+                                  a.queued_bytes + String.length m)
+                              msgs;
+                            if msgs <> [] then Waiters.wake a.readers;
+                            return true
+                        | Error e ->
+                            let code : Code.t =
+                              match e with
+                              | Too_large _ -> Resource_exhausted
+                              | Compressed -> Internal
+                            in
+                            cancel_attempt a
+                              (local code (Frame.error_to_string e));
+                            return false)
+                    | Ok None ->
+                        a.body_done <- true;
+                        let tr = H.Body.trailers body in
+                        if tr <> [] then a.trailers <- Some tr;
+                        finish a (end_status a);
+                        return false
+                    | Error e ->
+                        a.body_done <- true;
+                        a.unsent <- Httpc.Client.is_retryable_unsent e;
+                        finish a (status_of_error e);
+                        return false)
+                (fun exn ->
+                  a.reading <- false;
+                  cancel_attempt a
+                    (local Code.Internal ("reading: " ^ Printexc.to_string exn));
+                  return false)
+            in
+            if again then schedule_read a;
+            return ())
     | _ -> ()
 
   let on_response a (resp : H.response) =

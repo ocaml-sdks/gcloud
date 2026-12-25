@@ -320,9 +320,43 @@ module Make (R : RUNNER) = struct
     check "tracing: ocaml-tls alone logs"
       (Tls_check.tracing (Tls_check.stop ()) <> [])
 
+  (* A long stream's reads do not pile up: what its call reaches keeps its
+     size as the messages go, one body slice each. *)
+  let long_stream () =
+    let srv = start_server () in
+    let ch = channel srv in
+    R.run (fun () ->
+        let* s = R.bidi_streaming ch bidi_m in
+        let rec go n =
+          if n = 0 then R.return ()
+          else
+            let* () = R.Stream.send s "x" in
+            let* r = R.Stream.recv s in
+            check "echoed" (r = Some "x");
+            go (n - 1)
+        in
+        let size () =
+          Gc.full_major ();
+          Obj.reachable_words (Obj.repr (R.Stream.call s))
+        in
+        let* () = go 100 in
+        let a = size () in
+        let* () = go 1000 in
+        let b = size () in
+        if b - a > 2048 then
+          Printf.printf "%s: a long stream's call grew by %d words\n%!" R.name
+            (b - a);
+        check "a long stream's call keeps its size" (b - a <= 2048);
+        let* () = R.Stream.close_send s in
+        let* r = R.Stream.recv s in
+        check "ended" (r = None);
+        R.Channel.shutdown ~grace:1. ch);
+    Fake_tcp.stop srv
+
   let all () =
     calls ();
     released ();
+    long_stream ();
     plain ();
     reconnect ();
     back_pressure ();

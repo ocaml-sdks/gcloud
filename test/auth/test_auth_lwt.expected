@@ -211,11 +211,11 @@ first: t1, expires at t0+3600
 within the margin, refresh failing: error: u: down
 -- expired on arrival, the current token valid
 first: t1, expires at t0+3600
-within the margin: error: invalid credentials: test: the token received has already expired
-again: error: invalid credentials: test: the token received has already expired
-20 s later: error: invalid credentials: test: the token received has already expired
+within the margin: t1, expires at t0+3600
+again: t1, expires at t0+3600
+20 s later: t1, expires at t0+3600
 expired: error: invalid credentials: test: the token received has already expired
-  provider calls: 5
+  provider calls: 4
 -- the provider raising, the current token valid
 first: t1, expires at t0+3600
 within the margin: t1, expires at t0+3600

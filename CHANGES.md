@@ -617,6 +617,18 @@ openapi-gen `3c92d47`:
   only. They are made of `Openapi_oauth2.Make`'s `Cache`, a token cache
   generic in its error type, and openapi-lwt, openapi-eio and
   openapi-async have a `Lock` for `Make`.
+- `Gcloud_auth.S.credentials` caches its token with that `Cache`, over
+  the runner's I/O, with gcloud's errors, clock, margin (225 s) and
+  cooldown (15 s). It behaves as before, but for a refresh that gives a
+  token already expired: a failed refresh, which keeps the current token
+  for the cooldown while it is valid, where it was an error at each call,
+  each asking the provider again. `Gcloud_auth.IO.with_lock` is a lock
+  for every runner (`Openapi_lwt.Lock`, `Openapi_eio.Lock`,
+  `Openapi_async.Lock`), where Lwt's and Async's did nothing: an `IO` of a
+  program's own needs a real one.
+- The runners' `Oauth` take openapi-gen's `Lock`s; with Lwt, a request
+  cancelled while its refresh runs returns at once, where it waited for
+  the refresh.
 
 ### Service layers
 

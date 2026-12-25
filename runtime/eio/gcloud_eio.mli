@@ -34,7 +34,9 @@ val make :
 (** {1 Credentials} *)
 
 module Io : Gcloud_auth.IO with type 'a t = 'a
-(** Refreshes are serialised with an [Eio.Mutex]: one in flight. *)
+(** One renewal of a token at a time, with [Openapi_eio.Lock]'s mutex: a
+    fibre cancelled while it waits returns at once; one cancelled while it
+    renews cancels the renewal, and the next caller renews. *)
 
 module Auth : Gcloud_auth.S with type 'a io = 'a
 (** {!Gcloud_auth} over Eio, in direct style. *)
@@ -59,7 +61,7 @@ val http :
 
 (** [Openapi_oauth2.Make] over {!http}'s client
     ([Gcloud_oauth.Token_runner]: no credentials, no base URL, its log
-    and timeouts), with [Eio.Mutex] ([use_ro]) as the lock of
+    and timeouts), with [Openapi_eio.Lock] ([Eio.Mutex]) as the lock of
     [Oauth.credentials], whose refresh goes on when the fiber that
     started it is cancelled ([Eio.Cancel.protect]): [Oauth.exchange
     (http conn) session code] exchanges the code of a user's consent

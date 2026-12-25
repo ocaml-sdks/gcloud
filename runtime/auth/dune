@@ -9,5 +9,6 @@
   gcloud.runtime
   openapi-runtime
   openapi-oauth2
+  ptime
   jsont
   jsont.bytesrw))

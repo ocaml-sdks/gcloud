@@ -9,55 +9,10 @@ To propose to openapi-gen, or to evaluate against what it has. None of
 it blocks gcloud: each one moves upstream a piece that every SDK needs.
 Its state there is to be asked first. By what it brings:
 
-1. `Gcloud_auth`'s token cache (`S.credentials`) on openapi-oauth2's
-   providers (`Openapi_oauth2.Make`'s `grant_credentials`,
-   `jwt_credentials`, `credentials`): one tested version shared by the
-   SDKs is worth having. Their behaviour is the cache's (one renewal at
-   a time, a valid token kept through a failed renewal for a cooldown,
-   as is a new token within the margin, a failure shared by the
-   waiters), and `Make` needs of a runner only its promises and `run`:
-   for `grant_credentials`, `Gcloud_auth.IO`'s promises with a `run`
-   never called would do. What differs, to propose upstream first:
-   - Errors: a provider fails with `Openapi_runner.Error`, an
-     `Openapi_oauth2.error` made a runner's error; gcloud's are typed
-     (`Gcloud_auth.error`, `Gcloud_runtime.Error (Auth _)` from the
-     runners, `Error` from `token`). Keeping them needs an
-     `Openapi_oauth2.error` case that carries the caller's error, or
-     providers over the caller's error type. An exception from the
-     grant is the failure of the request that started the renewal only
-     (no token kept, the waiters renew again); gcloud makes it
-     `Invalid_credentials`.
-   - The clock: `grant_credentials` takes it from an
-     `Openapi_oauth2.client`, in `Ptime.t`; gcloud's are
-     `now : unit -> float` and a float `expiry`. A `?now`, as
-     `jwt_credentials` has, would do.
-   - A token that arrives already expired becomes the current token and
-     goes with the request that renewed it, even when the one it
-     replaces was still valid; the next request renews again. gcloud
-     refuses it (`Invalid_credentials`) and keeps the current token.
-   - The provider gives headers. `token`, `invalidate` and `authorize`
-     (public) need the token, read back from `Authorization`; and the
-     headers that a rejection is compared with must be the bearer
-     alone, since `with_quota_project` changes `x-goog-user-project`
-     over a shared cache.
-   - The lock: upstream's single renewal needs a real lock with Lwt and
-     Async (`Lwt_mutex`, a throttle), where `Gcloud_auth.IO.with_lock`
-     is the identity (the waiters share the renewal's promise): `IO`
-     would change, or the cache would move to each runner. With Lwt,
-     cancelling the request whose renewal runs does nothing (the
-     renewal is under `Lwt.no_cancel`), where gcloud's waiter is
-     cancelled at once and the renewal goes on (`Lwt.protected`).
-   - Defaults, given as arguments: a margin of 300 s and a cooldown of
-     30 s, gcloud's 225 s and 15 s.
-
-   Staying in gcloud either way: the record's describe, quota project,
-   project id, universe domain and `refreshable`, `static`, and the
-   providers themselves (metadata server, service account, user,
-   external account, impersonation). The move replaces about 130 lines
-   of `Gcloud_auth` with an adapter of about the same size. If upstream
-   takes the error and clock points, the API changes in `Gcloud_auth.IO`
-   only (a real lock, for the runners' and the tests' own instances), or
-   in where `credentials` is, if the cache moves to each runner.
+1. `Gcloud_auth`'s token cache is `Openapi_oauth2.Make`'s `Cache`, which
+   comes with the flows: `Gcloud_auth.Make` applies `Make` to a runner of
+   its I/O whose `run` is never called. A `Cache` over promises and a lock
+   alone would need none.
 2. The settings of `Client.with_` that gcloud's layers use beyond
    `Openapi_runner.RUNNER`'s `with_`: `~credentials:false` (media
    session URIs on another host, signed URLs) and `on_response` (the

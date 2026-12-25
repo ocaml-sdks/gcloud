@@ -5,11 +5,12 @@ module Io = struct
 
   let protected = Lwt.protected
 
-  (* Callers share the refresh in flight (Gcloud_auth's cache). *)
-  type mutex = unit
+  (* One renewal at a time (Gcloud_auth's cache): a caller cancelled
+     returns at once, and the renewal goes on, holding the lock. *)
+  type mutex = Openapi_lwt.Lock.t
 
-  let mutex () = ()
-  let with_lock () f = f ()
+  let mutex = Openapi_lwt.Lock.create
+  let with_lock = Openapi_lwt.Lock.with_lock
 end
 
 module Auth = Gcloud_auth.Make (Io)
@@ -34,16 +35,7 @@ let http ?timeout ?log ?user_agent ?(now = R.now) () =
       result (R.run (R.Client.with_ ?timeout ~retry client) op))
 
 module Token_runner = Gcloud_oauth.Token_runner (Io) (Auth)
-
-module Oauth_lock = struct
-  type t = Lwt_mutex.t
-
-  let create = Lwt_mutex.create
-  let with_lock = Lwt_mutex.with_lock
-  let protect f = Lwt.no_cancel (f ())
-end
-
-module Oauth = Openapi_oauth2.Make (Token_runner) (Oauth_lock)
+module Oauth = Openapi_oauth2.Make (Token_runner) (Openapi_lwt.Lock)
 
 module Client = struct
   type credentials =

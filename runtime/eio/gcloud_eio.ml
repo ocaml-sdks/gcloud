@@ -9,12 +9,11 @@ module Io = struct
 
   let protected x = x
 
-  (* Direct style: callers cannot share a promise, so refreshes are
-     serialised (as smaws_eio does). *)
-  type mutex = Eio.Mutex.t
+  (* One renewal at a time (Gcloud_auth's cache). *)
+  type mutex = Openapi_eio.Lock.t
 
-  let mutex = Eio.Mutex.create
-  let with_lock m f = Eio.Mutex.use_ro m f
+  let mutex = Openapi_eio.Lock.create
+  let with_lock = Openapi_eio.Lock.with_lock
 end
 
 module Auth = Gcloud_auth.Make (Io)
@@ -36,16 +35,7 @@ let http ?timeout ?log ?user_agent ?now conn =
       result (fun () -> R.run (R.Client.with_ ?timeout ~retry client) op))
 
 module Token_runner = Gcloud_oauth.Token_runner (Io) (Auth)
-
-module Oauth_lock = struct
-  type t = Eio.Mutex.t
-
-  let create = Eio.Mutex.create
-  let with_lock = Eio.Mutex.use_ro
-  let protect = Eio.Cancel.protect
-end
-
-module Oauth = Openapi_oauth2.Make (Token_runner) (Oauth_lock)
+module Oauth = Openapi_oauth2.Make (Token_runner) (Openapi_eio.Lock)
 
 module Client = struct
   type credentials =

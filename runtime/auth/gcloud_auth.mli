@@ -338,17 +338,22 @@ module type IO = sig
 
   val protected : 'a t -> 'a t
   (** A waiter on a shared computation whose cancellation does not cancel
-      the computation ([Lwt.protected]; the identity elsewhere). [protect],
-      of {!Openapi_runner.IO}, is the runner's finaliser. *)
+      the computation ([Lwt.protected]; the identity elsewhere). With
+      Lwt, a caller of {!Gcloud_auth.S.val-token} cancelled while it
+      waits for a renewal, or runs it, returns at once, and the renewal
+      goes on; with Eio, a fibre cancelled while it runs the renewal
+      cancels it, and the next caller renews. [protect], of {!Openapi_runner.IO}, is the runner's
+      finaliser. *)
 
   type mutex
 
   val mutex : unit -> mutex
 
   val with_lock : mutex -> (unit -> 'a t) -> 'a t
-  (** Serialise refreshes where concurrent callers cannot share a promise
-      (Eio: [Eio.Mutex]). The identity for promise-based libraries, whose
-      callers share the refresh in flight. *)
+  (** A lock, for one renewal of a token at a time
+      ({!Gcloud_auth.S.val-credentials}, openapi-oauth2's [Cache]): the
+      runners' are openapi-gen's
+      [Openapi_lwt.Lock], [Openapi_eio.Lock] and [Openapi_async.Lock]. *)
 end
 
 module type S = sig
@@ -415,16 +420,18 @@ module type S = sig
     describe:string ->
     provider ->
     credentials
-  (** Cache [provider]'s token: renewed [margin] (default {!Gcloud_auth.refresh_margin})
-      seconds before its expiry, with a single refresh in flight, whose
-      result (a failure too) goes to every caller waiting for it. If a
-      refresh fails while the token has not expired (and was not
-      invalidated meanwhile), the token is kept, and no refresh is tried
-      for [cooldown] (default 15) seconds; likewise when a refresh brings a
-      token already within the margin. A token already expired when it
-      arrives is an error ([Invalid_credentials]); so is a token response
-      with a malformed [expires_in] (not a finite number of seconds, at
-      least 0, or a string of digits). [project_id] is called until it
+  (** Cache [provider]'s token (openapi-oauth2's [Cache]): renewed
+      [margin] (default {!Gcloud_auth.refresh_margin}) seconds before its
+      expiry, with a single refresh in flight, whose result (a failure
+      too) goes to every caller waiting for it. A refresh fails when the
+      provider gives [Error], raises an exception ([Invalid_credentials],
+      with the exception), or gives a token already expired
+      ([Invalid_credentials]); so does a token response with a malformed
+      [expires_in] (not a finite number of seconds, at least 0, or a
+      string of digits). If a refresh fails while the token has not
+      expired (and was not invalidated meanwhile), the token is kept, and
+      no refresh is tried for [cooldown] (default 15) seconds; likewise
+      when a refresh brings a token already within the margin. [project_id] is called until it
       gives a project (default: none). [describe] says where the credentials come from,
       for messages. *)
 

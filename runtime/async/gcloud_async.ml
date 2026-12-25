@@ -7,11 +7,11 @@ module Io = struct
   (* Deferreds cannot be cancelled. *)
   let protected x = x
 
-  (* Callers share the refresh in flight. *)
-  type mutex = unit
+  (* One renewal at a time (Gcloud_auth's cache). *)
+  type mutex = Openapi_async.Lock.t
 
-  let mutex () = ()
-  let with_lock () f = f ()
+  let mutex = Openapi_async.Lock.create
+  let with_lock = Openapi_async.Lock.with_lock
 end
 
 module Auth = Gcloud_auth.Make (Io)
@@ -36,16 +36,7 @@ let http ?timeout ?log ?user_agent ?(now = R.now) () =
       result (fun () -> R.run (R.Client.with_ ?timeout ~retry client) op))
 
 module Token_runner = Gcloud_oauth.Token_runner (Io) (Auth)
-
-module Oauth_lock = struct
-  type t = unit Throttle.Sequencer.t
-
-  let create () = Throttle.Sequencer.create ~continue_on_error:true ()
-  let with_lock = Throttle.enqueue
-  let protect f = f ()
-end
-
-module Oauth = Openapi_oauth2.Make (Token_runner) (Oauth_lock)
+module Oauth = Openapi_oauth2.Make (Token_runner) (Openapi_async.Lock)
 
 module Client = struct
   type credentials =

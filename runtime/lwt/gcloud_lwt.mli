@@ -10,8 +10,9 @@
 (** {1 Credentials} *)
 
 module Io : Gcloud_auth.IO with type 'a t = 'a Lwt.t
-(** Concurrent callers share the refresh in flight ([with_lock] does
-    nothing). *)
+(** One renewal of a token at a time, with [Openapi_lwt.Lock]: a caller
+    cancelled while it waits for the renewal, or runs it, returns at once,
+    and the renewal goes on. *)
 
 module Auth : Gcloud_auth.S with type 'a io = 'a Lwt.t
 (** {!Gcloud_auth} over Lwt: application default credentials and their
@@ -37,13 +38,13 @@ val http :
 
 (** [Openapi_oauth2.Make] over {!http}'s client
     ([Gcloud_oauth.Token_runner]: no credentials, no base URL, its log
-    and timeouts), with [Lwt_mutex] as the lock of [Oauth.credentials],
-    whose refresh goes on when the request that started it is cancelled
-    ([Lwt.no_cancel]: that request waits for it): [Oauth.exchange (http
-    ()) session code] exchanges the code of a user's consent
-    ([Gcloud_oauth.grant] makes the token a grant). [Oauth.revoke (http
-    ()) (Gcloud_oauth.oauth_client app) token] revokes it, when the user
-    signs out, at Google's endpoint
+    and timeouts), with [Openapi_lwt.Lock] as the lock of
+    [Oauth.credentials], whose refresh goes on when the request that
+    started it is cancelled (that request returns at once):
+    [Oauth.exchange (http ()) session code] exchanges the code of a
+    user's consent ([Gcloud_oauth.grant] makes the token a grant).
+    [Oauth.revoke (http ()) (Gcloud_oauth.oauth_client app) token]
+    revokes it, when the user signs out, at Google's endpoint
     ([Gcloud_oauth.revocation_endpoint]). Google's user credentials are
     {!Auth.of_grant}'s, on the token client of {!Auth}, rather than
     [Oauth.credentials]. *)

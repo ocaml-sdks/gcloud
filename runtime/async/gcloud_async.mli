@@ -8,6 +8,8 @@
     their last element. *)
 
 module Io : Gcloud_auth.IO with type 'a t = 'a Async_kernel.Deferred.t
+(** One renewal of a token at a time, with [Openapi_async.Lock]. *)
+
 module Auth : Gcloud_auth.S with type 'a io = 'a Async_kernel.Deferred.t
 
 val http :
@@ -26,12 +28,12 @@ val http :
 
 (** [Openapi_oauth2.Make] over {!http}'s client
     ([Gcloud_oauth.Token_runner]: no credentials, no base URL, its log
-    and timeouts), with a sequencer that continues after an error as the
-    lock of [Oauth.credentials] (a deferred cannot be cancelled: a
-    refresh always goes on): [Oauth.exchange (http ()) session code]
-    exchanges the code of a user's consent ([Gcloud_oauth.grant] makes
-    the token a grant). [Oauth.revoke (http ())
-    (Gcloud_oauth.oauth_client app) token] revokes it, when the user
+    and timeouts), with [Openapi_async.Lock], a sequencer that continues
+    after an error, as the lock of [Oauth.credentials] (a deferred
+    cannot be cancelled: a refresh always goes on): [Oauth.exchange
+    (http ()) session code] exchanges the code of a user's consent
+    ([Gcloud_oauth.grant] makes the token a grant). [Oauth.revoke (http
+    ()) (Gcloud_oauth.oauth_client app) token] revokes it, when the user
     signs out, at Google's endpoint
     ([Gcloud_oauth.revocation_endpoint]). Google's user credentials are
     {!Auth.of_grant}'s, on the token client of {!Auth}, rather than

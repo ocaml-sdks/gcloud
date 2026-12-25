@@ -1064,88 +1064,74 @@ module Make (Io : IO) = struct
     universe_domain : string;
   }
 
+  (* The token cache is openapi-oauth2's, over this I/O, whose renewals
+     fail with gcloud's errors. It sends no request of its own: its
+     runner's [run] is never called. The lock is the I/O's: a waiter
+     cancelled returns at once (Io.protected), and the renewal goes on;
+     the request that runs it is cancelled as any other (Eio: the
+     renewal with it). *)
+  module Oauth =
+    Openapi_oauth2.Make
+      (struct
+        module Io = Io
+
+        type client = unit
+
+        let run () _ =
+          Io.return (Error (Openapi_runner.Runtime "Gcloud_auth: no client"))
+      end)
+      (struct
+        type t = Io.mutex
+
+        let create = Io.mutex
+        let with_lock m f = Io.protected (Io.with_lock m f)
+        let protect f = f ()
+      end)
+
+  (* Times in seconds since the epoch as the cache's, which gives them
+     back as they were between years 0 and 9999: NaN, +infinity and later
+     times are the latest, -infinity and earlier ones the earliest. *)
+  let ptime s =
+    match Ptime.of_float_s s with
+    | Some t -> t
+    | None -> if s < 0. then Ptime.min else Ptime.max
+
   let credentials ?(margin = refresh_margin) ?(cooldown = 15.) ?quota_project
       ?project_id ?(universe_domain = default_universe_domain) ~now ~describe
       (provider : provider) =
-    let current = ref None and pending = ref None in
-    (* No refresh before this time, while the current token is valid. *)
-    let quiet_until = ref neg_infinity in
-    (* The refreshes completed, and the last one's result: who waited for
-       the lock during a refresh takes its result (direct-style I/O
-       serialises callers) rather than refresh again. A cancelled refresh
-       does not complete. *)
-    let generation = ref 0 and last = ref None in
-    let lock = Io.mutex () in
-    let within m (t : token) =
-      match t.expiry with None -> false | Some e -> now () >= e -. m
+    let of_token (t : token) : Openapi_oauth2.token =
+      {
+        access_token = t.token;
+        token_type = "Bearer";
+        expires_at = Option.map ptime t.expiry;
+        refresh_token = None;
+        refresh_token_expires_at = None;
+        scope = None;
+        id_token = None;
+      }
     in
-    let usable () =
-      match !current with
-      | Some t when not (within margin t) -> Some t
-      | Some t when (not (within 0. t)) && now () < !quiet_until -> Some t
-      | _ -> None
+    let to_token (o : Openapi_oauth2.token) =
+      {
+        token = o.access_token;
+        expiry = Option.map Ptime.to_float_s o.expires_at;
+      }
     in
-    let refresh () =
-      let finished = ref false in
-      let p =
-        let* r =
-          Io.catch provider (fun e ->
-              return
-                (Error
-                   (Invalid_credentials (describe ^ ": " ^ Printexc.to_string e))))
-        in
-        finished := true;
-        pending := None;
-        (* The current token, unless invalidated meanwhile. *)
-        let r =
-          match (r, !current) with
-          | Ok t, _ when within 0. t ->
-              Error
-                (Invalid_credentials
-                   (describe ^ ": the token received has already expired"))
-          | Ok t, _ ->
-              current := Some t;
-              (* A token already within the margin (a metadata server may
-                 hand back the one it has) would otherwise be refreshed on
-                 every call. *)
-              quiet_until :=
-                if within margin t then now () +. cooldown else neg_infinity;
-              Ok t
-          | Error _, Some s when not (within 0. s) ->
-              quiet_until := now () +. cooldown;
-              Ok s
-          | (Error _ as e), _ -> e
-        in
-        incr generation;
-        last := Some r;
-        return r
+    let renew _ =
+      let* r =
+        Io.catch provider (fun e ->
+            return
+              (Error
+                 (Invalid_credentials (describe ^ ": " ^ Printexc.to_string e))))
       in
-      (* With promise-based I/O the refresh is still running: concurrent
-         callers share it. With direct-style I/O it is over. *)
-      if not !finished then pending := Some p;
-      Io.protected p
+      return (Result.map of_token r)
     in
-    let get () =
-      match usable () with
-      | Some t -> return (Ok t)
-      | None -> (
-          match !pending with
-          | Some p -> Io.protected p
-          | None ->
-              let g = !generation in
-              Io.with_lock lock (fun () ->
-                  match (usable (), !pending, !last) with
-                  | Some t, _, _ -> return (Ok t)
-                  | None, Some p, _ -> Io.protected p
-                  | None, None, Some r when !generation <> g -> return r
-                  | None, None, _ -> refresh ()))
-    in
-    let drop (t : token) =
-      match !current with
-      | Some c when c.token = t.token ->
-          current := None;
-          quiet_until := neg_infinity
-      | _ -> ()
+    let cache =
+      Oauth.Cache.make ~margin ~cooldown
+        ~now:(fun () -> ptime (now ()))
+        ~expired:
+          (Invalid_credentials
+             (describe ^ ": the token received has already expired"))
+        renew
     in
     let project_id =
       match project_id with
@@ -1164,8 +1150,8 @@ module Make (Io : IO) = struct
     in
     {
       describe;
-      get;
-      drop;
+      get = (fun () -> Io.map (Result.map to_token) (Oauth.Cache.token cache));
+      drop = (fun t -> Oauth.Cache.invalidate cache (of_token t));
       refreshable = true;
       quota_project;
       project_id;

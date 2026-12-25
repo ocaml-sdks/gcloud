@@ -41,10 +41,11 @@
    GCLOUD_SOAK_TABLE (PROJECT.DATASET.TABLE, default
    bigquery-public-data.samples.natality), GCLOUD_SOAK_FIELDS (columns,
    comma-separated), GCLOUD_SOAK_PACE (seconds between the blocks taken);
-   GCLOUD_SOAK_HEAP=1 (each sample followed by a full major collection,
-   then the OCaml heap's live and total words, the resident set's
-   anonymous and file parts, and the channels' connections and
-   requests; =2: the same without forcing a collection);
+   GCLOUD_SOAK_HEAP=1 (each sample also prints the OCaml heap's live and
+   total words, the resident set's anonymous and file parts, and the
+   channels' connections and requests; =2: the same without the full
+   major collection each sample otherwise runs, the live words then
+   not judged);
    GCLOUD_CHECK_SWEEP=1: instead, delete this runner's
    gcloud-ocaml-check-soak-RUNNER-* topics and subscriptions (those of a
    run killed; not while one of this runner runs).
@@ -214,8 +215,9 @@ let proc_status keys =
 let rss_anon () =
   match proc_status [ "RssAnon" ] with [ k ] when k >= 0 -> k * 1024 | _ -> 0
 
-(* The resident set of /proc/self/smaps in kB: the brk heap ([heap]),
-   anonymous mappings (with their number), the rest. *)
+(* The resident set of /proc/self/smaps in kB: the brk heap ([heap]: the
+   memory malloc holds, in use or freed and kept), anonymous mappings
+   (with their number: the OCaml heap's pools among them), the rest. *)
 let smaps () =
   let brk = ref 0 and anon = ref 0 and n_anon = ref 0 and other = ref 0 in
   let cur = ref other in
@@ -247,26 +249,29 @@ let smaps () =
    with Sys_error _ -> ());
   (!brk, !anon, !n_anon, !other)
 
-(* With GCLOUD_SOAK_HEAP=1, each sample (its rss read first) runs a full
-   major collection and prints the OCaml heap's live and total words, to
-   tell retention from heap sizing and memory outside the heap; with
-   GCLOUD_SOAK_HEAP=2, the same figures without a collection, as of the
-   last one the program made (live words: at the end of the last major
-   cycle). *)
+(* Each sample (its rss read first) runs a full major collection, for
+   the live words. With GCLOUD_SOAK_HEAP=1, it also prints the OCaml
+   heap's figures, to tell retention from heap sizing and memory outside
+   the heap; with GCLOUD_SOAK_HEAP=2, the same figures without a
+   collection, as of the last one the program made (live words: at the
+   end of the last major cycle). *)
 let heap_samples =
   match Sys.getenv_opt "GCLOUD_SOAK_HEAP" with
   | Some "1" -> Some `Collect
   | Some "2" -> Some `Quick
   | _ -> None
 
-let heap_line how =
-  let st =
-    match how with
-    | `Collect ->
-        Gc.full_major ();
-        Gc.stat ()
-    | `Quick -> Gc.quick_stat ()
-  in
+let collect = heap_samples <> Some `Quick
+
+(* The OCaml heap's counters, after a full major collection unless
+   GCLOUD_SOAK_HEAP=2. *)
+let heap_stat () =
+  if collect then (
+    Gc.full_major ();
+    Gc.stat ())
+  else Gc.quick_stat ()
+
+let heap_line (st : Gc.stat) =
   let mib w = float (w * (Sys.word_size / 8)) /. 1048576. in
   let kib k = if k < 0 then Float.nan else float k /. 1024. in
   let brk, maps, n_maps, other = smaps () in
@@ -288,6 +293,7 @@ let heap_line how =
   | _ -> assert false
 
 let median l = percentile (Array.of_list (List.sort compare l)) 0.5
+let mib_of_words w = float (w * (Sys.word_size / 8)) /. 1048576.
 
 module Make (R : RUNNER) = struct
   module S = R.Sub.Subscriber
@@ -1052,7 +1058,20 @@ module Make (R : RUNNER) = struct
 
   (* {1 Samples} *)
 
-  let samples = ref [] (* time, anonymous rss, fds, calls open per channel *)
+  (* A sample: the anonymous rss (bytes), the open file descriptors, the
+     calls open per channel, and the OCaml heap's live words besides the
+     check's own records, after a full major collection (none with
+     GCLOUD_SOAK_HEAP=2). *)
+  type sample = {
+    at : float;
+    anon : int;
+    fds : int;
+    ps_calls : int;
+    bq_calls : int;
+    sdk_words : int option;
+  }
+
+  let samples : sample list ref = ref []
   let finished = ref false
 
   let open_calls ch =
@@ -1078,8 +1097,22 @@ module Make (R : RUNNER) = struct
 
   let subs = ref []
 
-  (* With GCLOUD_SOAK_HEAP, what the check's own records take (deliveries,
-     publications, samples...: they grow with the messages) and, besides
+  (* The check's own records (deliveries, publications, samples...: they
+     grow with the messages): plain data, which the SDK's values do not
+     reach. *)
+  let own () =
+    [
+      Obj.repr (published, !samples, rtts, ends, reopen_delays, closed_here);
+      Obj.repr (goaways, closes, failures, ready_at, opened, last_end);
+      Obj.repr (retries, next_offset, chain, boundaries);
+      Obj.repr
+        (List.map
+           (fun r ->
+             (r.deliveries, r.seen, r.acked, r.nacked, r.expired, r.times))
+           !subs);
+    ]
+
+  (* With GCLOUD_SOAK_HEAP, what the check's own records take and, besides
      them, what is reachable from Pub/Sub's channel, then from the
      subscribers, then from BigQuery's channel and reader, in MiB. The
      callbacks the check gives a channel reach the check's other values:
@@ -1087,18 +1120,7 @@ module Make (R : RUNNER) = struct
   let owners ps bq =
     let mib w = float (w * (Sys.word_size / 8)) /. 1048576. in
     let words l = Obj.reachable_words (Obj.repr l) in
-    let own =
-      [
-        Obj.repr (published, !samples, rtts, ends, reopen_delays, closed_here);
-        Obj.repr (goaways, closes, failures, ready_at, opened, last_end);
-        Obj.repr (retries, next_offset, chain, boundaries);
-        Obj.repr
-          (List.map
-             (fun r ->
-               (r.deliveries, r.seen, r.acked, r.nacked, r.expired, r.times))
-             !subs);
-      ]
-    in
+    let own = own () in
     let handles = List.filter_map (fun r -> r.handle) !subs in
     let a = words own in
     let b = words (Obj.repr ps :: own) in
@@ -1123,17 +1145,38 @@ module Make (R : RUNNER) = struct
   let sampler ps bq () =
     let rec loop () =
       let all = rss () in
-      let s = (now (), rss_anon (), fds (), open_calls ps, open_calls bq) in
-      let heap = Option.map heap_line heap_samples in
+      let at = now () and anon = rss_anon () and fds = fds () in
+      let brk, _, _, _ = smaps () in
+      let st = heap_stat () in
+      let sdk_words =
+        if collect then
+          Some (st.live_words - Obj.reachable_words (Obj.repr (own ())))
+        else None
+      in
+      let s =
+        {
+          at;
+          anon;
+          fds;
+          ps_calls = open_calls ps;
+          bq_calls = open_calls bq;
+          sdk_words;
+        }
+      in
       samples := s :: !samples;
-      let t, m, f, a, b = s in
-      ignore t;
       pr
-        "sample: rss %.1f MiB, anonymous %.1f MiB, %d fds, calls open: pubsub \
-         %d, bigquery %d"
+        "sample: rss %.1f MiB, anonymous %.1f MiB (malloc's brk heap %.1f \
+         MiB), %d fds, calls open: pubsub %d, bigquery %d%s"
         (float all /. 1048576.)
-        (float m /. 1048576.)
-        f a b;
+        (float anon /. 1048576.)
+        (float brk /. 1024.)
+        fds s.ps_calls s.bq_calls
+        (match sdk_words with
+        | Some w ->
+            Printf.sprintf "; live besides the check's records %.2f MiB"
+              (mib_of_words w)
+        | None -> "");
+      let heap = Option.map (fun _ -> heap_line st) heap_samples in
       Option.iter
         (fun h ->
           pr "heap: %s; %s; %s; %s" h
@@ -1305,33 +1348,67 @@ module Make (R : RUNNER) = struct
       ignore (start_sub ch r : S.t);
       R.return ()
 
+  (* Memory, after warm-up, in two parts.
+
+     The OCaml heap's live words besides the check's own records, after a
+     full major collection: the SDK's retention. The medians of the first
+     and last thirds of the samples may differ by 1 MiB: the figure moves
+     by less than 0.1 MiB over 40 minutes (Eio), and by 0.5 MiB at once
+     when BigQuery's slow read ends; a retention of 1 KB per message
+     published (one every 2 s) exceeds the margin in 75 minutes.
+
+     The anonymous resident set: no sample over the median of the first
+     third by more than 12 MiB (16 MiB for runs under 30 minutes). With a
+     full major collection each minute, its highest sample after warm-up
+     is 1.9 to 3.6 MiB over that median in runs of 40 and 75 minutes; a
+     retention outside the OCaml heap (buffers) of 4 KB per message
+     exceeds the margin in 150 minutes. Without the collections
+     (GCLOUD_SOAK_HEAP=2), the resident set follows the heap the GC lets
+     grow, several times the live data: it is reported, not judged. *)
   let rss_check () =
-    let l =
-      List.filter (fun (t, _, _, _, _) -> t >= warmup) (List.rev !samples)
-    in
+    let l = List.filter (fun s -> s.at >= warmup) (List.rev !samples) in
     let n = List.length l in
     if n < 6 then pr "memory: %d samples after warm-up, too few to judge" n
     else
       let third = n / 3 in
       let first = List.filteri (fun i _ -> i < third) l
       and last = List.filteri (fun i _ -> i >= n - third) l in
-      let m l = median (List.map (fun (_, r, _, _, _) -> float r) l) in
-      let a = m first and b = m last in
-      (* 10 MiB over a run of 30 minutes or more. Anonymous memory moves
-         by +1.0 to +1.6 MiB in 75 minutes with a full major collection
-         at each sample (GCLOUD_SOAK_HEAP=1, Lwt and Eio), and by +4.9 MiB
-         in the first 75 minutes of a 150-minute Lwt run without; over
-         its 150 minutes that run grows by 24.8 MiB (thirds' medians),
-         14 MiB of it at once in malloc's heap after 90 minutes, the OCaml
-         heap's live words flat but for the check's own records. 32 MiB
-         for shorter runs, whose thirds are a few minutes apart. *)
-      let margin = (if duration >= 1800. then 10. else 32.) *. 1048576. in
+      let mib b = b /. 1048576. in
+      let m f l = median (List.map f l) in
+      (match
+         ( List.filter_map (fun s -> s.sdk_words) first,
+           List.filter_map (fun s -> s.sdk_words) last )
+       with
+      | (_ :: _ as a), (_ :: _ as b) ->
+          let words l = median (List.map float l) in
+          let a = mib_of_words (int_of_float (words a))
+          and b = mib_of_words (int_of_float (words b)) in
+          let margin = 1. in
+          pr
+            "memory: after warm-up, median live words besides the check's \
+             records %.2f MiB (first third) then %.2f MiB (last third); margin \
+             %.0f MiB"
+            a b margin;
+          expect "memory"
+            (b -. a <= margin)
+            "live words besides the check's records grew beyond the margin"
+      | _ -> pr "memory: live words not measured (GCLOUD_SOAK_HEAP=2)");
+      let base = m (fun s -> float s.anon) first in
+      let top = List.fold_left (fun t s -> Int.max t s.anon) 0 l in
+      let margin = (if duration >= 1800. then 12. else 16.) *. 1048576. in
       pr
-        "memory: after warm-up, median anonymous rss %.1f MiB (first third) \
-         then %.1f MiB (last third); margin %.0f MiB"
-        (a /. 1048576.) (b /. 1048576.) (margin /. 1048576.);
-      expect "memory" (b -. a <= margin) "anonymous rss grew beyond the margin";
-      let f l = median (List.map (fun (_, _, f, _, _) -> float f) l) in
+        "memory: after warm-up, anonymous rss at most %.1f MiB, median of the \
+         first third %.1f MiB, last third %.1f MiB; ceiling %.1f MiB%s"
+        (mib (float top))
+        (mib base)
+        (mib (m (fun s -> float s.anon) last))
+        (mib (base +. margin))
+        (if collect then "" else " (not judged: GCLOUD_SOAK_HEAP=2)");
+      if collect then
+        expect "memory"
+          (float top <= base +. margin)
+          "anonymous rss over the ceiling";
+      let f l = m (fun s -> float s.fds) l in
       expect "file descriptors"
         (f last -. f first <= 4.)
         (Printf.sprintf "%.0f then %.0f" (f first) (f last))

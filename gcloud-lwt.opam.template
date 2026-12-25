@@ -1,7 +1,7 @@
 pin-depends: [
-  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#4b72210ed83f8d7f2e6fe89ca3b4536e4dccecef"]
-  ["openapi-lwt.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#4b72210ed83f8d7f2e6fe89ca3b4536e4dccecef"]
-  ["openapi-oauth2.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#4b72210ed83f8d7f2e6fe89ca3b4536e4dccecef"]
+  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#43b41c00e1736c81d752cc730c8768d713836a1f"]
+  ["openapi-lwt.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#43b41c00e1736c81d752cc730c8768d713836a1f"]
+  ["openapi-oauth2.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#43b41c00e1736c81d752cc730c8768d713836a1f"]
   ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#9abaee93ccb51c32dcb5ce2265c29eedcfd76fa7"]
   ["navette-httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#9abaee93ccb51c32dcb5ce2265c29eedcfd76fa7"]
   ["navette-httpd.0.1" "git+https://github.com/ocaml-sdks/navette.git#9abaee93ccb51c32dcb5ce2265c29eedcfd76fa7"]

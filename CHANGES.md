@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `4b72210`, navette `9abaee9`
+`gcloud-services-async`. On openapi-gen `43b41c0`, navette `9abaee9`
 (navette-kit, navette-httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -678,7 +678,13 @@ openapi-gen `4b72210` and navette `9abaee9`:
   converts its clock and expiries with `Openapi_oauth2.time_of_seconds`;
   it behaves as before.
 
-Without a pin change:
+### Since openapi-gen `4b72210`
+
+openapi-gen `43b41c0` (navette stays at `9abaee9`), which removes
+openapi-lwt's cohttp backend, `openapi-lwt-cohttp`, and says in
+`Openapi_oauth2.LOCK`'s documentation that a renewal cancelled with a
+`protect` that does nothing also loses a refresh token that the renewal
+function keeps itself:
 
 - gcloud no longer tests nor documents openapi-lwt's cohttp backend
   (`openapi-lwt-cohttp`): its backends are httpc natively, with Lwt, Eio
@@ -690,9 +696,9 @@ Without a pin change:
   brought (`openapi-lwt-cohttp`, `tls-lwt`, `conduit-lwt-unix`) and
   their pins. The Logging reporter's loop test runs with every source
   kept and a transport source logging the token within each request, as
-  cohttp's IO did, over Lwt's httpc backend. `Gcloud_runtime.quiet_tls_tracing`, which
-  only that backend needed, is removed, and `gcloud` no longer depends
-  on `logs`. `Gcloud_logging_logs.is_transport` no longer counts the
+  cohttp's IO did, over Lwt's httpc backend.
+  `Gcloud_runtime.quiet_tls_tracing`, which only that backend needed, is
+  removed, and `gcloud` no longer depends on `logs`. `Gcloud_logging_logs.is_transport` no longer counts the
   `cohttp` and `conduit` sources among the transport's.
 
 ### Service layers

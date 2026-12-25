@@ -139,10 +139,30 @@
   async_unix
   offline_http_async))
 
-; Gcloud_runtime.quiet_tls_tracing: Logs at Debug while Gcloud_lwt sends
-; requests over TLS to a local server (a CA made by the test), without it
-; (tls.tracing dumps the token, the bodies and the TLS secrets) and with it
-; (none of them in any message).
+; Logs at Debug while each runner sends requests over TLS to a local
+; server (Tls_fake, a CA made by the test, its engine left to log): httpc
+; keeps tls.tracing above debug, so that neither the token nor the bodies
+; nor the TLS secrets are in any message; with the client's tls_tracing,
+; they are all found (Tls_check, which the gRPC runners' tests use too).
+
+(library
+ (name tls_check)
+ (modules tls_check)
+ (optional)
+ (libraries logs threads.posix))
+
+(library
+ (name tls_fake)
+ (modules tls_fake)
+ (optional)
+ (libraries
+  tls
+  x509
+  ptime
+  mirage-crypto-rng
+  mirage-crypto-rng.unix
+  threads.posix
+  unix))
 
 (test
  (name test_tls_tracing_lwt)
@@ -150,20 +170,73 @@
  (package gcloud-lwt)
  (enabled_if %{lib-available:logs})
  (libraries
+  tls_check
+  tls_fake
   logs_check
   gcloud.runtime
   gcloud-lwt
   openapi-lwt.navette
   navette-lwt.httpc
-  navette-lwt.httpd
   httpc
-  httpd
-  tls
-  x509
-  ptime
-  logs
   lwt
   lwt.unix
+  unix))
+
+; With the cohttp backend, TLS is conduit-lwt-unix's (ocaml-tls through
+; tls-lwt, which gcloud-lwt's tests ask for), which httpc does not drive:
+; tls.tracing logs at Debug unless Gcloud_runtime.quiet_tls_tracing
+; follows Logs.set_level.
+
+(test
+ (name test_tls_tracing_cohttp)
+ (modules test_tls_tracing_cohttp)
+ (package gcloud-lwt)
+ (enabled_if %{lib-available:logs})
+ (libraries
+  tls_check
+  tls_fake
+  logs_check
+  logs
+  gcloud.runtime
+  gcloud-lwt
+  openapi-lwt-cohttp
+  conduit-lwt-unix
+  lwt
+  lwt.unix
+  unix))
+
+(test
+ (name test_tls_tracing_eio)
+ (modules test_tls_tracing_eio)
+ (package gcloud-eio)
+ (enabled_if %{lib-available:logs})
+ (libraries
+  tls_check
+  tls_fake
+  logs_check
+  gcloud.runtime
+  gcloud-eio
+  httpc
+  eio
+  eio_main
+  unix))
+
+(test
+ (name test_tls_tracing_async)
+ (modules test_tls_tracing_async)
+ (package gcloud-async)
+ (enabled_if %{lib-available:logs})
+ (libraries
+  tls_check
+  tls_fake
+  logs_check
+  gcloud.runtime
+  gcloud-async
+  openapi-async.navette
+  navette-async.httpc
+  httpc
+  async_kernel
+  async_unix
   unix))
 
 ; GCLOUD_LOG=trace, from the environment: the token endpoints' requests on

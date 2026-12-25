@@ -284,10 +284,47 @@ module Make (R : RUNNER) = struct
     R.run (fun () -> R.Channel.shutdown ~grace:1. ch);
     Fake_tcp.stop srv
 
+  (* Logs at Debug, every source, during a call over TLS: httpc, which
+     makes the channel's connections, keeps tls.tracing above debug, so
+     that no message comes from it, although the fake server's engine logs
+     whenever the source is at Debug; nor has any message the call's
+     message or the TLS secrets. Then ocaml-tls alone, with Logs at Debug
+     again, does log: the check sees its messages. *)
+  let tls_tracing () =
+    let marker = "GRPC-TRACING-MARKER" in
+    let srv = start_server () in
+    let ch = channel srv in
+    Tls_check.start ();
+    let r, all =
+      R.run (fun () ->
+          let* r = R.unary ~timeout:10. ch unary_m marker in
+          let all = Tls_check.stop () in
+          let* () = R.Channel.shutdown ~grace:1. ch in
+          R.return (r, all))
+    in
+    Fake_tcp.stop srv;
+    check "tracing: the call" (r = marker);
+    check "tracing: no tls.tracing message" (Tls_check.tracing all = []);
+    check "tracing: the call's message in no message"
+      (not (List.exists (fun (_, s) -> Tls_check.found s marker) all));
+    check "tracing: no TLS secret"
+      (not (List.exists (fun (_, s) -> Tls_check.is_secret_dump s) all));
+    Tls_check.start ();
+    (match
+       Tls.Config.client
+         ~authenticator:(Fake.Test_ca.authenticator (Lazy.force ca))
+         ()
+     with
+    | Ok config -> ignore (Tls.Engine.client config)
+    | Error _ -> ());
+    check "tracing: ocaml-tls alone logs"
+      (Tls_check.tracing (Tls_check.stop ()) <> [])
+
   let all () =
     calls ();
     released ();
     plain ();
     reconnect ();
-    back_pressure ()
+    back_pressure ();
+    tls_tracing ()
 end

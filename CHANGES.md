@@ -194,8 +194,10 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   other runner settings are openapi-gen's `Openapi_runner`'s, aliased.
   With `Logs` at `Debug`, the runners' own messages carry no tokens or
   bodies (since openapi-gen a3214d6 for Lwt's cohttp backend, measured
-  over plain HTTP), nor does httpc; over TLS with httpc, the `tls`
-  library's `tls.tracing` source does, unless
+  over plain HTTP), nor does httpc, which keeps the `tls` library's
+  `tls.tracing` source above `Debug` over TLS (the gRPC runners
+  included); with Lwt's cohttp backend over TLS, when conduit-lwt-unix
+  uses the `tls` library, that source does carry them, unless
   `Gcloud_runtime.quiet_tls_tracing ()` follows `Logs.set_level`.
 - Application default credentials (`Gcloud_auth`, written once over the
   runners): user credentials, the metadata server, service-account keys
@@ -248,7 +250,8 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   Google's issuer, the audience and `azp`, the expiry) checked against
   the `login_hint`
   (`Gcloud_oauth.check_login_hint`); the secrets in no error, printer or
-  log event (but `tls.tracing` at `Debug` with Eio, as for every token).
+  log event (but `tls.tracing` at `Debug` with Lwt's cohttp backend over
+  the `tls` library, as for every token).
   Before the first release, gcloud had its own flow and listener
   (`Gcloud_auth.Consent`'s session, `Auth.exchange_code`,
   `Gcloud_auth_consent.authorize`), replaced by openapi-gen's so that
@@ -637,7 +640,14 @@ openapi-gen `ec10680` and navette `4af34cd`:
 - httpc keeps ocaml-tls's Logs source `tls.tracing`, which logs the
   decrypted TLS records (tokens and bodies included) at debug level,
   above debug, even after `Logs.set_level (Some Debug)`, unless its
-  client's config says `tls_tracing = true`.
+  client's config says `tls_tracing = true`. Tests check it with Logs at
+  Debug for each runner's REST requests and the gRPC runners' calls,
+  over TLS to servers whose engine logs: no `tls.tracing` message, and
+  neither the token nor the bodies in any message.
+  `Gcloud_runtime.quiet_tls_tracing` is for Lwt's cohttp backend only,
+  whose TLS (conduit-lwt-unix with `tls-lwt`) httpc does not drive, as a
+  test shows; the guides and examples no longer call it otherwise.
+  `gcloud-lwt`'s tests ask for `tls-lwt`.
 - httpc's timeout errors name the limit that ran out as well as the
   phase: a REST `Transport` or `Not_sent` message from httpc ends with
   it, as in "timeout while connecting (connect_timeout)". The gRPC

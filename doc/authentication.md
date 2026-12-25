@@ -255,9 +255,8 @@ are not used anyway), and only `googleapis.com` is supported. The code,
 the PKCE verifier, the client secret and the tokens are in no error
 message, no log event of the runner (the token requests carry no
 body in any, `GCLOUD_LOG=trace` and a `~log` of one's own included) and
-no message of its own to `Logs`
-(but Eio's TLS library hex-dumps requests at `Debug`: [Tokens in
-logs](#tokens-in-logs)).
+no message of its own to `Logs`, nor in the TLS library's with httpc
+(with Lwt's cohttp backend, see [Tokens in logs](#tokens-in-logs)).
 
 **Who consented.** On a machine shared with other users, the
 authorization URL is not private while the flow runs: `xdg-open`'s and
@@ -498,26 +497,32 @@ It is for debugging, never for logs that are kept.
 What reaches `Logs` depends on the runner's HTTP stack (measured with a
 reporter recording every message at `Debug`):
 
-- httpc (Eio's runner, and the default backend of Lwt's and Async's):
-  nothing from httpc nor from the runners (measured over plain HTTP); but
-  over TLS, the `tls` library, whose engine httpc drives (as do the gRPC
-  runners), hex-dumps every record at `Debug` through its source
-  `tls.tracing`, the decrypted application data included
-  (`application-data-out`, `application-data-in`): request and response
-  bodies (a token endpoint's response holds the access token), and over
-  HTTP/1.1 the `Authorization: Bearer` header as written (over HTTP/2
-  the header is HPACK-encoded, which hides it from a search, not from a
-  reader), and the session's secrets (`master-secret` and the like).
-- Lwt with cohttp (`openapi-lwt-cohttp`): nothing. Measured over plain
-  HTTP; its TLS (conduit-lwt-unix's choice of library) was not.
+- httpc (Eio's runner, the default backend of Lwt's and Async's, and
+  the gRPC runners): nothing, over plain HTTP and over TLS. The `tls`
+  library, whose engine httpc drives, would hex-dump every record at
+  `Debug` through its source `tls.tracing`, the decrypted requests and
+  responses included (bodies, the `Authorization: Bearer` header, a token
+  endpoint's response with its access token) and the session's secrets;
+  httpc puts that source back to `Info` before each use of the `tls`
+  library, so that `Logs.set_level (Some Logs.Debug)` does not turn it
+  on, unless the httpc client's config says `tls_tracing = true` (which
+  turns the dumps on for the whole program, every client and server
+  having to ask for them: one that does not silences them for all).
+- Lwt with cohttp (`openapi-lwt-cohttp`): nothing from cohttp nor from
+  the runner, but over TLS, conduit-lwt-unix uses the `tls` library when
+  `tls-lwt` is installed (its default; `CONDUIT_TLS=openssl` chooses
+  OpenSSL, which logs nothing through `Logs`), and httpc does not drive
+  it: `tls.tracing` then dumps the token, the bodies and the session's
+  secrets at `Debug`.
 
-With `Logs` at `Debug`, keep `tls.tracing` quiet wherever the messages
-go: `Gcloud_runtime.quiet_tls_tracing ()` sets it to `Info`. Call it
-after `Logs.set_level`, which sets every source, `tls.tracing` too:
+With the cohttp backend and `Logs` at `Debug`, keep `tls.tracing` quiet
+wherever the messages go: `Gcloud_runtime.quiet_tls_tracing ()` sets it
+to `Info`. Call it after `Logs.set_level`, which sets every source,
+`tls.tracing` too:
 
 <!-- example: authentication.ml logs-debug -->
 ```ocaml
-(* Logs at Debug, but for the TLS records' dump. *)
+(* Logs at Debug, but for the TLS records' dump (the cohttp backend). *)
 let debug_logs () =
   Logs.set_reporter (Logs.format_reporter ());
   Logs.set_level (Some Logs.Debug);

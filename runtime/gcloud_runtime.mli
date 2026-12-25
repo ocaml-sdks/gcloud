@@ -612,18 +612,21 @@ val redact_url : string -> string
 
 val quiet_tls_tracing : unit -> unit
 (** Keeps the [Logs] source [tls.tracing] quiet: sets its level to [Info]
-    (it logs at [Debug] only), as openapi-gen's guide does
-    ({{:https://github.com/ocaml-sdks/openapi-gen/blob/main/doc/runners.md#logs}Logs});
-    nothing when the program has no such source. Calling it again changes
-    nothing.
+    (it logs at [Debug] only); nothing when the program has no such
+    source. Calling it again changes nothing.
 
-    The [tls] library, with which httpc (Eio's runner, and Lwt's and
-    Async's default backend) and the gRPC runners run TLS, logs through
-    [tls.tracing] at [Debug] a hex dump of every record, the decrypted
-    requests and responses included (access tokens, [Authorization]
-    headers, bodies), and the session's secrets. [Logs.set_level] sets
-    every source, this one too: call [quiet_tls_tracing] after it, e.g.
-    [Logs.set_level (Some Debug); Gcloud_runtime.quiet_tls_tracing ()]. *)
+    The [tls] library logs through [tls.tracing] at [Debug] a hex dump of
+    every record, the decrypted requests and responses included (access
+    tokens, [Authorization] headers, bodies), and the session's secrets.
+    httpc (Eio's runner, Lwt's and Async's default backend, the gRPC
+    runners) keeps that source above [Debug] itself, before each use of
+    the [tls] library, unless its config says [tls_tracing = true]. This
+    function is for TLS that httpc does not drive: Lwt's cohttp backend
+    ([openapi-lwt-cohttp]), whose [conduit-lwt-unix] uses the [tls]
+    library when [tls-lwt] is installed (its default; [CONDUIT_TLS=openssl]
+    chooses OpenSSL, which does not log through [Logs]). [Logs.set_level]
+    sets every source, this one too: call [quiet_tls_tracing] after it,
+    e.g. [Logs.set_level (Some Debug); Gcloud_runtime.quiet_tls_tracing ()]. *)
 
 module Api : Openapi_runner.API
 (** Google's APIs for the runners ([Openapi_lwt.Make (Api)], ...): no

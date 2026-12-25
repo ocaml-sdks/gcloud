@@ -83,7 +83,7 @@ end
 
 module Logs_debug = struct
   (* BEGIN logs-debug *)
-  (* Logs at Debug, but for the TLS records' dump. *)
+  (* Logs at Debug, but for the TLS records' dump (the cohttp backend). *)
   let debug_logs () =
     Logs.set_reporter (Logs.format_reporter ());
     Logs.set_level (Some Logs.Debug);

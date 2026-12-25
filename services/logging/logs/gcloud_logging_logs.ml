@@ -40,9 +40,10 @@ let entry ?(src_label = "logs_src") ?timestamp src level ?header
     (Text text)
 
 (* Logs sources of the HTTP stacks under the runners, their TLS
-   (tls.tracing hex-dumps every decrypted record at Debug: tokens,
-   bodies), certificates and randomness; cohttp's Io modules log every
-   line written and read at Debug. httpc has no source of its own. *)
+   (tls.tracing hex-dumps every decrypted record at Debug, tokens and
+   bodies, unless httpc keeps it quiet), certificates and randomness;
+   cohttp's Io modules log every line written and read at Debug. httpc has
+   no source of its own. *)
 let transport_prefixes =
   [
     "cohttp";

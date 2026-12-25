@@ -7,10 +7,21 @@ let token = "ya29.LOGS-CHECK-TOKEN"
 let request_marker = "REQUEST-BODY-MARKER"
 let response_marker = "RESPONSE-BODY-MARKER"
 
-let handler (_ : Fake_api.request) =
-  Fake_api.json
-    (Printf.sprintf {|{"name":"projects/p/topics/t","labels":{"k":"%s"}}|}
-       response_marker)
+let response_json =
+  Printf.sprintf {|{"name":"projects/p/topics/t","labels":{"k":"%s"}}|}
+    response_marker
+
+let handler (_ : Fake_api.request) = Fake_api.json response_json
+
+(* What a request with the token and the bodies must not show, and the
+   names that the reports give them. *)
+let secrets =
+  [
+    ("access token", token);
+    ("Authorization header", "uthorization");
+    ("request body", request_marker);
+    ("response body", response_marker);
+  ]
 
 (* A GET, and a POST with a body. *)
 let get = Gcloud_pubsub_v1.Projects.Topics.get ~topic:"projects/p/topics/t" ()

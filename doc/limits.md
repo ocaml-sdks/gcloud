@@ -139,12 +139,13 @@ answers server-sent events with `alt=sse`, reads it with the runners'
 - **Executable and AWS subject tokens** of `external_account` files:
   refused (`Unsupported`).
 - **Emulators**: the Pub/Sub and Datastore emulators were not tried.
-- **`Logs` at `Debug`** over TLS with httpc (Eio's, and Lwt's and
-  Async's default backend) and the gRPC runners: the `tls` library's
-  source `tls.tracing` carries access tokens, bodies and TLS secrets
-  unless `Gcloud_runtime.quiet_tls_tracing ()` follows `Logs.set_level`
-  (Lwt's cohttp backend over TLS: not measured) ([Tokens in
-  logs](authentication.md#tokens-in-logs)).
+- **`Logs` at `Debug`** over TLS with Lwt's cohttp backend, when
+  conduit-lwt-unix uses the `tls` library (its default with `tls-lwt`
+  installed): the `tls` library's source `tls.tracing` carries access
+  tokens, bodies and TLS secrets unless
+  `Gcloud_runtime.quiet_tls_tracing ()` follows `Logs.set_level`. httpc
+  (Eio's runner, Lwt's and Async's default backend, the gRPC runners)
+  keeps that source above `Debug` itself ([Tokens in logs](authentication.md#tokens-in-logs)).
 - The APIs beyond those the checks call: generated, compiled and their
   codecs tested on synthetic documents; the APIs with hand-written protos
   are assumed to follow proto3 JSON as the ones checked do. (Compute

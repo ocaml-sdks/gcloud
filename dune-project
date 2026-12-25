@@ -38,7 +38,8 @@
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) openapi-runtime
   openapi-lwt openapi-oauth2 (lwt (>= 5.7.0))
   (navette-wire (>= 0.1)) (httpc (>= 0.1)) (httpd (>= 0.1)) (navette-lwt (>= 0.1))
-  (openapi-lwt-cohttp :with-test) (logs :with-test)
+  (openapi-lwt-cohttp :with-test) (tls-lwt (and (>= 2.1.5) :with-test))
+  (conduit-lwt-unix :with-test) (logs :with-test)
   (tls (and (>= 2.1.5) :with-test)) (x509 (and (>= 1.2.0) :with-test))
   (gcloud-auth-consent (and (= :version) :with-test))
   (gcloud-auth-service-account (and (= :version) :with-test))

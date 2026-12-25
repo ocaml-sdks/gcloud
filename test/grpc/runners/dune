@@ -1,6 +1,7 @@
 ; Each runner over localhost TLS (a test CA) against the fake server in a
 ; thread: the same scenarios (runner_scenarios.ml), and the runner's own
-; cancellation. Each test stops itself after 120 s (alarm).
+; cancellation; and Logs at Debug during a call, which shows no message of
+; tls.tracing (Tls_check). Each test stops itself after 120 s (alarm).
 
 (library
  (name fake_tcp)
@@ -10,7 +11,14 @@
 (library
  (name runner_scenarios)
  (modules runner_scenarios)
- (libraries fake_tcp gcloud-grpc gcloud_grpc_fake gcloud.runtime unix))
+ (libraries
+  fake_tcp
+  tls_check
+  gcloud-grpc
+  gcloud_grpc_fake
+  gcloud.runtime
+  tls
+  unix))
 
 (test
  (name test_grpc_lwt)

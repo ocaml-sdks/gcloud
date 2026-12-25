@@ -21,6 +21,8 @@ depends: [
   "httpd" {>= "0.1"}
   "navette-lwt" {>= "0.1"}
   "openapi-lwt-cohttp" {with-test}
+  "tls-lwt" {>= "2.1.5" & with-test}
+  "conduit-lwt-unix" {with-test}
   "logs" {with-test}
   "tls" {>= "2.1.5" & with-test}
   "x509" {>= "1.2.0" & with-test}

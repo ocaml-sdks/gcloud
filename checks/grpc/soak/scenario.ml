@@ -208,6 +208,12 @@ let proc_status keys =
    with Sys_error _ -> ());
   List.map (fun k -> Option.value (Hashtbl.find_opt found k) ~default:(-1)) keys
 
+(* The anonymous part of the resident set (bytes): the process's own
+   memory, without the pages of files (the executable's), which the
+   kernel drops and reads again as it needs. *)
+let rss_anon () =
+  match proc_status [ "RssAnon" ] with [ k ] when k >= 0 -> k * 1024 | _ -> 0
+
 (* The resident set of /proc/self/smaps in kB: the brk heap ([heap]),
    anonymous mappings (with their number), the rest. *)
 let smaps () =
@@ -1046,7 +1052,7 @@ module Make (R : RUNNER) = struct
 
   (* {1 Samples} *)
 
-  let samples = ref [] (* time, rss, fds, calls open per channel *)
+  let samples = ref [] (* time, anonymous rss, fds, calls open per channel *)
   let finished = ref false
 
   let open_calls ch =
@@ -1070,6 +1076,44 @@ module Make (R : RUNNER) = struct
                 (if c.leaving then ", leaving" else ""))
             (R.Channel.connections ch)))
 
+  let subs = ref []
+
+  (* With GCLOUD_SOAK_HEAP, what the check's own records take (deliveries,
+     publications, samples...: they grow with the messages) and, besides
+     them, what is reachable from Pub/Sub's channel, then from the
+     subscribers, then from BigQuery's channel and reader, in MiB. The
+     callbacks the check gives a channel reach the check's other values:
+     the first of those counts takes the rest. *)
+  let owners ps bq =
+    let mib w = float (w * (Sys.word_size / 8)) /. 1048576. in
+    let words l = Obj.reachable_words (Obj.repr l) in
+    let own =
+      [
+        Obj.repr (published, !samples, rtts, ends, reopen_delays, closed_here);
+        Obj.repr (goaways, closes, failures, ready_at, opened, last_end);
+        Obj.repr (retries, next_offset, chain, boundaries);
+        Obj.repr
+          (List.map
+             (fun r ->
+               (r.deliveries, r.seen, r.acked, r.nacked, r.expired, r.times))
+             !subs);
+      ]
+    in
+    let handles = List.filter_map (fun r -> r.handle) !subs in
+    let a = words own in
+    let b = words (Obj.repr ps :: own) in
+    let c = words (Obj.repr handles :: Obj.repr ps :: own) in
+    let d =
+      words (Obj.repr (bq, !bq_reader) :: Obj.repr handles :: Obj.repr ps :: own)
+    in
+    Printf.sprintf
+      "reachable: check %.2f MiB, pubsub channel %.2f MiB, subscribers %.2f \
+       MiB, bigquery %.2f MiB"
+      (mib a)
+      (mib (b - a))
+      (mib (c - b))
+      (mib (d - c))
+
   let channel_counts name ch =
     let s = R.Channel.stats ch in
     Printf.sprintf "%s %d connections, opened %d, goaways %d, requests %d" name
@@ -1078,19 +1122,24 @@ module Make (R : RUNNER) = struct
 
   let sampler ps bq () =
     let rec loop () =
-      let s = (now (), rss (), fds (), open_calls ps, open_calls bq) in
+      let all = rss () in
+      let s = (now (), rss_anon (), fds (), open_calls ps, open_calls bq) in
       let heap = Option.map heap_line heap_samples in
       samples := s :: !samples;
       let t, m, f, a, b = s in
       ignore t;
-      pr "sample: rss %.1f MiB, %d fds, calls open: pubsub %d, bigquery %d"
+      pr
+        "sample: rss %.1f MiB, anonymous %.1f MiB, %d fds, calls open: pubsub \
+         %d, bigquery %d"
+        (float all /. 1048576.)
         (float m /. 1048576.)
         f a b;
       Option.iter
         (fun h ->
-          pr "heap: %s; %s; %s" h
+          pr "heap: %s; %s; %s; %s" h
             (channel_counts "pubsub" ps)
-            (channel_counts "bigquery" bq))
+            (channel_counts "bigquery" bq)
+            (owners ps bq))
         heap;
       channel_stats "pubsub" ps;
       channel_stats "bigquery" bq;
@@ -1189,8 +1238,6 @@ module Make (R : RUNNER) = struct
 
   (* {1 The run} *)
 
-  let subs = ref []
-
   let stop_sub r =
     match r.handle with
     | None -> R.return ()
@@ -1276,10 +1323,10 @@ module Make (R : RUNNER) = struct
          shorter runs, whose thirds are a few minutes apart. *)
       let margin = (if duration >= 1800. then 10. else 32.) *. 1048576. in
       pr
-        "memory: after warm-up, median rss %.1f MiB (first third) then %.1f \
-         MiB (last third); margin %.0f MiB"
+        "memory: after warm-up, median anonymous rss %.1f MiB (first third) \
+         then %.1f MiB (last third); margin %.0f MiB"
         (a /. 1048576.) (b /. 1048576.) (margin /. 1048576.);
-      expect "memory" (b -. a <= margin) "rss grew beyond the margin";
+      expect "memory" (b -. a <= margin) "anonymous rss grew beyond the margin";
       let f l = median (List.map (fun (_, _, f, _, _) -> float f) l) in
       expect "file descriptors"
         (f last -. f first <= 4.)

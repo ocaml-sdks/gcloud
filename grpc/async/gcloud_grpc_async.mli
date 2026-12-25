@@ -20,7 +20,7 @@
 
 (** Deferreds, [Async_unix]'s TCP and clock. *)
 module Runner :
-  Gcloud_grpc.Client.RUNNER
+  Gcloud_grpc.Client_h2.RUNNER
     with type 'a io = 'a Async_kernel.Deferred.t
      and type scope = unit
 

@@ -1,5 +1,5 @@
 (* Gcloud_pubsub_grpc's subscriber over a deterministic runner (Vrun:
-   virtual clock, sockets in memory) and the gRPC client, against Pub/Sub
+   virtual clock, sockets in memory, httpc over them) and the gRPC client, against Pub/Sub
    in memory (Fake_pubsub_grpc) served by the fake gRPC server: delivery
    and acks, nacks, batching, leases and their deadline, flow control,
    ordering keys, reopening (statuses, GOAWAY, connection loss) with its
@@ -19,7 +19,7 @@ module R = struct
   let scoped f = f ()
 end
 
-module C = Client.Make (Vrun)
+module C = Client.Make (Vrun) (Vrun.Http)
 module Sub = P.Make (R) (C)
 module S = Sub.Subscriber
 
@@ -473,16 +473,10 @@ let test_flow_control () =
   check "held at most 2" ((S.stats s).max_held <= 2);
   stop s;
   (* A server that does not keep to the limit: the subscriber stops
-     reading; the call's queue and h2's window hold the rest, and HTTP/2
-     holds the server back. *)
+     reading; the call's queue and its stream's window hold the rest, and
+     HTTP/2 holds the server back. *)
   let ps = setup ~batch:1 () in
-  let config =
-    {
-      channel_config with
-      connection =
-        { Connection.default_config with window = 65535; max_queued = 30_000 };
-    }
-  in
+  let config = { channel_config with window = 65535; max_queued = 30_000 } in
   let ch = channel ~config () in
   let release = ref false in
   let s =

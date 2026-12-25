@@ -116,7 +116,7 @@ module Runner = struct
       ignore (Eio.Promise.try_resolve s.release () : bool))
 end
 
-module C = Gcloud_grpc.Client.Make (Runner)
+module C = Gcloud_grpc.Client_h2.Make (Runner)
 include C
 
 let scope ~sw ~net ~clock =

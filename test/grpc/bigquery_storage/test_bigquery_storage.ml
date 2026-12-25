@@ -1,5 +1,5 @@
 (* Gcloud_bigquery_storage's reader over a deterministic runner (Vrun: virtual
-   clock, sockets in memory) and the gRPC client, against the BigQuery
+   clock, sockets in memory, httpc over them) and the gRPC client, against the BigQuery
    Storage Read API in memory (Fake_bigquery_storage) served by the fake
    gRPC server: the session's request and routing header, rows across
    blocks, resumption after each failure that may pass (the exact rows,
@@ -24,7 +24,7 @@ module R = struct
   let on_release () _ = ()
 end
 
-module C = Client.Make (Vrun)
+module C = Client.Make (Vrun) (Vrun.Http)
 module S = Q.Make (R) (C)
 
 let checks = ref 0
@@ -467,12 +467,7 @@ let test_back_pressure () =
   (* Blocks of about 10 KB, a window of 64 KiB: the server holds back what
      the reader has not taken. *)
   let st = setup ~block_rows:1000 ~streams:[ 20_000 ] () in
-  let config =
-    {
-      channel_config with
-      connection = { channel_config.connection with window = 65535 };
-    }
-  in
+  let config = { channel_config with window = 65535 } in
   let ch = channel ~config () in
   let s = session ch in
   let r = S.Reader.create ~settings ch s in

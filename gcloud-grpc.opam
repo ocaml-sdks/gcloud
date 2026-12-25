@@ -26,6 +26,9 @@ depends: [
   "mirage-crypto-rng" {>= "2.0.0"}
   "mirage-crypto-ec" {>= "2.0.0"}
   "ptime" {>= "1.1.0"}
+  "httpc" {>= "0.1"}
+  "navette-wire" {>= "0.1" & with-test}
+  "ipaddr" {with-test}
   "odoc" {with-doc}
 ]
 build: [

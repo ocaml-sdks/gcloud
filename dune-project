@@ -169,14 +169,16 @@
   (jsont (>= 0.4.0)) h2 hpack (bigstringaf (>= 0.9.0)) (base64 (>= 3.1.0)) (tls (>= 1.0.0))
   (x509 (>= 1.2.0)) (ca-certs (>= 1.0.0)) (domain-name (>= 0.4.0))
   (mirage-crypto-rng (>= 2.0.0)) (mirage-crypto-ec (>= 2.0.0))
-  (ptime (>= 1.1.0))))
+  (ptime (>= 1.1.0)) (httpc (>= 0.1))
+  (navette-wire (and (>= 0.1) :with-test)) (ipaddr :with-test)))
 
 (package
  (name gcloud-grpc-lwt)
  (synopsis "Google APIs over gRPC with Lwt")
  (description "Gcloud_grpc_lwt: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-lwt), unary and streaming calls as Lwt promises, cancellation.")
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) (gcloud-lwt (= :version))
-  (gcloud-grpc (= :version)) (lwt (>= 5.7.0)) (bigstringaf (>= 0.9.0))))
+  (gcloud-grpc (= :version)) (lwt (>= 5.7.0)) (httpc (>= 0.1))
+  (navette-lwt (>= 0.1))))
 
 (package
  (name gcloud-grpc-eio)

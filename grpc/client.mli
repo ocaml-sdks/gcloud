@@ -1,33 +1,52 @@
-(** gRPC calls over a runner: channels, calls, typed calls.
+(** gRPC calls over httpc: channels, calls, typed calls.
 
-    The client is written once, over a small {!RUNNER} signature (a
-    monad, a way to wait for a callback, a clock, timers, TCP sockets):
-    [gcloud-grpc-lwt], [gcloud-grpc-eio] and [gcloud-grpc-async] apply
-    {!Make} to theirs, and code written over {!S} runs on all three.
+    The client is written once, over a small {!RUNNER} signature (a monad,
+    a way to wait for a callback, a clock, timers) and httpc's driver for
+    the same runner ({!HTTP}): [gcloud-grpc-lwt], [gcloud-grpc-eio] and
+    [gcloud-grpc-async] apply {!Make} to theirs, and code written over {!S}
+    runs on all three.
 
-    {b Channels.} A {!S.Channel.t} holds one HTTP/2 connection to a host
-    ({!Connection}), opened at the first call and opened again when it
-    goes away (GOAWAY from the server), fails or closes. Failed attempts
+    {b Channels.} A {!S.Channel.t} is an httpc client of its own (navette),
+    limited to HTTP/2 (ALPN [h2] over TLS, prior knowledge in clear) and to
+    one connection at a time: opened at the first call, opened again when
+    it goes away (GOAWAY from the server), fails or closes. Failed attempts
     are spaced by {!Backoff}, reset once a connection succeeds; while it
     waits, a call fails at once with [UNAVAILABLE], unless it is started
-    with [~wait_for_ready:true] (then it waits, within its deadline).
-    Calls beyond the server's SETTINGS_MAX_CONCURRENT_STREAMS wait for
-    one to end. {!Keepalive} PINGs detect a dead connection while calls
-    are open.
+    with [~wait_for_ready:true] (then it waits, within its deadline). Calls
+    beyond the server's SETTINGS_MAX_CONCURRENT_STREAMS wait for one to
+    end. Over TLS, connections go through the proxy of the environment
+    ([https_proxy], as httpc reads it); in clear, through none.
 
     {b Calls.} A call is started with its credentials (asked for each
     attempt), its deadline ([grpc-timeout] to the server; the call ends
     [DEADLINE_EXCEEDED] here when it passes, with RST_STREAM CANCEL), its
     metadata and Google's headers ([x-goog-api-client],
-    [x-goog-request-params]). A call the server did not process (its
-    stream refused: RST_STREAM REFUSED_STREAM, or above the last stream
-    of a GOAWAY) is sent again, at most [transparent_retries] times, on
-    the connection then open, with the messages sent so far (kept until
+    [x-goog-request-params]). A call the server did not process (httpc did
+    not send it, the server refused its stream with REFUSED_STREAM, or it
+    was above the last stream of a GOAWAY) is sent again, at most
+    [transparent_retries] times, with the messages sent so far (kept until
     the first response arrives, up to [replay_limit] bytes; beyond, the
     call is not sent again). A call refused [UNAUTHENTICATED] before any
     response is sent once more with credentials renewed ([~rejected]).
     Other failures are the call's status: it is not retried (retrying an
     API's calls is the caller's decision, by method and code).
+
+    {b Dead connections.} {!Keepalive} PINGs, while a call waits for the
+    server, take a connection whose server does not answer as dead (its
+    calls end [UNAVAILABLE]). After a call that timed out or was cancelled
+    before its response, httpc sends a PING too, unless something came
+    from the server since the call went: at most three without a response
+    from the server in between, after which new calls go to another
+    connection.
+
+    {b What a call sees of its connection.} The messages a call has
+    received are taken first, then what ended it: a stream reset by the
+    server or a connection lost is seen when the call reads that far.
+    Until then, its final status is unknown ({!S.Call.final} is [None]),
+    and its stream keeps its place on the connection. And a connection
+    whose server is gone goes unnoticed while the only call open is one
+    whose messages are not taken (its queue full, [max_queued]): no PING is
+    sent for it until it reads again.
 
     {b Errors.} Functions that give a message or a result fail with
     [Gcloud_runtime.Error] for a status other than [OK]
@@ -55,28 +74,38 @@ module type RUNNER = sig
   (** Seconds, for deadlines and timers. *)
 
   type scope
-  (** What owns the fibers and the sockets (an Eio switch; nothing for Lwt
-      and Async). *)
+  (** What owns the fibers (an Eio switch; nothing for Lwt and Async). *)
 
   val spawn : scope -> (unit -> unit io) -> unit
   (** Runs in the background; it must not fail. *)
 
   val timer : scope -> float -> (unit -> unit) -> unit -> unit
   (** [timer s d f] calls [f] in [d] seconds; the result cancels it. *)
+end
 
-  type socket
+(** httpc's driver for the runner: its client, and a way to cancel what a
+    function waits for. *)
+module type HTTP = sig
+  type 'a io
+  type scope
 
-  val connect : scope -> host:string -> port:int -> socket io
-  (** A TCP connection. *)
+  module H : Httpc.Client.S with type 'a io = 'a io
 
-  val read : socket -> Bigstringaf.t -> off:int -> len:int -> int io
-  (** At most [len] bytes; 0 at the end of the input. *)
+  val create :
+    scope ->
+    tls:Httpc.Client.tls ->
+    on_event:(Httpc.Client.event -> unit) ->
+    Httpc.Client.config ->
+    H.t
+  (** A client over the runner's driver, which calls [on_event] at each
+      event of its connections. Raises [Invalid_argument] for a
+      configuration httpc refuses. *)
 
-  val write : socket -> string list -> unit io
-
-  val close : socket -> unit
-  (** Shuts the socket down (a [read] in progress returns 0), and closes
-      it. *)
+  val cancellable :
+    scope -> ((unit -> unit) -> unit) -> (unit -> 'a io) -> 'a io
+  (** [cancellable s register f] runs [f ()], after calling [register] with
+      a function that cancels it: what [f ()] waits for on httpc is then
+      undone (a request in progress resets its stream), and [f ()] fails. *)
 end
 
 (** {1 Configuration} *)
@@ -86,12 +115,23 @@ type transport =
   | Plain  (** HTTP/2 in clear (prior knowledge): for tests and emulators. *)
 
 type config = {
-  connection : Connection.config;
-  keepalive : Keepalive.config option;  (** [None]: no PING. *)
+  window : int;
+      (** Bytes of a call's response that the server may send before they
+          are taken: HTTP/2's window of each stream, from 65535 to
+          2{^ 31} - 1. A connection's window is 2{^ 31} - 1 bytes: calls
+          whose messages are not taken do not hold the others back, and
+          each may keep up to [window] bytes in memory besides its queue. *)
+  max_receive : int;  (** The largest message received, in bytes. *)
+  max_send : int;  (** The largest message sent, in bytes. *)
+  max_queued : int;
+      (** Bytes of received messages a call queues before it stops reading
+          (at least one message). *)
+  user_agent : string;
+  keepalive : Keepalive.config option;  (** [None]: no keepalive PING. *)
   backoff : Backoff.config;
   connect_timeout : float;
-      (** Seconds for TCP, TLS and the server's SETTINGS: then the attempt
-          has failed. *)
+      (** Seconds to open a connection (TCP, a proxy's tunnel, TLS): then
+          the attempt has failed. *)
   transparent_retries : int;  (** Refused calls sent again, at most. *)
   replay_limit : int;
       (** Bytes of messages kept to send a refused call again. *)
@@ -100,22 +140,27 @@ type config = {
 }
 
 val default_config : config
-(** {!Connection.default_config}, {!Keepalive.default_config},
+(** A window of 4 MiB, messages of at most 4 MiB received (gRPC's
+    default), no limit on those sent, 4 MiB queued per call,
+    {!Google.user_agent}, {!Keepalive.default_config},
     {!Backoff.default_config}, 20 s to connect, 2 transparent retries,
     1 MiB kept for them. *)
+
+val http_config : config -> transport -> Httpc.Client.config
+(** The configuration of a channel's httpc client. *)
 
 (** {1 Observing} *)
 
 (** What a channel reports as it goes ([~on_event] of {!S.Channel.create};
     exceptions it raises are ignored). Connections are numbered from 1, in
-    the order of their attempts ({!S.Channel.connections_opened}). *)
+    the order of their attempts. *)
 type event =
   | Connected of { connection : int }
-      (** Ready: TLS done (ALPN [h2]), the server's SETTINGS received; new
-          calls go on it. *)
+      (** Ready (TLS done, ALPN [h2]): new calls go on it. *)
   | Connect_failed of { connection : int; error : string; retry_in : float }
-      (** The attempt failed; the next one is in [retry_in] seconds (calls
-          meanwhile fail [UNAVAILABLE], unless they wait for ready). *)
+      (** The attempt failed, or the connection closed before it was
+          ready; the next attempt is in [retry_in] seconds (calls meanwhile
+          fail [UNAVAILABLE], unless they wait for ready). *)
   | Goaway of {
       connection : int;
       last_stream : int;
@@ -127,15 +172,47 @@ type event =
           send two). No new call goes on the connection; the calls started
           go on to their end, those above [last_stream] are sent again. *)
   | Closed of { connection : int; error : string option }
-      (** A connection that was ready is closed (its reading and writing
-          are over, the socket is closed): [error] says why it failed (a
-          broken socket, a protocol error, a keepalive PING not
-          acknowledged...); [None] for an orderly end (the server's end of
-          the input, after a GOAWAY or not; a shutdown). Its calls still
-          open ended [UNAVAILABLE]. *)
-  | Ping_sent of { connection : int }  (** A keepalive PING. *)
+      (** A connection that was ready is closed: [error] says why it failed
+          (a broken socket, a protocol error, a PING not acknowledged...);
+          [None] for an orderly end. Its calls still open end [UNAVAILABLE]
+          when they read that far. *)
+  | Ping_sent of { connection : int }
+      (** A keepalive PING (not the PING sent after a call that timed out
+          or was cancelled: {!stats}'s [check_pings]). *)
   | Ping_acked of { connection : int; rtt : float }
       (** Its acknowledgement, [rtt] seconds after it was sent. *)
+
+type connection_info = {
+  number : int;  (** As in {!type-event}. *)
+  calls : int;  (** Calls in progress on it. *)
+  age : float;  (** Seconds since it was opened. *)
+  leaving : bool;
+      (** No new call goes on it (after a GOAWAY, or after PINGs that
+          followed cancelled calls); those in progress carry on. *)
+}
+
+type stats = {
+  opened : int;  (** Connections opened, or tried. *)
+  connect_failures : int;
+      (** Connections that failed before they were ready. *)
+  failures : int;  (** Connections that failed later. *)
+  goaways : int;  (** Connections that left after a GOAWAY without an error. *)
+  requests : int;  (** Call attempts handed to a connection. *)
+  busy_pings : int;  (** Keepalive PINGs while calls were open. *)
+  idle_pings : int;  (** Keepalive PINGs without calls ([without_calls]). *)
+  unanswered_pings : int;  (** Connections given up for a PING not answered. *)
+  check_pings : int;
+      (** PINGs sent after a call that timed out or was cancelled before its
+          response. *)
+}
+
+type call_stats = {
+  received : int;  (** Messages received in the attempt in progress. *)
+  queued_bytes : int;  (** Bytes of those not taken yet. *)
+  reading : bool;
+      (** Whether the call reads its response (not when its queue is full,
+          [max_queued]). *)
+}
 
 (** {1 The client} *)
 
@@ -149,8 +226,7 @@ module type S = sig
       [x-goog-user-project]), asked for each attempt of a call; with
       [rejected], those a call was refused with ([UNAUTHENTICATED]): give
       others, or the same to give up. [Gcloud_auth]'s
-      [credentials_provider] is one. [authorization] is sent never indexed
-      (HPACK). *)
+      [credentials_provider] is one. *)
 
   module Channel : sig
     type t
@@ -160,34 +236,38 @@ module type S = sig
       ?port:int ->
       ?transport:transport ->
       ?credentials:credentials ->
+      ?allow_http:bool ->
       ?on_event:(event -> unit) ->
       scope ->
       string ->
       t
     (** [create scope host]: calls to [host] (e.g.
         [pubsub.googleapis.com]), port [port] (default 443), over
-        [transport] (default: TLS with the system's CA certificates; raises
-        [Invalid_argument] if they cannot be read). No connection is opened
-        before the first call. [on_event]: what happens to the channel's
-        connections ({!Gcloud_grpc.Client.type-event}). *)
+        [transport] (default: TLS with the system's CA certificates, read
+        here). No connection is opened before the first call.
+        [on_event]: what happens to the channel's connections
+        ({!Gcloud_grpc.Client.type-event}).
+
+        Raises [Invalid_argument] if the system's CA certificates cannot be
+        read, for a [window] out of bounds, and if [credentials] would go
+        to [host] in clear ([Plain]) while [host] is not this machine
+        ([localhost], [127.x.x.x], [::1]), unless [allow_http] (default
+        [false]): for an emulator in another container. *)
 
     val host : t -> string
 
     val shutdown : ?grace:float -> t -> unit io
     (** No new call (they fail [UNAVAILABLE]); calls open may end within
-        [grace] seconds (default 5), then they are ended [UNAVAILABLE];
-        then GOAWAY, and the sockets are closed. *)
+        [grace] seconds (default 5), then they are ended [UNAVAILABLE]
+        (RST_STREAM CANCEL); then the connections are closed. *)
 
     val connections_opened : t -> int
     (** Connection attempts so far. *)
 
-    val connection : t -> Connection.t option
-    (** The connection new calls go on, if one is ready. *)
+    val connections : t -> connection_info list
+    (** The connections not closed yet, oldest first. *)
 
-    val connections : t -> Connection.t list
-    (** The connections not closed yet, oldest first: the one new calls go
-        on, those going away with calls still open ({!Gcloud_grpc.Connection.active}),
-        an attempt in progress. *)
+    val stats : t -> stats
 
     val last_error : t -> string option
     (** Why the last attempt to connect failed, until one succeeds. *)
@@ -212,12 +292,12 @@ module type S = sig
         seconds from now (none by default). [request_params]: the request's
         routing fields ([x-goog-request-params], e.g.
         [[("subscription", name)]]). [max_receive], [max_queued]: the
-        connection's by default ({!Gcloud_grpc.Connection.type-config}). Fails with the
-        call's status if it ends before it is started (deadline, no
+        channel's by default ({!Gcloud_grpc.Client.type-config}). Fails with
+        the call's status if it ends before it is started (deadline, no
         connection). *)
 
     val send : t -> string -> unit io
-    (** Sends a message: resolved once h2 has written it, which HTTP/2
+    (** Sends a message: resolved once httpc has written it, which HTTP/2
         flow control may delay (the server reads slowly). Fails with the
         call's status if it has ended (not [OK]). Raises
         [Invalid_argument] after {!close_send}. *)
@@ -256,8 +336,8 @@ module type S = sig
     (** The call's status as soon as it is known, before the messages
         received are all taken; [None] while the call goes on. *)
 
-    val current : t -> Connection.call
-    (** The attempt in progress (for its counters). *)
+    val stats : t -> call_stats
+    (** The attempt in progress. *)
 
     val retries : t -> int
     (** Times the call was sent again (refused). *)
@@ -342,4 +422,12 @@ module type S = sig
   end
 end
 
-module Make (R : RUNNER) : S with type 'a io = 'a R.io and type scope = R.scope
+val check_plain_credentials :
+  transport -> host:string -> credentials:bool -> allow_http:bool -> unit
+(** The rule of {!S.Channel.create} on credentials in clear: raises
+    [Invalid_argument] if it is broken. *)
+
+module Make
+    (R : RUNNER)
+    (_ : HTTP with type 'a io = 'a R.io and type scope = R.scope) :
+  S with type 'a io = 'a R.io and type scope = R.scope

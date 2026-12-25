@@ -28,7 +28,8 @@
 module Runner : sig
   type scope
 
-  include Gcloud_grpc.Client.RUNNER with type 'a io = 'a and type scope := scope
+  include
+    Gcloud_grpc.Client_h2.RUNNER with type 'a io = 'a and type scope := scope
 end
 
 include Gcloud_grpc.Client.S with type 'a io = 'a and type scope = Runner.scope

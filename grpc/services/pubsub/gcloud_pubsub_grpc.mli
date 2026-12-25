@@ -135,10 +135,10 @@
     flow-control limits, and the excess of one response per stream), the
     ack ids waiting to be sent (one per message settled, flushed every
     {!settings.ack_delay} seconds) and those written on a stream in the
-    last 5 seconds. Each stream's call holds at most
-    the connection's [max_queued] bytes of messages not read, one partial
-    message of up to {!settings.max_receive} bytes and its HTTP/2 window
-    ({!Gcloud_grpc.Connection.type-config}).
+    last 5 seconds. Each stream's call holds at most the channel's
+    [max_queued] bytes of messages not read, one partial message of up to
+    {!settings.max_receive} bytes and its HTTP/2 window
+    ({!Gcloud_grpc.Client.type-config}).
 
     {b Not done.} Messages are handed out before any confirmation of their
     first deadline (Google's clients wait for it with exactly-once

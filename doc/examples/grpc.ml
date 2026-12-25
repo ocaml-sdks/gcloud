@@ -137,12 +137,8 @@ module Emulator = struct
   let config =
     {
       Gcloud_grpc.Client.default_config with
-      connection =
-        {
-          Gcloud_grpc.Connection.default_config with
-          max_receive = 16 * 1024 * 1024;
-          max_queued = 1024 * 1024;
-        };
+      max_receive = 16 * 1024 * 1024;
+      max_queued = 1024 * 1024;
       keepalive = Some { interval = 60.; timeout = 20.; without_calls = false };
     }
   (* END config *)

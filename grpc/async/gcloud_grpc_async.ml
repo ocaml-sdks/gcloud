@@ -89,7 +89,7 @@ module Runner = struct
                (Monitor.try_with (fun () -> Reader.close s.reader)))))
 end
 
-module C = Gcloud_grpc.Client.Make (Runner)
+module C = Gcloud_grpc.Client_h2.Make (Runner)
 include C
 
 let credentials_of ?quota_project c =

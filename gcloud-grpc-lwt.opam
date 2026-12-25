@@ -15,7 +15,8 @@ depends: [
   "gcloud-lwt" {= version}
   "gcloud-grpc" {= version}
   "lwt" {>= "5.7.0"}
-  "bigstringaf" {>= "0.9.0"}
+  "httpc" {>= "0.1"}
+  "navette-lwt" {>= "0.1"}
   "odoc" {with-doc}
 ]
 build: [

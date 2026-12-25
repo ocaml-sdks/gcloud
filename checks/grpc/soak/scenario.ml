@@ -942,8 +942,24 @@ module Make (R : RUNNER) = struct
 
   let open_calls ch =
     List.fold_left
-      (fun n c -> n + Connection.active c)
+      (fun n (c : Client.connection_info) -> n + c.calls)
       0 (R.Channel.connections ch)
+
+  (* A channel's counters and connections. *)
+  let channel_stats name ch =
+    let s = R.Channel.stats ch in
+    pr
+      "%s: opened %d, connect failures %d, failures %d, goaways %d, requests \
+       %d, busy PINGs %d, idle PINGs %d, unanswered PINGs %d, PINGs after \
+       cancels %d; connections [%s]"
+      name s.opened s.connect_failures s.failures s.goaways s.requests
+      s.busy_pings s.idle_pings s.unanswered_pings s.check_pings
+      (String.concat "; "
+         (List.map
+            (fun (c : Client.connection_info) ->
+              Printf.sprintf "#%d %d calls, %.0f s%s" c.number c.calls c.age
+                (if c.leaving then ", leaving" else ""))
+            (R.Channel.connections ch)))
 
   let sampler ps bq () =
     let rec loop () =
@@ -954,6 +970,8 @@ module Make (R : RUNNER) = struct
       pr "sample: rss %.1f MiB, %d fds, calls open: pubsub %d, bigquery %d"
         (float m /. 1048576.)
         f a b;
+      channel_stats "pubsub" ps;
+      channel_stats "bigquery" bq;
       if !finished then R.return ()
       else
         let next = now () +. sample_every in

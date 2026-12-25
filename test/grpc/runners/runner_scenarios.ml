@@ -173,12 +173,7 @@ module Make (R : RUNNER) = struct
   let back_pressure () =
     let srv = start_server () in
     let max_queued = 64 * 1024 in
-    let cfg =
-      {
-        config with
-        connection = { config.connection with window = 65535; max_queued };
-      }
-    in
+    let cfg = { config with window = 65535; max_queued } in
     let ch = channel ~config:cfg srv in
     R.run (fun () ->
         let* c = R.Call.start ~timeout:20. ch "/test.Echo/Flood" in
@@ -186,15 +181,14 @@ module Make (R : RUNNER) = struct
         (* Until the queue is full (15 s at most), when the reading stops,
            however long the flood takes to arrive. *)
         let rec filled n =
-          if n = 0 || Connection.queued_bytes (R.Call.current c) >= max_queued
-          then R.return ()
+          if n = 0 || (R.Call.stats c).queued_bytes >= max_queued then
+            R.return ()
           else R.bind (R.sleep 0.01) (fun () -> filled (n - 1))
         in
         let* () = filled 1500 in
-        let x = R.Call.current c in
-        check "queue bounded"
-          (Connection.queued_bytes x <= max_queued + 16384 + 5);
-        check "not reading" (not (Connection.is_reading x));
+        let x = R.Call.stats c in
+        check "queue bounded" (x.queued_bytes <= max_queued + 16384 + 5);
+        check "not reading" (not x.reading);
         let unsent =
           Fake_tcp.with_servers srv (fun l ->
               Fake.Stream.unsent (List.hd (Fake.streams (List.hd l))))

@@ -1,6 +1,8 @@
-(* The client, written once over a runner: channels (connections opened,
-   reopened, drained), calls (deadlines, cancellation, transparent retries)
-   and typed calls. *)
+(* The client over httpc: a channel is an httpc client limited to HTTP/2
+   and one connection; a call's attempt is one httpc request whose body
+   streams the call's messages, and whose response is read while the
+   call's queue has room, so that HTTP/2's flow control holds the server
+   back. *)
 
 module type RUNNER = sig
   type 'a io
@@ -16,19 +18,33 @@ module type RUNNER = sig
 
   val spawn : scope -> (unit -> unit io) -> unit
   val timer : scope -> float -> (unit -> unit) -> unit -> unit
+end
 
-  type socket
+module type HTTP = sig
+  type 'a io
+  type scope
 
-  val connect : scope -> host:string -> port:int -> socket io
-  val read : socket -> Bigstringaf.t -> off:int -> len:int -> int io
-  val write : socket -> string list -> unit io
-  val close : socket -> unit
+  module H : Httpc.Client.S with type 'a io = 'a io
+
+  val create :
+    scope ->
+    tls:Httpc.Client.tls ->
+    on_event:(Httpc.Client.event -> unit) ->
+    Httpc.Client.config ->
+    H.t
+
+  val cancellable :
+    scope -> ((unit -> unit) -> unit) -> (unit -> 'a io) -> 'a io
 end
 
 type transport = Tls of Tls_config.t | Plain
 
 type config = {
-  connection : Connection.config;
+  window : int;
+  max_receive : int;
+  max_send : int;
+  max_queued : int;
+  user_agent : string;
   keepalive : Keepalive.config option;
   backoff : Backoff.config;
   connect_timeout : float;
@@ -36,6 +52,21 @@ type config = {
   replay_limit : int;
   api_client : string list;
 }
+
+let default_config =
+  {
+    window = 4 * 1024 * 1024;
+    max_receive = 4 * 1024 * 1024;
+    max_send = max_int;
+    max_queued = 4 * 1024 * 1024;
+    user_agent = Google.user_agent;
+    keepalive = Some Keepalive.default_config;
+    backoff = Backoff.default_config;
+    connect_timeout = 20.;
+    transparent_retries = 2;
+    replay_limit = 1024 * 1024;
+    api_client = [];
+  }
 
 type event =
   | Connected of { connection : int }
@@ -50,16 +81,26 @@ type event =
   | Ping_sent of { connection : int }
   | Ping_acked of { connection : int; rtt : float }
 
-let default_config =
-  {
-    connection = Connection.default_config;
-    keepalive = Some Keepalive.default_config;
-    backoff = Backoff.default_config;
-    connect_timeout = 20.;
-    transparent_retries = 2;
-    replay_limit = 1024 * 1024;
-    api_client = [];
-  }
+type connection_info = {
+  number : int;
+  calls : int;
+  age : float;
+  leaving : bool;
+}
+
+type stats = {
+  opened : int;
+  connect_failures : int;
+  failures : int;
+  goaways : int;
+  requests : int;
+  busy_pings : int;
+  idle_pings : int;
+  unanswered_pings : int;
+  check_pings : int;
+}
+
+type call_stats = { received : int; queued_bytes : int; reading : bool }
 
 module type S = sig
   type 'a io
@@ -76,6 +117,7 @@ module type S = sig
       ?port:int ->
       ?transport:transport ->
       ?credentials:credentials ->
+      ?allow_http:bool ->
       ?on_event:(event -> unit) ->
       scope ->
       string ->
@@ -84,8 +126,8 @@ module type S = sig
     val host : t -> string
     val shutdown : ?grace:float -> t -> unit io
     val connections_opened : t -> int
-    val connection : t -> Connection.t option
-    val connections : t -> Connection.t list
+    val connections : t -> connection_info list
+    val stats : t -> stats
     val last_error : t -> string option
   end
 
@@ -117,7 +159,7 @@ module type S = sig
     val trailing_metadata : t -> Metadata.t option
     val cancel : t -> unit
     val final : t -> Status.t option
-    val current : t -> Connection.call
+    val stats : t -> call_stats
     val retries : t -> int
   end
 
@@ -185,12 +227,108 @@ module type S = sig
   end
 end
 
-module Make (R : RUNNER) = struct
+(* Credentials in clear only to this machine, unless the channel allows
+   it, as for REST ([Gcloud_runtime.check_plain_http]). *)
+let check_plain_credentials transport ~host ~credentials ~allow_http =
+  match transport with
+  | Plain
+    when credentials && (not allow_http)
+         && not (Gcloud_runtime.is_loopback host || host = "::1") ->
+      invalid_arg
+        (Printf.sprintf
+           "Gcloud_grpc.Client.Channel.create: credentials would go to %s over \
+            plain http (a channel allows it with ~allow_http:true)"
+           host)
+  | _ -> ()
+
+(* Callbacks waiting for an event, each removable. *)
+module Waiters = struct
+  type t = { mutable next : int; mutable waiting : (int * (unit -> unit)) list }
+
+  let create () = { next = 0; waiting = [] }
+
+  let add t k =
+    let id = t.next in
+    t.next <- id + 1;
+    t.waiting <- (id, k) :: t.waiting;
+    id
+
+  let remove t id = t.waiting <- List.filter (fun (i, _) -> i <> id) t.waiting
+
+  let wake t =
+    let w = t.waiting in
+    t.waiting <- [];
+    List.iter (fun (_, k) -> k ()) (List.rev w)
+end
+
+let http_config (c : config) (transport : transport) =
+  let busy, idle, ping_timeout =
+    match c.keepalive with
+    | None -> (infinity, infinity, 20.)
+    | Some k ->
+        ( k.interval,
+          (if k.without_calls then k.interval else infinity),
+          k.timeout )
+  in
+  {
+    Httpc.Client.default_config with
+    max_connections = 1;
+    http2_idle_timeout = infinity;
+    http2_idle_ping = idle;
+    http2_idle_ping_interval = idle;
+    http2_busy_ping = busy;
+    (* httpc's connection window is 2^31 - 1, whatever the configuration:
+       [connection_window] has no equivalent. *)
+    http2_stream_window = c.window;
+    ping_timeout;
+    connect_timeout = c.connect_timeout;
+    protocols = [ `Http2; `Http2_cleartext ];
+    max_lifetime = infinity;
+    queue_timeout = infinity;
+    response_timeout = infinity;
+    read_timeout = infinity;
+    cleartext =
+      (match transport with
+      | Plain -> Httpc.Client.Cleartext_anywhere
+      | Tls _ -> Httpc.Client.Cleartext_local);
+    (* Over TLS, the proxy of the environment, as httpc reads it (a tunnel
+       for https); in clear, none: HTTP/2 with prior knowledge does not go
+       through an http:// proxy. *)
+    proxy =
+      (match transport with
+      | Plain -> Httpc.Client.No_proxy
+      | Tls _ -> Httpc.Client.From_env);
+  }
+
+(* HTTP/2's error codes, by their names (RFC 9113, section 7). *)
+let code_name = function
+  | 0x0 -> "NO_ERROR"
+  | 0x1 -> "PROTOCOL_ERROR"
+  | 0x2 -> "INTERNAL_ERROR"
+  | 0x3 -> "FLOW_CONTROL_ERROR"
+  | 0x4 -> "SETTINGS_TIMEOUT"
+  | 0x5 -> "STREAM_CLOSED"
+  | 0x6 -> "FRAME_SIZE_ERROR"
+  | 0x7 -> "REFUSED_STREAM"
+  | 0x8 -> "CANCEL"
+  | 0x9 -> "COMPRESSION_ERROR"
+  | 0xa -> "CONNECT_ERROR"
+  | 0xb -> "ENHANCE_YOUR_CALM"
+  | 0xc -> "INADEQUATE_SECURITY"
+  | 0xd -> "HTTP_1_1_REQUIRED"
+  | n -> Printf.sprintf "0x%x" n
+
+module Make
+    (R : RUNNER)
+    (N : HTTP with type 'a io = 'a R.io and type scope = R.scope) =
+struct
   type 'a io = 'a R.io
   type scope = R.scope
 
   type credentials =
     ?rejected:(string * string) list -> unit -> (string * string) list io
+
+  module H = N.H
 
   let ( let* ) = R.bind
   let return = R.return
@@ -200,10 +338,6 @@ module Make (R : RUNNER) = struct
 
   let fail_status s = R.fail (Gcloud_runtime.Error (Status.to_error s))
 
-  (* [register k] registers [k] with one or more sources and returns what
-     unregisters them; the first value given to [k] is the result, and the
-     sources are then unregistered. If the wait is cancelled (Lwt, Eio), they
-     are unregistered and [on_cancel] runs. *)
   let wait ?(on_cancel = ignore) register =
     R.wait (fun k ->
         let fired = ref false in
@@ -222,370 +356,413 @@ module Make (R : RUNNER) = struct
             c ();
             on_cancel ()))
 
-  (* {1 Channels} *)
+  (* The status of an attempt that httpc failed. A request that httpc did
+     not send ([e.sent] false), and that would not fail again, is refused:
+     not processed, it may go again, whatever its method. A stream reset by
+     the server gives its HTTP/2 code, mapped as gRPC's clients do. *)
+  let status_of_error (e : Httpc.Client.error) =
+    let not_sent = Httpc.Client.is_retryable_unsent e in
+    match e.reason with
+    | `Refused ->
+        local ~refused:true Code.Unavailable
+          "stream refused by the server (not processed)"
+    | `Connect m ->
+        local ~refused:not_sent Code.Unavailable ("connection failed: " ^ m)
+    | `Closed_before_response ->
+        local ~refused:not_sent Code.Unavailable
+          "connection closed before the response"
+    | `Reset 0 ->
+        Status.make ~origin:Response
+          ~message:"stream reset by the server (NO_ERROR) without a status"
+          Code.Internal
+    | `Reset n ->
+        let code : Code.t =
+          match n with
+          | 0x8 -> Cancelled
+          | 0xb -> Resource_exhausted
+          | 0xc -> Permission_denied
+          | _ -> Internal
+        in
+        Status.make ~origin:Response
+          ~message:("stream reset: " ^ code_name n)
+          code
+    | `Failed m ->
+        local ~refused:not_sent Code.Unavailable ("connection lost: " ^ m)
+    | `Timeout _ ->
+        local ~refused:not_sent Code.Unavailable
+          ("connection timed out: " ^ Httpc.Client.error_to_string e)
+    | `Aborted -> local Code.Cancelled "cancelled by the client"
+    | `Client_closed -> local Code.Unavailable "channel shut down"
+    | `Malformed_response m ->
+        Status.make ~origin:Response
+          ~message:("malformed response: " ^ m)
+          Code.Internal
+    | `Url m | `Invalid_request m | `Body m -> local Code.Internal m
+    | _ -> local Code.Unknown (Httpc.Client.error_to_string e)
 
-  type conn = {
-    id : int; (* the attempt's number, from 1 *)
-    c : Connection.t;
-    sock : R.socket;
-    mutable ready : bool;
-    mutable loops : int;
-    mutable sock_closed : bool;
-    mutable keepalive_cancel : unit -> unit;
-    mutable ka : Keepalive.t option;
-    mutable goaways : int; (* GOAWAY frames reported *)
+  type attempt = {
+    a_ch : channel;
+    (* The request's body: messages framed, each with what to call once
+       httpc has written it (true) or will not (false). *)
+    out : (string * (bool -> unit)) Queue.t;
+    mutable out_closed : bool;
+    mutable in_flight : (bool -> unit) option;
+        (* taken by httpc, written once it asks for the next piece *)
+    mutable pull : (string option -> unit) option;
+    mutable pulled : bool; (* httpc asked for the body: the stream is open *)
+    mutable unsent : bool;
+        (* httpc failed the request as not sent, and it may go again *)
+    mutable released : bool;
+    (* The response. *)
+    mutable headers : (int * (string * string) list) option;
+    mutable body : H.Body.t option;
+    mutable trailers : (string * string) list option;
+    decoder : Frame.decoder;
+    queue : string Queue.t;
+    mutable queued_bytes : int;
+    max_queued : int;
+    mutable reading : bool;
+    mutable body_done : bool;
+    mutable final : Status.t option;
+    mutable received : int;
+    readers : Waiters.t;
+    opened : Waiters.t; (* the stream opened, or the attempt ended *)
+    headers_waiters : Waiters.t;
+    mutable cancel_request : unit -> unit;
+    mutable cancelled_early : bool;
   }
 
-  type state =
-    | Idle
-    | Connecting
-    | Ready of conn
-    | Failed of { until : float; error : string }
-
-  type channel = {
+  and channel = {
     host : string;
-    port : int;
-    transport : transport;
     config : config;
     scope : R.scope;
     credentials : credentials option;
-    mutable state : state;
+    client : H.t;
+    base : string;
     backoff : Backoff.t;
     rng : Random.State.t;
+    mutable failed : (float * string) option; (* until, error *)
     mutable shut : bool;
-    mutable conns : conn list;
+    mutable attempts : attempt list; (* those not ended *)
     change : Waiters.t;
-    mutable opened : int;
     mutable last_error : string option;
     on_event : event -> unit;
+    mutable failures_seen : int; (* httpc's connect failures backed off *)
+    connected : (int, unit) Hashtbl.t; (* connections that were ready *)
+    pings : (int, [ `Busy | `Idle | `Check ]) Hashtbl.t;
+        (* why each connection's PING waiting for its answer was sent *)
+    mutable check_pings : int;
+        (* PINGs sent after a call that timed out or was cancelled *)
   }
 
   let changed ch = Waiters.wake ch.change
   let report ch e = try ch.on_event e with _ -> ()
+  let opened ch = (H.stats ch.client).opened
 
-  let close_sock e =
-    if not e.sock_closed then (
-      e.sock_closed <- true;
-      e.keepalive_cancel ();
-      R.close e.sock)
-
-  let loop_ended ch e =
-    e.loops <- e.loops - 1;
-    if e.loops = 0 then (
-      close_sock e;
-      ch.conns <- List.filter (fun x -> x != e) ch.conns;
-      if e.ready then
-        report ch (Closed { connection = e.id; error = Connection.failure e.c });
+  (* A connection that could not be opened: the next attempt waits for the
+     backoff. httpc tells it twice, by an event and by the requests' error:
+     whichever comes first counts, once per failed connection. *)
+  let connect_failed ch ~connection error =
+    (* httpc says "timeout" for its connect_timeout. *)
+    let error =
+      if error = "timeout" then
+        Printf.sprintf "no connection within %g s" ch.config.connect_timeout
+      else error
+    in
+    let failures = (H.stats ch.client).connect_failures in
+    if (not ch.shut) && failures > ch.failures_seen then (
+      ch.failures_seen <- failures;
+      let delay =
+        Backoff.failed ch.backoff ~random:(Random.State.float ch.rng 1.)
+      in
+      ch.last_error <- Some error;
+      ch.failed <- Some (R.now () +. delay, error);
+      report ch (Connect_failed { connection; error; retry_in = delay });
       changed ch)
 
-  let read_loop e =
-    let rec loop () =
-      match Connection.next_read e.c with
-      | `Close -> return ()
-      | `Read (buf, off, len) ->
-          let* n =
-            R.catch
-              (fun () -> R.read e.sock buf ~off ~len)
-              (fun exn ->
-                Connection.read_failed e.c (Printexc.to_string exn);
-                return (-1))
-          in
-          if n >= 0 then (
-            Connection.read_done e.c n;
-            Option.iter (fun ka -> Keepalive.activity ka ~now:(R.now ())) e.ka);
-          loop ()
-    in
-    R.catch loop (fun exn ->
-        Connection.abort e.c ("read loop: " ^ Printexc.to_string exn);
-        return ())
+  (* httpc's events, as the channel's (httpc may add kinds of events). *)
+  let on_http_event ch (e : Httpc.Client.event) =
+    let connection = e.connection in
+    match[@warning "-11"] e.what with
+    | `Connected _ ->
+        Hashtbl.replace ch.connected connection ();
+        report ch (Connected { connection })
+    | `Connect_failed m -> connect_failed ch ~connection m
+    | `Goaway { last_stream; code; debug } ->
+        report ch (Goaway { connection; last_stream; code; debug })
+    | `Ping_sent why -> (
+        (* One PING at a time per connection: the next answer is this
+           one's. Only keepalive PINGs are the channel's. *)
+        Hashtbl.replace ch.pings connection why;
+        match why with
+        | `Busy | `Idle -> report ch (Ping_sent { connection })
+        | `Check -> ch.check_pings <- ch.check_pings + 1)
+    | `Ping_acked rtt -> (
+        match Hashtbl.find_opt ch.pings connection with
+        | Some `Check -> Hashtbl.remove ch.pings connection
+        | _ ->
+            Hashtbl.remove ch.pings connection;
+            report ch (Ping_acked { connection; rtt }))
+    | `Closed error ->
+        Hashtbl.remove ch.pings connection;
+        if Hashtbl.mem ch.connected connection then (
+          Hashtbl.remove ch.connected connection;
+          report ch (Closed { connection; error }))
+        else
+          connect_failed ch ~connection
+            (Option.value error ~default:"closed before it was ready")
+    | _ -> ()
 
-  let write_loop e =
-    let rec loop () =
-      match Connection.next_write e.c with
-      | `Close -> return ()
-      | `Write strings ->
-          let* () =
-            R.catch
-              (fun () ->
-                let* () = R.write e.sock strings in
-                Connection.write_done e.c;
-                return ())
-              (fun exn ->
-                Connection.write_failed e.c (Printexc.to_string exn);
-                return ())
-          in
-          loop ()
-      | `Yield ->
-          let* () =
-            wait (fun k ->
-                Connection.on_writable e.c k;
-                ignore)
-          in
-          loop ()
-    in
-    R.catch loop (fun exn ->
-        Connection.abort e.c ("write loop: " ^ Printexc.to_string exn);
-        return ())
+  (* The end of an attempt: its status, once. Messages already queued are
+     still taken before the end, unless [drop]. *)
+  let finish a ?(drop = false) status =
+    if a.final = None then (
+      a.final <- Some status;
+      a.a_ch.attempts <- List.filter (fun x -> x != a) a.a_ch.attempts;
+      if drop then (
+        Queue.clear a.queue;
+        a.queued_bytes <- 0;
+        a.body_done <- true);
+      Waiters.wake a.readers;
+      Waiters.wake a.opened;
+      Waiters.wake a.headers_waiters;
+      changed a.a_ch)
 
-  let rec schedule_keepalive ch e ka =
-    let delay = Float.max 0. (Keepalive.next_deadline ka -. R.now ()) in
-    e.keepalive_cancel <-
-      R.timer ch.scope delay (fun () ->
-          if not (Connection.is_closed e.c) then (
-            (match
-               Keepalive.tick ka ~now:(R.now ()) ~calls:(Connection.active e.c)
-             with
-            | `Ping ->
-                let sent = R.now () in
-                report ch (Ping_sent { connection = e.id });
-                Connection.ping e.c (fun ok ->
-                    if ok then (
-                      let now = R.now () in
-                      Keepalive.acked ka ~now;
-                      report ch
-                        (Ping_acked { connection = e.id; rtt = now -. sent })))
-            | `Dead ->
-                Connection.abort e.c
-                  (Printf.sprintf
-                     "keepalive: no PING acknowledgement within %g s"
-                     (match ch.config.keepalive with
-                     | Some k -> k.timeout
-                     | None -> 0.));
-                close_sock e
-            | `Nothing -> ());
-            if not (Connection.is_closed e.c) then schedule_keepalive ch e ka))
+  (* httpc will not write what is still queued. *)
+  let release a =
+    if not a.released then (
+      a.released <- true;
+      let ks =
+        (match a.in_flight with Some k -> [ k ] | None -> [])
+        @ List.map snd (List.of_seq (Queue.to_seq a.out))
+      in
+      a.in_flight <- None;
+      Queue.clear a.out;
+      (match a.pull with
+      | Some k ->
+          a.pull <- None;
+          k None
+      | None -> ());
+      List.iter (fun k -> k false) ks)
 
-  let failed ch ~connection error =
-    let delay =
-      Backoff.failed ch.backoff ~random:(Random.State.float ch.rng 1.)
-    in
-    ch.last_error <- Some error;
-    ch.state <- Failed { until = R.now () +. delay; error };
-    report ch (Connect_failed { connection; error; retry_in = delay });
-    changed ch
-
-  let connect ch =
-    ch.state <- Connecting;
-    ch.opened <- ch.opened + 1;
-    let id = ch.opened in
-    let failed = failed ~connection:id in
-    let settled = ref false in
-    let made = ref None in
-    let settle f =
-      if not !settled then (
-        settled := true;
-        f ())
-    in
-    let cancel_timeout =
-      R.timer ch.scope ch.config.connect_timeout (fun () ->
-          settle (fun () ->
-              failed ch
-                (Printf.sprintf "no connection within %g s"
-                   ch.config.connect_timeout);
-              (* A connection whose handshake did not end in time. *)
-              Option.iter
-                (fun e ->
-                  Connection.abort e.c "connection timed out";
-                  close_sock e)
-                !made))
-    in
-    let tls =
-      match ch.transport with
-      | Plain -> Ok None
-      | Tls t -> Result.map Option.some (Tls_config.client t ~host:ch.host)
-    in
-    match tls with
-    | Error m ->
-        cancel_timeout ();
-        settle (fun () -> failed ch m)
-    | Ok tls ->
-        R.spawn ch.scope (fun () ->
-            R.catch
-              (fun () ->
-                let* sock = R.connect ch.scope ~host:ch.host ~port:ch.port in
-                if !settled then (
-                  R.close sock;
-                  return ())
-                else
-                  let c =
-                    Connection.create ~config:ch.config.connection ?tls
-                      ~authority:ch.host ()
-                  in
-                  let e =
-                    {
-                      id;
-                      c;
-                      sock;
-                      ready = false;
-                      loops = 2;
-                      sock_closed = false;
-                      keepalive_cancel = ignore;
-                      ka = None;
-                      goaways = 0;
-                    }
-                  in
-                  made := Some e;
-                  ch.conns <- e :: ch.conns;
-                  Connection.set_on_change c (fun () ->
-                      if (not e.ready) && Connection.is_ready c then (
-                        e.ready <- true;
-                        settle (fun () ->
-                            cancel_timeout ();
-                            Backoff.succeeded ch.backoff;
-                            ch.last_error <- None;
-                            ch.state <- Ready e;
-                            report ch (Connected { connection = id });
-                            match ch.config.keepalive with
-                            | Some k ->
-                                let ka = Keepalive.create k ~now:(R.now ()) in
-                                e.ka <- Some ka;
-                                schedule_keepalive ch e ka
-                            | None -> ()));
-                      if
-                        (not e.ready)
-                        && (Connection.failure c <> None
-                           || Connection.is_closed c)
-                      then
-                        settle (fun () ->
-                            cancel_timeout ();
-                            failed ch
-                              (Option.value (Connection.failure c)
-                                 ~default:
-                                   "connection closed before it was ready"));
-                      (* Called after each GOAWAY frame: each is reported. *)
-                      if e.goaways < Connection.goaways c then (
-                        e.goaways <- Connection.goaways c;
-                        match Connection.goaway c with
-                        | Some (last_stream, code) ->
-                            report ch
-                              (Goaway
-                                 {
-                                   connection = id;
-                                   last_stream;
-                                   code;
-                                   debug =
-                                     Option.value ~default:""
-                                       (Connection.goaway_debug c);
-                                 })
-                        | None -> ());
-                      (match ch.state with
-                      | Ready r
-                        when r == e
-                             && (Connection.is_going_away c
-                               || Connection.is_closed c) ->
-                          ch.state <- Idle
-                      | _ -> ());
-                      changed ch);
-                  R.spawn ch.scope (fun () ->
-                      let* () = read_loop e in
-                      (* h2 writes its GOAWAY, then stops; if it does not
-                         within 2 s, the socket is closed. *)
-                      Connection.shutdown c;
-                      let cancel =
-                        R.timer ch.scope 2. (fun () -> close_sock e)
-                      in
-                      if e.loops = 1 then cancel ();
-                      loop_ended ch e;
-                      return ());
-                  R.spawn ch.scope (fun () ->
-                      let* () = write_loop e in
-                      (* h2 has closed the connection: a pending read is
-                         ended by closing the socket. *)
-                      close_sock e;
-                      loop_ended ch e;
-                      return ());
-                  return ())
-              (fun exn ->
-                settle (fun () ->
-                    cancel_timeout ();
-                    failed ch
-                      (match exn with
-                      | Failure m -> m
-                      | Unix.Unix_error (err, f, _) ->
-                          Printf.sprintf "%s: %s" f (Unix.error_message err)
-                      | exn -> Printexc.to_string exn));
-                return ()))
-
-  (* Waits for a change of the channel (or the deadline). *)
-  let wait_change ?on_cancel ch deadline =
-    wait ?on_cancel (fun k ->
-        let id = Waiters.add ch.change (fun () -> k `Changed) in
-        let t =
-          match deadline with
-          | Some d ->
-              R.timer ch.scope
-                (Float.max 0. (d -. R.now ()))
-                (fun () -> k `Deadline)
-          | None -> ignore
-        in
-        fun () ->
-          Waiters.remove ch.change id;
-          t ())
-
-  let rec get_connection ?on_cancel ~wait_for_ready ~deadline ch =
-    let again = function
-      | `Changed -> get_connection ?on_cancel ~wait_for_ready ~deadline ch
-      | `Deadline ->
-          R.return
-            (Error
-               (local Code.Deadline_exceeded
-                  "deadline exceeded waiting for a connection"))
-    in
-    if ch.shut then
-      R.return (Error (local Code.Unavailable "channel shut down"))
+  (* httpc asks for the body's next piece: the one before is written. *)
+  let next_piece a () =
+    if not a.pulled then (
+      a.pulled <- true;
+      Backoff.succeeded a.a_ch.backoff;
+      a.a_ch.last_error <- None;
+      Waiters.wake a.opened);
+    (match a.in_flight with
+    | Some k ->
+        a.in_flight <- None;
+        k true
+    | None -> ());
+    if a.released then return None
     else
-      match ch.state with
-      | Ready e when Connection.is_going_away e.c || Connection.is_closed e.c ->
-          ch.state <- Idle;
-          get_connection ?on_cancel ~wait_for_ready ~deadline ch
-      | Ready e -> (
-          match Connection.max_concurrent e.c with
-          | Some m when Connection.active e.c >= m ->
-              let* r = wait_change ?on_cancel ch deadline in
-              again r
-          | _ -> return (Ok e))
-      | Idle ->
-          connect ch;
-          get_connection ?on_cancel ~wait_for_ready ~deadline ch
-      | Connecting ->
-          let* r = wait_change ?on_cancel ch deadline in
-          again r
-      | Failed { until; error } ->
-          if R.now () >= until then (
-            ch.state <- Idle;
-            get_connection ?on_cancel ~wait_for_ready ~deadline ch)
-          else if wait_for_ready then
-            let* r =
-              wait ?on_cancel (fun k ->
-                  let t1 =
-                    R.timer ch.scope (until -. R.now ()) (fun () -> k `Changed)
-                  in
-                  let t2 =
-                    match deadline with
-                    | Some d ->
-                        R.timer ch.scope
-                          (Float.max 0. (d -. R.now ()))
-                          (fun () -> k `Deadline)
-                    | None -> ignore
-                  in
-                  fun () ->
-                    t1 ();
-                    t2 ())
-            in
-            again r
-          else
-            return
-              (Error
-                 (local Code.Unavailable
-                    (Printf.sprintf
-                       "connection failed: %s (next attempt in %.1f s)" error
-                       (until -. R.now ()))))
+      match Queue.take_opt a.out with
+      | Some (m, k) ->
+          a.in_flight <- Some k;
+          return (Some m)
+      | None when a.out_closed -> return None
+      | None ->
+          R.wait (fun k ->
+              a.pull <- Some k;
+              fun () -> a.pull <- None)
+
+  let give a =
+    match a.pull with
+    | None -> ()
+    | Some k -> (
+        match Queue.take_opt a.out with
+        | Some (m, k') ->
+            a.pull <- None;
+            a.in_flight <- Some k';
+            k (Some m)
+        | None when a.out_closed ->
+            a.pull <- None;
+            k None
+        | None -> ())
+
+  let end_status a =
+    if Frame.pending a.decoder > 0 then
+      Status.make ~origin:Response ~message:"truncated message" Code.Internal
+    else
+      match a.trailers with
+      | Some tr -> (
+          match Status.of_headers tr with
+          | Some s -> s
+          | None ->
+              Status.make ~origin:Response
+                ~message:"trailers without grpc-status" Code.Internal)
+      | None ->
+          Status.make ~origin:Response ~message:"stream ended without a status"
+            Code.Internal
+
+  (* Ends an attempt here: its status, its queue dropped, its stream reset
+     (the request's wait undone before the response, the body aborted
+     after). *)
+  let cancel_attempt a status =
+    if not (a.final <> None && a.body_done) then (
+      finish a ~drop:true status;
+      a.body_done <- true;
+      match a.body with
+      | Some b -> H.Body.abort b
+      | None ->
+          a.cancelled_early <- true;
+          a.cancel_request ())
+
+  let rec schedule_read a =
+    match a.body with
+    | Some body
+      when (not a.reading) && (not a.body_done) && a.queued_bytes < a.max_queued
+      ->
+        a.reading <- true;
+        R.spawn a.a_ch.scope (fun () ->
+            R.catch
+              (fun () ->
+                let* r = H.Body.next_slice body in
+                a.reading <- false;
+                (if not a.body_done then
+                   match r with
+                   | Ok (Some { buf; off; len }) -> (
+                       match Frame.feed a.decoder buf ~off ~len with
+                       | Ok msgs ->
+                           List.iter
+                             (fun m ->
+                               a.received <- a.received + 1;
+                               Queue.push m a.queue;
+                               a.queued_bytes <-
+                                 a.queued_bytes + String.length m)
+                             msgs;
+                           if msgs <> [] then Waiters.wake a.readers;
+                           schedule_read a
+                       | Error e ->
+                           let code : Code.t =
+                             match e with
+                             | Too_large _ -> Resource_exhausted
+                             | Compressed -> Internal
+                           in
+                           cancel_attempt a
+                             (local code (Frame.error_to_string e)))
+                   | Ok None ->
+                       a.body_done <- true;
+                       let tr = H.Body.trailers body in
+                       if tr <> [] then a.trailers <- Some tr;
+                       finish a (end_status a)
+                   | Error e ->
+                       a.body_done <- true;
+                       a.unsent <- Httpc.Client.is_retryable_unsent e;
+                       finish a (status_of_error e));
+                return ())
+              (fun exn ->
+                a.reading <- false;
+                cancel_attempt a
+                  (local Code.Internal ("reading: " ^ Printexc.to_string exn));
+                return ()))
+    | _ -> ()
+
+  let on_response a (resp : H.response) =
+    a.headers <- Some (resp.status, resp.headers);
+    Waiters.wake a.headers_waiters;
+    if a.final <> None then H.Body.abort resp.body
+    else
+      match
+        Status.of_response ~http_status:resp.status ~end_stream:false
+          resp.headers
+      with
+      | Some s ->
+          (* A response that ends at once (its status in its headers), or
+             that is not gRPC's: what remains of its body is read and
+             dropped. *)
+          a.body_done <- true;
+          finish a s;
+          R.spawn a.a_ch.scope (fun () ->
+              R.catch
+                (fun () ->
+                  let* _ = H.Body.to_string_prefix ~max:4096 resp.body in
+                  return ())
+                (fun _ -> return ()))
+      | None ->
+          a.body <- Some resp.body;
+          schedule_read a
+
+  let request_failed a (e : Httpc.Client.error) =
+    let ch = a.a_ch in
+    (match e.reason with
+    | `Connect m -> connect_failed ch ~connection:(opened ch) m
+    | _ -> ());
+    a.body_done <- true;
+    a.unsent <- Httpc.Client.is_retryable_unsent e;
+    finish a (status_of_error e)
+
+  (* Starts an attempt: the request goes to httpc, which opens a connection
+     if needed; the attempt's stream is open once httpc asks for its
+     body. *)
+  let start_attempt ch ~headers ~path ~replay ~closed ~max_receive ~max_queued =
+    let a =
+      {
+        a_ch = ch;
+        out = Queue.create ();
+        out_closed = closed;
+        in_flight = None;
+        pull = None;
+        pulled = false;
+        unsent = false;
+        released = false;
+        headers = None;
+        body = None;
+        trailers = None;
+        decoder = Frame.decoder ~max_size:max_receive;
+        queue = Queue.create ();
+        queued_bytes = 0;
+        max_queued;
+        reading = false;
+        body_done = false;
+        final = None;
+        received = 0;
+        readers = Waiters.create ();
+        opened = Waiters.create ();
+        headers_waiters = Waiters.create ();
+        cancel_request = ignore;
+        cancelled_early = false;
+      }
+    in
+    List.iter (fun m -> Queue.push (Frame.encode m, ignore) a.out) replay;
+    ch.attempts <- a :: ch.attempts;
+    let body = H.stream ~release:(fun () -> release a) (next_piece a) in
+    R.spawn ch.scope (fun () ->
+        if a.cancelled_early then (
+          release a;
+          return ())
+        else
+          R.catch
+            (fun () ->
+              let* r =
+                N.cancellable ch.scope
+                  (fun cancel -> a.cancel_request <- cancel)
+                  (fun () ->
+                    H.send ch.client ~response_timeout:infinity
+                      ~read_timeout:infinity ~headers ~body `POST
+                      (ch.base ^ path))
+              in
+              (match r with
+              | Ok resp -> on_response a resp
+              | Error e -> request_failed a e);
+              return ())
+            (fun exn ->
+              (* Cancelled by [cancel_attempt], whose status stands. *)
+              release a;
+              if a.final = None then
+                finish a
+                  (local Code.Internal ("request: " ^ Printexc.to_string exn));
+              return ()));
+    a
 
   module Channel = struct
     type t = channel
 
     let create ?(config = default_config) ?(port = 443) ?transport ?credentials
-        ?(on_event = ignore) scope host =
+        ?(allow_http = false) ?(on_event = ignore) scope host =
       let transport =
         match transport with
         | Some t -> t
@@ -594,60 +771,108 @@ module Make (R : RUNNER) = struct
             | Ok t -> Tls t
             | Error m -> invalid_arg ("Gcloud_grpc: " ^ m))
       in
-      {
-        host;
-        port;
-        transport;
-        config;
-        scope;
-        credentials;
-        state = Idle;
-        backoff = Backoff.create config.backoff;
-        rng = Random.State.make_self_init ();
-        shut = false;
-        conns = [];
-        change = Waiters.create ();
-        opened = 0;
-        last_error = None;
-        on_event;
-      }
+      check_plain_credentials transport ~host
+        ~credentials:(Option.is_some credentials)
+        ~allow_http;
+      let tls, scheme, default_port =
+        match transport with
+        | Plain -> (Httpc.Client.No_tls, "http", 80)
+        | Tls t ->
+            (Httpc.Client.Ocaml_tls (Tls_config.authenticator t), "https", 443)
+      in
+      let base =
+        Printf.sprintf "%s://%s%s" scheme
+          (if String.contains host ':' then "[" ^ host ^ "]" else host)
+          (if port = default_port then "" else ":" ^ string_of_int port)
+      in
+      let self = ref None in
+      let on_http e = Option.iter (fun ch -> on_http_event ch e) !self in
+      let ch =
+        {
+          host;
+          config;
+          scope;
+          credentials;
+          client =
+            N.create scope ~tls ~on_event:on_http (http_config config transport);
+          base;
+          backoff = Backoff.create config.backoff;
+          rng = Random.State.make_self_init ();
+          failed = None;
+          shut = false;
+          attempts = [];
+          change = Waiters.create ();
+          last_error = None;
+          on_event;
+          failures_seen = 0;
+          connected = Hashtbl.create 4;
+          pings = Hashtbl.create 4;
+          check_pings = 0;
+        }
+      in
+      self := Some ch;
+      ch
 
     let host ch = ch.host
-    let connections_opened ch = ch.opened
+    let connections_opened ch = opened ch
     let last_error ch = ch.last_error
-    let connection ch = match ch.state with Ready e -> Some e.c | _ -> None
-    let connections ch = List.rev_map (fun e -> e.c) ch.conns
+
+    let connections ch =
+      List.map
+        (fun (i : Httpc.Client.connection_info) ->
+          {
+            number = i.connection;
+            calls = i.requests;
+            age = i.age;
+            leaving = i.leaving;
+          })
+        (H.connection_list ch.client)
+
+    let stats ch =
+      let s = H.stats ch.client in
+      {
+        opened = s.opened;
+        connect_failures = s.connect_failures;
+        failures = s.failures;
+        goaways = s.goaways;
+        requests = s.requests;
+        busy_pings = s.busy_pings;
+        idle_pings = s.idle_pings;
+        unanswered_pings = s.unanswered_pings;
+        check_pings = ch.check_pings;
+      }
+
+    let wait_change ch deadline =
+      wait (fun k ->
+          let id = Waiters.add ch.change (fun () -> k `Changed) in
+          let t =
+            match deadline with
+            | Some d ->
+                R.timer ch.scope
+                  (Float.max 0. (d -. R.now ()))
+                  (fun () -> k `Deadline)
+            | None -> ignore
+          in
+          fun () ->
+            Waiters.remove ch.change id;
+            t ())
 
     let shutdown ?(grace = 5.) ch =
       ch.shut <- true;
       changed ch;
-      List.iter (fun e -> Connection.drain e.c) ch.conns;
       let deadline = R.now () +. grace in
       let rec drained () =
-        if List.for_all (fun e -> Connection.active e.c = 0) ch.conns then
-          return ()
+        if ch.attempts = [] then return ()
         else
           let* r = wait_change ch (Some deadline) in
           match r with `Changed -> drained () | `Deadline -> return ()
       in
       let* () = drained () in
-      List.iter (fun e -> Connection.shutdown e.c) ch.conns;
-      let deadline = R.now () +. 2. in
-      let rec closed () =
-        if ch.conns = [] then return ()
-        else
-          let* r = wait_change ch (Some deadline) in
-          match r with
-          | `Changed -> closed ()
-          | `Deadline ->
-              List.iter
-                (fun e ->
-                  Connection.abort e.c "channel shut down";
-                  close_sock e)
-                ch.conns;
-              return ()
-      in
-      closed ()
+      List.iter
+        (fun a -> cancel_attempt a (local Code.Unavailable "channel shut down"))
+        ch.attempts;
+      H.close ch.client;
+      return ()
   end
 
   (* {1 Calls} *)
@@ -662,10 +887,8 @@ module Make (R : RUNNER) = struct
       max_receive : int option;
       max_queued : int option;
       wait_for_ready : bool;
-      mutable cur : Connection.call option;
+      mutable cur : attempt option;
       mutable replay : (string list * int) option;
-          (* messages sent (newest first) and their bytes, while the call may
-             be sent again: until a response arrives, within replay_limit *)
       mutable retries : int;
       mutable closed_send : bool;
       mutable cancelled : Status.t option;
@@ -675,15 +898,23 @@ module Make (R : RUNNER) = struct
       mutable ended : bool;
     }
 
-    let current c =
+    let stats c =
+      match c.cur with
+      | Some a ->
+          {
+            received = a.received;
+            queued_bytes = a.queued_bytes;
+            reading = (not a.body_done) && a.queued_bytes < a.max_queued;
+          }
+      | None -> { received = 0; queued_bytes = 0; reading = false }
+
+    let attempt c =
       match c.cur with
       | Some x -> x
       | None -> invalid_arg "Gcloud_grpc: call not started"
 
     let retries c = c.retries
-
-    let final c =
-      match c.cur with Some x -> Connection.final x | None -> c.cancelled
+    let final c = match c.cur with Some a -> a.final | None -> c.cancelled
 
     let end_call c =
       if not c.ended then (
@@ -693,7 +924,7 @@ module Make (R : RUNNER) = struct
     let cancel_with c status =
       if c.cancelled = None then (
         c.cancelled <- Some status;
-        match c.cur with Some x -> Connection.cancel ~status x | None -> ());
+        match c.cur with Some a -> cancel_attempt a status | None -> ());
       end_call c
 
     let cancel c =
@@ -702,57 +933,128 @@ module Make (R : RUNNER) = struct
     let credentials c ?rejected () =
       match c.ch.credentials with None -> return [] | Some f -> f ?rejected ()
 
-    (* Opens the call's stream on a connection, and sends what was sent
-       before. *)
-    let open_stream ?rejected c =
-      let on_cancel () = cancel c in
+    let headers c creds =
+      let timeout =
+        Option.map (fun d -> Float.max 0. (d -. R.now ())) c.deadline
+      in
+      [ ("host", c.ch.host) ]
+      @ (match timeout with
+        | Some s -> [ ("grpc-timeout", Timeout.to_header s) ]
+        | None -> [])
+      @ [
+          ("content-type", "application/grpc");
+          ("te", "trailers");
+          ("user-agent", c.ch.config.user_agent);
+        ]
+      @ Metadata.to_headers c.metadata
+      @ c.extra
+      @ List.map (fun (n, v) -> (String.lowercase_ascii n, v)) creds
+
+    (* Waits until the channel may start an attempt: not shut, not
+       waiting after a failed connection (unless the call waits for
+       ready, within its deadline). *)
+    let rec admitted c =
+      let ch = c.ch in
+      if ch.shut then
+        return (Error (local Code.Unavailable "channel shut down"))
+      else
+        match ch.failed with
+        | Some (until, _) when R.now () >= until ->
+            ch.failed <- None;
+            admitted c
+        | Some (until, error) when c.wait_for_ready ->
+            let* r =
+              wait
+                ~on_cancel:(fun () -> cancel c)
+                (fun k ->
+                  let t1 =
+                    R.timer ch.scope (until -. R.now ()) (fun () -> k `Changed)
+                  in
+                  let t2 =
+                    match c.deadline with
+                    | Some d ->
+                        R.timer ch.scope
+                          (Float.max 0. (d -. R.now ()))
+                          (fun () -> k `Deadline)
+                    | None -> ignore
+                  in
+                  fun () ->
+                    t1 ();
+                    t2 ())
+            in
+            begin match r with
+            | `Changed -> admitted c
+            | `Deadline ->
+                return
+                  (Error
+                     (local Code.Deadline_exceeded
+                        ("deadline exceeded waiting for a connection: " ^ error)))
+            end
+        | Some (until, error) ->
+            return
+              (Error
+                 (local Code.Unavailable
+                    (Printf.sprintf "%s (next attempt in %.1f s)" error
+                       (until -. R.now ()))))
+        | None -> return (Ok ())
+
+    (* Opens the call's stream: an attempt, with what was sent before;
+       returns once httpc has opened its stream, or it has ended. *)
+    let rec open_stream ?rejected c =
       let* creds = credentials c ?rejected () in
       c.creds <- creds;
-      let* conn =
-        get_connection ~on_cancel ~wait_for_ready:c.wait_for_ready
-          ~deadline:c.deadline c.ch
-      in
-      match (c.cancelled, conn) with
-      | Some _, Ok _ -> return ()
-      | Some _, Error _ -> return ()
+      let* ok = admitted c in
+      match (c.cancelled, ok) with
+      | Some _, _ -> return ()
       | None, Error s ->
           cancel_with c s;
           return ()
-      | None, Ok e ->
-          let timeout =
-            Option.map (fun d -> Float.max 0. (d -. R.now ())) c.deadline
+      | None, Ok () -> (
+          let a =
+            start_attempt c.ch ~headers:(headers c creds) ~path:c.path
+              ~replay:
+                (match c.replay with
+                | Some (msgs, _) -> List.rev msgs
+                | None -> [])
+              ~closed:c.closed_send
+              ~max_receive:
+                (Option.value c.max_receive ~default:c.ch.config.max_receive)
+              ~max_queued:
+                (max 1
+                   (Option.value c.max_queued ~default:c.ch.config.max_queued))
           in
-          let x =
-            Connection.start e.c ?timeout ~metadata:c.metadata ~extra:c.extra
-              ~sensitive:creds ?max_receive:c.max_receive
-              ?max_queued:c.max_queued c.path
+          c.cur <- Some a;
+          let* () =
+            if a.pulled || a.final <> None then return ()
+            else
+              wait
+                ~on_cancel:(fun () -> cancel c)
+                (fun k ->
+                  let id = Waiters.add a.opened k in
+                  fun () -> Waiters.remove a.opened id)
           in
-          c.cur <- Some x;
-          (match c.replay with
-          | Some (msgs, _) ->
-              List.iter
-                (fun m -> ignore (Connection.send x m ignore))
-                (List.rev msgs)
-          | None -> ());
-          if c.closed_send then Connection.close_send x;
-          return ()
+          match a.final with
+          | Some s
+            when a.unsent && c.cancelled = None && c.wait_for_ready
+                 && s.code = Code.Unavailable && c.ch.failed <> None ->
+              (* The connection failed before the call was sent: a call
+                 that waits for ready tries again after the backoff. *)
+              open_stream c
+          | _ -> return ())
 
-    (* The call's status if it ended in a way that allows sending it again:
-       refused by the server (not processed), or refused credentials. *)
     let retry_kind c =
       match (c.cancelled, c.replay, c.cur) with
-      | None, Some _, Some x -> (
-          match Connection.final x with
+      | None, Some _, Some a -> (
+          match a.final with
           | Some s
             when s.refused
                  && c.retries < c.ch.config.transparent_retries
-                 && Connection.response_headers x = None ->
+                 && a.headers = None ->
               Some `Refused
           | Some s
             when s.code = Code.Unauthenticated
                  && s.origin = Status.Server && (not c.auth_retried)
-                 && c.ch.credentials <> None
-                 && Connection.received x = 0
+                 && c.ch.credentials <> None && a.received = 0
                  && Option.is_some c.replay ->
               Some `Unauthenticated
           | _ -> None)
@@ -807,48 +1109,74 @@ module Make (R : RUNNER) = struct
             R.timer ch.scope
               (Float.max 0. (d -. R.now ()))
               (fun () ->
-                cancel_with c (local Code.Deadline_exceeded "deadline exceeded"))
+                (* A call that never had a stream says why: the channel's
+                   last connection error, if any. *)
+                let message =
+                  match (c.cur, ch.last_error) with
+                  | Some a, _ when a.pulled || a.headers <> None ->
+                      "deadline exceeded"
+                  | _, Some e ->
+                      "deadline exceeded waiting for a connection: " ^ e
+                  | _, None -> "deadline exceeded"
+                in
+                cancel_with c (local Code.Deadline_exceeded message))
       | None -> ());
       let* () =
         R.catch
-          (fun () -> open_stream c)
+          (fun () ->
+            let* () = open_stream c in
+            settle c)
           (fun exn ->
             end_call c;
             R.fail exn)
       in
       match c.cur with
-      | Some _ -> return c
-      | None ->
-          (* Cancelled, or no connection: the status is the call's. *)
+      | Some a when a.pulled || a.headers <> None -> return c
+      | Some { final = Some s; _ } when c.cancelled = None ->
+          (* No stream was opened (no connection): the status is the
+             call's. *)
           end_call c;
-          fail_status (Option.get c.cancelled)
+          fail_status s
+      | _ -> (
+          match c.cancelled with
+          | Some s ->
+              end_call c;
+              fail_status s
+          | None -> return c)
 
     let rec next ?timeout c =
       let* () = settle c in
-      let x = current c in
-      match Connection.next x with
-      | `Message m ->
-          c.replay <- None;
-          return (`Message m)
-      | `End s ->
-          end_call c;
-          return (`End s)
-      | `Wait -> (
-          let* r =
-            wait
-              ~on_cancel:(fun () -> cancel c)
-              (fun k ->
-                let id = Connection.on_readable x (fun () -> k `Ready) in
-                let t =
-                  match timeout with
-                  | Some d -> R.timer c.ch.scope d (fun () -> k `Timeout)
-                  | None -> ignore
-                in
-                fun () ->
-                  Connection.remove_readable x id;
-                  t ())
-          in
-          match r with `Ready -> next ?timeout c | `Timeout -> return `Timeout)
+      let a = attempt c in
+      if not (Queue.is_empty a.queue) then (
+        let m = Queue.pop a.queue in
+        a.queued_bytes <- a.queued_bytes - String.length m;
+        schedule_read a;
+        c.replay <- None;
+        return (`Message m))
+      else
+        match a.final with
+        | Some s when a.body_done ->
+            end_call c;
+            return (`End s)
+        | _ -> (
+            schedule_read a;
+            let* r =
+              wait
+                ~on_cancel:(fun () -> cancel c)
+                (fun k ->
+                  let id = Waiters.add a.readers (fun () -> k `Ready) in
+                  let t =
+                    match timeout with
+                    | Some d -> R.timer c.ch.scope d (fun () -> k `Timeout)
+                    | None -> ignore
+                  in
+                  fun () ->
+                    Waiters.remove a.readers id;
+                    t ())
+            in
+            match r with
+            | `Ready -> next ?timeout c
+            | `Timeout -> return `Timeout)
 
     let recv c =
       let* r = next c in
@@ -860,23 +1188,23 @@ module Make (R : RUNNER) = struct
 
     let rec status c =
       let* () = settle c in
-      let x = current c in
-      match Connection.final x with
+      let a = attempt c in
+      match a.final with
       | Some s when retry_kind c = None -> return s
       | _ ->
           let* () =
             wait
               ~on_cancel:(fun () -> cancel c)
               (fun k ->
-                let id = Connection.on_readable x (fun () -> k ()) in
-                fun () -> Connection.remove_readable x id)
+                let id = Waiters.add a.readers (fun () -> k ()) in
+                fun () -> Waiters.remove a.readers id)
           in
           status c
 
     let rec response_metadata c =
       let* () = settle c in
-      let x = current c in
-      match (Connection.response_headers x, Connection.final x) with
+      let a = attempt c in
+      match (a.headers, a.final) with
       | Some (_, h), _ -> return (Metadata.of_headers h)
       | None, Some _ when retry_kind c = None -> return Metadata.empty
       | _ ->
@@ -884,17 +1212,17 @@ module Make (R : RUNNER) = struct
             wait
               ~on_cancel:(fun () -> cancel c)
               (fun k ->
-                let id = Connection.on_headers x (fun () -> k ()) in
-                let id2 = Connection.on_readable x (fun () -> k ()) in
+                let id = Waiters.add a.headers_waiters (fun () -> k ()) in
+                let id2 = Waiters.add a.readers (fun () -> k ()) in
                 fun () ->
-                  Connection.remove_headers x id;
-                  Connection.remove_readable x id2)
+                  Waiters.remove a.headers_waiters id;
+                  Waiters.remove a.readers id2)
           in
           response_metadata c
 
     let trailing_metadata c =
       match c.cur with
-      | Some x -> Option.map Metadata.of_headers (Connection.trailers x)
+      | Some a -> Option.map Metadata.of_headers a.trailers
       | None -> None
 
     let remember c msg =
@@ -906,37 +1234,47 @@ module Make (R : RUNNER) = struct
       | None -> ()
 
     let ended_error c =
-      match Connection.final (current c) with
+      match (attempt c).final with
       | Some s when not (Status.is_ok s) -> fail_status s
       | _ -> return ()
 
     let send c msg =
       if c.closed_send then invalid_arg "Gcloud_grpc: send after close_send";
       let* () = settle c in
-      let x = current c in
+      let a = attempt c in
       remember c msg;
-      let result = ref `Closed in
-      let* written =
-        wait
-          ~on_cancel:(fun () -> cancel c)
-          (fun k ->
-            result := Connection.send x msg k;
-            if !result <> `Queued then k false;
-            ignore)
-      in
-      if written then return ()
+      let max_send = c.ch.config.max_send in
+      if String.length msg > max_send then (
+        cancel_with c
+          (local Code.Resource_exhausted
+             (Printf.sprintf
+                "a message of %d bytes to send, over the limit of %d"
+                (String.length msg) max_send));
+        ended_error c)
       else
-        (* The stream closed before the message was written: if the call
-           is sent again, the message is too. *)
-        let* () = settle c in
-        ended_error c
+        let* written =
+          wait
+            ~on_cancel:(fun () -> cancel c)
+            (fun k ->
+              if a.released || a.final <> None || a.out_closed then k false
+              else (
+                Queue.push (Frame.encode msg, k) a.out;
+                give a);
+              ignore)
+        in
+        if written then return ()
+        else
+          let* () = settle c in
+          ended_error c
 
     let close_send c =
       if c.closed_send then return ()
       else (
         c.closed_send <- true;
         let* () = settle c in
-        Connection.close_send (current c);
+        let a = attempt c in
+        a.out_closed <- true;
+        give a;
         return ())
   end
 
@@ -985,7 +1323,6 @@ module Make (R : RUNNER) = struct
           return (Some v)
       | None -> return None
 
-    (* One response, then the status. *)
     let finish s =
       let* () = close_send s in
       let* r = recv s in

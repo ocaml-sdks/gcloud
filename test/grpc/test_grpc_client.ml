@@ -1,13 +1,16 @@
 (* Gcloud_grpc.Client over a deterministic runner (Vrun: virtual clock,
-   sockets in memory) against the fake server: calls of each kind,
-   statuses and details, metadata, deadlines, cancellation, GOAWAY and
-   REFUSED_STREAM retried, reconnection with backoff, keepalive,
+   sockets in memory, httpc over them) against the fake server: calls of
+   each kind, statuses and details, metadata, deadlines, cancellation,
+   GOAWAY and REFUSED_STREAM retried, reconnection with backoff, keepalive,
    back-pressure, flow control of sends, MAX_CONCURRENT_STREAMS,
-   credentials, shutdown, TLS, the channel's events. *)
+   credentials and the rule on credentials in clear, shutdown, TLS, the
+   channel's events; then what comes from httpc: PINGs after cancels, data
+   before a reset, dead connections, whether a call was sent, the stream
+   window, TLS that cannot start. GRPC_ONLY=name runs one test. *)
 
 open Gcloud_grpc
 module Fake = Gcloud_grpc_fake
-module C = Client.Make (Vrun)
+module C = Client.Make (Vrun) (Vrun.Http)
 
 let checks = ref 0
 
@@ -39,7 +42,7 @@ let setup ?(make = fun handler -> Fake.create handler) handler =
 let channel ?(config = config) ?credentials ?transport () =
   C.Channel.create ~config ~port:443
     ~transport:(Option.value transport ~default:Client.Plain)
-    ?credentials () "test.example.com"
+    ?credentials ~allow_http:true () "test.example.com"
 
 let echo_m kind name =
   Method.make ~service:"test.Echo" ~name ~kind ~encode:Fun.id ~decode:Result.ok
@@ -81,6 +84,12 @@ let contains s sub =
 
 let only_server () =
   match !servers with [ s ] -> s | _ -> failwith "one server expected"
+
+(* The channel's connections: number, calls, leaving. *)
+let conns ch =
+  List.map
+    (fun (i : Client.connection_info) -> (i.number, i.calls, i.leaving))
+    (C.Channel.connections ch)
 
 (* {1 Calls} *)
 
@@ -234,7 +243,9 @@ let test_deadline_cancel () =
   Vrun.settle ();
   check "RST CANCEL again" (List.mem (3, 8) (Fake.resets (only_server ())));
   check "nothing active"
-    (Connection.active (Option.get (C.Channel.connection ch)) = 0)
+    (List.for_all
+       (fun (i : Client.connection_info) -> i.calls = 0)
+       (C.Channel.connections ch))
 
 (* {1 Refused calls, reconnection} *)
 
@@ -384,21 +395,16 @@ let test_back_pressure () =
         Fake.Stream.send s (String.make size (Char.chr (i land 0xff)))
       done;
       Fake.Stream.finish s Code.Ok);
-  let cfg =
-    {
-      config with
-      connection = { config.connection with window = 65535; max_queued };
-    }
-  in
+  let cfg = { config with window = 65535; max_queued } in
   let ch = channel ~config:cfg () in
   let c = run (C.Call.start ch "/test.Echo/Flood") in
   run (C.Call.close_send c);
   Vrun.settle ~until:10. ();
-  let x = C.Call.current c in
+  let x = C.Call.stats c in
   let s = List.hd (Fake.streams (only_server ())) in
-  check "queue bounded" (Connection.queued_bytes x <= max_queued + 16384 + 5);
-  check "queue used" (Connection.queued_bytes x >= max_queued);
-  check "not reading" (not (Connection.is_reading x));
+  check "queue bounded" (x.queued_bytes <= max_queued + 16384 + 5);
+  check "queue used" (x.queued_bytes >= max_queued);
+  check "not reading" (not x.reading);
   check "server held back"
     (Fake.Stream.written s <= max_queued + 16384 + 65535 + size + 5);
   check "server has more" (Fake.Stream.unsent s > count / 2 * size);
@@ -427,9 +433,7 @@ let test_stalled_call () =
      The stalled call's server is still held back. *)
   setup flood_or_echo;
   let size = 16384 and max_queued = 16384 and window = 65535 in
-  let cfg =
-    { config with connection = { config.connection with window; max_queued } }
-  in
+  let cfg = { config with window; max_queued } in
   let ch = channel ~config:cfg () in
   let a = run (C.Call.start ch "/test.Echo/Flood") in
   run (C.Call.close_send a);
@@ -440,8 +444,8 @@ let test_stalled_call () =
   check "b goes on" (run (C.Call.next ~timeout:5. b) = `Message "small");
   check "b ends" (match run (C.Call.next b) with `End _ -> true | _ -> false);
   let s = List.hd (Fake.streams (only_server ())) in
-  let x = C.Call.current a in
-  check "a's queue bounded" (Connection.queued_bytes x <= max_queued + 16384 + 5);
+  let x = C.Call.stats a in
+  check "a's queue bounded" (x.queued_bytes <= max_queued + 16384 + 5);
   check "a's server held back"
     (Fake.Stream.written s <= max_queued + 16384 + window + size + 5);
   check "a's server has more" (Fake.Stream.unsent s > 0);
@@ -451,46 +455,13 @@ let test_stalled_call () =
   check "a drained" (Fake.Stream.unsent s = 0);
   check "one connection" (C.Channel.connections_opened ch = 1)
 
-let test_starvation () =
-  (* A connection window as large as each call's: a call whose messages
-     are not taken holds it, and another call of the connection waits. *)
-  setup flood_or_echo;
-  let cfg =
-    {
-      config with
-      connection =
-        {
-          config.connection with
-          window = 65535;
-          connection_window = 65535;
-          max_queued = 16384;
-        };
-    }
-  in
-  let ch = channel ~config:cfg () in
-  let a = run (C.Call.start ch "/test.Echo/Flood") in
-  run (C.Call.close_send a);
-  Vrun.settle ~until:1. ();
-  let b = run (C.Call.start ch "/test.Echo/Unary") in
-  run (C.Call.send b "small");
-  run (C.Call.close_send b);
-  check "b starved" (run (C.Call.next ~timeout:5. b) = `Timeout);
-  (* Taking a's messages frees the connection's window. *)
-  for _ = 1 to 64 do
-    ignore (run (C.Call.next a))
-  done;
-  check "b goes on" (run (C.Call.next ~timeout:5. b) = `Message "small");
-  C.Call.cancel a
-
 let test_blocked_send () =
   (* The server does not read the call's messages: h2 gives the client no
      flow-control credit, and a send waits once the stream's window (65535
      bytes, the server's connection window too) is used. *)
   let size = 16 * 1024 in
   setup Fake.Stream.pause_reading;
-  let cfg =
-    { config with connection = { config.connection with window = 65535 } }
-  in
+  let cfg = { config with window = 65535 } in
   let ch = channel ~config:cfg () in
   let c = run (C.Call.start ch "/test.Echo/Upload") in
   let server = only_server () in
@@ -613,6 +584,39 @@ let test_limits () =
   check "no response message"
     (fails_with Code.Unimplemented (C.unary ch unary_m "x"))
 
+(* Credentials in clear go to this machine only, unless allowed. *)
+let test_plain_credentials () =
+  setup Fake.echo;
+  let creds ?rejected:_ () = Vrun.return [ ("authorization", "Bearer t") ] in
+  let create ?allow_http host =
+    C.Channel.create ~config ~transport:Client.Plain ~credentials:creds
+      ?allow_http () host
+  in
+  let refused ?allow_http host =
+    match create ?allow_http host with
+    | _ -> false
+    | exception Invalid_argument m -> contains m "~allow_http:true"
+  in
+  check "plain: another host" (refused "test.example.com");
+  check "plain: allowed" (not (refused ~allow_http:true "test.example.com"));
+  List.iter
+    (fun h -> check ("plain: " ^ h) (not (refused h)))
+    [ "localhost"; "127.0.0.1"; "::1"; "emulator.localhost" ];
+  let ch = create "localhost" in
+  check "plain: call" (run (C.unary ch unary_m "x") = "x");
+  check "plain: credentials sent"
+    (Fake.Stream.header
+       (List.hd (Fake.streams (only_server ())))
+       "authorization"
+    = Some "Bearer t");
+  (* Without credentials, or over TLS: no rule. *)
+  check "plain: no credentials"
+    (match
+       C.Channel.create ~config ~transport:Client.Plain () "test.example.com"
+     with
+    | _ -> true
+    | exception Invalid_argument _ -> false)
+
 (* {1 TLS} *)
 
 let test_tls () =
@@ -728,15 +732,15 @@ let test_events () =
   run (C.Stream.send c "still");
   check "events: call goes on" (run (C.Stream.recv c) = Some "still");
   check "events: new call" (run (C.unary ch unary_m "y") = "y");
-  check "events: two connections"
-    (List.map Connection.active (C.Channel.connections ch) = [ 1; 0 ]);
+  check "events: two connections, one leaving with the call"
+    (conns ch = [ (3, 1, true); (4, 0, false) ]);
   check "events: connected again" (take () = [ Connected { connection = 4 } ]);
   (* The call ends: the connection that went away closes. *)
   run (C.Stream.close_send c);
   check "events: end" (run (C.Stream.recv c) = None);
   Vrun.settle ();
   check "events: closed" (take () = [ Closed { connection = 3; error = None } ]);
-  check "events: one connection" (List.length (C.Channel.connections ch) = 1);
+  check "events: one connection" (conns ch = [ (4, 0, false) ]);
   (* PINGs unanswered: the connection is closed with the reason. *)
   let c = run (C.bidi_streaming ch bidi_m) in
   List.iter (fun (s : Vrun.socket) -> s.stalled <- true) !Vrun.sockets;
@@ -749,17 +753,608 @@ let test_events () =
     | [
      Ping_sent { connection = 4 }; Closed { connection = 4; error = Some e };
     ] ->
-        contains e "keepalive"
+        contains e "PING"
     | _ -> false);
   check "events: none left" (C.Channel.connections ch = [])
+
+(* Each call's window with the default configuration: 4 MiB. *)
+let default_window = 4 * 1024 * 1024
+
+let frames typ s =
+  List.filter (fun (f : Fake.frame) -> f.typ = typ) (Fake.frames s)
+
+(* {1 httpc's own}
+
+   test_back_pressure, with a flood larger than the default window. *)
+let test_back_pressure_default () =
+  let size = 16 * 1024 and count = 400 in
+  let max_queued = 64 * 1024 in
+  setup (fun s ->
+      for i = 1 to count do
+        Fake.Stream.send s (String.make size (Char.chr (i land 0xff)))
+      done;
+      Fake.Stream.finish s Code.Ok);
+  let cfg = { config with max_queued } in
+  let ch = channel ~config:cfg () in
+  let c = run (C.Call.start ch "/test.Echo/Flood") in
+  run (C.Call.close_send c);
+  Vrun.settle ~until:10. ();
+  let s = List.hd (Fake.streams (only_server ())) in
+  check "server held back"
+    (Fake.Stream.written s <= max_queued + 16384 + default_window + size + 5);
+  check "server has more" (Fake.Stream.unsent s > 0);
+  let rec take n =
+    match run (C.Call.recv c) with
+    | Some m ->
+        check "size" (String.length m = size);
+        take (n + 1)
+    | None -> n
+  in
+  check "all" (take 0 = count);
+  check "drained" (Fake.Stream.unsent s = 0)
+
+(* test_stalled_call, with a flood larger than the default window. *)
+let test_stalled_call_default () =
+  let size = 16384 and n = 400 in
+  setup (fun s ->
+      if Fake.Stream.path s = "/test.Echo/Flood" then
+        for _ = 1 to n do
+          Fake.Stream.send s (String.make size 'a')
+        done
+      else Fake.echo s);
+  let max_queued = 16384 in
+  let cfg = { config with max_queued } in
+  let ch = channel ~config:cfg () in
+  let a = run (C.Call.start ch "/test.Echo/Flood") in
+  run (C.Call.close_send a);
+  Vrun.settle ~until:1. ();
+  let b = run (C.Call.start ch "/test.Echo/Unary") in
+  run (C.Call.send b "small");
+  run (C.Call.close_send b);
+  check "b goes on" (run (C.Call.next ~timeout:5. b) = `Message "small");
+  check "b ends" (match run (C.Call.next b) with `End _ -> true | _ -> false);
+  let s = List.hd (Fake.streams (only_server ())) in
+  check "a's server held back"
+    (Fake.Stream.written s <= max_queued + 16384 + default_window + size + 5);
+  check "a's server has more" (Fake.Stream.unsent s > 0);
+  for _ = 1 to n do
+    ignore (run (C.Call.next a))
+  done;
+  check "a drained" (Fake.Stream.unsent s = 0);
+  check "one connection" (C.Channel.connections_opened ch = 1)
+
+(* A cancel before the response's head resets the stream, and httpc then
+   sends a PING: the connection takes no new call until its answer. A
+   cancel after the head resets the stream without a PING. *)
+let test_cancel_ping () =
+  setup (fun s ->
+      if Fake.Stream.path s = "/test.Echo/Head" then Fake.Stream.send s "head"
+      else ());
+  let ch = channel () in
+  let c = run (C.Call.start ch "/test.Echo/Slow") in
+  Vrun.settle ();
+  C.Call.cancel c;
+  Vrun.settle ();
+  let srv = only_server () in
+  check "RST CANCEL" (Fake.resets srv = [ (1, 8) ]);
+  let pings () =
+    List.length
+      (List.filter (fun (f : Fake.frame) -> f.flags land 1 = 0) (frames 6 srv))
+  in
+  check "a PING after the cancel" (pings () = 1);
+  let c = run (C.Call.start ch "/test.Echo/Head") in
+  check "head" (run (C.Call.next c) = `Message "head");
+  C.Call.cancel c;
+  Vrun.settle ();
+  check "RST CANCEL after the head" (List.mem (3, 8) (Fake.resets srv));
+  check "no PING after the head" (pings () = 1)
+
+(* The PING after a cancel before the head is not a channel event; a
+   keepalive PING is, with its answer. *)
+let test_cancel_ping_events () =
+  setup ignore;
+  let events = ref [] in
+  let cfg =
+    {
+      config with
+      keepalive = Some { interval = 10.; timeout = 5.; without_calls = false };
+    }
+  in
+  let ch =
+    C.Channel.create ~config:cfg ~port:443 ~transport:Client.Plain
+      ~on_event:(fun e -> events := e :: !events)
+      () "test.example.com"
+  in
+  let pings () =
+    List.length
+      (List.filter
+         (fun (f : Fake.frame) -> f.flags land 1 = 0)
+         (frames 6 (only_server ())))
+  in
+  let c = run (C.Call.start ch "/test.Echo/Slow") in
+  Vrun.settle ~until:(Vrun.now () +. 1.) ();
+  C.Call.cancel c;
+  Vrun.settle ~until:(Vrun.now () +. 1.) ();
+  check "cancel: a PING on the wire" (pings () = 1);
+  check "cancel: no PING event"
+    (List.rev !events = [ Client.Connected { connection = 1 } ]);
+  events := [];
+  let c = run (C.Call.start ch "/test.Echo/Slow") in
+  check "keepalive: call open"
+    (run ~limit:100. (C.Call.next ~timeout:25. c) = `Timeout);
+  check "keepalive: PINGs on the wire" (pings () = 3);
+  check "keepalive: PING events"
+    (List.rev !events
+    = [
+        Ping_sent { connection = 1 };
+        Ping_acked { connection = 1; rtt = 0. };
+        Ping_sent { connection = 1 };
+        Ping_acked { connection = 1; rtt = 0. };
+      ])
+
+(* Messages that come before a RST_STREAM, in the same read: they come
+   first, then the call's end. *)
+let test_reset_after_message () =
+  setup (fun s ->
+      Fake.Stream.send s "partial";
+      Fake.Stream.reset s 7);
+  let ch = channel () in
+  let c = run (C.bidi_streaming ch bidi_m) in
+  run (C.Stream.send c "x");
+  check "the message" (run (C.Stream.next c) = `Message "partial");
+  (match run (C.Stream.next c) with
+  | `End st -> check "then the reset" (st.code <> Code.Ok)
+  | _ -> check "then the end" false);
+  check "not sent again" (List.length (Fake.streams (only_server ())) = 1)
+
+(* A call that ends with data unread frees its stream: with one stream
+   allowed by the server, the next call starts. *)
+let flood ?(size = 16384) ?(n = 400) s =
+  for _ = 1 to n do
+    Fake.Stream.send s (String.make size 'f')
+  done
+
+let slot_setup handler =
+  setup
+    ~make:(fun h -> Fake.create ~max_concurrent:1 h)
+    (fun s ->
+      if Fake.Stream.path s = "/test.Echo/Unary" then Fake.echo s else handler s);
+  let cfg = { config with max_queued = 16384 } in
+  channel ~config:cfg ()
+
+let next_call_runs name ch =
+  let p = C.unary ch unary_m "next" in
+  Vrun.settle ~until:(Vrun.now () +. 30.) ();
+  check (name ^ ": next call runs") (Vrun.is_done p && run p = "next")
+
+let test_slot_freed () =
+  (* Cancelled. *)
+  let ch = slot_setup flood in
+  let a = run (C.Call.start ch "/test.Echo/Flood") in
+  run (C.Call.close_send a);
+  Vrun.settle ~until:(Vrun.now () +. 1.) ();
+  check "cancel: data unread"
+    (Fake.Stream.unsent (List.hd (Fake.streams (only_server ()))) > 0);
+  C.Call.cancel a;
+  next_call_runs "cancel" ch;
+  (* Past its deadline. *)
+  let ch = slot_setup flood in
+  let a = run (C.Call.start ~timeout:2. ch "/test.Echo/Flood") in
+  run (C.Call.close_send a);
+  Vrun.settle ~until:(Vrun.now () +. 5.) ();
+  check "deadline: ended"
+    (match C.Call.final a with
+    | Some st -> st.code = Code.Deadline_exceeded
+    | None -> false);
+  next_call_runs "deadline" ch;
+  (* A message above max_receive, more data after it. *)
+  let ch = slot_setup (fun s -> flood ~size:(1024 * 1024) ~n:3 s) in
+  let a = run (C.Call.start ~max_receive:(64 * 1024) ch "/test.Echo/Flood") in
+  run (C.Call.close_send a);
+  (match run (C.Call.next a) with
+  | `End st -> check "max_receive: too large" (st.code = Code.Resource_exhausted)
+  | _ -> check "max_receive: end" false);
+  next_call_runs "max_receive" ch;
+  (* A response that does not decode, more data after it. *)
+  let ch = slot_setup flood in
+  let bad =
+    Method.make ~service:"test.Echo" ~name:"Flood" ~kind:Method.Server_streaming
+      ~encode:Fun.id ~decode:(fun _ -> Error "bad")
+  in
+  let s = run (C.server_streaming ch bad "x") in
+  let r =
+    run
+      (Vrun.catch
+         (fun () -> Vrun.bind (C.Stream.next s) (fun _ -> Vrun.return None))
+         (function
+           | Gcloud_runtime.Error e -> Vrun.return (Status.code_of_error e)
+           | _ -> Vrun.return None))
+  in
+  check "decode error" (r = Some Code.Internal);
+  next_call_runs "decode error" ch;
+  (* The channel shut down with a call holding unread data. *)
+  let ch = slot_setup flood in
+  let a = run (C.Call.start ch "/test.Echo/Flood") in
+  run (C.Call.close_send a);
+  Vrun.settle ~until:(Vrun.now () +. 1.) ();
+  let p = C.Channel.shutdown ~grace:1. ch in
+  Vrun.settle ~until:(Vrun.now () +. 10.) ();
+  check "shutdown: done" (Vrun.is_done p);
+  check "shutdown: call ended"
+    (match C.Call.final a with
+    | Some st -> st.code = Code.Unavailable
+    | None -> false);
+  (* Reset by the server while the call holds unread data: the data come
+     first, then the reset; until they are read, the stream keeps its
+     place, and the next call waits (the fake server refuses a stream
+     after resetting one of its own with max_concurrent 1, so the next
+     call's result is not checked). *)
+  let ch =
+    slot_setup (fun s ->
+        flood ~n:300 s;
+        Fake.Stream.reset s 2)
+  in
+  let a = run (C.Call.start ch "/test.Echo/Flood") in
+  run (C.Call.close_send a);
+  Vrun.settle ~until:(Vrun.now () +. 1.) ();
+  let p = C.unary ch unary_m "next" in
+  Vrun.settle ~until:(Vrun.now () +. 30.) ();
+  let headers_3 () =
+    List.exists
+      (fun (f : Fake.frame) -> f.typ = 1 && f.stream = 3)
+      (Fake.frames (only_server ()))
+  in
+  check "reset: next call waits for the read" (not (headers_3 ()));
+  check "reset: final not known before the read" (C.Call.final a = None);
+  let rec drain n =
+    match run (C.Call.next a) with
+    | `Message _ -> drain (n + 1)
+    | `End st -> (n, st)
+    | `Timeout -> (n, Status.make ~message:"timeout" Code.Unknown)
+  in
+  let n, st = drain 0 in
+  check "reset: data first" (n > 0);
+  check "reset: then the error" (st.code = Code.Internal);
+  Vrun.settle ~until:(Vrun.now () +. 30.) ();
+  check "reset: next call sent after the read" (headers_3 ());
+  ignore p
+
+(* A dead connection, found by the busy PING (keepalive 10 s + 5 s). *)
+let ka_config =
+  {
+    config with
+    keepalive = Some { interval = 10.; timeout = 5.; without_calls = false };
+    max_queued = 16384;
+  }
+
+let test_dead_connection () =
+  (* A stream that waits for messages, as StreamingPull's: found. *)
+  setup ignore;
+  let ch = channel ~config:ka_config () in
+  let c = run (C.Call.start ch "/test.Echo/Pull") in
+  Vrun.settle ~until:(Vrun.now () +. 1.) ();
+  List.iter (fun (s : Vrun.socket) -> s.stalled <- true) !Vrun.sockets;
+  let t = Vrun.now () in
+  (match run ~limit:100. (C.Call.next c) with
+  | `End st ->
+      check "waiting stream: unavailable" (st.code = Code.Unavailable);
+      check "waiting stream: within interval + timeout" (Vrun.now () -. t <= 15.)
+  | _ -> check "waiting stream: found" false);
+  (* A stream whose reader is slow, its queue full, as a ReadRows read
+     slowly: nothing waits for the server, and the connection's death is
+     not noticed until the call reads again. *)
+  setup flood;
+  let ch = channel ~config:ka_config () in
+  let c = run (C.Call.start ch "/test.Echo/Flood") in
+  run (C.Call.close_send c);
+  Vrun.settle ~until:(Vrun.now () +. 2.) ();
+  List.iter (fun (s : Vrun.socket) -> s.stalled <- true) !Vrun.sockets;
+  let t = Vrun.now () in
+  Vrun.settle ~until:(t +. 120.) ();
+  check "slow reader: not noticed without a read" (C.Call.final c = None);
+  let r = Vrun.now () in
+  let rec drain n =
+    match run ~limit:(Vrun.now () +. 200.) (C.Call.next c) with
+    | `Message _ -> drain (n + 1)
+    | `End st -> (n, Some st)
+    | `Timeout -> (n, None)
+  in
+  let n, st = drain 0 in
+  (match st with
+  | Some st ->
+      check "slow reader: unavailable once read" (st.code = Code.Unavailable);
+      check "slow reader: messages first" (n > 0);
+      check "slow reader: within interval + timeout of the read"
+        (Vrun.now () -. r <= 15.)
+  | None -> check "slow reader: found once read" false);
+  (* The same, but a new call on the connection waits for the server. *)
+  setup (fun s ->
+      if Fake.Stream.path s = "/test.Echo/Unary" then Fake.echo s else flood s);
+  let ch = channel ~config:ka_config () in
+  let c = run (C.Call.start ch "/test.Echo/Flood") in
+  run (C.Call.close_send c);
+  Vrun.settle ~until:(Vrun.now () +. 2.) ();
+  List.iter (fun (s : Vrun.socket) -> s.stalled <- true) !Vrun.sockets;
+  let t = Vrun.now () in
+  let p =
+    Vrun.catch
+      (fun () -> Vrun.bind (C.unary ch unary_m "x") (fun _ -> Vrun.return None))
+      (function
+        | Gcloud_runtime.Error e -> Vrun.return (Status.code_of_error e)
+        | _ -> Vrun.return None)
+  in
+  Vrun.settle ~until:(t +. 60.) ();
+  let found = Vrun.is_done p && run p = Some Code.Unavailable in
+  check "slow reader and a new call: the new call fails" found
+
+(* Calls cancelled one after the other before their heads, on a silent
+   server, with a long call open: httpc sends at most three PINGs without
+   a response frame in between, then the connection leaves the pool; the
+   long call carries on there and the next call opens a second one. *)
+let test_cancel_burst () =
+  setup ignore;
+  let events = ref [] in
+  let ch =
+    C.Channel.create ~config ~port:443 ~transport:Client.Plain
+      ~on_event:(fun e -> events := e :: !events)
+      () "test.example.com"
+  in
+  let pings s =
+    List.length
+      (List.filter (fun (f : Fake.frame) -> f.flags land 1 = 0) (frames 6 s))
+  in
+  let long = run (C.Call.start ch "/test.Echo/Long") in
+  for _ = 1 to 5 do
+    let c = run (C.Call.start ch "/test.Echo/Slow") in
+    Vrun.settle ~until:(Vrun.now () +. 2.) ();
+    C.Call.cancel c;
+    Vrun.settle ~until:(Vrun.now () +. 2.) ()
+  done;
+  let first = List.hd !servers in
+  check "burst: three PINGs" (pings first = 3);
+  check "burst: counted"
+    ((C.Channel.stats ch).check_pings
+    = List.fold_left (fun n s -> n + pings s) 0 !servers);
+  check "burst: no PING event"
+    (not
+       (List.exists
+          (function Client.Ping_sent _ | Ping_acked _ -> true | _ -> false)
+          !events));
+  let c = run (C.Call.start ch "/test.Echo/Slow") in
+  Vrun.settle ~until:(Vrun.now () +. 1.) ();
+  check "burst: a second connection" (List.length !servers = 2);
+  check "burst: the first one leaving with the long call"
+    (match conns ch with [ (1, 1, true); (2, 1, false) ] -> true | _ -> false);
+  check "burst: long call open"
+    (run ~limit:100. (C.Call.next ~timeout:5. long) = `Timeout);
+  C.Call.cancel c;
+  C.Call.cancel long;
+  Vrun.settle ()
+
+(* A message larger than the stream's window; the request's authority and
+   headers as the server sees them. *)
+let test_large_message () =
+  let size = 6 * 1024 * 1024 in
+  setup (fun s ->
+      Fake.Stream.send s (String.make size 'L');
+      Fake.Stream.finish s Code.Ok);
+  let ch = channel () in
+  let c =
+    run (C.Call.start ~max_receive:(8 * 1024 * 1024) ch "/test.Echo/Large")
+  in
+  run (C.Call.close_send c);
+  (match run (C.Call.recv c) with
+  | Some m -> check "6 MiB" (String.length m = size)
+  | None -> check "message" false);
+  check "end" (run (C.Call.recv c) = None);
+  let s = List.hd (Fake.streams (only_server ())) in
+  check ":authority"
+    (Fake.Stream.header s ":authority" = Some "test.example.com");
+  check "no host" (Fake.Stream.header s "host" = None);
+  check "te" (Fake.Stream.header s "te" = Some "trailers");
+  check "content-type"
+    (Fake.Stream.header s "content-type" = Some "application/grpc");
+  (* Above max_receive: RESOURCE_EXHAUSTED. *)
+  setup (fun s ->
+      Fake.Stream.send s (String.make size 'L');
+      Fake.Stream.finish s Code.Ok);
+  let ch = channel () in
+  let c =
+    run (C.Call.start ~max_receive:(4 * 1024 * 1024) ch "/test.Echo/Large")
+  in
+  run (C.Call.close_send c);
+  match run (C.Call.next c) with
+  | `End st -> check "too large" (st.code = Code.Resource_exhausted)
+  | _ -> check "too large: end" false
+
+(* httpc's [sent], not whether it asked for the body, says whether a call
+   may go again. A stream that the server refuses after the call's message
+   arrived (body asked for, [sent] false) goes again, whether the call
+   waits for ready or not. *)
+let test_unsent_goes_again () =
+  List.iter
+    (fun wait_for_ready ->
+      let n = ref 0 in
+      setup (fun s ->
+          incr n;
+          if !n = 1 then
+            Fake.Stream.on_message s (fun _ -> Fake.Stream.reset s 7)
+          else Fake.echo s);
+      let ch = channel () in
+      let c = run (C.Call.start ~wait_for_ready ch "/test.Echo/Unary") in
+      run (C.Call.send c "x");
+      run (C.Call.close_send c);
+      check "unsent: answer" (run (C.Call.recv c) = Some "x");
+      check "unsent: status" ((run (C.Call.status c)).code = Code.Ok);
+      check "unsent: one retry" (C.Call.retries c = 1);
+      match Fake.streams (only_server ()) with
+      | [ a; b ] ->
+          check "unsent: the first had the message"
+            (Fake.Stream.messages a = [ "x" ]);
+          check "unsent: the second too" (Fake.Stream.messages b = [ "x" ])
+      | _ -> check "unsent: two streams" false)
+    [ false; true ]
+
+(* A connection lost once the call's message went ([sent] true): the call
+   ends UNAVAILABLE and does not go again, even if it waits for ready. *)
+let test_sent_not_again () =
+  List.iter
+    (fun wait_for_ready ->
+      setup (fun s ->
+          Fake.Stream.on_message s (fun _ -> Fake.close (List.hd !servers)));
+      let ch = channel () in
+      let c = run (C.Call.start ~wait_for_ready ch "/test.Echo/Unary") in
+      run (C.Call.send c "x");
+      run (C.Call.close_send c);
+      let st = run (C.Call.status c) in
+      check "sent: unavailable" (st.code = Code.Unavailable);
+      check "sent: not refused" (not st.refused);
+      check "sent: no retry" (C.Call.retries c = 0);
+      Vrun.settle ~until:(Vrun.now () +. 10.) ();
+      check "sent: no second connection" (List.length !servers = 1);
+      check "sent: one stream"
+        (match Fake.streams (only_server ()) with
+        | [ a ] -> Fake.Stream.messages a = [ "x" ]
+        | _ -> false))
+    [ false; true ]
+
+(* A connection that cannot be made: the call was not sent, so it is
+   refused and goes again, which the channel's backoff stops at once: the
+   call ends UNAVAILABLE, naming the next connection attempt. *)
+let test_connect_unsent () =
+  setup Fake.echo;
+  (Vrun.connector := fun () -> failwith "connection refused");
+  let ch = channel () in
+  let r =
+    Vrun.run
+      (Vrun.catch
+         (fun () ->
+           Vrun.bind (C.Call.start ch "/test.Echo/Unary") (fun c ->
+               Vrun.bind (C.Call.status c) (fun st -> Vrun.return (Ok st))))
+         (fun e -> Vrun.return (Error e)))
+  in
+  let code, message =
+    match r with
+    | Ok st -> (Some st.code, st.message)
+    | Error (Gcloud_runtime.Error e) ->
+        (Status.code_of_error e, Format.asprintf "%a" Gcloud_runtime.pp_error e)
+    | Error e -> (None, Printexc.to_string e)
+  in
+  check "connect: unavailable" (code = Some Code.Unavailable);
+  check "connect: gone again, stopped by the backoff"
+    (contains message "next attempt")
+
+(* Each call's window goes to httpc, which refuses one out of bounds when
+   the channel is created. *)
+let test_window_bounds () =
+  setup Fake.echo;
+  let refused window =
+    match channel ~config:{ config with window } () with
+    | _ -> false
+    | exception Invalid_argument _ -> true
+  in
+  check "window too small" (refused 1000);
+  check "window too large" (refused 0x8000_0000);
+  let ch = channel ~config:{ config with window = 65535 } () in
+  check "smallest window" (run (C.unary ch unary_m "x") = "x")
+
+(* TLS that cannot start: a certificate of another authority, or trust
+   anchors that cannot be read (httpc's deferred authenticator failing).
+   httpc fails each connection with [`Connect], not sent: the call goes
+   again under the refused rule, which the channel's backoff ends at once;
+   a call that waits for ready waits until its deadline, each new attempt
+   failing the same way, and its status names the last connection error. *)
+module No_anchors = struct
+  include Vrun.Http
+
+  let create () ~tls:_ ~on_event config =
+    H.create
+      ~tls:
+        (Httpc.Client.Ocaml_tls_deferred
+           (fun () -> Error (`Msg "no trust anchors")))
+      ~config ~on_event ()
+end
+
+module C_no_anchors = Client.Make (Vrun) (No_anchors)
+
+let test_tls_fails () =
+  let ca = Fake.Test_ca.create () and other = Fake.Test_ca.create () in
+  let tls_server h =
+    Fake.create ~tls:(Fake.Test_ca.server ~alpn:[ "h2" ] ca) h
+  in
+  let transport ca =
+    Client.Tls (Tls_config.of_authenticator (Fake.Test_ca.authenticator ca))
+  in
+  let outcome name p =
+    let t = Vrun.now () in
+    let r =
+      Vrun.run ~limit:200.
+        (Vrun.catch
+           (fun () -> Vrun.bind p (fun _ -> Vrun.return None))
+           (fun e ->
+             Vrun.return
+               (Some
+                  (match e with
+                  | Gcloud_runtime.Error e ->
+                      ( Status.code_of_error e,
+                        Format.asprintf "%a" Gcloud_runtime.pp_error e )
+                  | e -> (None, Printexc.to_string e)))))
+    in
+    ignore name;
+    (r, Vrun.now () -. t)
+  in
+  (* The right authority: the call goes through. *)
+  setup ~make:tls_server Fake.echo;
+  let ch =
+    C.Channel.create ~config ~transport:(transport ca) () "test.example.com"
+  in
+  check "tls: echo" (run (C.unary ch unary_m "x") = "x");
+  List.iter
+    (fun (name, start) ->
+      setup ~make:tls_server Fake.echo;
+      let r, took = outcome name (start ~wait_for_ready:false) in
+      check
+        (name ^ ": unavailable at once")
+        (match r with
+        | Some (Some Code.Unavailable, _) -> took < 1.
+        | _ -> false);
+      setup ~make:tls_server Fake.echo;
+      let r, took =
+        outcome (name ^ ", wait for ready") (start ~wait_for_ready:true)
+      in
+      check
+        (name ^ ", wait for ready: until the deadline, saying why")
+        (match r with
+        | Some (Some Code.Deadline_exceeded, m) ->
+            took = 30. && contains m "TLS"
+        | _ -> false))
+    [
+      ( "untrusted",
+        fun ~wait_for_ready ->
+          let ch =
+            C.Channel.create ~config ~transport:(transport other) ()
+              "test.example.com"
+          in
+          C.unary ~timeout:30. ~wait_for_ready ch unary_m "x" );
+      ( "no trust anchors",
+        fun ~wait_for_ready ->
+          let ch =
+            C_no_anchors.Channel.create ~config ~transport:(transport ca) ()
+              "test.example.com"
+          in
+          C_no_anchors.unary ~timeout:30. ~wait_for_ready ch unary_m "x" );
+    ]
+
+let only = Sys.getenv_opt "GRPC_ONLY"
 
 let () =
   List.iter
     (fun (name, f) ->
-      try f ()
-      with e ->
-        Printf.printf "%s: %s\n%!" name (Printexc.to_string e);
-        exit 1)
+      if only = None || only = Some name then (
+        try f ()
+        with e ->
+          Printf.printf "%s: %s\n%!" name (Printexc.to_string e);
+          exit 1))
     [
       ("unary", test_unary);
       ("status", test_status_details);
@@ -771,13 +1366,27 @@ let () =
       ("keepalive", test_keepalive);
       ("back-pressure", test_back_pressure);
       ("stalled call", test_stalled_call);
-      ("starvation", test_starvation);
       ("blocked send", test_blocked_send);
       ("max concurrent", test_max_concurrent);
       ("credentials", test_credentials);
       ("shutdown", test_shutdown);
       ("limits", test_limits);
+      ("plain credentials", test_plain_credentials);
       ("tls", test_tls);
       ("events", test_events);
+      ("back-pressure, default window", test_back_pressure_default);
+      ("stalled call, default window", test_stalled_call_default);
+      ("cancel and PING", test_cancel_ping);
+      ("cancel PING and events", test_cancel_ping_events);
+      ("cancel burst", test_cancel_burst);
+      ("unsent goes again", test_unsent_goes_again);
+      ("sent does not go again", test_sent_not_again);
+      ("connect failure unsent", test_connect_unsent);
+      ("window bounds", test_window_bounds);
+      ("tls fails", test_tls_fails);
+      ("reset after a message", test_reset_after_message);
+      ("large message, headers", test_large_message);
+      ("stream slot freed", test_slot_freed);
+      ("dead connection", test_dead_connection);
     ];
   Printf.printf "gRPC client: %d checks passed\n" !checks

@@ -1,0 +1,21 @@
+; Calls cancelled before their response on Pub/Sub, with each runner
+; (opt-in, not run by dune test): the latency of the calls that follow,
+; and bursts of cancels, with the PINGs they cause. They create a topic
+; and a subscription named gcloud-ocaml-check-grpc-cancel-* in the project
+; GCLOUD_CHECK_PROJECT and delete them, also on failure. See
+; checks/grpc/cancel/scenario.ml.
+
+(library
+ (name cancel_scenario)
+ (modules scenario)
+ (libraries
+  grpc_live_scenarios
+  gcloud-grpc
+  gcloud-proto-pubsub
+  gcloud.runtime
+  unix))
+
+(executable
+ (name cancel_lwt)
+ (modules cancel_lwt)
+ (libraries cancel_scenario gcloud-grpc-lwt lwt lwt.unix))

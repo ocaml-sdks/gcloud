@@ -133,8 +133,13 @@ type config = {
   keepalive : Keepalive.config option;  (** [None]: no keepalive PING. *)
   backoff : Backoff.config;
   connect_timeout : float;
-      (** Seconds to open a connection (TCP, a proxy's tunnel, TLS): then
-          the attempt has failed. *)
+      (** Seconds to open a connection (TCP, a proxy's tunnel, TLS, the
+          server's HTTP/2 settings): then the attempt has failed, as a
+          {!Connect_failed} whose error is "no connection within N s",
+          followed by what the connection was doing ("during the TLS
+          handshake", "at the proxy"...). A call's deadline is its own: one
+          that passes while the connection opens ends the call with
+          [DEADLINE_EXCEEDED]. *)
   transparent_retries : int;  (** Refused calls sent again, at most. *)
   replay_limit : int;
       (** Bytes of messages kept to send a refused call again. *)
@@ -158,9 +163,10 @@ type event =
   | Connected of { connection : int }
       (** Ready (TLS done, ALPN [h2]): new calls go on it. *)
   | Connect_failed of { connection : int; error : string; retry_in : float }
-      (** The attempt failed, or the connection closed before it was
-          ready; the next attempt is in [retry_in] seconds (calls meanwhile
-          fail [UNAVAILABLE], unless they wait for ready). *)
+      (** The attempt failed, did not open within [connect_timeout], or
+          the connection closed before it was ready; the next attempt is in
+          [retry_in] seconds (calls meanwhile fail [UNAVAILABLE], unless
+          they wait for ready). *)
   | Goaway of {
       connection : int;
       last_stream : int;

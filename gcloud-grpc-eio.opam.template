@@ -1,5 +1,5 @@
 pin-depends: [
-  ["httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#45a2d977780c646c916c9db0e2ee22c5ffc15769"]
-  ["navette-eio.0.1" "git+https://github.com/ocaml-sdks/navette.git#45a2d977780c646c916c9db0e2ee22c5ffc15769"]
-  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#45a2d977780c646c916c9db0e2ee22c5ffc15769"]
+  ["httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322"]
+  ["navette-eio.0.1" "git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322"]
+  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322"]
 ]

@@ -300,26 +300,17 @@ let http_config (c : config) (transport : transport) =
       | Tls _ -> Httpc.Client.From_env);
   }
 
-(* HTTP/2's error codes, by their names (RFC 9113, section 7). *)
-(* A connection that could not be made, as httpc says it, with its
-   connect_timeout named: "timeout", "proxy HOST:PORT: timeout" until the
-   tunnel is open, ", a moment ago" for the requests that fail fast. *)
-let connect_error ~timeout m =
-  let suffix = ", a moment ago" in
-  let core, after =
-    let n = String.length m and k = String.length suffix in
-    if n >= k && String.sub m (n - k) k = suffix then
-      (String.sub m 0 (n - k), suffix)
-    else (m, "")
-  in
-  let within = Printf.sprintf "no connection within %g s" timeout in
-  let t = ": timeout" in
-  let n = String.length core and k = String.length t in
-  if core = "timeout" then within ^ after
-  else if n > k && String.sub core (n - k) k = t then
-    String.sub core 0 (n - k) ^ ": " ^ within ^ after
-  else m
+(* A connection that did not open within connect_timeout, and, from
+   httpc's event, what it was doing then. *)
+let connect_timeout_message ?phase after =
+  Printf.sprintf "no connection within %g s%s" after
+    (match phase with
+    | None | Some `Tcp -> ""
+    | Some `Proxy -> ", at the proxy"
+    | Some `Tls -> ", during the TLS handshake"
+    | Some `Http2 -> ", waiting for the server's HTTP/2 settings")
 
+(* HTTP/2's error codes, by their names (RFC 9113, section 7). *)
 let code_name = function
   | 0x0 -> "NO_ERROR"
   | 0x1 -> "PROTOCOL_ERROR"
@@ -379,15 +370,23 @@ struct
      not send ([e.sent] false), and that would not fail again, is refused:
      not processed, it may go again, whatever its method. A stream reset by
      the server gives its HTTP/2 code, mapped as gRPC's clients do. *)
-  let status_of_error ~connect_timeout (e : Httpc.Client.error) =
+  let status_of_error ?connect_timeout (e : Httpc.Client.error) =
     let not_sent = Httpc.Client.is_retryable_unsent e in
     match e.reason with
     | `Refused ->
         local ~refused:true Code.Unavailable
           "stream refused by the server (not processed)"
     | `Connect m ->
-        local ~refused:not_sent Code.Unavailable
-          ("connection failed: " ^ connect_error ~timeout:connect_timeout m)
+        local ~refused:not_sent Code.Unavailable ("connection failed: " ^ m)
+    | `Timeout `Connect ->
+        (* The channel sets no time limit of its own on a request: this is
+           connect_timeout, which the channel describes. *)
+        let m =
+          match connect_timeout with
+          | Some m -> m
+          | None -> Httpc.Client.error_to_string e
+        in
+        local ~refused:not_sent Code.Unavailable ("connection failed: " ^ m)
     | `Closed_before_response ->
         local ~refused:not_sent Code.Unavailable
           "connection closed before the response"
@@ -483,7 +482,6 @@ struct
      backoff. httpc tells it twice, by an event and by the requests' error:
      whichever comes first counts, once per failed connection. *)
   let connect_failed ch ~connection error =
-    let error = connect_error ~timeout:ch.config.connect_timeout error in
     let failures = (H.stats ch.client).connect_failures in
     if (not ch.shut) && failures > ch.failures_seen then (
       ch.failures_seen <- failures;
@@ -503,6 +501,8 @@ struct
         Hashtbl.replace ch.connected connection ();
         report ch (Connected { connection })
     | `Connect_failed m -> connect_failed ch ~connection m
+    | `Connect_timeout { Httpc.Client.after; phase } ->
+        connect_failed ch ~connection (connect_timeout_message ~phase after)
     | `Goaway { last_stream; code; debug } ->
         report ch (Goaway { connection; last_stream; code; debug })
     | `Ping_sent why -> (
@@ -667,9 +667,7 @@ struct
                    | Error e ->
                        a.body_done <- true;
                        a.unsent <- Httpc.Client.is_retryable_unsent e;
-                       finish a
-                         (status_of_error
-                            ~connect_timeout:a.a_ch.config.connect_timeout e));
+                       finish a (status_of_error e));
                 return ())
               (fun exn ->
                 a.reading <- false;
@@ -703,14 +701,27 @@ struct
           a.body <- Some resp.body;
           schedule_read a
 
+  (* A connect timeout's event comes before the requests' errors, and
+     says what the connection was doing: its message, as the channel's last
+     error, is the requests' too. *)
   let request_failed a (e : Httpc.Client.error) =
     let ch = a.a_ch in
-    (match e.reason with
-    | `Connect m -> connect_failed ch ~connection:(opened ch) m
-    | _ -> ());
+    let connect_timeout =
+      match e.reason with
+      | `Connect m ->
+          connect_failed ch ~connection:(opened ch) m;
+          None
+      | `Timeout `Connect ->
+          connect_failed ch ~connection:(opened ch)
+            (connect_timeout_message ch.config.connect_timeout);
+          Some
+            (Option.value ch.last_error
+               ~default:(connect_timeout_message ch.config.connect_timeout))
+      | _ -> None
+    in
     a.body_done <- true;
     a.unsent <- Httpc.Client.is_retryable_unsent e;
-    finish a (status_of_error ~connect_timeout:a.a_ch.config.connect_timeout e)
+    finish a (status_of_error ?connect_timeout e)
 
   (* Starts an attempt: the request goes to httpc, which opens a connection
      if needed; the attempt's stream is open once httpc asks for its

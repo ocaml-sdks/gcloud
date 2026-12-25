@@ -89,8 +89,7 @@ No release is planned yet.
 - gRPC: the client runs over httpc (`gcloud-grpc` and its runners,
   [gRPC](doc/grpc.md)), with Pub/Sub's messages generated. Pub/Sub's
   streaming subscriber is in `gcloud-services-grpc`, BigQuery Storage's
-  reader in `gcloud-bigquery-storage`. A channel recognises a connect
-  timeout by httpc's text for it, until httpc gives it a typed reason.
+  reader in `gcloud-bigquery-storage`.
 - BigQuery Storage: avro-simple's gaps (allocations sized by an
   untrusted count, `Invalid_argument` on a negative length or a union
   index out of range, the size of a block of negative count not read,

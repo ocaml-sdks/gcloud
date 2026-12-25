@@ -44,7 +44,7 @@ build: [
 dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
 pin-depends: [
-  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#f022f7c9e58011c129b589cb6ee635fcd76be64d"]
-  ["httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#45a2d977780c646c916c9db0e2ee22c5ffc15769"]
-  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#45a2d977780c646c916c9db0e2ee22c5ffc15769"]
+  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#4c3388bfd6ecb33edbd80e54f018887967200f22"]
+  ["httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322"]
+  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322"]
 ]

@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `f022f7c`, navette `45a2d97`
+`gcloud-services-async`. On openapi-gen `4c3388b`, navette `3dbb69b`
 (navette-kit, httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -506,6 +506,22 @@ openapi-gen `f022f7c` and navette `45a2d97`:
   connection, the directories of `SSL_CERT_DIR` too; `Gcloud_eio.make`
   no longer raises `Failure` when they cannot be read: `https` requests
   fail with a `Transport` error instead.
+
+### Since openapi-gen `f022f7c`
+
+openapi-gen `4c3388b` and navette `3dbb69b`:
+
+- A connection that does not open within httpc's `connect_timeout` (20 s
+  by default) fails its REST requests with a `Transport` error,
+  "timeout while connecting", as not sent, so that the runners retry
+  them as such; it is the attempt's `timeout` only if the attempt's own
+  time ran out.
+- A gRPC channel takes a connect timeout from httpc's typed event: its
+  `Connect_failed` event, its last error and its calls' statuses say "no
+  connection within N s", with what the connection was doing (", during
+  the TLS handshake", ", at the proxy", ", waiting for the server's HTTP/2
+  settings"). A call whose deadline passes while its connection opens
+  still ends with `DEADLINE_EXCEEDED`.
 
 ### Service layers
 

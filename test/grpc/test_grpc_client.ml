@@ -336,17 +336,60 @@ let test_reconnect () =
 
 let test_connect_timeout () =
   (* The server never answers: the attempt fails after connect_timeout,
-     and its socket is closed. *)
+     and its socket is closed. The channel's event, its last error and
+     the call's status say what the connection was waiting for. *)
   setup Fake.echo;
   Vrun.stall_new := true;
+  let events = ref [] in
+  let on_event e = events := e :: !events in
   let cfg = { config with connect_timeout = 5. } in
-  let ch = channel ~config:cfg () in
-  check "timed out" (fails_with Code.Unavailable (C.unary ch unary_m "x"));
+  let ch =
+    C.Channel.create ~config:cfg ~port:443 ~transport:Client.Plain
+      ~allow_http:true ~on_event () "test.example.com"
+  in
+  let within =
+    "no connection within 5 s, waiting for the server's HTTP/2 settings"
+  in
+  (match catch_run (C.unary ch unary_m "x") with
+  | Error e ->
+      check "timed out" (status_of_exn e = Some Code.Unavailable);
+      (* The attempt was not sent: the call would go again, but the
+         channel now waits for its backoff. *)
+      check "status"
+        (error_message e
+        = "gRPC UNAVAILABLE: " ^ within ^ " (next attempt in 1.0 s)")
+  | Ok _ -> check "timed out" false);
   check "after 5 s" (Vrun.now () = 5.);
-  check "message" (C.Channel.last_error ch = Some "no connection within 5 s");
+  check "message" (C.Channel.last_error ch = Some within);
+  check "event"
+    (!events
+    = [
+        Client.Connect_failed { connection = 1; error = within; retry_in = 1. };
+      ]);
   Vrun.settle ();
   check "socket closed"
     (List.for_all (fun (s : Vrun.socket) -> s.closed) !Vrun.sockets);
+  (* Within the backoff, a call fails at once; one that waits for ready
+     waits for the next attempt, within its deadline. *)
+  check "backoff" (fails_with Code.Unavailable (C.unary ch unary_m "x"));
+  check "at once" (Vrun.now () = 5.);
+  check "deadline in the backoff"
+    (fails_with Code.Deadline_exceeded
+       (C.unary ~timeout:0.5 ~wait_for_ready:true ch unary_m "x"));
+  Vrun.stall_new := false;
+  check "next attempt" (run (C.unary ~wait_for_ready:true ch unary_m "y") = "y");
+  check "after the backoff" (Vrun.now () = 6.);
+  (* A call whose deadline passes while its connection opens ends with
+     DEADLINE_EXCEEDED, at its deadline. *)
+  setup Fake.echo;
+  Vrun.stall_new := true;
+  let ch = channel ~config:cfg () in
+  (match catch_run (C.unary ~timeout:2. ch unary_m "x") with
+  | Error e ->
+      check "deadline while connecting"
+        (status_of_exn e = Some Code.Deadline_exceeded)
+  | Ok _ -> check "deadline while connecting" false);
+  check "at the deadline" (Vrun.now () = 2.);
   (* Over TLS through a proxy (https_proxy) that does not answer: the
      timeout is the proxy's. *)
   setup Fake.echo;
@@ -366,8 +409,7 @@ let test_connect_timeout () =
   check "proxy: timed out"
     (fails_with Code.Unavailable (C.unary ch unary_m "x"));
   check "proxy: message"
-    (C.Channel.last_error ch
-   = Some "proxy proxy.example:3128: no connection within 5 s")
+    (C.Channel.last_error ch = Some "no connection within 5 s, at the proxy")
 
 let test_keepalive () =
   let cfg =

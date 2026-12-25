@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `8e77fde`, navette `3dbb69b`
+`gcloud-services-async`. On openapi-gen `47cd1e6`, navette `3dbb69b`
 (navette-kit, httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -559,6 +559,12 @@ openapi-gen `8e77fde` (navette `3dbb69b`):
 - `Gcloud_oauth.Token_runner` has `with_`, as `Openapi_runner.RUNNER`
   now asks: another timeout, other headers, or the attempts of a retry
   policy; `Invalid_argument` with a base URL or a redirect setting.
+
+### Since openapi-gen `8e77fde`
+
+openapi-gen `47cd1e6`: its runtime and runners are `8e77fde`'s; it adds
+an executable, `openapi-gen-guide`, which converts a Markdown guide to
+an odoc page.
 
 ### Service layers
 

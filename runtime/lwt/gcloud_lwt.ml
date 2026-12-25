@@ -3,7 +3,7 @@ module R = Openapi_lwt.Make (Gcloud_runtime.Api)
 module Io = struct
   include R.Io
 
-  let protect = Lwt.protected
+  let protected = Lwt.protected
 
   (* Callers share the refresh in flight (Gcloud_auth's cache). *)
   type mutex = unit

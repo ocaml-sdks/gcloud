@@ -1066,6 +1066,7 @@ let failure_verdict ~now ?(headers = []) : exn -> Openapi_runner.Retry.verdict =
   | Error (Other (Openapi_runner.Api { status; _ })) when status >= 400 ->
       classify ~now ~status ~headers ""
   | Error (Other (Openapi_runner.Transport _)) -> Openapi_runner.Retry.transport
+  | Error (Other (Openapi_runner.Not_sent _)) -> Openapi_runner.Retry.not_sent
   | _ -> Fail
 
 module Api = struct

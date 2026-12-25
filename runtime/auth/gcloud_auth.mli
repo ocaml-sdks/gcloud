@@ -336,9 +336,10 @@ end
 module type IO = sig
   include Openapi_runner.IO
 
-  val protect : 'a t -> 'a t
+  val protected : 'a t -> 'a t
   (** A waiter on a shared computation whose cancellation does not cancel
-      the computation ([Lwt.protected]; the identity elsewhere). *)
+      the computation ([Lwt.protected]; the identity elsewhere). [protect],
+      of {!Openapi_runner.IO}, is the runner's finaliser. *)
 
   type mutex
 

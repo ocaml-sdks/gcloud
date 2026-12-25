@@ -195,7 +195,14 @@ val error : Openapi_oauth2.error -> Gcloud_auth.error
     (the code exchange is not: a code works once; [refresh ~retry:true]
     is). The runners' [Oauth] ([Gcloud_lwt.Oauth], [Gcloud_eio.Oauth],
     [Gcloud_async.Oauth]) are [Openapi_oauth2.Make] applied to this
-    functor's result. *)
+    functor's result.
+
+    Its [with_] gives the client with another timeout per attempt, other
+    headers (replacing those of the same names), or the attempts of a
+    retry policy ([max_retries + 1], for the requests that may be sent
+    again). It raises [Invalid_argument] with [base_url] or
+    [follow_redirects]: a token request goes to its operation's URL, and
+    follows redirects as the client does. *)
 module Token_runner
     (Io : Gcloud_auth.IO)
     (Auth : Gcloud_auth.S with type 'a io = 'a Io.t) :

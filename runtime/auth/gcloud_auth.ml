@@ -672,7 +672,7 @@ let parse_rfc3339 s =
 module type IO = sig
   include Openapi_runner.IO
 
-  val protect : 'a t -> 'a t
+  val protected : 'a t -> 'a t
 
   type mutex
 
@@ -724,7 +724,9 @@ let rec status_of_error : Openapi_runner.error -> int option = function
   | Redirected { status; _ } ->
       Some status
   | Rate_limited { error; _ } -> status_of_error error
-  | Transport _ | Runtime _ | Page_cycle _ | Poll_timeout _ | Deadline _ -> None
+  | Transport _ | Not_sent _ | Runtime _ | Page_cycle _ | Poll_timeout _
+  | Deadline _ ->
+      None
 
 (* What a user's consent gives (Gcloud_oauth makes it, of the token of
    openapi-oauth2's web flow). *)
@@ -1042,6 +1044,7 @@ module Make (Io : IO) = struct
                   }
             | Rate_limited { error; _ } -> response error
             | Transport m | Runtime m -> Error m
+            | Not_sent m -> Error (m ^ " (the request was not sent)")
             | (Page_cycle _ | Poll_timeout _ | Deadline _) as e ->
                 Error (Format.asprintf "%a" Openapi_runner.pp_error e)
           in
@@ -1120,20 +1123,20 @@ module Make (Io : IO) = struct
       (* With promise-based I/O the refresh is still running: concurrent
          callers share it. With direct-style I/O it is over. *)
       if not !finished then pending := Some p;
-      Io.protect p
+      Io.protected p
     in
     let get () =
       match usable () with
       | Some t -> return (Ok t)
       | None -> (
           match !pending with
-          | Some p -> Io.protect p
+          | Some p -> Io.protected p
           | None ->
               let g = !generation in
               Io.with_lock lock (fun () ->
                   match (usable (), !pending, !last) with
                   | Some t, _, _ -> return (Ok t)
-                  | None, Some p, _ -> Io.protect p
+                  | None, Some p, _ -> Io.protected p
                   | None, None, Some r when !generation <> g -> return r
                   | None, None, _ -> refresh ()))
     in

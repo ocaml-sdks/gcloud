@@ -1012,7 +1012,9 @@ module Make (R : RUNNER) = struct
             | G.Error (G.Other (Openapi_runner.Transport m))
               when String.starts_with ~prefix:"plain http to " m ->
                 R.return ("refused by the runner: " ^ m)
-            | G.Error (G.Other (Openapi_runner.Transport _)) ->
+            | G.Error
+                (G.Other (Openapi_runner.Transport _ | Openapi_runner.Not_sent _))
+              ->
                 R.return "sent (no such host)"
             | e -> R.return (Printexc.to_string e))
       in
@@ -1239,7 +1241,9 @@ module Make (R : RUNNER) = struct
             | G.Error (G.Other (Openapi_runner.Transport m))
               when String.starts_with ~prefix:"plain http to " m ->
                 R.return "refused by the runner"
-            | G.Error (G.Other (Openapi_runner.Transport _)) ->
+            | G.Error
+                (G.Other (Openapi_runner.Transport _ | Openapi_runner.Not_sent _))
+              ->
                 R.return "sent (no such host)"
             | e -> R.return (Printexc.to_string e))
       in

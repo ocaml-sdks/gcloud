@@ -5,7 +5,7 @@ module Io = struct
   include R.Io
 
   (* Deferreds cannot be cancelled. *)
-  let protect x = x
+  let protected x = x
 
   (* Callers share the refresh in flight. *)
   type mutex = unit

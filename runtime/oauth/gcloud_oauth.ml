@@ -254,6 +254,9 @@ let check_login_hint ~login_hint (g : C.grant) =
 let rec failed ~url : Openapi_runner.error -> error = function
   | Transport message | Runtime message ->
       Unreachable { url; message = sanitize message }
+  | Not_sent message ->
+      Unreachable
+        { url; message = sanitize (message ^ " (the request was not sent)") }
   | (Page_cycle _ | Poll_timeout _ | Deadline _) as e ->
       Unreachable
         {
@@ -365,4 +368,44 @@ struct
                     Openapi_runner.of_http ~headers:raw.headers op
                       ~status:raw.status raw.body)
               (http.send ?attempts r))
+
+  (* The client's [send] with these settings: a request that may be sent
+     again gets the policy's attempts, one that may not keeps its one. *)
+  let with_ ?timeout ?retry ?headers ?follow_redirects ?base_url
+      (http : Auth.http) =
+    let unsupported what =
+      invalid_arg
+        ("Gcloud_oauth.Token_runner.with_: " ^ what
+       ^ " is not supported: token requests go to their operation's URL, \
+          following redirects as the client does")
+    in
+    if base_url <> None then unsupported "base_url";
+    if follow_redirects <> None then unsupported "follow_redirects";
+    let replace hs =
+      let given (k, _) =
+        List.exists
+          (fun (k', _) -> String.lowercase_ascii k = String.lowercase_ascii k')
+          hs
+      in
+      fun own -> List.filter (fun h -> not (given h)) own @ hs
+    in
+    match (timeout, retry, headers) with
+    | None, None, None -> http
+    | _ ->
+        let send ?timeout:t ?attempts ?allow_http
+            (r : Openapi_runner.http_request) =
+          let r =
+            match headers with
+            | Some hs -> { r with headers = replace hs r.headers }
+            | None -> r
+          in
+          let attempts =
+            match (attempts, retry) with
+            | None, Some (p : Openapi_runner.Retry.t) -> Some (p.max_retries + 1)
+            | _ -> attempts
+          in
+          let timeout = match t with Some _ -> t | None -> timeout in
+          http.send ?timeout ?attempts ?allow_http r
+        in
+        { http with send }
 end

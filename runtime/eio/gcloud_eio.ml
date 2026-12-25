@@ -7,7 +7,7 @@ let make = R.make
 module Io = struct
   include R.Io
 
-  let protect x = x
+  let protected x = x
 
   (* Direct style: callers cannot share a promise, so refreshes are
      serialised (as smaws_eio does). *)

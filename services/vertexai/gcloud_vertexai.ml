@@ -569,6 +569,7 @@ module Make (R : RUNNER) = struct
     let map f x = R.bind x (fun v -> R.return (f v))
     let fail = R.fail
     let catch = R.catch
+    let protect f ~finally = R.protect ~finally f
   end
 
   module Loop = Openapi_runner.Retry_loop (Io)

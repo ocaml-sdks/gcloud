@@ -1,6 +1,6 @@
 pin-depends: [
-  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#4c3388bfd6ecb33edbd80e54f018887967200f22"]
+  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#8e77fde41a8abd43ba6f6cd52e52e0a9ddc5663d"]
   ["navette-kit.0.1" "git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322"]
-  ["openapi-oauth2.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#4c3388bfd6ecb33edbd80e54f018887967200f22"]
+  ["openapi-oauth2.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#8e77fde41a8abd43ba6f6cd52e52e0a9ddc5663d"]
   ["protojson-jsont.dev" "git+https://github.com/ocaml-sdks/protojson-jsont.git#d76bd261211d656505cfd1792cdf9255b62e9931"]
 ]

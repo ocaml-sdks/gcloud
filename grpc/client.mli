@@ -120,7 +120,10 @@ type config = {
           are taken: HTTP/2's window of each stream, from 65535 to
           2{^ 31} - 1. A connection's window is 2{^ 31} - 1 bytes: calls
           whose messages are not taken do not hold the others back, and
-          each may keep up to [window] bytes in memory besides its queue. *)
+          each may keep up to [window] bytes in memory besides its queue.
+          The data received is delivered before an error: a smaller
+          window bounds what a slow reader takes before it sees that its
+          connection died. *)
   max_receive : int;  (** The largest message received, in bytes. *)
   max_send : int;  (** The largest message sent, in bytes. *)
   max_queued : int;

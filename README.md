@@ -52,10 +52,8 @@ The opam files pin the `openapi-*` packages and `protojson-jsont` to the
 commits this repository is tested with, the packages of
 [navette](https://github.com/ocaml-sdks/navette) (`navette-kit`, which
 `openapi-runtime` depends on, and httpc with its drivers, with which the
-runners send their requests) as version 0.1 at a commit, for the gRPC
-packages `h2` and
-`hpack` to a fork, and for `gcloud-bigquery-storage` `avro-simple` to a
-fork. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
+runners send their requests, the gRPC packages too) as version 0.1 at a
+commit, and for `gcloud-bigquery-storage` `avro-simple` to a fork. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, `gcloud-gen`,
 `gcloud-services`, `gcloud-services-lwt`, the `gcloud-api-*` packages,
 `gcloud-grpc`, `gcloud-grpc-lwt`, `gcloud-proto-pubsub`,
@@ -187,7 +185,7 @@ builds it locally).
 | `gcloud-api-<api>` | `gcloud-api-<api>.<version>` (`Gcloud_<api>_<version>`), the APIs the service layers use, one package each: `bigquery` (v2), `datastore` (v1), `firestore` (v1), `iamcredentials` (v1), `logging` (v2), `pubsub` (v1), `secretmanager` (v1), `storage` (v1) |
 | `gcloud-services` | The service layers, as functors over a runner: `gcloud-services.storage`, `.pubsub`, `.secretmanager`, `.bigquery`, `.logging`, `.logging-logs`, `.firestore`, `.datastore`, `.vertexai` (with `.vertexai.api`, the part of Vertex AI's API it uses) |
 | `gcloud-services-lwt`, `-eio`, `-async` | Their instances (`gcloud-services-lwt.storage`: `Gcloud_storage_lwt`, ...) |
-| `gcloud-grpc` | `Gcloud_grpc`: gRPC without I/O (statuses and errors as `Gcloud_runtime`'s, framing, metadata, deadlines, TLS, HTTP/2 connections over the `h2` fork, keepalive, reconnection, typed method descriptors, the client over a runner signature); `gcloud-grpc.fake`, a gRPC server for tests ([gRPC](doc/grpc.md)) |
+| `gcloud-grpc` | `Gcloud_grpc`: gRPC over httpc's HTTP/2 (statuses and errors as `Gcloud_runtime`'s, framing, metadata, deadlines, TLS trust anchors, keepalive, reconnection, typed method descriptors, the client over a runner signature and httpc's driver for it) ([gRPC](doc/grpc.md)) |
 | `gcloud-grpc-lwt`, `-eio`, `-async` | `Gcloud_grpc_lwt`, `Gcloud_grpc_eio`, `Gcloud_grpc_async`: gRPC channels and calls with each runner, credentials from `gcloud-lwt`, `-eio`, `-async` |
 | `gcloud-proto-pubsub` | `Gcloud_proto_pubsub`: Pub/Sub's protobuf messages (`ocaml-protoc-plugin`) and a typed descriptor of each method |
 | `gcloud-proto-bigquery-storage` | `Gcloud_proto_bigquery_storage`: BigQuery Storage's protobuf messages (`google.cloud.bigquery.storage.v1`, the Read and Write APIs) and a typed descriptor of each method |

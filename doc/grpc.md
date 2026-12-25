@@ -7,7 +7,7 @@ errors as the REST runners:
 
 | Package | Contents |
 |---|---|
-| `gcloud-grpc` | `Gcloud_grpc`: statuses and errors, framing, metadata, deadlines, TLS, HTTP/2 connections and calls without I/O ([h2](https://github.com/anmonteiro/ocaml-h2)), keepalive and reconnection, typed method descriptors, and the client written once over a small runner signature (`Gcloud_grpc.Client.Make`); `gcloud-grpc.fake`, a gRPC server without I/O for tests |
+| `gcloud-grpc` | `Gcloud_grpc`: statuses and errors, framing, metadata, deadlines, TLS trust anchors, keepalive and reconnection, typed method descriptors, and the client written once over a small runner signature and httpc's driver for that runner (`Gcloud_grpc.Client.Make`) |
 | `gcloud-grpc-lwt` | `Gcloud_grpc_lwt`: with Lwt (OCaml 4.14 or later) |
 | `gcloud-grpc-eio` | `Gcloud_grpc_eio`: with Eio (OCaml 5.1 or later) |
 | `gcloud-grpc-async` | `Gcloud_grpc_async`: with Async (OCaml 5.1 or later) |
@@ -18,11 +18,11 @@ errors as the REST runners:
 | `gcloud-bigquery-storage` | `Gcloud_bigquery_storage`: the BigQuery Storage Read API's reader, a functor over `Gcloud_grpc.Client.S`, its Avro rows decoded into the REST layer's rows by avro-simple ([BigQuery](services/bigquery.md#the-storage-read-api)); a package of its own, so that the other layers need neither avro-simple nor zarith |
 | `gcloud-bigquery-storage-lwt`, `-eio`, `-async` | Its instances: `Gcloud_bigquery_storage_lwt`, `_eio`, `_async` (Lwt: OCaml 4.14 or later; Eio and Async: 5.1) |
 
-The opam files pin `h2` and `hpack` to a fork,
-[ocaml-sdks/ocaml-h2](https://github.com/ocaml-sdks/ocaml-h2), which adds
-the cancellation of one stream and the handling of GOAWAY that gRPC
-needs. TLS is [ocaml-tls](https://github.com/mirleft/ocaml-tls) with the
-system's CA certificates; the server must choose HTTP/2 (ALPN `h2`).
+HTTP/2 is httpc's ([navette](https://github.com/ocaml-sdks/navette)),
+the HTTP client of the REST runners too, with its driver for each runner
+(`navette-lwt`, `navette-eio`, `navette-async`). TLS is
+[ocaml-tls](https://github.com/mirleft/ocaml-tls) with the system's CA
+certificates; the server must choose HTTP/2 (ALPN `h2`).
 `gcloud-bigquery-storage`'s opam file pins
 [avro-simple](https://github.com/tmcgilchrist/avro-simple), which decodes
 BigQuery Storage's Avro rows, to a fork that builds it on OCaml 4.14,
@@ -52,8 +52,9 @@ let show_topic ~project ~topic =
 ```
 
 `V1` is `Gcloud_proto_pubsub.V1`, `Rpc` is `Gcloud_proto_pubsub.Rpc`. A
-channel holds one HTTP/2 connection to a host, opened at its first call
-and shared by the calls that follow; `default_channel` gives it
+channel is an httpc client of its own, with one HTTP/2 connection to a
+host at a time, opened at its first call and shared by the calls that
+follow; `default_channel` gives it
 application default credentials (the token is asked for at each call,
 renewed when it is near its expiry, with the quota project as
 `x-goog-user-project`). `Gcloud_grpc_lwt.channel ~credentials host`
@@ -92,7 +93,7 @@ reads a session's streams (`ReadRows`, a server stream each) and resumes
 them after a failure. The calls
 themselves: a bidirectional stream with Eio, `StreamingPull` receives a
 subscription's messages, and takes their acknowledgements on the same
-stream. Its fibres and socket belong to the switch `sw`:
+stream. Its fibres and connections belong to the switch `sw`:
 
 <!-- example: grpc.ml eio-pull -->
 ```ocaml
@@ -135,7 +136,7 @@ let pull ~sw ~net ~clock ~subscription ~seconds =
   loop ()
 ```
 
-`Stream.send` returns once h2 has written the message: HTTP/2's flow
+`Stream.send` returns once httpc has written the message: HTTP/2's flow
 control makes it wait while the server reads slowly. `Stream.recv` gives
 the next message, `None` at the end with `OK`, and raises for another
 status; `Stream.next` gives the status as a value, and with `~timeout`
@@ -146,12 +147,23 @@ Messages received and not taken wait in the call's queue, up to
 `max_queued` bytes (4 MiB by default); beyond, the call stops reading,
 HTTP/2 gives the server no more credit, and the server waits: a slow
 consumer holds back its stream, not the program's memory. Each call has
-its own HTTP/2 window (`window`, 4 MiB); the connection's
-(`connection_window`, 2^31 - 1 bytes by default) is larger, so that a
-call whose messages are not taken does not hold back the other calls of
-its connection. A call then holds at most `max_queued` bytes of
-messages, a partial message (`max_receive`) and its window, and a
-connection that much per call open on it.
+its own HTTP/2 window (`window`, 4 MiB); the connection's is 2^31 - 1
+bytes, so that a call whose messages are not taken does not hold back
+the other calls of its connection. A call then holds at most
+`max_queued` bytes of messages, a partial message (`max_receive`) and
+its window, and a connection that much per call open on it.
+
+Two behaviours follow from a call's reading only what it has room for:
+
+- A stream reset by the server, or a connection lost, is seen when the
+  call reads that far: the messages received before it come first, and
+  until then the call's final status is unknown (`Call.final` is
+  `None`) and its stream keeps its place on the connection.
+- A connection whose server is gone is not noticed while the only call
+  open is one whose queue is full: no PING is sent for it until it reads
+  again. What the call has received is delivered before the error, so
+  a smaller `window` bounds what is read before a dead connection is
+  seen; this matters for BigQuery Storage's reader, read slowly.
 
 ## Errors
 
@@ -244,6 +256,10 @@ waits (within its deadline). Calls beyond the server's
 `SETTINGS_MAX_CONCURRENT_STREAMS` wait for one to end. While calls are
 open, a PING follows 30 s without input; without its answer within 20 s
 the connection is taken as dead and its calls end `UNAVAILABLE`.
+After a call that timed out or was cancelled before its response, a
+PING follows too (httpc's), unless the server sent something since the
+call went: at most three without a response from the server in between,
+after which new calls go to another connection.
 `Channel.shutdown ~grace` refuses new calls, lets those open end within
 `grace` seconds, then closes the connection. In runs of 75 minutes,
 Google's front ends sent GOAWAY to connections an hour old or more
@@ -258,12 +274,14 @@ opened with.
 before the next, each GOAWAY with its error code and debug data, closed
 and why (`None` for an orderly end), keepalive PINGs and their
 acknowledgements. `Channel.connections` gives those not closed yet,
-with their calls open (`Gcloud_grpc.Connection.active`).
+with their number, calls in progress, age and whether they are leaving;
+`Channel.stats` counts connections opened and failed, GOAWAYs, requests
+and PINGs (those after cancels apart); `Call.stats`, a call's messages
+received and queued, and whether it reads.
 
-`Gcloud_grpc.Client.config` sets these, and the connection's sizes
-(`Gcloud_grpc.Connection.config`: the largest message received, 4 MiB
-by default as in gRPC, the bytes queued per call, the HTTP/2 windows of
-each call and of the connection):
+`Gcloud_grpc.Client.config` sets these, and the sizes of calls (the
+largest message received, 4 MiB by default as in gRPC, and sent, the
+bytes queued per call, each call's HTTP/2 window):
 
 <!-- example: grpc.ml config -->
 ```ocaml
@@ -276,7 +294,12 @@ let config =
   }
 ```
 
-An emulator speaks HTTP/2 in clear:
+An emulator speaks HTTP/2 in clear. Credentials go in clear only to this
+machine (`localhost`, `127.x.x.x`, `::1`): `Channel.create` raises
+`Invalid_argument` otherwise, unless `~allow_http:true`, as the REST
+runners do. For Pub/Sub, `Gcloud_pubsub_grpc_lwt.emulator_channel ()`
+(and Eio's, Async's) reads `PUBSUB_EMULATOR_HOST` as the official
+clients do. By hand:
 
 <!-- example: grpc.ml emulator -->
 ```ocaml
@@ -293,12 +316,9 @@ let emulator () =
 messages: `Call.start ch "/google.pubsub.v1.Publisher/Publish"`, then
 `send`, `close_send`, `next`, `status`. `Gcloud_grpc.Client.Make` builds
 the client over any runner given as `Gcloud_grpc.Client.RUNNER` (a
-monad, a callback to wait on, timers, TCP sockets); code written over
-`Gcloud_grpc.Client.S` runs on the three. `Gcloud_grpc.Connection` is
-one HTTP/2 connection and its calls as a state machine, without I/O.
-`gcloud-grpc.fake` (`Gcloud_grpc_fake`) is a gRPC server without I/O,
-for tests: scripted handlers, statuses with details, GOAWAY and
-RST_STREAM on demand, TLS with a test certificate authority.
+monad, a callback to wait on, timers) and httpc's driver for it
+(`Gcloud_grpc.Client.HTTP`); code written over `Gcloud_grpc.Client.S`
+runs on the three.
 
 ## Other APIs
 

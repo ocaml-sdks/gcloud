@@ -217,7 +217,10 @@ here).
   window), whatever the size of the table; `fold_rows` decodes one block
   at a time. A block is at most `max_receive` bytes (128 MiB, the API's
   documented limit on a response; BigQuery's are much smaller: 85 KB for
-  300 rows of 22 columns).
+  300 rows of 22 columns). A reader taking blocks slowly, its queues
+  full, does not notice that the connection died until it takes the
+  blocks already received (no PING is sent meanwhile); the channel's
+  `window` (`Gcloud_grpc.Client.config`) bounds them.
 - **Resuming**: a stream's call that fails with a status that may pass is
   started again at the offset of the rows received (counted by the
   responses' `row_count`): no row is lost or delivered twice. After a

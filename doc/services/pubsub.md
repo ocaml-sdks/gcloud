@@ -302,7 +302,9 @@ an anonymous client with that base URL. It knows no project: pass
 (it was not installed); its documentation does not say (its samples
 are a Java gRPC client and a Rust one given an `http://` endpoint), and
 lists its limits (no IAM, no `UpdateTopic`, no configurable retention, no
-expiry).
+expiry). For the streaming subscriber, `Gcloud_pubsub_grpc_lwt.emulator_channel
+()` (and Eio's, Async's) is a gRPC channel to the same host, in clear and
+without credentials; it was not run against the emulator either.
 
 ## Limits
 

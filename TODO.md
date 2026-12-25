@@ -42,11 +42,7 @@ httpc driver). Left:
 - for the one-attempt callers (media, Vertex AI), a way to tell a
   request httpc did not send: openapi-gen's runners retry it
   (`Retry.not_sent`), but the error that reaches
-  `Gcloud_runtime.failure_verdict` is a `Transport` error either way;
-- later, `gcloud-grpc`'s transport on httpc's HTTP/2 instead of the
-  fork of `h2`: the transport code here is shaped to move there (no I/O
-  in the core, a small runner signature, nothing specific to Google in
-  the connection).
+  `Gcloud_runtime.failure_verdict` is a `Transport` error either way.
 
 
 The device flow for Google: a client of type "TVs and Limited Input
@@ -90,18 +86,11 @@ No release is planned yet.
 
 ## Later
 
-- gRPC: the client runs (`gcloud-grpc` and its runners,
-  [gRPC](doc/grpc.md)), with Pub/Sub's messages generated. It needs a
-  fork of `h2` (`ocaml-sdks/ocaml-h2`): the reset of one stream, a
-  graceful GOAWAY, a connection window apart from the streams' and
-  fixes, as one branch per change (`pr/*`) and together in
-  `grpc-client-next2`. Two of them are open upstream (`h2`
-  pull requests 281, the body cut at the window, and 282, PINGs at
-  shutdown); the others follow, the reset of a stream last, as a
-  comment on `h2`'s pull request 224. The `pr/*` branches of the fork
-  back these pull requests: no forced push to them. Pub/Sub's
+- gRPC: the client runs over httpc (`gcloud-grpc` and its runners,
+  [gRPC](doc/grpc.md)), with Pub/Sub's messages generated. Pub/Sub's
   streaming subscriber is in `gcloud-services-grpc`, BigQuery Storage's
-  reader in `gcloud-bigquery-storage`.
+  reader in `gcloud-bigquery-storage`. A channel recognises a connect
+  timeout by httpc's text for it, until httpc gives it a typed reason.
 - BigQuery Storage: avro-simple's gaps (allocations sized by an
   untrusted count, `Invalid_argument` on a negative length or a union
   index out of range, the size of a block of negative count not read,

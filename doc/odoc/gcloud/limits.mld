@@ -13,12 +13,13 @@ Pub/Sub's [StreamingPull] has a subscriber, and BigQuery Storage's [ReadRows] a 
 The gRPC client itself:
 
 {ul
-{- One HTTP/2 connection per channel, to the host's first address that connects: no pool, no load balancing, no name resolution beyond the system's, no proxy, no mTLS endpoints.}
+{- One HTTP/2 connection per channel at a time, made by httpc (the host's addresses tried as it does; over TLS, through the proxy of [https_proxy]): no pool, no load balancing, no name resolution beyond the system's, no mTLS endpoints.}
 {- Calls are not retried, but for streams the server did not process (REFUSED_STREAM, GOAWAY) and a token refused once ([UNAUTHENTICATED]); no retry policy nor hedging from a service config.}
 {- Messages are neither compressed nor accepted compressed.}
-{- Memory for received messages is bounded per call, not per connection: a call whose messages are not taken holds up to [max_queued] bytes of messages, a partial message of up to [max_receive] bytes and its HTTP/2 window (4 MiB each by default) before its server stops, and the connection's window (2^31 - 1 bytes by default) does not cap the sum over its calls. A smaller [connection_window] caps the part held by h2, but then calls stalled with that many bytes hold back the other calls of the connection.}
-{- h2 and hpack are pinned to a fork ([ocaml-sdks/ocaml-h2]), not a release; so is avro-simple, BigQuery Storage's Avro decoder ([ocaml-sdks/avro-simple]).}
-{- With Async, a Deferred cannot be cancelled: calls are cancelled with [Call.cancel]. With Lwt, the first connection makes SIGPIPE ignored.}
+{- Memory for received messages is bounded per call, not per connection: a call whose messages are not taken holds up to [max_queued] bytes of messages, a partial message of up to [max_receive] bytes and its HTTP/2 window (4 MiB each by default) before its server stops, and the connection's window (2^31 - 1 bytes) does not cap the sum over its calls.}
+{- A stream reset or a connection lost is seen when the call reads that far (its status unknown until then, its stream still counted on the connection); a connection whose server is gone is not noticed while the only call open has a full queue, until it reads again (a smaller [window] bounds what it reads first).}
+{- httpc and its drivers (navette) are pinned at a commit, not a release; avro-simple, BigQuery Storage's Avro decoder, to a fork ([ocaml-sdks/avro-simple]).}
+{- With Async, a Deferred cannot be cancelled: calls are cancelled with [Call.cancel]. With Lwt, creating a channel makes SIGPIPE ignored.}
 {- 64-bit integers of the protobuf messages are OCaml [int]s (63 bits).}
 {- Checked live on Pub/Sub (unary calls, [StreamingPull] and the streaming subscriber) and BigQuery Storage (the reader: sessions, [ReadRows], [SplitReadStream]), with the three runners; no other API was called over gRPC. Over 75 minutes ([checks/grpc/soak]): Google's GOAWAY and the next connection, Pub/Sub's streams ended and reopened, streams outliving their token. A REFUSED_STREAM, a keepalive timeout, a lost connection and BigQuery Storage's retries were seen against the fake server only.}}
 

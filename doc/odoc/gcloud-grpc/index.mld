@@ -1,8 +1,9 @@
 {0 gcloud-grpc}
 
 gRPC for the methods Google serves only over gRPC (Pub/Sub's
-[StreamingPull], BigQuery Storage's reads...): {!Gcloud_grpc}, without
-I/O. The runners apply its client to theirs:
+[StreamingPull], BigQuery Storage's reads...): {!Gcloud_grpc}, over
+httpc's HTTP/2. The runners apply its client to theirs and to httpc's
+driver for them:
 {{:https://ocaml-sdks.github.io/gcloud/gcloud-grpc-lwt/index.html}gcloud-grpc-lwt},
 {{:https://ocaml-sdks.github.io/gcloud/gcloud-grpc-eio/index.html}gcloud-grpc-eio},
 {{:https://ocaml-sdks.github.io/gcloud/gcloud-grpc-async/index.html}gcloud-grpc-async}.
@@ -19,12 +20,9 @@ shows them.
    {!Gcloud_grpc.Timeout}, {!Gcloud_grpc.Google},
    {!Gcloud_grpc.Percent}: framing, headers, deadlines, Google's request
    headers.}
-{- {!Gcloud_grpc.Tls_config}: TLS (CA certificates, SNI, ALPN [h2]).}
-{- {!Gcloud_grpc.Connection}: one HTTP/2 connection and its calls,
-   without I/O, with back-pressure.}
-{- {!Gcloud_grpc.Keepalive}, {!Gcloud_grpc.Backoff}: state machines.}
+{- {!Gcloud_grpc.Tls_config}: what TLS checks the server's certificate
+   against (the system's CA certificates, or others).}
+{- {!Gcloud_grpc.Keepalive}: keepalive PINGs' settings;
+   {!Gcloud_grpc.Backoff}: the delays between connection attempts.}
 {- {!Gcloud_grpc.Client}: channels, calls and typed calls, written once
-   over a runner signature.}}
-
-[gcloud-grpc.fake] ({!Gcloud_grpc_fake}) is a gRPC server without I/O,
-for tests.
+   over a runner signature and httpc's driver for it.}}

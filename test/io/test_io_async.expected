@@ -172,6 +172,10 @@ a GET, a 503: ok 1; requests 2; the verdict saw: none; delays: 0.05
 a GET, a 503, the verdict: Fail: HTTP 503 UNAVAILABLE: later; requests 1; the verdict saw: Status 503: Retry (delay 0.05, safe false); delays: none
 a POST, a 429: ok 1; requests 2; the verdict saw: Rate_limited (retry after 0.02): Rate_limit (delay 0.02); delays: 0.02
 pages, a 503, the verdict: Fail: HTTP 503 UNAVAILABLE: later; requests 1
+== not sent
+a POST, its connection refused: Not_sent, failure_verdict: Retry (delay -, safe true); retried after: Not_sent, Not_sent
+the same, one attempt: Not_sent, failure_verdict: Retry (delay -, safe true); retries 0
+a POST sent, not answered within 0.3 s: Transport, failure_verdict: Retry (delay -, safe false); retries 0; requests 1
 == credentials in logs and errors
 a token, 200: 2 events, the secret in: logs false, the error false
 a token, 401: 3 events, the secret in: logs false, the error false

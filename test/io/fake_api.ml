@@ -242,3 +242,11 @@ let stop t =
    with Unix.Unix_error _ -> ());
   Option.iter Thread.join t.thread;
   Unix.close t.socket
+
+let refusing () =
+  let s = Unix.socket Unix.PF_INET Unix.SOCK_STREAM 0 in
+  Unix.bind s (Unix.ADDR_INET (Unix.inet_addr_loopback, 0));
+  let port =
+    match Unix.getsockname s with Unix.ADDR_INET (_, p) -> p | _ -> 0
+  in
+  (Printf.sprintf "http://127.0.0.1:%d" port, fun () -> Unix.close s)

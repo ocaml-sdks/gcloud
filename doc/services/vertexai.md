@@ -376,8 +376,12 @@ the server's `Retry-After` or `RetryInfo`, at most `max_retries` times,
 and, if the policy has a `max_elapsed`, only when the delay ends within
 it, counted from the first attempt) only when the server answered that
 it did not do the work: 429 `RESOURCE_EXHAUSTED`, a 403 whose reason is
-a rate limit's, 503 `UNAVAILABLE`, 408. It is not sent again after a
-transport error, a timeout, nor a 500, 502 or 504: the program decides
+a rate limit's, 503 `UNAVAILABLE`, 408; or when the request never left
+the machine (`Other (Not_sent _)`: its connection refused, for example,
+as httpc, the runners' default HTTP client, tells; the libcurl, cohttp
+and `fetch` backends cannot, and give a transport error). It is not sent
+again after a transport error, a timeout, nor a 500, 502 or 504: the
+program decides
 (and may be billed for each attempt). `count_tokens` and the embeddings
 change nothing and are retried as idempotent requests (408, 429, 5xx,
 transport errors, timeouts).

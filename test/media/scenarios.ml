@@ -57,6 +57,8 @@ let describe = function
       Printf.sprintf "HTTP %d (%s)" a.code a.message
   | Gcloud_runtime.Error (Gcloud_runtime.Other (Openapi_runner.Transport _)) ->
       "transport error"
+  | Gcloud_runtime.Error (Gcloud_runtime.Other (Openapi_runner.Not_sent _)) ->
+      "transport error, not sent"
   | Gcloud_runtime.Error
       (Gcloud_runtime.Other (Openapi_runner.Unexpected { status; body; _ }))
     when status >= 400 ->
@@ -660,12 +662,30 @@ module Make (R : RUNNER) = struct
     shown ();
     return ()
 
+  (* A download whose connection is refused never left this machine: sent
+     again as the client's policy allows (httpc tells: Not_sent; cohttp
+     cannot: a transport error, retried too, the request being a read). *)
+  let refused_download () =
+    section "a download, its connection refused";
+    let url, free = Fake_api.refusing () in
+    let sent = ref 0 in
+    let log = function Openapi_runner.Log.Request _ -> incr sent | _ -> () in
+    let c = R.client ~base_url:url ~log () in
+    let* () =
+      expect_error "download_to" (fun () ->
+          M.download_to c (get "obj") (fun _ -> return ()))
+    in
+    free ();
+    pr "  attempts %d" !sent;
+    return ()
+
   let main server =
     let c = R.client ~base_url:(Fake_gcs.base_url server) () in
     let* () = session_logs server in
     let* () = upload_tests server c in
     let* () = credential_tests server in
     let* () = download_tests server c in
+    let* () = refused_download () in
     let* () = provider_credential_tests server in
     client_header_tests server
 end

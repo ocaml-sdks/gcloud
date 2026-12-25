@@ -9,6 +9,8 @@ a 408, then the stream: Hello|, world|!; attempts 2, released 1, slept 1 times
 a 403: HTTP 403 PERMISSION_DENIED: m; attempts 1, released 0, slept 0 times
 three 503s (2 retries): HTTP 503 UNAVAILABLE: m; attempts 3, released 0, slept 2 times
 a transport error: transport error: reset by peer; attempts 1, released 0, slept 0 times
+not sent, then the stream: Hello|, world|!; attempts 2, released 1, slept 1 times
+not sent, then generate's answer: x; attempts 2, released 1, slept 1 times
 a timeout: transport error: timed out after 0.5s; attempts 1, released 0, slept 0 times
 a 500: HTTP 500 INTERNAL: m; attempts 1, released 0, slept 0 times
 a 504: HTTP 504 DEADLINE_EXCEEDED: m; attempts 1, released 0, slept 0 times
@@ -37,6 +39,7 @@ a 500 event first: HTTP 500 INTERNAL: m; attempts 1, released 1, slept 0 times
   403, rateLimitExceeded: rate limit (delay -)
   400: fail
   transport: retry (safe false, delay -)
+  not sent: retry (safe true, delay -)
   a 2xx not decoded: fail
   Invalid_argument: fail
 == the policy's max_elapsed

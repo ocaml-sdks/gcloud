@@ -252,7 +252,8 @@ module type S = sig
       8 MiB; a positive multiple of 256 KiB, else [Invalid_argument]),
       and return the method's response. The chunk being sent is held in
       memory: when the server commits less than was sent, the rest is sent
-      again. On a transport error, a timeout or a retryable status (408,
+      again. On a transport error (a request not sent too), a timeout or
+      a retryable status (408,
       429, 5xx: {!Gcloud_runtime.classify}), it waits (backoff, or the
       server's delay: [Retry-After], [RetryInfo]; with the client's retry
       policy, {!Openapi_runner.Retry_loop}), asks the server what it has,

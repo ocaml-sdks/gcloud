@@ -528,10 +528,11 @@ let status_of = function
 
 (* Whether a generation that failed before anything was delivered is sent
    again, and after what delay: only when the server said it did not do
-   the work (a rate limit: 429, a rate limit's 403; 503 UNAVAILABLE; 408),
-   never after a transport error or a timeout, nor another 5xx: the
-   request may have reached the model, and a generation is billed. The
-   delay as the client's rules give it (Retry-After, RetryInfo). *)
+   the work (a rate limit: 429, a rate limit's 403; 503 UNAVAILABLE; 408)
+   or never got the request (Not_sent), never after a transport error or a
+   timeout, nor another 5xx: the request may have reached the model, and a
+   generation is billed. The delay as the client's rules give it
+   (Retry-After, RetryInfo). *)
 let not_performed ~now ~headers e =
   match G.failure_verdict ~now ~headers e with
   | Rate_limit { delay; _ } | Retry { delay; safe = true } -> Some delay

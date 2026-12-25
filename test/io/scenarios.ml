@@ -253,6 +253,7 @@ let runner_error : Openapi_runner.error -> string = function
         (match retry_after with Some d -> Printf.sprintf "%g" d | None -> "-")
   | Unexpected { status; _ } -> Printf.sprintf "Unexpected %d" status
   | Transport _ -> "Transport"
+  | Not_sent _ -> "Not_sent"
   | _ -> "another error"
 
 let verdict : Openapi_runner.Retry.verdict -> string =
@@ -2686,6 +2687,61 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
+  (* A request that never left this machine (its connection refused) is
+     Not_sent: the runner retries it whatever its method, and the caller of
+     a single attempt gets Not_sent, which failure_verdict says is safe to
+     send again. A POST that reached the server, which did not answer
+     within the timeout, is a Transport error: not retried, and not safe to
+     send again. *)
+  let unsent server =
+    pr "== not sent";
+    let n_codec =
+      Jsont.Object.map Fun.id
+      |> Jsont.Object.mem "n" Jsont.int ~enc:Fun.id
+      |> Jsont.Object.finish
+    in
+    let post = G.make ~meth:`POST ~path:"/v1/x" ~response:(G.Json n_codec) () in
+    let retried = ref [] in
+    let on_retry ~attempt:_ ~delay:_ e =
+      retried := runner_error e :: !retried
+    in
+    let outcome f =
+      retried := [];
+      R.catch
+        (fun () -> R.bind (f ()) (fun _ -> R.return "ok"))
+        (function
+          | G.Error (G.Other e) as x ->
+              R.return
+                (Printf.sprintf "%s, failure_verdict: %s" (runner_error e)
+                   (verdict (G.failure_verdict ~now:0. x)))
+          | e -> R.return (Printexc.to_string e))
+    in
+    let refused, free = F.refusing () in
+    let retrying = R.client_with ~retries:true ~base_url:refused G.Anonymous in
+    let* r = outcome (fun () -> R.run (R.with_ ~on_retry retrying) post) in
+    pr "a POST, its connection refused: %s; retried after: %s" r
+      (String.concat ", " (List.rev !retried));
+    let* r =
+      outcome (fun () ->
+          R.run (R.with_ ~retry:G.Retry.none ~on_retry retrying) post)
+    in
+    pr "the same, one attempt: %s; retries %d" r (List.length !retried);
+    free ();
+    F.set_handler server (fun _ ->
+        Unix.sleepf 0.6;
+        F.json {|{"n":1}|});
+    let answering =
+      R.client_with ~retries:true ~base_url:(F.base_url server) G.Anonymous
+    in
+    let* r =
+      outcome (fun () -> R.run (R.with_ ~timeout:0.3 ~on_retry answering) post)
+    in
+    pr "a POST sent, not answered within 0.3 s: %s; retries %d; requests %d" r
+      (List.length !retried)
+      (List.length (F.requests server));
+    F.clear server;
+    R.return ()
+
   let main server =
     let client = R.client ~base_url:(F.base_url server) in
     let* () = projects () in
@@ -2698,6 +2754,7 @@ module Make (R : RUNNER) = struct
     let* () = stream_deadlines server in
     let* () = with_streams server in
     let* () = verdicts server in
+    let* () = unsent server in
     let* () = secrets server in
     let* () = plain_http server in
     let* () = pages server client in

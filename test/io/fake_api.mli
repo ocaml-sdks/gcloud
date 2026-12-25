@@ -31,6 +31,12 @@ val requests : t -> request list
 (** Received since the last {!clear}, in order. *)
 
 val clear : t -> unit
+
+val refusing : unit -> string * (unit -> unit)
+(** [refusing ()] is [(url, free)]: the base URL of a port of 127.0.0.1
+    bound but not listening, whose connections are refused (no byte of a
+    request leaves the machine) until [free ()] releases the port. *)
+
 val json : ?status:int -> ?headers:(string * string) list -> string -> response
 
 (** {1 Bodies sent in pieces} *)

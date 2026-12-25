@@ -124,6 +124,7 @@ empty: false, then: a|b|c
 == timeouts and retries
 a generation answered after 1 s, the client's timeout 0.3 s: ok (requests 1: the layer's default)
 generate ~timeout:0.3, the answer held: transport error: timed out after 0.3s (requests 1: not retried)
+generate, its connection refused: Not_sent (attempts 3: sent again)
 a stream ~timeout:0.3, its first chunk held: transport error: timed out after 0.3s (requests 1)
 a consumer waiting 1 s, ~timeout:0.3: got a, then transport error: timed out after 0.3s
 a consumer waiting 1 s after each chunk of a moving stream, ~timeout:0.3: got a, then transport error: timed out after 0.3s

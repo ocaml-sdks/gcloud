@@ -334,9 +334,12 @@ idempotent by its HTTP method (`GET`, `PUT`, `DELETE`), unless the
 operation is made idempotent (`Gcloud_runtime.with_idempotent true op`); never
 another 403 or a 409. A request that httpc did not send at all (its
 connection failed first, or an HTTP/2 server refused its stream unread)
-is retried whatever its method (but by `with_response_body`, which
-makes one attempt: its callers, media downloads and Vertex AI's
-generations, see a transport error). The delay is
+fails with `Other (Not_sent _)` rather than a transport error, and is
+retried whatever its method; with one attempt (`with_response_body`,
+`Retry.none`), the caller may send it again: media downloads and Vertex
+AI's generations do (`Gcloud_runtime.failure_verdict`). The libcurl,
+cohttp and `fetch` backends cannot tell such a failure, and give a
+transport error. The delay is
 `Retry-After`, else `RetryInfo`, else exponential backoff with jitter.
 A client's policy, log function and response cache (for `GET`s with an
 `ETag`) are `Gcloud_runtime.Retry`, `Log` and `Cache` (openapi-gen's

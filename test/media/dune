@@ -17,7 +17,12 @@
  (name media_scenarios)
  (wrapped false)
  (modules scenarios)
- (libraries fake_gcs gcloud.media gcloud.runtime gcloud-api-storage.v1))
+ (libraries
+  fake_api
+  fake_gcs
+  gcloud.media
+  gcloud.runtime
+  gcloud-api-storage.v1))
 
 (library
  (name media_lwt)

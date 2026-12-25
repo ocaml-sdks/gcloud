@@ -199,6 +199,9 @@ let () =
 
 let transport = G.Error (G.Other (Openapi_runner.Transport "reset by peer"))
 
+let not_sent =
+  G.Error (G.Other (Openapi_runner.Not_sent "cannot connect: refused"))
+
 let api code status =
   G.Error
     (G.Api
@@ -215,8 +218,9 @@ let show what f =
 
 let () =
   print_endline "== retries and release";
-  (* Sent again only when the server did not do the work (429, 503,
-     408); never after a transport error, a timeout, or another 5xx. *)
+  (* Sent again only when the server did not do the work (429, 503, 408,
+     a request not sent); never after a transport error, a timeout, or
+     another 5xx. *)
   reset
     [
       Error (api 429 "RESOURCE_EXHAUSTED");
@@ -238,6 +242,12 @@ let () =
   show "three 503s (2 retries)" chunks;
   reset [ Error transport; Ok [ Bytes body ] ];
   show "a transport error" chunks;
+  (* Not sent (the connection refused): the server never saw it. *)
+  reset [ Error not_sent; Ok [ Bytes body ] ];
+  show "not sent, then the stream" chunks;
+  reset [ Error not_sent; Ok [ Bytes (chunk "x") ] ];
+  show "not sent, then generate's answer" (fun () ->
+      [ Vx.Response.text (S.generate client model prompt) ]);
   let timed_out = G.Error (G.Other (Openapi_runner.Retry.timed_out 0.5)) in
   reset [ Error timed_out; Ok [ Bytes body ] ];
   show "a timeout" chunks;
@@ -427,6 +437,7 @@ let () =
       ("403, rateLimitExceeded", verdict rate_403);
       ("400", verdict (api 400 "INVALID_ARGUMENT"));
       ("transport", verdict transport);
+      ("not sent", verdict not_sent);
       ( "a 2xx not decoded",
         verdict
           (G.Error

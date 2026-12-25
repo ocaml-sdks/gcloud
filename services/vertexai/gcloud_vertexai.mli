@@ -40,7 +40,11 @@
     has one), only when the server answered that it did not do the work:
     a rate limit ([429], a [403] whose reason is a rate limit's),
     [503 UNAVAILABLE] (Gemini overloaded), [408]; for a stream, also an
-    error event of these codes before its first chunk. Never after a
+    error event of these codes before its first chunk; and when the
+    request never left this machine ({!Openapi_runner.constructor-Not_sent}:
+    its connection refused, for example; the runners' default HTTP client,
+    httpc, tells it, the libcurl, cohttp and [fetch] backends cannot).
+    Never after a
     transport error or a timeout, nor another [5xx] ([500], [502], [504]
     [DEADLINE_EXCEEDED]): the request may have reached the model, and a
     generation retried then could be generated, and billed, twice. A

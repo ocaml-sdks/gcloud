@@ -17,9 +17,13 @@ module V = Fake_vertex
 module type RUNNER = sig
   include Vx.S
 
-  val client : ?timeout:float -> string -> client
+  val client :
+    ?timeout:float ->
+    ?log:(Openapi_runner.Log.event -> unit) ->
+    string ->
+    client
   (** At a base URL; its project is [p]; retries after 10 ms; [timeout]
-      (default 10 s). *)
+      (default 10 s); its log events to [log]. *)
 
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
@@ -1302,7 +1306,9 @@ module Make (R : RUNNER) = struct
      generation that timed out (or failed in transport, or a 500) is not sent
      again; count_tokens is, as an idempotent request, with the client's
      timeout. Gates, opened by the
-     client closing the connection, or after 1 s. *)
+     client closing the connection, or after 1 s. A generation whose
+     connection was refused never left this machine: it is sent again, as
+     the client's policy allows. *)
   let timeouts server =
     pr "== timeouts and retries";
     let json = [ ("Content-Type", "application/json") ] in
@@ -1332,6 +1338,18 @@ module Make (R : RUNNER) = struct
     in
     pr "generate ~timeout:0.3, the answer held: %s (requests %d: not retried)"
       (describe r) (count server);
+    let refused, free = F.refusing () in
+    let sent = ref 0 in
+    let log = function Openapi_runner.Log.Request _ -> incr sent | _ -> () in
+    let* r =
+      attempt (fun () -> R.generate (R.client ~log refused) eu (Vx.prompt "x"))
+    in
+    free ();
+    pr "generate, its connection refused: %s (attempts %d: sent again)"
+      (match r with
+      | Error (G.Error (G.Other (Openapi_runner.Not_sent _))) -> "Not_sent"
+      | r -> describe r)
+      !sent;
     let gs = List.init 3 (fun _ -> F.gate ()) in
     script server
       ~streams:

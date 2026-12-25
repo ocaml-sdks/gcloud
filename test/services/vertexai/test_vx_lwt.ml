@@ -7,8 +7,8 @@ let ( let* ) = Lwt.bind
 module S = Vx_scenarios.Scenarios.Make (struct
   include Vx
 
-  let client ?(timeout = 10.) base_url =
-    Gcloud_lwt.Client.make ~base_url ~timeout ~project:"p"
+  let client ?(timeout = 10.) ?log base_url =
+    Gcloud_lwt.Client.make ~base_url ~timeout ?log ~project:"p"
       ~retry:
         (Gcloud_runtime.Retry.make ~initial_delay:0.01 ~max_delay:0.01
            ~rate_limit_delay:0.01 ())

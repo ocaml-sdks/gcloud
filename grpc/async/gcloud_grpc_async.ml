@@ -100,10 +100,11 @@ let credentials_of ?quota_project c =
   in
   Gcloud_async.Auth.credentials_provider c
 
-let channel ?config ?port ?transport ?credentials ?quota_project ?on_event host
-    =
+let channel ?config ?port ?transport ?credentials ?quota_project ?allow_http
+    ?on_event host =
   let credentials = Option.map (credentials_of ?quota_project) credentials in
-  Channel.create ?config ?port ?transport ?credentials ?on_event () host
+  Channel.create ?config ?port ?transport ?credentials ?allow_http ?on_event ()
+    host
 
 let default_channel ?config ?port ?scopes ?quota_project ?on_event host =
   Deferred.bind

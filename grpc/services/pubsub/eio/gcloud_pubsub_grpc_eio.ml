@@ -76,3 +76,10 @@ let subscribe ?settings ?project ?on_event ?grace channel subscription handler =
               (try Subscriber.stop ?grace t with _ -> ());
               ignore (Eio.Promise.await ended : (unit, exn) result));
           Printexc.raise_with_backtrace e bt)
+
+let emulator_channel ?getenv ?config ?on_event ~sw ~net ~clock () =
+  Option.map
+    (fun (host, port) ->
+      Gcloud_grpc_eio.channel ?config ~port ~transport:Gcloud_grpc.Client.Plain
+        ?on_event ~sw ~net ~clock host)
+    (Gcloud_pubsub_grpc.emulator_host ?getenv ())

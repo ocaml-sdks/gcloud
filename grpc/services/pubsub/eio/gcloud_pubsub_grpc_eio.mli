@@ -42,6 +42,19 @@ include
      and type 'a scoped = sw:Eio.Switch.t -> 'a
      and type channel = Gcloud_grpc_eio.Channel.t
 
+val emulator_channel :
+  ?getenv:(string -> string option) ->
+  ?config:Gcloud_grpc.Client.config ->
+  ?on_event:(Gcloud_grpc.Client.event -> unit) ->
+  sw:Eio.Switch.t ->
+  net:_ Eio.Net.t ->
+  clock:_ Eio.Time.clock ->
+  unit ->
+  Gcloud_grpc_eio.Channel.t option
+(** A channel to the emulator of [PUBSUB_EMULATOR_HOST], if set
+    ({!Gcloud_pubsub_grpc.emulator_host}): in clear, without credentials.
+    Raises [Invalid_argument] if the variable has no port. *)
+
 val subscribe :
   ?settings:Gcloud_pubsub_grpc.settings ->
   ?project:string ->

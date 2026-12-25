@@ -51,6 +51,7 @@ val channel :
   ?transport:Gcloud_grpc.Client.transport ->
   ?credentials:Gcloud_eio.Auth.credentials ->
   ?quota_project:string ->
+  ?allow_http:bool ->
   ?on_event:(Gcloud_grpc.Client.event -> unit) ->
   sw:Eio.Switch.t ->
   net:_ Eio.Net.t ->
@@ -59,8 +60,9 @@ val channel :
   Channel.t
 (** [channel ~sw ~net ~clock host]: {!Channel.create} for calls to [host]
     (e.g. [pubsub.googleapis.com]), with [credentials] (none by default:
-    for emulators and tests); [on_event]: what happens to its connections
-    ({!Gcloud_grpc.Client.type-event}). *)
+    for emulators and tests); [allow_http]: credentials may go in clear to
+    another machine than this one; [on_event]: what happens to its
+    connections ({!Gcloud_grpc.Client.type-event}). *)
 
 val default_channel :
   ?config:Gcloud_grpc.Client.config ->

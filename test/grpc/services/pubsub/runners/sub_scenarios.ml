@@ -1,7 +1,8 @@
 (* The subscriber with each runner over localhost TLS (a test CA),
    against Pub/Sub in memory (Fake_pubsub_grpc) served by the fake gRPC
    server in a thread (Fake_tcp): messages acknowledged, a handler that
-   fails and its message delivered again, a stop with a handler running.
+   fails and its message delivered again, a stop with a handler running;
+   and the emulator's channel, in clear, from PUBSUB_EMULATOR_HOST.
    Waits are bounded in real time. *)
 
 open Gcloud_grpc
@@ -24,6 +25,9 @@ module type RUNNER = sig
     port:int ->
     string ->
     Channel.t
+
+  val emulator_channel : getenv:(string -> string option) -> Channel.t option
+  (** The runner's [Sub.emulator_channel]. *)
 
   val run : (unit -> 'a io) -> 'a
   val sleep : float -> unit io
@@ -51,7 +55,7 @@ let config =
 
 (* Pub/Sub in memory on a localhost port; its timers are threads, which
    take the server's lock. *)
-let start_pubsub () =
+let start_pubsub ?(tls = true) () =
   let srv = ref None in
   let locked f =
     match !srv with
@@ -75,7 +79,9 @@ let start_pubsub () =
   let ps = Fps.create clock ~subscription:sub_name in
   let s =
     Fake_tcp.start
-      ~tls:(Fake.Test_ca.server ~alpn:[ "h2" ] (Lazy.force ca))
+      ?tls:
+        (if tls then Some (Fake.Test_ca.server ~alpn:[ "h2" ] (Lazy.force ca))
+         else None)
       ~lifetime:60.
       (fun fs ->
         (* Called by the server's thread, its lock held: the newest
@@ -171,5 +177,31 @@ module Make (R : RUNNER) = struct
         R.Channel.shutdown ~grace:1. ch);
     Fake_tcp.stop srv
 
-  let all () = delivery ()
+  (* The emulator's channel: in clear, to PUBSUB_EMULATOR_HOST. *)
+  let emulator () =
+    let srv, ps = start_pubsub ~tls:false () in
+    let locked f = locked srv f in
+    let host = Printf.sprintf "127.0.0.1:%d" (Fake_tcp.port srv) in
+    let ch =
+      R.emulator_channel ~getenv:(function
+        | "PUBSUB_EMULATOR_HOST" -> Some host
+        | _ -> None)
+    in
+    check (R.name ^ ": emulator channel") (Option.is_some ch);
+    let ch = Option.get ch in
+    R.run (fun () ->
+        let s =
+          R.unscope (S.start ~settings ch sub_name (fun _ -> R.return ()))
+        in
+        locked (fun () -> Fps.publish ps "e");
+        let* ok = poll (fun () -> locked (fun () -> Fps.acked ps = [ "e" ])) in
+        check (R.name ^ ": emulator: acked") ok;
+        let* () = S.stop ~grace:0.5 s in
+        let* () = S.wait s in
+        R.Channel.shutdown ~grace:1. ch);
+    Fake_tcp.stop srv
+
+  let all () =
+    delivery ();
+    emulator ()
 end

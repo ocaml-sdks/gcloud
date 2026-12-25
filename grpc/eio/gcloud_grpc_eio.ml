@@ -134,10 +134,10 @@ let credentials_of ?quota_project c =
   in
   Gcloud_eio.Auth.credentials_provider c
 
-let channel ?config ?port ?transport ?credentials ?quota_project ?on_event ~sw
-    ~net ~clock host =
+let channel ?config ?port ?transport ?credentials ?quota_project ?allow_http
+    ?on_event ~sw ~net ~clock host =
   let credentials = Option.map (credentials_of ?quota_project) credentials in
-  Channel.create ?config ?port ?transport ?credentials ?on_event
+  Channel.create ?config ?port ?transport ?credentials ?allow_http ?on_event
     (scope ~sw ~net ~clock) host
 
 let default_channel ?config ?port ?scopes ?quota_project ?on_event ~sw ~net

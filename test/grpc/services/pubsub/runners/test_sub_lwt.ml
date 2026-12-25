@@ -16,6 +16,10 @@ module R = struct
   let channel ?config ~transport ~port host =
     Gcloud_grpc_lwt.channel ?config ~transport ~port host
 
+  let emulator_channel ~getenv =
+    Gcloud_pubsub_grpc_lwt.emulator_channel ~getenv ~config:Sub_scenarios.config
+      ()
+
   let run f = Lwt_main.run (f ())
   let sleep = Lwt_unix.sleep
 

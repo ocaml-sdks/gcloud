@@ -25,6 +25,12 @@ module R = struct
     Gcloud_grpc_eio.channel ?config ~transport ~port ~sw:(get switch)
       ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) host
 
+  let emulator_channel ~getenv =
+    let env = get env in
+    Gcloud_pubsub_grpc_eio.emulator_channel ~getenv ~config:Sub_scenarios.config
+      ~sw:(get switch) ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+      ()
+
   let run f = f ()
   let sleep d = Eio.Time.sleep (Eio.Stdenv.clock (get env)) d
 

@@ -20,6 +20,10 @@ module R = struct
   let channel ?config ~transport ~port host =
     Gcloud_grpc_async.channel ?config ~transport ~port host
 
+  let emulator_channel ~getenv =
+    Gcloud_pubsub_grpc_async.emulator_channel ~getenv
+      ~config:Sub_scenarios.config ()
+
   let run f = Async_unix.Thread_safe.block_on_async_exn f
   let sleep d = Async_unix.after (Core.Time_float.Span.of_sec d)
 

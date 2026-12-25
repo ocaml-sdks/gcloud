@@ -676,8 +676,8 @@ end
 module Memory_client = struct
   type t = (status:int -> headers:(string * string) list -> unit) option
 
-  let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?credentials:_
-      ?on_response ?on_retry:_ ?verdict:_ (c : t) : t =
+  let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?base_url:_
+      ?credentials:_ ?on_response ?on_retry:_ ?verdict:_ (c : t) : t =
     match (c, on_response) with
     | Some f, Some g ->
         Some
@@ -735,7 +735,7 @@ module Memory = struct
           body = "";
         }
 
-    let protect ~finally f = Fun.protect ~finally f
+    let protect f ~finally = Fun.protect ~finally f
 
     let with_response_body _ _ f =
       let status, headers, chunks = !response in
@@ -785,7 +785,7 @@ module Memory_retry = struct
         ()
 
     let exchange _ _ = failwith "exchange"
-    let protect ~finally f = Fun.protect ~finally f
+    let protect f ~finally = Fun.protect ~finally f
 
     let with_response_body on_response _ f =
       if !first then (
@@ -897,7 +897,7 @@ module Memory_elapsed = struct
                   body = "";
                 })
 
-    let protect ~finally f = Fun.protect ~finally f
+    let protect f ~finally = Fun.protect ~finally f
     let with_response_body _ _ _ = failwith "with_response_body"
   end)
 end
@@ -940,7 +940,7 @@ module Memory_download_elapsed = struct
         ~max_elapsed:1. ()
 
     let exchange _ _ = failwith "exchange"
-    let protect ~finally f = Fun.protect ~finally f
+    let protect f ~finally = Fun.protect ~finally f
 
     let with_response_body on_response (op : _ Gcloud_runtime.op) f =
       incr requests;

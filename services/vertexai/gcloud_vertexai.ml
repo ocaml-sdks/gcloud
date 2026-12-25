@@ -569,7 +569,7 @@ module Make (R : RUNNER) = struct
     let map f x = R.bind x (fun v -> R.return (f v))
     let fail = R.fail
     let catch = R.catch
-    let protect f ~finally = R.protect ~finally f
+    let protect = R.protect
   end
 
   module Loop = Openapi_runner.Retry_loop (Io)
@@ -697,7 +697,7 @@ module Make (R : RUNNER) = struct
     if not (Atomic.compare_and_set c.c_busy false true) then
       R.fail
         (Invalid_argument "Gcloud_vertexai: a send of this chat is running")
-    else R.protect ~finally:(fun () -> Atomic.set c.c_busy false) f
+    else R.protect f ~finally:(fun () -> Atomic.set c.c_busy false)
 
   let model_turn content parts =
     match (content, parts) with
@@ -753,7 +753,8 @@ module Make (R : RUNNER) = struct
         stream_raw ?timeout client c.c_settings c.c_model
           (List.rev (u :: c.c_history))
           (fun next ->
-            R.protect ~finally (fun () ->
+            R.protect
+              (fun () ->
                 f (fun () ->
                     let* e =
                       R.catch next (fun e ->
@@ -769,7 +770,8 @@ module Make (R : RUNNER) = struct
                         R.return (Some r)
                     | None ->
                         complete := true;
-                        R.return None))))
+                        R.return None))
+              ~finally))
 
   type handler = Api.Function_call.t -> (Jsont.json SMap.t, string) result io
 

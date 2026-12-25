@@ -143,6 +143,7 @@ module Client : sig
     ?retry:Openapi_runner.Retry.t ->
     ?headers:(string * string) list ->
     ?follow_redirects:bool ->
+    ?base_url:string ->
     ?credentials:bool ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
@@ -158,7 +159,8 @@ module Client : sig
       [headers] (replacing the operation's and the client's; not
       [Authorization], [x-goog-api-key] nor [x-goog-user-project]:
       [Invalid_argument]), whether to
-      [follow_redirects], [~credentials:false] (none of the client's
+      [follow_redirects], [base_url] (in place of every operation's root
+      URL, as {!make}'s; the credentials go there too), [~credentials:false] (none of the client's
       credentials: no [Authorization], API key or [x-goog-user-project], no
       token fetched, plain [http] as without credentials: {!make}'s
       [allow_http]), [on_response] (every

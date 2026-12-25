@@ -44,8 +44,8 @@ module Scripted = struct
   type nonrec client = client
 
   module Client = struct
-    let with_ ?timeout ?retry:_ ?headers:_ ?follow_redirects:_ ?credentials:_
-        ?on_response ?on_retry:_ ?verdict:_ c =
+    let with_ ?timeout ?retry:_ ?headers:_ ?follow_redirects:_ ?base_url:_
+        ?credentials:_ ?on_response ?on_retry:_ ?verdict:_ c =
       {
         timeout = (match timeout with Some _ -> timeout | None -> c.timeout);
         on_response =
@@ -71,7 +71,7 @@ module Scripted = struct
     clock := !clock +. d
 
   let now _ = !clock
-  let protect ~finally f = Fun.protect ~finally f
+  let protect f ~finally = Fun.protect ~finally f
 
   let with_response_body { timeout; on_response } _op f =
     incr attempts;

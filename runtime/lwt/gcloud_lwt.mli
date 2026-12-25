@@ -198,6 +198,7 @@ module Client : sig
     ?retry:Openapi_runner.Retry.t ->
     ?headers:(string * string) list ->
     ?follow_redirects:bool ->
+    ?base_url:string ->
     ?credentials:bool ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
@@ -229,6 +230,10 @@ module Client : sig
       - [follow_redirects]: whether redirects are followed (by default,
         yes, unless the operation's response is raw). The credentials are
         not sent after a redirect to another origin.
+      - [base_url] replaces the root URL of every operation, as {!make}'s
+        does: an emulator's, for example. The credentials go there too,
+        with the check of plain [http] of {!make}: give a URL that the
+        program chose, never one that a response gave.
       - With [~credentials:false], the requests carry none of the client's
         credentials: no [Authorization], no API key, no
         [x-goog-user-project], and no token is fetched. Such a request may

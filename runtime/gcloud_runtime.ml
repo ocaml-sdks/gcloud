@@ -1483,6 +1483,7 @@ module type RUNNER = sig
       ?retry:Openapi_runner.Retry.t ->
       ?headers:(string * string) list ->
       ?follow_redirects:bool ->
+      ?base_url:string ->
       ?credentials:bool ->
       ?on_response:(status:int -> headers:(string * string) list -> unit) ->
       ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
@@ -1501,7 +1502,7 @@ module type RUNNER = sig
   val run : client -> 'a op -> 'a io
   val sleep : client -> float -> unit io
   val now : client -> float
-  val protect : finally:(unit -> unit) -> (unit -> 'a io) -> 'a io
+  val protect : (unit -> 'a io) -> finally:(unit -> unit) -> 'a io
 
   val with_response_body :
     client ->

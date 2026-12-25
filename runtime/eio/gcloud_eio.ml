@@ -157,14 +157,14 @@ module Client = struct
 
   let retry_policy c = (R.Client.config c.runner).retry
 
-  let with_ ?timeout ?retry ?headers ?follow_redirects ?credentials ?on_response
-      ?on_retry ?verdict c =
+  let with_ ?timeout ?retry ?headers ?follow_redirects ?base_url ?credentials
+      ?on_response ?on_retry ?verdict c =
     Option.iter (Gcloud_runtime.client_headers ~what) headers;
     {
       c with
       runner =
-        R.Client.with_ ?timeout ?retry ?headers ?follow_redirects ?credentials
-          ?on_response ?on_retry ?verdict c.runner;
+        R.Client.with_ ?timeout ?retry ?headers ?follow_redirects ?base_url
+          ?credentials ?on_response ?on_retry ?verdict c.runner;
       send_credentials = Option.value credentials ~default:c.send_credentials;
     }
 end
@@ -277,9 +277,9 @@ module Runner = struct
   let sleep (c : client) d = R.sleep c.conn d
   let now (c : client) = R.now c.conn
 
-  (* Fun.protect: finally also runs when the fibre is cancelled (the
-     Cancelled exception), which catch lets through. *)
-  let protect ~finally f = Fun.protect ~finally f
+  (* finally also runs when the fibre is cancelled (the Cancelled
+     exception), which catch lets through. *)
+  let protect = Io.protect
 
   (* Without a deadline: the layers' requests take none. *)
   let with_response_body c op f = with_response_body c op f

@@ -896,44 +896,50 @@ module Make (R : RUNNER) = struct
          publisher (its scope can run nothing more), rather than their
          promises and flush waiting for good. *)
       let settled = ref false in
-      R.protect ~finally:(fun () ->
-          if not !settled then (
-            settled := true;
-            t.closed <- true;
-            List.iter (fun i -> settle t i (Error Closed)) b.items;
-            let dropped = Batching.finished t.batches b ~ok:false in
-            List.iter (fun i -> settle t i (Error Closed)) dropped;
-            broadcast t.idle))
-      @@ fun () ->
-      let* r =
-        R.catch
-          (fun () ->
-            let* topic = topic t in
-            let* ids =
-              publish_raw t.client topic (List.map (fun i -> i.message) b.items)
-            in
-            R.return (Ok ids))
-          (fun e -> R.return (Error e))
+      let finally () =
+        if not !settled then (
+          settled := true;
+          t.closed <- true;
+          List.iter (fun i -> settle t i (Error Closed)) b.items;
+          let dropped = Batching.finished t.batches b ~ok:false in
+          List.iter (fun i -> settle t i (Error Closed)) dropped;
+          broadcast t.idle)
       in
-      settled := true;
-      let ok =
-        match r with
-        | Ok ids when List.length ids = List.length b.items ->
-            List.iter2 (fun i id -> settle t i (Ok id)) b.items ids;
-            true
-        | Ok _ ->
-            let e = Failure "Gcloud_pubsub: a publish answered too few ids" in
-            List.iter (fun i -> settle t i (Error e)) b.items;
-            false
-        | Error e ->
-            List.iter (fun i -> settle t i (Error e)) b.items;
-            false
-      in
-      let dropped = Batching.finished t.batches b ~ok in
-      List.iter (fun i -> settle t i (Error (Paused b.key))) dropped;
-      broadcast t.idle;
-      pump t;
-      R.return ()
+      R.protect
+        (fun () ->
+          let* r =
+            R.catch
+              (fun () ->
+                let* topic = topic t in
+                let* ids =
+                  publish_raw t.client topic
+                    (List.map (fun i -> i.message) b.items)
+                in
+                R.return (Ok ids))
+              (fun e -> R.return (Error e))
+          in
+          settled := true;
+          let ok =
+            match r with
+            | Ok ids when List.length ids = List.length b.items ->
+                List.iter2 (fun i id -> settle t i (Ok id)) b.items ids;
+                true
+            | Ok _ ->
+                let e =
+                  Failure "Gcloud_pubsub: a publish answered too few ids"
+                in
+                List.iter (fun i -> settle t i (Error e)) b.items;
+                false
+            | Error e ->
+                List.iter (fun i -> settle t i (Error e)) b.items;
+                false
+          in
+          let dropped = Batching.finished t.batches b ~ok in
+          List.iter (fun i -> settle t i (Error (Paused b.key))) dropped;
+          broadcast t.idle;
+          pump t;
+          R.return ())
+        ~finally
 
     let publish t (message : outgoing) =
       let p, answer = R.promise () in
@@ -1172,13 +1178,13 @@ module Make (R : RUNNER) = struct
       t.requests <- t.requests + 1;
       R.spawn t.scope (fun () ->
           R.protect
-            ~finally:(fun () ->
-              t.requests <- t.requests - 1;
-              broadcast t.changed)
             (fun () ->
               R.catch f (fun e ->
                   report t (Ack_request_failed e);
-                  R.return ())))
+                  R.return ()))
+            ~finally:(fun () ->
+              t.requests <- t.requests - 1;
+              broadcast t.changed))
 
     (* Acks with exactly-once delivery: transient refusals sent again. *)
     let rec send_acks t attempt hs =
@@ -1263,30 +1269,32 @@ module Make (R : RUNNER) = struct
         if key <> "" then Hashtbl.remove t.busy key
       in
       R.spawn t.scope (fun () ->
-          R.protect ~finally:(fun () ->
+          R.protect
+            (fun () ->
+              let* r =
+                R.catch
+                  (fun () ->
+                    let* () = t.handler h.m in
+                    R.return None)
+                  (fun e -> R.return (Some e))
+              in
+              settle ();
+              (match r with
+              | None ->
+                  t.st <- { t.st with handled = t.st.handled + 1 };
+                  queue t h ~ack:true
+              | Some e ->
+                  t.st <- { t.st with failed = t.st.failed + 1 };
+                  report t (Handler_failed (h.m, e));
+                  if t.s.nack_on_error then queue t h ~ack:false
+                  else release t h);
+              dispatch t;
+              broadcast t.changed;
+              R.return ())
+            ~finally:(fun () ->
               if not !settled then (
                 settle ();
-                release t h))
-          @@ fun () ->
-          let* r =
-            R.catch
-              (fun () ->
-                let* () = t.handler h.m in
-                R.return None)
-              (fun e -> R.return (Some e))
-          in
-          settle ();
-          (match r with
-          | None ->
-              t.st <- { t.st with handled = t.st.handled + 1 };
-              queue t h ~ack:true
-          | Some e ->
-              t.st <- { t.st with failed = t.st.failed + 1 };
-              report t (Handler_failed (h.m, e));
-              if t.s.nack_on_error then queue t h ~ack:false else release t h);
-          dispatch t;
-          broadcast t.changed;
-          R.return ())
+                release t h)))
 
     let receive t msgs =
       let now = R.now t.client in

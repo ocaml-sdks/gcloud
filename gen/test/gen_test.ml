@@ -402,8 +402,8 @@ module Sync = struct
 
   (* One client, whatever the settings: the requests are printed. *)
   module Client = struct
-    let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?credentials:_
-        ?on_response:_ ?on_retry:_ ?verdict:_ () =
+    let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?base_url:_
+        ?credentials:_ ?on_response:_ ?on_retry:_ ?verdict:_ () =
       ()
   end
 
@@ -468,7 +468,7 @@ module Sync = struct
     let status, headers, body = send op in
     { Gcloud_runtime.status; headers; body }
 
-  let protect ~finally f = Fun.protect ~finally f
+  let protect f ~finally = Fun.protect ~finally f
 
   let with_response_body () op f =
     let status, headers, body = send op in

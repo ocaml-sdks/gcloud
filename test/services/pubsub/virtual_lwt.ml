@@ -34,7 +34,7 @@ module Base = struct
   let fail = Lwt.fail
   let catch = Lwt.catch
 
-  let protect ~finally f =
+  let protect f ~finally =
     Lwt.finalize f (fun () ->
         finally ();
         Lwt.return_unit)

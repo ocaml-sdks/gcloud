@@ -623,8 +623,8 @@ module Virtual = struct
   }
 
   module Client = struct
-    let with_ ?timeout ?retry ?headers:_ ?follow_redirects:_ ?credentials:_
-        ?on_response:_ ?on_retry:_ ?verdict:_ c =
+    let with_ ?timeout ?retry ?headers:_ ?follow_redirects:_ ?base_url:_
+        ?credentials:_ ?on_response:_ ?on_retry:_ ?verdict:_ c =
       {
         c with
         timeout = (match timeout with Some _ -> timeout | None -> c.timeout);
@@ -639,7 +639,7 @@ module Virtual = struct
   let sleep c d = c.s.now <- c.s.now +. d
   let now c = c.s.now
   let default_project _ = Some "p"
-  let protect ~finally f = Fun.protect ~finally f
+  let protect f ~finally = Fun.protect ~finally f
   let with_response_body _ _ _ = failwith "with_response_body"
 
   let on_failure f cleanup =

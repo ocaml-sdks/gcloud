@@ -880,6 +880,7 @@ module type RUNNER = sig
       ?retry:Openapi_runner.Retry.t ->
       ?headers:(string * string) list ->
       ?follow_redirects:bool ->
+      ?base_url:string ->
       ?credentials:bool ->
       ?on_response:(status:int -> headers:(string * string) list -> unit) ->
       ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
@@ -891,7 +892,8 @@ module type RUNNER = sig
       client
     (** The runner's [Client.with_] ([Gcloud_lwt.Client.with_]): the
         client with other settings for its calls, such as another timeout
-        or retry policy. *)
+        or retry policy. Its first five arguments are those of
+        {!Openapi_runner.RUNNER}'s [with_]. *)
   end
 
   val return : 'a -> 'a io
@@ -907,14 +909,15 @@ module type RUNNER = sig
   val sleep : client -> float -> unit io
   val now : client -> float
 
-  val protect : finally:(unit -> unit) -> (unit -> 'a io) -> 'a io
-  (** [protect ~finally f]: [f ()], then [finally ()] however it ends:
+  val protect : (unit -> 'a io) -> finally:(unit -> unit) -> 'a io
+  (** [protect f ~finally]: [f ()], then [finally ()] however it ends:
       with a result, a failure, or a cancellation (Lwt: the promise
-      cancelled; Eio: the fibre cancelled; Async has none) —
-      [Lwt.finalize], [Fun.protect], [Monitor.protect]. [catch] does not
-      see an Eio cancellation: state to restore whatever happens (a lock,
-      a counter, a flag) is restored here. [finally] runs at once, does no
-      I/O, and must not raise. *)
+      cancelled; Eio: the fibre cancelled; Async has none). It is the
+      runner's {!Openapi_runner.IO} [protect] ([Gcloud_lwt.Io.protect]).
+      [catch] does not see an Eio cancellation: state to restore whatever
+      happens (a lock, a counter, a flag) is restored here. [finally] runs
+      at once and does no I/O; if it raises, its exception is the
+      result. *)
 
   val with_response_body :
     client ->

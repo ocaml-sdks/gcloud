@@ -153,14 +153,14 @@ module Client = struct
 
   let retry_policy c = (R.Client.config c.runner).retry
 
-  let with_ ?timeout ?retry ?headers ?follow_redirects ?credentials ?on_response
-      ?on_retry ?verdict c =
+  let with_ ?timeout ?retry ?headers ?follow_redirects ?base_url ?credentials
+      ?on_response ?on_retry ?verdict c =
     Option.iter (Gcloud_runtime.client_headers ~what) headers;
     {
       c with
       runner =
-        R.Client.with_ ?timeout ?retry ?headers ?follow_redirects ?credentials
-          ?on_response ?on_retry ?verdict c.runner;
+        R.Client.with_ ?timeout ?retry ?headers ?follow_redirects ?base_url
+          ?credentials ?on_response ?on_retry ?verdict c.runner;
       send_credentials = Option.value credentials ~default:c.send_credentials;
     }
 end
@@ -270,16 +270,14 @@ let with_response_body ?deadline (client : Client.t) op f =
                           (Gcloud_runtime.Error
                              (Gcloud_runtime.of_runner_error e))))
           in
-          Monitor.protect
-            ~finally:(fun () ->
-              Pipe.close_read d.body;
-              return ())
+          Io.protect
             (fun () ->
               f d.status
                 (List.map
                    (fun (k, v) -> (String.lowercase_ascii k, v))
                    d.headers)
-                read))
+                read)
+            ~finally:(fun () -> Pipe.close_read d.body))
 
 module Runner = struct
   type 'a io = 'a Deferred.t
@@ -294,13 +292,7 @@ module Runner = struct
   let run = run
   let sleep _ d = R.sleep d
   let now _ = R.now ()
-
-  let protect ~finally f =
-    Monitor.protect ~extract_exn:true
-      ~finally:(fun () ->
-        finally ();
-        return ())
-      f
+  let protect = Io.protect
 
   (* Without a deadline: the layers' requests take none. *)
   let with_response_body c op f = with_response_body c op f

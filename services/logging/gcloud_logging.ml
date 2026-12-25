@@ -777,11 +777,6 @@ module Make (R : RUNNER) = struct
                    rather than [sending] left set and every flush waiting
                    for good. *)
                 R.protect
-                  ~finally:(fun () ->
-                    if not !settled then (
-                      settle ();
-                      report w (Dropped { entries = List.length batch });
-                      dead w))
                   (fun () ->
                     let* r =
                       R.catch
@@ -800,7 +795,12 @@ module Make (R : RUNNER) = struct
                     settle ();
                     wake w;
                     kick w;
-                    return ()))
+                    return ())
+                  ~finally:(fun () ->
+                    if not !settled then (
+                      settle ();
+                      report w (Dropped { entries = List.length batch });
+                      dead w)))
           then (
             Batch.sent w.batch batch;
             w.finished <- w.finished + List.length batch;

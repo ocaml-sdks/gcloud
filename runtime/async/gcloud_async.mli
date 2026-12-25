@@ -111,6 +111,7 @@ module Client : sig
     ?retry:Openapi_runner.Retry.t ->
     ?headers:(string * string) list ->
     ?follow_redirects:bool ->
+    ?base_url:string ->
     ?credentials:bool ->
     ?on_response:(status:int -> headers:(string * string) list -> unit) ->
     ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->

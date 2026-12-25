@@ -152,14 +152,14 @@ module Client = struct
 
   let retry_policy c = (R.Client.config c.runner).retry
 
-  let with_ ?timeout ?retry ?headers ?follow_redirects ?credentials ?on_response
-      ?on_retry ?verdict c =
+  let with_ ?timeout ?retry ?headers ?follow_redirects ?base_url ?credentials
+      ?on_response ?on_retry ?verdict c =
     Option.iter (Gcloud_runtime.client_headers ~what) headers;
     {
       c with
       runner =
-        R.Client.with_ ?timeout ?retry ?headers ?follow_redirects ?credentials
-          ?on_response ?on_retry ?verdict c.runner;
+        R.Client.with_ ?timeout ?retry ?headers ?follow_redirects ?base_url
+          ?credentials ?on_response ?on_retry ?verdict c.runner;
       send_credentials = Option.value credentials ~default:c.send_credentials;
     }
 end
@@ -262,11 +262,9 @@ let with_response_body ?deadline (client : Client.t) op f =
                op))
         (fun (d : R.download) ->
           let read () = runner_errors (fun () -> Lwt_stream.get d.body) in
-          Lwt.finalize
+          Io.protect
             (fun () -> f d.status (lowercase d.headers) read)
-            (fun () ->
-              d.close ();
-              Lwt.return ()))
+            ~finally:d.close)
 
 module Runner = struct
   type 'a io = 'a Lwt.t
@@ -281,11 +279,7 @@ module Runner = struct
   let run = run
   let sleep _ d = R.sleep d
   let now _ = R.now ()
-
-  let protect ~finally f =
-    Lwt.finalize f (fun () ->
-        finally ();
-        Lwt.return_unit)
+  let protect = Io.protect
 
   (* Without a deadline: the layers' requests take none. *)
   let with_response_body c op f = with_response_body c op f

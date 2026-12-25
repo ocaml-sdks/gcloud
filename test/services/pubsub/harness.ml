@@ -40,7 +40,7 @@ module type BASE = sig
   val fail : exn -> 'a io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
 
-  val protect : finally:(unit -> unit) -> (unit -> 'a io) -> 'a io
+  val protect : (unit -> 'a io) -> finally:(unit -> unit) -> 'a io
   (** [finally] also on a cancellation (Eio's [catch] re-raises it
       without calling its handler). *)
 
@@ -104,8 +104,8 @@ module Runner (B : BASE) = struct
 
   (* One client, whatever the settings: the fake answers at once. *)
   module Client = struct
-    let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?credentials:_
-        ?on_response:_ ?on_retry:_ ?verdict:_ () =
+    let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?base_url:_
+        ?credentials:_ ?on_response:_ ?on_retry:_ ?verdict:_ () =
       ()
   end
 

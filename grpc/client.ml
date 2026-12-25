@@ -449,6 +449,7 @@ struct
     headers_waiters : Waiters.t;
     mutable cancel_request : unit -> unit;
     mutable cancelled_early : bool;
+    mutable on_final : unit -> unit; (* called once, with the status *)
   }
 
   and channel = {
@@ -541,7 +542,10 @@ struct
       Waiters.wake a.readers;
       Waiters.wake a.opened;
       Waiters.wake a.headers_waiters;
-      changed a.a_ch)
+      changed a.a_ch;
+      let f = a.on_final in
+      a.on_final <- ignore;
+      f ())
 
   (* httpc will not write what is still queued. *)
   let release a =
@@ -753,6 +757,7 @@ struct
         headers_waiters = Waiters.create ();
         cancel_request = ignore;
         cancelled_early = false;
+        on_final = ignore;
       }
     in
     List.iter (fun m -> Queue.push (Frame.encode m, ignore) a.out) replay;
@@ -1027,6 +1032,40 @@ struct
                        (until -. R.now ()))))
         | None -> return (Ok ())
 
+    let retry_kind c =
+      match (c.cancelled, c.replay, c.cur) with
+      | None, Some _, Some a -> (
+          match a.final with
+          | Some s
+            when s.refused
+                 && c.retries < c.ch.config.transparent_retries
+                 && a.headers = None ->
+              Some `Refused
+          | Some s
+            when s.code = Code.Unauthenticated
+                 && s.origin = Status.Server && (not c.auth_retried)
+                 && c.ch.credentials <> None && a.received = 0
+                 && Option.is_some c.replay ->
+              Some `Unauthenticated
+          | _ -> None)
+      | _ -> None
+
+    (* Once the attempt has its status and is not sent again (a refused
+       call, a call refused UNAUTHENTICATED, a call that waits for ready
+       and was not sent), the call has ended: its deadline's timer, which
+       keeps the call, its attempt and their buffers, is cancelled. *)
+    let watch_end c a =
+      let check () =
+        match c.cur with
+        | Some x
+          when x == a
+               && retry_kind c = None
+               && not (a.unsent && c.wait_for_ready && c.cancelled = None) ->
+            end_call c
+        | _ -> ()
+      in
+      if a.final <> None then check () else a.on_final <- check
+
     (* Opens the call's stream: an attempt, with what was sent before;
        returns once httpc has opened its stream, or it has ended. *)
     let rec open_stream ?rejected c =
@@ -1053,6 +1092,7 @@ struct
                    (Option.value c.max_queued ~default:c.ch.config.max_queued))
           in
           c.cur <- Some a;
+          watch_end c a;
           let* () =
             if a.pulled || a.final <> None then return ()
             else
@@ -1070,24 +1110,6 @@ struct
                  that waits for ready tries again after the backoff. *)
               open_stream c
           | _ -> return ())
-
-    let retry_kind c =
-      match (c.cancelled, c.replay, c.cur) with
-      | None, Some _, Some a -> (
-          match a.final with
-          | Some s
-            when s.refused
-                 && c.retries < c.ch.config.transparent_retries
-                 && a.headers = None ->
-              Some `Refused
-          | Some s
-            when s.code = Code.Unauthenticated
-                 && s.origin = Status.Server && (not c.auth_retried)
-                 && c.ch.credentials <> None && a.received = 0
-                 && Option.is_some c.replay ->
-              Some `Unauthenticated
-          | _ -> None)
-      | _ -> None
 
     let rec settle c =
       match retry_kind c with

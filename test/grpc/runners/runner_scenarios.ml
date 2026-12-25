@@ -38,6 +38,9 @@ let echo_m kind name =
 let unary_m = echo_m Method.Unary "Unary"
 let server_m = echo_m Method.Server_streaming "Server"
 let bidi_m = echo_m Method.Bidi_streaming "Bidi"
+let client_m = echo_m Method.Client_streaming "Unary"
+let missing_m = echo_m Method.Server_streaming "Missing"
+let slow_m = echo_m Method.Bidi_streaming "Slow"
 let ca = lazy (Fake.Test_ca.create ())
 
 let config =
@@ -228,8 +231,62 @@ module Make (R : RUNNER) = struct
         R.Channel.shutdown ~grace:1. ch);
     Fake_tcp.stop srv
 
+  (* Calls with a distant deadline that end every way (a single response
+     as [unary] takes it, a stream read to its end, an error, a
+     cancellation) are not kept until their deadline: once the calls have
+     ended, a full major collection reclaims them. *)
+  let released () =
+    let srv = start_server () in
+    let ch = channel srv in
+    let rounds = 50 in
+    let calls = Weak.create (4 * rounds) in
+    let keep i s = Weak.set calls i (Some (R.Stream.call s)) in
+    let timeout = 600. in
+    R.run (fun () ->
+        let rec round i =
+          if i = rounds then R.return ()
+          else
+            let* s = R.client_streaming ~timeout ch client_m in
+            let* () = R.Stream.send s "u" in
+            let* r = R.Stream.finish s in
+            check "unary-like" (r = "u");
+            keep (4 * i) s;
+            let* s = R.server_streaming ~timeout ch server_m "s" in
+            let rec drain n =
+              R.bind (R.Stream.recv s) (function
+                | Some _ -> drain (n + 1)
+                | None -> R.return n)
+            in
+            let* n = drain 0 in
+            check "streamed" (n = 3);
+            keep ((4 * i) + 1) s;
+            let* s = R.server_streaming ~timeout ch missing_m "m" in
+            let* code = catch_code (fun () -> R.Stream.recv s) in
+            check "error" (code = Some Code.Not_found);
+            keep ((4 * i) + 2) s;
+            let* s = R.bidi_streaming ~timeout ch slow_m in
+            R.Stream.cancel s;
+            let* st = R.Stream.status s in
+            check "cancel" (st.code = Code.Cancelled);
+            keep ((4 * i) + 3) s;
+            round (i + 1)
+        in
+        round 0);
+    Gc.full_major ();
+    let alive = ref 0 in
+    for i = 0 to Weak.length calls - 1 do
+      if Weak.check calls i then incr alive
+    done;
+    if !alive > 4 then
+      Printf.printf "%s: %d of %d ended calls still reachable\n%!" R.name !alive
+        (Weak.length calls);
+    check "ended calls released" (!alive <= 4);
+    R.run (fun () -> R.Channel.shutdown ~grace:1. ch);
+    Fake_tcp.stop srv
+
   let all () =
     calls ();
+    released ();
     plain ();
     reconnect ();
     back_pressure ()

@@ -39,13 +39,11 @@ the monitored resource this program runs as, and a `Logs` reporter
   the source to a label (`logs_src`), the tags `trace`, `span_id` and
   `labels` to the entry's, other tags to labels; `emit` is a writer's
   `add`, or `stdout_reporter` for structured lines. It leaves out the
-  `Info` and `Debug` messages of the HTTP stacks' sources (TLS,
-  certificates, cohttp: `is_transport`), which can carry access tokens and bodies
-  ([Tokens in logs](../authentication.md#tokens-in-logs)); `~filter`
-  chooses otherwise. `tls.tracing`, which dumps TLS records at `Debug`,
-  stays at `Info` with httpc whatever the reporter; with Lwt's cohttp
-  backend over TLS, `Gcloud_runtime.quiet_tls_tracing ()` after
-  `Logs.set_level` keeps it there (`Logs.set_level` sets every source). A writer drops, unreported, the entries written from
+  `Info` and `Debug` messages of the sources of the libraries under the
+  HTTP client (TLS, certificates: `is_transport`); `~filter` chooses
+  otherwise. `tls.tracing`, which would dump TLS records, access tokens
+  and bodies included, at `Debug`, stays at `Info` with httpc whatever
+  the reporter ([Tokens in logs](../authentication.md#tokens-in-logs)). A writer drops, unreported, the entries written from
   its own work while it sends a batch (its requests' transport and client
   log messages, an `on_error` that logs) and from `on_error`: a reporter
   over its `add` does not feed on its own requests, whatever the runner

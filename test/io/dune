@@ -104,21 +104,6 @@
   lwt))
 
 (test
- (name test_logs_cohttp)
- (modules test_logs_cohttp)
- (package gcloud-lwt)
- (enabled_if %{lib-available:logs})
- (action
-  (run %{test} cohttp))
- (libraries
-  logs_check
-  fake_api
-  gcloud.runtime
-  gcloud-lwt
-  openapi-lwt-cohttp
-  lwt))
-
-(test
  (name test_logs_eio)
  (modules test_logs_eio)
  (package gcloud-eio)
@@ -178,29 +163,6 @@
   openapi-lwt.navette
   navette-lwt.httpc
   navette-httpc
-  lwt
-  lwt.unix
-  unix))
-
-; With the cohttp backend, TLS is conduit-lwt-unix's (ocaml-tls through
-; tls-lwt, which gcloud-lwt's tests ask for), which httpc does not drive:
-; tls.tracing logs at Debug unless Gcloud_runtime.quiet_tls_tracing
-; follows Logs.set_level.
-
-(test
- (name test_tls_tracing_cohttp)
- (modules test_tls_tracing_cohttp)
- (package gcloud-lwt)
- (enabled_if %{lib-available:logs})
- (libraries
-  tls_check
-  tls_fake
-  logs_check
-  logs
-  gcloud.runtime
-  gcloud-lwt
-  openapi-lwt-cohttp
-  conduit-lwt-unix
   lwt
   lwt.unix
   unix))

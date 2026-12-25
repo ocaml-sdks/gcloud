@@ -42,16 +42,14 @@ val entry :
     their values printed). *)
 
 val is_transport : Logs.src -> bool
-(** A source of the HTTP stacks under the runners: named [cohttp],
-    [conduit], [tls], [handshake], [ca-certs], [x509], [mirage-crypto],
+(** A source of the libraries under the runners' HTTP client: named
+    [tls], [handshake], [ca-certs], [x509], [mirage-crypto],
     [happy-eyeballs] or [dns], or starting with one of them and [.], [-]
-    or [_] ([cohttp.eio.io], [cohttp.lwt.io], [tls.tracing]...). Their
-    [Debug] messages can carry what a request sends and receives:
-    [tls.tracing] hex-dumps every record, decrypted, access tokens and
-    bodies included (over TLS with Lwt's cohttp backend, when
-    conduit-lwt-unix uses the [tls] library; httpc keeps that source
-    above [Debug]), and cohttp's [Io] modules, which the runners do not
-    use, log every line written and read. httpc itself logs nothing. *)
+    or [_] ([tls.tracing], [tls.config]...). Their [Info] and [Debug]
+    messages are about connections, not the program: [tls.tracing] would
+    hex-dump every record, decrypted, access tokens and bodies included,
+    but httpc keeps that source above [Debug]. httpc itself logs
+    nothing. *)
 
 val default_filter : Logs.src -> Logs.level -> bool
 (** Every message but the [Info] and [Debug] ones of {!is_transport}

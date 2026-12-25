@@ -5,13 +5,13 @@
 {"severity":"DEBUG","message":"HDR with a header"}
 {"severity":"ERROR","message":"on stdout \"quoted\"","logging.googleapis.com/labels":{"logs_src":"my.lib"},"logging.googleapis.com/trace":"projects/p/traces/t1"}
 default filter:
-  cohttp.lwt.io warning
-  cohttpx debug
+  tls.tracing warning
+  tlsx debug
   my.lib debug
 everything:
-  cohttp.eio.io debug
-  cohttp.lwt.io debug
-  tls.tracing info
-  cohttp.lwt.io warning
-  cohttpx debug
+  tls.tracing debug
+  ca-certs debug
+  tls.config info
+  tls.tracing warning
+  tlsx debug
   my.lib debug

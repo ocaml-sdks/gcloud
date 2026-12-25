@@ -7,7 +7,7 @@ credentials, retries, pagination, long-running operations, uploads and downloads
 This draft builds on two existing projects:
 
 - `~/tmp/cloudflare`: the OpenAPI generator (`gen/src`, with API profiles), `Openapi_runtime`
-  (operations as values, no I/O) and its runners (Lwt with curl, cohttp or `fetch`; Eio; Async).
+  (operations as values, no I/O) and its runners (Lwt, natively or with `fetch`; Eio; Async).
 - `~/sources/smaws` (`prototype/backends`): the credential design (providers written once over the
   runner, cached, one refresh in flight), retries, waiters, and the packaging analysis
   (`DECISIONS.md` §4).
@@ -129,7 +129,7 @@ overrides, LRO result types --+--> Discovery front end --> openapi-gen (normalis
    Gcloud_runtime (includes Openapi_runtime)        api/<api>/<version>/: generated, no I/O
    + auth (ADC), errors, LRO, media, endpoints                  |
                  |                                              |
-                 +----------- runners: Lwt (curl, cohttp, fetch), Eio, Async
+                 +----------- runners: Lwt (httpc, fetch), Eio, Async
 ```
 
 - **Generated code performs no I/O.** An operation is a value (`'a Openapi_runtime.op`), as today.

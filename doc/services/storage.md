@@ -76,8 +76,7 @@ answer 409 for its own earlier success, a retried deletion 404.
 
 ## Examples
 
-Lwt (httpc, or a backend that the program links: `openapi-lwt-cohttp`,
-`openapi-lwt-js` under js_of_ocaml):
+Lwt (httpc, or `openapi-lwt-js` under js_of_ocaml):
 
 <!-- example: storage.ml lwt -->
 ```ocaml

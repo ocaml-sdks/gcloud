@@ -6,5 +6,4 @@ pin-depends: [
   ["navette-httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#9abaee93ccb51c32dcb5ce2265c29eedcfd76fa7"]
   ["navette-httpd.0.1" "git+https://github.com/ocaml-sdks/navette.git#9abaee93ccb51c32dcb5ce2265c29eedcfd76fa7"]
   ["navette-lwt.0.1" "git+https://github.com/ocaml-sdks/navette.git#9abaee93ccb51c32dcb5ce2265c29eedcfd76fa7"]
-  ["openapi-lwt-cohttp.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#4b72210ed83f8d7f2e6fe89ca3b4536e4dccecef"]
 ]

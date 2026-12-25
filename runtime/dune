@@ -13,5 +13,4 @@
   protojson-jsont
   jsont
   jsont.bytesrw
-  logs
   ptime))

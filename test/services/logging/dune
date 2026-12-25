@@ -110,6 +110,7 @@
   gcloud-lwt
   gcloud-services-lwt.logging
   offline_http_lwt
+  logs
   lwt
   lwt.unix))
 
@@ -142,18 +143,3 @@
   async_unix
   core
   offline_http_async))
-
-(test
- (name test_loop_cohttp)
- (modules test_loop_cohttp)
- (package gcloud-services-lwt)
- (enabled_if %{lib-available:gcloud-services.logging-logs})
- (libraries
-  loop_scenarios
-  fake_api
-  gcloud.runtime
-  gcloud-lwt
-  gcloud-services-lwt.logging
-  openapi-lwt-cohttp
-  lwt
-  lwt.unix))

@@ -1,5 +1,5 @@
 ; Media uploads and downloads against a local fake of Cloud Storage's
-; media endpoints (faults injected), with Lwt (httpc and cohttp backends),
+; media endpoints (faults injected), with Lwt,
 ; Eio and Async (the same scenarios).
 
 (library
@@ -34,12 +34,6 @@
  (modules test_media_lwt)
  (package gcloud-lwt)
  (libraries media_lwt offline_http_lwt))
-
-(test
- (name test_media_cohttp)
- (modules test_media_cohttp)
- (package gcloud-lwt)
- (libraries media_lwt openapi-lwt-cohttp))
 
 (test
  (name test_media_eio)

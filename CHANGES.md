@@ -184,9 +184,9 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
 
 ### Running them
 
-- `gcloud-lwt` (with openapi-lwt's default backend, httpc, or its
-  cohttp or `fetch` backends: natively and under js_of_ocaml and
-  wasm_of_ocaml), `gcloud-eio` (httpc), `gcloud-async` (httpc): one
+- `gcloud-lwt` (with openapi-lwt's default backend, httpc, natively,
+  or its `fetch` backend under js_of_ocaml and wasm_of_ocaml),
+  `gcloud-eio` (httpc), `gcloud-async` (httpc): one
   client for every API, retries as Google's libraries
   do (rate limits whatever the method, transport errors and 5xx for
   idempotent requests, `Retry-After` and `RetryInfo`), clients with other
@@ -198,12 +198,8 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   with the other backends. `Gcloud_runtime.Retry`, `Log`, `Cache`, `Config` and the
   other runner settings are openapi-gen's `Openapi_runner`'s, aliased.
   With `Logs` at `Debug`, the runners' own messages carry no tokens or
-  bodies (since openapi-gen a3214d6 for Lwt's cohttp backend, measured
-  over plain HTTP), nor does httpc, which keeps the `tls` library's
-  `tls.tracing` source above `Debug` over TLS (the gRPC runners
-  included); with Lwt's cohttp backend over TLS, when conduit-lwt-unix
-  uses the `tls` library, that source does carry them, unless
-  `Gcloud_runtime.quiet_tls_tracing ()` follows `Logs.set_level`.
+  bodies, nor does httpc, which keeps the `tls` library's `tls.tracing`
+  source above `Debug` over TLS (the gRPC runners included).
 - Application default credentials (`Gcloud_auth`, written once over the
   runners): user credentials, the metadata server, service-account keys
   (`gcloud-auth-service-account`: the key, RSA of 2048 bits at least,
@@ -255,8 +251,7 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   Google's issuer, the audience and `azp`, the expiry) checked against
   the `login_hint`
   (`Gcloud_oauth.check_login_hint`); the secrets in no error, printer or
-  log event (but `tls.tracing` at `Debug` with Lwt's cohttp backend over
-  the `tls` library, as for every token).
+  log event.
   Before the first release, gcloud had its own flow and listener
   (`Gcloud_auth.Consent`'s session, `Auth.exchange_code`,
   `Gcloud_auth_consent.authorize`), replaced by openapi-gen's so that
@@ -682,6 +677,23 @@ openapi-gen `4b72210` and navette `9abaee9`:
   `Openapi_oauth2.Cache`, which needs the I/O and a lock only, and
   converts its clock and expiries with `Openapi_oauth2.time_of_seconds`;
   it behaves as before.
+
+Without a pin change:
+
+- gcloud no longer tests nor documents openapi-lwt's cohttp backend
+  (`openapi-lwt-cohttp`): its backends are httpc natively, with Lwt, Eio
+  and Async, and `fetch` under js_of_ocaml (`openapi-lwt-js`).
+  openapi-lwt stays a virtual library, so that a program may still link
+  another backend. The tests that linked cohttp are gone
+  (`test_logs_cohttp`, `test_media_cohttp`, `test_loop_cohttp`,
+  `test_tls_tracing_cohttp`), and so are the test dependencies they
+  brought (`openapi-lwt-cohttp`, `tls-lwt`, `conduit-lwt-unix`) and
+  their pins. The Logging reporter's loop test runs with every source
+  kept and a transport source logging the token within each request, as
+  cohttp's IO did, over Lwt's httpc backend. `Gcloud_runtime.quiet_tls_tracing`, which
+  only that backend needed, is removed, and `gcloud` no longer depends
+  on `logs`. `Gcloud_logging_logs.is_transport` no longer counts the
+  `cohttp` and `conduit` sources among the transport's.
 
 ### Service layers
 

@@ -5,15 +5,13 @@
    server never touches the level of tls.tracing: its engine logs whenever
    the source is at Debug. The thread stops on [stop], or after 60 s
    whatever happens. A certificate authority made by [create], and a
-   certificate it signs for localhost: [authenticator] trusts it, and
-   [ca_pem] is it in PEM, for a client that reads a file. *)
+   certificate it signs for localhost: [authenticator] trusts it. *)
 
 type t = {
   port : int;
   stopping : bool Atomic.t;
   thread : Thread.t;
   authenticator : X509.Authenticator.t;
-  ca : X509.Certificate.t;
 }
 
 let get = function Ok x -> x | Error (`Msg m) -> failwith ("Tls_fake: " ^ m)
@@ -73,7 +71,7 @@ let tls_pair () =
       ~time:(fun () -> Ptime.of_float_s (Unix.gettimeofday ()))
       [ ca ]
   in
-  (server, authenticator, ca)
+  (server, authenticator)
 
 let rec write_all fd s off =
   if off < String.length s then
@@ -164,7 +162,7 @@ let serve config body stopping fd =
   try Unix.close fd with Unix.Unix_error _ -> ()
 
 let create ~body () =
-  let config, authenticator, ca = tls_pair () in
+  let config, authenticator = tls_pair () in
   let listen = Unix.socket ~cloexec:true Unix.PF_INET Unix.SOCK_STREAM 0 in
   Unix.setsockopt listen Unix.SO_REUSEADDR true;
   Unix.bind listen (Unix.ADDR_INET (Unix.inet_addr_loopback, 0));
@@ -187,11 +185,10 @@ let create ~body () =
     done;
     Unix.close listen
   in
-  { port; stopping; thread = Thread.create loop (); authenticator; ca }
+  { port; stopping; thread = Thread.create loop (); authenticator }
 
 let port t = t.port
 let authenticator t = t.authenticator
-let ca_pem t = X509.Certificate.encode_pem t.ca
 
 let stop t =
   Atomic.set t.stopping true;

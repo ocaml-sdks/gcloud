@@ -466,10 +466,9 @@ module Make (R : RUNNER) = struct
     section "download, transcoded and cut";
     Fake_gcs.inject server Fake_gcs.Gzip_stored;
     Fake_gcs.inject server (Fake_gcs.Truncate 50_000);
-    (* Detected by every backend (cohttp and Eio read the body themselves and
-       fail a cut one): the download is resumed (with a range, served whole here
-       as the object is not transcoded any more), or, without retries, fails
-       with a transport error. *)
+    (* Detected by every runner: the download is resumed (with a range, served
+       whole here as the object is not transcoded any more), or, without
+       retries, fails with a transport error. *)
     let* () =
       attempt "the chunked body without its last chunk" (fun () ->
           collect "obj2" (fun _ got ->
@@ -662,9 +661,8 @@ module Make (R : RUNNER) = struct
     shown ();
     return ()
 
-  (* A download whose connection is refused never left this machine: sent
-     again as the client's policy allows (httpc tells: Not_sent; cohttp
-     cannot: a transport error, retried too, the request being a read). *)
+  (* A download whose connection is refused never left this machine: httpc
+     tells (Not_sent), and it is sent again as the client's policy allows. *)
   let refused_download () =
     section "a download, its connection refused";
     let url, free = Fake_api.refusing () in

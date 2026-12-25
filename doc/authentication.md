@@ -255,8 +255,8 @@ are not used anyway), and only `googleapis.com` is supported. The code,
 the PKCE verifier, the client secret and the tokens are in no error
 message, no log event of the runner (the token requests carry no
 body in any, `GCLOUD_LOG=trace` and a `~log` of one's own included) and
-no message of its own to `Logs`, nor in the TLS library's with httpc
-(with Lwt's cohttp backend, see [Tokens in logs](#tokens-in-logs)).
+no message of its own to `Logs`, nor in the TLS library's (see [Tokens
+in logs](#tokens-in-logs)).
 
 **Who consented.** On a machine shared with other users, the
 authorization URL is not private while the flow runs: `xdg-open`'s and
@@ -494,40 +494,20 @@ body, neither the request's nor the response's, whatever the logger,
 responses: the application's data (Pub/Sub messages, Firestore
 documents, BigQuery rows, log entries...), which may be confidential.
 It is for debugging, never for logs that are kept.
-What reaches `Logs` depends on the runner's HTTP stack (measured with a
-reporter recording every message at `Debug`):
-
-- httpc (Eio's runner, the default backend of Lwt's and Async's, and
-  the gRPC runners): nothing, over plain HTTP and over TLS. The `tls`
-  library, whose engine httpc drives, would hex-dump every record at
-  `Debug` through its source `tls.tracing`, the decrypted requests and
-  responses included (bodies, the `Authorization: Bearer` header, a token
-  endpoint's response with its access token) and the session's secrets;
-  httpc puts that source back to `Info` before each use of the `tls`
-  library, so that `Logs.set_level (Some Logs.Debug)` does not turn it
-  on, unless the httpc client's config says `tls_tracing = true` (which
-  turns the dumps on for the whole program, every client and server
-  having to ask for them: one that does not silences them for all).
-- Lwt with cohttp (`openapi-lwt-cohttp`): nothing from cohttp nor from
-  the runner, but over TLS, conduit-lwt-unix uses the `tls` library when
-  `tls-lwt` is installed (its default; `CONDUIT_TLS=openssl` chooses
-  OpenSSL, which logs nothing through `Logs`), and httpc does not drive
-  it: `tls.tracing` then dumps the token, the bodies and the session's
-  secrets at `Debug`.
-
-With the cohttp backend and `Logs` at `Debug`, keep `tls.tracing` quiet
-wherever the messages go: `Gcloud_runtime.quiet_tls_tracing ()` sets it
-to `Info`. Call it after `Logs.set_level`, which sets every source,
-`tls.tracing` too:
-
-<!-- example: authentication.ml logs-debug -->
-```ocaml
-(* Logs at Debug, but for the TLS records' dump (the cohttp backend). *)
-let debug_logs () =
-  Logs.set_reporter (Logs.format_reporter ());
-  Logs.set_level (Some Logs.Debug);
-  Gcloud_runtime.quiet_tls_tracing ()
-```
+Nothing reaches `Logs` from the runners and httpc (Eio's runner, the
+default backend of Lwt's and Async's, and the gRPC runners), over plain
+HTTP and over TLS (measured with a reporter recording every message at
+`Debug`). The `tls` library, whose engine httpc drives, would hex-dump
+every record at `Debug` through its source `tls.tracing`, the decrypted
+requests and responses included (bodies, the `Authorization: Bearer`
+header, a token endpoint's response with its access token) and the
+session's secrets; httpc puts that source back to `Info` before each use
+of the `tls` library, so that `Logs.set_level (Some Logs.Debug)` does
+not turn it on, unless the httpc client's config says
+`tls_tracing = true` (which turns the dumps on for the whole program,
+every client and server having to ask for them: one that does not
+silences them for all). Under js_of_ocaml, the requests go through the
+browser's or Node's `fetch`, which logs nothing through `Logs`.
 
 The Cloud Logging reporter leaves the HTTP stacks' details out by
 default ([Cloud Logging](services/logging.md)).

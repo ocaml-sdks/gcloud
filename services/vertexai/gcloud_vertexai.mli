@@ -33,9 +33,9 @@
     the client's timeout ([Client.with_ ~timeout]). A timeout fails with
     [Other (Transport "timed out after ...")]; one that ran out before
     the request left this machine (while connecting, for example) is
-    [Other (Not_sent _)] with httpc, the runners' default HTTP client,
-    and a generation is then sent again (below); the libcurl, cohttp and
-    [fetch] backends give [Transport].
+    [Other (Not_sent _)] with httpc, the runners' HTTP client, and a
+    generation is then sent again (below); under js_of_ocaml, [fetch]
+    gives [Transport].
 
     {b Retries.} A generation is sent again, with the client's policy
     ({!Openapi_runner.Retry_loop}: its delays, the server's [Retry-After]
@@ -46,8 +46,8 @@
     [503 UNAVAILABLE] (Gemini overloaded), [408]; for a stream, also an
     error event of these codes before its first chunk; and when the
     request never left this machine ({!Openapi_runner.constructor-Not_sent}:
-    its connection refused, for example; the runners' default HTTP client,
-    httpc, tells it, the libcurl, cohttp and [fetch] backends cannot).
+    its connection refused, for example; the runners' HTTP client, httpc,
+    tells it; under js_of_ocaml, [fetch] cannot).
     Never after a
     transport error or a timeout ([Transport]), nor another [5xx] ([500], [502], [504]
     [DEADLINE_EXCEEDED]): the request may have reached the model, and a

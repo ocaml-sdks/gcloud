@@ -177,7 +177,7 @@ builds it locally).
 | Package | Contents |
 |---|---|
 | `gcloud` | `Gcloud_runtime` (what generated code calls), `Gcloud_auth` (credentials), `Gcloud_oauth` (Google's endpoints and checks for `openapi-oauth2`'s consent flow, in `gcloud.oauth`), `Gcloud_media` (uploads and downloads) |
-| `gcloud-lwt` | `Gcloud_lwt`: the runner with Lwt; its backend is httpc unless the program links another: `openapi-lwt-cohttp` (native), `openapi-lwt-js` (fetch) |
+| `gcloud-lwt` | `Gcloud_lwt`: the runner with Lwt; its backend is httpc natively, `openapi-lwt-js` (fetch) under js_of_ocaml |
 | `gcloud-eio` | `Gcloud_eio`: with Eio (httpc) |
 | `gcloud-async` | `Gcloud_async`: the runner with Async (httpc) |
 | `gcloud-auth-service-account` | RS256 signing for service-account keys, by `openapi-jwt` (mirage-crypto, x509) |

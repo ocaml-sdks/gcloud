@@ -609,13 +609,6 @@ type auth_error =
 let log_redact = Openapi_runner.Log.default_redact @ [ "oauth_token" ]
 let redact_url = Openapi_runner.Log.redact_url log_redact
 
-let quiet_tls_tracing () =
-  List.iter
-    (fun src ->
-      if Logs.Src.name src = "tls.tracing" then
-        Logs.Src.set_level src (Some Info))
-    (Logs.Src.list ())
-
 let pp_auth_error ppf = function
   | No_credentials m -> Format.fprintf ppf "no credentials: %s" m
   | Invalid_credentials m -> Format.fprintf ppf "invalid credentials: %s" m

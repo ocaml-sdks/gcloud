@@ -338,9 +338,9 @@ went out, or an HTTP/2 server refused its stream unread)
 fails with `Other (Not_sent _)` rather than a transport error, and is
 retried whatever its method; with one attempt (`with_response_body`,
 `Retry.none`), the caller may send it again: media downloads and Vertex
-AI's generations do (`Gcloud_runtime.failure_verdict`). The libcurl,
-cohttp and `fetch` backends cannot tell such a failure, and give a
-transport error. The delay is
+AI's generations do (`Gcloud_runtime.failure_verdict`). Under
+js_of_ocaml, `fetch` cannot tell such a failure, and gives a transport
+error. The delay is
 `Retry-After`, else `RetryInfo`, else exponential backoff with jitter.
 A client's policy, log function and response cache (for `GET`s with an
 `ETag`) are `Gcloud_runtime.Retry`, `Log` and `Cache` (openapi-gen's

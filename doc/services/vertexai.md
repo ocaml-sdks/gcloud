@@ -378,8 +378,8 @@ it, counted from the first attempt) only when the server answered that
 it did not do the work: 429 `RESOURCE_EXHAUSTED`, a 403 whose reason is
 a rate limit's, 503 `UNAVAILABLE`, 408; or when the request never left
 the machine (`Other (Not_sent _)`: its connection refused, for example,
-as httpc, the runners' default HTTP client, tells; the libcurl, cohttp
-and `fetch` backends cannot, and give a transport error). It is not sent
+as httpc, the runners' HTTP client, tells; under js_of_ocaml, `fetch`
+cannot, and gives a transport error). It is not sent
 again after a transport error or a timeout (`Transport`), nor a 500, 502
 or 504: the
 program decides
@@ -397,8 +397,8 @@ moving. `count_tokens` and the embeddings take the client's timeout
 (60 s by default; `Client.with_ ~timeout` for another). A timeout is `Other (Transport "timed
 out after ...")`; one that ran out before the request left the machine
 (while connecting, for example) is `Other (Not_sent _)` with httpc, the
-runners' default HTTP client, and a generation is then sent again; the
-libcurl, cohttp and `fetch` backends give a transport error.
+runners' HTTP client, and a generation is then sent again; under
+js_of_ocaml, `fetch` gives a transport error.
 
 **403 `PERMISSION_DENIED`, "Access requires an eligible paid billing
 account in a supported region, subject to our terms and policies"**: it

@@ -31,8 +31,8 @@ names.
 gcloud's runners are over openapi-lwt, openapi-eio and openapi-async;
 openapi-eio is openapi-navette's runner over httpc's Eio driver, and
 httpc is the default backend of openapi-lwt and openapi-async, which
-gcloud's tests, checks and examples use (Lwt's cohttp backend in three
-tests, `fetch` under js_of_ocaml, which has no httpc driver). Left:
+gcloud's tests, checks and examples use (`fetch` under js_of_ocaml,
+which has no httpc driver). Left:
 
 - `Gcloud_auth.S.http`'s `send` answers a message, not the runner's
   error: the code exchange of openapi-oauth2's flows, one attempt

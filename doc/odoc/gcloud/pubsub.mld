@@ -13,7 +13,7 @@
 
 {1 Examples}
 
-Lwt (httpc, or a backend that the program links, e.g. [openapi-lwt-cohttp]):
+Lwt:
 
 <!-- example: pubsub.ml lwt -->
 

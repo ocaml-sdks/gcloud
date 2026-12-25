@@ -2,9 +2,9 @@
 
     A thin layer over [Openapi_lwt.Make (Gcloud_runtime.Api)], whose
     backend is httpc's (ocaml-sdks/navette: one client for the program,
-    [Openapi_lwt_navette.client]) unless the program links another one
-    ([openapi-lwt-cohttp], or [openapi-lwt-js] in JavaScript): the client
-    holds Google credentials, and failures are {!Gcloud_runtime.Error}.
+    [Openapi_lwt_navette.client]), or [openapi-lwt-js]'s in JavaScript
+    ([openapi-lwt] is a virtual library: a program may link another
+    backend): the client holds Google credentials, and failures are {!Gcloud_runtime.Error}.
     Retries follow the client's policy and {!Gcloud_runtime.retry_rules}. *)
 
 (** {1 Credentials} *)

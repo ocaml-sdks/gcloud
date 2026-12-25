@@ -31,8 +31,9 @@ let () =
   print_string (In_channel.with_open_bin out In_channel.input_all);
   Sys.remove out
 
-(* The transport's details are not forwarded by default: tls.tracing, and
-   cohttp's IOs, log tokens and bodies at Debug. *)
+(* The transport's details are not forwarded by default (tls.tracing
+   would log tokens and bodies at Debug); a source whose name only starts
+   like one of them is. *)
 let () =
   let got = ref [] in
   let report ?filter () =
@@ -44,11 +45,11 @@ let () =
         Logs.msg ~src level (fun m ->
             m "%s %s" name (Logs.level_to_string (Some level))))
       [
-        ("cohttp.eio.io", Logs.Debug);
-        ("cohttp.lwt.io", Logs.Debug);
-        ("tls.tracing", Logs.Info);
-        ("cohttp.lwt.io", Logs.Warning);
-        ("cohttpx", Logs.Debug);
+        ("tls.tracing", Logs.Debug);
+        ("ca-certs", Logs.Debug);
+        ("tls.config", Logs.Info);
+        ("tls.tracing", Logs.Warning);
+        ("tlsx", Logs.Debug);
         ("my.lib", Logs.Debug);
       ];
     List.iter

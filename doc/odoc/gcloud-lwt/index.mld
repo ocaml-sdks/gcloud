@@ -23,11 +23,10 @@ let main () =
 ]}
 
 openapi-lwt sends the requests with httpc (ocaml-sdks/navette), its
-default backend, unless the program links another one:
-{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-cohttp/index.html}openapi-lwt-cohttp}
-natively,
+default backend, natively, and with
 {{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-js/index.html}openapi-lwt-js}
-under js_of_ocaml and wasm_of_ocaml.
+(fetch) under js_of_ocaml and wasm_of_ocaml. It is a virtual library: a
+program may link another backend.
 
 {1 Where to start}
 

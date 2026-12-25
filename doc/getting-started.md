@@ -14,11 +14,10 @@ opam install gcloud-lwt gcloud-api-storage   # for example
 
 Pick what you need:
 
-- a runner: `gcloud-lwt` (its backend is httpc unless the program links
-  another: `openapi-lwt-cohttp` natively, `openapi-lwt-js` under
-  js_of_ocaml and wasm_of_ocaml: see [JavaScript](javascript.md) for its
-  pin), `gcloud-eio` (httpc) or `gcloud-async` (httpc): [The HTTP
-  client](#the-http-client) below;
+- a runner: `gcloud-lwt` (its backend is httpc natively,
+  `openapi-lwt-js` under js_of_ocaml and wasm_of_ocaml: see
+  [JavaScript](javascript.md) for its pin), `gcloud-eio` (httpc) or
+  `gcloud-async` (httpc): [The HTTP client](#the-http-client) below;
 - the APIs: any API, generated in your project by `gcloud-gen`, the
   methods you call (a methods file, the Discovery document pruned to them,
   a dune rule: [Another API](#another-api) below, and [Generating the APIs

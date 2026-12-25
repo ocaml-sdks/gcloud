@@ -81,16 +81,6 @@ module Emulator = struct
   (* END emulator *)
 end
 
-module Logs_debug = struct
-  (* BEGIN logs-debug *)
-  (* Logs at Debug, but for the TLS records' dump (the cohttp backend). *)
-  let debug_logs () =
-    Logs.set_reporter (Logs.format_reporter ());
-    Logs.set_level (Some Logs.Debug);
-    Gcloud_runtime.quiet_tls_tracing ()
-  (* END logs-debug *)
-end
-
 module Consent = struct
   (* Gmail's methods, generated (in a user's project: gcloud-gen -o gmail;
      here, the guides' library of them). *)

@@ -107,8 +107,8 @@ let report ?(labels = [ "bearer token"; "request body"; "response body" ]) name
     =
   Logs.set_reporter Logs.nop_reporter;
   Logs.set_level None;
-  (* Not "bos": conduit's TLS, when the switch has it, finds the system's
-     certificates through it, and the output would depend on what is
+  (* Not "bos": ca-certs, when a client reads the system's certificates,
+     finds them through it, and the output would depend on what is
      installed. Its messages are checked for the markers like the others. *)
   let sources = List.sort compare (List.filter (( <> ) "bos") !sources) in
   Printf.printf "%s: messages from %s%s\n" name

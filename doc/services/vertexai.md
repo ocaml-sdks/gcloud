@@ -394,7 +394,9 @@ is cut to what is left of it when the attempt starts (for a stream, the
 wait for each chunk too). Nothing bounds a whole stream that keeps
 moving. `count_tokens` and the embeddings take the client's timeout
 (60 s by default; `Client.with_ ~timeout` for another). A timeout is `Other (Transport "timed
-out after ...")`.
+out after ...")`; with Eio, one that ran out before the request left the
+machine (while connecting) is `Other (Not_sent _)`, and a generation is
+then sent again.
 
 **403 `PERMISSION_DENIED`, "Access requires an eligible paid billing
 account in a supported region, subject to our terms and policies"**: it

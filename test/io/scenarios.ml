@@ -2726,6 +2726,15 @@ module Make (R : RUNNER) = struct
           R.run (R.with_ ~retry:G.Retry.none ~on_retry retrying) post)
     in
     pr "the same, one attempt: %s; retries %d" r (List.length !retried);
+    F.clear server;
+    F.set_handler server (fun _ -> F.json {|{"n":1}|});
+    let* r =
+      outcome (fun () ->
+          R.run (R.with_ ~base_url:(F.base_url server) retrying) post)
+    in
+    pr "the same, with_ ~base_url to the server: %s; requests %d" r
+      (List.length (F.requests server));
+    F.clear server;
     free ();
     F.set_handler server (fun _ ->
         Unix.sleepf 0.6;

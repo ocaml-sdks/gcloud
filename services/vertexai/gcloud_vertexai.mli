@@ -31,7 +31,9 @@
     starts, for a stream's later reads too. There is no bound on a whole
     stream that keeps moving. {!S.count_tokens} and the embeddings take
     the client's timeout ([Client.with_ ~timeout]). A timeout fails with
-    [Other (Transport "timed out after ...")].
+    [Other (Transport "timed out after ...")]; with Eio, one that ran out
+    before the request left this machine (while connecting) is
+    [Other (Not_sent _)], and a generation is then sent again (below).
 
     {b Retries.} A generation is sent again, with the client's policy
     ({!Openapi_runner.Retry_loop}: its delays, the server's [Retry-After]

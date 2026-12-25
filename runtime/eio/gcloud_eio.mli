@@ -25,7 +25,7 @@ val make :
     ends, or until they have been idle for a while. [authenticator]
     defaults to the system's CA certificates, read at the first https
     connection (if they cannot be read, https requests fail with a
-    [Transport] error). [config] is httpc's: by default
+    transport error, [Transport] or [Not_sent]). [config] is httpc's: by default
     [Httpc.Client.default_config] (the proxies of the environment, the
     limits of the pool), but with plain http to any host, which each
     client's [allow_http] then decides ({!Client.make}). A [config] of the

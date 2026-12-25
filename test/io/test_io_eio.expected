@@ -175,6 +175,7 @@ pages, a 503, the verdict: Fail: HTTP 503 UNAVAILABLE: later; requests 1
 == not sent
 a POST, its connection refused: Not_sent, failure_verdict: Retry (delay -, safe true); retried after: Not_sent, Not_sent
 the same, one attempt: Not_sent, failure_verdict: Retry (delay -, safe true); retries 0
+the same, with_ ~base_url to the server: ok; requests 1
 a POST sent, not answered within 0.3 s: Transport, failure_verdict: Retry (delay -, safe false); retries 0; requests 1
 == credentials in logs and errors
 a token, 200: 2 events, the secret in: logs false, the error false

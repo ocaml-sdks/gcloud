@@ -50,6 +50,23 @@
     meanwhile): the channel's [window] ({!Gcloud_grpc.Client.type-config})
     bounds them.
 
+    {b A slow reader's memory.} The window fills when blocks are taken
+    slowly, whatever [settings.max_queued] is: each stream open holds up
+    to the channel's [window] (4 MiB with
+    {!Gcloud_grpc.Client.default_config}; the reader takes the channel's
+    configuration as it is). A process reading two streams from a local
+    server, a block of 70 KB a second each, had 10.8 MiB in use in
+    malloc's heap with 4 MiB windows, 4.5 MiB with 1 MiB windows. The
+    window belongs to the channel. A program that reads slowly can give
+    the reader a channel created with a smaller window, here 1 MiB:
+
+    {[
+      let config = { Gcloud_grpc.Client.default_config with window = 1 lsl 20 } in
+      let* ch = Gcloud_grpc_lwt.default_channel ~config "bigquerystorage.googleapis.com" in
+    ]}
+
+    Reading BigQuery's tables went at the same speed with either window.
+
     {b Failures, and resuming.} A stream's call that ends with a failure
     that may pass is started again from the offset of the rows received
     (counted by the responses' [row_count]), after a delay (backoff from

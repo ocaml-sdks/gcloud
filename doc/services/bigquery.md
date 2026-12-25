@@ -221,6 +221,18 @@ here).
   full, does not notice that the connection died until it takes the
   blocks already received (no PING is sent meanwhile); the channel's
   `window` (`Gcloud_grpc.Client.config`) bounds them.
+- **Memory of a slow reader**: the window fills when blocks are taken
+  slowly, whatever `settings.max_queued` is: each stream open holds up
+  to the channel's `window` (4 MiB with
+  `Gcloud_grpc.Client.default_config`; the reader takes the channel's
+  configuration as it is). A process reading two streams from a local
+  server, a block of 70 KB a second each, had 10.8 MiB in use in
+  malloc's heap with 4 MiB windows, 4.5 MiB with 1 MiB windows. The
+  window belongs to the channel. A program that reads slowly can give
+  the reader a channel created with a smaller window, e.g.
+  `~config:{ Gcloud_grpc.Client.default_config with window = 1 lsl 20 }`
+  for 1 MiB. Reading BigQuery's tables went at the same speed with
+  either window ([gRPC: Memory](../grpc.md#memory)).
 - **Resuming**: a stream's call that fails with a status that may pass is
   started again at the offset of the rows received (counted by the
   responses' `row_count`): no row is lost or delivered twice. After a

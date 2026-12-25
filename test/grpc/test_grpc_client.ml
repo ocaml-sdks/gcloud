@@ -346,7 +346,28 @@ let test_connect_timeout () =
   check "message" (C.Channel.last_error ch = Some "no connection within 5 s");
   Vrun.settle ();
   check "socket closed"
-    (List.for_all (fun (s : Vrun.socket) -> s.closed) !Vrun.sockets)
+    (List.for_all (fun (s : Vrun.socket) -> s.closed) !Vrun.sockets);
+  (* Over TLS through a proxy (https_proxy) that does not answer: the
+     timeout is the proxy's. *)
+  setup Fake.echo;
+  Vrun.stall_new := true;
+  let env = [ "https_proxy"; "HTTPS_PROXY"; "all_proxy"; "ALL_PROXY" ] in
+  let saved =
+    List.map (fun v -> (v, Sys.getenv_opt v)) ("no_proxy" :: "NO_PROXY" :: env)
+  in
+  List.iter (fun v -> Unix.putenv v "") ("no_proxy" :: "NO_PROXY" :: env);
+  Unix.putenv "https_proxy" "http://proxy.example:3128";
+  let ca = Fake.Test_ca.create () in
+  let transport =
+    Client.Tls (Tls_config.of_authenticator (Fake.Test_ca.authenticator ca))
+  in
+  let ch = channel ~config:cfg ~transport () in
+  List.iter (fun (v, x) -> Unix.putenv v (Option.value x ~default:"")) saved;
+  check "proxy: timed out"
+    (fails_with Code.Unavailable (C.unary ch unary_m "x"));
+  check "proxy: message"
+    (C.Channel.last_error ch
+   = Some "proxy proxy.example:3128: no connection within 5 s")
 
 let test_keepalive () =
   let cfg =

@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `93ebd63`, navette `3dbb69b`
+`gcloud-services-async`. On openapi-gen `3c92d47`, navette `3dbb69b`
 (navette-kit, httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -602,6 +602,21 @@ openapi-gen `93ebd63`:
   `Openapi_oauth2.Make` takes a runner with promises and `run`
   only (`Openapi_oauth2.RUNNER`); `Gcloud_oauth.Token_runner` is still an
   `Openapi_runner.RUNNER`.
+
+### Since openapi-gen `93ebd63`
+
+openapi-gen `3c92d47`:
+
+- openapi-oauth2's credentials providers (`Oauth.credentials`,
+  `grant_credentials`, `jwt_credentials` of `Gcloud_lwt`, `Gcloud_eio`
+  and `Gcloud_async`) take a renewal that gives a token already expired,
+  or that raises an exception, for a failed one: a valid token is kept
+  for the cooldown, and otherwise the request and those that waited for
+  the renewal fail. They take `?error`, the exception of a renewal's
+  failure, and match a refused request's headers on the token's own
+  only. They are made of `Openapi_oauth2.Make`'s `Cache`, a token cache
+  generic in its error type, and openapi-lwt, openapi-eio and
+  openapi-async have a `Lock` for `Make`.
 
 ### Service layers
 

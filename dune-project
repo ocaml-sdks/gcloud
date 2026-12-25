@@ -39,7 +39,7 @@
   openapi-lwt openapi-oauth2 (lwt (>= 5.7.0))
   (navette-wire (>= 0.1)) (httpc (>= 0.1)) (httpd (>= 0.1)) (navette-lwt (>= 0.1))
   (openapi-lwt-cohttp :with-test) (logs :with-test)
-  (tls (and (>= 2.0) :with-test)) (x509 (and (>= 1.2.0) :with-test))
+  (tls (and (>= 2.1.5) :with-test)) (x509 (and (>= 1.2.0) :with-test))
   (gcloud-auth-consent (and (= :version) :with-test))
   (gcloud-auth-service-account (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
@@ -51,7 +51,7 @@
  (synopsis "Run Google API operations with Eio")
  (description "openapi-eio's runner (httpc, ocaml-sdks/navette, with its Eio driver) with Google's credentials, endpoints, pages, operations and media.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) openapi-runtime
-  openapi-eio openapi-navette openapi-oauth2 (eio (>= 1.0)) (x509 (>= 1.0.0))
+  openapi-eio openapi-navette openapi-oauth2 (eio (>= 1.1)) (x509 (>= 1.2.0))
   (navette-wire (>= 0.1)) (httpc (>= 0.1)) (httpd (>= 0.1)) (navette-eio (>= 0.1))
   (eio_main :with-test) (logs :with-test)
   (gcloud-auth-consent (and (= :version) :with-test))
@@ -123,7 +123,7 @@
   (gcloud-services (= :version)) (gcloud-api-datastore (= :version))
   (gcloud-api-firestore (= :version))
   (gcloud-api-pubsub (= :version))
-  (gcloud-api-secretmanager (= :version)) (eio (>= 1.0))
+  (gcloud-api-secretmanager (= :version)) (eio (>= 1.1))
   (eio_main :with-test) (openapi-runtime :with-test)
   (gcloud-api-bigquery (and (= :version) :with-test))
   (gcloud-api-logging (and (= :version) :with-test))
@@ -169,7 +169,7 @@
   (x509 (>= 1.2.0)) (ca-certs (>= 1.0.0))
   (mirage-crypto-rng (>= 2.0.0))
   (httpc (>= 0.1))
-  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test)) (ipaddr :with-test)))
 
 (package
@@ -179,7 +179,7 @@
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) (gcloud-lwt (= :version))
   (gcloud-grpc (= :version)) (lwt (>= 5.7.0)) (httpc (>= 0.1))
   (navette-lwt (>= 0.1))
-  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
 (package
@@ -187,9 +187,9 @@
  (synopsis "Google APIs over gRPC with Eio")
  (description "Gcloud_grpc_eio: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-eio) whose fibres belong to a switch, unary and streaming calls in direct style, a cancelled fibre cancelling its call.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-eio (= :version))
-  (gcloud-grpc (= :version)) (eio (>= 1.0)) (httpc (>= 0.1))
+  (gcloud-grpc (= :version)) (eio (>= 1.1)) (httpc (>= 0.1))
   (navette-eio (>= 0.1)) (eio_main :with-test)
-  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
 (package
@@ -200,7 +200,7 @@
   (gcloud-grpc (= :version)) (async_kernel (>= v0.16)) (async_unix (>= v0.16))
   (core (>= v0.16)) (httpc (>= 0.1))
   (navette-async (>= 0.1))
-  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
 (package
@@ -230,7 +230,7 @@
   (gcloud-grpc (= :version)) (gcloud-proto-pubsub (= :version))
   (ocaml-protoc-plugin (and (>= 6.0.0) (< 7.0.0))) (ptime (>= 1.1.0))
   (bigstringaf (and (>= 0.9.0) :with-test))
-  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))))
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))))
 
 (package
  (name gcloud-services-grpc-lwt)
@@ -241,7 +241,7 @@
   (gcloud-grpc (= :version)) (gcloud-grpc-lwt (= :version))
   (gcloud-proto-pubsub (= :version)) (lwt (>= 5.7.0))
   (gcloud (and (= :version) :with-test))
-  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
 (package
@@ -251,9 +251,9 @@
  (depends (ocaml (>= 5.1)) dune
   (gcloud-services (= :version)) (gcloud-services-grpc (= :version))
   (gcloud-grpc (= :version)) (gcloud-grpc-eio (= :version))
-  (gcloud-proto-pubsub (= :version)) (eio (>= 1.0)) (eio_main :with-test)
+  (gcloud-proto-pubsub (= :version)) (eio (>= 1.1)) (eio_main :with-test)
   (gcloud (and (= :version) :with-test))
-  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
 (package
@@ -266,7 +266,7 @@
   (gcloud-proto-pubsub (= :version)) (async_kernel (>= v0.16))
   (async_unix (and (>= v0.16) :with-test)) (core (and (>= v0.16) :with-test))
   (gcloud (and (= :version) :with-test))
-  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
 ; BigQuery Storage's Read API: its reader, written once as a functor over
@@ -281,7 +281,7 @@
   (gcloud-proto-bigquery-storage (= :version))
   (ocaml-protoc-plugin (and (>= 6.0.0) (< 7.0.0))) (ptime (>= 1.1.0))
   (avro-simple (>= 0.1)) (zarith (>= 1.14)) (jsont (>= 0.4.0))
-  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))))
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))))
 
 (package
  (name gcloud-bigquery-storage-lwt)
@@ -290,7 +290,7 @@
  (depends (ocaml (>= 4.14)) dune (gcloud-services (= :version))
   (gcloud-bigquery-storage (= :version)) (gcloud-grpc (= :version))
   (gcloud-grpc-lwt (= :version)) (lwt (>= 5.7.0))
-  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
 (package
@@ -299,8 +299,8 @@
  (description "Gcloud_bigquery_storage_eio: the BigQuery Storage Read API's reader over gcloud-grpc-eio, its fibres in a switch.")
  (depends (ocaml (>= 5.1)) dune (gcloud-services (= :version))
   (gcloud-bigquery-storage (= :version)) (gcloud-grpc (= :version))
-  (gcloud-grpc-eio (= :version)) (eio (>= 1.0)) (eio_main :with-test)
-  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
+  (gcloud-grpc-eio (= :version)) (eio (>= 1.1)) (eio_main :with-test)
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
 (package
@@ -311,7 +311,7 @@
   (gcloud-bigquery-storage (= :version)) (gcloud-grpc (= :version))
   (gcloud-grpc-async (= :version)) (async_kernel (>= v0.16))
   (async_unix (and (>= v0.16) :with-test)) (core (and (>= v0.16) :with-test))
-  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 2.1.5) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
 ; BEGIN generated by gen/gen-api.sh (gen/apis): one package per API.

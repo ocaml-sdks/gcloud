@@ -22,7 +22,7 @@ depends: [
   "navette-lwt" {>= "0.1"}
   "openapi-lwt-cohttp" {with-test}
   "logs" {with-test}
-  "tls" {>= "2.0" & with-test}
+  "tls" {>= "2.1.5" & with-test}
   "x509" {>= "1.2.0" & with-test}
   "gcloud-auth-consent" {= version & with-test}
   "gcloud-auth-service-account" {= version & with-test}
@@ -48,12 +48,12 @@ build: [
 dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
 pin-depends: [
-  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#3c92d4739a4d4a37fc2773cef8b528529b4903c8"]
-  ["openapi-lwt.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#3c92d4739a4d4a37fc2773cef8b528529b4903c8"]
-  ["openapi-oauth2.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#3c92d4739a4d4a37fc2773cef8b528529b4903c8"]
-  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322"]
-  ["httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322"]
-  ["httpd.0.1" "git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322"]
-  ["navette-lwt.0.1" "git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322"]
-  ["openapi-lwt-cohttp.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#3c92d4739a4d4a37fc2773cef8b528529b4903c8"]
+  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#ec106804587cf6f9e460d90d45b1941672cec532"]
+  ["openapi-lwt.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#ec106804587cf6f9e460d90d45b1941672cec532"]
+  ["openapi-oauth2.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#ec106804587cf6f9e460d90d45b1941672cec532"]
+  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#4af34cdb241a360467918ecaafd2f19edd47c2ac"]
+  ["httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#4af34cdb241a360467918ecaafd2f19edd47c2ac"]
+  ["httpd.0.1" "git+https://github.com/ocaml-sdks/navette.git#4af34cdb241a360467918ecaafd2f19edd47c2ac"]
+  ["navette-lwt.0.1" "git+https://github.com/ocaml-sdks/navette.git#4af34cdb241a360467918ecaafd2f19edd47c2ac"]
+  ["openapi-lwt-cohttp.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#ec106804587cf6f9e460d90d45b1941672cec532"]
 ]

@@ -1,4 +1,4 @@
 pin-depends: [
-  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#3c92d4739a4d4a37fc2773cef8b528529b4903c8"]
-  ["openapi-lwt-cohttp.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#3c92d4739a4d4a37fc2773cef8b528529b4903c8"]
+  ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#ec106804587cf6f9e460d90d45b1941672cec532"]
+  ["openapi-lwt-cohttp.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#ec106804587cf6f9e460d90d45b1941672cec532"]
 ]

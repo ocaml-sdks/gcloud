@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `3c92d47`, navette `3dbb69b`
+`gcloud-services-async`. On openapi-gen `ec10680`, navette `4af34cd`
 (navette-kit, httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -629,6 +629,33 @@ openapi-gen `3c92d47`:
 - The runners' `Oauth` take openapi-gen's `Lock`s; with Lwt, a request
   cancelled while its refresh runs returns at once, where it waited for
   the refresh.
+
+### Since openapi-gen `3c92d47`
+
+openapi-gen `ec10680` and navette `4af34cd`:
+
+- httpc keeps ocaml-tls's Logs source `tls.tracing`, which logs the
+  decrypted TLS records (tokens and bodies included) at debug level,
+  above debug, even after `Logs.set_level (Some Debug)`, unless its
+  client's config says `tls_tracing = true`.
+- httpc's timeout errors name the limit that ran out as well as the
+  phase: a REST `Transport` or `Not_sent` message from httpc ends with
+  it, as in "timeout while connecting (connect_timeout)". The gRPC
+  client takes a request's connect timeout from that limit
+  (`connect_timeout`); a timeout of httpc's other than that one, which
+  the channel does not set, gives httpc's message alone.
+- The runners take an attempt's timeout from httpc's limit, rather than
+  guessing from the elapsed time whether the attempt's own time or the
+  client's `connect_timeout` ran out; a REST request that cannot get a
+  connection in time is still `Not_sent`. With Eio, downloads and
+  streams (`with_response_body`, the media downloads, `with_stream`,
+  `stream_with`) pass the attempt's timeout as httpc's `start_timeout`
+  too, so that their wait for a connection ends with the attempt's
+  timeout rather than with `connect_timeout` (20 s), as `Not_sent`. The
+  runners' streamed upload, which gcloud does not use (`Gcloud_media`
+  sends each chunk from memory through `exchange`), does the same.
+- navette asks for tls 2.1.5, x509 1.2.0 and eio 1.1 or later, and so do
+  gcloud's packages.
 
 ### Service layers
 

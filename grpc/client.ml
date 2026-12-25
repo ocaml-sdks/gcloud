@@ -378,9 +378,8 @@ struct
           "stream refused by the server (not processed)"
     | `Connect m ->
         local ~refused:not_sent Code.Unavailable ("connection failed: " ^ m)
-    | `Timeout `Connect ->
-        (* The channel sets no time limit of its own on a request: this is
-           connect_timeout, which the channel describes. *)
+    | `Timeout { Httpc.Client.limit = `Connect_timeout; _ } ->
+        (* The channel describes its connect_timeout. *)
         let m =
           match connect_timeout with
           | Some m -> m
@@ -409,7 +408,7 @@ struct
         local ~refused:not_sent Code.Unavailable ("connection lost: " ^ m)
     | `Timeout _ ->
         local ~refused:not_sent Code.Unavailable
-          ("connection timed out: " ^ Httpc.Client.error_to_string e)
+          (Httpc.Client.error_to_string e)
     | `Aborted -> local Code.Cancelled "cancelled by the client"
     | `Client_closed -> local Code.Unavailable "channel shut down"
     | `Malformed_response m ->
@@ -715,7 +714,7 @@ struct
       | `Connect m ->
           connect_failed ch ~connection:(opened ch) m;
           None
-      | `Timeout `Connect ->
+      | `Timeout { Httpc.Client.limit = `Connect_timeout; _ } ->
           connect_failed ch ~connection:(opened ch)
             (connect_timeout_message ch.config.connect_timeout);
           Some

@@ -45,7 +45,8 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   methods: 160 kB of 6.4 MB), which generates the same code as the whole
   one with `--methods` and records its source and the names its schemas
   alone would not give (member `x-gcloud-gen`); `--prune` prunes a local
-  one, `--list-methods` lists the ids. `gcloud-gen DOCUMENT -o NAME`
+  one, `--list-methods` lists the ids. `--fetch` tries again after a
+  transient failure (curl's `--retry 3`). `gcloud-gen DOCUMENT -o NAME`
   writes a binding as one module, `NAME.ml` and `NAME.mli`, for a dune
   rule with fixed targets and a library without flags (a subset of a few
   hundred methods compiles in seconds; whole APIs stay in several modules,

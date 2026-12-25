@@ -13,17 +13,23 @@ set -eu
 cd "$(dirname "$0")/.."
 REV=${1:-master}
 REPO=googleapis/discovery-artifact-manager
+# Each download is tried again after any failure (a transient one breaks
+# the scheduled update otherwise), 5 more times at most, with curl's
+# backoff, within 2 minutes; each goes to a file, which curl starts again
+# on a retry.
+RETRY="--retry 5 --retry-all-errors --retry-max-time 120"
+CMP=$(mktemp -d)
+trap 'rm -rf "$CMP"' EXIT INT TERM
 # With GITHUB_TOKEN (CI), the request is authenticated: unauthenticated
 # ones from shared runners are often refused (rate limit).
-info=$(curl -sfL ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} "https://api.github.com/repos/$REPO/commits/$REV") || { echo "cannot find $REPO@$REV" >&2; exit 1; }
+curl -sfL $RETRY ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} "https://api.github.com/repos/$REPO/commits/$REV" -o "$CMP/commit.json" || { echo "cannot find $REPO@$REV" >&2; exit 1; }
+info=$(cat "$CMP/commit.json")
 SHA=$(printf '%s' "$info" | sed -n 's/^  "sha": "\([0-9a-f]*\)".*/\1/p' | head -1)
 DATE=$(printf '%s' "$info" | sed -n 's/.*"date": "\([0-9-]*\)T.*/\1/p' | head -1)
 [ -n "$SHA" ] || { echo "cannot parse the commit of $REPO@$REV" >&2; exit 1; }
 echo "spec: $(cat gen/spec/VERSION) -> $REPO@$SHA ($DATE)"
 dune build ./gen/src/main.exe
 GEN=./${DUNE_BUILD_DIR:-_build}/default/gen/src/main.exe
-CMP=$(mktemp -d)
-trap 'rm -rf "$CMP"' EXIT INT TERM
 mkdir "$CMP/old" "$CMP/new" "$CMP/gen_old" "$CMP/gen_new" "$CMP/out"
 names() { # names DIR SPEC: the schema module names of SPEC into DIR
   b=$(basename "$2" .json)
@@ -35,7 +41,7 @@ names() { # names DIR SPEC: the schema module names of SPEC into DIR
   [ -n "$name" ] || continue
   f="gen/spec/$name.$version.json"
   if [ -f "$f" ]; then cp "$f" "$CMP/old/"; names "$CMP/gen_old" "$f"; fi
-  curl -sfL "https://raw.githubusercontent.com/$REPO/$SHA/discoveries/$name.$version.json" -o "$f.new" \
+  curl -sfL $RETRY "https://raw.githubusercontent.com/$REPO/$SHA/discoveries/$name.$version.json" -o "$f.new" \
     || { echo "cannot fetch $name.$version" >&2; rm -f "$f.new"; exit 1; }
   if [ -n "$subset" ]; then
     # The document pruned to the subset's methods, its source recorded

@@ -1606,7 +1606,9 @@ let package name dir files =
 (* --fetch API VERSION [REV]: the document from
    googleapis/discovery-artifact-manager at REV (by default the snapshot of
    gcloud-gen's data, else master), or the Discovery service (live), with
-   curl (Windows 10 and macOS have it). *)
+   curl (Windows 10 and macOS have it), tried again after a transient
+   failure (a timeout, a 408, 429 or 5xx: curl's --retry, which older
+   curls have too). *)
 let fetch_url api version rev =
   let ok s =
     s <> ""
@@ -1642,7 +1644,8 @@ let default_rev () =
 let curl url out =
   let tmp = out ^ ".new" in
   let code =
-    Sys.command (Filename.quote_command "curl" [ "-sfL"; url; "-o"; tmp ])
+    Sys.command
+      (Filename.quote_command "curl" [ "-sfL"; "--retry"; "3"; url; "-o"; tmp ])
   in
   if code <> 0 then (
     if Sys.file_exists tmp then Sys.remove tmp;

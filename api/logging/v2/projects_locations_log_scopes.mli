@@ -87,6 +87,6 @@ val patch :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform], [https://www.googleapis.com/auth/logging.admin].
 
-@param name Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope Pattern: [^projects/[^/]+/locations/[^/]+/logScopes/[^/]+$].
+@param name Identifier. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope Pattern: [^projects/[^/]+/locations/[^/]+/logScopes/[^/]+$].
 
 @param update_mask Optional. Field mask that specifies the fields in log_scope that need an update. A field will be overwritten if, and only if, it is in the update mask. name and output only fields cannot be updated.For a detailed FieldMask definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMaskFor example: updateMask=description *)

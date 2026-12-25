@@ -1233,14 +1233,15 @@ module File_shortcut_details = struct
     target_id : string option;
     target_mime_type : string option;
     target_resource_key : string option;
+    target_url : string option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"File_shortcut_details"
-           (fun target_id target_mime_type target_resource_key ->
-             { target_id; target_mime_type; target_resource_key })
+           (fun target_id target_mime_type target_resource_key target_url ->
+             { target_id; target_mime_type; target_resource_key; target_url })
         |> Jsont.Object.mem "targetId" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.target_id)
@@ -1250,10 +1251,13 @@ module File_shortcut_details = struct
         |> Jsont.Object.mem "targetResourceKey" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.target_resource_key)
+        |> Jsont.Object.mem "targetUrl" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_url)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?target_id ?target_mime_type ?target_resource_key () =
-    { target_id; target_mime_type; target_resource_key }
+  let make ?target_id ?target_mime_type ?target_resource_key ?target_url () =
+    { target_id; target_mime_type; target_resource_key; target_url }
 end
 
 module File_video_media_metadata = struct

@@ -436,7 +436,7 @@ module Secret : sig
     labels : string Gcloud_runtime.String_map.t;
         (** The labels assigned to this Secret. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}{0,62}] Label values must be between 0 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [[\p{Ll}\p{Lo}\p{N}_-]{0,63}] No more than 64 labels can be assigned to a given resource. *)
     name : string;
-        (** Output only. The resource name of the Secret in the format [projects/*/secrets/*]. Absent or null in a response: [""], as an empty value. *)
+        (** Identifier. The resource name of the Secret in the format [projects/*/secrets/*]. Absent or null in a response: [""], as an empty value. *)
     policy_member : Resource_policy_member.t option;
         (** Output only. Defines the policy member for the secret. This will be used to check if the caller has the permission to perform certain operations on the typed secret. *)
     replication : Replication.t option;

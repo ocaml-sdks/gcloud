@@ -159,6 +159,7 @@ module Embed_content_request = struct
     auto_truncate : bool option;
     content : Schemas_cc1f6281.Content.t option;
     embed_content_config : Embed_content_request_embed_content_config.t option;
+    labels : string Gcloud_runtime.String_map.t option;
     model : string option;
     output_dimensionality : int option;
     task_type : Embed_content_request_task_type.t option;
@@ -173,6 +174,7 @@ module Embed_content_request = struct
              auto_truncate
              content
              embed_content_config
+             labels
              model
              output_dimensionality
              task_type
@@ -182,6 +184,7 @@ module Embed_content_request = struct
                auto_truncate;
                content;
                embed_content_config;
+               labels;
                model;
                output_dimensionality;
                task_type;
@@ -198,6 +201,10 @@ module Embed_content_request = struct
              (Jsont.option Embed_content_request_embed_content_config.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.embed_content_config)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
         |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.model)
@@ -213,12 +220,13 @@ module Embed_content_request = struct
              ~enc:(fun (r : t) -> r.title)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?auto_truncate ?content ?embed_content_config ?model
+  let make ?auto_truncate ?content ?embed_content_config ?labels ?model
       ?output_dimensionality ?task_type ?title () =
     {
       auto_truncate;
       content;
       embed_content_config;
+      labels;
       model;
       output_dimensionality;
       task_type;

@@ -484,7 +484,7 @@
       }
     }
   },
-  "revision": "20261123",
+  "revision": "20261211",
   "rootUrl": "https://www.googleapis.com/",
   "schemas": {
     "ClientEncryptionDetails": {
@@ -1183,11 +1183,15 @@
               "type": "string"
             },
             "targetMimeType": {
-              "description": "Output only. The MIME type of the file that this shortcut points to. The value of this field is a snapshot of the target's MIME type, captured when the shortcut is created.",
+              "description": "Output only. The MIME type of the file that this shortcut points to. The value of this field is a snapshot of the target's MIME type, captured when the shortcut is created. For external shortcuts, the MIME type of the linked resource, such as `text/x-url`. You can't search for external shortcuts by `targetMimeType`.",
               "type": "string"
             },
             "targetResourceKey": {
               "description": "Output only. The `resourceKey` for the target file.",
+              "type": "string"
+            },
+            "targetUrl": {
+              "description": "Output only. The URL that this shortcut points to. Only populated for shortcuts with the MIME type `application/vnd.google-apps.external-shortcut`. Never set together with `targetId`.",
               "type": "string"
             }
           },
@@ -1579,6 +1583,6 @@
   "version": "v3",
   "x-gcloud-gen": {
     "comment": "Pruned by gcloud-gen --methods: the methods of a methods file, those its operations are polled with, and the schemas they reach. gcloud-gen generates them from this document as from the whole one, their types named as there.",
-    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/7b6ed4b7751689c2a324d73787362611215c884d/discoveries/drive.v3.json"
+    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/74974bffca749de796f2156a42beba36873053a6/discoveries/drive.v3.json"
   }
 }

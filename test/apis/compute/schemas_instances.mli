@@ -1942,14 +1942,22 @@ To see the latest fingerprint, make get() request to the instance. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [identityType] member of {!Gcloud_compute_v1.Workload_identity_config.t}.
+(** The type of identity used by the instance. Supported values:
+
+{ul
+{- [IDENTITY_TYPE_UNSPECIFIED]: Default value. Equivalent to [SERVICE_ACCOUNT].}
+{- [SERVICE_ACCOUNT]: The instance uses a service account as its default identity.}
+{- [AGENT_IDENTITY]: The instance uses an agent identity as its default identity.}}
 
 @canonical Gcloud_compute_v1.Workload_identity_config_identity_type *)
 module Workload_identity_config_identity_type : sig
   type t =
     | AGENT_IDENTITY
+        (** The instance uses an agent identity as its default identity. *)
     | IDENTITY_TYPE_UNSPECIFIED
+        (** Default value. Equivalent to [SERVICE_ACCOUNT]. *)
     | SERVICE_ACCOUNT
+        (** The instance uses a service account as its default identity. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -1970,6 +1978,12 @@ module Workload_identity_config : sig
     identity : string option;
     identity_certificate_enabled : bool option;
     identity_type : Workload_identity_config_identity_type.t option;
+        (** The type of identity used by the instance. Supported values:
+
+{ul
+{- [IDENTITY_TYPE_UNSPECIFIED]: Default value. Equivalent to [SERVICE_ACCOUNT].}
+{- [SERVICE_ACCOUNT]: The instance uses a service account as its default identity.}
+{- [AGENT_IDENTITY]: The instance uses an agent identity as its default identity.}} *)
   }
 
   val jsont : t Jsont.t

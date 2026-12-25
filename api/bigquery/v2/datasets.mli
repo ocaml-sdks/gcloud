@@ -10,15 +10,16 @@
 module Dataset_view : sig
   type t =
     | DATASET_VIEW_UNSPECIFIED
-        (** The default value. Default to the FULL view. *)
+        (** The default value. Defaults to the BASIC view. *)
     | METADATA
         (** View metadata information for the dataset, such as friendlyName, description, labels, etc. *)
     | ACL
         (** View ACL information for the dataset, which defines dataset access for one or more entities. *)
-    | FULL  (** View both dataset metadata and ACL information. *)
+    | FULL
+        (** Includes everything from BASIC_REPLICA_METADATA_VIEW plus full replica information. *)
     | BASIC  (** View both dataset metadata and ACL information. *)
     | BASIC_REPLICA_METADATA_VIEW
-        (** Includes everything from the BASIC view plus replication information. However, it will not include sync_status or other fields requiring cross-region requests. *)
+        (** Includes everything from the BASIC view plus basic replication metadata, excluding fields that require cross-region requests. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

@@ -143,7 +143,7 @@ val patch :
 
 {b OAuth scopes} (any of){b :} [https://www.googleapis.com/auth/cloud-platform].
 
-@param name Output only. The resource name of the Secret in the format [projects/*/secrets/*]. Pattern: [^projects/[^/]+/secrets/[^/]+$].
+@param name Identifier. The resource name of the Secret in the format [projects/*/secrets/*]. Pattern: [^projects/[^/]+/secrets/[^/]+$].
 
 @param update_mask Required. Specifies the fields to be updated. *)
 

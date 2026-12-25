@@ -2,12 +2,138 @@
 
 [@@@warning "-30"]
 
+module Vector_search_statistics_index_usage_mode = struct
+  type t =
+    | INDEX_USAGE_MODE_UNSPECIFIED
+    | UNUSED
+    | PARTIALLY_USED
+    | FULLY_USED
+    | Other of string
+
+  let of_string = function
+    | "INDEX_USAGE_MODE_UNSPECIFIED" -> INDEX_USAGE_MODE_UNSPECIFIED
+    | "UNUSED" -> UNUSED
+    | "PARTIALLY_USED" -> PARTIALLY_USED
+    | "FULLY_USED" -> FULLY_USED
+    | s -> Other s
+
+  let to_string = function
+    | INDEX_USAGE_MODE_UNSPECIFIED -> "INDEX_USAGE_MODE_UNSPECIFIED"
+    | UNUSED -> "UNUSED"
+    | PARTIALLY_USED -> "PARTIALLY_USED"
+    | FULLY_USED -> "FULLY_USED"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Vector_search_statistics_index_usage_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
+end
+
+module Stored_columns_unused_reason_code = struct
+  type t =
+    | CODE_UNSPECIFIED
+    | STORED_COLUMNS_COVER_INSUFFICIENT
+    | BASE_TABLE_HAS_RLS
+    | BASE_TABLE_HAS_CLS
+    | UNSUPPORTED_PREFILTER
+    | INTERNAL_ERROR
+    | OTHER_REASON
+    | Other of string
+
+  let of_string = function
+    | "CODE_UNSPECIFIED" -> CODE_UNSPECIFIED
+    | "STORED_COLUMNS_COVER_INSUFFICIENT" -> STORED_COLUMNS_COVER_INSUFFICIENT
+    | "BASE_TABLE_HAS_RLS" -> BASE_TABLE_HAS_RLS
+    | "BASE_TABLE_HAS_CLS" -> BASE_TABLE_HAS_CLS
+    | "UNSUPPORTED_PREFILTER" -> UNSUPPORTED_PREFILTER
+    | "INTERNAL_ERROR" -> INTERNAL_ERROR
+    | "OTHER_REASON" -> OTHER_REASON
+    | s -> Other s
+
+  let to_string = function
+    | CODE_UNSPECIFIED -> "CODE_UNSPECIFIED"
+    | STORED_COLUMNS_COVER_INSUFFICIENT -> "STORED_COLUMNS_COVER_INSUFFICIENT"
+    | BASE_TABLE_HAS_RLS -> "BASE_TABLE_HAS_RLS"
+    | BASE_TABLE_HAS_CLS -> "BASE_TABLE_HAS_CLS"
+    | UNSUPPORTED_PREFILTER -> "UNSUPPORTED_PREFILTER"
+    | INTERNAL_ERROR -> "INTERNAL_ERROR"
+    | OTHER_REASON -> "OTHER_REASON"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Stored_columns_unused_reason_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
+module Stored_columns_unused_reason = struct
+  type t = {
+    code : Stored_columns_unused_reason_code.t option;
+    message : string option;
+    uncovered_columns : string list option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Stored_columns_unused_reason"
+           (fun code message uncovered_columns ->
+             { code; message; uncovered_columns })
+        |> Jsont.Object.mem "code"
+             (Jsont.option Stored_columns_unused_reason_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "uncoveredColumns"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uncovered_columns)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?code ?message ?uncovered_columns () =
+    { code; message; uncovered_columns }
+end
+
+module Stored_columns_usage = struct
+  type t = {
+    base_table : Schemas_3602571c.Table_reference.t option;
+    is_query_accelerated : bool option;
+    stored_columns_unused_reasons : Stored_columns_unused_reason.t list option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Stored_columns_usage"
+           (fun base_table is_query_accelerated stored_columns_unused_reasons ->
+             { base_table; is_query_accelerated; stored_columns_unused_reasons })
+        |> Jsont.Object.mem "baseTable"
+             (Jsont.option Schemas_3602571c.Table_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base_table)
+        |> Jsont.Object.mem "isQueryAccelerated" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_query_accelerated)
+        |> Jsont.Object.mem "storedColumnsUnusedReasons"
+             (Jsont.option (Jsont.list Stored_columns_unused_reason.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stored_columns_unused_reasons)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?base_table ?is_query_accelerated ?stored_columns_unused_reasons () =
+    { base_table; is_query_accelerated; stored_columns_unused_reasons }
+end
+
 module Vector_search_statistics = struct
   type t = {
     index_unused_reasons : Schemas_jobs.Index_unused_reason.t list option;
-    index_usage_mode :
-      Schemas_jobs.Vector_search_statistics_index_usage_mode.t option;
-    stored_columns_usages : Schemas_jobs.Stored_columns_usage.t list option;
+    index_usage_mode : Vector_search_statistics_index_usage_mode.t option;
+    stored_columns_usages : Stored_columns_usage.t list option;
   }
 
   let jsont =
@@ -21,12 +147,11 @@ module Vector_search_statistics = struct
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.index_unused_reasons)
         |> Jsont.Object.mem "indexUsageMode"
-             (Jsont.option
-                Schemas_jobs.Vector_search_statistics_index_usage_mode.jsont)
+             (Jsont.option Vector_search_statistics_index_usage_mode.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.index_usage_mode)
         |> Jsont.Object.mem "storedColumnsUsages"
-             (Jsont.option (Jsont.list Schemas_jobs.Stored_columns_usage.jsont))
+             (Jsont.option (Jsont.list Stored_columns_usage.jsont))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.stored_columns_usages)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))

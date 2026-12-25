@@ -2,12 +2,102 @@
 
 (** Part of the schemas of Agent Platform API (aiplatform:v1): see {!Gcloud_vertexai_api}. *)
 
+(** Optional. The size of the image output.
+
+@canonical Gcloud_vertexai_api.Image_response_format_image_size *)
+module Image_response_format_image_size : sig
+  type t =
+    | IMAGE_SIZE_UNSPECIFIED  (** Default value. This value is unused. *)
+    | IMAGE_SIZE_FIVE_TWELVE  (** 512px image size. *)
+    | IMAGE_SIZE_ONE_K  (** 1K image size. *)
+    | IMAGE_SIZE_TWO_K  (** 2K image size. *)
+    | IMAGE_SIZE_FOUR_K  (** 4K image size. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Optional. The MIME type of the image output.
+
+@canonical Gcloud_vertexai_api.Image_response_format_mime_type *)
+module Image_response_format_mime_type : sig
+  type t =
+    | MIME_TYPE_UNSPECIFIED  (** Default value. This value is unused. *)
+    | IMAGE_JPEG  (** JPEG image format. *)
+    | IMAGE_PNG  (** PNG image format. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Configuration for image-specific output formatting.
+
+@canonical Gcloud_vertexai_api.Image_response_format *)
+module Image_response_format : sig
+  type t = {
+    aspect_ratio : Schemas_cc1f6281.Image_response_format_aspect_ratio.t option;
+        (** Optional. The aspect ratio for the image output. *)
+    delivery : Schemas_cc1f6281.Image_response_format_delivery.t option;
+        (** Optional. Delivery mode for the generated content. *)
+    image_size : Image_response_format_image_size.t option;
+        (** Optional. The size of the image output. *)
+    mime_type : Image_response_format_mime_type.t option;
+        (** Optional. The MIME type of the image output. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?aspect_ratio:Schemas_cc1f6281.Image_response_format_aspect_ratio.t ->
+    ?delivery:Schemas_cc1f6281.Image_response_format_delivery.t ->
+    ?image_size:Image_response_format_image_size.t ->
+    ?mime_type:Image_response_format_mime_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Optional. The IANA standard MIME type of the response.
+
+@canonical Gcloud_vertexai_api.Text_response_format_mime_type *)
+module Text_response_format_mime_type : sig
+  type t =
+    | MIME_TYPE_UNSPECIFIED  (** Default value. This value is unused. *)
+    | APPLICATION_JSON  (** JSON output format. *)
+    | TEXT_PLAIN  (** Plain text output format. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Configuration for text-specific output formatting.
 
 @canonical Gcloud_vertexai_api.Text_response_format *)
 module Text_response_format : sig
   type t = {
-    mime_type : Schemas_cc1f6281.Text_response_format_mime_type.t option;
+    mime_type : Text_response_format_mime_type.t option;
         (** Optional. The IANA standard MIME type of the response. *)
     schema : Jsont.json option;
         (** Optional. The JSON schema that the output should conform to. Only applicable when mime_type is APPLICATION_JSON. *)
@@ -17,7 +107,7 @@ module Text_response_format : sig
   (** JSON codec. *)
 
   val make :
-    ?mime_type:Schemas_cc1f6281.Text_response_format_mime_type.t ->
+    ?mime_type:Text_response_format_mime_type.t ->
     ?schema:Jsont.json ->
     unit ->
     t
@@ -102,8 +192,7 @@ module Response_format : sig
   type t = {
     audio : Schemas_cc1f6281.Audio_response_format.t option;
         (** Audio output format. *)
-    image : Schemas_cc1f6281.Image_response_format.t option;
-        (** Image output format. *)
+    image : Image_response_format.t option;  (** Image output format. *)
     text : Text_response_format.t option;  (** Text output format. *)
     video : Video_response_format.t option;  (** Video output format. *)
   }
@@ -113,7 +202,7 @@ module Response_format : sig
 
   val make :
     ?audio:Schemas_cc1f6281.Audio_response_format.t ->
-    ?image:Schemas_cc1f6281.Image_response_format.t ->
+    ?image:Image_response_format.t ->
     ?text:Text_response_format.t ->
     ?video:Video_response_format.t ->
     unit ->
@@ -845,6 +934,28 @@ module Function_declaration_behavior : sig
   (** JSON codec. *)
 end
 
+(** Optional. Specifies whether the model gives an interim response before calling this function. This is a hint to the model, so the behavior is best effort. This field is currently only supported by the BidiGenerateContent method.
+
+@canonical Gcloud_vertexai_api.Function_declaration_interim_response *)
+module Function_declaration_interim_response : sig
+  type t =
+    | INTERIM_RESPONSE_UNSPECIFIED  (** Defaults to [AUTO]. *)
+    | AUTO  (** Uses the model's default behavior. *)
+    | ENABLED
+        (** The model gives an interim response before calling the function. *)
+    | DISABLED  (** The model calls the function without an interim response. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Structured representation of a function declaration as defined by the {{:https://spec.openapis.org/oas/v3.0.3} OpenAPI 3.0 specification}. Included in this declaration are the function name, description, parameters and response type. This FunctionDeclaration is a representation of a block of code that can be used as a [Tool] by the model and executed by the client.
 
 @canonical Gcloud_vertexai_api.Function_declaration *)
@@ -854,6 +965,8 @@ module Function_declaration : sig
         (** Optional. Specifies the function Behavior. If not specified, the system keeps the current function call behavior. This field is currently only supported by the BidiGenerateContent method. *)
     description : string;
         (** Optional. Description and purpose of the function. Model uses it to decide how and whether to call the function. Absent or null in a response: [""], as an empty value. *)
+    interim_response : Function_declaration_interim_response.t option;
+        (** Optional. Specifies whether the model gives an interim response before calling this function. This is a hint to the model, so the behavior is best effort. This field is currently only supported by the BidiGenerateContent method. *)
     name : string;
         (** Required. The name of the function to call. Must start with a letter or an underscore. Must be a-z, A-Z, 0-9, or contain underscores, dots, colons and dashes, with a maximum length of 128. Absent or null in a response: [""], as an empty value. *)
     parameters : Schema.t option;
@@ -872,6 +985,7 @@ module Function_declaration : sig
   val make :
     ?behavior:Function_declaration_behavior.t ->
     ?description:string ->
+    ?interim_response:Function_declaration_interim_response.t ->
     ?name:string ->
     ?parameters:Schema.t ->
     ?parameters_json_schema:Jsont.json ->

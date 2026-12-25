@@ -2,9 +2,126 @@
 
 [@@@warning "-30"]
 
+module Image_response_format_image_size = struct
+  type t =
+    | IMAGE_SIZE_UNSPECIFIED
+    | IMAGE_SIZE_FIVE_TWELVE
+    | IMAGE_SIZE_ONE_K
+    | IMAGE_SIZE_TWO_K
+    | IMAGE_SIZE_FOUR_K
+    | Other of string
+
+  let of_string = function
+    | "IMAGE_SIZE_UNSPECIFIED" -> IMAGE_SIZE_UNSPECIFIED
+    | "IMAGE_SIZE_FIVE_TWELVE" -> IMAGE_SIZE_FIVE_TWELVE
+    | "IMAGE_SIZE_ONE_K" -> IMAGE_SIZE_ONE_K
+    | "IMAGE_SIZE_TWO_K" -> IMAGE_SIZE_TWO_K
+    | "IMAGE_SIZE_FOUR_K" -> IMAGE_SIZE_FOUR_K
+    | s -> Other s
+
+  let to_string = function
+    | IMAGE_SIZE_UNSPECIFIED -> "IMAGE_SIZE_UNSPECIFIED"
+    | IMAGE_SIZE_FIVE_TWELVE -> "IMAGE_SIZE_FIVE_TWELVE"
+    | IMAGE_SIZE_ONE_K -> "IMAGE_SIZE_ONE_K"
+    | IMAGE_SIZE_TWO_K -> "IMAGE_SIZE_TWO_K"
+    | IMAGE_SIZE_FOUR_K -> "IMAGE_SIZE_FOUR_K"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_response_format_image_size" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
+module Image_response_format_mime_type = struct
+  type t = MIME_TYPE_UNSPECIFIED | IMAGE_JPEG | IMAGE_PNG | Other of string
+
+  let of_string = function
+    | "MIME_TYPE_UNSPECIFIED" -> MIME_TYPE_UNSPECIFIED
+    | "IMAGE_JPEG" -> IMAGE_JPEG
+    | "IMAGE_PNG" -> IMAGE_PNG
+    | s -> Other s
+
+  let to_string = function
+    | MIME_TYPE_UNSPECIFIED -> "MIME_TYPE_UNSPECIFIED"
+    | IMAGE_JPEG -> "IMAGE_JPEG"
+    | IMAGE_PNG -> "IMAGE_PNG"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_response_format_mime_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
+module Image_response_format = struct
+  type t = {
+    aspect_ratio : Schemas_cc1f6281.Image_response_format_aspect_ratio.t option;
+    delivery : Schemas_cc1f6281.Image_response_format_delivery.t option;
+    image_size : Image_response_format_image_size.t option;
+    mime_type : Image_response_format_mime_type.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Image_response_format"
+           (fun aspect_ratio delivery image_size mime_type ->
+             { aspect_ratio; delivery; image_size; mime_type })
+        |> Jsont.Object.mem "aspectRatio"
+             (Jsont.option
+                Schemas_cc1f6281.Image_response_format_aspect_ratio.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aspect_ratio)
+        |> Jsont.Object.mem "delivery"
+             (Jsont.option Schemas_cc1f6281.Image_response_format_delivery.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delivery)
+        |> Jsont.Object.mem "imageSize"
+             (Jsont.option Image_response_format_image_size.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_size)
+        |> Jsont.Object.mem "mimeType"
+             (Jsont.option Image_response_format_mime_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mime_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?aspect_ratio ?delivery ?image_size ?mime_type () =
+    { aspect_ratio; delivery; image_size; mime_type }
+end
+
+module Text_response_format_mime_type = struct
+  type t =
+    | MIME_TYPE_UNSPECIFIED
+    | APPLICATION_JSON
+    | TEXT_PLAIN
+    | Other of string
+
+  let of_string = function
+    | "MIME_TYPE_UNSPECIFIED" -> MIME_TYPE_UNSPECIFIED
+    | "APPLICATION_JSON" -> APPLICATION_JSON
+    | "TEXT_PLAIN" -> TEXT_PLAIN
+    | s -> Other s
+
+  let to_string = function
+    | MIME_TYPE_UNSPECIFIED -> "MIME_TYPE_UNSPECIFIED"
+    | APPLICATION_JSON -> "APPLICATION_JSON"
+    | TEXT_PLAIN -> "TEXT_PLAIN"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Text_response_format_mime_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
 module Text_response_format = struct
   type t = {
-    mime_type : Schemas_cc1f6281.Text_response_format_mime_type.t option;
+    mime_type : Text_response_format_mime_type.t option;
     schema : Jsont.json option;
   }
 
@@ -14,7 +131,7 @@ module Text_response_format = struct
         (Jsont.Object.map ~kind:"Text_response_format" (fun mime_type schema ->
              { mime_type; schema })
         |> Jsont.Object.mem "mimeType"
-             (Jsont.option Schemas_cc1f6281.Text_response_format_mime_type.jsont)
+             (Jsont.option Text_response_format_mime_type.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.mime_type)
         |> Jsont.Object.mem "schema" (Jsont.option Jsont.json)
@@ -115,7 +232,7 @@ end
 module Response_format = struct
   type t = {
     audio : Schemas_cc1f6281.Audio_response_format.t option;
-    image : Schemas_cc1f6281.Image_response_format.t option;
+    image : Image_response_format.t option;
     text : Text_response_format.t option;
     video : Video_response_format.t option;
   }
@@ -129,8 +246,7 @@ module Response_format = struct
              (Jsont.option Schemas_cc1f6281.Audio_response_format.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.audio)
-        |> Jsont.Object.mem "image"
-             (Jsont.option Schemas_cc1f6281.Image_response_format.jsont)
+        |> Jsont.Object.mem "image" (Jsont.option Image_response_format.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.image)
         |> Jsont.Object.mem "text" (Jsont.option Text_response_format.jsont)
@@ -1349,10 +1465,40 @@ module Function_declaration_behavior = struct
            ~enc:to_string Jsont.string))
 end
 
+module Function_declaration_interim_response = struct
+  type t =
+    | INTERIM_RESPONSE_UNSPECIFIED
+    | AUTO
+    | ENABLED
+    | DISABLED
+    | Other of string
+
+  let of_string = function
+    | "INTERIM_RESPONSE_UNSPECIFIED" -> INTERIM_RESPONSE_UNSPECIFIED
+    | "AUTO" -> AUTO
+    | "ENABLED" -> ENABLED
+    | "DISABLED" -> DISABLED
+    | s -> Other s
+
+  let to_string = function
+    | INTERIM_RESPONSE_UNSPECIFIED -> "INTERIM_RESPONSE_UNSPECIFIED"
+    | AUTO -> "AUTO"
+    | ENABLED -> "ENABLED"
+    | DISABLED -> "DISABLED"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Function_declaration_interim_response" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
 module Function_declaration = struct
   type t = {
     behavior : Function_declaration_behavior.t option;
     description : string;
+    interim_response : Function_declaration_interim_response.t option;
     name : string;
     parameters : Schema.t option;
     parameters_json_schema : Jsont.json option;
@@ -1367,6 +1513,7 @@ module Function_declaration = struct
            (fun
              behavior
              description
+             interim_response
              name
              parameters
              parameters_json_schema
@@ -1376,6 +1523,7 @@ module Function_declaration = struct
              {
                behavior;
                description;
+               interim_response;
                name;
                parameters;
                parameters_json_schema;
@@ -1391,6 +1539,10 @@ module Function_declaration = struct
              ~dec_absent:""
              ~enc_omit:(fun v -> v = "")
              ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "interimResponse"
+             (Jsont.option Function_declaration_interim_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interim_response)
         |> Jsont.Object.mem "name"
              (Gcloud_runtime.lenient "" Jsont.string)
              ~dec_absent:""
@@ -1410,11 +1562,12 @@ module Function_declaration = struct
              ~enc:(fun (r : t) -> r.response_json_schema)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?behavior ?(description = "") ?(name = "") ?parameters
-      ?parameters_json_schema ?response ?response_json_schema () =
+  let make ?behavior ?(description = "") ?interim_response ?(name = "")
+      ?parameters ?parameters_json_schema ?response ?response_json_schema () =
     {
       behavior;
       description;
+      interim_response;
       name;
       parameters;
       parameters_json_schema;

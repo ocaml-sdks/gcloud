@@ -2,6 +2,49 @@
 
 (** Part of the schemas of Google Sheets API (sheets:v4): see {!Gcloud_sheets_v4}. *)
 
+(** The result of duplicating a sheet.
+
+@canonical Gcloud_sheets_v4.Duplicate_sheet_response *)
+module Duplicate_sheet_response : sig
+  type t = {
+    properties : Schemas_spreadsheets_2.Sheet_properties.t option;
+        (** The properties of the duplicate sheet. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?properties:Schemas_spreadsheets_2.Sheet_properties.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The result of the find/replace.
+
+@canonical Gcloud_sheets_v4.Find_replace_response *)
+module Find_replace_response : sig
+  type t = {
+    formulas_changed : int option;  (** The number of formula cells changed. *)
+    occurrences_changed : int option;
+        (** The number of occurrences (possibly multiple within a cell) changed. For example, if replacing ["e"] with ["o"] in ["Google Sheets"], this would be ["3"] because ["Google Sheets"] -> ["Googlo Shoots"]. *)
+    rows_changed : int option;  (** The number of rows changed. *)
+    sheets_changed : int option;  (** The number of sheets changed. *)
+    values_changed : int option;  (** The number of non-formula cells changed. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?formulas_changed:int ->
+    ?occurrences_changed:int ->
+    ?rows_changed:int ->
+    ?sheets_changed:int ->
+    ?values_changed:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Whether the thread is open or resolved.
 
 @canonical Gcloud_sheets_v4.Comment_thread_status *)
@@ -262,9 +305,9 @@ module Response : sig
     duplicate_filter_view :
       Schemas_spreadsheets_3.Duplicate_filter_view_response.t option;
         (** A reply from duplicating a filter view. *)
-    duplicate_sheet : Schemas_spreadsheets_3.Duplicate_sheet_response.t option;
+    duplicate_sheet : Duplicate_sheet_response.t option;
         (** A reply from duplicating a sheet. *)
-    find_replace : Schemas_spreadsheets_3.Find_replace_response.t option;
+    find_replace : Find_replace_response.t option;
         (** A reply from doing a find/replace. *)
     insert_comment : Insert_comment_response.t option;
         (** The result of creating a comment. *)
@@ -312,8 +355,8 @@ module Response : sig
     ?delete_duplicates:Schemas_spreadsheets_3.Delete_duplicates_response.t ->
     ?duplicate_filter_view:
       Schemas_spreadsheets_3.Duplicate_filter_view_response.t ->
-    ?duplicate_sheet:Schemas_spreadsheets_3.Duplicate_sheet_response.t ->
-    ?find_replace:Schemas_spreadsheets_3.Find_replace_response.t ->
+    ?duplicate_sheet:Duplicate_sheet_response.t ->
+    ?find_replace:Find_replace_response.t ->
     ?insert_comment:Insert_comment_response.t ->
     ?refresh_data_source:Refresh_data_source_response.t ->
     ?trim_whitespace:Trim_whitespace_response.t ->
@@ -627,7 +670,7 @@ module Sheet : sig
   type t = {
     banded_ranges : Schemas_spreadsheets.Banded_range.t list option;
         (** The banded (alternating colors) ranges on this sheet. *)
-    basic_filter : Schemas_spreadsheets_2.Basic_filter.t option;
+    basic_filter : Schemas_spreadsheets_3.Basic_filter.t option;
         (** The filter on this sheet, if any. *)
     charts : Schemas_spreadsheets.Embedded_chart.t list option;
         (** The specifications of every chart on this sheet. *)
@@ -668,7 +711,7 @@ module Sheet : sig
 
   val make :
     ?banded_ranges:Schemas_spreadsheets.Banded_range.t list ->
-    ?basic_filter:Schemas_spreadsheets_2.Basic_filter.t ->
+    ?basic_filter:Schemas_spreadsheets_3.Basic_filter.t ->
     ?charts:Schemas_spreadsheets.Embedded_chart.t list ->
     ?column_groups:Schemas_spreadsheets_2.Dimension_group.t list ->
     ?comment_anchors:Comment_anchor.t list ->

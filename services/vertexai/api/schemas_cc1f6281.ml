@@ -192,6 +192,7 @@ end
 
 module Audio_transcription = struct
   type t = {
+    language_code : string option;
     speaker_label : string option;
     text : string option;
     words : Audio_transcription_word_info.t list option;
@@ -201,7 +202,11 @@ module Audio_transcription = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Audio_transcription"
-           (fun speaker_label text words -> { speaker_label; text; words })
+           (fun language_code speaker_label text words ->
+             { language_code; speaker_label; text; words })
+        |> Jsont.Object.mem "languageCode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.language_code)
         |> Jsont.Object.mem "speakerLabel" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.speaker_label)
@@ -214,7 +219,8 @@ module Audio_transcription = struct
              ~enc:(fun (r : t) -> r.words)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?speaker_label ?text ?words () = { speaker_label; text; words }
+  let make ?language_code ?speaker_label ?text ?words () =
+    { language_code; speaker_label; text; words }
 end
 
 module Audio_transcription_config_language_auto = struct
@@ -1477,6 +1483,45 @@ module Function_response = struct
     { id; name; parts; response; scheduling }
 end
 
+module Image_metadata_reference_type = struct
+  type t = REFERENCE_TYPE_UNSPECIFIED | BASE_IMAGE | MASK | Other of string
+
+  let of_string = function
+    | "REFERENCE_TYPE_UNSPECIFIED" -> REFERENCE_TYPE_UNSPECIFIED
+    | "BASE_IMAGE" -> BASE_IMAGE
+    | "MASK" -> MASK
+    | s -> Other s
+
+  let to_string = function
+    | REFERENCE_TYPE_UNSPECIFIED -> "REFERENCE_TYPE_UNSPECIFIED"
+    | BASE_IMAGE -> "BASE_IMAGE"
+    | MASK -> "MASK"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_metadata_reference_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
+module Image_metadata = struct
+  type t = { reference_type : Image_metadata_reference_type.t option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Image_metadata" (fun reference_type ->
+             { reference_type })
+        |> Jsont.Object.mem "referenceType"
+             (Jsont.option Image_metadata_reference_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reference_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?reference_type () = { reference_type }
+end
+
 module Part_media_processing = struct
   type t = MEDIA_PROCESSING_UNSPECIFIED | STATIC | AGENTIC | Other of string
 
@@ -1765,6 +1810,7 @@ module Part = struct
     audio_transcription : Audio_transcription.t option;
     data : data option;
     document_metadata : Document_media_metadata.t option;
+    image_metadata : Image_metadata.t option;
     media_processing : Part_media_processing.t option;
     media_resolution : Part_media_resolution.t option;
     speech_metadata : Speech_metadata.t option;
@@ -1798,6 +1844,7 @@ module Part = struct
              file_data
              function_call
              function_response
+             image_metadata
              inline_data
              media_processing
              media_resolution
@@ -1831,6 +1878,7 @@ module Part = struct
                      Stdlib.Option.map (fun v -> Text v) text;
                    ];
                document_metadata;
+               image_metadata;
                media_processing;
                media_resolution;
                speech_metadata;
@@ -1887,6 +1935,9 @@ module Part = struct
                | Stdlib.Option.Some (Function_response v) ->
                    Stdlib.Option.Some v
                | _ -> Stdlib.Option.None)
+        |> Jsont.Object.mem "imageMetadata" (Jsont.option Image_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_metadata)
         |> Jsont.Object.mem "inlineData" (Jsont.option Blob.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) ->
@@ -1938,14 +1989,15 @@ module Part = struct
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?audio_metadata ?audio_transcription ?data ?document_metadata
-      ?media_processing ?media_resolution ?speech_metadata ?spreadsheet_metadata
-      ?(thought = false) ?(thought_signature = "") ?tool_call ?tool_response
-      ?video_metadata () =
+      ?image_metadata ?media_processing ?media_resolution ?speech_metadata
+      ?spreadsheet_metadata ?(thought = false) ?(thought_signature = "")
+      ?tool_call ?tool_response ?video_metadata () =
     {
       audio_metadata;
       audio_transcription;
       data;
       document_metadata;
+      image_metadata;
       media_processing;
       media_resolution;
       speech_metadata;
@@ -3253,6 +3305,35 @@ module Compute_tokens_response = struct
   let make ?(tokens_info = []) () = { tokens_info }
 end
 
+module Image_config_background = struct
+  type t =
+    | BACKGROUND_UNSPECIFIED
+    | AUTO
+    | TRANSPARENT
+    | OPAQUE
+    | Other of string
+
+  let of_string = function
+    | "BACKGROUND_UNSPECIFIED" -> BACKGROUND_UNSPECIFIED
+    | "AUTO" -> AUTO
+    | "TRANSPARENT" -> TRANSPARENT
+    | "OPAQUE" -> OPAQUE
+    | s -> Other s
+
+  let to_string = function
+    | BACKGROUND_UNSPECIFIED -> "BACKGROUND_UNSPECIFIED"
+    | AUTO -> "AUTO"
+    | TRANSPARENT -> "TRANSPARENT"
+    | OPAQUE -> "OPAQUE"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_config_background" ~dec:of_string ~enc:to_string
+           Jsont.string))
+end
+
 module Image_config_image_output_options = struct
   type t = { compression_quality : int option; mime_type : string option }
 
@@ -3329,13 +3410,37 @@ module Image_config_prominent_people = struct
            ~enc:to_string Jsont.string))
 end
 
+module Image_config_task = struct
+  type t = TASK_UNSPECIFIED | UPSCALE | SVG_LAYERING | Other of string
+
+  let of_string = function
+    | "TASK_UNSPECIFIED" -> TASK_UNSPECIFIED
+    | "UPSCALE" -> UPSCALE
+    | "SVG_LAYERING" -> SVG_LAYERING
+    | s -> Other s
+
+  let to_string = function
+    | TASK_UNSPECIFIED -> "TASK_UNSPECIFIED"
+    | UPSCALE -> "UPSCALE"
+    | SVG_LAYERING -> "SVG_LAYERING"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_config_task" ~dec:of_string ~enc:to_string
+           Jsont.string))
+end
+
 module Image_config = struct
   type t = {
     aspect_ratio : string option;
+    background : Image_config_background.t option;
     image_output_options : Image_config_image_output_options.t option;
     image_size : string option;
     person_generation : Image_config_person_generation.t option;
     prominent_people : Image_config_prominent_people.t option;
+    task : Image_config_task.t option;
   }
 
   let jsont =
@@ -3344,21 +3449,29 @@ module Image_config = struct
         (Jsont.Object.map ~kind:"Image_config"
            (fun
              aspect_ratio
+             background
              image_output_options
              image_size
              person_generation
              prominent_people
+             task
            ->
              {
                aspect_ratio;
+               background;
                image_output_options;
                image_size;
                person_generation;
                prominent_people;
+               task;
              })
         |> Jsont.Object.mem "aspectRatio" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.aspect_ratio)
+        |> Jsont.Object.mem "background"
+             (Jsont.option Image_config_background.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background)
         |> Jsont.Object.mem "imageOutputOptions"
              (Jsont.option Image_config_image_output_options.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -3374,16 +3487,21 @@ module Image_config = struct
              (Jsont.option Image_config_prominent_people.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.prominent_people)
+        |> Jsont.Object.mem "task" (Jsont.option Image_config_task.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.task)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?aspect_ratio ?image_output_options ?image_size ?person_generation
-      ?prominent_people () =
+  let make ?aspect_ratio ?background ?image_output_options ?image_size
+      ?person_generation ?prominent_people ?task () =
     {
       aspect_ratio;
+      background;
       image_output_options;
       image_size;
       person_generation;
       prominent_people;
+      task;
     }
 end
 
@@ -3497,119 +3615,5 @@ module Image_response_format_delivery = struct
     Jsont.rec'
       (lazy
         (Jsont.map ~kind:"Image_response_format_delivery" ~dec:of_string
-           ~enc:to_string Jsont.string))
-end
-
-module Image_response_format_image_size = struct
-  type t =
-    | IMAGE_SIZE_UNSPECIFIED
-    | IMAGE_SIZE_FIVE_TWELVE
-    | IMAGE_SIZE_ONE_K
-    | IMAGE_SIZE_TWO_K
-    | IMAGE_SIZE_FOUR_K
-    | Other of string
-
-  let of_string = function
-    | "IMAGE_SIZE_UNSPECIFIED" -> IMAGE_SIZE_UNSPECIFIED
-    | "IMAGE_SIZE_FIVE_TWELVE" -> IMAGE_SIZE_FIVE_TWELVE
-    | "IMAGE_SIZE_ONE_K" -> IMAGE_SIZE_ONE_K
-    | "IMAGE_SIZE_TWO_K" -> IMAGE_SIZE_TWO_K
-    | "IMAGE_SIZE_FOUR_K" -> IMAGE_SIZE_FOUR_K
-    | s -> Other s
-
-  let to_string = function
-    | IMAGE_SIZE_UNSPECIFIED -> "IMAGE_SIZE_UNSPECIFIED"
-    | IMAGE_SIZE_FIVE_TWELVE -> "IMAGE_SIZE_FIVE_TWELVE"
-    | IMAGE_SIZE_ONE_K -> "IMAGE_SIZE_ONE_K"
-    | IMAGE_SIZE_TWO_K -> "IMAGE_SIZE_TWO_K"
-    | IMAGE_SIZE_FOUR_K -> "IMAGE_SIZE_FOUR_K"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map ~kind:"Image_response_format_image_size" ~dec:of_string
-           ~enc:to_string Jsont.string))
-end
-
-module Image_response_format_mime_type = struct
-  type t = MIME_TYPE_UNSPECIFIED | IMAGE_JPEG | Other of string
-
-  let of_string = function
-    | "MIME_TYPE_UNSPECIFIED" -> MIME_TYPE_UNSPECIFIED
-    | "IMAGE_JPEG" -> IMAGE_JPEG
-    | s -> Other s
-
-  let to_string = function
-    | MIME_TYPE_UNSPECIFIED -> "MIME_TYPE_UNSPECIFIED"
-    | IMAGE_JPEG -> "IMAGE_JPEG"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map ~kind:"Image_response_format_mime_type" ~dec:of_string
-           ~enc:to_string Jsont.string))
-end
-
-module Image_response_format = struct
-  type t = {
-    aspect_ratio : Image_response_format_aspect_ratio.t option;
-    delivery : Image_response_format_delivery.t option;
-    image_size : Image_response_format_image_size.t option;
-    mime_type : Image_response_format_mime_type.t option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Image_response_format"
-           (fun aspect_ratio delivery image_size mime_type ->
-             { aspect_ratio; delivery; image_size; mime_type })
-        |> Jsont.Object.mem "aspectRatio"
-             (Jsont.option Image_response_format_aspect_ratio.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.aspect_ratio)
-        |> Jsont.Object.mem "delivery"
-             (Jsont.option Image_response_format_delivery.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.delivery)
-        |> Jsont.Object.mem "imageSize"
-             (Jsont.option Image_response_format_image_size.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.image_size)
-        |> Jsont.Object.mem "mimeType"
-             (Jsont.option Image_response_format_mime_type.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.mime_type)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?aspect_ratio ?delivery ?image_size ?mime_type () =
-    { aspect_ratio; delivery; image_size; mime_type }
-end
-
-module Text_response_format_mime_type = struct
-  type t =
-    | MIME_TYPE_UNSPECIFIED
-    | APPLICATION_JSON
-    | TEXT_PLAIN
-    | Other of string
-
-  let of_string = function
-    | "MIME_TYPE_UNSPECIFIED" -> MIME_TYPE_UNSPECIFIED
-    | "APPLICATION_JSON" -> APPLICATION_JSON
-    | "TEXT_PLAIN" -> TEXT_PLAIN
-    | s -> Other s
-
-  let to_string = function
-    | MIME_TYPE_UNSPECIFIED -> "MIME_TYPE_UNSPECIFIED"
-    | APPLICATION_JSON -> "APPLICATION_JSON"
-    | TEXT_PLAIN -> "TEXT_PLAIN"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map ~kind:"Text_response_format_mime_type" ~dec:of_string
            ~enc:to_string Jsont.string))
 end

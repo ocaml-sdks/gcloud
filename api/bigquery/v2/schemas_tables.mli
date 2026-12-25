@@ -115,6 +115,8 @@ module Big_lake_configuration : sig
         (** Optional. The fully qualified location prefix of the external folder where table data is stored. The '*' wildcard character is not allowed. The URI should be in the format [gs://bucket/path_to_table/] *)
     table_format : Big_lake_configuration_table_format.t option;
         (** Optional. The table format the metadata only snapshots are stored in. *)
+    table_format_version : string option;
+        (** Optional. The format version of the table. ICEBERG supported format versions: "2" (Default), "3". *)
   }
 
   val jsont : t Jsont.t
@@ -126,6 +128,7 @@ module Big_lake_configuration : sig
     ?metadata_export_mode:Big_lake_configuration_metadata_export_mode.t ->
     ?storage_uri:string ->
     ?table_format:Big_lake_configuration_table_format.t ->
+    ?table_format_version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -142,6 +145,7 @@ module Big_lake_configuration : sig
     ?metadata_export_mode:Big_lake_configuration_metadata_export_mode.t option ->
     ?storage_uri:string option ->
     ?table_format:Big_lake_configuration_table_format.t option ->
+    ?table_format_version:string option ->
     unit ->
     patch
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. A nested patch is sent even when empty: [{}] creates the member if it is absent. [patch_of] on the outer record leaves out the nested records that have not changed. *)

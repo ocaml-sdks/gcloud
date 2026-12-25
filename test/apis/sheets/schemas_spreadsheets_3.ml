@@ -2,6 +2,80 @@
 
 [@@@warning "-30"]
 
+module Basic_filter = struct
+  type t = {
+    criteria :
+      Schemas_spreadsheets.Filter_criteria.t Gcloud_runtime.String_map.t option;
+    filter_specs : Schemas_spreadsheets.Filter_spec.t list option;
+    range : Schemas_spreadsheets.Grid_range.t option;
+    sort_specs : Schemas_spreadsheets.Sort_spec.t list option;
+    table_id : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Basic_filter"
+           (fun criteria filter_specs range sort_specs table_id ->
+             { criteria; filter_specs; range; sort_specs; table_id })
+        |> Jsont.Object.mem "criteria"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Schemas_spreadsheets.Filter_criteria.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.criteria)
+        |> Jsont.Object.mem "filterSpecs"
+             (Jsont.option (Jsont.list Schemas_spreadsheets.Filter_spec.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_specs)
+        |> Jsont.Object.mem "range"
+             (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.mem "sortSpecs"
+             (Jsont.option (Jsont.list Schemas_spreadsheets.Sort_spec.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort_specs)
+        |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?criteria ?filter_specs ?range ?sort_specs ?table_id () =
+    { criteria; filter_specs; range; sort_specs; table_id }
+end
+
+module Batch_update_spreadsheet_request_comments_view_mode = struct
+  type t =
+    | COMMENTS_VIEW_MODE_UNSPECIFIED
+    | COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS
+    | COMMENTS_VIEW_MODE_OMITTED
+    | COMMENTS_VIEW_MODE_INCLUDED
+    | Other of string
+
+  let of_string = function
+    | "COMMENTS_VIEW_MODE_UNSPECIFIED" -> COMMENTS_VIEW_MODE_UNSPECIFIED
+    | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS" ->
+        COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS
+    | "COMMENTS_VIEW_MODE_OMITTED" -> COMMENTS_VIEW_MODE_OMITTED
+    | "COMMENTS_VIEW_MODE_INCLUDED" -> COMMENTS_VIEW_MODE_INCLUDED
+    | s -> Other s
+
+  let to_string = function
+    | COMMENTS_VIEW_MODE_UNSPECIFIED -> "COMMENTS_VIEW_MODE_UNSPECIFIED"
+    | COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS ->
+        "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
+    | COMMENTS_VIEW_MODE_OMITTED -> "COMMENTS_VIEW_MODE_OMITTED"
+    | COMMENTS_VIEW_MODE_INCLUDED -> "COMMENTS_VIEW_MODE_INCLUDED"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Batch_update_spreadsheet_request_comments_view_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
+end
+
 module Data_source_object_reference = struct
   type t = {
     chart_id : int option;
@@ -1398,15 +1472,14 @@ module Repeat_cell_request = struct
 end
 
 module Set_basic_filter_request = struct
-  type t = { filter : Schemas_spreadsheets_2.Basic_filter.t option }
+  type t = { filter : Basic_filter.t option }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Set_basic_filter_request" (fun filter ->
              { filter })
-        |> Jsont.Object.mem "filter"
-             (Jsont.option Schemas_spreadsheets_2.Basic_filter.jsont)
+        |> Jsont.Object.mem "filter" (Jsont.option Basic_filter.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.filter)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
@@ -3049,9 +3122,7 @@ end
 module Batch_update_spreadsheet_request = struct
   type t = {
     comments_view_mode :
-      Schemas_spreadsheets_2.Batch_update_spreadsheet_request_comments_view_mode
-      .t
-      option;
+      Batch_update_spreadsheet_request_comments_view_mode.t option;
     include_spreadsheet_in_response : bool option;
     requests : Request.t list option;
     response_include_grid_data : bool option;
@@ -3078,9 +3149,7 @@ module Batch_update_spreadsheet_request = struct
              })
         |> Jsont.Object.mem "commentsViewMode"
              (Jsont.option
-                Schemas_spreadsheets_2
-                .Batch_update_spreadsheet_request_comments_view_mode
-                .jsont)
+                Batch_update_spreadsheet_request_comments_view_mode.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.comments_view_mode)
         |> Jsont.Object.mem "includeSpreadsheetInResponse"
@@ -3375,76 +3444,4 @@ module Duplicate_filter_view_response = struct
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?filter () = { filter }
-end
-
-module Duplicate_sheet_response = struct
-  type t = { properties : Schemas_spreadsheets_2.Sheet_properties.t option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Duplicate_sheet_response" (fun properties ->
-             { properties })
-        |> Jsont.Object.mem "properties"
-             (Jsont.option Schemas_spreadsheets_2.Sheet_properties.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.properties)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?properties () = { properties }
-end
-
-module Find_replace_response = struct
-  type t = {
-    formulas_changed : int option;
-    occurrences_changed : int option;
-    rows_changed : int option;
-    sheets_changed : int option;
-    values_changed : int option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Find_replace_response"
-           (fun
-             formulas_changed
-             occurrences_changed
-             rows_changed
-             sheets_changed
-             values_changed
-           ->
-             {
-               formulas_changed;
-               occurrences_changed;
-               rows_changed;
-               sheets_changed;
-               values_changed;
-             })
-        |> Jsont.Object.mem "formulasChanged" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.formulas_changed)
-        |> Jsont.Object.mem "occurrencesChanged" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.occurrences_changed)
-        |> Jsont.Object.mem "rowsChanged" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.rows_changed)
-        |> Jsont.Object.mem "sheetsChanged" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.sheets_changed)
-        |> Jsont.Object.mem "valuesChanged" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.values_changed)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?formulas_changed ?occurrences_changed ?rows_changed ?sheets_changed
-      ?values_changed () =
-    {
-      formulas_changed;
-      occurrences_changed;
-      rows_changed;
-      sheets_changed;
-      values_changed;
-    }
 end

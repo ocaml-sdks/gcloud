@@ -2,6 +2,65 @@
 
 (** Part of the schemas of Google Sheets API (sheets:v4): see {!Gcloud_sheets_v4}. *)
 
+(** The default filter associated with a sheet. For more information, see {{:https://developers.google.com/workspace/sheets/api/guides/filters} Manage data visibility with filters}.
+
+@canonical Gcloud_sheets_v4.Basic_filter *)
+module Basic_filter : sig
+  type t = {
+    criteria :
+      Schemas_spreadsheets.Filter_criteria.t Gcloud_runtime.String_map.t option;
+        (** The criteria for showing/hiding values per column. The map's key is the column index, and the value is the criteria for that column. This field is deprecated in favor of filter_specs.
+
+{b Deprecated.} *)
+    filter_specs : Schemas_spreadsheets.Filter_spec.t list option;
+        (** The filter criteria per column. Both criteria and filter_specs are populated in responses. If both fields are specified in an update request, this field takes precedence. *)
+    range : Schemas_spreadsheets.Grid_range.t option;
+        (** The range the filter covers. *)
+    sort_specs : Schemas_spreadsheets.Sort_spec.t list option;
+        (** The sort order per column. Later specifications are used when values are equal in the earlier specifications. *)
+    table_id : string option;
+        (** The table this filter is backed by, if any. When writing, only one of range or table_id may be set. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?criteria:Schemas_spreadsheets.Filter_criteria.t Gcloud_runtime.String_map.t ->
+    ?filter_specs:Schemas_spreadsheets.Filter_spec.t list ->
+    ?range:Schemas_spreadsheets.Grid_range.t ->
+    ?sort_specs:Schemas_spreadsheets.Sort_spec.t list ->
+    ?table_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The comments view mode to apply to the spreadsheet. This allows viewing the spreadsheet with comments omitted or included. If one is not specified, COMMENTS_VIEW_MODE_OMITTED is used. Meaningful only if include_spreadsheet_in_response is 'true'.
+
+@canonical Gcloud_sheets_v4.Batch_update_spreadsheet_request_comments_view_mode *)
+module Batch_update_spreadsheet_request_comments_view_mode : sig
+  type t =
+    | COMMENTS_VIEW_MODE_UNSPECIFIED
+        (** The CommentsViewMode is unspecified; COMMENTS_VIEW_MODE_OMITTED is applied. *)
+    | COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS
+        (** The CommentsViewMode applied to the returned spreadsheet depends on the user's current access level. If the user only has view access, COMMENTS_VIEW_MODE_OMITTED is applied. Otherwise, COMMENTS_VIEW_MODE_INCLUDED is applied. *)
+    | COMMENTS_VIEW_MODE_OMITTED
+        (** The returned spreadsheet has comments omitted. *)
+    | COMMENTS_VIEW_MODE_INCLUDED
+        (** The returned spreadsheet has comments included. Requests to retrieve a spreadsheet using this mode will return a 403 error if the user does not have permission to view comments. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Reference to a data source object.
 
 @canonical Gcloud_sheets_v4.Data_source_object_reference *)
@@ -1117,15 +1176,12 @@ end
 
 @canonical Gcloud_sheets_v4.Set_basic_filter_request *)
 module Set_basic_filter_request : sig
-  type t = {
-    filter : Schemas_spreadsheets_2.Basic_filter.t option;
-        (** The filter to set. *)
-  }
+  type t = { filter : Basic_filter.t option  (** The filter to set. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?filter:Schemas_spreadsheets_2.Basic_filter.t -> unit -> t
+  val make : ?filter:Basic_filter.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2141,9 +2197,7 @@ end
 module Batch_update_spreadsheet_request : sig
   type t = {
     comments_view_mode :
-      Schemas_spreadsheets_2.Batch_update_spreadsheet_request_comments_view_mode
-      .t
-      option;
+      Batch_update_spreadsheet_request_comments_view_mode.t option;
         (** The comments view mode to apply to the spreadsheet. This allows viewing the spreadsheet with comments omitted or included. If one is not specified, COMMENTS_VIEW_MODE_OMITTED is used. Meaningful only if include_spreadsheet_in_response is 'true'. *)
     include_spreadsheet_in_response : bool option;
         (** Determines if the update response should include the spreadsheet resource. *)
@@ -2159,9 +2213,7 @@ module Batch_update_spreadsheet_request : sig
   (** JSON codec. *)
 
   val make :
-    ?comments_view_mode:
-      Schemas_spreadsheets_2.Batch_update_spreadsheet_request_comments_view_mode
-      .t ->
+    ?comments_view_mode:Batch_update_spreadsheet_request_comments_view_mode.t ->
     ?include_spreadsheet_in_response:bool ->
     ?requests:Request.t list ->
     ?response_include_grid_data:bool ->
@@ -2399,48 +2451,5 @@ module Duplicate_filter_view_response : sig
   (** JSON codec. *)
 
   val make : ?filter:Schemas_spreadsheets_2.Filter_view.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The result of duplicating a sheet.
-
-@canonical Gcloud_sheets_v4.Duplicate_sheet_response *)
-module Duplicate_sheet_response : sig
-  type t = {
-    properties : Schemas_spreadsheets_2.Sheet_properties.t option;
-        (** The properties of the duplicate sheet. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?properties:Schemas_spreadsheets_2.Sheet_properties.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The result of the find/replace.
-
-@canonical Gcloud_sheets_v4.Find_replace_response *)
-module Find_replace_response : sig
-  type t = {
-    formulas_changed : int option;  (** The number of formula cells changed. *)
-    occurrences_changed : int option;
-        (** The number of occurrences (possibly multiple within a cell) changed. For example, if replacing ["e"] with ["o"] in ["Google Sheets"], this would be ["3"] because ["Google Sheets"] -> ["Googlo Shoots"]. *)
-    rows_changed : int option;  (** The number of rows changed. *)
-    sheets_changed : int option;  (** The number of sheets changed. *)
-    values_changed : int option;  (** The number of non-formula cells changed. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?formulas_changed:int ->
-    ?occurrences_changed:int ->
-    ?rows_changed:int ->
-    ?sheets_changed:int ->
-    ?values_changed:int ->
-    unit ->
-    t
   (** A {!type-t}, from its fields. *)
 end

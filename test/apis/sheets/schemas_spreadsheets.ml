@@ -2199,6 +2199,32 @@ module Boolean_condition_type = struct
            Jsont.string))
 end
 
+module Dropdown_style = struct
+  type t = {
+    background_color_style : Color_style.t option;
+    foreground_color_style : Color_style.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dropdown_style"
+           (fun background_color_style foreground_color_style ->
+             { background_color_style; foreground_color_style })
+        |> Jsont.Object.mem "backgroundColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background_color_style)
+        |> Jsont.Object.mem "foregroundColorStyle"
+             (Jsont.option Color_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.foreground_color_style)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?background_color_style ?foreground_color_style () =
+    { background_color_style; foreground_color_style }
+end
+
 module Condition_value_relative_date = struct
   type t =
     | RELATIVE_DATE_UNSPECIFIED
@@ -2239,6 +2265,7 @@ end
 
 module Condition_value = struct
   type t = {
+    dropdown_style : Dropdown_style.t option;
     relative_date : Condition_value_relative_date.t option;
     user_entered_value : string option;
   }
@@ -2247,8 +2274,11 @@ module Condition_value = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Condition_value"
-           (fun relative_date user_entered_value ->
-             { relative_date; user_entered_value })
+           (fun dropdown_style relative_date user_entered_value ->
+             { dropdown_style; relative_date; user_entered_value })
+        |> Jsont.Object.mem "dropdownStyle" (Jsont.option Dropdown_style.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dropdown_style)
         |> Jsont.Object.mem "relativeDate"
              (Jsont.option Condition_value_relative_date.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2258,12 +2288,13 @@ module Condition_value = struct
              ~enc:(fun (r : t) -> r.user_entered_value)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?relative_date ?user_entered_value () =
-    { relative_date; user_entered_value }
+  let make ?dropdown_style ?relative_date ?user_entered_value () =
+    { dropdown_style; relative_date; user_entered_value }
 end
 
 module Boolean_condition = struct
   type t = {
+    allow_multiple_selections : bool option;
     type_ : Boolean_condition_type.t option;
     values : Condition_value.t list option;
   }
@@ -2271,8 +2302,12 @@ module Boolean_condition = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Boolean_condition" (fun type_ values ->
-             { type_; values })
+        (Jsont.Object.map ~kind:"Boolean_condition"
+           (fun allow_multiple_selections type_ values ->
+             { allow_multiple_selections; type_; values })
+        |> Jsont.Object.mem "allowMultipleSelections" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_multiple_selections)
         |> Jsont.Object.mem "type" (Jsont.option Boolean_condition_type.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.type_)
@@ -2282,7 +2317,8 @@ module Boolean_condition = struct
              ~enc:(fun (r : t) -> r.values)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?type_ ?values () = { type_; values }
+  let make ?allow_multiple_selections ?type_ ?values () =
+    { allow_multiple_selections; type_; values }
 end
 
 module Filter_criteria = struct
@@ -4145,31 +4181,5 @@ module Cell_format_horizontal_alignment = struct
     Jsont.rec'
       (lazy
         (Jsont.map ~kind:"Cell_format_horizontal_alignment" ~dec:of_string
-           ~enc:to_string Jsont.string))
-end
-
-module Cell_format_hyperlink_display_type = struct
-  type t =
-    | HYPERLINK_DISPLAY_TYPE_UNSPECIFIED
-    | LINKED
-    | PLAIN_TEXT
-    | Other of string
-
-  let of_string = function
-    | "HYPERLINK_DISPLAY_TYPE_UNSPECIFIED" -> HYPERLINK_DISPLAY_TYPE_UNSPECIFIED
-    | "LINKED" -> LINKED
-    | "PLAIN_TEXT" -> PLAIN_TEXT
-    | s -> Other s
-
-  let to_string = function
-    | HYPERLINK_DISPLAY_TYPE_UNSPECIFIED -> "HYPERLINK_DISPLAY_TYPE_UNSPECIFIED"
-    | LINKED -> "LINKED"
-    | PLAIN_TEXT -> "PLAIN_TEXT"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map ~kind:"Cell_format_hyperlink_display_type" ~dec:of_string
            ~enc:to_string Jsont.string))
 end

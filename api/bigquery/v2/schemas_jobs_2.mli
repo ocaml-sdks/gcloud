@@ -2,6 +2,107 @@
 
 (** Part of the schemas of BigQuery API (bigquery:v2): see {!Gcloud_bigquery_v2}. *)
 
+(** Specifies the index usage mode for the query.
+
+@canonical Gcloud_bigquery_v2.Vector_search_statistics_index_usage_mode *)
+module Vector_search_statistics_index_usage_mode : sig
+  type t =
+    | INDEX_USAGE_MODE_UNSPECIFIED  (** Index usage mode not specified. *)
+    | UNUSED
+        (** No vector indexes were used in the vector search query. See \[[indexUnusedReasons]\] (/bigquery/docs/reference/rest/v2/Job#IndexUnusedReason) for detailed reasons. *)
+    | PARTIALLY_USED
+        (** Part of the vector search query used vector indexes. See \[[indexUnusedReasons]\] (/bigquery/docs/reference/rest/v2/Job#IndexUnusedReason) for why other parts of the query did not use vector indexes. *)
+    | FULLY_USED  (** The entire vector search query used vector indexes. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Specifies the high-level reason for the unused scenario, each reason must have a code associated.
+
+@canonical Gcloud_bigquery_v2.Stored_columns_unused_reason_code *)
+module Stored_columns_unused_reason_code : sig
+  type t =
+    | CODE_UNSPECIFIED  (** Default value. *)
+    | STORED_COLUMNS_COVER_INSUFFICIENT
+        (** If stored columns do not fully cover the columns. *)
+    | BASE_TABLE_HAS_RLS  (** If the base table has RLS (Row Level Security). *)
+    | BASE_TABLE_HAS_CLS
+        (** If the base table has CLS (Column Level Security). *)
+    | UNSUPPORTED_PREFILTER  (** If the provided prefilter is not supported. *)
+    | INTERNAL_ERROR
+        (** If an internal error is preventing stored columns from being used. *)
+    | OTHER_REASON
+        (** Indicates that the reason stored columns cannot be used in the query is not covered by any of the other StoredColumnsUnusedReason options. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** If the stored column was not used, explain why.
+
+@canonical Gcloud_bigquery_v2.Stored_columns_unused_reason *)
+module Stored_columns_unused_reason : sig
+  type t = {
+    code : Stored_columns_unused_reason_code.t option;
+        (** Specifies the high-level reason for the unused scenario, each reason must have a code associated. *)
+    message : string option;
+        (** Specifies the detailed description for the scenario. *)
+    uncovered_columns : string list option;
+        (** Specifies which columns were not covered by the stored columns for the specified code up to 20 columns. This is populated when the code is STORED_COLUMNS_COVER_INSUFFICIENT and BASE_TABLE_HAS_CLS. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?code:Stored_columns_unused_reason_code.t ->
+    ?message:string ->
+    ?uncovered_columns:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Indicates the stored columns usage in the query.
+
+@canonical Gcloud_bigquery_v2.Stored_columns_usage *)
+module Stored_columns_usage : sig
+  type t = {
+    base_table : Schemas_3602571c.Table_reference.t option;
+        (** Specifies the base table. *)
+    is_query_accelerated : bool option;
+        (** Specifies whether the query was accelerated with stored columns. *)
+    stored_columns_unused_reasons : Stored_columns_unused_reason.t list option;
+        (** If stored columns were not used, explain why. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?base_table:Schemas_3602571c.Table_reference.t ->
+    ?is_query_accelerated:bool ->
+    ?stored_columns_unused_reasons:Stored_columns_unused_reason.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Statistics for a vector search query. Populated as part of JobStatistics2.
 
 @canonical Gcloud_bigquery_v2.Vector_search_statistics *)
@@ -9,10 +110,9 @@ module Vector_search_statistics : sig
   type t = {
     index_unused_reasons : Schemas_jobs.Index_unused_reason.t list option;
         (** When [indexUsageMode] is [UNUSED] or [PARTIALLY_USED], this field explains why indexes were not used in all or part of the vector search query. If [indexUsageMode] is [FULLY_USED], this field is not populated. *)
-    index_usage_mode :
-      Schemas_jobs.Vector_search_statistics_index_usage_mode.t option;
+    index_usage_mode : Vector_search_statistics_index_usage_mode.t option;
         (** Specifies the index usage mode for the query. *)
-    stored_columns_usages : Schemas_jobs.Stored_columns_usage.t list option;
+    stored_columns_usages : Stored_columns_usage.t list option;
         (** Specifies the usage of stored columns in the query when stored columns are used in the query. *)
   }
 
@@ -21,8 +121,8 @@ module Vector_search_statistics : sig
 
   val make :
     ?index_unused_reasons:Schemas_jobs.Index_unused_reason.t list ->
-    ?index_usage_mode:Schemas_jobs.Vector_search_statistics_index_usage_mode.t ->
-    ?stored_columns_usages:Schemas_jobs.Stored_columns_usage.t list ->
+    ?index_usage_mode:Vector_search_statistics_index_usage_mode.t ->
+    ?stored_columns_usages:Stored_columns_usage.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

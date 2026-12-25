@@ -2550,7 +2550,7 @@
   "version_module": true,
   "x-gcloud-gen": {
     "comment": "Pruned by gcloud-gen --methods: the methods of a methods file, those its operations are polled with, and the schemas they reach. gcloud-gen generates them from this document as from the whole one, their types named as there.",
-    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/7b6ed4b7751689c2a324d73787362611215c884d/discoveries/run.v2.json",
+    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/74974bffca749de796f2156a42beba36873053a6/discoveries/run.v2.json",
     "added": {
       "run.projects.locations.operations.get": "operations.get: polls the operations of run.projects.locations.services.create"
     }

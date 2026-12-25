@@ -2,6 +2,32 @@
 
 [@@@warning "-30"]
 
+module Cell_format_hyperlink_display_type = struct
+  type t =
+    | HYPERLINK_DISPLAY_TYPE_UNSPECIFIED
+    | LINKED
+    | PLAIN_TEXT
+    | Other of string
+
+  let of_string = function
+    | "HYPERLINK_DISPLAY_TYPE_UNSPECIFIED" -> HYPERLINK_DISPLAY_TYPE_UNSPECIFIED
+    | "LINKED" -> LINKED
+    | "PLAIN_TEXT" -> PLAIN_TEXT
+    | s -> Other s
+
+  let to_string = function
+    | HYPERLINK_DISPLAY_TYPE_UNSPECIFIED -> "HYPERLINK_DISPLAY_TYPE_UNSPECIFIED"
+    | LINKED -> "LINKED"
+    | PLAIN_TEXT -> "PLAIN_TEXT"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cell_format_hyperlink_display_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
 module Number_format_type = struct
   type t =
     | NUMBER_FORMAT_TYPE_UNSPECIFIED
@@ -208,8 +234,7 @@ module Cell_format = struct
     borders : Schemas_spreadsheets.Borders.t option;
     horizontal_alignment :
       Schemas_spreadsheets.Cell_format_horizontal_alignment.t option;
-    hyperlink_display_type :
-      Schemas_spreadsheets.Cell_format_hyperlink_display_type.t option;
+    hyperlink_display_type : Cell_format_hyperlink_display_type.t option;
     number_format : Number_format.t option;
     padding : Padding.t option;
     text_direction : Cell_format_text_direction.t option;
@@ -269,8 +294,7 @@ module Cell_format = struct
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.horizontal_alignment)
         |> Jsont.Object.mem "hyperlinkDisplayType"
-             (Jsont.option
-                Schemas_spreadsheets.Cell_format_hyperlink_display_type.jsont)
+             (Jsont.option Cell_format_hyperlink_display_type.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.hyperlink_display_type)
         |> Jsont.Object.mem "numberFormat" (Jsont.option Number_format.jsont)
@@ -2091,9 +2115,32 @@ module Data_source_table = struct
     }
 end
 
+module Data_validation_rule_custom_ui_mode = struct
+  type t = CUSTOM_UI_MODE_UNSPECIFIED | ARROW | CHIP | Other of string
+
+  let of_string = function
+    | "CUSTOM_UI_MODE_UNSPECIFIED" -> CUSTOM_UI_MODE_UNSPECIFIED
+    | "ARROW" -> ARROW
+    | "CHIP" -> CHIP
+    | s -> Other s
+
+  let to_string = function
+    | CUSTOM_UI_MODE_UNSPECIFIED -> "CUSTOM_UI_MODE_UNSPECIFIED"
+    | ARROW -> "ARROW"
+    | CHIP -> "CHIP"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Data_validation_rule_custom_ui_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
 module Data_validation_rule = struct
   type t = {
     condition : Schemas_spreadsheets.Boolean_condition.t option;
+    custom_ui_mode : Data_validation_rule_custom_ui_mode.t option;
     input_message : string option;
     show_custom_ui : bool option;
     strict : bool option;
@@ -2103,12 +2150,22 @@ module Data_validation_rule = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Data_validation_rule"
-           (fun condition input_message show_custom_ui strict ->
-             { condition; input_message; show_custom_ui; strict })
+           (fun condition custom_ui_mode input_message show_custom_ui strict ->
+             {
+               condition;
+               custom_ui_mode;
+               input_message;
+               show_custom_ui;
+               strict;
+             })
         |> Jsont.Object.mem "condition"
              (Jsont.option Schemas_spreadsheets.Boolean_condition.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.mem "customUiMode"
+             (Jsont.option Data_validation_rule_custom_ui_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_ui_mode)
         |> Jsont.Object.mem "inputMessage" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.input_message)
@@ -2120,8 +2177,9 @@ module Data_validation_rule = struct
              ~enc:(fun (r : t) -> r.strict)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?condition ?input_message ?show_custom_ui ?strict () =
-    { condition; input_message; show_custom_ui; strict }
+  let make ?condition ?custom_ui_mode ?input_message ?show_custom_ui ?strict ()
+      =
+    { condition; custom_ui_mode; input_message; show_custom_ui; strict }
 end
 
 module Error_value_type = struct
@@ -3301,78 +3359,4 @@ module Auto_resize_dimensions_request = struct
 
   let make ?data_source_sheet_dimensions ?dimensions () =
     { data_source_sheet_dimensions; dimensions }
-end
-
-module Basic_filter = struct
-  type t = {
-    criteria :
-      Schemas_spreadsheets.Filter_criteria.t Gcloud_runtime.String_map.t option;
-    filter_specs : Schemas_spreadsheets.Filter_spec.t list option;
-    range : Schemas_spreadsheets.Grid_range.t option;
-    sort_specs : Schemas_spreadsheets.Sort_spec.t list option;
-    table_id : string option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Basic_filter"
-           (fun criteria filter_specs range sort_specs table_id ->
-             { criteria; filter_specs; range; sort_specs; table_id })
-        |> Jsont.Object.mem "criteria"
-             (Jsont.option
-                (Jsont.Object.as_string_map
-                   Schemas_spreadsheets.Filter_criteria.jsont))
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.criteria)
-        |> Jsont.Object.mem "filterSpecs"
-             (Jsont.option (Jsont.list Schemas_spreadsheets.Filter_spec.jsont))
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.filter_specs)
-        |> Jsont.Object.mem "range"
-             (Jsont.option Schemas_spreadsheets.Grid_range.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.range)
-        |> Jsont.Object.mem "sortSpecs"
-             (Jsont.option (Jsont.list Schemas_spreadsheets.Sort_spec.jsont))
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.sort_specs)
-        |> Jsont.Object.mem "tableId" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.table_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?criteria ?filter_specs ?range ?sort_specs ?table_id () =
-    { criteria; filter_specs; range; sort_specs; table_id }
-end
-
-module Batch_update_spreadsheet_request_comments_view_mode = struct
-  type t =
-    | COMMENTS_VIEW_MODE_UNSPECIFIED
-    | COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS
-    | COMMENTS_VIEW_MODE_OMITTED
-    | COMMENTS_VIEW_MODE_INCLUDED
-    | Other of string
-
-  let of_string = function
-    | "COMMENTS_VIEW_MODE_UNSPECIFIED" -> COMMENTS_VIEW_MODE_UNSPECIFIED
-    | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS" ->
-        COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS
-    | "COMMENTS_VIEW_MODE_OMITTED" -> COMMENTS_VIEW_MODE_OMITTED
-    | "COMMENTS_VIEW_MODE_INCLUDED" -> COMMENTS_VIEW_MODE_INCLUDED
-    | s -> Other s
-
-  let to_string = function
-    | COMMENTS_VIEW_MODE_UNSPECIFIED -> "COMMENTS_VIEW_MODE_UNSPECIFIED"
-    | COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS ->
-        "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
-    | COMMENTS_VIEW_MODE_OMITTED -> "COMMENTS_VIEW_MODE_OMITTED"
-    | COMMENTS_VIEW_MODE_INCLUDED -> "COMMENTS_VIEW_MODE_INCLUDED"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map ~kind:"Batch_update_spreadsheet_request_comments_view_mode"
-           ~dec:of_string ~enc:to_string Jsont.string))
 end

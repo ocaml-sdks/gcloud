@@ -425,6 +425,101 @@ module Dml_statistics : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The modality associated with this token count.
+
+@canonical Gcloud_bigquery_v2.Modality_token_count_modality *)
+module Modality_token_count_modality : sig
+  type t =
+    | MODALITY_UNSPECIFIED  (** Unspecified modality. *)
+    | TEXT  (** Plain text. *)
+    | IMAGE  (** Image. *)
+    | VIDEO  (** Video. *)
+    | AUDIO  (** Audio. *)
+    | DOCUMENT  (** Document, e.g. PDF. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Modality token count for a single modality.
+
+@canonical Gcloud_bigquery_v2.Modality_token_count *)
+module Modality_token_count : sig
+  type t = {
+    modality : Modality_token_count_modality.t option;
+        (** The modality associated with this token count. *)
+    token_count : int64 option;  (** Number of tokens. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?modality:Modality_token_count_modality.t -> ?token_count:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Traffic type. This shows whether a request consumes Pay-As-You-Go or Provisioned Throughput quota.
+
+@canonical Gcloud_bigquery_v2.Endpoint_gen_ai_stats_traffic_type *)
+module Endpoint_gen_ai_stats_traffic_type : sig
+  type t =
+    | TRAFFIC_TYPE_UNSPECIFIED  (** Unspecified request traffic type. *)
+    | ON_DEMAND  (** Type for Pay-As-You-Go traffic. *)
+    | PROVISIONED_THROUGHPUT  (** Type for Provisioned Throughput traffic. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** GenAi stats for a single model endpoint and traffic type.
+
+@canonical Gcloud_bigquery_v2.Endpoint_gen_ai_stats *)
+module Endpoint_gen_ai_stats : sig
+  type t = {
+    cache_tokens_details : Modality_token_count.t list option;
+        (** List of modalities that were cached in the request input. There will be one ModalityTokenCount per modality and hence cache_tokens_details will be at most size N where N is the number of supported modalities. *)
+    candidates_tokens_details : Modality_token_count.t list option;
+        (** List of modalities that were returned in the response. There will be one ModalityTokenCount per modality and hence candidates_tokens_details will be at most size N where N is the number of supported modalities. *)
+    endpoint : string option;
+        (** Name of model endpoint that returns token information. e.g. gemini-2.0-flash, text-embedding-004, etc *)
+    prompt_tokens_details : Modality_token_count.t list option;
+        (** List of modalities that were processed in the request input. There will be one ModalityTokenCount per modality and hence prompt_tokens_details will be at most size N where N is the number of supported modalities. *)
+    thoughts_token_count : int64 option;
+        (** Total number of tokens present in thoughts output. *)
+    traffic_type : Endpoint_gen_ai_stats_traffic_type.t option;
+        (** Traffic type. This shows whether a request consumes Pay-As-You-Go or Provisioned Throughput quota. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?cache_tokens_details:Modality_token_count.t list ->
+    ?candidates_tokens_details:Modality_token_count.t list ->
+    ?endpoint:string ->
+    ?prompt_tokens_details:Modality_token_count.t list ->
+    ?thoughts_token_count:int64 ->
+    ?traffic_type:Endpoint_gen_ai_stats_traffic_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Output only. Compute mode for this stage.
 
 @canonical Gcloud_bigquery_v2.Explain_query_stage_compute_mode *)
@@ -722,6 +817,8 @@ end
 @canonical Gcloud_bigquery_v2.Gen_ai_stats *)
 module Gen_ai_stats : sig
   type t = {
+    endpoint_stats : Endpoint_gen_ai_stats.t list option;
+        (** List of GenAiStats for the query job. Each item in the list represents the token consumption for each model endpoint and traffic type that the query was inferencing against. We only reports up to 50 items. *)
     error_stats : Gen_ai_error_stats.t option;
         (** Job level error stats across all GenAi functions *)
     function_stats : Gen_ai_function_stats.t list option;
@@ -732,6 +829,7 @@ module Gen_ai_stats : sig
   (** JSON codec. *)
 
   val make :
+    ?endpoint_stats:Endpoint_gen_ai_stats.t list ->
     ?error_stats:Gen_ai_error_stats.t ->
     ?function_stats:Gen_ai_function_stats.t list ->
     unit ->
@@ -1067,6 +1165,8 @@ module Job_configuration_table_copy : sig
         (** \[Required\] The destination table. *)
     operation_type : Job_configuration_table_copy_operation_type.t option;
         (** Optional. Supported operation types in table copy job. *)
+    recover_from_failsafe_storage : bool option;
+        (** Optional. Optional. Indicates whether to recover a table from fail-safe storage when copying from a source table with a time-travel decorator ([table@]). Only supported for single-region [COPY] operations ([operation_type] is [COPY] or [OPERATION_TYPE_UNSPECIFIED]). *)
     source_table : Schemas_3602571c.Table_reference.t option;
         (** \[Pick one\] Source table to copy. *)
     source_tables : Schemas_3602571c.Table_reference.t list option;
@@ -1085,6 +1185,7 @@ module Job_configuration_table_copy : sig
     ?destination_expiration_time:Ptime.t ->
     ?destination_table:Schemas_3602571c.Table_reference.t ->
     ?operation_type:Job_configuration_table_copy_operation_type.t ->
+    ?recover_from_failsafe_storage:bool ->
     ?source_table:Schemas_3602571c.Table_reference.t ->
     ?source_tables:Schemas_3602571c.Table_reference.t list ->
     ?write_disposition:string ->
@@ -2730,107 +2831,6 @@ module Vector_search_indexing_stats : sig
   val make :
     ?base_table:Schemas_3602571c.Table_reference.t ->
     ?index_name:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Specifies the index usage mode for the query.
-
-@canonical Gcloud_bigquery_v2.Vector_search_statistics_index_usage_mode *)
-module Vector_search_statistics_index_usage_mode : sig
-  type t =
-    | INDEX_USAGE_MODE_UNSPECIFIED  (** Index usage mode not specified. *)
-    | UNUSED
-        (** No vector indexes were used in the vector search query. See \[[indexUnusedReasons]\] (/bigquery/docs/reference/rest/v2/Job#IndexUnusedReason) for detailed reasons. *)
-    | PARTIALLY_USED
-        (** Part of the vector search query used vector indexes. See \[[indexUnusedReasons]\] (/bigquery/docs/reference/rest/v2/Job#IndexUnusedReason) for why other parts of the query did not use vector indexes. *)
-    | FULLY_USED  (** The entire vector search query used vector indexes. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Specifies the high-level reason for the unused scenario, each reason must have a code associated.
-
-@canonical Gcloud_bigquery_v2.Stored_columns_unused_reason_code *)
-module Stored_columns_unused_reason_code : sig
-  type t =
-    | CODE_UNSPECIFIED  (** Default value. *)
-    | STORED_COLUMNS_COVER_INSUFFICIENT
-        (** If stored columns do not fully cover the columns. *)
-    | BASE_TABLE_HAS_RLS  (** If the base table has RLS (Row Level Security). *)
-    | BASE_TABLE_HAS_CLS
-        (** If the base table has CLS (Column Level Security). *)
-    | UNSUPPORTED_PREFILTER  (** If the provided prefilter is not supported. *)
-    | INTERNAL_ERROR
-        (** If an internal error is preventing stored columns from being used. *)
-    | OTHER_REASON
-        (** Indicates that the reason stored columns cannot be used in the query is not covered by any of the other StoredColumnsUnusedReason options. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** If the stored column was not used, explain why.
-
-@canonical Gcloud_bigquery_v2.Stored_columns_unused_reason *)
-module Stored_columns_unused_reason : sig
-  type t = {
-    code : Stored_columns_unused_reason_code.t option;
-        (** Specifies the high-level reason for the unused scenario, each reason must have a code associated. *)
-    message : string option;
-        (** Specifies the detailed description for the scenario. *)
-    uncovered_columns : string list option;
-        (** Specifies which columns were not covered by the stored columns for the specified code up to 20 columns. This is populated when the code is STORED_COLUMNS_COVER_INSUFFICIENT and BASE_TABLE_HAS_CLS. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?code:Stored_columns_unused_reason_code.t ->
-    ?message:string ->
-    ?uncovered_columns:string list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Indicates the stored columns usage in the query.
-
-@canonical Gcloud_bigquery_v2.Stored_columns_usage *)
-module Stored_columns_usage : sig
-  type t = {
-    base_table : Schemas_3602571c.Table_reference.t option;
-        (** Specifies the base table. *)
-    is_query_accelerated : bool option;
-        (** Specifies whether the query was accelerated with stored columns. *)
-    stored_columns_unused_reasons : Stored_columns_unused_reason.t list option;
-        (** If stored columns were not used, explain why. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?base_table:Schemas_3602571c.Table_reference.t ->
-    ?is_query_accelerated:bool ->
-    ?stored_columns_unused_reasons:Stored_columns_unused_reason.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

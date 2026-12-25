@@ -2,6 +2,78 @@
 
 [@@@warning "-30"]
 
+module Duplicate_sheet_response = struct
+  type t = { properties : Schemas_spreadsheets_2.Sheet_properties.t option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Duplicate_sheet_response" (fun properties ->
+             { properties })
+        |> Jsont.Object.mem "properties"
+             (Jsont.option Schemas_spreadsheets_2.Sheet_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?properties () = { properties }
+end
+
+module Find_replace_response = struct
+  type t = {
+    formulas_changed : int option;
+    occurrences_changed : int option;
+    rows_changed : int option;
+    sheets_changed : int option;
+    values_changed : int option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Find_replace_response"
+           (fun
+             formulas_changed
+             occurrences_changed
+             rows_changed
+             sheets_changed
+             values_changed
+           ->
+             {
+               formulas_changed;
+               occurrences_changed;
+               rows_changed;
+               sheets_changed;
+               values_changed;
+             })
+        |> Jsont.Object.mem "formulasChanged" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.formulas_changed)
+        |> Jsont.Object.mem "occurrencesChanged" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.occurrences_changed)
+        |> Jsont.Object.mem "rowsChanged" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows_changed)
+        |> Jsont.Object.mem "sheetsChanged" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sheets_changed)
+        |> Jsont.Object.mem "valuesChanged" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.values_changed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?formulas_changed ?occurrences_changed ?rows_changed ?sheets_changed
+      ?values_changed () =
+    {
+      formulas_changed;
+      occurrences_changed;
+      rows_changed;
+      sheets_changed;
+      values_changed;
+    }
+end
+
 module Comment_thread_status = struct
   type t = STATUS_UNSPECIFIED | OPEN | RESOLVED | Other of string
 
@@ -281,8 +353,8 @@ module Response = struct
       Schemas_spreadsheets_3.Delete_duplicates_response.t option;
     duplicate_filter_view :
       Schemas_spreadsheets_3.Duplicate_filter_view_response.t option;
-    duplicate_sheet : Schemas_spreadsheets_3.Duplicate_sheet_response.t option;
-    find_replace : Schemas_spreadsheets_3.Find_replace_response.t option;
+    duplicate_sheet : Duplicate_sheet_response.t option;
+    find_replace : Find_replace_response.t option;
     insert_comment : Insert_comment_response.t option;
     refresh_data_source : Refresh_data_source_response.t option;
     trim_whitespace : Trim_whitespace_response.t option;
@@ -439,11 +511,11 @@ module Response = struct
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.duplicate_filter_view)
         |> Jsont.Object.mem "duplicateSheet"
-             (Jsont.option Schemas_spreadsheets_3.Duplicate_sheet_response.jsont)
+             (Jsont.option Duplicate_sheet_response.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.duplicate_sheet)
         |> Jsont.Object.mem "findReplace"
-             (Jsont.option Schemas_spreadsheets_3.Find_replace_response.jsont)
+             (Jsont.option Find_replace_response.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.find_replace)
         |> Jsont.Object.mem "insertComment"
@@ -917,7 +989,7 @@ end
 module Sheet = struct
   type t = {
     banded_ranges : Schemas_spreadsheets.Banded_range.t list option;
-    basic_filter : Schemas_spreadsheets_2.Basic_filter.t option;
+    basic_filter : Schemas_spreadsheets_3.Basic_filter.t option;
     charts : Schemas_spreadsheets.Embedded_chart.t list option;
     column_groups : Schemas_spreadsheets_2.Dimension_group.t list option;
     comment_anchors : Comment_anchor.t list option;
@@ -984,7 +1056,7 @@ module Sheet = struct
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.banded_ranges)
         |> Jsont.Object.mem "basicFilter"
-             (Jsont.option Schemas_spreadsheets_2.Basic_filter.jsont)
+             (Jsont.option Schemas_spreadsheets_3.Basic_filter.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.basic_filter)
         |> Jsont.Object.mem "charts"

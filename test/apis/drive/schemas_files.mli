@@ -717,9 +717,11 @@ module File_shortcut_details : sig
     target_id : string option;
         (** The ID of the file that this shortcut points to. Can only be set on [files.create] requests. *)
     target_mime_type : string option;
-        (** Output only. The MIME type of the file that this shortcut points to. The value of this field is a snapshot of the target's MIME type, captured when the shortcut is created. *)
+        (** Output only. The MIME type of the file that this shortcut points to. The value of this field is a snapshot of the target's MIME type, captured when the shortcut is created. For external shortcuts, the MIME type of the linked resource, such as [text/x-url]. You can't search for external shortcuts by [targetMimeType]. *)
     target_resource_key : string option;
         (** Output only. The [resourceKey] for the target file. *)
+    target_url : string option;
+        (** Output only. The URL that this shortcut points to. Only populated for shortcuts with the MIME type [application/vnd.google-apps.external-shortcut]. Never set together with [targetId]. *)
   }
 
   val jsont : t Jsont.t
@@ -729,6 +731,7 @@ module File_shortcut_details : sig
     ?target_id:string ->
     ?target_mime_type:string ->
     ?target_resource_key:string ->
+    ?target_url:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

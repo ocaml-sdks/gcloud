@@ -554,7 +554,7 @@
       }
     }
   },
-  "revision": "20261130",
+  "revision": "20261210",
   "rootUrl": "https://compute.googleapis.com/",
   "schemas": {
     "AcceleratorConfig": {
@@ -3183,15 +3183,16 @@
           "type": "boolean"
         },
         "identityType": {
+          "description": "The type of identity used by the instance. Supported values:\n\n* `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to\n  `SERVICE_ACCOUNT`.\n* `SERVICE_ACCOUNT`: The instance uses a service account as its default\n  identity.\n* `AGENT_IDENTITY`: The instance uses an agent identity as its default\n  identity.",
           "enum": [
             "AGENT_IDENTITY",
             "IDENTITY_TYPE_UNSPECIFIED",
             "SERVICE_ACCOUNT"
           ],
           "enumDescriptions": [
-            "",
-            "",
-            ""
+            "The instance uses an agent identity as its default identity.",
+            "Default value. Equivalent to `SERVICE_ACCOUNT`.",
+            "The instance uses a service account as its default identity."
           ],
           "type": "string"
         }
@@ -3205,6 +3206,6 @@
   "version": "v1",
   "x-gcloud-gen": {
     "comment": "Pruned by gcloud-gen --methods: the methods of a methods file, those its operations are polled with, and the schemas they reach. gcloud-gen generates them from this document as from the whole one, their types named as there.",
-    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/7b6ed4b7751689c2a324d73787362611215c884d/discoveries/compute.v1.json"
+    "source": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/74974bffca749de796f2156a42beba36873053a6/discoveries/compute.v1.json"
   }
 }

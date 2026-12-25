@@ -2,6 +2,27 @@
 
 (** Part of the schemas of Google Sheets API (sheets:v4): see {!Gcloud_sheets_v4}. *)
 
+(** If one exists, how a hyperlink should be displayed in the cell.
+
+@canonical Gcloud_sheets_v4.Cell_format_hyperlink_display_type *)
+module Cell_format_hyperlink_display_type : sig
+  type t =
+    | HYPERLINK_DISPLAY_TYPE_UNSPECIFIED
+        (** The default value: the hyperlink is rendered. Do not use this. *)
+    | LINKED  (** A hyperlink should be explicitly rendered. *)
+    | PLAIN_TEXT  (** A hyperlink should not be rendered. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The type of the number format. When writing, this field must be set.
 
 @canonical Gcloud_sheets_v4.Number_format_type *)
@@ -170,8 +191,7 @@ module Cell_format : sig
     horizontal_alignment :
       Schemas_spreadsheets.Cell_format_horizontal_alignment.t option;
         (** The horizontal alignment of the value in the cell. *)
-    hyperlink_display_type :
-      Schemas_spreadsheets.Cell_format_hyperlink_display_type.t option;
+    hyperlink_display_type : Cell_format_hyperlink_display_type.t option;
         (** If one exists, how a hyperlink should be displayed in the cell. *)
     number_format : Number_format.t option;
         (** A format describing how number values should be represented to the user. *)
@@ -197,8 +217,7 @@ module Cell_format : sig
     ?borders:Schemas_spreadsheets.Borders.t ->
     ?horizontal_alignment:
       Schemas_spreadsheets.Cell_format_horizontal_alignment.t ->
-    ?hyperlink_display_type:
-      Schemas_spreadsheets.Cell_format_hyperlink_display_type.t ->
+    ?hyperlink_display_type:Cell_format_hyperlink_display_type.t ->
     ?number_format:Number_format.t ->
     ?padding:Padding.t ->
     ?text_direction:Cell_format_text_direction.t ->
@@ -1517,6 +1536,27 @@ module Data_source_table : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Optional. The custom UI mode to use for dropdowns. Will only be used if show_custom_ui is true.
+
+@canonical Gcloud_sheets_v4.Data_validation_rule_custom_ui_mode *)
+module Data_validation_rule_custom_ui_mode : sig
+  type t =
+    | CUSTOM_UI_MODE_UNSPECIFIED
+        (** By default will render as dropdown arrows. *)
+    | ARROW  (** Arrow dropdown. *)
+    | CHIP  (** Chip dropdown. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** A data validation rule.
 
 @canonical Gcloud_sheets_v4.Data_validation_rule *)
@@ -1524,6 +1564,8 @@ module Data_validation_rule : sig
   type t = {
     condition : Schemas_spreadsheets.Boolean_condition.t option;
         (** The condition that data in the cell must match. *)
+    custom_ui_mode : Data_validation_rule_custom_ui_mode.t option;
+        (** Optional. The custom UI mode to use for dropdowns. Will only be used if show_custom_ui is true. *)
     input_message : string option;
         (** A message to show the user when adding data to the cell. *)
     show_custom_ui : bool option;
@@ -1536,6 +1578,7 @@ module Data_validation_rule : sig
 
   val make :
     ?condition:Schemas_spreadsheets.Boolean_condition.t ->
+    ?custom_ui_mode:Data_validation_rule_custom_ui_mode.t ->
     ?input_message:string ->
     ?show_custom_ui:bool ->
     ?strict:bool ->
@@ -2355,63 +2398,4 @@ module Auto_resize_dimensions_request : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
-end
-
-(** The default filter associated with a sheet. For more information, see {{:https://developers.google.com/workspace/sheets/api/guides/filters} Manage data visibility with filters}.
-
-@canonical Gcloud_sheets_v4.Basic_filter *)
-module Basic_filter : sig
-  type t = {
-    criteria :
-      Schemas_spreadsheets.Filter_criteria.t Gcloud_runtime.String_map.t option;
-        (** The criteria for showing/hiding values per column. The map's key is the column index, and the value is the criteria for that column. This field is deprecated in favor of filter_specs.
-
-{b Deprecated.} *)
-    filter_specs : Schemas_spreadsheets.Filter_spec.t list option;
-        (** The filter criteria per column. Both criteria and filter_specs are populated in responses. If both fields are specified in an update request, this field takes precedence. *)
-    range : Schemas_spreadsheets.Grid_range.t option;
-        (** The range the filter covers. *)
-    sort_specs : Schemas_spreadsheets.Sort_spec.t list option;
-        (** The sort order per column. Later specifications are used when values are equal in the earlier specifications. *)
-    table_id : string option;
-        (** The table this filter is backed by, if any. When writing, only one of range or table_id may be set. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?criteria:Schemas_spreadsheets.Filter_criteria.t Gcloud_runtime.String_map.t ->
-    ?filter_specs:Schemas_spreadsheets.Filter_spec.t list ->
-    ?range:Schemas_spreadsheets.Grid_range.t ->
-    ?sort_specs:Schemas_spreadsheets.Sort_spec.t list ->
-    ?table_id:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The comments view mode to apply to the spreadsheet. This allows viewing the spreadsheet with comments omitted or included. If one is not specified, COMMENTS_VIEW_MODE_OMITTED is used. Meaningful only if include_spreadsheet_in_response is 'true'.
-
-@canonical Gcloud_sheets_v4.Batch_update_spreadsheet_request_comments_view_mode *)
-module Batch_update_spreadsheet_request_comments_view_mode : sig
-  type t =
-    | COMMENTS_VIEW_MODE_UNSPECIFIED
-        (** The CommentsViewMode is unspecified; COMMENTS_VIEW_MODE_OMITTED is applied. *)
-    | COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS
-        (** The CommentsViewMode applied to the returned spreadsheet depends on the user's current access level. If the user only has view access, COMMENTS_VIEW_MODE_OMITTED is applied. Otherwise, COMMENTS_VIEW_MODE_INCLUDED is applied. *)
-    | COMMENTS_VIEW_MODE_OMITTED
-        (** The returned spreadsheet has comments omitted. *)
-    | COMMENTS_VIEW_MODE_INCLUDED
-        (** The returned spreadsheet has comments included. Requests to retrieve a spreadsheet using this mode will return a 403 error if the user does not have permission to view comments. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end

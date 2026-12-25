@@ -92,7 +92,7 @@ module Log_bucket : sig
     lifecycle_state : Log_bucket_lifecycle_state.t;
         (** Output only. The bucket lifecycle state. *)
     locked : bool;
-        (** Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be changed. Locked buckets may only be deleted if they are empty. *)
+        (** Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be changed. Locked buckets cannot be deleted. *)
     name : string;
         (** Output only. The resource name of the bucket.For example:projects/my-project/locations/global/buckets/my-bucketFor a list of supported locations, see Supported Regions (https://docs.cloud.google.com/logging/docs/region-support)For the location of global it is unspecified where log entries are actually stored.After a bucket has been created, the location cannot be changed. Absent or null in a response: [""], as an empty value. *)
     restricted_fields : string list;

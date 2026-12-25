@@ -115,6 +115,8 @@ module Embed_content_request : sig
         (** Required. The content to be embedded. *)
     embed_content_config : Embed_content_request_embed_content_config.t option;
         (** Optional. Configuration for the EmbedContent request. *)
+    labels : string Gcloud_runtime.String_map.t option;
+        (** Optional. The labels with user-defined metadata for the request. They are used for billing and reporting only. Label keys and values can be no longer than 63 characters (Unicode codepoints) and can only contain lowercase letters, numeric characters, underscores, and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. *)
     model : string option;
         (** Required. The name of the publisher model requested to serve the prediction. Format: [projects/{project}/locations/{location}/publishers/*/models/*] *)
     output_dimensionality : int option;
@@ -138,6 +140,7 @@ module Embed_content_request : sig
     ?auto_truncate:bool ->
     ?content:Schemas_cc1f6281.Content.t ->
     ?embed_content_config:Embed_content_request_embed_content_config.t ->
+    ?labels:string Gcloud_runtime.String_map.t ->
     ?model:string ->
     ?output_dimensionality:int ->
     ?task_type:Embed_content_request_task_type.t ->

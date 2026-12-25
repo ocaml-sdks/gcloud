@@ -1502,6 +1502,28 @@ module Boolean_condition_type : sig
   (** JSON codec. *)
 end
 
+(** Styling for dropdowns.
+
+@canonical Gcloud_sheets_v4.Dropdown_style *)
+module Dropdown_style : sig
+  type t = {
+    background_color_style : Color_style.t option;
+        (** Optional. Background color of the dropdown. *)
+    foreground_color_style : Color_style.t option;
+        (** Optional. Text color of the dropdown. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?background_color_style:Color_style.t ->
+    ?foreground_color_style:Color_style.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** A relative date (based on the current date). Valid only if the type is DATE_BEFORE, DATE_AFTER, DATE_ON_OR_BEFORE or DATE_ON_OR_AFTER. Relative dates are not supported in data validation. They are supported only in conditional formatting and conditional filters.
 
 @canonical Gcloud_sheets_v4.Condition_value_relative_date *)
@@ -1531,6 +1553,8 @@ end
 @canonical Gcloud_sheets_v4.Condition_value *)
 module Condition_value : sig
   type t = {
+    dropdown_style : Dropdown_style.t option;
+        (** Optional. The dropdown styling to use for the value. Supported for data validation ONE_OF_LIST condition. *)
     relative_date : Condition_value_relative_date.t option;
         (** A relative date (based on the current date). Valid only if the type is DATE_BEFORE, DATE_AFTER, DATE_ON_OR_BEFORE or DATE_ON_OR_AFTER. Relative dates are not supported in data validation. They are supported only in conditional formatting and conditional filters. *)
     user_entered_value : string option;
@@ -1541,6 +1565,7 @@ module Condition_value : sig
   (** JSON codec. *)
 
   val make :
+    ?dropdown_style:Dropdown_style.t ->
     ?relative_date:Condition_value_relative_date.t ->
     ?user_entered_value:string ->
     unit ->
@@ -1553,6 +1578,8 @@ end
 @canonical Gcloud_sheets_v4.Boolean_condition *)
 module Boolean_condition : sig
   type t = {
+    allow_multiple_selections : bool option;
+        (** Optional. Whether multiple selections are allowed. Supported for data validation ONE_OF_LIST and ONE_OF_RANGE conditions with chip custom UI mode. *)
     type_ : Boolean_condition_type.t option;  (** The type of condition. *)
     values : Condition_value.t list option;
         (** The values of the condition. The number of supported values depends on the condition type. Some support zero values, others one or two values, and ConditionType.ONE_OF_LIST supports an arbitrary number of values. *)
@@ -1562,6 +1589,7 @@ module Boolean_condition : sig
   (** JSON codec. *)
 
   val make :
+    ?allow_multiple_selections:bool ->
     ?type_:Boolean_condition_type.t ->
     ?values:Condition_value.t list ->
     unit ->
@@ -2720,27 +2748,6 @@ module Cell_format_horizontal_alignment : sig
     | LEFT  (** The text is explicitly aligned to the left of the cell. *)
     | CENTER  (** The text is explicitly aligned to the center of the cell. *)
     | RIGHT  (** The text is explicitly aligned to the right of the cell. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** If one exists, how a hyperlink should be displayed in the cell.
-
-@canonical Gcloud_sheets_v4.Cell_format_hyperlink_display_type *)
-module Cell_format_hyperlink_display_type : sig
-  type t =
-    | HYPERLINK_DISPLAY_TYPE_UNSPECIFIED
-        (** The default value: the hyperlink is rendered. Do not use this. *)
-    | LINKED  (** A hyperlink should be explicitly rendered. *)
-    | PLAIN_TEXT  (** A hyperlink should not be rendered. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

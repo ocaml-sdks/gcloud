@@ -155,6 +155,8 @@ end
 @canonical Gcloud_vertexai_api.Audio_transcription *)
 module Audio_transcription : sig
   type t = {
+    language_code : string option;
+        (** Optional. Represents the {{:https://en.wikipedia.org/wiki/IETF_language_tag} IETF BCP-47} language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in [VERBATIM] transcription mode. *)
     speaker_label : string option;
         (** Optional. A label identifying the speaker of this audio segment (e.g. [spk_1], [spk_2]). Present when [diarization] is set. *)
     text : string option;
@@ -167,6 +169,7 @@ module Audio_transcription : sig
   (** JSON codec. *)
 
   val make :
+    ?language_code:string ->
     ?speaker_label:string ->
     ?text:string ->
     ?words:Audio_transcription_word_info.t list ->
@@ -1059,6 +1062,45 @@ module Function_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Optional. How the model uses this image.
+
+@canonical Gcloud_vertexai_api.Image_metadata_reference_type *)
+module Image_metadata_reference_type : sig
+  type t =
+    | REFERENCE_TYPE_UNSPECIFIED
+        (** Default value. No masked-editing role is assigned to the image. *)
+    | BASE_IMAGE
+        (** The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit. *)
+    | MASK
+        (** A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Metadata describing how the model uses an input image.
+
+@canonical Gcloud_vertexai_api.Image_metadata *)
+module Image_metadata : sig
+  type t = {
+    reference_type : Image_metadata_reference_type.t option;
+        (** Optional. How the model uses this image. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?reference_type:Image_metadata_reference_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts ([inline_data] or [file_data] with a video MIME type). Non-video parts ignore this field.
 
 @canonical Gcloud_vertexai_api.Part_media_processing *)
@@ -1303,6 +1345,8 @@ module Part : sig
         (** At most one of [codeExecutionResult], [executableCode], [fileData], [functionCall], [functionResponse], [inlineData], [text] (group [data]): see {!type-data}. *)
     document_metadata : Document_media_metadata.t option;
         (** Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data. *)
+    image_metadata : Image_metadata.t option;
+        (** Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image. *)
     media_processing : Part_media_processing.t option;
         (** Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts ([inline_data] or [file_data] with a video MIME type). Non-video parts ignore this field. *)
     media_resolution : Part_media_resolution.t option;
@@ -1318,7 +1362,7 @@ module Part : sig
     tool_call : Part_tool_call.t option;
         (** Optional. Server-side tool call. This field is populated when the model predicts a tool invocation that should be executed on the server. The client is expected to echo this message back to the API. *)
     tool_response : Part_tool_response.t option;
-        (** Optional. The output from a server-side [ToolCall] execution. This field is populated by the client with the results of executing the corresponding [ToolCall]. *)
+        (** Optional. The output from a server-side [ToolCall] execution. The server populates this field with the results of executing the corresponding [ToolCall]. The client should pass this message back to the API in a subsequent turn along with the corresponding [ToolCall]. *)
     video_metadata : Video_metadata.t option;
         (** Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data. *)
   }
@@ -1347,6 +1391,7 @@ module Part : sig
     ?audio_transcription:Audio_transcription.t ->
     ?data:data ->
     ?document_metadata:Document_media_metadata.t ->
+    ?image_metadata:Image_metadata.t ->
     ?media_processing:Part_media_processing.t ->
     ?media_resolution:Part_media_resolution.t ->
     ?speech_metadata:Speech_metadata.t ->
@@ -2195,6 +2240,29 @@ module Compute_tokens_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Optional. Background transparency mode for generated images.
+
+@canonical Gcloud_vertexai_api.Image_config_background *)
+module Image_config_background : sig
+  type t =
+    | BACKGROUND_UNSPECIFIED  (** Default value. Treated as [AUTO]. *)
+    | AUTO
+        (** The model automatically decides whether the background is transparent or opaque based on the prompt. Supported when the output MIME type is [image/png], [image/jpeg], or unset (when unset, transparent images are returned as [image/png] and opaque images as [image/jpeg]). *)
+    | TRANSPARENT
+        (** Generates an image with a transparent background. Supported when the output MIME type is [image/png] or unset (unset returns [image/png]); fails with [INVALID_ARGUMENT] when the output MIME type is [image/jpeg]. *)
+    | OPAQUE  (** Generates an image with an opaque background. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The image output format for generated images.
 
 @canonical Gcloud_vertexai_api.Image_config_image_output_options *)
@@ -2260,21 +2328,47 @@ module Image_config_prominent_people : sig
   (** JSON codec. *)
 end
 
+(** Optional. Optional image task. If not set, the model decides what to do from the prompt and input images.
+
+@canonical Gcloud_vertexai_api.Image_config_task *)
+module Image_config_task : sig
+  type t =
+    | TASK_UNSPECIFIED
+        (** The model decides what to do from the prompt and input images. *)
+    | UPSCALE
+        (** Upscales the input images to [image_size] without changing their content. Returns one image per input image, in input order. *)
+    | SVG_LAYERING  (** Generates an image as separate SVG layers. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Configuration for image generation. This message allows you to control various aspects of image generation, such as the output format, aspect ratio, and whether the model can generate images of people.
 
 @canonical Gcloud_vertexai_api.Image_config *)
 module Image_config : sig
   type t = {
     aspect_ratio : string option;
-        (** Optional. The desired aspect ratio for the generated images. The following aspect ratios are supported: "1:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9" *)
+        (** Optional. The desired aspect ratio for the generated images. Supported aspect ratios depend on the model and include: "1:1" "1:4", "4:1" "1:8", "8:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9" Cannot be specified when [image_size] is set to custom pixel dimensions. *)
+    background : Image_config_background.t option;
+        (** Optional. Background transparency mode for generated images. *)
     image_output_options : Image_config_image_output_options.t option;
         (** Optional. The image output format for generated images. *)
     image_size : string option;
-        (** Optional. Specifies the size of generated images. Supported values are [1K], [2K], [4K]. If not specified, the model will use default value [1K]. *)
+        (** Optional. Specifies the size of generated images. Supported values depend on the model and include [512], [1K], [2K], [4K], [8K], or custom pixel dimensions in [x] format (for example, [1024x1024]). Custom pixel dimensions cannot be combined with [aspect_ratio]. If not specified, the model uses its default size. *)
     person_generation : Image_config_person_generation.t option;
         (** Optional. Controls whether the model can generate people. *)
     prominent_people : Image_config_prominent_people.t option;
         (** Optional. Controls whether prominent people (celebrities) generation is allowed. If used with personGeneration, personGeneration enum would take precedence. For instance, if ALLOW_NONE is set, all person generation would be blocked. If this field is unspecified, the default behavior is to allow prominent people. *)
+    task : Image_config_task.t option;
+        (** Optional. Optional image task. If not set, the model decides what to do from the prompt and input images. *)
   }
 
   val jsont : t Jsont.t
@@ -2282,10 +2376,12 @@ module Image_config : sig
 
   val make :
     ?aspect_ratio:string ->
+    ?background:Image_config_background.t ->
     ?image_output_options:Image_config_image_output_options.t ->
     ?image_size:string ->
     ?person_generation:Image_config_person_generation.t ->
     ?prominent_people:Image_config_prominent_people.t ->
+    ?task:Image_config_task.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2354,95 +2450,6 @@ module Image_response_format_delivery : sig
     | DELIVERY_UNSPECIFIED  (** Default value. This value is unused. *)
     | INLINE  (** Generated bytes are returned inline in the response. *)
     | URI  (** Generated content is stored and a URI is returned. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Optional. The size of the image output.
-
-@canonical Gcloud_vertexai_api.Image_response_format_image_size *)
-module Image_response_format_image_size : sig
-  type t =
-    | IMAGE_SIZE_UNSPECIFIED  (** Default value. This value is unused. *)
-    | IMAGE_SIZE_FIVE_TWELVE  (** 512px image size. *)
-    | IMAGE_SIZE_ONE_K  (** 1K image size. *)
-    | IMAGE_SIZE_TWO_K  (** 2K image size. *)
-    | IMAGE_SIZE_FOUR_K  (** 4K image size. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Optional. The MIME type of the image output.
-
-@canonical Gcloud_vertexai_api.Image_response_format_mime_type *)
-module Image_response_format_mime_type : sig
-  type t =
-    | MIME_TYPE_UNSPECIFIED  (** Default value. This value is unused. *)
-    | IMAGE_JPEG  (** JPEG image format. *)
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Configuration for image-specific output formatting.
-
-@canonical Gcloud_vertexai_api.Image_response_format *)
-module Image_response_format : sig
-  type t = {
-    aspect_ratio : Image_response_format_aspect_ratio.t option;
-        (** Optional. The aspect ratio for the image output. *)
-    delivery : Image_response_format_delivery.t option;
-        (** Optional. Delivery mode for the generated content. *)
-    image_size : Image_response_format_image_size.t option;
-        (** Optional. The size of the image output. *)
-    mime_type : Image_response_format_mime_type.t option;
-        (** Optional. The MIME type of the image output. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?aspect_ratio:Image_response_format_aspect_ratio.t ->
-    ?delivery:Image_response_format_delivery.t ->
-    ?image_size:Image_response_format_image_size.t ->
-    ?mime_type:Image_response_format_mime_type.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Optional. The IANA standard MIME type of the response.
-
-@canonical Gcloud_vertexai_api.Text_response_format_mime_type *)
-module Text_response_format_mime_type : sig
-  type t =
-    | MIME_TYPE_UNSPECIFIED  (** Default value. This value is unused. *)
-    | APPLICATION_JSON  (** JSON output format. *)
-    | TEXT_PLAIN  (** Plain text output format. *)
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

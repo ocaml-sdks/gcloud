@@ -2,12 +2,11 @@
 _build/
 _build_*/
 *.install
-# Checkouts of openapi-gen, navette, protojson-jsont, ocaml-h2 and
+# Checkouts of openapi-gen, navette, protojson-jsont and
 # avro-simple for development (optional, see dev/README.md)
 /vendor/openapi-gen
 /vendor/navette
 /vendor/protojson-jsont
-/vendor/ocaml-h2
 /vendor/avro-simple
 # perf recordings
 perf.data*

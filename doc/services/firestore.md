@@ -191,6 +191,12 @@ after a write raises `Invalid_argument`), then commits the writes.
   10 s timeout), so the locks are released at once rather than when the
   transaction expires (checked live: a write right after a cancelled
   transaction's read goes through in 0.1 s). Async has no cancellation.
+  With Eio, the rollback needs the switch given to `Gcloud_eio.make`: if
+  that switch is cancelled during the transaction (another of its fibres
+  failing, for example), httpc's connections and timers stop with it,
+  and the rollback, so the transaction, never returns, nor does the
+  switch finish; make the client on a switch that outlives the work and
+  is not the one that fails.
 - **A lost answer.** A commit whose answer is lost (a 503, a timeout) is
   not sent again: it may have been applied.
 - **Concurrency.** Native databases lock what a transaction reads

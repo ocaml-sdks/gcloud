@@ -234,6 +234,12 @@ commits the mutations.
   fiber sends the rollback, so the locks are released at once (checked
   live: a write right after a failed or a cancelled transaction goes
   through in 0.1 s). Async has no cancellation.
+  With Eio, the rollback needs the switch given to `Gcloud_eio.make`: if
+  that switch is cancelled during the transaction (another of its fibres
+  failing, for example), httpc's connections and timers stop with it,
+  and the rollback, so the transaction, never returns, nor does the
+  switch finish; make the client on a switch that outlives the work and
+  is not the one that fails.
 - **A lost answer.** A commit whose answer is lost (a 503, a timeout) is
   not sent again: it may have been applied.
 - **Concurrency.** A new Datastore-mode database is pessimistic (seen

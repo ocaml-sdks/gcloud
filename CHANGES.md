@@ -698,8 +698,14 @@ function keeps itself:
   kept and a transport source logging the token within each request, as
   cohttp's IO did, over Lwt's httpc backend.
   `Gcloud_runtime.quiet_tls_tracing`, which only that backend needed, is
-  removed, and `gcloud` no longer depends on `logs`. `Gcloud_logging_logs.is_transport` no longer counts the
-  `cohttp` and `conduit` sources among the transport's.
+  removed, and `gcloud` no longer depends on `logs`.
+  `Gcloud_logging_logs.is_transport` no longer counts the `cohttp` and
+  `conduit` sources among the transport's.
+- The Firestore and Datastore guides and Eio interfaces say that, with
+  Eio, a transaction's rollback never returns if the switch given to
+  `Gcloud_eio.make` is cancelled during the transaction (httpc's Eio
+  driver stops its connections and timers with it), and to make the
+  client on a switch that outlives the work.
 
 ### Service layers
 

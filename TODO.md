@@ -126,6 +126,18 @@ No release is planned yet.
 
 ## Known problems
 
+- With Eio, a request protected from cancellation never returns once
+  the switch given to `Gcloud_eio.make` is cancelled: httpc's Eio driver
+  runs its connections and timers in that switch, so the request
+  neither completes nor times out (reported to navette). gcloud's
+  transaction rollbacks (Firestore, Datastore) run such a request: a
+  transaction whose client's switch fails meanwhile never returns, nor
+  does that switch finish.
+- With Eio, a token renewal (`Gcloud_auth.S.credentials`) is cancelled
+  with the request that runs it: a refresh token that the server
+  replaced meanwhile is lost. To be protected
+  (`Openapi_eio.Lock.protect`) once httpc's Eio driver fails pending
+  requests when its switch is cancelled.
 - `Gcloud_runtime.String_map.t` does not resolve in the pages of the
   `gcloud-api-*` packages (their odoc build does not see
   openapi-runtime).

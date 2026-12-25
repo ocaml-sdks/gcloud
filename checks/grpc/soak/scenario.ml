@@ -41,6 +41,10 @@
    GCLOUD_SOAK_TABLE (PROJECT.DATASET.TABLE, default
    bigquery-public-data.samples.natality), GCLOUD_SOAK_FIELDS (columns,
    comma-separated), GCLOUD_SOAK_PACE (seconds between the blocks taken);
+   GCLOUD_SOAK_HEAP=1 (each sample followed by a full major collection,
+   then the OCaml heap's live and total words, the resident set's
+   anonymous and file parts, and the channels' connections and
+   requests; =2: the same without forcing a collection);
    GCLOUD_CHECK_SWEEP=1: instead, delete this runner's
    gcloud-ocaml-check-soak-RUNNER-* topics and subscriptions (those of a
    run killed; not while one of this runner runs).
@@ -171,6 +175,112 @@ let rss () =
   with _ -> 0
 
 let fds () = try Array.length (Sys.readdir "/proc/self/fd") with _ -> 0
+
+(* Fields of /proc/self/status in kB ("RssAnon", "RssFile"...), -1 if
+   absent. *)
+let proc_status keys =
+  let found = Hashtbl.create 4 in
+  (try
+     let ic = open_in "/proc/self/status" in
+     Fun.protect
+       ~finally:(fun () -> close_in ic)
+       (fun () ->
+         try
+           while true do
+             let line = input_line ic in
+             match String.index_opt line ':' with
+             | Some i ->
+                 let k = String.sub line 0 i in
+                 if List.mem k keys then
+                   let v =
+                     String.trim
+                       (String.sub line (i + 1) (String.length line - i - 1))
+                   in
+                   let v =
+                     match String.index_opt v ' ' with
+                     | Some j -> String.sub v 0 j
+                     | None -> v
+                   in
+                   Option.iter (Hashtbl.replace found k) (int_of_string_opt v)
+             | None -> ()
+           done
+         with End_of_file -> ())
+   with Sys_error _ -> ());
+  List.map (fun k -> Option.value (Hashtbl.find_opt found k) ~default:(-1)) keys
+
+(* The resident set of /proc/self/smaps in kB: the brk heap ([heap]),
+   anonymous mappings (with their number), the rest. *)
+let smaps () =
+  let brk = ref 0 and anon = ref 0 and n_anon = ref 0 and other = ref 0 in
+  let cur = ref other in
+  (try
+     let ic = open_in "/proc/self/smaps" in
+     Fun.protect
+       ~finally:(fun () -> close_in ic)
+       (fun () ->
+         try
+           while true do
+             let line = input_line ic in
+             match String.split_on_char ' ' line |> List.filter (( <> ) "") with
+             | [ "Rss:"; v; _ ] ->
+                 let v = Option.value (int_of_string_opt v) ~default:0 in
+                 !cur := !(!cur) + v
+             | range :: _ :: _ :: _ :: inode :: rest
+               when String.contains range '-'
+                    && not (String.ends_with ~suffix:":" range) -> (
+                 cur :=
+                   match rest with
+                   | [ "[heap]" ] -> brk
+                   | [] when inode = "0" ->
+                       incr n_anon;
+                       anon
+                   | _ -> other)
+             | _ -> ()
+           done
+         with End_of_file -> ())
+   with Sys_error _ -> ());
+  (!brk, !anon, !n_anon, !other)
+
+(* With GCLOUD_SOAK_HEAP=1, each sample (its rss read first) runs a full
+   major collection and prints the OCaml heap's live and total words, to
+   tell retention from heap sizing and memory outside the heap; with
+   GCLOUD_SOAK_HEAP=2, the same figures without a collection, as of the
+   last one the program made (live words: at the end of the last major
+   cycle). *)
+let heap_samples =
+  match Sys.getenv_opt "GCLOUD_SOAK_HEAP" with
+  | Some "1" -> Some `Collect
+  | Some "2" -> Some `Quick
+  | _ -> None
+
+let heap_line how =
+  let st =
+    match how with
+    | `Collect ->
+        Gc.full_major ();
+        Gc.stat ()
+    | `Quick -> Gc.quick_stat ()
+  in
+  let mib w = float (w * (Sys.word_size / 8)) /. 1048576. in
+  let kib k = if k < 0 then Float.nan else float k /. 1024. in
+  let brk, maps, n_maps, other = smaps () in
+  match proc_status [ "RssAnon"; "RssFile"; "VmData"; "Threads" ] with
+  | [ anon; file; data; threads ] ->
+      Printf.sprintf
+        "live %.2f MiB (%d blocks), heap %.2f MiB, top %.2f MiB, free %.2f \
+         MiB, fragments %d; allocated %.0f MiB, minor %d, major %d, \
+         compactions %d; rss anon %.1f MiB, file %.1f MiB, data %.1f MiB, \
+         threads %d; smaps brk %.1f MiB, anonymous %.1f MiB in %d, other %.1f \
+         MiB"
+        (mib st.live_words) st.live_blocks (mib st.heap_words)
+        (mib st.top_heap_words) (mib st.free_words) st.fragments
+        ((st.minor_words +. st.major_words -. st.promoted_words)
+        *. float (Sys.word_size / 8)
+        /. 1048576.)
+        st.minor_collections st.major_collections st.compactions (kib anon)
+        (kib file) (kib data) threads (kib brk) (kib maps) n_maps (kib other)
+  | _ -> assert false
+
 let median l = percentile (Array.of_list (List.sort compare l)) 0.5
 
 module Make (R : RUNNER) = struct
@@ -960,15 +1070,28 @@ module Make (R : RUNNER) = struct
                 (if c.leaving then ", leaving" else ""))
             (R.Channel.connections ch)))
 
+  let channel_counts name ch =
+    let s = R.Channel.stats ch in
+    Printf.sprintf "%s %d connections, opened %d, goaways %d, requests %d" name
+      (List.length (R.Channel.connections ch))
+      s.opened s.goaways s.requests
+
   let sampler ps bq () =
     let rec loop () =
       let s = (now (), rss (), fds (), open_calls ps, open_calls bq) in
+      let heap = Option.map heap_line heap_samples in
       samples := s :: !samples;
       let t, m, f, a, b = s in
       ignore t;
       pr "sample: rss %.1f MiB, %d fds, calls open: pubsub %d, bigquery %d"
         (float m /. 1048576.)
         f a b;
+      Option.iter
+        (fun h ->
+          pr "heap: %s; %s; %s" h
+            (channel_counts "pubsub" ps)
+            (channel_counts "bigquery" bq))
+        heap;
       channel_stats "pubsub" ps;
       channel_stats "bigquery" bq;
       if !finished then R.return ()

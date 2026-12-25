@@ -60,6 +60,14 @@ val device_authorization_endpoint : string
     clients of type "TVs and Limited Input devices", whose files
     {!client_of_string} does not read. *)
 
+val revocation_endpoint : string
+(** [https://oauth2.googleapis.com/revoke], where [Oauth.revoke]
+    ([Openapi_oauth2.S.revoke]: [Gcloud_lwt.Oauth.revoke]...) revokes a
+    token: its refresh token, which ends the grant and the access tokens
+    that it gave, or else its access token. Google refuses a token that it
+    no longer knows with [invalid_token]: either way, the token no longer
+    works. *)
+
 (** {1 Clients} *)
 
 type client
@@ -102,7 +110,8 @@ val client_of_string :
 val oauth_client : client -> Openapi_oauth2.client
 (** The client for [openapi-oauth2]'s flows, with Google's endpoints
     ({!authorization_endpoint}, {!token_endpoint},
-    {!device_authorization_endpoint}), the client secret
+    {!device_authorization_endpoint}, {!revocation_endpoint}), the client
+    secret
     ([Openapi_oauth2.client_secret]) and the clock of
     {!client_of_string}. *)
 

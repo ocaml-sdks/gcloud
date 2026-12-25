@@ -1356,6 +1356,63 @@ module Make (R : RUNNER) = struct
 
   let flow_error e = scrub (Format.asprintf "%a" Openapi_oauth2.pp_error e)
 
+  (* Signing out: Oauth.revoke at Gcloud_oauth.oauth_client's revocation
+     endpoint (Google's, rewritten to the fake's): the refresh token if
+     the token has one, else the access token, with the client's
+     credentials. A success; Google's answer to a token that it no longer
+     knows (invalid_token, a 400: not retried); a 503, retried. *)
+  let revoke () =
+    print_endline "== consent: signing out (revoke)";
+    clock := t0;
+    let unavailable = ref 1 in
+    handle (fun r ->
+        let f = form_fields r.body in
+        match (r.target, Option.map pct_decode (form_value "token" f)) with
+        | "/oauth2/revoke", Some "1//unknown" ->
+            oauth_error "invalid_token" "Token expired or revoked"
+        | "/oauth2/revoke", Some "1//busy" when !unavailable > 0 ->
+            decr unavailable;
+            F.json ~status:503
+              {|{"error":{"code":503,"message":"The service is unavailable.","status":"UNAVAILABLE"}}|}
+        | "/oauth2/revoke", Some _ -> F.json ~status:200 ""
+        | _ -> F.json ~status:404 "{}");
+    let h = http () in
+    let token ?refresh_token access_token : Openapi_oauth2.token =
+      {
+        access_token;
+        token_type = "Bearer";
+        expires_at = None;
+        refresh_token;
+        refresh_token_expires_at = None;
+        scope = None;
+        id_token = None;
+      }
+    in
+    let case what t =
+      let* r = Oauth.revoke h (Gcloud_oauth.oauth_client consent_client) t in
+      (match r with
+      | Ok () -> Printf.printf "%s: revoked\n" what
+      | Error e ->
+          Printf.printf "%s: %s\n  as gcloud's: %s\n" what
+            (scrub (Format.asprintf "%a" Openapi_oauth2.pp_error e))
+            (pp_auth_error (Gcloud_oauth.error e)));
+      return ()
+    in
+    let* () =
+      case "a refresh token" (token ~refresh_token:"1//consent" "ya29.a")
+    in
+    requests ();
+    let* () = case "an access token alone" (token "ya29.alone") in
+    requests ();
+    let* () =
+      case "a token Google no longer knows"
+        (token ~refresh_token:"1//unknown" "ya29.b")
+    in
+    Printf.printf "  requests: %d\n" (count ());
+    let* () = case "a 503 first" (token ~refresh_token:"1//busy" "ya29.c") in
+    Printf.printf "  requests: %d\n" (count ());
+    return ()
+
   let loopback () =
     print_endline "== consent: the loopback flow, the runner's way";
     clock := t0;
@@ -2747,6 +2804,7 @@ module Make (R : RUNNER) = struct
         plain_http;
         impersonation;
         consent;
+        revoke;
         loopback;
         delegation;
         scopes_and_subjects;

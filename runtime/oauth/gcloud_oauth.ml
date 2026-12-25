@@ -10,6 +10,7 @@ type error = Gcloud_auth.error
 let authorization_endpoint = "https://accounts.google.com/o/oauth2/v2/auth"
 let token_endpoint = Gcloud_auth.oauth_token_url
 let device_authorization_endpoint = "https://oauth2.googleapis.com/device/code"
+let revocation_endpoint = "https://oauth2.googleapis.com/revoke"
 
 (* JSON, read leniently, so that errors name the member. *)
 
@@ -135,8 +136,8 @@ let client_of_string ?(trust_urls = false) ?universe_domain
                 {
                   oauth =
                     O.client ~client_secret ~authorization_endpoint
-                      ~device_authorization_endpoint ~now:(ptime_clock now)
-                      ~token_endpoint client_id;
+                      ~device_authorization_endpoint ~revocation_endpoint
+                      ~now:(ptime_clock now) ~token_endpoint client_id;
                   project_id = str_nonempty c "project_id";
                 })
       | None, Some _ ->

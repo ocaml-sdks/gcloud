@@ -58,13 +58,17 @@ val http :
     {!http}. *)
 
 (** [Openapi_oauth2.Make] over {!http}'s client
-    ([Gcloud_oauth.Token_runner]: no credentials, no base URL, its log and
-    timeouts), with [Eio.Mutex] ([use_ro]) as the lock of
-    [Oauth.credentials], whose refresh goes on when the fiber that started
-    it is cancelled ([Eio.Cancel.protect]): [Oauth.exchange (http conn) session code]
-    exchanges the code of a user's consent ([Gcloud_oauth.grant] makes the
-    token a grant). Google's user credentials are {!Auth.of_grant}'s, on
-    the token client of {!Auth}, rather than [Oauth.credentials]. *)
+    ([Gcloud_oauth.Token_runner]: no credentials, no base URL, its log
+    and timeouts), with [Eio.Mutex] ([use_ro]) as the lock of
+    [Oauth.credentials], whose refresh goes on when the fiber that
+    started it is cancelled ([Eio.Cancel.protect]): [Oauth.exchange
+    (http conn) session code] exchanges the code of a user's consent
+    ([Gcloud_oauth.grant] makes the token a grant). [Oauth.revoke (http
+    conn) (Gcloud_oauth.oauth_client app) token] revokes it, when the
+    user signs out, at Google's endpoint
+    ([Gcloud_oauth.revocation_endpoint]). Google's user credentials are
+    {!Auth.of_grant}'s, on the token client of {!Auth}, rather than
+    [Oauth.credentials]. *)
 module Oauth : Openapi_oauth2.S with type 'a io := 'a and type http := Auth.http
 
 (** {1 Clients} *)

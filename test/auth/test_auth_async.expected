@@ -374,6 +374,26 @@ another-issuer: no identity
   login_hint 1001: invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
 x.y.z:
   login_hint user@example.com: invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
+== consent: signing out (revoke)
+a refresh token: revoked
+  > POST /oauth2/revoke
+    content-type: application/x-www-form-urlencoded
+    token = 1//consent
+    token_type_hint = refresh_token
+    client_id = cid
+    client_secret = GOCSPX-secret
+an access token alone: revoked
+  > POST /oauth2/revoke
+    content-type: application/x-www-form-urlencoded
+    token = ya29.alone
+    token_type_hint = access_token
+    client_id = cid
+    client_secret = GOCSPX-secret
+a token Google no longer knows: OAuth error invalid_token (HTTP 400 from https://oauth2.googleapis.com/revoke): Token expired or revoked
+  as gcloud's: https://oauth2.googleapis.com/revoke: HTTP 400 invalid_token: Token expired or revoked
+  requests: 1
+a 503 first: revoked
+  requests: 2
 == consent: the loopback flow, the runner's way
 the authorization URL: https://accounts.google.com/o/oauth2/v2/auth, redirect_uri the listener's
   the browser: HTTP/1.1 200 OK

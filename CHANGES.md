@@ -596,8 +596,10 @@ openapi-gen `93ebd63`:
   fails with no token to send fails the requests that waited for it. A
   token response whose `expires_in` is negative or not a number is
   refused (`Invalid`). `Oauth.revoke` revokes a token (RFC 7009) at a
-  client's `revocation_endpoint`, which `Gcloud_oauth.oauth_client` does
-  not set. `Openapi_oauth2.Make` takes a runner with promises and `run`
+  client's `revocation_endpoint`; `Gcloud_oauth.oauth_client` has
+  Google's (`Gcloud_oauth.revocation_endpoint`), so that
+  `Gcloud_lwt.Oauth.revoke` and the others sign a user out.
+  `Openapi_oauth2.Make` takes a runner with promises and `run`
   only (`Openapi_oauth2.RUNNER`); `Gcloud_oauth.Token_runner` is still an
   `Openapi_runner.RUNNER`.
 

@@ -354,6 +354,16 @@ outside the test list can grant them); `gmail.readonly`, `gmail.modify`,
 and a security assessment). The user may untick some scopes: the grant's
 `granted_scopes` says which were given.
 
+To sign the user out, revoke the grant and delete the saved file:
+`Gcloud_lwt.Oauth.revoke (Gcloud_lwt.http ()) (Gcloud_oauth.oauth_client
+app) token` sends the refresh token of `token` (an `Openapi_oauth2.token`:
+the exchange's, or one with the saved `refresh_token`), which ends the
+grant and the access tokens that it gave, or else its access token, to
+Google's revocation endpoint
+(`Gcloud_oauth.revocation_endpoint`); a 5xx or a transport error is
+retried. Google answers a token that it no longer knows with an
+`invalid_token` error: either way, the token no longer works.
+
 The listener is blocking: run it in a thread with Eio and Async too,
 and exchange the code with their instances, `Gcloud_eio.Oauth` and
 `Gcloud_async.Oauth`. Eio cannot cancel a system thread, nor Async a

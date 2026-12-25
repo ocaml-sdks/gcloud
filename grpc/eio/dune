@@ -1,5 +1,5 @@
-; gRPC with Eio: Gcloud_grpc.Client.Make in direct style, fibres in a
-; switch.
+; gRPC with Eio: Gcloud_grpc.Client.Make in direct style with httpc's Eio
+; driver, fibres in a switch.
 
 (library
  (name gcloud_grpc_eio)
@@ -9,7 +9,7 @@
   gcloud.runtime
   gcloud.auth
   gcloud-eio
+  httpc
+  navette-eio.httpc
   eio
-  cstruct
-  bigstringaf
   unix))

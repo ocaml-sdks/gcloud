@@ -61,16 +61,16 @@ let cancellation () =
          Eio.Switch.fail sw Exit)
    with Exit -> ());
   Sub_scenarios.check "eio: ended at once" (Unix.gettimeofday () -. !t < 1.);
-  R.sleep 0.3;
-  locked (fun () ->
-      Sub_scenarios.check "eio: not acked" (Fps.acked ps = []);
-      Sub_scenarios.check "eio: stream reset"
-        (List.exists
-           (fun (p : Fps.pull) ->
+  Sub_scenarios.check "eio: stream reset"
+    (S.poll (fun () ->
+         locked (fun () ->
              List.exists
-               (fun (id, _) -> id = Fake.Stream.id p.fs)
-               (Fake.resets p.server))
-           (Fps.pulls ps)));
+               (fun (p : Fps.pull) ->
+                 List.exists
+                   (fun (id, _) -> id = Fake.Stream.id p.fs)
+                   (Fake.resets p.server))
+               (Fps.pulls ps))));
+  locked (fun () -> Sub_scenarios.check "eio: not acked" (Fps.acked ps = []));
   R.Channel.shutdown ~grace:1. ch;
   Fake_tcp.stop srv
 

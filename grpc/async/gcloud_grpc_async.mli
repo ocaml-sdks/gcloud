@@ -1,6 +1,6 @@
 (** gRPC calls to Google's APIs with Async.
 
-    {!Gcloud_grpc.Client.Make} over [Async_unix]'s TCP. Calls are
+    {!Gcloud_grpc.Client.Make} with httpc's Async driver. Calls are
     Deferreds; Async has no cancellation of a Deferred: {!Call.cancel}
     (or {!Stream.cancel}) cancels a call ([CANCELLED], RST_STREAM CANCEL),
     and [Call.next ~timeout] gives up waiting without ending it. A call's
@@ -18,9 +18,16 @@
       ...
     ]} *)
 
-(** Deferreds, [Async_unix]'s TCP and clock. *)
+(** Deferreds, [Async_unix]'s clock. *)
 module Runner :
-  Gcloud_grpc.Client_h2.RUNNER
+  Gcloud_grpc.Client.RUNNER
+    with type 'a io = 'a Async_kernel.Deferred.t
+     and type scope = unit
+
+(** httpc's Async driver ([Httpc_async]): a request is cancelled by
+    interrupting its waits ([Httpc_async.with_interrupt]). *)
+module Http :
+  Gcloud_grpc.Client.HTTP
     with type 'a io = 'a Async_kernel.Deferred.t
      and type scope = unit
 

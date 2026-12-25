@@ -15,8 +15,8 @@ depends: [
   "gcloud-eio" {= version}
   "gcloud-grpc" {= version}
   "eio" {>= "1.0"}
-  "cstruct" {>= "6.0.1"}
-  "bigstringaf" {>= "0.9.0"}
+  "httpc" {>= "0.1"}
+  "navette-eio" {>= "0.1"}
   "eio_main" {with-test}
   "odoc" {with-doc}
 ]

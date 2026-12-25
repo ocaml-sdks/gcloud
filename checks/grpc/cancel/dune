@@ -19,3 +19,13 @@
  (name cancel_lwt)
  (modules cancel_lwt)
  (libraries cancel_scenario gcloud-grpc-lwt lwt lwt.unix))
+
+(executable
+ (name cancel_eio)
+ (modules cancel_eio)
+ (libraries cancel_scenario gcloud-grpc-eio eio eio_main))
+
+(executable
+ (name cancel_async)
+ (modules cancel_async)
+ (libraries cancel_scenario gcloud-grpc-async async_kernel async_unix core))

@@ -18,7 +18,8 @@ depends: [
   "async_unix" {>= "v0.16"}
   "core" {>= "v0.16"}
   "core_unix" {>= "v0.16"}
-  "bigstringaf" {>= "0.9.0"}
+  "httpc" {>= "0.1"}
+  "navette-async" {>= "0.1"}
   "odoc" {with-doc}
 ]
 build: [

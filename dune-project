@@ -185,8 +185,8 @@
  (synopsis "Google APIs over gRPC with Eio")
  (description "Gcloud_grpc_eio: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-eio) whose fibres belong to a switch, unary and streaming calls in direct style, a cancelled fibre cancelling its call.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-eio (= :version))
-  (gcloud-grpc (= :version)) (eio (>= 1.0)) (cstruct (>= 6.0.1))
-  (bigstringaf (>= 0.9.0)) (eio_main :with-test)))
+  (gcloud-grpc (= :version)) (eio (>= 1.0)) (httpc (>= 0.1))
+  (navette-eio (>= 0.1)) (eio_main :with-test)))
 
 (package
  (name gcloud-grpc-async)
@@ -194,7 +194,8 @@
  (description "Gcloud_grpc_async: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-async), unary and streaming calls as Deferreds, cancellation. openapi-async sends the requests with httpc.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-async (= :version))
   (gcloud-grpc (= :version)) (async_kernel (>= v0.16)) (async_unix (>= v0.16))
-  (core (>= v0.16)) (core_unix (>= v0.16)) (bigstringaf (>= 0.9.0))))
+  (core (>= v0.16)) (core_unix (>= v0.16)) (httpc (>= 0.1))
+  (navette-async (>= 0.1))))
 
 (package
  (name gcloud-proto-pubsub)

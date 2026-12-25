@@ -32,20 +32,25 @@ module S = Runner_scenarios.Make (R)
 let cancellation () =
   let srv = S.start_server () in
   let ch = S.channel srv in
+  let on_server f =
+    Fake_tcp.with_servers srv (function s :: _ -> f s | [] -> false)
+  in
   let c = R.Call.start ch "/test.Echo/Slow" in
+  (* The call waits for a message; the other fibre ends once the server
+     has the call, which cancels the first. *)
   let r =
     Eio.Fiber.first
       (fun () -> R.Call.recv c)
       (fun () ->
-        R.sleep 0.1;
-        Some "timeout")
+        Runner_scenarios.check "started"
+          (S.poll (fun () -> on_server (fun s -> Fake.streams s <> [])));
+        Some "started")
   in
-  Runner_scenarios.check "first" (r = Some "timeout");
+  Runner_scenarios.check "first" (r = Some "started");
   let st = R.Call.status c in
   Runner_scenarios.check "cancelled" (st.code = Code.Cancelled);
-  R.sleep 0.2;
-  let resets = Fake_tcp.with_servers srv (fun l -> Fake.resets (List.hd l)) in
-  Runner_scenarios.check "RST CANCEL" (resets = [ (1, 8) ]);
+  Runner_scenarios.check "RST CANCEL"
+    (S.poll (fun () -> on_server (fun s -> Fake.resets s = [ (1, 8) ])));
   R.Channel.shutdown ~grace:1. ch;
   (* A switch that ends takes its channel with it, call and all. *)
   let t = Unix.gettimeofday () in

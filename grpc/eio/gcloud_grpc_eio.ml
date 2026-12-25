@@ -27,7 +27,7 @@ module Runner = struct
   type scope = {
     sw : Eio.Switch.t;
     net : [ `Generic ] Eio.Net.ty Eio.Resource.t;
-    sleep : float -> unit;
+    clock : float Eio.Time.clock_ty Eio.Resource.t;
   }
 
   let spawn sc f =
@@ -43,7 +43,7 @@ module Runner = struct
            Eio.Cancel.sub (fun c ->
                context := Some c;
                if not !cancelled then (
-                 sc.sleep d;
+                 Eio.Time.sleep sc.clock d;
                  if not !cancelled then f ()))
          with Eio.Cancel.Cancelled _ when !cancelled -> ());
         `Stop_daemon);
@@ -51,79 +51,51 @@ module Runner = struct
       if not !cancelled then (
         cancelled := true;
         Option.iter (fun c -> Eio.Cancel.cancel c Exit) !context)
-
-  type socket = {
-    flow : [ `Generic ] Eio.Net.stream_socket_ty Eio.Resource.t;
-    release : unit Eio.Promise.u;
-    mutable closed : bool;
-  }
-
-  (* The socket belongs to a switch of its own, in a fiber of the scope's
-     switch, released when the socket is closed (or the scope's switch
-     ends). *)
-  let connect_one sc addr =
-    let ready, set_ready = Eio.Promise.create () in
-    let released, release = Eio.Promise.create () in
-    Eio.Fiber.fork_daemon ~sw:sc.sw (fun () ->
-        (try
-           Eio.Switch.run (fun sw ->
-               match Eio.Net.connect ~sw sc.net addr with
-               | flow ->
-                   Eio.Promise.resolve set_ready (Ok flow);
-                   Eio.Promise.await released
-               | exception (Eio.Cancel.Cancelled _ as e) -> raise e
-               | exception e -> Eio.Promise.resolve set_ready (Error e))
-         with
-        | Eio.Cancel.Cancelled _ as e ->
-            ignore (Eio.Promise.try_resolve set_ready (Error e) : bool);
-            raise e
-        | e -> ignore (Eio.Promise.try_resolve set_ready (Error e) : bool));
-        `Stop_daemon);
-    match Eio.Promise.await ready with
-    | Ok flow -> { flow; release; closed = false }
-    | Error e -> raise e
-
-  (* The addresses in order, until one connects. *)
-  let connect sc ~host ~port =
-    let rec any = function
-      | [] -> failwith (Printf.sprintf "%s: no address" host)
-      | [ addr ] -> connect_one sc addr
-      | addr :: rest -> (
-          match connect_one sc addr with
-          | s -> s
-          | exception (Eio.Cancel.Cancelled _ as e) -> raise e
-          | exception _ -> any rest)
-    in
-    any (Eio.Net.getaddrinfo_stream ~service:(string_of_int port) sc.net host)
-
-  let read s buf ~off ~len =
-    if s.closed then 0
-    else
-      match Eio.Flow.single_read s.flow (Cstruct.of_bigarray buf ~off ~len) with
-      | n -> n
-      | exception End_of_file -> 0
-      | exception Eio.Io _ when s.closed -> 0
-
-  let write s strings =
-    Eio.Flow.write s.flow (List.map Cstruct.of_string strings)
-
-  let close s =
-    if not s.closed then (
-      s.closed <- true;
-      (* The socket's switch may have ended already (its fibre cancelled). *)
-      (try Eio.Flow.shutdown s.flow `All
-       with Eio.Io _ | Invalid_argument _ -> ());
-      ignore (Eio.Promise.try_resolve s.release () : bool))
 end
 
-module C = Gcloud_grpc.Client_h2.Make (Runner)
+exception Request_cancelled
+
+(* httpc's Eio driver: a request is cancelled by cancelling a context of
+   its own around it. *)
+module Http = struct
+  type 'a io = 'a
+  type scope = Runner.scope
+
+  module H = Httpc_eio
+
+  let create (sc : scope) ~tls ~on_event config =
+    Httpc_eio.create ~tls ~config ~on_event ~sw:sc.sw ~net:sc.net
+      ~clock:sc.clock ()
+
+  let cancellable _ register f =
+    let finished = ref false and cancelled = ref false in
+    match
+      Eio.Cancel.sub (fun cc ->
+          register (fun () ->
+              if not (!finished || !cancelled) then (
+                cancelled := true;
+                Eio.Cancel.cancel cc Request_cancelled));
+          f ())
+    with
+    | v ->
+        finished := true;
+        v
+    | exception (Eio.Cancel.Cancelled _ as e) ->
+        finished := true;
+        if !cancelled then (
+          Eio.Fiber.check ();
+          raise Request_cancelled)
+        else raise e
+end
+
+module C = Gcloud_grpc.Client.Make (Runner) (Http)
 include C
 
 let scope ~sw ~net ~clock =
   {
     Runner.sw;
     net :> [ `Generic ] Eio.Net.ty Eio.Resource.t;
-    sleep = (fun d -> Eio.Time.sleep clock d);
+    clock :> float Eio.Time.clock_ty Eio.Resource.t;
   }
 
 let credentials_of ?quota_project c =

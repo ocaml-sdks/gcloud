@@ -1,4 +1,4 @@
-; gRPC with Async: Gcloud_grpc.Client.Make over Async_unix's TCP.
+; gRPC with Async: Gcloud_grpc.Client.Make with httpc's Async driver.
 
 (library
  (name gcloud_grpc_async)
@@ -11,5 +11,6 @@
   async_kernel
   async_unix
   core
-  bigstringaf
+  httpc
+  navette-async.httpc
   unix))

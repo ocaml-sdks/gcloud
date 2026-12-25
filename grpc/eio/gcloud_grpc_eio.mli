@@ -1,9 +1,9 @@
 (** gRPC calls to Google's APIs with Eio.
 
-    {!Gcloud_grpc.Client.Make} in direct style. A channel's fibres
-    (connection loops, timers) and sockets belong to the switch it is
-    created with: when the switch ends, they end, calls open with them
-    ({!Channel.shutdown} first ends them gracefully). Cancelling a fibre
+    {!Gcloud_grpc.Client.Make} in direct style, with httpc's Eio driver.
+    A channel's fibres (requests, timers) and connections belong to the
+    switch it is created with: when the switch ends, they end, calls open
+    with them ({!Channel.shutdown} first ends them gracefully). Cancelling a fibre
     that waits on a call ({!Call.next}, {!Call.recv}, {!Call.send}, a
     typed call's...) cancels the call ([CANCELLED], RST_STREAM CANCEL);
     {!Call.cancel} does it explicitly.
@@ -23,14 +23,19 @@
       ...
     ]} *)
 
-(** Direct style, Eio's fibres and sockets ([Eio.Net]); the time is
+(** Direct style, Eio's fibres and clock; the time is
     [Unix.gettimeofday]'s. *)
 module Runner : sig
   type scope
 
-  include
-    Gcloud_grpc.Client_h2.RUNNER with type 'a io = 'a and type scope := scope
+  include Gcloud_grpc.Client.RUNNER with type 'a io = 'a and type scope := scope
 end
+
+(** httpc's Eio driver ([Httpc_eio]), whose connections belong to the
+    channel's switch: a request is cancelled by cancelling a context of its
+    own around it. *)
+module Http :
+  Gcloud_grpc.Client.HTTP with type 'a io = 'a and type scope = Runner.scope
 
 include Gcloud_grpc.Client.S with type 'a io = 'a and type scope = Runner.scope
 

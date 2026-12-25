@@ -1255,6 +1255,21 @@ let test_streams () =
   check "held at most 12" ((S.stats s).max_held <= 12);
   stop s
 
+(* PUBSUB_EMULATOR_HOST, as the official clients read it. *)
+let test_emulator_host () =
+  let host v = P.emulator_host ~getenv:(fun _ -> v) () in
+  check "unset" (host None = None);
+  check "empty" (host (Some " ") = None);
+  check "host:port" (host (Some "localhost:8085") = Some ("localhost", 8085));
+  check "ipv6" (host (Some "[::1]:8085") = Some ("::1", 8085));
+  List.iter
+    (fun v ->
+      check ("bad " ^ v)
+        (match host (Some v) with
+        | _ -> false
+        | exception Invalid_argument _ -> true))
+    [ "localhost"; "localhost:"; ":8085"; "localhost:x"; "localhost:70000" ]
+
 let () =
   let tests =
     [
@@ -1281,6 +1296,7 @@ let () =
       ("exactly-once, failures", test_exactly_once_failures);
       ("stop", test_stop);
       ("streams", test_streams);
+      ("emulator host", test_emulator_host);
     ]
   in
   let only = Sys.getenv_opt "ONLY" in

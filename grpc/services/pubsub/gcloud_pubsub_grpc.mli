@@ -17,6 +17,11 @@
     [pubsub.googleapis.com] (e.g. [Gcloud_grpc_lwt.default_channel]), on
     which it opens its streams and sends its unary calls.
 
+    {b Emulator.} The official emulator ([gcloud beta emulators pubsub
+    start]) is reached by a channel in clear, without credentials:
+    {!emulator_host} reads [PUBSUB_EMULATOR_HOST] as the official clients
+    do, and the instances have [emulator_channel].
+
     {b Compared with the REST subscriber} ({!Gcloud_pubsub.S.Subscriber}):
     no request per batch of messages, which arrive as soon as they are
     published (the REST loop pulls one batch at a time, and a pull waits
@@ -272,6 +277,13 @@ val deadline : settings -> exactly_once:bool -> Distribution.t -> int
 val retryable : Gcloud_grpc.Status.t -> responded:bool -> bool
 (** Whether a stream that ended with this status is opened again
     ([responded]: it had received a response), as described above. *)
+
+val emulator_host :
+  ?getenv:(string -> string option) -> unit -> (string * int) option
+(** The host and port of [PUBSUB_EMULATOR_HOST] if it is set ([HOST:PORT],
+    as the official clients read it; an IPv6 host in brackets,
+    [[::1]:8085]), [None] otherwise. Raises [Invalid_argument] if it has
+    no port. *)
 
 val message_of_proto :
   Gcloud_proto_pubsub.V1.ReceivedMessage.t -> Gcloud_pubsub.message

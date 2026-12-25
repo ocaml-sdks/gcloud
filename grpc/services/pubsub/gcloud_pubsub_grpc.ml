@@ -104,6 +104,31 @@ let deadline s ~exactly_once dist =
   let p = Option.value (Distribution.percentile dist 0.99) ~default:lo in
   max lo (min hi p)
 
+let emulator_host ?(getenv = Sys.getenv_opt) () =
+  match Option.map String.trim (getenv "PUBSUB_EMULATOR_HOST") with
+  | None | Some "" -> None
+  | Some h -> (
+      let bad () =
+        invalid_arg
+          (Printf.sprintf "PUBSUB_EMULATOR_HOST: HOST:PORT expected, not %S" h)
+      in
+      match String.rindex_opt h ':' with
+      | None -> bad ()
+      | Some i -> (
+          let host = String.sub h 0 i in
+          let host =
+            let n = String.length host in
+            if n >= 2 && host.[0] = '[' && host.[n - 1] = ']' then
+              String.sub host 1 (n - 2)
+            else host
+          in
+          match
+            int_of_string_opt (String.sub h (i + 1) (String.length h - i - 1))
+          with
+          | Some port when port > 0 && port < 65536 && host <> "" ->
+              Some (host, port)
+          | _ -> bad ()))
+
 let retryable (st : Status.t) ~responded =
   match st.code with
   | Ok | Unavailable | Deadline_exceeded | Internal | Resource_exhausted

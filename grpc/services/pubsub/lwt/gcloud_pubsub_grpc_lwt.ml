@@ -8,6 +8,13 @@ end
 
 include Gcloud_pubsub_grpc.Make (Runner) (Gcloud_grpc_lwt)
 
+let emulator_channel ?getenv ?config ?on_event () =
+  Option.map
+    (fun (host, port) ->
+      Gcloud_grpc_lwt.channel ?config ~port ~transport:Gcloud_grpc.Client.Plain
+        ?on_event host)
+    (Gcloud_pubsub_grpc.emulator_host ?getenv ())
+
 let subscribe ?settings ?project ?on_event ?grace channel subscription handler =
   let t =
     Subscriber.start ?settings ?project ?on_event channel subscription handler

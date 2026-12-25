@@ -167,7 +167,7 @@
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) openapi-runtime
   (jsont (>= 0.4.0)) (bigstringaf (>= 0.9.0)) (base64 (>= 3.1.0))
   (x509 (>= 1.2.0)) (ca-certs (>= 1.0.0))
-  (mirage-crypto-rng (>= 2.0.0)) (mirage-crypto-ec (>= 2.0.0))
+  (mirage-crypto-rng (>= 2.0.0))
   (httpc (>= 0.1))
   (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
   (ptime (and (>= 1.1.0) :with-test)) (ipaddr :with-test)))
@@ -198,7 +198,7 @@
  (description "Gcloud_grpc_async: channels to Google's gRPC endpoints (TLS, reconnection, keepalive, credentials from gcloud-async), unary and streaming calls as Deferreds, cancellation. openapi-async sends the requests with httpc.")
  (depends (ocaml (>= 5.1)) dune (gcloud (= :version)) (gcloud-async (= :version))
   (gcloud-grpc (= :version)) (async_kernel (>= v0.16)) (async_unix (>= v0.16))
-  (core (>= v0.16)) (core_unix (>= v0.16)) (httpc (>= 0.1))
+  (core (>= v0.16)) (httpc (>= 0.1))
   (navette-async (>= 0.1))
   (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
@@ -236,10 +236,11 @@
  (name gcloud-services-grpc-lwt)
  (synopsis "Google's gRPC service layers with Lwt")
  (description "The gRPC service layers over gcloud-grpc-lwt (gcloud-services-grpc-lwt.pubsub: Gcloud_pubsub_grpc_lwt, Pub/Sub's streaming subscriber).")
- (depends (ocaml (>= 4.14)) dune (gcloud (= :version))
+ (depends (ocaml (>= 4.14)) dune
   (gcloud-services (= :version)) (gcloud-services-grpc (= :version))
   (gcloud-grpc (= :version)) (gcloud-grpc-lwt (= :version))
   (gcloud-proto-pubsub (= :version)) (lwt (>= 5.7.0))
+  (gcloud (and (= :version) :with-test))
   (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
@@ -247,10 +248,11 @@
  (name gcloud-services-grpc-eio)
  (synopsis "Google's gRPC service layers with Eio")
  (description "The gRPC service layers over gcloud-grpc-eio, their fibres in a switch (gcloud-services-grpc-eio.pubsub: Gcloud_pubsub_grpc_eio, Pub/Sub's streaming subscriber).")
- (depends (ocaml (>= 5.1)) dune (gcloud (= :version))
+ (depends (ocaml (>= 5.1)) dune
   (gcloud-services (= :version)) (gcloud-services-grpc (= :version))
   (gcloud-grpc (= :version)) (gcloud-grpc-eio (= :version))
   (gcloud-proto-pubsub (= :version)) (eio (>= 1.0)) (eio_main :with-test)
+  (gcloud (and (= :version) :with-test))
   (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
@@ -258,11 +260,12 @@
  (name gcloud-services-grpc-async)
  (synopsis "Google's gRPC service layers with Async")
  (description "The gRPC service layers over gcloud-grpc-async (gcloud-services-grpc-async.pubsub: Gcloud_pubsub_grpc_async, Pub/Sub's streaming subscriber). openapi-async sends the requests with httpc.")
- (depends (ocaml (>= 5.1)) dune (gcloud (= :version))
+ (depends (ocaml (>= 5.1)) dune
   (gcloud-services (= :version)) (gcloud-services-grpc (= :version))
   (gcloud-grpc (= :version)) (gcloud-grpc-async (= :version))
   (gcloud-proto-pubsub (= :version)) (async_kernel (>= v0.16))
-  (async_unix (>= v0.16)) (core (>= v0.16))
+  (async_unix (and (>= v0.16) :with-test)) (core (and (>= v0.16) :with-test))
+  (gcloud (and (= :version) :with-test))
   (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
@@ -307,7 +310,7 @@
  (depends (ocaml (>= 5.1)) dune (gcloud-services (= :version))
   (gcloud-bigquery-storage (= :version)) (gcloud-grpc (= :version))
   (gcloud-grpc-async (= :version)) (async_kernel (>= v0.16))
-  (async_unix (>= v0.16)) (core (>= v0.16))
+  (async_unix (and (>= v0.16) :with-test)) (core (and (>= v0.16) :with-test))
   (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 

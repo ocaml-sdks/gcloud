@@ -11,13 +11,13 @@ bug-reports: "https://github.com/ocaml-sdks/gcloud/issues"
 depends: [
   "ocaml" {>= "4.14"}
   "dune" {>= "3.18"}
-  "gcloud" {= version}
   "gcloud-services" {= version}
   "gcloud-services-grpc" {= version}
   "gcloud-grpc" {= version}
   "gcloud-grpc-lwt" {= version}
   "gcloud-proto-pubsub" {= version}
   "lwt" {>= "5.7.0"}
+  "gcloud" {= version & with-test}
   "navette-wire" {>= "0.1" & with-test}
   "tls" {>= "1.0.0" & with-test}
   "ptime" {>= "1.1.0" & with-test}

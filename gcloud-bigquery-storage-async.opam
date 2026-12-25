@@ -16,8 +16,8 @@ depends: [
   "gcloud-grpc" {= version}
   "gcloud-grpc-async" {= version}
   "async_kernel" {>= "v0.16"}
-  "async_unix" {>= "v0.16"}
-  "core" {>= "v0.16"}
+  "async_unix" {>= "v0.16" & with-test}
+  "core" {>= "v0.16" & with-test}
   "navette-wire" {>= "0.1" & with-test}
   "tls" {>= "1.0.0" & with-test}
   "ptime" {>= "1.1.0" & with-test}

@@ -17,7 +17,6 @@ depends: [
   "async_kernel" {>= "v0.16"}
   "async_unix" {>= "v0.16"}
   "core" {>= "v0.16"}
-  "core_unix" {>= "v0.16"}
   "httpc" {>= "0.1"}
   "navette-async" {>= "0.1"}
   "navette-wire" {>= "0.1" & with-test}

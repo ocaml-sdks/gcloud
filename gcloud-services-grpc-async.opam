@@ -11,15 +11,15 @@ bug-reports: "https://github.com/ocaml-sdks/gcloud/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
-  "gcloud" {= version}
   "gcloud-services" {= version}
   "gcloud-services-grpc" {= version}
   "gcloud-grpc" {= version}
   "gcloud-grpc-async" {= version}
   "gcloud-proto-pubsub" {= version}
   "async_kernel" {>= "v0.16"}
-  "async_unix" {>= "v0.16"}
-  "core" {>= "v0.16"}
+  "async_unix" {>= "v0.16" & with-test}
+  "core" {>= "v0.16" & with-test}
+  "gcloud" {= version & with-test}
   "navette-wire" {>= "0.1" & with-test}
   "tls" {>= "1.0.0" & with-test}
   "ptime" {>= "1.1.0" & with-test}

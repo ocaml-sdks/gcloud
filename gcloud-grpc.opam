@@ -20,7 +20,6 @@ depends: [
   "x509" {>= "1.2.0"}
   "ca-certs" {>= "1.0.0"}
   "mirage-crypto-rng" {>= "2.0.0"}
-  "mirage-crypto-ec" {>= "2.0.0"}
   "httpc" {>= "0.1"}
   "navette-wire" {>= "0.1" & with-test}
   "tls" {>= "1.0.0" & with-test}

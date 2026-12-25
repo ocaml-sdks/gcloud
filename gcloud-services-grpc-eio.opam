@@ -11,7 +11,6 @@ bug-reports: "https://github.com/ocaml-sdks/gcloud/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
-  "gcloud" {= version}
   "gcloud-services" {= version}
   "gcloud-services-grpc" {= version}
   "gcloud-grpc" {= version}
@@ -19,6 +18,7 @@ depends: [
   "gcloud-proto-pubsub" {= version}
   "eio" {>= "1.0"}
   "eio_main" {with-test}
+  "gcloud" {= version & with-test}
   "navette-wire" {>= "0.1" & with-test}
   "tls" {>= "1.0.0" & with-test}
   "ptime" {>= "1.1.0" & with-test}

@@ -351,7 +351,7 @@ module type IO = sig
 
   val with_lock : mutex -> (unit -> 'a t) -> 'a t
   (** A lock, for one renewal of a token at a time
-      ({!Gcloud_auth.S.val-credentials}, openapi-oauth2's [Cache]): the
+      ({!Gcloud_auth.S.val-credentials}, [Openapi_oauth2.Cache]): the
       runners' are openapi-gen's
       [Openapi_lwt.Lock], [Openapi_eio.Lock] and [Openapi_async.Lock]. *)
 end
@@ -420,7 +420,7 @@ module type S = sig
     describe:string ->
     provider ->
     credentials
-  (** Cache [provider]'s token (openapi-oauth2's [Cache]): renewed
+  (** Cache [provider]'s token ([Openapi_oauth2.Cache]): renewed
       [margin] (default {!Gcloud_auth.refresh_margin}) seconds before its
       expiry, with a single refresh in flight, whose result (a failure
       too) goes to every caller waiting for it. A refresh fails when the

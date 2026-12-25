@@ -9,11 +9,7 @@ To propose to openapi-gen, or to evaluate against what it has. None of
 it blocks gcloud: each one moves upstream a piece that every SDK needs.
 Its state there is to be asked first. By what it brings:
 
-1. `Gcloud_auth`'s token cache is `Openapi_oauth2.Make`'s `Cache`, which
-   comes with the flows: `Gcloud_auth.Make` applies `Make` to a runner of
-   its I/O whose `run` is never called. A `Cache` over promises and a lock
-   alone would need none.
-2. The settings of `Client.with_` that gcloud's layers use beyond
+1. The settings of `Client.with_` that gcloud's layers use beyond
    `Openapi_runner.RUNNER`'s `with_`: `~credentials:false` (media
    session URIs on another host, signed URLs) and `on_response` (the
    `Retry-After` of a failed response, for the media downloads and
@@ -24,8 +20,8 @@ Its state there is to be asked first. By what it brings:
 
 Of less weight, saving duplication or maintenance only:
 
-3. A package of the fake server the tests use.
-4. Subsets of a document by a list of operations to keep
+2. A package of the fake server the tests use.
+3. Subsets of a document by a list of operations to keep
    (`gen/src/subset.ml` does it for Discovery documents: of use to the
    other SDKs more than here).
 

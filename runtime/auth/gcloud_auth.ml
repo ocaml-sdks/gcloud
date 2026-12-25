@@ -1065,21 +1065,12 @@ module Make (Io : IO) = struct
   }
 
   (* The token cache is openapi-oauth2's, over this I/O, whose renewals
-     fail with gcloud's errors. It sends no request of its own: its
-     runner's [run] is never called. The lock is the I/O's: a waiter
-     cancelled returns at once (Io.protected), and the renewal goes on;
-     the request that runs it is cancelled as any other (Eio: the
-     renewal with it). *)
-  module Oauth =
-    Openapi_oauth2.Make
-      (struct
-        module Io = Io
-
-        type client = unit
-
-        let run () _ =
-          Io.return (Error (Openapi_runner.Runtime "Gcloud_auth: no client"))
-      end)
+     fail with gcloud's errors. The lock is the I/O's: a waiter cancelled
+     returns at once (Io.protected), and the renewal goes on; the request
+     that runs it is cancelled as any other (Eio: the renewal with it). *)
+  module Token_cache =
+    Openapi_oauth2.Cache
+      (Io)
       (struct
         type t = Io.mutex
 
@@ -1088,14 +1079,6 @@ module Make (Io : IO) = struct
         let protect f = f ()
       end)
 
-  (* Times in seconds since the epoch as the cache's, which gives them
-     back as they were between years 0 and 9999: NaN, +infinity and later
-     times are the latest, -infinity and earlier ones the earliest. *)
-  let ptime s =
-    match Ptime.of_float_s s with
-    | Some t -> t
-    | None -> if s < 0. then Ptime.min else Ptime.max
-
   let credentials ?(margin = refresh_margin) ?(cooldown = 15.) ?quota_project
       ?project_id ?(universe_domain = default_universe_domain) ~now ~describe
       (provider : provider) =
@@ -1103,7 +1086,7 @@ module Make (Io : IO) = struct
       {
         access_token = t.token;
         token_type = "Bearer";
-        expires_at = Option.map ptime t.expiry;
+        expires_at = Option.map Openapi_oauth2.time_of_seconds t.expiry;
         refresh_token = None;
         refresh_token_expires_at = None;
         scope = None;
@@ -1126,8 +1109,8 @@ module Make (Io : IO) = struct
       return (Result.map of_token r)
     in
     let cache =
-      Oauth.Cache.make ~margin ~cooldown
-        ~now:(fun () -> ptime (now ()))
+      Token_cache.make ~margin ~cooldown
+        ~now:(fun () -> Openapi_oauth2.time_of_seconds (now ()))
         ~expired:
           (Invalid_credentials
              (describe ^ ": the token received has already expired"))
@@ -1150,8 +1133,8 @@ module Make (Io : IO) = struct
     in
     {
       describe;
-      get = (fun () -> Io.map (Result.map to_token) (Oauth.Cache.token cache));
-      drop = (fun t -> Oauth.Cache.invalidate cache (of_token t));
+      get = (fun () -> Io.map (Result.map to_token) (Token_cache.token cache));
+      drop = (fun t -> Token_cache.invalidate cache (of_token t));
       refreshable = true;
       quota_project;
       project_id;

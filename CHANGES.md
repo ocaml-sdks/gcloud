@@ -656,6 +656,10 @@ openapi-gen `ec10680` and navette `4af34cd`:
   sends each chunk from memory through `exchange`), does the same.
 - navette asks for tls 2.1.5, x509 1.2.0 and eio 1.1 or later, and so do
   gcloud's packages.
+- `Gcloud_auth.S.credentials` caches its token with
+  `Openapi_oauth2.Cache`, which needs the I/O and a lock only, and
+  converts its clock and expiries with `Openapi_oauth2.time_of_seconds`;
+  it behaves as before.
 
 ### Service layers
 

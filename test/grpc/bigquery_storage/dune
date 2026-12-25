@@ -10,7 +10,7 @@
  (modules fake_bigquery_storage)
  (libraries
   gcloud-grpc
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-proto-bigquery-storage
   ocaml-protoc-plugin
   gcloud.runtime))
@@ -29,7 +29,7 @@
   fake_bigquery_storage
   avro_enc
   gcloud-grpc
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-proto-bigquery-storage
   gcloud-bigquery-storage
   gcloud-services.bigquery

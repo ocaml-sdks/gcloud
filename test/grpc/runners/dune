@@ -5,12 +5,12 @@
 (library
  (name fake_tcp)
  (modules fake_tcp)
- (libraries gcloud-grpc.fake threads.posix unix))
+ (libraries gcloud_grpc_fake threads.posix unix))
 
 (library
  (name runner_scenarios)
  (modules runner_scenarios)
- (libraries fake_tcp gcloud-grpc gcloud-grpc.fake gcloud.runtime unix))
+ (libraries fake_tcp gcloud-grpc gcloud_grpc_fake gcloud.runtime unix))
 
 (test
  (name test_grpc_lwt)
@@ -20,7 +20,7 @@
   runner_scenarios
   fake_tcp
   gcloud-grpc
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-grpc-lwt
   offline_http_lwt
   lwt
@@ -35,7 +35,7 @@
   runner_scenarios
   fake_tcp
   gcloud-grpc
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-grpc-eio
   eio
   eio_main
@@ -49,7 +49,7 @@
   runner_scenarios
   fake_tcp
   gcloud-grpc
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-grpc-async
   async_kernel
   async_unix

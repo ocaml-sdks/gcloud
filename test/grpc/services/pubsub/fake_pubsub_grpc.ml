@@ -1,5 +1,5 @@
 (* Pub/Sub's subscriber service in memory, served by the fake gRPC server
-   (gcloud-grpc.fake): StreamingPull, Acknowledge and ModifyAckDeadline on
+   (test/grpc/fake): StreamingPull, Acknowledge and ModifyAckDeadline on
    one subscription. Messages are leased to streams within their
    flow-control limits, in order (with an ordering key, to the stream that
    holds the key, and again in order after a nack or an expiry);

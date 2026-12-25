@@ -477,8 +477,8 @@ let test_stalled_call () =
   check "one connection" (C.Channel.connections_opened ch = 1)
 
 let test_blocked_send () =
-  (* The server does not read the call's messages: h2 gives the client no
-     flow-control credit, and a send waits once the stream's window (65535
+  (* The server does not read the call's messages: the fake's h2 gives the
+     client no flow-control credit, and a send waits once the stream's window (65535
      bytes, the server's connection window too) is used. *)
   let size = 16 * 1024 in
   setup Fake.Stream.pause_reading;

@@ -1,6 +1,6 @@
-(** A gRPC server without I/O, for tests (library [gcloud-grpc.fake]).
+(** A gRPC server without I/O, for gcloud's tests.
 
-    It speaks HTTP/2 with h2's server connection, over TLS
+    It speaks HTTP/2 with the server connection of navette-wire's h2, over TLS
     ([Tls.Engine]) or in clear: the client's bytes go in with {!input},
     the server's come out of {!output}. Each call is given to a handler,
     which reads the request messages and answers (messages, then a status
@@ -116,15 +116,12 @@ val goaway : ?debug:string -> t -> last_stream:int -> code:int -> unit
 (** A GOAWAY frame, as it is, with [debug] as its debug data (none by
     default). *)
 
-val ping : t -> unit
-(** A PING frame from the server, as it is. *)
-
 val streams : t -> Stream.t list
 (** The calls received, in order. *)
 
 (** {1 What the client sent} *)
 
-type frame = {
+type frame = Raw_frame.t = {
   typ : int;
       (** 0 DATA, 1 HEADERS, 3 RST_STREAM, 4 SETTINGS, 6 PING, 7 GOAWAY, 8 WINDOW_UPDATE... *)
   flags : int;

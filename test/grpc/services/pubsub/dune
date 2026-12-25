@@ -8,7 +8,7 @@
  (modules fake_pubsub_grpc)
  (libraries
   gcloud-grpc
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-proto-pubsub
   ocaml-protoc-plugin
   gcloud.runtime))
@@ -21,7 +21,7 @@
   vrun
   fake_pubsub_grpc
   gcloud-grpc
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-proto-pubsub
   gcloud-services-grpc.pubsub
   gcloud-services.pubsub

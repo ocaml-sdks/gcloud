@@ -501,8 +501,8 @@ let test_flow_control () =
   check "held 2" (fst (S.held s) = 2);
   check "server held back by HTTP/2" (Fake.Stream.unsent p.fs > 0);
   check "the server sent less than all" (Fake.Stream.written p.fs < 20 * 10_000);
-  (* What the client holds unread: at most its queue (30,000 bytes), h2's
-     window and a frame. *)
+  (* What the client holds unread: at most its queue (30,000 bytes), the
+     stream's window and a frame. *)
   check "unread bytes bounded"
     (Fake.Stream.written p.fs - (2 * 10_000) <= 30_000 + 65_535 + 16_384 + 200);
   release := true;

@@ -1,0 +1,16 @@
+; The fake gRPC server of the tests: HTTP/2 with the server connection
+; of navette-wire's h2, frames it does not send or report written and
+; read by hand (Raw_frame), TLS with a test CA.
+
+(library
+ (name gcloud_grpc_fake)
+ (libraries
+  gcloud_grpc
+  gcloud.runtime
+  navette-wire.h2
+  bigstringaf
+  base64
+  tls
+  x509
+  ptime
+  unix))

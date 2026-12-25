@@ -1,5 +1,5 @@
 (* The BigQuery Storage Read API in memory, served by the fake gRPC server
-   (gcloud-grpc.fake): CreateReadSession on one table of Avro rows split
+   (test/grpc/fake): CreateReadSession on one table of Avro rows split
    into streams, ReadRows from an offset in blocks of a set number of rows
    (all the blocks of a call sent at once: the client's flow control holds
    them back), SplitReadStream. Faults are scripted per stream: after so

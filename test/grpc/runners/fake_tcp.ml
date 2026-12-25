@@ -1,4 +1,4 @@
-(* The fake gRPC server (gcloud-grpc.fake) on a localhost TCP port, in a
+(* The fake gRPC server (test/grpc/fake) on a localhost TCP port, in a
    thread: each connection gets a Gcloud_grpc_fake.t of its own, fed by a
    select loop. The thread stops on [stop], or after [lifetime] seconds
    whatever happens. *)

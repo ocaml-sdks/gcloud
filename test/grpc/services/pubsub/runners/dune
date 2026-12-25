@@ -10,7 +10,7 @@
   fake_tcp
   fake_pubsub_grpc
   gcloud-grpc
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-services-grpc.pubsub
   gcloud-services.pubsub
   threads.posix
@@ -24,7 +24,7 @@
   sub_scenarios
   fake_tcp
   fake_pubsub_grpc
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-grpc-lwt
   gcloud-services-grpc-lwt.pubsub
   offline_http_lwt
@@ -40,7 +40,7 @@
   sub_scenarios
   fake_tcp
   fake_pubsub_grpc
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-grpc-eio
   gcloud-services-grpc-eio.pubsub
   eio

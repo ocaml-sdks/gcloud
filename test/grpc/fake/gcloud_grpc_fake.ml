@@ -1,26 +1,14 @@
 module Code = Gcloud_grpc.Code
 module Frame = Gcloud_grpc.Frame
+module H2 = Navette_h2
 
-type frame = {
+type frame = Raw_frame.t = {
   typ : int;
   flags : int;
   stream : int;
   length : int;
   code : int option;
 }
-
-let goaway_frame ?(debug = "") ~last_stream ~code () =
-  let len = 8 + String.length debug in
-  let b = Bytes.create (9 + len) in
-  Bytes.set_uint8 b 0 (len lsr 16);
-  Bytes.set_uint16_be b 1 (len land 0xFFFF);
-  Bytes.set_uint8 b 3 7;
-  Bytes.set_uint8 b 4 0;
-  Bytes.set_int32_be b 5 0l;
-  Bytes.set_int32_be b 9 (Int32.of_int last_stream);
-  Bytes.set_int32_be b 13 (Int32.of_int code);
-  Bytes.blit_string debug 0 b 17 (String.length debug);
-  Bytes.to_string b
 
 module Stream = struct
   type t = {
@@ -147,17 +135,10 @@ module Stream = struct
 
   let reset s code =
     s.finished <- true;
-    let b = Bytes.create 13 in
-    Bytes.set_uint16_be b 0 0;
-    Bytes.set_uint8 b 2 4;
-    Bytes.set_uint8 b 3 3;
-    Bytes.set_uint8 b 4 0;
-    Bytes.set_int32_be b 5 (Int32.of_int s.id);
-    Bytes.set_int32_be b 9 (Int32.of_int code);
-    s.server.inject (Bytes.to_string b)
+    s.server.inject (Raw_frame.rst_stream ~stream:s.id ~code)
 
   let goaway ?debug s ~last_stream ~code =
-    s.server.inject (goaway_frame ?debug ~last_stream ~code ())
+    s.server.inject (Raw_frame.goaway ?debug ~last_stream ~code ())
 
   let respond_http s status =
     s.finished <- true;
@@ -241,35 +222,10 @@ let record_frames t =
     if n >= 24 then (
       t.preface <- true;
       pos := 24);
-  (if t.preface then
-     let continue = ref true in
-     while !continue do
-       if n - !pos < 9 then continue := false
-       else
-         let length =
-           (Char.code s.[!pos] lsl 16) lor String.get_uint16_be s (!pos + 1)
-         in
-         if n - !pos < 9 + length then continue := false
-         else
-           let typ = Char.code s.[!pos + 3] in
-           let flags = Char.code s.[!pos + 4] in
-           let stream =
-             Int32.to_int (String.get_int32_be s (!pos + 5)) land 0x7fffffff
-           in
-           let p = !pos + 9 in
-           let code =
-             match typ with
-             | 3 when length >= 4 ->
-                 Some (Int32.to_int (String.get_int32_be s p))
-             | 7 when length >= 8 ->
-                 Some (Int32.to_int (String.get_int32_be s (p + 4)))
-             | 8 when length >= 4 ->
-                 Some (Int32.to_int (String.get_int32_be s p) land 0x7fffffff)
-             | _ -> None
-           in
-           t.frames <- { typ; flags; stream; length; code } :: t.frames;
-           pos := p + length
-     done);
+  if t.preface then (
+    let frames, used = Raw_frame.parse (String.sub s !pos (n - !pos)) in
+    t.frames <- List.rev_append frames t.frames;
+    pos := !pos + used);
   Buffer.clear t.tap;
   Buffer.add_string t.tap (String.sub s !pos (n - !pos))
 
@@ -333,14 +289,7 @@ let inject t frame =
   encrypt t
 
 let goaway ?debug t ~last_stream ~code =
-  inject t (goaway_frame ?debug ~last_stream ~code ())
-
-let ping t =
-  let b = Bytes.make 17 '\000' in
-  Bytes.set_uint8 b 2 8;
-  Bytes.set_uint8 b 3 6;
-  Bytes.blit_string "fakeping" 0 b 9 8;
-  inject t (Bytes.to_string b)
+  inject t (Raw_frame.goaway ?debug ~last_stream ~code ())
 
 let streams t = List.rev t.streams
 let frames t = List.rev t.frames

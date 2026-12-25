@@ -11,7 +11,7 @@
   fake_bigquery_storage
   avro_enc
   gcloud-grpc
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-bigquery-storage
   gcloud-services.bigquery
   threads.posix
@@ -25,7 +25,7 @@
   bqs_scenarios
   fake_tcp
   fake_bigquery_storage
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-grpc-lwt
   gcloud-bigquery-storage-lwt
   offline_http_lwt
@@ -41,7 +41,7 @@
   bqs_scenarios
   fake_tcp
   fake_bigquery_storage
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud-grpc-eio
   gcloud-bigquery-storage-eio
   eio

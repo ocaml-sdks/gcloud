@@ -1,6 +1,6 @@
 ; gcloud-grpc offline: its pieces without I/O, then the client over a
 ; deterministic runner (virtual clock, cancellable promises, sockets in
-; memory, httpc over them) against the fake server (gcloud-grpc.fake), in
+; memory, httpc over them) against the fake server (gcloud_grpc_fake), in
 ; clear and over TLS with a test CA.
 
 (test
@@ -13,7 +13,7 @@
  (name vrun)
  (modules vrun)
  (libraries
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   httpc
   navette-wire
   navette-wire.httpun
@@ -27,7 +27,7 @@
  (libraries
   vrun
   gcloud-grpc
-  gcloud-grpc.fake
+  gcloud_grpc_fake
   gcloud.runtime
   httpc
   openapi-runtime.runner

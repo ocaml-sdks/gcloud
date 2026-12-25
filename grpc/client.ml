@@ -278,8 +278,7 @@ let http_config (c : config) (transport : transport) =
     http2_idle_ping = idle;
     http2_idle_ping_interval = idle;
     http2_busy_ping = busy;
-    (* httpc's connection window is 2^31 - 1, whatever the configuration:
-       [connection_window] has no equivalent. *)
+    (* httpc's connection window is 2^31 - 1, whatever the configuration. *)
     http2_stream_window = c.window;
     ping_timeout;
     connect_timeout = c.connect_timeout;

@@ -246,32 +246,7 @@ let test_google () =
          (String.split_on_char ' ' v)
     && List.mem "extra/1" (String.split_on_char ' ' v))
 
-(* {1 Keepalive and backoff} *)
-
-let test_keepalive () =
-  let k =
-    Keepalive.create
-      { interval = 10.; timeout = 5.; without_calls = false }
-      ~now:0.
-  in
-  check "nothing yet" (Keepalive.tick k ~now:5. ~calls:1 = `Nothing);
-  Keepalive.activity k ~now:5.;
-  check "deadline moves" (Keepalive.next_deadline k = 15.);
-  check "idle: no ping" (Keepalive.tick k ~now:15. ~calls:0 = `Nothing);
-  check "next" (Keepalive.next_deadline k = 25.);
-  check "ping" (Keepalive.tick k ~now:25. ~calls:1 = `Ping);
-  check "outstanding" (Keepalive.outstanding k);
-  check "waiting" (Keepalive.tick k ~now:29. ~calls:1 = `Nothing);
-  Keepalive.acked k ~now:29.;
-  check "acked" (Keepalive.next_deadline k = 39.);
-  check "ping again" (Keepalive.tick k ~now:39. ~calls:1 = `Ping);
-  check "dead" (Keepalive.tick k ~now:44. ~calls:1 = `Dead);
-  let k =
-    Keepalive.create
-      { interval = 10.; timeout = 5.; without_calls = true }
-      ~now:0.
-  in
-  check "without calls" (Keepalive.tick k ~now:10. ~calls:0 = `Ping)
+(* {1 Backoff} *)
 
 let test_backoff () =
   let b =
@@ -306,7 +281,6 @@ let () =
   test_metadata ();
   test_timeout ();
   test_google ();
-  test_keepalive ();
   test_backoff ();
   test_method ();
   Printf.printf "gRPC core: %d checks passed\n" !checks

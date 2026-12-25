@@ -1,5 +1,5 @@
 pin-depends: [
   ["openapi-runtime.dev" "git+https://github.com/ocaml-sdks/openapi-gen.git#f022f7c9e58011c129b589cb6ee635fcd76be64d"]
-  ["h2.dev" "git+https://github.com/ocaml-sdks/ocaml-h2.git#a0c858bdfba73f612d3c0854b467416067a3c739"]
-  ["hpack.dev" "git+https://github.com/ocaml-sdks/ocaml-h2.git#a0c858bdfba73f612d3c0854b467416067a3c739"]
+  ["httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#45a2d977780c646c916c9db0e2ee22c5ffc15769"]
+  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#45a2d977780c646c916c9db0e2ee22c5ffc15769"]
 ]

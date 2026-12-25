@@ -55,7 +55,6 @@ module B = Gcloud_bigquery_storage
 module Code = Gcloud_grpc.Code
 module Status = Gcloud_grpc.Status
 module Client = Gcloud_grpc.Client
-module Connection = Gcloud_grpc.Connection
 module V1 = Gcloud_proto_pubsub.V1
 module Rpc = Gcloud_proto_pubsub.Rpc
 

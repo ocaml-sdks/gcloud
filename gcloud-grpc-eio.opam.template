@@ -1,0 +1,4 @@
+pin-depends: [
+  ["httpc.0.1" "git+https://github.com/ocaml-sdks/navette.git#45a2d977780c646c916c9db0e2ee22c5ffc15769"]
+  ["navette-eio.0.1" "git+https://github.com/ocaml-sdks/navette.git#45a2d977780c646c916c9db0e2ee22c5ffc15769"]
+]

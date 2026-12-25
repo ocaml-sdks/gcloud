@@ -155,22 +155,22 @@
   (jsont (and (>= 0.4.0) :with-test)) (bytesrw (and (>= 0.1.0) :with-test))
   (ptime (and (>= 1.1.0) :with-test))))
 
-; gRPC, for the methods Google serves only over gRPC: a core without a
-; runner, a package per runner, and the generated messages of an API apart.
-; h2 is the fork github.com/ocaml-sdks/ocaml-h2 at the commit of
-; vendor/OCAML_H2_VERSION (not released: pinned by the opam files'
-; templates, dev/ocaml-h2-pin.sh); no other package depends on it.
+; gRPC, for the methods Google serves only over gRPC: a core over httpc
+; and a runner signature, a package per runner, and the generated messages
+; of an API apart. The tests' fake server uses navette-wire's h2, which is
+; for tests only (navette's packages are pinned at one commit).
 
 (package
  (name gcloud-grpc)
- (synopsis "Google APIs over gRPC: statuses, framing, the connection and call machine")
- (description "Gcloud_grpc: gRPC over HTTP/2 without I/O, for the runners gcloud-grpc-lwt, gcloud-grpc-eio and gcloud-grpc-async: status codes and errors (Google's details, as Gcloud_runtime's errors), message framing, metadata, deadlines, TLS (certificates checked, ALPN h2) and the HTTP/2 connection (h2) driven without I/O, keepalive and reconnection as state machines, method descriptors, and the client written once over a small runner signature. gcloud-grpc.fake: a gRPC server without I/O for tests.")
+ (synopsis "Google APIs over gRPC: statuses, framing, and the client over httpc")
+ (description "Gcloud_grpc: gRPC over httpc's HTTP/2, for the runners gcloud-grpc-lwt, gcloud-grpc-eio and gcloud-grpc-async: status codes and errors (Google's details, as Gcloud_runtime's errors), message framing, metadata, deadlines, TLS trust anchors, keepalive and reconnection settings, method descriptors, and the client written once over a small runner signature and httpc's driver for it.")
  (depends (ocaml (>= 4.14)) dune (gcloud (= :version)) openapi-runtime
-  (jsont (>= 0.4.0)) h2 hpack (bigstringaf (>= 0.9.0)) (base64 (>= 3.1.0)) (tls (>= 1.0.0))
-  (x509 (>= 1.2.0)) (ca-certs (>= 1.0.0)) (domain-name (>= 0.4.0))
+  (jsont (>= 0.4.0)) (bigstringaf (>= 0.9.0)) (base64 (>= 3.1.0))
+  (x509 (>= 1.2.0)) (ca-certs (>= 1.0.0))
   (mirage-crypto-rng (>= 2.0.0)) (mirage-crypto-ec (>= 2.0.0))
-  (ptime (>= 1.1.0)) (httpc (>= 0.1))
-  (navette-wire (and (>= 0.1) :with-test)) (ipaddr :with-test)))
+  (httpc (>= 0.1))
+  (navette-wire (and (>= 0.1) :with-test)) (tls (and (>= 1.0.0) :with-test))
+  (ptime (and (>= 1.1.0) :with-test)) (ipaddr :with-test)))
 
 (package
  (name gcloud-grpc-lwt)

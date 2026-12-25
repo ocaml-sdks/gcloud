@@ -1,8 +1,8 @@
-; gRPC without I/O (Gcloud_grpc): statuses, framing, metadata, TLS and
-; HTTP/2 (h2, vendor/ocaml-h2: the fork) driven as state machines, the
-; calls, keepalive, reconnection, and the client written once over a
-; runner (Gcloud_grpc.Client.Make). The runners are in lwt/, eio/, async/;
-; a fake server for tests in fake/.
+; gRPC over httpc (Gcloud_grpc): statuses, framing, metadata, deadlines,
+; the trust anchors of TLS, backoff, and the client written once over a
+; runner and httpc's driver for it (Gcloud_grpc.Client.Make). The runner
+; packages are in lwt/, eio/, async/; the fake server of the tests is in
+; test/grpc/fake/.
 
 (library
  (name gcloud_grpc)
@@ -13,13 +13,10 @@
   openapi-runtime.runner
   jsont
   httpc
-  h2
   bigstringaf
   base64
-  tls
   x509
   ca-certs
-  domain-name
   mirage-crypto-rng
   mirage-crypto-rng.unix
   unix))

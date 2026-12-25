@@ -50,6 +50,7 @@
   unix
   gcloud-eio
   gcloud_run_v2
+  httpc
   eio
   eio_main))
 

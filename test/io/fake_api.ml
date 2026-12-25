@@ -250,3 +250,12 @@ let refusing () =
     match Unix.getsockname s with Unix.ADDR_INET (_, p) -> p | _ -> 0
   in
   (Printf.sprintf "http://127.0.0.1:%d" port, fun () -> Unix.close s)
+
+let silent () =
+  let s = Unix.socket ~cloexec:true Unix.PF_INET Unix.SOCK_STREAM 0 in
+  Unix.bind s (Unix.ADDR_INET (Unix.inet_addr_loopback, 0));
+  Unix.listen s 16;
+  let port =
+    match Unix.getsockname s with Unix.ADDR_INET (_, p) -> p | _ -> 0
+  in
+  (Printf.sprintf "http://127.0.0.1:%d" port, fun () -> Unix.close s)

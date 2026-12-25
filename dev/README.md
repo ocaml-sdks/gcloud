@@ -150,7 +150,8 @@ vendor/AVRO_SIMPLE_VERSION)`), or put a checkout at that commit at
   (uploads and downloads against a fake of Cloud Storage, with faults),
   `services/` (the layers against fakes); with Lwt, Eio and Async;
   `offline_http/` (the httpc client of the Lwt and Async tests: no TLS,
-  no proxy);
+  no proxy; for a while, HTTP/2 without TLS only, whose connections to
+  a port that never answers are never ready);
   `secret_ops/` (which generated operations are secret, no network).
   `apis/`: the private libraries (no package, not installed; committed,
   `gen/subsets`) of the APIs not packaged that the tests, checks and

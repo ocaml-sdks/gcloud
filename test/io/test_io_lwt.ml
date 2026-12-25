@@ -29,6 +29,17 @@ module S = Scenarios.Make (struct
       ~retry:(if retries then retry else Openapi_runner.Retry.none)
       auth
 
+  (* Fake_api.silent's port, through the backend's HTTP/2 client. *)
+  let with_unready f =
+    let base_url, free = Fake_api.silent () in
+    Offline_http_lwt.with_h2c (fun () ->
+        Lwt.finalize
+          (fun () ->
+            f (client_with ~retries:true ~base_url Gcloud_runtime.Anonymous))
+          (fun () ->
+            free ();
+            Lwt.return ()))
+
   let provided ?headers ~base_url token =
     Gcloud_lwt.Client.of_credentials ?headers ~base_url ~timeout:10.
       ~retry:Openapi_runner.Retry.none

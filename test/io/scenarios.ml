@@ -23,6 +23,13 @@ module type RUNNER = sig
   (** With these credentials, no retry (with [retries], after 10 ms), these
       client headers ([Client.make ~headers]), this quota project. *)
 
+  val with_unready : (client -> 'a io) -> 'a io
+  (** [with_unready f] is [f c], [c] an anonymous client with retries (as
+      {!client_with}[ ~retries:true]) to a port that takes connections and
+      never reads ({!Fake_api.silent}), through an httpc client that speaks
+      only HTTP/2 without TLS: its connection waits for the server's
+      settings, and no request goes out. *)
+
   val provided :
     ?headers:(string * string) list ->
     base_url:string ->
@@ -2687,12 +2694,14 @@ module Make (R : RUNNER) = struct
     F.clear server;
     R.return ()
 
-  (* A request that never left this machine (its connection refused) is
-     Not_sent: the runner retries it whatever its method, and the caller of
-     a single attempt gets Not_sent, which failure_verdict says is safe to
-     send again. A POST that reached the server, which did not answer
-     within the timeout, is a Transport error: not retried, and not safe to
-     send again. *)
+  (* A request that never left this machine (its connection refused, or
+     the attempt's timeout ran out while its connection waited for the
+     server's HTTP/2 settings) is Not_sent: the runner retries it whatever
+     its method, and the caller of a single attempt gets Not_sent, which
+     failure_verdict says is safe to send again. A POST that reached the
+     server, which did not answer within the timeout, is a Transport
+     error: not retried, and not safe to send again. The same on every
+     runner: httpc times the attempts. *)
   let unsent server =
     pr "== not sent";
     let n_codec =
@@ -2705,14 +2714,19 @@ module Make (R : RUNNER) = struct
     let on_retry ~attempt:_ ~delay:_ e =
       retried := runner_error e :: !retried
     in
-    let outcome f =
+    let outcome ?(message = false) f =
       retried := [];
       R.catch
         (fun () -> R.bind (f ()) (fun _ -> R.return "ok"))
         (function
           | G.Error (G.Other e) as x ->
               R.return
-                (Printf.sprintf "%s, failure_verdict: %s" (runner_error e)
+                (Printf.sprintf "%s%s, failure_verdict: %s" (runner_error e)
+                   (match e with
+                   | (Openapi_runner.Transport m | Openapi_runner.Not_sent m)
+                     when message ->
+                       Printf.sprintf " %S" m
+                   | _ -> "")
                    (verdict (G.failure_verdict ~now:0. x)))
           | e -> R.return (Printexc.to_string e))
     in
@@ -2726,6 +2740,26 @@ module Make (R : RUNNER) = struct
           R.run (R.with_ ~retry:G.Retry.none ~on_retry retrying) post)
     in
     pr "the same, one attempt: %s; retries %d" r (List.length !retried);
+    let* () =
+      R.with_unready (fun unready ->
+          let* r =
+            outcome ~message:true (fun () ->
+                R.run (R.with_ ~timeout:0.3 ~on_retry unready) post)
+          in
+          pr
+            "a POST, its connection not ready within 0.3 s: %s; retried after: \
+             %s"
+            r
+            (String.concat ", " (List.rev !retried));
+          let* r =
+            outcome ~message:true (fun () ->
+                R.run
+                  (R.with_ ~timeout:0.3 ~retry:G.Retry.none ~on_retry unready)
+                  post)
+          in
+          pr "the same, one attempt: %s; retries %d" r (List.length !retried);
+          R.return ())
+    in
     F.clear server;
     F.set_handler server (fun _ -> F.json {|{"n":1}|});
     let* r =
@@ -2743,7 +2777,8 @@ module Make (R : RUNNER) = struct
       R.client_with ~retries:true ~base_url:(F.base_url server) G.Anonymous
     in
     let* r =
-      outcome (fun () -> R.run (R.with_ ~timeout:0.3 ~on_retry answering) post)
+      outcome ~message:true (fun () ->
+          R.run (R.with_ ~timeout:0.3 ~on_retry answering) post)
     in
     pr "a POST sent, not answered within 0.3 s: %s; retries %d; requests %d" r
       (List.length !retried)

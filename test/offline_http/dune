@@ -4,14 +4,16 @@
 ; send its requests to 127.0.0.1 elsewhere; no TLS, so that an https URL
 ; fails at once rather than reaching the network; plain http to any host,
 ; as the backends' own client, so that the runners' allow_http alone
-; decides. Linked whole (-linkall): a test only lists the library.
+; decides. Linked whole (-linkall): a test only lists the library, or
+; calls its with_h2c, the same client speaking only HTTP/2 without TLS for
+; a while.
 
 (library
  (name offline_http_lwt)
  (modules offline_http_lwt)
  (library_flags
   (:standard -linkall))
- (libraries openapi-lwt.navette httpc navette-lwt.httpc))
+ (libraries openapi-lwt.navette httpc navette-lwt.httpc lwt))
 
 (library
  (name offline_http_async)
@@ -19,4 +21,4 @@
  (optional)
  (library_flags
   (:standard -linkall))
- (libraries openapi-async.navette httpc navette-async.httpc))
+ (libraries openapi-async.navette httpc navette-async.httpc async_kernel))

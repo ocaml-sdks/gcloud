@@ -333,7 +333,8 @@ whatever the method; transport errors, 408 and 5xx only if the request is
 idempotent by its HTTP method (`GET`, `PUT`, `DELETE`), unless the
 operation is made idempotent (`Gcloud_runtime.with_idempotent true op`); never
 another 403 or a 409. A request that httpc did not send at all (its
-connection failed first, or an HTTP/2 server refused its stream unread)
+connection failed first, the attempt's timeout ran out before the request
+went out, or an HTTP/2 server refused its stream unread)
 fails with `Other (Not_sent _)` rather than a transport error, and is
 retried whatever its method; with one attempt (`with_response_body`,
 `Retry.none`), the caller may send it again: media downloads and Vertex

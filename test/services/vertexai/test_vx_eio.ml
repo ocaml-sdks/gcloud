@@ -18,6 +18,32 @@ let () =
                  ~rate_limit_delay:0.01 ())
             Gcloud_runtime.Anonymous conn
 
+        (* Fake_api.silent's port, through a connection context of its own
+           that speaks only HTTP/2 without TLS, closed with its switch (the
+           port first, which resets the connections). *)
+        let with_unready ?log f =
+          Eio.Switch.run @@ fun sw ->
+          let base_url, free = Fake_api.silent () in
+          Fun.protect ~finally:free @@ fun () ->
+          let conn =
+            Gcloud_eio.make ~sw ~net:(Eio.Stdenv.net env) ~clock
+              ~config:
+                {
+                  Httpc.Client.default_config with
+                  proxy = No_proxy;
+                  cleartext = Cleartext_anywhere;
+                  protocols = [ `Http2_cleartext ];
+                  connect_timeout = 10.;
+                }
+              ()
+          in
+          f
+            (Gcloud_eio.Client.make ~base_url ~timeout:10. ?log ~project:"p"
+               ~retry:
+                 (Gcloud_runtime.Retry.make ~initial_delay:0.01 ~max_delay:0.01
+                    ~rate_limit_delay:0.01 ())
+               Gcloud_runtime.Anonymous conn)
+
         let return x = x
         let bind x f = f x
         let catch = Gcloud_eio.Io.catch

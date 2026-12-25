@@ -13,6 +13,16 @@ module S = Vx_scenarios.Scenarios.Make (struct
            ~rate_limit_delay:0.01 ())
       Gcloud_runtime.Anonymous
 
+  (* Fake_api.silent's port, through the backend's HTTP/2 client. *)
+  let with_unready ?log f =
+    let base_url, free = Fake_api.silent () in
+    Offline_http_async.with_h2c (fun () ->
+        Monitor.protect
+          (fun () -> f (client ?log base_url))
+          ~finally:(fun () ->
+            free ();
+            Deferred.return ()))
+
   let return = Deferred.return
   let bind x f = Deferred.bind x ~f
   let catch = Gcloud_async.Io.catch

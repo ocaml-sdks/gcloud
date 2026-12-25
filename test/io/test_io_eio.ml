@@ -40,6 +40,30 @@ let () =
             ~retry:(if retries then retry else Openapi_runner.Retry.none)
             auth conn
 
+        (* Fake_api.silent's port, through a connection context of its own
+           that speaks only HTTP/2 without TLS, closed with its switch (the
+           port first, which resets the connections). *)
+        let with_unready f =
+          Eio.Switch.run @@ fun sw ->
+          let base_url, free = Fake_api.silent () in
+          Fun.protect ~finally:free @@ fun () ->
+          let conn =
+            Gcloud_eio.make ~sw ~net:(Eio.Stdenv.net env)
+              ~clock:(Eio.Stdenv.clock env)
+              ~config:
+                {
+                  Httpc.Client.default_config with
+                  proxy = No_proxy;
+                  cleartext = Cleartext_anywhere;
+                  protocols = [ `Http2_cleartext ];
+                  connect_timeout = 10.;
+                }
+              ()
+          in
+          f
+            (Gcloud_eio.Client.make ~base_url ~timeout:10. ~retry
+               Gcloud_runtime.Anonymous conn)
+
         let provided ?headers ~base_url token =
           Gcloud_eio.Client.of_credentials ?headers ~base_url ~timeout:10.
             ~retry:Openapi_runner.Retry.none

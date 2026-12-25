@@ -567,6 +567,39 @@ an executable, `openapi-gen-guide`, which converts a Markdown guide to
 an odoc page. gcloud's odoc pages of the guides are made by it, the same
 as before.
 
+### Since openapi-gen `47cd1e6`
+
+openapi-gen `93ebd63`:
+
+- With Lwt and Async, httpc, their default HTTP client, times each
+  attempt, as with Eio: an attempt whose timeout runs out before its
+  request went out (its connection still opening, waiting for the
+  server's HTTP/2 settings, or waiting for a place in the pool) fails
+  with `Other (Not_sent "timed out after Ns")` rather than
+  `Other (Transport "timed out after Ns")`, on the three runners. The
+  runners retry it whatever its method, as the client's policy allows: a
+  POST whose connection does not open in time takes up to
+  `max_retries + 1` timeouts before it fails, where it took one.
+  `Gcloud_runtime.failure_verdict` gives it `Retry { safe = true }`:
+  Vertex AI's generations send it again, and media uploads and downloads
+  retry it as before; the token client's `send` (`Gcloud_auth.S.http`)
+  adds "(the request was not sent)" to its message, and the metadata
+  server's probe (`detect`) still answers false. An attempt that runs
+  out after its request went out is a `Transport` error, as are those of
+  the libcurl, cohttp and `fetch` backends. The runners' own timer ends an
+  attempt half a second after its timeout if httpc has not.
+- openapi-oauth2's credentials providers (`Oauth.credentials`,
+  `grant_credentials`, `jwt_credentials` of `Gcloud_lwt`, `Gcloud_eio` and
+  `Gcloud_async`) keep sending a token that is still valid when its
+  renewal fails, and try again after `?cooldown` (30 s); a renewal that
+  fails with no token to send fails the requests that waited for it. A
+  token response whose `expires_in` is negative or not a number is
+  refused (`Invalid`). `Oauth.revoke` revokes a token (RFC 7009) at a
+  client's `revocation_endpoint`, which `Gcloud_oauth.oauth_client` does
+  not set. `Openapi_oauth2.Make` takes a runner with promises and `run`
+  only (`Openapi_oauth2.RUNNER`); `Gcloud_oauth.Token_runner` is still an
+  `Openapi_runner.RUNNER`.
+
 ### Service layers
 
 - `gcloud-services` (functors over a runner) and their instances

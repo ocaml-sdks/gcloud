@@ -31,9 +31,11 @@
     starts, for a stream's later reads too. There is no bound on a whole
     stream that keeps moving. {!S.count_tokens} and the embeddings take
     the client's timeout ([Client.with_ ~timeout]). A timeout fails with
-    [Other (Transport "timed out after ...")]; with Eio, one that ran out
-    before the request left this machine (while connecting) is
-    [Other (Not_sent _)], and a generation is then sent again (below).
+    [Other (Transport "timed out after ...")]; one that ran out before
+    the request left this machine (while connecting, for example) is
+    [Other (Not_sent _)] with httpc, the runners' default HTTP client,
+    and a generation is then sent again (below); the libcurl, cohttp and
+    [fetch] backends give [Transport].
 
     {b Retries.} A generation is sent again, with the client's policy
     ({!Openapi_runner.Retry_loop}: its delays, the server's [Retry-After]
@@ -47,7 +49,7 @@
     its connection refused, for example; the runners' default HTTP client,
     httpc, tells it, the libcurl, cohttp and [fetch] backends cannot).
     Never after a
-    transport error or a timeout, nor another [5xx] ([500], [502], [504]
+    transport error or a timeout ([Transport]), nor another [5xx] ([500], [502], [504]
     [DEADLINE_EXCEEDED]): the request may have reached the model, and a
     generation retried then could be generated, and billed, twice. A
     stream is never retried once its first chunk has been delivered.

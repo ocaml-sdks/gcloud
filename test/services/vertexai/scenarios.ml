@@ -25,6 +25,13 @@ module type RUNNER = sig
   (** At a base URL; its project is [p]; retries after 10 ms; [timeout]
       (default 10 s); its log events to [log]. *)
 
+  val with_unready :
+    ?log:(Openapi_runner.Log.event -> unit) -> (client -> 'a io) -> 'a io
+  (** [with_unready f] is [f c], [c] as {!client} to a port that takes
+      connections and never reads ({!Fake_api.silent}), through an httpc
+      client that speaks only HTTP/2 without TLS: its connection waits for
+      the server's settings, and no request goes out. *)
+
   val return : 'a -> 'a io
   val bind : 'a io -> ('a -> 'b io) -> 'b io
   val catch : (unit -> 'a io) -> (exn -> 'a io) -> 'a io
@@ -1307,8 +1314,10 @@ module Make (R : RUNNER) = struct
      again; count_tokens is, as an idempotent request, with the client's
      timeout. Gates, opened by the
      client closing the connection, or after 1 s. A generation whose
-     connection was refused never left this machine: it is sent again, as
-     the client's policy allows. *)
+     connection was refused, or whose timeout ran out while its connection
+     waited for the server's HTTP/2 settings, never left this machine: it
+     is sent again, as the client's policy allows, on every runner (httpc
+     times the attempts). *)
   let timeouts server =
     pr "== timeouts and retries";
     let json = [ ("Content-Type", "application/json") ] in
@@ -1350,6 +1359,27 @@ module Make (R : RUNNER) = struct
       | Error (G.Error (G.Other (Openapi_runner.Not_sent _))) -> "Not_sent"
       | r -> describe r)
       !sent;
+    sent := 0;
+    let* r =
+      R.with_unready ~log (fun c ->
+          attempt (fun () -> R.generate ~timeout:0.3 c eu (Vx.prompt "x")))
+    in
+    pr
+      "generate ~timeout:0.3, its connection not ready: %s (attempts %d: sent \
+       again)"
+      (describe r) !sent;
+    sent := 0;
+    let* r =
+      R.with_unready ~log (fun c ->
+          attempt (fun () ->
+              R.fold_stream ~timeout:0.3 c eu (Vx.prompt "x")
+                (fun n _ -> R.return (n + 1))
+                0))
+    in
+    pr
+      "a stream ~timeout:0.3, its connection not ready: %s (attempts %d: sent \
+       again)"
+      (describe r) !sent;
     let gs = List.init 3 (fun _ -> F.gate ()) in
     script server
       ~streams:

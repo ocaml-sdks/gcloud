@@ -1606,9 +1606,7 @@ let package name dir files =
 (* --fetch API VERSION [REV]: the document from
    googleapis/discovery-artifact-manager at REV (by default the snapshot of
    gcloud-gen's data, else master), or the Discovery service (live), with
-   curl (Windows 10 and macOS have it), tried again after a transient
-   failure (a timeout, a 408, 429 or 5xx: curl's --retry, which older
-   curls have too). *)
+   curl (Windows 10 and macOS have it): see [curl]. *)
 let fetch_url api version rev =
   let ok s =
     s <> ""
@@ -1641,16 +1639,65 @@ let default_rev () =
         | _ -> "master")
   | None -> "master"
 
+(* One curl per attempt, whose status it reads (-w): a failure that may
+   not last (no connection, a timeout, a reset, a 408, 429 or 5xx) is tried
+   again, 6 more times at most, after 1, 2, 4, 8, 16 and 32 s, none
+   starting more than 5 minutes after the first; another status, such as a
+   404, fails at once, and so does curl failing for a reason of its own (a
+   bad URL or option, a file it cannot write, curl missing). Each attempt
+   has 20 s to connect and 120 s in all, so that none hangs. *)
 let curl url out =
-  let tmp = out ^ ".new" in
-  let code =
-    Sys.command
-      (Filename.quote_command "curl" [ "-sfL"; "--retry"; "3"; url; "-o"; tmp ])
+  let tmp = out ^ ".new" and status_file = out ^ ".status" in
+  let remove f = if Sys.file_exists f then Sys.remove f in
+  let fail why =
+    remove tmp;
+    remove status_file;
+    raise (Subset.Error ("cannot fetch " ^ url ^ why))
   in
-  if code <> 0 then (
-    if Sys.file_exists tmp then Sys.remove tmp;
-    raise (Subset.Error ("cannot fetch " ^ url)));
-  tmp
+  let started = Unix.gettimeofday () in
+  let rec attempt retries delay =
+    let code =
+      Sys.command
+        (Filename.quote_command "curl" ~stdout:status_file
+           [
+             "-sSL";
+             "--connect-timeout";
+             "20";
+             "--max-time";
+             "120";
+             "-w";
+             "%{http_code}";
+             "-o";
+             tmp;
+             url;
+           ])
+    in
+    let status =
+      if code <> 0 || not (Sys.file_exists status_file) then None
+      else
+        int_of_string_opt
+          (String.trim
+             (In_channel.with_open_bin status_file In_channel.input_all))
+    in
+    match status with
+    | Some s when s >= 200 && s < 300 ->
+        remove status_file;
+        tmp
+    | Some s when s <> 408 && s <> 429 && s < 500 ->
+        fail (Printf.sprintf ": HTTP %d" s)
+    | None when List.mem code [ 1; 2; 3; 23; 26; 27; 126; 127 ] ->
+        fail (Printf.sprintf " (curl exited with %d)" code)
+    | _ ->
+        if retries > 0 && Unix.gettimeofday () -. started +. delay < 300. then (
+          Unix.sleepf delay;
+          attempt (retries - 1) (2. *. delay))
+        else
+          fail
+            (match status with
+            | Some s -> Printf.sprintf ": HTTP %d" s
+            | None -> Printf.sprintf " (curl exited with %d)" code)
+  in
+  attempt 6 1.
 
 (* A document, or an error naming it ("a pruned document" when fetched:
    an HTML page, say). *)

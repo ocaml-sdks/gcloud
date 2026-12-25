@@ -5,4 +5,4 @@
  (name main)
  (public_name gcloud-gen)
  (package gcloud-gen)
- (libraries openapi-gen yojson str))
+ (libraries openapi-gen yojson str unix))

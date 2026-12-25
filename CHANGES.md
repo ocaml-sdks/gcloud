@@ -46,7 +46,12 @@ avro-simple `ocaml-sdks/avro-simple` at `4190c9a` (pinned).
   one with `--methods` and records its source and the names its schemas
   alone would not give (member `x-gcloud-gen`); `--prune` prunes a local
   one, `--list-methods` lists the ids. `--fetch` tries again after a
-  transient failure (curl's `--retry 3`). `gcloud-gen DOCUMENT -o NAME`
+  failure that may not last (no connection, a timeout, a reset, a 408,
+  429 or 5xx), 6 more times at most, after 1 to 32 s, none starting more
+  than 5 minutes after the first, and fails at once on another status,
+  such as a 404, or when curl fails for a reason of its own; each attempt
+  has 20 s to connect and 120 s in all. `gen/update-spec.sh` downloads the
+  same way. `gcloud-gen DOCUMENT -o NAME`
   writes a binding as one module, `NAME.ml` and `NAME.mli`, for a dune
   rule with fixed targets and a library without flags (a subset of a few
   hundred methods compiles in seconds; whole APIs stay in several modules,

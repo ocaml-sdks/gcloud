@@ -13,16 +13,43 @@ set -eu
 cd "$(dirname "$0")/.."
 REV=${1:-master}
 REPO=googleapis/discovery-artifact-manager
-# Each download is tried again after any failure (a transient one breaks
-# the scheduled update otherwise), 5 more times at most, with curl's
-# backoff, within 2 minutes; each goes to a file, which curl starts again
-# on a retry.
-RETRY="--retry 5 --retry-all-errors --retry-max-time 120"
+# fetch URL FILE [CURL OPTIONS]: download URL to FILE. A failure that may
+# not last (no connection, a timeout, a reset, a 408, 429 or 5xx) is tried
+# again, 6 more times at most, after 1, 2, 4, 8, 16 and 32 s, none starting
+# more than 5 minutes after the first (a transient one breaks the scheduled
+# update otherwise); another status, such as a 404, fails at once, and so
+# does curl failing for a reason of its own (a bad URL or option, a file it
+# cannot write, curl missing). Each attempt has 20 s to connect and 120 s
+# in all, and starts the file again. curl is silent: the output becomes
+# the update's summary, and only the last failure is told.
+fetch() {
+  url=$1 file=$2
+  shift 2
+  delay=1 retries=6 start=$(date +%s)
+  while :; do
+    status=$(curl -sL --connect-timeout 20 --max-time 120 -w '%{http_code}' "$@" -o "$file" "$url") && rc=0 || rc=$?
+    case $rc in
+      0)
+        case $status in
+          2??) return 0 ;;
+          408 | 429 | 5??) ;;
+          *) echo "$url: HTTP $status" >&2; return 1 ;;
+        esac ;;
+      1 | 2 | 3 | 23 | 26 | 27 | 126 | 127) echo "$url: curl exited with $rc" >&2; return 1 ;;
+    esac
+    if [ "$retries" -eq 0 ] || [ $(($(date +%s) - start + delay)) -ge 300 ]; then
+      if [ "$rc" -eq 0 ]; then echo "$url: HTTP $status" >&2; else echo "$url: curl exited with $rc" >&2; fi
+      return 1
+    fi
+    sleep "$delay"
+    retries=$((retries - 1)) delay=$((delay * 2))
+  done
+}
 CMP=$(mktemp -d)
 trap 'rm -rf "$CMP"' EXIT INT TERM
 # With GITHUB_TOKEN (CI), the request is authenticated: unauthenticated
 # ones from shared runners are often refused (rate limit).
-curl -sfL $RETRY ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} "https://api.github.com/repos/$REPO/commits/$REV" -o "$CMP/commit.json" || { echo "cannot find $REPO@$REV" >&2; exit 1; }
+fetch "https://api.github.com/repos/$REPO/commits/$REV" "$CMP/commit.json" ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} || { echo "cannot find $REPO@$REV" >&2; exit 1; }
 info=$(cat "$CMP/commit.json")
 SHA=$(printf '%s' "$info" | sed -n 's/^  "sha": "\([0-9a-f]*\)".*/\1/p' | head -1)
 DATE=$(printf '%s' "$info" | sed -n 's/.*"date": "\([0-9-]*\)T.*/\1/p' | head -1)
@@ -41,7 +68,7 @@ names() { # names DIR SPEC: the schema module names of SPEC into DIR
   [ -n "$name" ] || continue
   f="gen/spec/$name.$version.json"
   if [ -f "$f" ]; then cp "$f" "$CMP/old/"; names "$CMP/gen_old" "$f"; fi
-  curl -sfL $RETRY "https://raw.githubusercontent.com/$REPO/$SHA/discoveries/$name.$version.json" -o "$f.new" \
+  fetch "https://raw.githubusercontent.com/$REPO/$SHA/discoveries/$name.$version.json" "$f.new" \
     || { echo "cannot fetch $name.$version" >&2; rm -f "$f.new"; exit 1; }
   if [ -n "$subset" ]; then
     # The document pruned to the subset's methods, its source recorded

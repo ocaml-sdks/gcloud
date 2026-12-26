@@ -308,7 +308,7 @@ let reachable_words v =
   | exception (Unix.Unix_error _ as e) -> apart_failed e
   | r, w -> (
       match Unix.fork () with
-      | exception ((Unix.Unix_error _ | Failure _) as e) ->
+      | exception ((Unix.Unix_error _ | Failure _ | Invalid_argument _) as e) ->
           Unix.close r;
           Unix.close w;
           apart_failed e

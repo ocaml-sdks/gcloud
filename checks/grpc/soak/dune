@@ -9,6 +9,9 @@
 (library
  (name soak_scenario)
  (modules scenario)
+ (foreign_stubs
+  (language c)
+  (names soak_malloc))
  (libraries
   gcloud-services-grpc.pubsub
   gcloud-services.pubsub

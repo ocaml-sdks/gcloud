@@ -45,7 +45,9 @@
    total words, the resident set's anonymous and file parts, and the
    channels' connections and requests; =2: the same without the full
    major collection each sample otherwise runs, the live words then
-   not judged);
+   not judged); GCLOUD_SOAK_MALLOC=1 (each sample also prints glibc
+   malloc's figures: the brk heap, in use and free there, and the mmapped
+   chunks; =trim: the same, then a malloc_trim and the figures after it);
    GCLOUD_CHECK_SWEEP=1: instead, delete this runner's
    gcloud-ocaml-check-soak-RUNNER-* topics and subscriptions (those of a
    run killed; not while one of this runner runs).
@@ -262,6 +264,27 @@ let heap_samples =
   | _ -> None
 
 let collect = heap_samples <> Some `Quick
+
+(* glibc malloc's figures in bytes, -1 elsewhere: the brk heap's size,
+   the bytes in use and free there, the bytes in mmapped chunks. *)
+external mallinfo : unit -> int * int * int * int = "soak_mallinfo"
+external malloc_trim : unit -> unit = "soak_malloc_trim"
+
+(* With GCLOUD_SOAK_MALLOC=1, each sample also prints malloc's figures
+   before its collection, after it, and after the walk of the check's
+   records; with GCLOUD_SOAK_MALLOC=trim, the same, then a malloc_trim at
+   the sample's end and the figures after it. *)
+let malloc_samples =
+  match Sys.getenv_opt "GCLOUD_SOAK_MALLOC" with
+  | Some "1" -> Some `Show
+  | Some "trim" -> Some `Trim
+  | _ -> None
+
+let malloc_figures () =
+  let arena, used, free, mmapped = mallinfo () in
+  let mib b = float b /. 1048576. in
+  Printf.sprintf "brk %.1f (in use %.1f, free %.1f), mmapped %.1f" (mib arena)
+    (mib used) (mib free) (mib mmapped)
 
 (* The OCaml heap's counters, after a full major collection unless
    GCLOUD_SOAK_HEAP=2. *)
@@ -1147,12 +1170,16 @@ module Make (R : RUNNER) = struct
       let all = rss () in
       let at = now () and anon = rss_anon () and fds = fds () in
       let brk, _, _, _ = smaps () in
+      let figures () = Option.map (fun _ -> malloc_figures ()) malloc_samples in
+      let m_before = figures () in
       let st = heap_stat () in
+      let m_collected = figures () in
       let sdk_words =
         if collect then
           Some (st.live_words - Obj.reachable_words (Obj.repr (own ())))
         else None
       in
+      let m_walked = figures () in
       let s =
         {
           at;
@@ -1184,6 +1211,19 @@ module Make (R : RUNNER) = struct
             (channel_counts "bigquery" bq)
             (owners ps bq))
         heap;
+      (match (m_before, m_collected, m_walked) with
+      | Some a, Some b, Some c ->
+          let trimmed =
+            if malloc_samples = Some `Trim then (
+              malloc_trim ();
+              "; after malloc_trim: " ^ malloc_figures ())
+            else ""
+          in
+          pr
+            "malloc (MiB): before the collection: %s; after it: %s; after the \
+             walk of the check's records: %s%s"
+            a b c trimmed
+      | _ -> ());
       channel_stats "pubsub" ps;
       channel_stats "bigquery" bq;
       if !finished then R.return ()

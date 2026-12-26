@@ -134,6 +134,28 @@ let cancellation () =
     (!status = Code.to_string Code.Deadline_exceeded);
   Runner_scenarios.check "protected call: ended after its deadline"
     (took >= 0.4 && took < 5.);
+  (* A call on a channel whose switch has ended fails at once: the runner
+     cannot start its fibres in that switch. *)
+  let ch =
+    Eio.Switch.run (fun sw ->
+        let env = get env in
+        Gcloud_grpc_eio.channel ~config:Runner_scenarios.config
+          ~transport:(S.transport ()) ~port:(Fake_tcp.port srv) ~sw
+          ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) "localhost")
+  in
+  let t = Unix.gettimeofday () in
+  let r =
+    match
+      let c = R.Call.start ~timeout:5. ch "/test.Echo/Slow" in
+      R.Call.recv c
+    with
+    | _ -> "returned"
+    | exception Invalid_argument _ -> "Invalid_argument"
+    | exception e -> Printexc.to_string e
+  in
+  Runner_scenarios.check "ended switch: Invalid_argument"
+    (r = "Invalid_argument");
+  Runner_scenarios.check "ended switch: at once" (Unix.gettimeofday () -. t < 2.);
   Fake_tcp.stop srv
 
 let () =

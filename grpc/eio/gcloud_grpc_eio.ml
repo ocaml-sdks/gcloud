@@ -31,12 +31,30 @@ module Runner = struct
     clock : float Eio.Time.clock_ty Eio.Resource.t;
   }
 
-  let spawn sc f = Navette_eio_tasks.fork sc.tasks f
+  (* Set in the runner's own fibres. *)
+  let in_runner_fibre : unit Eio.Fiber.key = Eio.Fiber.create_key ()
+
+  (* A call waits for what these fibres do (its request, its reads, its
+     deadline): on a switch that has ended or is ending, where they cannot
+     start, a call fails at once rather than waiting for ever. A fibre of
+     the runner's own, which the switch's end cancels, starts nothing more
+     and goes on, so as not to fail the switch. *)
+  let fork sc f =
+    if
+      not
+        (Navette_eio_tasks.try_fork sc.tasks (fun () ->
+             Eio.Fiber.with_binding in_runner_fibre () f))
+    then
+      match Eio.Fiber.get in_runner_fibre with
+      | Some () -> ()
+      | None -> invalid_arg "Gcloud_grpc_eio: the channel's switch has ended"
+
+  let spawn sc f = fork sc f
 
   let timer sc d f =
     let cancelled = ref false in
     let context = ref None in
-    Navette_eio_tasks.fork sc.tasks (fun () ->
+    fork sc (fun () ->
         try
           Eio.Cancel.sub (fun c ->
               context := Some c;

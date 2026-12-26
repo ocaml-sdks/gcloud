@@ -8,7 +8,8 @@
     typed call's...) cancels the call ([CANCELLED], RST_STREAM CANCEL);
     {!Call.cancel} does it explicitly. If the switch is cancelled, a call
     made under [Eio.Cancel.protect] goes on to its end or its deadline,
-    and the switch ends after it.
+    and the switch ends after it. A call started on a channel whose switch
+    has ended raises [Invalid_argument].
 
     {[
       Eio_main.run @@ fun env ->

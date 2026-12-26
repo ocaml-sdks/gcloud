@@ -348,6 +348,16 @@ struct
 
   let fail_status s = R.fail (Gcloud_runtime.Error (Status.to_error s))
 
+  (* [R.spawn] and [R.timer] raise when their scope cannot start anything
+     more (an Eio switch that has ended): [undo] takes back what was set up
+     for them. *)
+  let undoing undo f =
+    match f () with
+    | v -> v
+    | exception e ->
+        undo ();
+        raise e
+
   let wait ?(on_cancel = ignore) register =
     R.wait (fun k ->
         let fired = ref false in
@@ -639,6 +649,7 @@ struct
       when (not a.reading) && (not a.body_done) && a.queued_bytes < a.max_queued
       ->
         a.reading <- true;
+        undoing (fun () -> a.reading <- false) @@ fun () ->
         R.spawn a.a_ch.scope (fun () ->
             let* again =
               R.catch
@@ -773,6 +784,8 @@ struct
     List.iter (fun m -> Queue.push (Frame.encode m, ignore) a.out) replay;
     ch.attempts <- a :: ch.attempts;
     let body = H.stream ~release:(fun () -> release a) (next_piece a) in
+    undoing (fun () -> ch.attempts <- List.filter (fun x -> x != a) ch.attempts)
+    @@ fun () ->
     R.spawn ch.scope (fun () ->
         if a.cancelled_early then (
           release a;
@@ -892,6 +905,7 @@ struct
           let t =
             match deadline with
             | Some d ->
+                undoing (fun () -> Waiters.remove ch.change id) @@ fun () ->
                 R.timer ch.scope
                   (Float.max 0. (d -. R.now ()))
                   (fun () -> k `Deadline)
@@ -1017,6 +1031,7 @@ struct
                   let t2 =
                     match c.deadline with
                     | Some d ->
+                        undoing t1 @@ fun () ->
                         R.timer ch.scope
                           (Float.max 0. (d -. R.now ()))
                           (fun () -> k `Deadline)
@@ -1228,7 +1243,9 @@ struct
                   let id = Waiters.add a.readers (fun () -> k `Ready) in
                   let t =
                     match timeout with
-                    | Some d -> R.timer c.ch.scope d (fun () -> k `Timeout)
+                    | Some d ->
+                        undoing (fun () -> Waiters.remove a.readers id)
+                        @@ fun () -> R.timer c.ch.scope d (fun () -> k `Timeout)
                     | None -> ignore
                   in
                   fun () ->

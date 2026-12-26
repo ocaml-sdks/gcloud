@@ -77,10 +77,14 @@ module type RUNNER = sig
   (** What owns the fibers (an Eio switch; nothing for Lwt and Async). *)
 
   val spawn : scope -> (unit -> unit io) -> unit
-  (** Runs in the background; it must not fail. *)
+  (** Runs in the background; it must not fail. It may raise if the scope
+      cannot start anything more (an Eio switch that has ended): the
+      client then takes back what it set up for it, and the call fails
+      with that exception. *)
 
   val timer : scope -> float -> (unit -> unit) -> unit -> unit
-  (** [timer s d f] calls [f] in [d] seconds; the result cancels it. *)
+  (** [timer s d f] calls [f] in [d] seconds; the result cancels it. It may
+      raise as {!spawn} does. *)
 end
 
 (** httpc's driver for the runner: its client, and a way to cancel what a

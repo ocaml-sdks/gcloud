@@ -754,6 +754,12 @@ openapi-gen `af37b2f` and navette `bc2b46c`:
   ending when their connection is cancelled; the Async driver's
   finalizers kept per concurrent branch. httpd's HTTP/1.1 refusals and
   `Multipart.parse` (no space before a header's colon) fixed.
+- gcloud-grpc-eio: a call started on a channel whose switch has ended
+  raises `Invalid_argument` at once, instead of waiting for ever (the
+  runner starts its fibres with `Navette_eio_tasks.try_fork`). The
+  client takes back what it set up for a call when its runner's `spawn`
+  or `timer` raises (`Gcloud_grpc.Client.RUNNER` says they may): no
+  attempt stays in the channel, which `Channel.shutdown` would wait for.
 
 ### Service layers
 

@@ -412,3 +412,13 @@ module Http = struct
     register (fun () -> cancel p);
     p
 end
+
+(* Set, the gRPC client's [spawn] and [timer] raise, as Eio's do on a
+   switch that has ended; httpc's ([Http_runner]) are not affected. *)
+let refuse_forks = ref false
+
+let spawn sc f =
+  if !refuse_forks then invalid_arg "Vrun.spawn: refused" else spawn sc f
+
+let timer sc d f =
+  if !refuse_forks then invalid_arg "Vrun.timer: refused" else timer sc d f

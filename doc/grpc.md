@@ -236,7 +236,8 @@ by method and code.
 - Lwt: cancelling a promise that waits on a call (`Lwt.cancel`, or
   `Lwt.pick`) cancels the call.
 - Eio: cancelling a fibre that waits on a call cancels it; when the
-  channel's switch ends, its calls and connections end.
+  channel's switch ends, its calls and connections end, and a call
+  started on the channel afterwards raises `Invalid_argument`.
 - Async: `Call.cancel` or `Stream.cancel`; `Call.next ~timeout` waits at
   most that long.
 

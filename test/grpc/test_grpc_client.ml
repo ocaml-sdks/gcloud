@@ -633,6 +633,41 @@ let test_shutdown () =
   | `End s -> check "ended" (not (Status.is_ok s))
   | _ -> check "ended" false
 
+(* The runner refusing to start anything more (Eio, on a switch that has
+   ended): the call fails with its exception, and what was set up for it
+   is taken back. *)
+let test_refused_forks () =
+  let refused p =
+    Vrun.refuse_forks := true;
+    let r =
+      Fun.protect
+        ~finally:(fun () -> Vrun.refuse_forks := false)
+        (fun () ->
+          Vrun.run
+            (Vrun.catch
+               (fun () -> Vrun.bind (p ()) (fun _ -> Vrun.return false))
+               (function
+                 | Invalid_argument _ -> Vrun.return true | e -> raise e)))
+    in
+    r
+  in
+  setup (fun s -> Fake.Stream.on_end s (fun () -> ()));
+  let ch = channel () in
+  check "start: refused" (refused (fun () -> C.Call.start ch "/test.Echo/Long"));
+  (* No attempt is left: the shutdown does not wait for its grace period. *)
+  let t = Vrun.now () in
+  run (C.Channel.shutdown ~grace:3. ch);
+  check "start: nothing left" (Vrun.now () -. t < 1.);
+  (* A call's timeout that cannot start: [next] fails, and the call goes
+     on. *)
+  setup (fun s -> Fake.Stream.on_end s (fun () -> ()));
+  let ch = channel () in
+  let c = run (C.Call.start ch "/test.Echo/Long") in
+  Vrun.settle ();
+  check "next: refused" (refused (fun () -> C.Call.next ~timeout:1. c));
+  Fake.Stream.send (List.hd (Fake.streams (only_server ()))) "m";
+  check "next: then the message" (run (C.Call.next c) = `Message "m")
+
 let test_limits () =
   setup (fun s ->
       Fake.Stream.on_end s (fun () -> Fake.Stream.send s (String.make 200 'x')));
@@ -1433,6 +1468,7 @@ let () =
       ("max concurrent", test_max_concurrent);
       ("credentials", test_credentials);
       ("shutdown", test_shutdown);
+      ("refused forks", test_refused_forks);
       ("limits", test_limits);
       ("plain credentials", test_plain_credentials);
       ("tls", test_tls);

@@ -286,6 +286,64 @@ let malloc_figures () =
   Printf.sprintf "brk %.1f (in use %.1f, free %.1f), mmapped %.1f" (mib arena)
     (mib used) (mib free) (mib mmapped)
 
+(* The words reachable from [v] (Obj.reachable_words), counted in a child
+   process, so that the count leaves this process's memory as it was. The
+   count records the blocks it has seen in a table that malloc provides,
+   16 bytes per entry, and that is 16 MiB once more than 87381 blocks are
+   reachable. glibc keeps such a block, once freed, in its brk heap (its
+   mmap threshold rises to the size of the last mmapped block freed): in
+   this process, it would be in the anonymous resident set that the check
+   judges. Counted in this process, with a warning, if the fork fails. *)
+let reachable_words v =
+  let here () = Obj.reachable_words v in
+  let apart_failed e =
+    Printf.eprintf
+      "soak: the words counted in this process (malloc may keep the count's \
+       table): %s\n\
+       %!"
+      (Printexc.to_string e);
+    here ()
+  in
+  match Unix.pipe ~cloexec:true () with
+  | exception (Unix.Unix_error _ as e) -> apart_failed e
+  | r, w -> (
+      match Unix.fork () with
+      | exception ((Unix.Unix_error _ | Failure _) as e) ->
+          Unix.close r;
+          Unix.close w;
+          apart_failed e
+      | 0 ->
+          (* Nothing of the parent's runs here: whatever happens, the
+             child exits. *)
+          (try
+             let s = string_of_int (here ()) in
+             ignore (Unix.write_substring w s 0 (String.length s))
+           with _ -> ());
+          Unix._exit 0
+      | pid -> (
+          Unix.close w;
+          let b = Buffer.create 16 and c = Bytes.create 32 in
+          let rec read () =
+            match Unix.read r c 0 (Bytes.length c) with
+            | 0 -> ()
+            | n ->
+                Buffer.add_subbytes b c 0 n;
+                read ()
+            | exception Unix.Unix_error (EINTR, _, _) -> read ()
+          in
+          (try read () with Unix.Unix_error _ -> ());
+          Unix.close r;
+          let rec wait () =
+            match Unix.waitpid [] pid with
+            | _ -> ()
+            | exception Unix.Unix_error (EINTR, _, _) -> wait ()
+            | exception Unix.Unix_error _ -> ()
+          in
+          wait ();
+          match int_of_string_opt (Buffer.contents b) with
+          | Some n -> n
+          | None -> here ()))
+
 (* The OCaml heap's counters, after a full major collection unless
    GCLOUD_SOAK_HEAP=2. *)
 let heap_stat () =
@@ -1142,7 +1200,7 @@ module Make (R : RUNNER) = struct
      the first of those counts takes the rest. *)
   let owners ps bq =
     let mib w = float (w * (Sys.word_size / 8)) /. 1048576. in
-    let words l = Obj.reachable_words (Obj.repr l) in
+    let words l = reachable_words (Obj.repr l) in
     let own = own () in
     let handles = List.filter_map (fun r -> r.handle) !subs in
     let a = words own in
@@ -1176,7 +1234,7 @@ module Make (R : RUNNER) = struct
       let m_collected = figures () in
       let sdk_words =
         if collect then
-          Some (st.live_words - Obj.reachable_words (Obj.repr (own ())))
+          Some (st.live_words - reachable_words (Obj.repr (own ())))
         else None
       in
       let m_walked = figures () in

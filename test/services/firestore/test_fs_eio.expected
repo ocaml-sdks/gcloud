@@ -192,3 +192,5 @@ cancelled: the fiber cancelled (Fiber.first)
   begin tx18 (pessimistic)
   rollback tx18
 requests: 276
+== the client's switch failed during a transaction
+the switch: boom; rollbacks at the server: 1; within 5 s

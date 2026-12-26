@@ -55,7 +55,8 @@
   gcloud-services.firestore
   gcloud-services-eio.firestore
   eio
-  eio_main))
+  eio_main
+  unix))
 
 (test
  (name test_fs_async)

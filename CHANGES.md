@@ -729,6 +729,11 @@ openapi-gen `462fc4b` and navette `6ec2264`:
   Openapi_oauth2.LOCK` (openapi-gen's `Openapi_lwt.Lock`,
   `Openapi_eio.Lock`, `Openapi_async.Lock`), instead of `protected`,
   `mutex` and `with_lock`.
+- With Eio, a transaction's rollback (Firestore, Datastore) is sent, and
+  goes on to its end or its 10 s timeout, when the switch given to
+  `Gcloud_eio.make` is cancelled during the transaction, and the switch
+  ends after it: the guides and Eio interfaces say so, instead of asking
+  for a client on a switch that outlives the work.
 
 ### Service layers
 

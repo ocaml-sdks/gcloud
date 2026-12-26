@@ -55,7 +55,8 @@
   gcloud-services.datastore
   gcloud-services-eio.datastore
   eio
-  eio_main))
+  eio_main
+  unix))
 
 (test
  (name test_ds_async)

@@ -4,13 +4,9 @@
     Failures are exceptions ({!Gcloud_runtime.exception-Error}). Cancelling
     the fiber running {!Gcloud_datastore.S.run_transaction} rolls the
     transaction back (a rollback request, protected from the
-    cancellation). That request needs the switch given to
-    [Gcloud_eio.make]: if that switch is cancelled during the
-    transaction (another of its fibres failing, for example), httpc's
-    connections and timers stop with it, and the rollback, so the
-    transaction, never returns, nor does the switch finish. Make the
-    client on a switch that outlives the work and is not the one that
-    fails. *)
+    cancellation). It is sent too when the switch given to
+    [Gcloud_eio.make] is cancelled (another of its fibres failing, for
+    example), and the switch ends after it. *)
 
 include
   Gcloud_datastore.S with type 'a io = 'a and type client = Gcloud_eio.Client.t

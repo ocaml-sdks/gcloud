@@ -284,23 +284,41 @@ let () =
         closed;
       (* The client closes with the switch of its connection context: a
          request made once that switch has ended, or by one of its release
-         functions when it would need a new connection, fails at once; one
-         that can use a connection still open goes on. *)
+         functions when it would need a new connection, fails at once,
+         without a retry (the runner's verdict is Fail), even a GET with a
+         policy that retries; one that can use a connection still open goes
+         on. *)
       print_endline "== Eio: requests on a context whose switch ends";
       ignore (Unix.alarm 60);
       Fake_api.set_handler server (fun _ -> Fake_api.json "{}");
       let net = Eio.Stdenv.net env in
       let request conn =
-        match
-          Gcloud_eio.run
+        let retries = ref 0 and verdicts = ref [] in
+        let c =
+          Gcloud_eio.Client.with_
+            ~on_retry:(fun ~attempt:_ ~delay:_ _ -> incr retries)
+            ~verdict:(fun _ v ->
+              verdicts :=
+                (match v with
+                | Openapi_runner.Retry.Fail -> "Fail"
+                | Retry _ -> "Retry"
+                | Rate_limit _ -> "Rate_limit")
+                :: !verdicts;
+              v)
             (Gcloud_eio.Client.make ~base_url:(Fake_api.base_url server)
-               ~timeout:10. ~retry:Openapi_runner.Retry.none
-               Gcloud_runtime.Anonymous conn)
+               ~timeout:10. ~retry Gcloud_runtime.Anonymous conn)
+        in
+        match
+          Gcloud_eio.run c
             (Gcloud_runtime.make ~meth:`GET ~path:"/v1/x"
                ~response:Gcloud_runtime.Text ())
         with
         | _ -> "returned"
-        | exception e -> Printexc.to_string e
+        | exception e ->
+            Printf.sprintf "%s; verdicts: [%s], retries: %d"
+              (Printexc.to_string e)
+              (String.concat "; " (List.rev !verdicts))
+              !retries
       in
       let ended =
         request (Eio.Switch.run (fun sw -> Gcloud_eio.make ~sw ~net ~clock ()))

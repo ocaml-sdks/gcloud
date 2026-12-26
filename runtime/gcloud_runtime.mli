@@ -586,7 +586,10 @@ val failure_verdict :
     the client's [on_response] gives them to [RUNNER.with_response_body]'s
     callers: its [Retry-After]); a [Rate_limited] error as a rate limit,
     with its delay; a transport error (no response, a transfer broken off, a
-    timeout) as [Retry { safe = false }], as the runners take one; a
+    timeout) as [Retry { safe = false }], as the runners take one (also
+    one that the runner did not retry, since no other attempt could send
+    the request: a closed client, an invalid URL; its error does not say
+    so); a
     request that never left this machine
     ({!Openapi_runner.constructor-Not_sent}: its connection refused, for
     example) as [Retry { safe = true }] ({!Openapi_runner.Retry.not_sent}),

@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `52d87a0`, navette `ecd7af0`
+`gcloud-services-async`. On openapi-gen `beb5578`, navette `ecd7af0`
 (navette-kit, navette-httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -771,6 +771,20 @@ openapi-gen `52d87a0` and navette `ecd7af0`:
   client without a connection, fails with a transport error (`Transport`,
   "the client is closed") instead of waiting for ever; so does one made
   once that switch has ended. `Gcloud_eio.make`'s documentation says so.
+
+### Since openapi-gen `52d87a0`
+
+openapi-gen `beb5578` (navette stays at `ecd7af0`):
+
+- The runners no longer retry a request that httpc reports as not sent
+  and not worth sending again (a closed client, an invalid URL or
+  request, an abort): it fails at once with a `Transport` error, its
+  message unchanged, whatever its method and the retry policy. A `GET`
+  on a `Gcloud_eio` context whose switch has ended no longer waits for
+  the policy's backoff. `Gcloud_runtime.failure_verdict` cannot tell
+  such an error from another transport error, so `Gcloud_media`'s
+  downloads and resumable uploads' chunks, which retry by themselves,
+  still retry it (TODO).
 
 ### Service layers
 

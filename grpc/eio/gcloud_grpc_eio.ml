@@ -26,27 +26,24 @@ module Runner = struct
 
   type scope = {
     sw : Eio.Switch.t;
+    tasks : Navette_eio_tasks.t;
     net : [ `Generic ] Eio.Net.ty Eio.Resource.t;
     clock : float Eio.Time.clock_ty Eio.Resource.t;
   }
 
-  let spawn sc f =
-    Eio.Fiber.fork_daemon ~sw:sc.sw (fun () ->
-        f ();
-        `Stop_daemon)
+  let spawn sc f = Navette_eio_tasks.fork sc.tasks f
 
   let timer sc d f =
     let cancelled = ref false in
     let context = ref None in
-    Eio.Fiber.fork_daemon ~sw:sc.sw (fun () ->
-        (try
-           Eio.Cancel.sub (fun c ->
-               context := Some c;
-               if not !cancelled then (
-                 Eio.Time.sleep sc.clock d;
-                 if not !cancelled then f ()))
-         with Eio.Cancel.Cancelled _ when !cancelled -> ());
-        `Stop_daemon);
+    Navette_eio_tasks.fork sc.tasks (fun () ->
+        try
+          Eio.Cancel.sub (fun c ->
+              context := Some c;
+              if not !cancelled then (
+                Eio.Time.sleep sc.clock d;
+                if not !cancelled then f ()))
+        with Eio.Cancel.Cancelled _ when !cancelled -> ());
     fun () ->
       if not !cancelled then (
         cancelled := true;
@@ -94,6 +91,7 @@ include C
 let scope ~sw ~net ~clock =
   {
     Runner.sw;
+    tasks = Navette_eio_tasks.create sw;
     net :> [ `Generic ] Eio.Net.ty Eio.Resource.t;
     clock :> float Eio.Time.clock_ty Eio.Resource.t;
   }

@@ -29,6 +29,14 @@ end
 
 module S = Runner_scenarios.Make (R)
 
+let on_server_streams srv =
+  let l = ref [] in
+  ignore
+    (Fake_tcp.with_servers srv (fun ss ->
+         l := List.concat_map Fake.streams ss;
+         true));
+  !l
+
 let cancellation () =
   let srv = S.start_server () in
   let ch = S.channel srv in
@@ -64,6 +72,68 @@ let cancellation () =
       let c = R.Call.start ch "/test.Echo/Slow" in
       ignore c);
   Runner_scenarios.check "switch ends at once" (Unix.gettimeofday () -. t < 2.);
+  (* A switch failed by another of its fibres while a call waits for a
+     message: the call is cancelled, and the switch ends at once with the
+     failure. *)
+  let calls = List.length (on_server_streams srv) in
+  let t = Unix.gettimeofday () in
+  let ended =
+    match
+      Eio.Switch.run (fun sw ->
+          let env = get env in
+          let ch =
+            Gcloud_grpc_eio.channel ~config:Runner_scenarios.config
+              ~transport:(S.transport ()) ~port:(Fake_tcp.port srv) ~sw
+              ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+              "localhost"
+          in
+          let c = R.Call.start ch "/test.Echo/Slow" in
+          Eio.Fiber.fork ~sw (fun () -> ignore (R.Call.recv c));
+          Runner_scenarios.check "failed switch: started"
+            (S.poll (fun () -> List.length (on_server_streams srv) > calls));
+          Eio.Fiber.fork ~sw (fun () -> failwith "boom"))
+    with
+    | () -> "ended"
+    | exception Failure m -> m
+  in
+  Runner_scenarios.check "failed switch: the failure" (ended = "boom");
+  Runner_scenarios.check "failed switch: at once"
+    (Unix.gettimeofday () -. t < 2.);
+  (* The same with the call protected from the cancellation: it goes on to
+     its deadline, and the switch ends after it, with the failure (the
+     runner's fibres, as httpc's, are kept for protected work once the
+     switch is cancelled). *)
+  let calls = List.length (on_server_streams srv) in
+  let t = Unix.gettimeofday () in
+  let status = ref "-" in
+  let ended =
+    match
+      Eio.Switch.run (fun sw ->
+          let env = get env in
+          let ch =
+            Gcloud_grpc_eio.channel ~config:Runner_scenarios.config
+              ~transport:(S.transport ()) ~port:(Fake_tcp.port srv) ~sw
+              ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+              "localhost"
+          in
+          Eio.Fiber.fork ~sw (fun () ->
+              Eio.Cancel.protect (fun () ->
+                  let c = R.Call.start ~timeout:0.5 ch "/test.Echo/Slow" in
+                  (try ignore (R.Call.recv c) with _ -> ());
+                  status := Code.to_string (R.Call.status c).code));
+          Runner_scenarios.check "protected call: started"
+            (S.poll (fun () -> List.length (on_server_streams srv) > calls));
+          Eio.Fiber.fork ~sw (fun () -> failwith "boom"))
+    with
+    | () -> "ended"
+    | exception Failure m -> m
+  in
+  let took = Unix.gettimeofday () -. t in
+  Runner_scenarios.check "protected call: the failure" (ended = "boom");
+  Runner_scenarios.check "protected call: its deadline"
+    (!status = Code.to_string Code.Deadline_exceeded);
+  Runner_scenarios.check "protected call: ended after its deadline"
+    (took >= 0.4 && took < 5.);
   Fake_tcp.stop srv
 
 let () =

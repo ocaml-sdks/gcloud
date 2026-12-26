@@ -126,11 +126,6 @@ No release is planned yet.
 
 ## Known problems
 
-- With Eio, a gRPC call made under `Eio.Cancel.protect` never returns
-  once the switch of its channel is cancelled: gcloud-grpc-eio runs a
-  call's request, its reads and its deadline in daemon fibres of that
-  switch, which stop with it, so the call neither completes nor reaches
-  its deadline, and the switch does not finish.
 - `Gcloud_runtime.String_map.t` does not resolve in the pages of the
   `gcloud-api-*` packages (their odoc build does not see
   openapi-runtime).

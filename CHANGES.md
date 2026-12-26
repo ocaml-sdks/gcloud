@@ -734,6 +734,12 @@ openapi-gen `462fc4b` and navette `6ec2264`:
   `Gcloud_eio.make` is cancelled during the transaction, and the switch
   ends after it: the guides and Eio interfaces say so, instead of asking
   for a client on a switch that outlives the work.
+- gcloud-grpc-eio runs a call's request, its reads and its deadline in
+  background fibres of `navette-eio.tasks` instead of daemon fibres of
+  the channel's switch: a call made under `Eio.Cancel.protect` goes on to
+  its end or its deadline when the switch is cancelled, and the switch
+  ends after it, instead of never returning. gcloud-grpc-eio depends on
+  `navette-eio.tasks`.
 
 ### Service layers
 

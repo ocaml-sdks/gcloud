@@ -11,5 +11,6 @@
   gcloud-eio
   navette-httpc
   navette-eio.httpc
+  navette-eio.tasks
   eio
   unix))

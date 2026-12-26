@@ -6,7 +6,9 @@
     with them ({!Channel.shutdown} first ends them gracefully). Cancelling a fibre
     that waits on a call ({!Call.next}, {!Call.recv}, {!Call.send}, a
     typed call's...) cancels the call ([CANCELLED], RST_STREAM CANCEL);
-    {!Call.cancel} does it explicitly.
+    {!Call.cancel} does it explicitly. If the switch is cancelled, a call
+    made under [Eio.Cancel.protect] goes on to its end or its deadline,
+    and the switch ends after it.
 
     {[
       Eio_main.run @@ fun env ->

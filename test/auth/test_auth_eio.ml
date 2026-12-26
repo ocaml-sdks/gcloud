@@ -86,24 +86,25 @@ module S = Auth_scenarios.Make (struct
                 `Cancelled))
 end)
 
-(* A refresh cancelled midway: the caller waiting behind it refreshes in
-   turn, and the cache keeps working. *)
+(* The fibre running a refresh cancelled midway: the refresh completes
+   (the provider released after the cancellation), the cancelled fibre
+   returns then, and the caller waiting behind it gets its token. *)
 let cancellation () =
   print_endline "== Eio: a refresh cancelled midway";
   let calls = ref 0 in
   let started, set_started = Eio.Promise.create () in
-  let never, _ = Eio.Promise.create () in
+  let release, set_release = Eio.Promise.create () in
   let c =
     Gcloud_eio.Auth.credentials
       ~now:(fun () -> 0.)
       ~describe:"test"
       (fun () ->
         incr calls;
+        let token = Printf.sprintf "t%d" !calls in
         if !calls = 1 then (
           Eio.Promise.resolve set_started ();
-          Eio.Promise.await never)
-        else
-          Ok { Gcloud_auth.token = Printf.sprintf "t%d" !calls; expiry = None })
+          Eio.Promise.await release);
+        Ok { Gcloud_auth.token; expiry = None })
   in
   let show = function
     | Ok (t : Gcloud_auth.token) -> t.token
@@ -118,6 +119,9 @@ let cancellation () =
             Eio.Promise.await started;
             Eio.Fiber.fork ~sw (fun () ->
                 second := show (Gcloud_eio.Auth.token c));
+            Eio.Fiber.fork ~sw (fun () ->
+                Eio_unix.sleep 0.05;
+                Eio.Promise.resolve set_release ());
             Eio.Fiber.yield ();
             "cancelled")
       in
@@ -128,9 +132,10 @@ let cancellation () =
         !calls)
 
 (* Calls cancelled while the provider refreshes the token: the one that
-   started the refresh (its refresh is cancelled with it: the next call
-   refreshes again), then one waiting for it (the refresh goes on). A
-   cancelled call sends nothing. *)
+   started the refresh (the refresh completes, and the next call gets its
+   token; the cancelled call returns when it ends), then one waiting for it
+   (it returns at once, the refresh goes on). A cancelled call sends
+   nothing. *)
 let cancelled_calls server =
   print_endline "== Eio: calls cancelled during a refresh";
   let base = "http://" ^ Fake_server.address server in
@@ -180,6 +185,210 @@ let cancelled_calls server =
   case "the refreshing call cancelled" ~cancel_first:true;
   case "the waiting call cancelled" ~cancel_first:false
 
+(* A refresh-token grant cancelled once its request is sent, and answered
+   with a new refresh token (the server revoking the old one): the grant
+   completes, the cancelled call returns when it does, the next call gets
+   the new access token without a request, and the next refresh sends the
+   new refresh token. *)
+let rotated_refresh_token server =
+  print_endline "== Eio: a refresh grant cancelled, its refresh token rotated";
+  let field name body =
+    List.find_map
+      (fun kv ->
+        match String.index_opt kv '=' with
+        | Some i when String.sub kv 0 i = name ->
+            Some (String.sub kv (i + 1) (String.length kv - i - 1))
+        | _ -> None)
+      (String.split_on_char '&' body)
+  in
+  Fake_server.clear server;
+  (* rt0 is good for one grant, which replaces it with rt1. *)
+  let used = Atomic.make false in
+  Fake_server.set_handler server (fun r ->
+      match field "refresh_token" r.body with
+      | Some "rt0" when not (Atomic.exchange used true) ->
+          Unix.sleepf 0.3;
+          Fake_server.json
+            {|{"access_token":"a1","expires_in":3600,"token_type":"Bearer","refresh_token":"rt1"}|}
+      | Some "rt1" ->
+          Fake_server.json
+            {|{"access_token":"a2","expires_in":3600,"token_type":"Bearer"}|}
+      | _ ->
+          Fake_server.json ~status:400
+            {|{"error":"invalid_grant","error_description":"Token has been expired or revoked."}|});
+  let clock = ref 1000. in
+  let now () = !clock in
+  let http =
+    let h = Gcloud_eio.http ~timeout:10. ~now (Option.get !conn) in
+    let token_url = "https://oauth2.googleapis.com/token" in
+    {
+      h with
+      Gcloud_eio.Auth.send =
+        (fun ?timeout ?attempts ?allow_http r ->
+          let url =
+            if r.url = token_url then
+              "http://" ^ Fake_server.address server ^ "/token"
+            else r.url
+          in
+          ignore allow_http;
+          h.send ?timeout ?attempts ~allow_http:true { r with url });
+    }
+  in
+  let user : Gcloud_auth.File.authorized_user =
+    {
+      client_id = "cid";
+      client_secret = "secret";
+      refresh_token = "rt0";
+      quota_project_id = None;
+      universe_domain = None;
+    }
+  in
+  let c =
+    Gcloud_eio.Auth.credentials ~now ~describe:"test"
+      (Gcloud_eio.Auth.authorized_user http user)
+  in
+  let show = function
+    | Ok (t : Gcloud_auth.token) -> t.token
+    | Error e -> Format.asprintf "error: %a" Gcloud_auth.pp_error e
+  in
+  let t0 = Unix.gettimeofday () in
+  let first =
+    Eio.Fiber.first
+      (fun () -> show (Gcloud_eio.Auth.token c))
+      (fun () ->
+        (* Cancelled once the grant has reached the server (at most 5 s). *)
+        let rec sent n =
+          if Fake_server.requests server = [] && n < 500 then (
+            Eio_unix.sleep 0.01;
+            sent (n + 1))
+        in
+        sent 0;
+        "cancelled")
+  in
+  let waited = Unix.gettimeofday () -. t0 in
+  let sent () =
+    String.concat ", "
+      (List.map
+         (fun (r : Fake_server.request) ->
+           Option.value ~default:"-" (field "refresh_token" r.body))
+         (Fake_server.requests server))
+  in
+  Printf.printf "first: %s, returned after the grant's answer: %b\n" first
+    (waited >= 0.25);
+  let next = show (Gcloud_eio.Auth.token c) in
+  Printf.printf "next: %s; refresh tokens sent: %s\n" next (sent ());
+  clock := !clock +. 3600.;
+  let renewed = show (Gcloud_eio.Auth.token c) in
+  Printf.printf "after expiry: %s; refresh tokens sent: %s\n" renewed (sent ())
+
+(* The switch of the client's connection context failed by another of its
+   fibres while work runs on it. A renewal, protected, goes on to its end:
+   its token is saved, and the switch ends after it, with the failure; one
+   whose endpoint does not answer ends with the token request's timeout and
+   attempts. A protected renewal that starts once the switch is cancelled
+   is sent and completes. A request that is not protected stops at once.
+   (httpc's Eio driver keeps its connections and timers for protected
+   work once the switch is cancelled.) *)
+let failed_switch env =
+  print_endline "== Eio: the client's switch failed during the work";
+  let token_json =
+    {|{"access_token":"a1","expires_in":3600,"token_type":"Bearer","refresh_token":"rt1"}|}
+  in
+  let case what ?(before = false) ?(count = true) ?(delay = 0.3) work =
+    let server = Fake_server.start () in
+    Fake_server.set_handler server (fun _ ->
+        Unix.sleepf delay;
+        Fake_server.json token_json);
+    let t = Unix.gettimeofday () in
+    let result = ref "-" in
+    let ended =
+      match
+        Eio.Switch.run (fun sw ->
+            let conn =
+              Gcloud_eio.make ~sw ~net:(Eio.Stdenv.net env)
+                ~clock:(Eio.Stdenv.clock env) ()
+            in
+            let boom () = Eio.Fiber.fork ~sw (fun () -> failwith "boom") in
+            let run () = result := work conn server in
+            if before then
+              Eio.Cancel.protect (fun () ->
+                  boom ();
+                  Eio.Fiber.yield ();
+                  run ())
+            else (
+              Eio.Fiber.fork ~sw run;
+              (* Failed once the request has reached the server (at most
+                 5 s). *)
+              let rec sent n =
+                if Fake_server.requests server = [] && n < 500 then (
+                  Eio_unix.sleep 0.01;
+                  sent (n + 1))
+              in
+              sent 0;
+              boom ()))
+      with
+      | () -> "ended"
+      | exception Failure m -> m
+    in
+    let took = Unix.gettimeofday () -. t in
+    Printf.printf "%s: %s; the switch: %s;%s within %s\n" what !result ended
+      (if count then
+         Printf.sprintf " requests: %d;"
+           (List.length (Fake_server.requests server))
+       else "")
+      (if took < 10. then "10 s" else Printf.sprintf "%.1f s (too long)" took);
+    Fake_server.stop server
+  in
+  let user : Gcloud_auth.File.authorized_user =
+    {
+      client_id = "cid";
+      client_secret = "secret";
+      refresh_token = "rt0";
+      quota_project_id = None;
+      universe_domain = None;
+    }
+  in
+  let renewal ?timeout conn server =
+    let h = Gcloud_eio.http ?timeout ~now:Unix.gettimeofday conn in
+    let http =
+      {
+        h with
+        Gcloud_eio.Auth.send =
+          (fun ?timeout ?attempts ?allow_http:_ r ->
+            h.send ?timeout ?attempts ~allow_http:true
+              { r with url = "http://" ^ Fake_server.address server ^ "/token" });
+      }
+    in
+    let c =
+      Gcloud_eio.Auth.credentials ~now:Unix.gettimeofday ~describe:"test"
+        (Gcloud_eio.Auth.authorized_user http user)
+    in
+    match Gcloud_eio.Auth.token c with
+    | Ok t -> "renewed, " ^ t.token
+    | Error (Unreachable _) -> "unreachable"
+    | Error _ -> "another error"
+  in
+  case "a renewal" (renewal ?timeout:None);
+  (* Its attempts reach a server busy with the first: not counted. *)
+  case "a renewal, its endpoint not answering (timeout 0.2 s)" ~count:false
+    ~delay:1. (renewal ~timeout:0.2);
+  case "a renewal started once the switch is cancelled" ~before:true
+    (renewal ?timeout:None);
+  case "a request, not protected" ~delay:2. (fun conn server ->
+      let client =
+        Gcloud_eio.Client.make
+          ~base_url:("http://" ^ Fake_server.address server)
+          ~timeout:10. ~retry:Openapi_runner.Retry.none Gcloud_runtime.Anonymous
+          conn
+      in
+      match
+        Gcloud_eio.run client
+          (Gcloud_runtime.make ~meth:`GET ~path:"/api"
+             ~response:Gcloud_runtime.Text ())
+      with
+      | _ -> "answered"
+      | exception Eio.Cancel.Cancelled _ -> "cancelled")
+
 let () =
   let server = Fake_server.start () in
   Eio_main.run (fun env ->
@@ -190,5 +399,7 @@ let () =
              ~clock:(Eio.Stdenv.clock env) ());
       S.main server;
       cancellation ();
-      cancelled_calls server);
+      cancelled_calls server;
+      rotated_refresh_token server;
+      failed_switch env);
   Fake_server.stop server

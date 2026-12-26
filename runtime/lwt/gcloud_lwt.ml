@@ -3,14 +3,9 @@ module R = Openapi_lwt.Make (Gcloud_runtime.Api)
 module Io = struct
   include R.Io
 
-  let protected = Lwt.protected
-
   (* One renewal at a time (Gcloud_auth's cache): a caller cancelled
      returns at once, and the renewal goes on, holding the lock. *)
-  type mutex = Openapi_lwt.Lock.t
-
-  let mutex = Openapi_lwt.Lock.create
-  let with_lock = Openapi_lwt.Lock.with_lock
+  module Lock = Openapi_lwt.Lock
 end
 
 module Auth = Gcloud_auth.Make (Io)

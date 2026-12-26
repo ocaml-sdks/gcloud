@@ -717,6 +717,18 @@ openapi-gen `462fc4b` and navette `6ec2264`:
   protected still stop at once. The scope of `Httpc_eio.Make_runner`
   holds the switch's background fibres (`tasks`) instead of the switch;
   gcloud builds no such scope itself.
+- With Eio, a token renewal of `Gcloud_auth.S.credentials` is no longer
+  cancelled with the request that runs it: it completes and its token is
+  saved, so that a refresh token that the server replaced is kept and
+  the new access token serves the next caller, as with Lwt. The
+  cancelled request returns when the renewal ends: with gcloud's
+  providers, each token request makes at most 3 attempts (5 to the
+  metadata server) of 60 s each by default, with at most 60 s between
+  them, the switch of the connection context cancelled or not.
+  `Gcloud_auth.IO` has the runner's lock, `module Lock :
+  Openapi_oauth2.LOCK` (openapi-gen's `Openapi_lwt.Lock`,
+  `Openapi_eio.Lock`, `Openapi_async.Lock`), instead of `protected`,
+  `mutex` and `with_lock`.
 
 ### Service layers
 

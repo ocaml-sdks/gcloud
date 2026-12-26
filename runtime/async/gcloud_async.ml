@@ -4,14 +4,9 @@ module R = Openapi_async.Make (Gcloud_runtime.Api)
 module Io = struct
   include R.Io
 
-  (* Deferreds cannot be cancelled. *)
-  let protected x = x
-
-  (* One renewal at a time (Gcloud_auth's cache). *)
-  type mutex = Openapi_async.Lock.t
-
-  let mutex = Openapi_async.Lock.create
-  let with_lock = Openapi_async.Lock.with_lock
+  (* One renewal at a time (Gcloud_auth's cache); deferreds cannot be
+     cancelled. *)
+  module Lock = Openapi_async.Lock
 end
 
 module Auth = Gcloud_auth.Make (Io)

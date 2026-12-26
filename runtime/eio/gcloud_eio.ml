@@ -7,13 +7,9 @@ let make = R.make
 module Io = struct
   include R.Io
 
-  let protected x = x
-
-  (* One renewal at a time (Gcloud_auth's cache). *)
-  type mutex = Openapi_eio.Lock.t
-
-  let mutex = Openapi_eio.Lock.create
-  let with_lock = Openapi_eio.Lock.with_lock
+  (* One renewal at a time (Gcloud_auth's cache), protected from the
+     cancellation of the fibre that runs it. *)
+  module Lock = Openapi_eio.Lock
 end
 
 module Auth = Gcloud_auth.Make (Io)

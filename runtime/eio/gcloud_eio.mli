@@ -34,9 +34,20 @@ val make :
 (** {1 Credentials} *)
 
 module Io : Gcloud_auth.IO with type 'a t = 'a
-(** One renewal of a token at a time, with [Openapi_eio.Lock]'s mutex: a
-    fibre cancelled while it waits returns at once; one cancelled while it
-    renews cancels the renewal, and the next caller renews. *)
+(** One renewal of a token at a time, with [Openapi_eio.Lock]: a fibre
+    cancelled while it waits for another's renewal returns at once; one
+    cancelled while it runs the renewal returns when the renewal ends
+    ([Eio.Cancel.protect]), its token saved, so that a refresh token that
+    the server replaced is kept and the new access token serves the next
+    caller. The wait is bounded as {!Gcloud_auth.S.val-credentials} says:
+    for gcloud's providers, each token request makes at most 3 attempts
+    (5 to the metadata server) of 60 s each, the timeout of {!http}'s
+    clients unless [~timeout] says otherwise, with at most 60 s between
+    them. An [Eio.Time.with_timeout] around a request does not cut that
+    wait short. If the switch given to {!make} is cancelled while a
+    renewal runs (an exception in another fibre of that switch, for
+    example), the renewal goes on to its end in the same bounds, and the
+    switch ends after it. *)
 
 module Auth : Gcloud_auth.S with type 'a io = 'a
 (** {!Gcloud_auth} over Eio, in direct style. *)

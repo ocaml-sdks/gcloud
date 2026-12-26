@@ -684,7 +684,16 @@ URL source: sts-1, expires at t0+3600
     subject_token_type = urn:ietf:params:oauth:token-type:jwt
 URL source with a key, empty answer: error: invalid credentials: http://FAKE/subject?key=REDACTED: empty subject token
 == Eio: a refresh cancelled midway
-first: cancelled; second: t2; then: t2; refreshes: 2
+first: cancelled; second: t1; then: t1; refreshes: 1
 == Eio: calls cancelled during a refresh
-the refreshing call cancelled: first cancelled; second ok with Bearer t2; refreshes: 2; API requests: 1
+the refreshing call cancelled: first cancelled; second ok with Bearer t1; refreshes: 1; API requests: 1
 the waiting call cancelled: first ok with Bearer t1; second cancelled; refreshes: 1; API requests: 1
+== Eio: a refresh grant cancelled, its refresh token rotated
+first: cancelled, returned after the grant's answer: true
+next: a1; refresh tokens sent: rt0
+after expiry: a2; refresh tokens sent: rt0, rt1
+== Eio: the client's switch failed during the work
+a renewal: renewed, a1; the switch: boom; requests: 1; within 10 s
+a renewal, its endpoint not answering (timeout 0.2 s): unreachable; the switch: boom; within 10 s
+a renewal started once the switch is cancelled: renewed, a1; the switch: boom; requests: 1; within 10 s
+a request, not protected: cancelled; the switch: boom; requests: 1; within 10 s

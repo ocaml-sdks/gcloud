@@ -8,7 +8,8 @@
     their last element. *)
 
 module Io : Gcloud_auth.IO with type 'a t = 'a Async_kernel.Deferred.t
-(** One renewal of a token at a time, with [Openapi_async.Lock]. *)
+(** One renewal of a token at a time, with [Openapi_async.Lock] (Async
+    cannot cancel a request). *)
 
 module Auth : Gcloud_auth.S with type 'a io = 'a Async_kernel.Deferred.t
 

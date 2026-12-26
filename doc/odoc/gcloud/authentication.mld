@@ -22,6 +22,8 @@ let client () =
 
 Without credentials it fails with [Gcloud_runtime.Error (Auth (No_credentials _))]. Tokens are cached, renewed 225 s before they expire with one refresh in flight however many requests wait. The runners ask for the token before each attempt (a retry after a backoff gets a valid one), and a request refused with 401 is sent once more at once with a new token, whatever its method (one renewal for all the requests refused with the same token). Scopes default to [cloud-platform] ([~scopes]).
 
+A renewal is not cancelled with the request that runs it: it completes and its token is saved, so that a refresh token that the server replaced is kept and the new access token serves the next request. A request cancelled while it waits for another's renewal returns at once. One cancelled while it runs the renewal returns at once with Lwt, the renewal going on; with Eio, it returns when the renewal ends: each token request makes at most 3 attempts (5 to the metadata server) of 60 s each (the [http] clients' timeout), with at most 60 s between them (a few seconds unless the server asks for more), and a renewal makes one request, or a few for [external_account] files and impersonation; an [Eio.Time.with_timeout] around the request does not cut that wait short. The same holds when the switch given to [Gcloud_eio.make] is cancelled (another fibre of that switch failing, for example): the renewal goes on to its end, and the switch ends after it. Async cannot cancel a request.
+
 {t
 | Source | File [type] | State |
 |---|---|---|

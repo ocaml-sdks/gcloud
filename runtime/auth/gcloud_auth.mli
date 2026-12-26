@@ -336,24 +336,19 @@ end
 module type IO = sig
   include Openapi_runner.IO
 
-  val protected : 'a t -> 'a t
-  (** A waiter on a shared computation whose cancellation does not cancel
-      the computation ([Lwt.protected]; the identity elsewhere). With
-      Lwt, a caller of {!Gcloud_auth.S.val-token} cancelled while it
-      waits for a renewal, or runs it, returns at once, and the renewal
-      goes on; with Eio, a fibre cancelled while it runs the renewal
-      cancels it, and the next caller renews. [protect], of {!Openapi_runner.IO}, is the runner's
-      finaliser. *)
-
-  type mutex
-
-  val mutex : unit -> mutex
-
-  val with_lock : mutex -> (unit -> 'a t) -> 'a t
-  (** A lock, for one renewal of a token at a time
-      ({!Gcloud_auth.S.val-credentials}, [Openapi_oauth2.Cache]): the
-      runners' are openapi-gen's
-      [Openapi_lwt.Lock], [Openapi_eio.Lock] and [Openapi_async.Lock]. *)
+  module Lock : Openapi_oauth2.LOCK with type 'a io := 'a t
+  (** The lock of the token cache ({!Gcloud_auth.S.val-credentials},
+      [Openapi_oauth2.Cache]), for one renewal of a token at a time: the
+      runners' are openapi-gen's [Openapi_lwt.Lock], [Openapi_eio.Lock]
+      and [Openapi_async.Lock]. With them, a renewal is not cancelled
+      with the request that runs it: it completes, and its token is
+      saved, so that a refresh token that the server replaced is kept and
+      the new access token serves the next caller. A request cancelled
+      while it waits for another's renewal returns at once. One cancelled
+      while it runs the renewal returns at once with Lwt, the renewal going
+      on, holding the lock; with Eio, it returns when the renewal ends
+      ([Eio.Cancel.protect]; see [Gcloud_eio.Io]);
+      Async cannot cancel. *)
 end
 
 module type S = sig
@@ -433,7 +428,18 @@ module type S = sig
       no refresh is tried for [cooldown] (default 15) seconds; likewise
       when a refresh brings a token already within the margin. [project_id] is called until it
       gives a project (default: none). [describe] says where the credentials come from,
-      for messages. *)
+      for messages.
+
+      A refresh is not cancelled with the request that runs it
+      ({!Gcloud_auth.IO.Lock}): with Eio, that request returns once
+      [provider] returns, which gcloud's providers bound: each of their
+      requests makes at most 3 attempts (5 to the metadata server) of the
+      [http] client's timeout each (60 s by default), with delays of at
+      most 60 s between them (a few seconds unless the server asks for
+      more), and a renewal makes one request, or a few (an
+      [external_account]'s subject token, exchange and impersonation; an
+      impersonation's source credentials). A provider of the program's
+      is waited for as long as it runs. *)
 
   val static : ?quota_project:string -> string -> credentials
   (** A fixed access token, never renewed (e.g. from

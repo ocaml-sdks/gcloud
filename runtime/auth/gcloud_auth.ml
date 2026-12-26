@@ -671,13 +671,7 @@ let parse_rfc3339 s =
 
 module type IO = sig
   include Openapi_runner.IO
-
-  val protected : 'a t -> 'a t
-
-  type mutex
-
-  val mutex : unit -> mutex
-  val with_lock : mutex -> (unit -> 'a t) -> 'a t
+  module Lock : Openapi_oauth2.LOCK with type 'a io := 'a t
 end
 
 let url_encode s =
@@ -1064,20 +1058,10 @@ module Make (Io : IO) = struct
     universe_domain : string;
   }
 
-  (* The token cache is openapi-oauth2's, over this I/O, whose renewals
-     fail with gcloud's errors. The lock is the I/O's: a waiter cancelled
-     returns at once (Io.protected), and the renewal goes on; the request
-     that runs it is cancelled as any other (Eio: the renewal with it). *)
-  module Token_cache =
-    Openapi_oauth2.Cache
-      (Io)
-      (struct
-        type t = Io.mutex
-
-        let create = Io.mutex
-        let with_lock m f = Io.protected (Io.with_lock m f)
-        let protect f = f ()
-      end)
+  (* The token cache is openapi-oauth2's, over this I/O and its runner's
+     lock, whose renewals fail with gcloud's errors: a renewal goes on when
+     the request that runs it is cancelled, and its token is saved. *)
+  module Token_cache = Openapi_oauth2.Cache (Io) (Io.Lock)
 
   let credentials ?(margin = refresh_margin) ?(cooldown = 15.) ?quota_project
       ?project_id ?(universe_domain = default_universe_domain) ~now ~describe

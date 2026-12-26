@@ -212,3 +212,6 @@ hello\r\n
   PUT session: x-client [c], x-goog-api-version [v9], authorization false
   POST multipart: x-client [c], x-goog-api-version [v9], authorization true
   GET media: x-client [c], x-goog-api-version [v9], authorization true
+== Eio: media on a context whose switch has ended
+a download: Unsendable: the client is closed, at once
+a resumable upload's chunk: Unsendable: the client is closed, at once

@@ -494,7 +494,9 @@ type error =
   | Other of Openapi_runner.error
       (** Anything else the runner reports: a transport failure or timeout,
           a request that never left this machine
-          ({!Openapi_runner.constructor-Not_sent}),
+          ({!Openapi_runner.constructor-Not_sent}), one that cannot be sent
+          at all ({!Openapi_runner.constructor-Unsendable}: its client
+          closed, for example),
           an undecodable response, an error status whose body is not
           Google's (a rate limit whose body is Google's is [Api]; a page
           cycle is [Page_cycle]; a poll's timeout is [Operation_timeout]),
@@ -586,15 +588,14 @@ val failure_verdict :
     the client's [on_response] gives them to [RUNNER.with_response_body]'s
     callers: its [Retry-After]); a [Rate_limited] error as a rate limit,
     with its delay; a transport error (no response, a transfer broken off, a
-    timeout) as [Retry { safe = false }], as the runners take one (also
-    one that the runner did not retry, since no other attempt could send
-    the request: a closed client, an invalid URL; its error does not say
-    so); a
+    timeout) as [Retry { safe = false }], as the runners take one; a
     request that never left this machine
     ({!Openapi_runner.constructor-Not_sent}: its connection refused, for
     example) as [Retry { safe = true }] ({!Openapi_runner.Retry.not_sent}),
-    since the server cannot have acted on it;
-    anything else (an undecodable 2xx response, a passed deadline,
+    since the server cannot have acted on it; one that cannot be sent
+    ({!Openapi_runner.constructor-Unsendable}: a closed client, an invalid
+    URL) [Fail], as another attempt would fail the same way; anything
+    else (an undecodable 2xx response, a passed deadline,
     [Invalid_argument]) [Fail]. A verdict's delay goes to
     {!Openapi_runner.Retry.delay} as [retry_after]. The runners' calls that
     retry ([Gcloud_lwt.run], [Gcloud_lwt.with_stream] and the like) apply

@@ -37,7 +37,11 @@ which has no httpc driver). Left:
 - `Gcloud_auth.S.http`'s `send` answers a message, not the runner's
   error: the code exchange of openapi-oauth2's flows, one attempt
   through `Gcloud_oauth.Token_runner`, is not sent again when httpc did
-  not send it (`Not_sent`). Giving the error changes `http`'s type.
+  not send it (`Not_sent`); and a request that httpc cannot send
+  (`Unsendable`: a closed client) reaches openapi-oauth2 as a
+  `Transport` error, which its device flow takes for transient: it polls
+  on, at half the pace, until the code expires. Giving the error changes
+  `http`'s type.
 
 The device flow for Google: a client of type "TVs and Limited Input
 devices" (another file than the Desktop app's), Google's device
@@ -126,14 +130,6 @@ No release is planned yet.
 
 ## Known problems
 
-- `Gcloud_runtime.failure_verdict` takes every `Transport` error for one
-  that may be retried, including those the runners do not retry because
-  no other attempt could send the request (a closed client, an invalid
-  URL): `Gcloud_media`'s downloads and the chunks of its resumable
-  uploads, which retry by themselves, retry them too (a download on a
-  context whose switch has ended fails after the policy's backoff, about
-  1 s by default, rather than at once). The runner's error does not tell
-  them apart.
 - `Gcloud_runtime.String_map.t` does not resolve in the pages of the
   `gcloud-api-*` packages (their odoc build does not see
   openapi-runtime).

@@ -32,8 +32,8 @@ val make :
     program's keeps its own [cleartext], which applies on top.
 
     The client closes with [sw]: a request made once [sw] has ended fails
-    at once with a transport error ([Transport], the client is closed),
-    without a retry, and so does one made in a release function of [sw]
+    at once with [Other (Unsendable _)] (cannot be sent: the client is
+    closed), without a retry, and so does one made in a release function of [sw]
     that would need a new connection; one that can use a connection still
     open goes on. *)
 

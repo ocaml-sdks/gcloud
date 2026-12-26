@@ -798,6 +798,13 @@ openapi-gen `1c7efe7` (navette stays at `ecd7af0`):
   gcloud's credentials give it as `Unreachable`, its message ending
   "(the request cannot be sent)", and `Gcloud_storage.status` as no
   status.
+- `Gcloud_runtime.failure_verdict` gives `Fail` for `Unsendable`: the
+  loops that retry by themselves stop at once. `Gcloud_media`'s
+  downloads and resumable uploads' chunks on a client that is closed
+  fail at once, whatever the retry policy (they waited for its backoff);
+  Vertex AI's generations are not sent again. The guides (Generated
+  APIs) and the interfaces (`Gcloud_runtime.error`, `failure_verdict`,
+  `Gcloud_eio.make`) name the error.
 
 ### Service layers
 

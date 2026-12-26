@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `43b41c0`, navette `9abaee9`
+`gcloud-services-async`. On openapi-gen `462fc4b`, navette `6ec2264`
 (navette-kit, navette-httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -706,6 +706,17 @@ function keeps itself:
   `Gcloud_eio.make` is cancelled during the transaction (httpc's Eio
   driver stops its connections and timers with it), and to make the
   client on a switch that outlives the work.
+
+### Since openapi-gen `43b41c0`
+
+openapi-gen `462fc4b` and navette `6ec2264`:
+
+- httpc's Eio driver keeps a request made under `Eio.Cancel.protect`
+  going once the switch of its client is cancelled: the request goes on
+  to its end or its timeouts, and the switch ends after it. Requests not
+  protected still stop at once. The scope of `Httpc_eio.Make_runner`
+  holds the switch's background fibres (`tasks`) instead of the switch;
+  gcloud builds no such scope itself.
 
 ### Service layers
 

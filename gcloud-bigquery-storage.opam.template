@@ -1,4 +1,4 @@
 pin-depends: [
   ["avro-simple.dev" "git+https://github.com/ocaml-sdks/avro-simple.git#4190c9afd98e1f4f0a5be58e6ba0b946bc815717"]
-  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#9abaee93ccb51c32dcb5ce2265c29eedcfd76fa7"]
+  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#6ec2264d70f0e88a572f5294d23101cb46d184d8"]
 ]

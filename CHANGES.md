@@ -819,7 +819,8 @@ openapi-gen `1c7efe7` (navette stays at `ecd7af0`):
   `~verdict`, to give the runner's `Client.with_` (`None` for an
   idempotent request). A URL that is not an absolute http(s) one gives
   `Unsendable`. The credentials' errors are unchanged (`Unreachable`,
-  the same messages).
+  the same messages), but for such a URL, whose message now ends "(the
+  request cannot be sent)".
 - A program that builds its own `http` record: its `send` takes
   `?idempotent` (a wrapper passes it on: `fun ?timeout ?attempts
   ?idempotent ?allow_http r -> h.send ?timeout ?attempts ?idempotent

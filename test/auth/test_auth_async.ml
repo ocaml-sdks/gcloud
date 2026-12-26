@@ -7,7 +7,7 @@ module S = Auth_scenarios.Make (struct
   module Auth = Gcloud_async.Auth
   module Oauth = Gcloud_async.Oauth
 
-  let http ~now = Gcloud_async.http ~timeout:10. ~now ()
+  let http ?log ~now () = Gcloud_async.http ?log ~timeout:10. ~now ()
 
   let call c ~base =
     let client =

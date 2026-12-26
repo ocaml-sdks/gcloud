@@ -806,6 +806,38 @@ openapi-gen `1c7efe7` (navette stays at `ecd7af0`):
   APIs) and the interfaces (`Gcloud_runtime.error`, `failure_verdict`,
   `Gcloud_eio.make`) name the error.
 
+### The token requests' client
+
+- `Gcloud_auth.S.http`'s `send` returns the runner's error,
+  `(Gcloud_runtime.raw, Openapi_runner.error) result`, instead of a
+  message: `Ok` for any response, whatever its status, as before;
+  `Error` with `Transport`, `Not_sent`, `Unsendable`, `Runtime` or
+  `Deadline` when none came. It takes `?idempotent` (default `true`):
+  with `~idempotent:false`, the request is sent again only after
+  `Not_sent`, within its attempts, never after a response (a 429
+  included) or a transport error. `make_http`'s `run` gets
+  `~verdict`, to give the runner's `Client.with_` (`None` for an
+  idempotent request). A URL that is not an absolute http(s) one gives
+  `Unsendable`. The credentials' errors are unchanged (`Unreachable`,
+  the same messages).
+- A program that builds its own `http` record: its `send` takes
+  `?idempotent` (a wrapper passes it on: `fun ?timeout ?attempts
+  ?idempotent ?allow_http r -> h.send ?timeout ?attempts ?idempotent
+  ?allow_http r`), and answers `Error e` with the runner's error rather
+  than `Error message` (`Openapi_runner.pp_error` prints it); its
+  `make_http`'s `run` takes `~verdict` (`R.Client.with_ ?verdict`). Code
+  that reads `send`'s result matches `Error e` instead of `Error m`.
+- `Gcloud_oauth.Token_runner` (the runners' `Oauth`) gives openapi-oauth2
+  the client's error instead of a `Transport` error. A request that
+  cannot be sent (`Unsendable`, such as on a closed `Gcloud_eio`
+  context) ends the device flow's polling at once; it polled on, twice
+  as slowly, until the code expired. The requests that may not be sent
+  twice (the code exchange, `refresh` without `~retry:true`, the device
+  flow's) are sent again when httpc did not send them (`Not_sent`: a
+  refused connection, a connect timeout), within the client's attempts
+  (3 by default, `with_ ~retry`'s policy); they had one attempt. They
+  are still never sent again after a response or a transport error.
+
 ### Service layers
 
 - `gcloud-services` (functors over a runner) and their instances

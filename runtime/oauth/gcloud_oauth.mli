@@ -200,16 +200,21 @@ val error : Openapi_oauth2.error -> Gcloud_auth.error
     The runner of [Openapi_oauth2.Make] whose client is a runner's
     {!Gcloud_auth.S.type-http} ([Gcloud_lwt.http ()]...): its requests go
     through that client, without credentials, with its log, timeouts and
-    retries. A request is sent once, unless its operation is idempotent
-    (the code exchange is not: a code works once; [refresh ~retry:true]
-    is). The runners' [Oauth] ([Gcloud_lwt.Oauth], [Gcloud_eio.Oauth],
-    [Gcloud_async.Oauth]) are [Openapi_oauth2.Make] applied to this
-    functor's result.
+    retries. A request whose operation is not idempotent (the code
+    exchange, the device flow's requests, [refresh] without [~retry:true]:
+    a code works once) is sent again only when it was not sent
+    ({!Openapi_runner.constructor-Not_sent}), never after a response or a
+    transport error; an idempotent one is retried as {!Gcloud_auth.S.type-http}'s
+    [send] does. When no response comes, the operation fails with the
+    client's error: a client that cannot send
+    ({!Openapi_runner.constructor-Unsendable}, such as a closed one) ends
+    the device flow's polling at once. The runners' [Oauth]
+    ([Gcloud_lwt.Oauth], [Gcloud_eio.Oauth], [Gcloud_async.Oauth]) are
+    [Openapi_oauth2.Make] applied to this functor's result.
 
     Its [with_] gives the client with another timeout per attempt, other
     headers (replacing those of the same names), or the attempts of a
-    retry policy ([max_retries + 1], for the requests that may be sent
-    again). It raises [Invalid_argument] with [base_url] or
+    retry policy ([max_retries + 1]). It raises [Invalid_argument] with [base_url] or
     [follow_redirects]: a token request goes to its operation's URL, and
     follows redirects as the client does. *)
 module Token_runner

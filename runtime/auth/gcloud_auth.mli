@@ -360,13 +360,23 @@ module type S = sig
     send :
       ?timeout:float ->
       ?attempts:int ->
+      ?idempotent:bool ->
       ?allow_http:bool ->
       Openapi_runner.http_request ->
-      (Gcloud_runtime.raw, string) result io;
+      (Gcloud_runtime.raw, Openapi_runner.error) result io;
         (** Perform a request (default: the runner's timeout, 3 attempts on
-            408, 429 and 5xx, as an idempotent request whatever its
-            method), returning any response, or [Error] when there
-            is none. Header names are in lowercase in 2xx responses; error
+            408, 429, 5xx and transport errors, as an idempotent request
+            whatever its method), returning any response, whatever its
+            status, or the runner's error when there is none: a
+            {!Openapi_runner.constructor-Transport},
+            {!Openapi_runner.constructor-Not_sent},
+            {!Openapi_runner.constructor-Unsendable},
+            {!Openapi_runner.constructor-Runtime} or
+            {!Openapi_runner.constructor-Deadline} error, never one of a
+            response. With [~idempotent:false], the request is sent again
+            only after {!Openapi_runner.constructor-Not_sent}, within
+            [attempts]: never after a response or a transport error.
+            Header names are in lowercase in 2xx responses; error
             responses have none. Through {!make_http}, the runners' [http],
             every request is sent as a secret operation
             ({!Openapi_runtime.op.secret}), whatever its [secret] field:
@@ -377,7 +387,8 @@ module type S = sig
             metadata server's requests ({!Metadata}) and those for a
             subject token at an external account's [credential_source.url]
             (which {!Gcloud_auth.check_urls} checks) have it; token
-            endpoints do not. *)
+            endpoints do not. A URL that is not an absolute http(s) one
+            gives {!Openapi_runner.constructor-Unsendable}. *)
     now : unit -> float;  (** Seconds since the epoch. *)
   }
   (** How providers reach token endpoints: the runners build one
@@ -388,13 +399,21 @@ module type S = sig
     run:
       (timeout:float option ->
       retry:Openapi_runner.Retry.t ->
+      verdict:
+        (Openapi_runner.error ->
+        Openapi_runner.Retry.verdict ->
+        Openapi_runner.Retry.verdict)
+        option ->
       allow_http:bool ->
       Gcloud_runtime.raw Gcloud_runtime.op ->
       (Gcloud_runtime.raw, Openapi_runner.error) result io) ->
     http
   (** An {!type-http} from a runner's [run] of a raw operation, marked
       secret ({!Openapi_runtime.op.secret}) for every request; [run] gets
-      the request's [allow_http]. *)
+      the request's [allow_http], and a [verdict] to apply on top of the
+      API's ([Client.with_]'s [verdict]): for a request that is not
+      idempotent, one that fails every error but
+      {!Openapi_runner.constructor-Not_sent}. *)
 
   (** {2 Credentials} *)
 

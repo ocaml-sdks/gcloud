@@ -5,7 +5,7 @@ module S = Auth_scenarios.Make (struct
   module Auth = Gcloud_lwt.Auth
   module Oauth = Gcloud_lwt.Oauth
 
-  let http ~now = Gcloud_lwt.http ~timeout:10. ~now ()
+  let http ?log ~now () = Gcloud_lwt.http ?log ~timeout:10. ~now ()
 
   let call c ~base =
     let client =

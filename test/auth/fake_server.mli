@@ -18,8 +18,18 @@ type response = {
 
 type t
 
-val start : unit -> t
+val start : ?listen:bool -> unit -> t
+(** With [~listen:false], the port is bound but refuses connections until
+    {!listen}. *)
+
+val listen : t -> unit
+(** Accept connections from now on (nothing if it does already). *)
+
 val stop : t -> unit
+
+exception Drop
+(** Raised by a handler: the connection is closed without an answer, once
+    the request has been read. *)
 
 val address : t -> string
 (** [127.0.0.1:PORT]. *)

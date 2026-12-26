@@ -32,16 +32,7 @@ gcloud's runners are over openapi-lwt, openapi-eio and openapi-async;
 openapi-eio is openapi-navette's runner over httpc's Eio driver, and
 httpc is the default backend of openapi-lwt and openapi-async, which
 gcloud's tests, checks and examples use (`fetch` under js_of_ocaml,
-which has no httpc driver). Left:
-
-- `Gcloud_auth.S.http`'s `send` answers a message, not the runner's
-  error: the code exchange of openapi-oauth2's flows, one attempt
-  through `Gcloud_oauth.Token_runner`, is not sent again when httpc did
-  not send it (`Not_sent`); and a request that httpc cannot send
-  (`Unsendable`: a closed client) reaches openapi-oauth2 as a
-  `Transport` error, which its device flow takes for transient: it polls
-  on, at half the pace, until the code expires. Giving the error changes
-  `http`'s type.
+which has no httpc driver).
 
 The device flow for Google: a client of type "TVs and Limited Input
 devices" (another file than the Desktop app's), Google's device

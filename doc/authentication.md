@@ -243,9 +243,11 @@ let login ~client_file ~credentials_file ~user =
 `Gcloud_oauth.oauth_client` is the client for `openapi-oauth2`, with
 Google's endpoints; `Gcloud_oauth.params` adds what Google's
 authorization URL needs (`access_type=offline`, for a refresh token,
-and the `login_hint`); `Gcloud_lwt.Oauth.exchange` exchanges the code,
-once (a code works once: the request is not retried), through
-`Gcloud_lwt.http`'s client, with its log and timeouts; and
+and the `login_hint`); `Gcloud_lwt.Oauth.exchange` exchanges the code
+through `Gcloud_lwt.http`'s client, with its log and timeouts (a code
+works once: the request is sent again only when it was not sent at
+all, such as a refused connection, never after a response or a
+transport error); and
 `Gcloud_oauth.grant` makes the token user credentials, the refresh token
 required. `Gcloud_lwt.Oauth` is `Openapi_oauth2.Make` over
 `Gcloud_lwt.http`'s client (an `Openapi_oauth2.S`), as a GitHub program

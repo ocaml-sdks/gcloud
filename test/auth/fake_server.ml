@@ -104,27 +104,50 @@ let read_request fd =
         in
         Some { meth; target; headers; body }
 
+exception Drop
+
 let serve t fd =
   match read_request fd with
   | None -> ()
-  | Some r ->
+  | Some r -> (
       let rec push () =
         let l = Atomic.get t.log in
         if not (Atomic.compare_and_set t.log l (r :: l)) then push ()
       in
       push ();
-      let resp =
-        try (Atomic.get t.handler) r
-        with e -> { status = 500; headers = []; body = Printexc.to_string e }
-      in
-      let b = Buffer.create 256 in
-      Printf.bprintf b "HTTP/1.1 %d %s\r\n" resp.status (reason resp.status);
-      List.iter (fun (k, v) -> Printf.bprintf b "%s: %s\r\n" k v) resp.headers;
-      Printf.bprintf b "Content-Length: %d\r\nConnection: close\r\n\r\n%s"
-        (String.length resp.body) resp.body;
-      send fd (Buffer.contents b)
+      match
+        try Some ((Atomic.get t.handler) r) with
+        | Drop -> None
+        | e -> Some { status = 500; headers = []; body = Printexc.to_string e }
+      with
+      | None -> ()
+      | Some resp ->
+          let b = Buffer.create 256 in
+          Printf.bprintf b "HTTP/1.1 %d %s\r\n" resp.status (reason resp.status);
+          List.iter
+            (fun (k, v) -> Printf.bprintf b "%s: %s\r\n" k v)
+            resp.headers;
+          Printf.bprintf b "Content-Length: %d\r\nConnection: close\r\n\r\n%s"
+            (String.length resp.body) resp.body;
+          send fd (Buffer.contents b))
 
-let start () =
+let loop t () =
+  while not (Atomic.get t.stopping) do
+    match Unix.accept t.socket with
+    | fd, _ -> (
+        (* A silent client must not hang the tests. *)
+        Unix.setsockopt_float fd Unix.SO_RCVTIMEO 10.;
+        (try serve t fd with Unix.Unix_error _ -> ());
+        try Unix.close fd with Unix.Unix_error _ -> ())
+    | exception Unix.Unix_error _ -> ()
+  done
+
+let listen_ t =
+  if t.thread = None then (
+    Unix.listen t.socket 128;
+    t.thread <- Some (Thread.create (loop t) ()))
+
+let start ?(listen = true) () =
   (* A client may close its connection before the answer is written (a
      cancelled download: httpc drops the connection at once): EPIPE, not a
      SIGPIPE ending the test. *)
@@ -132,7 +155,6 @@ let start () =
   let socket = Unix.socket Unix.PF_INET Unix.SOCK_STREAM 0 in
   Unix.setsockopt socket Unix.SO_REUSEADDR true;
   Unix.bind socket (Unix.ADDR_INET (Unix.inet_addr_loopback, 0));
-  Unix.listen socket 128;
   let port =
     match Unix.getsockname socket with Unix.ADDR_INET (_, p) -> p | _ -> 0
   in
@@ -146,20 +168,10 @@ let start () =
       thread = None;
     }
   in
-  let loop () =
-    while not (Atomic.get t.stopping) do
-      match Unix.accept socket with
-      | fd, _ -> (
-          (* A silent client must not hang the tests. *)
-          Unix.setsockopt_float fd Unix.SO_RCVTIMEO 10.;
-          (try serve t fd with Unix.Unix_error _ -> ());
-          try Unix.close fd with Unix.Unix_error _ -> ())
-      | exception Unix.Unix_error _ -> ()
-    done
-  in
-  t.thread <- Some (Thread.create loop ());
+  if listen then listen_ t;
   t
 
+let listen = listen_
 let address t = Printf.sprintf "127.0.0.1:%d" t.port
 let set_handler t h = Atomic.set t.handler h
 let requests t = List.rev (Atomic.get t.log)

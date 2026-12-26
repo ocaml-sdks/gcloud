@@ -10,7 +10,11 @@ module type RUNNER = sig
   module Io : Gcloud_auth.IO
   module Auth : Gcloud_auth.S with type 'a io = 'a Io.t
 
-  val http : now:(unit -> float) -> Auth.http
+  val http :
+    ?log:(Openapi_runner.Log.event -> unit) ->
+    now:(unit -> float) ->
+    unit ->
+    Auth.http
 
   val call :
     Auth.credentials ->
@@ -206,12 +210,13 @@ module Make (R : RUNNER) = struct
       url google_hosts
 
   let http () =
-    let h = R.http ~now in
+    let h = R.http ~now () in
     {
       h with
       Auth.send =
-        (fun ?timeout ?attempts ?allow_http r ->
-          h.send ?timeout ?attempts ?allow_http { r with url = rewrite r.url });
+        (fun ?timeout ?attempts ?idempotent ?allow_http r ->
+          h.send ?timeout ?attempts ?idempotent ?allow_http
+            { r with url = rewrite r.url });
     }
 
   let print_request (r : F.request) =
@@ -369,8 +374,8 @@ module Make (R : RUNNER) = struct
         {
           h with
           Auth.send =
-            (fun ?timeout ?attempts:_ ?allow_http r ->
-              h.send ?timeout ~attempts:1 ?allow_http r);
+            (fun ?timeout ?attempts:_ ?idempotent ?allow_http r ->
+              h.send ?timeout ~attempts:1 ?idempotent ?allow_http r);
         }
       in
       get "503" (creds (Auth.authorized_user h user))
@@ -1389,6 +1394,153 @@ module Make (R : RUNNER) = struct
       }
 
   let flow_error e = scrub (Format.asprintf "%a" Openapi_oauth2.pp_error e)
+
+  (* Token requests that get no response, against a server of their own:
+     one bound but refusing connections until the first retry ([refused
+     once]; httpc did not send the request: Not_sent), or never listening,
+     or answering 503 or 429, or closing the connection once it has read
+     the request (a transport error). The code exchange and
+     openapi-oauth2's refresh, which may not be sent twice, are sent again
+     only when they were not sent, within the client's attempts (3); the
+     refresh grant of user credentials, which may, after a 503 too. *)
+  let unsent () =
+    print_endline "== token requests without a response";
+    clock := t0;
+    let case what ?(listen = true) ?(on_retry = true) ~answer request =
+      let s = F.start ~listen () in
+      let addr = F.address s in
+      F.set_handler s (fun _ ->
+          match answer with
+          | `Token ->
+              token_json ~extra:{|,"refresh_token":"1//unsent"|} "unsent"
+          | `Status 503 ->
+              F.json ~status:503
+                {|{"error":{"code":503,"message":"The service is unavailable.","status":"UNAVAILABLE"}}|}
+          | `Status n -> oauth_error ~status:n "slow_down" "Too many requests."
+          | `Drop -> raise F.Drop);
+      let events = ref [] in
+      let kind : Openapi_runner.error -> string = function
+        | Not_sent _ -> "Not_sent"
+        | Transport _ -> "Transport"
+        | Unsendable _ -> "Unsendable"
+        | Status { status; _ }
+        | Api { status; _ }
+        | Unexpected { status; _ }
+        | Rate_limited { error = Status { status; _ } | Api { status; _ }; _ }
+          ->
+            Printf.sprintf "HTTP %d" status
+        | _ -> "another error"
+      in
+      let log : Openapi_runner.Log.event -> unit = function
+        | Retry { attempt; error; _ } ->
+            events :=
+              Printf.sprintf "attempt %d: %s, retried" attempt (kind error)
+              :: !events;
+            if on_retry then F.listen s
+        | Failure { attempt; error; _ } ->
+            events :=
+              Printf.sprintf "attempt %d: %s" attempt (kind error) :: !events
+        | _ -> ()
+      in
+      let h =
+        let h = R.http ~log ~now () in
+        let prefix = "https://oauth2.googleapis.com" in
+        {
+          h with
+          Auth.send =
+            (fun ?timeout ?attempts ?idempotent ?allow_http r ->
+              let url =
+                if String.starts_with ~prefix r.url then
+                  "http://" ^ addr ^ "/oauth2"
+                  ^ String.sub r.url (String.length prefix)
+                      (String.length r.url - String.length prefix)
+                else r.url
+              in
+              h.send ?timeout ?attempts ?idempotent ?allow_http { r with url });
+        }
+      in
+      let* r = request h in
+      Printf.printf "%s: %s\n  %s; requests received: %d\n" what
+        (match r with
+        | Ok t -> t
+        | Error (Gcloud_auth.Unreachable { url; message })
+          when String.ends_with ~suffix:"(the request was not sent)" message ->
+            (* httpc's message names the backend's exception. *)
+            url ^ ": unreachable (the request was not sent)"
+        | Error e ->
+            replace_all ~sub:addr ~by:"FAKE"
+              (Format.asprintf "%a" Gcloud_auth.pp_error e))
+        (match List.rev !events with
+        | [] -> "no failed attempt"
+        | l -> String.concat "; " l)
+        (List.length (F.requests s));
+      F.stop s;
+      return ()
+    in
+    let exchange h =
+      let s = consent_session () in
+      let* r = R.Oauth.exchange h s (redirect_code s "4/0Agood") in
+      return
+        (match r with
+        | Ok (t : Openapi_oauth2.token) -> Ok ("a token, " ^ t.access_token)
+        | Error e -> Error (Gcloud_oauth.error e))
+    in
+    let refresh h =
+      let t : Openapi_oauth2.token =
+        {
+          access_token = "old";
+          token_type = "Bearer";
+          expires_at = None;
+          refresh_token = Some "1//consent";
+          refresh_token_expires_at = None;
+          scope = None;
+          id_token = None;
+        }
+      in
+      let* r = R.Oauth.refresh h (Gcloud_oauth.oauth_client consent_client) t in
+      return
+        (match r with
+        | Ok (t : Openapi_oauth2.token) -> Ok ("a token, " ^ t.access_token)
+        | Error e -> Error (Gcloud_oauth.error e))
+    in
+    let user_refresh h =
+      let user : Gcloud_auth.File.authorized_user =
+        {
+          client_id = "cid";
+          client_secret = "secret";
+          refresh_token = "1//rt";
+          quota_project_id = None;
+          universe_domain = None;
+        }
+      in
+      let* r = Auth.authorized_user h user () in
+      return
+        (Result.map (fun (t : Gcloud_auth.token) -> "a token, " ^ t.token) r)
+    in
+    let* () =
+      case "the code exchange, refused once" ~listen:false ~answer:`Token
+        exchange
+    in
+    let* () =
+      case "the code exchange, refused" ~listen:false ~on_retry:false
+        ~answer:`Token exchange
+    in
+    let* () = case "the code exchange, a 503" ~answer:(`Status 503) exchange in
+    let* () = case "the code exchange, a 429" ~answer:(`Status 429) exchange in
+    let* () =
+      case "the code exchange, the connection closed" ~answer:`Drop exchange
+    in
+    let* () =
+      case "Oauth.refresh, refused once" ~listen:false ~answer:`Token refresh
+    in
+    let* () =
+      case "Oauth.refresh, the connection closed" ~answer:`Drop refresh
+    in
+    let* () =
+      case "user credentials' refresh, refused once" ~listen:false
+        ~answer:`Token user_refresh
+    in
+    case "user credentials' refresh, a 503" ~answer:(`Status 503) user_refresh
 
   (* Signing out: Oauth.revoke at Gcloud_oauth.oauth_client's revocation
      endpoint (Google's, rewritten to the fake's): the refresh token if
@@ -2644,8 +2796,8 @@ module Make (R : RUNNER) = struct
       {
         h with
         Auth.send =
-          (fun ?timeout ?attempts:_ ?allow_http r ->
-            h.send ?timeout ~attempts:1 ?allow_http r);
+          (fun ?timeout ?attempts:_ ?idempotent ?allow_http r ->
+            h.send ?timeout ~attempts:1 ?idempotent ?allow_http r);
       }
     in
     let next = counter () and down = ref true in
@@ -2838,6 +2990,7 @@ module Make (R : RUNNER) = struct
         plain_http;
         impersonation;
         consent;
+        unsent;
         revoke;
         loopback;
         delegation;

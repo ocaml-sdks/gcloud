@@ -354,27 +354,27 @@ struct
         | exception Invalid_argument m ->
             Io.return (Error (Openapi_runner.Runtime m))
         | r ->
-            (* The runner's User-Agent, not the one to_http computes; sent
-               once unless the operation may be sent again. *)
+            (* The runner's User-Agent, not the one to_http computes. An
+               operation that may not be sent again is sent again only
+               when it was not sent. The runner's error, when no response
+               came, is the operation's. *)
             let r =
               {
                 r with
                 headers = List.filter (fun h -> not (is_user_agent h)) r.headers;
               }
             in
-            let attempts =
-              match op.idempotent with Some true -> None | _ -> Some 1
-            in
+            let idempotent = op.idempotent = Some true in
             Io.map
               (function
-                | Error m -> Error (Openapi_runner.Transport m)
+                | Error e -> Error e
                 | Ok (raw : Gcloud_runtime.raw) ->
                     Openapi_runner.of_http ~headers:raw.headers op
                       ~status:raw.status raw.body)
-              (http.send ?attempts r))
+              (http.send ~idempotent r))
 
-  (* The client's [send] with these settings: a request that may be sent
-     again gets the policy's attempts, one that may not keeps its one. *)
+  (* The client's [send] with these settings: the policy's attempts for
+     every request, sent again or not as [send] says. *)
   let with_ ?timeout ?retry ?headers ?follow_redirects ?base_url
       (http : Auth.http) =
     let unsupported what =
@@ -396,7 +396,7 @@ struct
     match (timeout, retry, headers) with
     | None, None, None -> http
     | _ ->
-        let send ?timeout:t ?attempts ?allow_http
+        let send ?timeout:t ?attempts ?idempotent ?allow_http
             (r : Openapi_runner.http_request) =
           let r =
             match headers with
@@ -409,7 +409,7 @@ struct
             | _ -> attempts
           in
           let timeout = match t with Some _ -> t | None -> timeout in
-          http.send ?timeout ?attempts ?allow_http r
+          http.send ?timeout ?attempts ?idempotent ?allow_http r
         in
         { http with send }
 end

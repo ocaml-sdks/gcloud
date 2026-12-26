@@ -155,7 +155,8 @@ module Make (R : RUNNER) = struct
                 (str "scope" j)
           | Error _ -> None)
       | Ok r -> Some (Printf.sprintf "tokeninfo: HTTP %d" r.status)
-      | Error m -> Some ("tokeninfo: " ^ m))
+      | Error e ->
+          Some (Format.asprintf "tokeninfo: %a" Openapi_runner.pp_error e))
 
   let print_scopes h = function
     | Ok t ->

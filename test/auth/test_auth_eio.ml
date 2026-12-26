@@ -7,7 +7,8 @@ module S = Auth_scenarios.Make (struct
   module Auth = Gcloud_eio.Auth
   module Oauth = Gcloud_eio.Oauth
 
-  let http ~now = Gcloud_eio.http ~timeout:10. ~now (Option.get !conn)
+  let http ?log ~now () =
+    Gcloud_eio.http ?log ~timeout:10. ~now (Option.get !conn)
 
   let call c ~base =
     let client =
@@ -224,14 +225,14 @@ let rotated_refresh_token server =
     {
       h with
       Gcloud_eio.Auth.send =
-        (fun ?timeout ?attempts ?allow_http r ->
+        (fun ?timeout ?attempts ?idempotent ?allow_http r ->
           let url =
             if r.url = token_url then
               "http://" ^ Fake_server.address server ^ "/token"
             else r.url
           in
           ignore allow_http;
-          h.send ?timeout ?attempts ~allow_http:true { r with url });
+          h.send ?timeout ?attempts ?idempotent ~allow_http:true { r with url });
     }
   in
   let user : Gcloud_auth.File.authorized_user =
@@ -354,8 +355,8 @@ let failed_switch env =
       {
         h with
         Gcloud_eio.Auth.send =
-          (fun ?timeout ?attempts ?allow_http:_ r ->
-            h.send ?timeout ?attempts ~allow_http:true
+          (fun ?timeout ?attempts ?idempotent ?allow_http:_ r ->
+            h.send ?timeout ?attempts ?idempotent ~allow_http:true
               { r with url = "http://" ^ Fake_server.address server ^ "/token" });
       }
     in
@@ -389,6 +390,73 @@ let failed_switch env =
       | _ -> "answered"
       | exception Eio.Cancel.Cancelled _ -> "cancelled")
 
+(* The device flow's polling through a client whose switch has ended: its
+   token request cannot be sent (Unsendable), and the polling ends at
+   once, after its first wait, rather than polling on at a slower pace
+   until the code expires. The clock is the test's, moved by [sleep]. *)
+let device_closed env server =
+  print_endline "== Eio: the device flow polling through a closed client";
+  Fake_server.clear server;
+  Fake_server.set_handler server (fun _ ->
+      Fake_server.json
+        {|{"device_code":"dc","user_code":"ABCD-EFGH","verification_uri":"https://www.google.com/device","expires_in":1800,"interval":5}|});
+  let t = ref 1_800_000_000. in
+  let now () = !t in
+  let base = "http://" ^ Fake_server.address server in
+  let client =
+    Openapi_oauth2.client ~device_authorization_endpoint:(base ^ "/device")
+      ~now:(fun () -> Option.get (Ptime.of_float_s !t))
+      ~token_endpoint:(base ^ "/token") "cid"
+  in
+  match
+    Gcloud_eio.Oauth.device (Gcloud_eio.http ~now (Option.get !conn)) client
+  with
+  | Error _ -> print_endline "device authorization: an error"
+  | Ok d ->
+      let attempts = ref 0 in
+      let log : Openapi_runner.Log.event -> unit = function
+        | Retry _ | Failure _ -> incr attempts
+        | _ -> ()
+      in
+      let h =
+        Eio.Switch.run (fun sw ->
+            Gcloud_eio.http ~log ~now
+              (Gcloud_eio.make ~sw ~net:(Eio.Stdenv.net env)
+                 ~clock:(Eio.Stdenv.clock env) ()))
+      in
+      let polls = ref 0 in
+      let h =
+        {
+          h with
+          Gcloud_eio.Auth.send =
+            (fun ?timeout ?attempts ?idempotent ?allow_http r ->
+              incr polls;
+              h.send ?timeout ?attempts ?idempotent ?allow_http r);
+        }
+      in
+      let waits = ref [] in
+      let sleep d =
+        waits := d :: !waits;
+        t := !t +. d
+      in
+      Fake_server.clear server;
+      let r =
+        match Gcloud_eio.Oauth.poll ~sleep h client d with
+        | Ok _ -> "a token"
+        | Error (Failed { error = Unsendable m; _ }) -> "Unsendable: " ^ m
+        | Error (Failed { error; _ }) ->
+            Format.asprintf "another failure: %a" Openapi_runner.pp_error error
+        | Error (Refused { error; _ }) -> "refused: " ^ error
+        | Error _ -> "another error"
+      in
+      Printf.printf
+        "%s\n\
+        \  token requests: %d, failed attempts: %d, waits: %s, requests \
+         received: %d\n"
+        r !polls !attempts
+        (String.concat ", " (List.rev_map (Printf.sprintf "%.0f s") !waits))
+        (List.length (Fake_server.requests server))
+
 let () =
   let server = Fake_server.start () in
   Eio_main.run (fun env ->
@@ -401,5 +469,6 @@ let () =
       cancellation ();
       cancelled_calls server;
       rotated_refresh_token server;
+      device_closed env server;
       failed_switch env);
   Fake_server.stop server

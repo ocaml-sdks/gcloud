@@ -388,6 +388,25 @@ another-issuer: no identity
   login_hint 1001: invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
 x.y.z:
   login_hint user@example.com: invalid credentials: consent: no usable ID token in the grant to check the account (ask for the scopes openid and email)
+== token requests without a response
+the code exchange, refused once: a token, unsent
+  attempt 1: Not_sent, retried; requests received: 1
+the code exchange, refused: https://oauth2.googleapis.com/token: unreachable (the request was not sent)
+  attempt 1: Not_sent, retried; attempt 2: Not_sent, retried; attempt 3: Not_sent; requests received: 0
+the code exchange, a 503: https://oauth2.googleapis.com/token: HTTP 503 UNAVAILABLE: The service is unavailable.
+  attempt 1: HTTP 503; requests received: 1
+the code exchange, a 429: https://oauth2.googleapis.com/token: HTTP 429 slow_down: Too many requests.
+  attempt 1: HTTP 429; requests received: 1
+the code exchange, the connection closed: https://oauth2.googleapis.com/token: the connection closed before the response
+  attempt 1: Transport; requests received: 1
+Oauth.refresh, refused once: a token, unsent
+  attempt 1: Not_sent, retried; requests received: 1
+Oauth.refresh, the connection closed: https://oauth2.googleapis.com/token: the connection closed before the response
+  attempt 1: Transport; requests received: 1
+user credentials' refresh, refused once: a token, unsent
+  attempt 1: Not_sent, retried; requests received: 1
+user credentials' refresh, a 503: https://oauth2.googleapis.com/token: HTTP 503 UNAVAILABLE: The service is unavailable.
+  attempt 1: HTTP 503, retried; attempt 2: HTTP 503, retried; attempt 3: HTTP 503; requests received: 3
 == consent: signing out (revoke)
 a refresh token: revoked
   > POST /oauth2/revoke

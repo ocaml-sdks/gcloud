@@ -24,10 +24,10 @@ let http ?timeout ?log ?user_agent ?(now = R.now) () =
     R.Client.make ?log ?user_agent ~allow_http (Openapi_runner.Headers [])
   in
   let strict = client false and plain = client true in
-  Auth.make_http ~now ~run:(fun ~timeout:t ~retry ~allow_http op ->
+  Auth.make_http ~now ~run:(fun ~timeout:t ~retry ~verdict ~allow_http op ->
       let timeout = match t with Some _ -> t | None -> timeout in
       let client = if allow_http then plain else strict in
-      result (R.run (R.Client.with_ ?timeout ~retry client) op))
+      result (R.run (R.Client.with_ ?timeout ~retry ?verdict client) op))
 
 module Token_runner = Gcloud_oauth.Token_runner (Io) (Auth)
 module Oauth = Openapi_oauth2.Make (Token_runner) (Openapi_lwt.Lock)

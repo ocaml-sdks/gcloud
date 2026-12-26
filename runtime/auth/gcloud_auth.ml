@@ -722,6 +722,14 @@ let rec status_of_error : Openapi_runner.error -> int option = function
   | Poll_timeout _ | Deadline _ ->
       None
 
+(* The message of an [Unreachable] error, of a request that got no
+   response ([http]'s [send]). *)
+let unreachable_message : Openapi_runner.error -> string = function
+  | Transport m | Runtime m -> m
+  | Not_sent m -> m ^ " (the request was not sent)"
+  | Unsendable m -> m ^ " (the request cannot be sent)"
+  | e -> Format.asprintf "%a" Openapi_runner.pp_error e
+
 (* What a user's consent gives (Gcloud_oauth makes it, of the token of
    openapi-oauth2's web flow). *)
 
@@ -748,9 +756,10 @@ module type S = sig
     send :
       ?timeout:float ->
       ?attempts:int ->
+      ?idempotent:bool ->
       ?allow_http:bool ->
       Openapi_runner.http_request ->
-      (Gcloud_runtime.raw, string) result io;
+      (Gcloud_runtime.raw, Openapi_runner.error) result io;
     now : unit -> float;
   }
 
@@ -759,6 +768,11 @@ module type S = sig
     run:
       (timeout:float option ->
       retry:Openapi_runner.Retry.t ->
+      verdict:
+        (Openapi_runner.error ->
+        Openapi_runner.Retry.verdict ->
+        Openapi_runner.Retry.verdict)
+        option ->
       allow_http:bool ->
       Gcloud_runtime.raw Gcloud_runtime.op ->
       (Gcloud_runtime.raw, Openapi_runner.error) result io) ->
@@ -971,14 +985,20 @@ module Make (Io : IO) = struct
     send :
       ?timeout:float ->
       ?attempts:int ->
+      ?idempotent:bool ->
       ?allow_http:bool ->
       Openapi_runner.http_request ->
-      (Gcloud_runtime.raw, string) result Io.t;
+      (Gcloud_runtime.raw, Openapi_runner.error) result Io.t;
     now : unit -> float;
   }
 
+  (* A request that may not be sent twice is sent again only when it was
+     not sent: no other failure, not even a rate limit, is retried. *)
+  let unsent_only (e : Openapi_runner.error) v =
+    match e with Not_sent _ -> v | _ -> Openapi_runner.Retry.Fail
+
   let make_http ~now ~run =
-    let send ?timeout ?(attempts = 3) ?(allow_http = false)
+    let send ?timeout ?(attempts = 3) ?(idempotent = true) ?(allow_http = false)
         (r : Openapi_runner.http_request) =
       let meth =
         match r.meth with
@@ -1001,29 +1021,34 @@ module Make (Io : IO) = struct
           r.body
       in
       match Gcloud_runtime.parse_url r.url with
-      | None -> return (Error "not an absolute http(s) URL")
+      | None ->
+          return
+            (Error (Openapi_runner.Unsendable "not an absolute http(s) URL"))
       | Some u ->
           (* The URL as given: its origin, then its path and query (a base
-             URL would lose a final /). Token requests are safe to repeat:
-             retried after a 5xx or a transport error whatever their
-             method. Their bodies hold secrets (client secrets, assertions,
-             refresh and access tokens), and so do some of the metadata
-             server's answers: every request of this client is secret,
-             its bodies in no log event, whatever the request's [secret]
-             (the requests built here, and openapi-oauth2's through
-             Gcloud_oauth.Token_runner, say it too). *)
+             URL would lose a final /). Token requests are safe to repeat
+             unless the caller says otherwise ([idempotent]): retried after
+             a 5xx or a transport error whatever their method. Their bodies
+             hold secrets (client secrets, assertions, refresh and access
+             tokens), and so do some of the metadata server's answers:
+             every request of this client is secret, its bodies in no log
+             event, whatever the request's [secret] (the requests built
+             here, and openapi-oauth2's through Gcloud_oauth.Token_runner,
+             say it too). *)
           let op =
             Openapi_runtime.make ~meth
               ~base_url:(Gcloud_runtime.url_origin u)
               ~path:u.target
               ~headers:(List.filter (fun h -> not (is_ct h)) r.headers)
-              ?body ~idempotent:true ~secret:true ~response:Openapi_runtime.Raw
-              ()
+              ?body ~idempotent ~secret:true ~response:Openapi_runtime.Raw ()
           in
           let retry =
             Openapi_runner.Retry.make ~max_retries:(max 0 (attempts - 1)) ()
           in
-          let* r = run ~timeout ~retry ~allow_http op in
+          let verdict = if idempotent then None else Some unsent_only in
+          let* r = run ~timeout ~retry ~verdict ~allow_http op in
+          (* Any response, whatever its status; [Error] when there is
+             none. *)
           let rec response : Openapi_runner.error -> _ = function
             | Status { status; body; _ } | Unexpected { status; body; _ } ->
                 Ok { Gcloud_runtime.status; headers = []; body }
@@ -1037,11 +1062,9 @@ module Make (Io : IO) = struct
                     body;
                   }
             | Rate_limited { error; _ } -> response error
-            | Transport m | Runtime m -> Error m
-            | Not_sent m -> Error (m ^ " (the request was not sent)")
-            | Unsendable m -> Error (m ^ " (the request cannot be sent)")
-            | (Page_cycle _ | Poll_timeout _ | Deadline _) as e ->
-                Error (Format.asprintf "%a" Openapi_runner.pp_error e)
+            | ( Transport _ | Not_sent _ | Unsendable _ | Runtime _
+              | Page_cycle _ | Poll_timeout _ | Deadline _ ) as e ->
+                Error e
           in
           return (match r with Ok raw -> Ok raw | Error e -> response e)
     in
@@ -1226,7 +1249,7 @@ module Make (Io : IO) = struct
 
   (* A 2xx JSON body, decoded with [f]; errors otherwise. *)
   let answer ~url f = function
-    | Error message -> Error (Unreachable { url; message })
+    | Error e -> Error (Unreachable { url; message = unreachable_message e })
     | Ok (r : Gcloud_runtime.raw) when r.status < 200 || r.status >= 300 ->
         Error (refused ~url r)
     | Ok r -> (
@@ -1414,7 +1437,8 @@ module Make (Io : IO) = struct
       in
       return
         (match r with
-        | Error message -> Error (Unreachable { url; message })
+        | Error e ->
+            Error (Unreachable { url; message = unreachable_message e })
         | Ok r when r.status >= 200 && r.status < 300 && not (is_google r) ->
             Error
               (Unreachable
@@ -1747,7 +1771,9 @@ module Make (Io : IO) = struct
             { meth = "GET"; url; headers; body = None; secret = true }
         in
         match r with
-        | Error message -> return (Error (Unreachable { url; message }))
+        | Error e ->
+            return
+              (Error (Unreachable { url; message = unreachable_message e }))
         | Ok r when r.status < 200 || r.status >= 300 ->
             return (Error (refused ~url r))
         | Ok r ->

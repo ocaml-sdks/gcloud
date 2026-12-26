@@ -63,7 +63,10 @@
   fake_server
   gcloud.runtime
   gcloud-eio
+  openapi-oauth2
   openapi-oauth2-loopback
+  openapi-runtime
+  ptime
   eio
   eio.unix
   eio_main))

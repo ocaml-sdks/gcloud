@@ -38,5 +38,5 @@ build: [
 dev-repo: "git+https://github.com/ocaml-sdks/gcloud.git"
 x-maintenance-intent: ["(latest)"]
 pin-depends: [
-  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#6ec2264d70f0e88a572f5294d23101cb46d184d8"]
+  ["navette-wire.0.1" "git+https://github.com/ocaml-sdks/navette.git#bc2b46c1d93f31af727482c5d74b8dfc0fd37399"]
 ]

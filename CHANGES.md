@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `462fc4b`, navette `6ec2264`
+`gcloud-services-async`. On openapi-gen `af37b2f`, navette `bc2b46c`
 (navette-kit, navette-httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -740,6 +740,20 @@ openapi-gen `462fc4b` and navette `6ec2264`:
   its end or its deadline when the switch is cancelled, and the switch
   ends after it, instead of never returning. gcloud-grpc-eio depends on
   `navette-eio.tasks`.
+
+### Since openapi-gen `462fc4b`
+
+openapi-gen `af37b2f` and navette `bc2b46c`:
+
+- navette's `Navette_eio_tasks` (`navette-eio.tasks`), which
+  gcloud-grpc-eio uses, is public; its `fork` does nothing on a switch
+  that is ending or has ended, and `try_fork` says so.
+- httpc: time limits fixed (the read timeout; a start timeout with no
+  queue timeout), no new attempt once a client is closed, an Eio client
+  closed with its switch (TLS's `close_notify` sent first), name lookups
+  ending when their connection is cancelled; the Async driver's
+  finalizers kept per concurrent branch. httpd's HTTP/1.1 refusals and
+  `Multipart.parse` (no space before a header's colon) fixed.
 
 ### Service layers
 

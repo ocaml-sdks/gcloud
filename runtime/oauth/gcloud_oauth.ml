@@ -258,6 +258,9 @@ let rec failed ~url : Openapi_runner.error -> error = function
   | Not_sent message ->
       Unreachable
         { url; message = sanitize (message ^ " (the request was not sent)") }
+  | Unsendable message ->
+      Unreachable
+        { url; message = sanitize (message ^ " (the request cannot be sent)") }
   | (Page_cycle _ | Poll_timeout _ | Deadline _) as e ->
       Unreachable
         {

@@ -191,7 +191,7 @@ a token, remote: refused: Gcloud_async: credentials would go to emulator.invalid
 an API key, remote: refused: Gcloud_async: credentials would go to emulator.invalid over plain http (a client allows it with ~allow_http:true)
 a token, remote, ~allow_http:true: sent (no such host)
 anonymous, remote: refused by the runner: plain http to emulator.invalid, which is not this machine: the request would travel unencrypted, which a client allows with ~allow_http:true
-a token, https: sent (no such host)
+a token, https: Google API error: cannot be sent: https needs TLS, and the client has none (No_tls)
 a token, loopback: answered
   > GET /v1/projects/p/topics/t
 anonymous, another host: refused by the runner: plain http to 127.1, which is not this machine: the request would travel unencrypted, which a client allows with ~allow_http:true

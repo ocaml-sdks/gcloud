@@ -718,8 +718,8 @@ let rec status_of_error : Openapi_runner.error -> int option = function
   | Redirected { status; _ } ->
       Some status
   | Rate_limited { error; _ } -> status_of_error error
-  | Transport _ | Not_sent _ | Runtime _ | Page_cycle _ | Poll_timeout _
-  | Deadline _ ->
+  | Transport _ | Not_sent _ | Unsendable _ | Runtime _ | Page_cycle _
+  | Poll_timeout _ | Deadline _ ->
       None
 
 (* What a user's consent gives (Gcloud_oauth makes it, of the token of
@@ -1039,6 +1039,7 @@ module Make (Io : IO) = struct
             | Rate_limited { error; _ } -> response error
             | Transport m | Runtime m -> Error m
             | Not_sent m -> Error (m ^ " (the request was not sent)")
+            | Unsendable m -> Error (m ^ " (the request cannot be sent)")
             | (Page_cycle _ | Poll_timeout _ | Deadline _) as e ->
                 Error (Format.asprintf "%a" Openapi_runner.pp_error e)
           in

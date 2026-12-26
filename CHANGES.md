@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `beb5578`, navette `ecd7af0`
+`gcloud-services-async`. On openapi-gen `1c7efe7`, navette `ecd7af0`
 (navette-kit, navette-httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -785,6 +785,19 @@ openapi-gen `beb5578` (navette stays at `ecd7af0`):
   such an error from another transport error, so `Gcloud_media`'s
   downloads and resumable uploads' chunks, which retry by themselves,
   still retry it (TODO).
+
+### Since openapi-gen `beb5578`
+
+openapi-gen `1c7efe7` (navette stays at `ecd7af0`):
+
+- A request that httpc did not send and cannot send (a closed client,
+  an invalid URL or request, an abort, `https` on a client without TLS)
+  fails with `Other (Unsendable m)`, openapi-gen's new error, printed
+  "cannot be sent: m", instead of a `Transport` error; the runners never
+  retry it. The libcurl and `fetch` backends still give `Transport`.
+  gcloud's credentials give it as `Unreachable`, its message ending
+  "(the request cannot be sent)", and `Gcloud_storage.status` as no
+  status.
 
 ### Service layers
 

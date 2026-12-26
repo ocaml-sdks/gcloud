@@ -323,6 +323,6 @@ between polls: cancelled: true, polls before: 3, after: 0
 == Eio: a next outside with_stream's function
 that next gave None, the connection closed: true
 == Eio: requests on a context whose switch ends
-once the switch has ended: Google API error: transport error: the client is closed (the request was not sent); verdicts: [Fail], retries: 0
-by a release function: Google API error: transport error: the client is closed (the request was not sent); verdicts: [Fail], retries: 0
+once the switch has ended: Google API error: cannot be sent: the client is closed; verdicts: [Fail], retries: 0
+by a release function: Google API error: cannot be sent: the client is closed; verdicts: [Fail], retries: 0
 by a release function, a connection open: returned

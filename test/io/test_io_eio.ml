@@ -281,5 +281,41 @@ let () =
       Fake_api.set_streaming server (fun _ -> None);
       Printf.printf "that next %s%s, the connection closed: %b\n" late
         (if took < 3. then "" else " once the server went on")
-        closed);
+        closed;
+      (* The client closes with the switch of its connection context: a
+         request made once that switch has ended, or by one of its release
+         functions when it would need a new connection, fails at once; one
+         that can use a connection still open goes on. *)
+      print_endline "== Eio: requests on a context whose switch ends";
+      ignore (Unix.alarm 60);
+      Fake_api.set_handler server (fun _ -> Fake_api.json "{}");
+      let net = Eio.Stdenv.net env in
+      let request conn =
+        match
+          Gcloud_eio.run
+            (Gcloud_eio.Client.make ~base_url:(Fake_api.base_url server)
+               ~timeout:10. ~retry:Openapi_runner.Retry.none
+               Gcloud_runtime.Anonymous conn)
+            (Gcloud_runtime.make ~meth:`GET ~path:"/v1/x"
+               ~response:Gcloud_runtime.Text ())
+        with
+        | _ -> "returned"
+        | exception e -> Printexc.to_string e
+      in
+      let ended =
+        request (Eio.Switch.run (fun sw -> Gcloud_eio.make ~sw ~net ~clock ()))
+      in
+      Printf.printf "once the switch has ended: %s\n" ended;
+      let by_release ~first =
+        let r = ref "-" in
+        Eio.Switch.run (fun sw ->
+            let conn = Gcloud_eio.make ~sw ~net ~clock () in
+            if first then ignore (request conn);
+            Eio.Switch.on_release sw (fun () -> r := request conn));
+        !r
+      in
+      Printf.printf "by a release function: %s\n" (by_release ~first:false);
+      Printf.printf "by a release function, a connection open: %s\n"
+        (by_release ~first:true);
+      ignore (Unix.alarm 0));
   Fake_api.stop server

@@ -29,7 +29,12 @@ val make :
     [Httpc.Client.default_config] (the proxies of the environment, the
     limits of the pool), but with plain http to any host, which each
     client's [allow_http] then decides ({!Client.make}). A [config] of the
-    program's keeps its own [cleartext], which applies on top. *)
+    program's keeps its own [cleartext], which applies on top.
+
+    The client closes with [sw]: a request made once [sw] has ended fails
+    with a transport error ([Transport], the client is closed), and so does
+    one made in a release function of [sw] that would need a new
+    connection; one that can use a connection still open goes on. *)
 
 (** {1 Credentials} *)
 

@@ -126,6 +126,11 @@ No release is planned yet.
 
 ## Known problems
 
+- With Eio, a `GET` (or another idempotent request) on a connection
+  context whose switch has ended is retried before it fails: openapi-gen's
+  runner takes httpc's `Client_closed` for a transport error that may be
+  retried, so the request fails after the retries' backoff (about 1 s)
+  rather than at once.
 - `Gcloud_runtime.String_map.t` does not resolve in the pages of the
   `gcloud-api-*` packages (their odoc build does not see
   openapi-runtime).

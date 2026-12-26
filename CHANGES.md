@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `af37b2f`, navette `bc2b46c`
+`gcloud-services-async`. On openapi-gen `52d87a0`, navette `ecd7af0`
 (navette-kit, navette-httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -760,6 +760,17 @@ openapi-gen `af37b2f` and navette `bc2b46c`:
   client takes back what it set up for a call when its runner's `spawn`
   or `timer` raises (`Gcloud_grpc.Client.RUNNER` says they may): no
   attempt stays in the channel, which `Channel.shutdown` would wait for.
+
+### Since openapi-gen `af37b2f`
+
+openapi-gen `52d87a0` and navette `ecd7af0`:
+
+- httpc: requests made before a client is closed go on, even when they
+  wait for a connection or are sent again. With Eio, a request made in a
+  release function of the switch given to `Gcloud_eio.make`, on a
+  client without a connection, fails with a transport error (`Transport`,
+  "the client is closed") instead of waiting for ever; so does one made
+  once that switch has ended. `Gcloud_eio.make`'s documentation says so.
 
 ### Service layers
 

@@ -4,7 +4,7 @@ First release. OCaml 4.14 or later for `gcloud`, `gcloud-lwt`,
 `gcloud-auth-service-account`, `gcloud-auth-consent`, the API packages, `gcloud-gen`,
 `gcloud-services` and `gcloud-services-lwt`; OCaml 5.1 or later for
 `gcloud-eio`, `gcloud-async`, `gcloud-services-eio` and
-`gcloud-services-async`. On openapi-gen `1c7efe7`, navette `ecd7af0`
+`gcloud-services-async`. On openapi-gen `1c7efe7`, navette `d46cc04`
 (navette-kit, navette-httpc and its drivers, as their version 0.1) and
 protojson-jsont `d76bd26` (pinned). The gRPC packages: `gcloud-grpc`, `gcloud-grpc-lwt`,
 `gcloud-proto-pubsub` and `gcloud-proto-bigquery-storage` on OCaml 4.14
@@ -805,6 +805,19 @@ openapi-gen `1c7efe7` (navette stays at `ecd7af0`):
   Vertex AI's generations are not sent again. The guides (Generated
   APIs) and the interfaces (`Gcloud_runtime.error`, `failure_verdict`,
   `Gcloud_eio.make`) name the error.
+
+### Since navette `ecd7af0`
+
+navette `d46cc04` (openapi-gen stays at `1c7efe7`):
+
+- With ocaml-tls over HTTP/1.1, or through an `https://` proxy, a
+  response that says `Connection: close` is read to its end: the client
+  ended TLS once it had the headers and dropped what had not arrived of
+  the body, the request then failing with "the connection closed", or a
+  body with neither a length nor chunks taken for whole although cut.
+  HTTP/2 and plain connections were not affected.
+- httpc's configuration has `address_family` (`` `Any `` by default,
+  `` `Ipv4 `` or `` `Ipv6 ``), to use only one kind of address.
 
 ### The token requests' client
 
